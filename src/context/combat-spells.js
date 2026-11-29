@@ -129,7 +129,13 @@ export function castingExtrasOf(model, stepId) {
     ];
   });
   const items = (model.magicItems || [])
-    .filter((i) => i?.type === "arcane-item" && !i.boundSpell)
+    // list-building items (Lore Familiar) are passive: not listed
+    .filter(
+      (i) =>
+        i?.type === "arcane-item" &&
+        !i.boundSpell &&
+        !(i.phases || []).every((p) => p === "passive"),
+    )
     .map((i) => ({ name: i.name, text: i.effect }));
   return [...rules, ...items];
 }

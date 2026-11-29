@@ -634,6 +634,24 @@ function renderSpells(spells = [], extras = []) {
 }
 
 /**
+ * Bretonnia: whether the unit still has the Blessing of the Lady, as a
+ * toggle (a unit that flees, or a character that refuses a challenge,
+ * loses it)
+ * @param {{ has: boolean } | null | undefined} blessing
+ * @param {string} [unitId]
+ */
+function renderBlessing(blessing, unitId) {
+  if (!blessing || !unitId) return "";
+  return `
+    <div class="flex items-center gap-2 mt-1 text-xs text-wh-muted">
+      <button type="button" data-blessing-unit="${unitId}" aria-pressed="${blessing.has}"
+        class="px-2 h-6 rounded border text-[11px] ${blessing.has ? "border-purple-400/60 text-purple-300 bg-purple-400/10" : "border-wh-border text-wh-muted line-through"}"
+        title="Lost if the unit flees or a character refuses a challenge">\u271D Blessing of the Lady</button>
+      ${blessing.has ? "" : `<span class="text-[10px]">lost</span>`}
+    </div>`;
+}
+
+/**
  * A joined character's section on its unit's card
  * @param {import("../types").JoinedCharacterProfile} ch
  * @param {number} apMod
@@ -647,6 +665,7 @@ function renderJoinedCharacter(ch, apMod) {
         <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
       </div>
       ${statRow(ch.t, ch.w, ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
+      ${renderBlessing(ch.blessing, ch.id)}
       ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
       ${ch.impactHits ? `<div class="text-xs text-wh-phase-combat mt-0.5">💥 Impact ${ch.impactHits}</div>` : ""}
       ${renderCombatRulesHtml(ch.combatRules)}
@@ -667,6 +686,7 @@ function renderCombatCard(r) {
   const joined = r.assignedCharProfiles || [];
   const defences = `
     ${statRow(r.t, r.w, r.ld, r.as, r.mr, r.ward, r.regen, r)}
+    ${renderBlessing(r.blessing, r.unitId)}
     ${renderRanksRow(r)}
     ${renderBanners(r)}`;
   const weapons = `

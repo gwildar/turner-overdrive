@@ -1,0 +1,64 @@
+/**
+ * Bretonnia's Blessings of the Lady (Forces of Fantasy p. 107). Instead of
+ * rolling off for the first turn, the army may kneel and pray: the
+ * opponent goes first, and models with Blessings of the Lady get a 6+
+ * Ward save (5+ against Strength 5+). A unit loses it if it flees, a
+ * character if it refuses a challenge. Grail Vow models always have it,
+ * without praying (their vow carries the ward).
+ */
+import { hasRule, isRule } from "../helpers.js";
+import { computeWard } from "../parsers/resolve.js";
+import { getPrayed, getBlessingLost } from "../state.js";
+
+export const BLESSING_WARD = "6+ (5+ > S5)";
+
+/**
+ * Whether the army can pray: it has models with Blessings of the Lady
+ * @param {import("../types").Army} army
+ */
+export function canPray(army) {
+  return army.units.some((u) => hasRule(u, "blessings of the lady"));
+}
+
+/**
+ * Whether the army prayed: as chosen on the First Turn screen, or by
+ * default every Bretonnian army but the Exiles
+ * @param {import("../types").Army} army
+ */
+export function hasPrayed(army) {
+  return getPrayed() ?? army.composition !== "bretonnian-exiles";
+}
+
+/**
+ * Whether a unit can have the Blessing marked lost (it has it from
+ * praying; Grail Vow models never lose it)
+ * @param {import("../types").Unit} unit
+ */
+export function prayedForBlessing(unit) {
+  return (
+    hasRule(unit, "blessings of the lady") && !hasRule(unit, "the grail vow")
+  );
+}
+
+/**
+ * A unit's ward save, with the Blessing when it has it now
+ * @param {import("../types").Army} army
+ * @param {import("../types").Unit} unit
+ * @returns {string | null}
+ */
+export function wardWithBlessing(army, unit) {
+  const own = unit.ward ?? null;
+  if (!prayedForBlessing(unit)) return own;
+  if (!hasPrayed(army) || getBlessingLost().has(unit.id))
+    // without the Blessing, Warriors of Faith (Questing Host) gives nothing
+    return hasRule(unit, "warriors of faith")
+      ? computeWard(
+          unit.magicItems || [],
+          (unit.specialRules || []).filter(
+            (r) => !isRule(r, "warriors of faith"),
+          ),
+        )
+      : own;
+  // a better ward of its own wins (e.g. Warriors of Faith, a talisman)
+  return own && parseInt(own) < 6 ? own : BLESSING_WARD;
+}

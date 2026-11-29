@@ -5,6 +5,8 @@ import { COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { findMount, isBigMount, mountedTW } from "../parsers/resolve.js";
 import { formationOf } from "./formation.js";
 import { combatSpellsOf, castingExtrasOf } from "./combat-spells.js";
+import { wardWithBlessing, prayedForBlessing, hasPrayed } from "./blessing.js";
+import { getBlessingLost } from "../state.js";
 
 export const HAND_WEAPON = { name: "Hand Weapon", s: "S", ap: "—", rules: [] };
 
@@ -313,6 +315,9 @@ function buildFilteredItems(u) {
       !item.phases.includes("combat")
     )
       return false;
+    // arcane items and bound-spell items are listed with the spells (or,
+    // like the Lore Familiar, only matter when choosing spells)
+    if (item.type === "arcane-item" || item.boundSpell) return false;
     return true;
   });
   return { itemNames, bannerNames, bannerLabels, singleUseItems: suItems };
@@ -640,6 +645,19 @@ export function buildCombatLeadershipData(army) {
 }
 
 /**
+ * Whether a unit still has the Blessing of the Lady from praying, for its
+ * card's toggle; null when it doesn't apply (didn't pray, Grail Vow, not
+ * Bretonnian)
+ * @param {import("../types").Army} army
+ * @param {import("../types").Unit} unit
+ * @returns {{ has: boolean } | null}
+ */
+function blessingOf(army, unit) {
+  if (!prayedForBlessing(unit) || !hasPrayed(army)) return null;
+  return { has: !getBlessingLost().has(unit.id) };
+}
+
+/**
  * Warband: Leadership plus the current Rank Bonus, up to 10 (not when
  * fleeing, nor for Restraint or an Impetuous unit's charge test). Null when
  * ranks don't change it.
@@ -961,7 +979,7 @@ function riderWeaponsOf(stats, weapons, crew) {
  * @param {Set<string>} grantedRules - rules the unit's items give everyone
  * @returns {import("../types").JoinedCharacterProfile}
  */
-function joinedCharacterProfile(char, grantedRules) {
+function joinedCharacterProfile(char, grantedRules, army) {
   const stats = char.stats?.[0];
   const { weapons, matched } = matchRiderWeapons(char);
   const mount = char.mount ?? null;
@@ -981,7 +999,9 @@ function joinedCharacterProfile(char, grantedRules) {
     ld: unitLdLabel(char),
     as: char.armourSave ?? null,
     mr: char.magicResistance ? parseInt(char.magicResistance) : null,
-    ward: char.ward ?? null,
+    ward: wardWithBlessing(army, char),
+    id: char.id,
+    blessing: blessingOf(army, char),
     regen: char.regen ?? null,
     weapons: weapons.length > 0 ? weapons : [HAND_WEAPON],
     mountWeapons: matchMountWeapons(char, matched),
@@ -1008,7 +1028,7 @@ function joinedCharacterProfile(char, grantedRules) {
  * @param {import("../types").Unit} unit
  * @param {import("../types").Unit[]} joined
  */
-function cardBasics(unit, joined) {
+function cardBasics(unit, joined, army) {
   const mr = unit.magicResistance ? parseInt(unit.magicResistance) : 0;
   const { apMod, conditionalStrengthMods, grantedRules } = detectItemBonuses([
     unit,
@@ -1036,7 +1056,8 @@ function cardBasics(unit, joined) {
       formation,
       as: unit.armourSave ?? null,
       mr: mr !== 0 ? `${mr}` : null,
-      ward: unit.ward ?? null,
+      ward: wardWithBlessing(army, unit),
+      blessing: blessingOf(army, unit),
       regen: unit.regen ?? null,
       singleUseItems: items.singleUseItems,
       itemNames: items.itemNames,
@@ -1048,7 +1069,7 @@ function cardBasics(unit, joined) {
       apMod,
       conditionalStrengthMods,
       assignedCharProfiles: joined.map((c) =>
-        joinedCharacterProfile(c, grantedRules),
+        joinedCharacterProfile(c, grantedRules, army),
       ),
       unitStrength:
         unitStrengthNow +
@@ -1186,7 +1207,7 @@ export function buildCombatEntries(army) {
   const entries = [];
   for (const unit of army.units) {
     if (isCharacter(unit) && isJoined(unit.id)) continue;
-    const basics = cardBasics(unit, joinedTo(unit.id));
+    const basics = cardBasics(unit, joinedTo(unit.id), army);
     const stats = unit.stats?.[0];
     entries.push(
       stats
@@ -1237,7 +1258,7 @@ export function buildDefensiveStatsEntries(army) {
     const t = isRiddenMonster ? `${tw.t}` : stats?.T || "?";
     const w = isRiddenMonster ? `${tw.w}` : stats?.W || "?";
     const as = u.armourSave ?? null;
-    const ward = u.ward ?? null;
+    const ward = wardWithBlessing(army, u);
     const regen = u.regen ?? null;
     const mr = u.magicResistance ?? null;
     let ld = "?";

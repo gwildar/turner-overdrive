@@ -590,6 +590,9 @@ export interface JoinedCharacterProfile {
   spells?: CombatSpell[];
   /** Its casting rules and arcane items, listed with its spells */
   castingExtras?: { name: string; text: string }[];
+  id?: string;
+  /** Still has the Blessing of the Lady from praying (toggle) */
+  blessing?: { has: boolean } | null;
 }
 
 /** One unit's card on the Combat Units panel (buildCombatEntries). */
@@ -618,6 +621,8 @@ export interface CombatCard {
   ldWithRanks?: string | null;
   /** Ranks and Rank Bonus, for units that can claim one */
   formation?: Formation | null;
+  /** Bretonnia: still has the Blessing of the Lady from praying (toggle) */
+  blessing?: { has: boolean } | null;
   /** Assailment spells the unit (or a lone character) can cast */
   spells?: CombatSpell[];
   /** Its casting rules and arcane items, listed with its spells */

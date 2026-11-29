@@ -1,5 +1,23 @@
 import { clearAll } from "./state.js";
 
+/**
+ * Whether an uncaught error came from the app's own code, so is worth the
+ * "Something went wrong" overlay. Errors from scripts the browser or an
+ * extension runs on the page (iOS Safari's share sheet, content blockers)
+ * arrive without an error object ("Script error."), from another file, or
+ * with no stack in the app's files: those are only logged.
+ * @param {unknown} error - the thrown value or rejection reason
+ * @param {string} [filename] - the script an error event came from
+ * @param {string} [origin] - the app's origin
+ */
+export function isAppError(error, filename, origin = window.location.origin) {
+  if (!(error instanceof Error)) return false;
+  if (filename && !filename.startsWith(origin)) return false;
+  // no stack to go on (some engines): trust the filename check
+  if (!error.stack) return Boolean(filename);
+  return error.stack.includes(origin);
+}
+
 export function showErrorOverlay(err) {
   const existing = document.getElementById("error-overlay");
   if (existing) existing.remove();

@@ -302,6 +302,7 @@ const ITEMS = [
       "Enemy units may not choose Stand & Shoot as a charge reaction against this unit.",
     phases: ["movement"],
     subPhases: ["declare-charges"],
+    yourTurnOnly: true,
   },
   {
     name: "Falcon-horn of Fredemund",
@@ -320,6 +321,7 @@ const ITEMS = [
       "The bearer's unit gains Move Through Cover. Must be mounted on a Bretonnian Warhorse.",
     phases: ["movement"],
     subPhases: ["remaining-moves"],
+    yourTurnOnly: true,
   },
   {
     name: "Gauntlet of the Duel",
@@ -409,6 +411,7 @@ const ITEMS = [
       'Gains Impetuous. Increases maximum charge range by 3" and may apply +D3 modifier to Charge roll.',
     phases: ["movement"],
     subPhases: ["declare-charges"],
+    yourTurnOnly: true,
     grantsRules: ["Impetuous"],
     chargeMod: { range: 3, tag: "Virtue", color: "orange", order: 5 },
   },
@@ -469,6 +472,7 @@ const ITEMS = [
       'Model and its unit can march within 8" of an enemy without a Leadership test.',
     phases: ["movement"],
     subPhases: ["remaining-moves"],
+    yourTurnOnly: true,
   },
   {
     name: "Virtue of Empathy",
@@ -580,6 +584,7 @@ const ITEMS = [
       "Knightly pledge (unit), 0-1 per army. +1 Weapon Skill. Should the unit destroy an enemy unit in combat, or run one down in a pursuit, it gains Hatred (all enemies) for the rest of the game. If it is able to declare a charge in its Declare Charges & Charge Reactions sub-phase, it must do so.",
     phases: ["movement", "combat"],
     subPhases: ["declare-charges", "choose-fight"],
+    yourTurnPhases: ["movement"],
   },
 ];
 

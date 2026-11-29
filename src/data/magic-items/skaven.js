@@ -160,6 +160,7 @@ const ITEMS = [
     effect: "The unit gains the Swiftstride special rule.",
     phases: ["movement"],
     subPhases: ["declare-charges", "remaining-moves"],
+    yourTurnOnly: true,
   },
 ];
 

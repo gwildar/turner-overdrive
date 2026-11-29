@@ -107,14 +107,14 @@ const RULES = [
     displayName: "Random Movement",
     description:
       "Moves only during Compulsory Moves (distance determined by dice roll). Cannot march, charge, or manoeuvre beyond wheeling. Contacting an enemy counts as a charge.",
-    phases: ["compulsory-moves"],
+    phases: [{ subPhaseId: "compulsory-moves", yourTurnOnly: true }],
   },
   {
     id: "drilled",
     displayName: "Drilled",
     description:
       'Free "redress the ranks" before moving. Can march within 8" of enemy without Ld test. Characters joining the unit gain Drilled.',
-    phases: ["remaining-moves"],
+    phases: [{ subPhaseId: "remaining-moves", yourTurnOnly: true }],
   },
   {
     id: "swiftstride",

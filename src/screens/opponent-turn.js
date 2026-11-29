@@ -13,6 +13,7 @@ import {
 } from "../state.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderChargeContext } from "../context/charge.js";
+import { renderShootingContext } from "../context/shooting.js";
 import { renderCasterContext } from "../context/caster.js";
 import {
   renderMagicItemsContext,
@@ -105,8 +106,11 @@ function renderOpponentPhaseContext(army, phase) {
   if (phase.id === "strategy" && getScenarioOptions().specialFeatures)
     html += renderSpecialFeaturesTable();
 
-  if (!lightweight && phase.id === "movement")
+  if (!lightweight && phase.id === "movement") {
     html += `<details><summary class="text-sm font-bold text-wh-phase-combat mb-3">Charge Distances</summary>${renderChargeContext(army)}</details>`;
+    // charge reactions: Stand & Shoot or Fire & Flee
+    html += renderShootingContext(army, { chargeReaction: true });
+  }
   if (!lightweight && phase.id === "shooting")
     html += renderDefensiveStatsContext(army);
   if (!lightweight && phase.id === "combat")

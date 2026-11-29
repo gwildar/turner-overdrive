@@ -39,6 +39,8 @@ function itemsInPlay(army, phaseId, subPhaseId, include) {
         continue;
       if (subPhaseId && item.opponentOnly) continue;
       if (!subPhaseId && item.yourTurnOnly) continue;
+      // e.g. a charge item that also fights: not in the opponent's Movement
+      if (!subPhaseId && item.yourTurnPhases?.includes(phaseId)) continue;
       if (!grouped.has(item.name)) grouped.set(item.name, { item, units: [] });
       const { units } = grouped.get(item.name);
       if (!units.includes(unit.name)) units.push(unit.name);

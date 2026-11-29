@@ -24,6 +24,7 @@ import {
   renderDefensiveStatsContext,
 } from "../context/combat-weapons.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
+import { bindFormationControls } from "../context/formation.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
 import { renderMiscastPanel } from "../context/miscast.js";
 import { navigate } from "../navigate.js";
@@ -150,6 +151,7 @@ function recordAndNavigate(army, newPhaseIdx, isOpponentTurn, isPrev) {
  */
 function bindOpponentTurnActions(army) {
   bindScoringEvents(army, renderOpponentTurnScreen);
+  bindFormationControls(army, renderOpponentTurnScreen);
 
   document.getElementById("prev-btn")?.addEventListener("click", () => {
     const idx = getPhaseIndex();

@@ -1,0 +1,123 @@
+/**
+ * Ranks and Rank Bonus (rulebook p. 151, troop type table p. 105).
+ *
+ * A unit claims +1 combat result for each extra rank behind the first, up
+ * to its troop type's maximum. A rank only counts if it has at least the
+ * troop type's "models per rank" (an incomplete rear rank counts if it has
+ * that many). Horde raises the maximum by one (p. 171). Skirmishers (p. 185)
+ * and Disrupted units claim no Rank Bonus.
+ */
+import { hasRule } from "../helpers.js";
+import { isCharacter } from "./characters.js";
+
+/** Models a rank needs to count, and the maximum Rank Bonus, by troop type */
+export const TROOP_RANKS = {
+  RI: { perRank: 5, max: 2 }, // Regular Infantry
+  HI: { perRank: 4, max: 2 }, // Heavy Infantry
+  MI: { perRank: 3, max: 2 }, // Monstrous Infantry
+  LC: { perRank: 5, max: 1 }, // Light Cavalry
+  HC: { perRank: 4, max: 1 }, // Heavy Cavalry
+  MCa: { perRank: 3, max: 1 }, // Monstrous Cavalry
+  WB: { perRank: 5, max: 1 }, // War Beasts
+  LCh: { perRank: 3, max: 1 }, // Light Chariots
+  // Swarms, Heavy Chariots, monsters and war machines: no Rank Bonus
+};
+
+/** Character markers in a troopType list, not the troop type itself */
+const CHARACTER_MARKERS = new Set(["Ch", "NCh"]);
+
+/**
+ * A model's troop type ("RI", "HC"…), ignoring the character marker
+ * @param {import("../types").Unit} unit
+ * @returns {string | null}
+ */
+export function troopTypeOf(unit) {
+  const types = unit.stats?.[0]?.troopType ?? [];
+  return types.find((t) => !CHARACTER_MARKERS.has(t)) ?? null;
+}
+
+const INFANTRY = new Set(["RI", "HI", "MI"]);
+const CAVALRY = new Set(["LC", "HC", "MCa"]);
+
+/**
+ * How a model fights: "infantry", "cavalry" or null (monsters, chariots…).
+ * A character's mount decides it: on a horse or pegasus, cavalry.
+ * @param {import("../types").Unit} unit
+ */
+function fightsAs(unit) {
+  const type = unit.mount ? unit.mount.troopType : troopTypeOf(unit);
+  if (INFANTRY.has(type)) return "infantry";
+  if (CAVALRY.has(type)) return "cavalry";
+  return null;
+}
+
+/**
+ * Whether a joined character takes a place in the unit's ranks: when it
+ * fights the same way (on foot with infantry, mounted with cavalry).
+ * Characters on monsters or chariots don't.
+ * @param {import("../types").Unit} character
+ * @param {import("../types").Unit} unit
+ */
+export function joinsRanks(character, unit) {
+  const way = fightsAs(character);
+  return way !== null && way === fightsAs(unit);
+}
+
+/**
+ * What a unit needs to claim a Rank Bonus, or null if it can't: models per
+ * rank and the maximum bonus (Horde +1).
+ * @param {import("../types").Unit} unit
+ * @returns {{ perRank: number, max: number, horde: boolean } | null}
+ */
+export function rankRules(unit) {
+  if (isCharacter(unit)) return null;
+  if (hasRule(unit, "skirmishers")) return null;
+  const table = TROOP_RANKS[troopTypeOf(unit)];
+  if (!table) return null;
+  const horde = hasRule(unit, "horde");
+  return { perRank: table.perRank, max: table.max + (horde ? 1 : 0), horde };
+}
+
+/**
+ * Ranks and Rank Bonus for a block of models at a width
+ * @param {number} models
+ * @param {number} width - models per rank
+ * @param {{ perRank: number, max: number }} rules
+ */
+export function rankBonus(models, width, { perRank, max }) {
+  if (models <= 0 || width <= 0) return { ranks: 0, counting: 0, bonus: 0 };
+  const full = Math.floor(models / width);
+  const rear = models % width;
+  const ranks = full + (rear > 0 ? 1 : 0);
+  const counting = width < perRank ? 0 : full + (rear >= perRank ? 1 : 0);
+  return { ranks, counting, bonus: Math.max(0, Math.min(counting - 1, max)) };
+}
+
+/**
+ * The widest the block can be and still claim its best Rank Bonus (more
+ * models fighting for the same combat result)
+ * @param {number} models
+ * @param {{ perRank: number, max: number }} rules
+ */
+export function widestAtBestBonus(models, rules) {
+  const best = rankBonus(models, rules.perRank, rules).bonus;
+  let widest = rules.perRank;
+  for (let w = rules.perRank; w <= models; w++)
+    if (rankBonus(models, w, rules).bonus === best) widest = w;
+  return widest;
+}
+
+/**
+ * How many casualties the block can take before its Rank Bonus drops, or
+ * null when it has none to lose
+ * @param {number} models
+ * @param {number} width
+ * @param {{ perRank: number, max: number }} rules
+ */
+export function casualtiesBeforeBonusDrops(models, width, rules) {
+  const now = rankBonus(models, width, rules).bonus;
+  if (now === 0) return null;
+  let lost = 0;
+  while (rankBonus(models - lost - 1, width, rules).bonus === now) lost++;
+  return lost;
+}

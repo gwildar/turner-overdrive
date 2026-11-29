@@ -422,33 +422,100 @@ function renderSingleUseItems(items = []) {
 }
 
 /**
- * The static combat result pill (and a musician), beside Leadership
- * @param {import("../types").StaticCombatResult} [cr]
+ * "+2 ▸ +5": the base value struck through, then the value with ranks. Just
+ * the value when ranks don't change it.
+ * @param {string} base
+ * @param {string} withRanks
  */
-function combatResultBadges(cr) {
+function baseToModified(base, withRanks) {
+  if (withRanks === base) return base;
+  return `<span class="line-through opacity-60">${base}</span><span class="opacity-60 text-[9px] mx-0.5">▸</span>${withRanks}`;
+}
+
+const PILL =
+  "shrink-0 rounded-full border px-2 py-px font-mono text-xs whitespace-nowrap";
+const PILL_LABEL = "text-[9px] uppercase tracking-wide mr-1 opacity-80";
+
+/**
+ * The combat result pill and a musician, beside Leadership: the static
+ * bonus, and with the unit's Rank Bonus when it has one
+ * @param {import("../types").CombatCard} card
+ */
+function combatResultBadges(card) {
+  const cr = card.combatResult;
   if (!cr) return "";
+  const ranks = card.formation?.bonus ?? 0;
+  const parts = [...cr.bonuses, ...(ranks ? [`Ranks +${ranks}`] : [])];
   const pill =
-    cr.total > 0
-      ? `<span class="ml-auto shrink-0 rounded-full border border-wh-phase-combat/40 bg-wh-phase-combat/10 px-2 py-px font-mono text-xs text-wh-phase-combat" title="Static combat result: ${cr.bonuses.join(", ")}"><span class="text-[9px] uppercase tracking-wide mr-1 opacity-80">CR</span>+${cr.total}</span>`
+    cr.total + ranks > 0
+      ? `<span class="${PILL} border-wh-phase-combat/40 bg-wh-phase-combat/10 text-wh-phase-combat" title="Combat result: ${parts.join(", ")}"><span class="${PILL_LABEL}">CR</span>${baseToModified(`+${cr.total}`, `+${cr.total + ranks}`)}</span>`
       : "";
   const musician = cr.musician
-    ? `<span class="${pill ? "" : "ml-auto "}shrink-0 text-sm" title="Musician" aria-label="Musician">\u{1F3BA}</span>`
+    ? `<span class="shrink-0 text-sm" title="Musician" aria-label="Musician">\u{1F3BA}</span>`
     : "";
   return pill + musician;
 }
 
-function statRow(t, w, ld, as_, mr, ward, regen, cr = undefined) {
-  // as_ avoids shadowing the reserved word 'as'
+/**
+ * T, W and defences; on unit cards, combat result and Leadership pills on
+ * the right
+ * @param {any} t
+ * @param {any} w
+ * @param {string | null} ld
+ * @param {any} as_ - as_ avoids shadowing the reserved word 'as'
+ * @param {any} mr
+ * @param {any} ward
+ * @param {any} regen
+ * @param {import("../types").CombatCard | null} [card] - a unit's card
+ */
+function statRow(t, w, ld, as_, mr, ward, regen, card = null) {
+  const ldTitle = card?.ldWithRanks
+    ? "Leadership (Warband: + Rank Bonus; not for Restraint or an Impetuous charge test)"
+    : "Leadership";
+  const ldPill = ld
+    ? `<span class="${PILL} border-wh-accent/40 bg-wh-accent/10 text-wh-accent" title="${ldTitle}"><span class="${PILL_LABEL} text-wh-accent-dim">Ld</span>${baseToModified(ld, card?.ldWithRanks ?? ld)}</span>`
+    : "";
   return `<div class="flex items-center gap-2 flex-wrap mt-0.5 pb-1 border-b border-wh-border">
       <span class="text-wh-text font-mono text-sm">T:${t}</span>
       <span class="text-wh-text font-mono text-sm">W:${w}</span>
-      ${as_ ? `<span class="text-blue-400 font-mono text-xs">\u{1F6E1}\uFE0FAS:${as_}</span>` : ""}
-      ${mr ? `<span class="text-wh-phase-combat font-mono text-xs">\u2728MR:${mr}</span>` : ""}
+      ${as_ ? `<span class="text-blue-400 font-mono text-xs">\u{1F6E1}️AS:${as_}</span>` : ""}
+      ${mr ? `<span class="text-wh-phase-combat font-mono text-xs">✨MR:${mr}</span>` : ""}
       ${ward ? `<span class="text-purple-400 font-mono text-xs">\u{1F52E}Ward:${ward}</span>` : ""}
       ${regen ? `<span class="text-green-400 font-mono text-xs">\u{1F49A}Regen:${regen}</span>` : ""}
-      ${combatResultBadges(cr)}
-      ${ld ? `<span class="${cr?.total > 0 || cr?.musician ? "" : "ml-auto "}shrink-0 rounded-full border border-wh-accent/40 bg-wh-accent/10 px-2 py-px font-mono text-xs text-wh-accent" title="Leadership"><span class="text-[9px] uppercase tracking-wide text-wh-accent-dim mr-1">Ld</span>${ld}</span>` : ""}
+      <span class="ml-auto flex items-center gap-2">${card ? combatResultBadges(card) : ""}${ldPill}</span>
     </div>`;
+}
+
+const STEP_BTN =
+  "w-7 h-6 rounded bg-wh-surface border border-wh-border text-wh-text leading-none hover:border-wh-accent";
+
+/**
+ * A unit's ranks on its combat card: formation and Rank Bonus, models
+ * lost, and whether it's Disrupted this combat
+ * @param {import("../types").CombatCard} card
+ */
+function renderRanksRow(card) {
+  const f = card.formation;
+  if (!f) return "";
+  const rankText = f.disrupted
+    ? `Disrupted: no Rank Bonus`
+    : `${f.width} wide × ${f.ranks} · Ranks +${f.bonus}`;
+  const warning =
+    !f.disrupted && f.casualtiesBeforeDrop === 0
+      ? `<div class="text-[10px] text-wh-phase-combat mt-0.5">Next casualty loses a rank</div>`
+      : "";
+  return `
+    <div class="flex items-center gap-2 flex-wrap mt-1 text-xs text-wh-muted">
+      <span class="font-mono">${rankText}</span>
+      <span class="ml-auto inline-flex items-center gap-1">
+        Lost
+        <button type="button" class="${STEP_BTN}" data-casualty-unit="${card.unitId}" data-delta="-1" aria-label="One fewer model lost">−</button>
+        <span class="font-mono text-wh-text w-5 text-center">${f.lost}</span>
+        <button type="button" class="${STEP_BTN}" data-casualty-unit="${card.unitId}" data-delta="1" aria-label="One more model lost">+</button>
+      </span>
+      <button type="button" data-disrupted-unit="${card.unitId}" aria-pressed="${f.disrupted}"
+        class="px-2 h-6 rounded border text-[11px] ${f.disrupted ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-border text-wh-muted hover:border-wh-accent"}">Disrupted</button>
+    </div>${warning}`;
 }
 
 /**
@@ -539,7 +606,8 @@ function renderJoinedCharacter(ch, apMod) {
 function renderCombatCard(r) {
   const joined = r.assignedCharProfiles || [];
   const defences = `
-    ${statRow(r.t, r.w, r.ld, r.as, r.mr, r.ward, r.regen, r.combatResult)}
+    ${statRow(r.t, r.w, r.ld, r.as, r.mr, r.ward, r.regen, r)}
+    ${renderRanksRow(r)}
     ${renderBanners(r)}`;
   const weapons = `
     ${renderUnitWeapons(r)}

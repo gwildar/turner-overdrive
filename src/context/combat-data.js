@@ -3,6 +3,7 @@ import { isCharacter, joinedCharacters } from "../utils/characters.js";
 import { hasRule } from "../helpers.js";
 import { COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { findMount, isBigMount, mountedTW } from "../parsers/resolve.js";
+import { formationOf } from "./formation.js";
 
 export const HAND_WEAPON = { name: "Hand Weapon", s: "S", ap: "—", rules: [] };
 
@@ -636,18 +637,39 @@ export function buildCombatLeadershipData(army) {
 }
 
 /**
+ * Warband: Leadership plus the current Rank Bonus, up to 10 (not when
+ * fleeing, nor for Restraint or an Impetuous unit's charge test). Null when
+ * ranks don't change it.
+ * @param {import("../types").Unit} unit
+ * @param {string} ld
+ * @param {import("../types").Formation | null} formation
+ * @returns {string | null}
+ */
+export function warbandLd(unit, ld, formation) {
+  if (!formation?.bonus || !hasRule(unit, "warband")) return null;
+  if (!/^\d+$/.test(ld)) return null;
+  const withRanks = Math.min(10, Number(ld) + formation.bonus);
+  return withRanks > Number(ld) ? String(withRanks) : null;
+}
+
+/**
  * A unit's static combat result bonus: Close Order (10+ Unit Strength), a
  * standard, and items that add to combat result (its joined characters'
  * too); and whether it has a musician (which counts when the result is a
  * draw). Characters and ridden monsters get no Close Order bonus.
  * @param {import("../types").Unit} unit
  * @param {import("../types").Unit[]} [joined] - characters with the unit
+ * @param {number} [unitStrength] - after casualties (Close Order needs 10+)
  * @returns {import("../types").StaticCombatResult}
  */
-export function staticCombatResult(unit, joined = []) {
+export function staticCombatResult(
+  unit,
+  joined = [],
+  unitStrength = unit.unitStrength,
+) {
   const bonuses = [];
   let total = 0;
-  if (hasRule(unit, "close order") && unit.unitStrength >= 10) {
+  if (hasRule(unit, "close order") && unitStrength >= 10) {
     bonuses.push("Close Order +1");
     total += 1;
   }
@@ -983,15 +1005,24 @@ function cardBasics(unit, joined) {
   ]);
   const items = buildFilteredItems(unit);
   const joinedBanners = joinedCharacterBanners(joined);
+  const formation = formationOf(unit, joined);
+  const ld = unitLdLabel(unit);
+  // casualties so far: models and Unit Strength now
+  const lost = formation?.lost ?? 0;
+  const perModel = unit.strength ? (unit.unitStrength ?? 0) / unit.strength : 0;
+  const unitStrengthNow = (unit.unitStrength ?? 0) - lost * perModel;
   return {
     grantedRules, // rules items give the whole unit (Poisoned Attacks)
     card: {
+      unitId: unit.id,
       unitName: unit.name,
       customName: unit.customName,
       points: unit.points,
-      strength: unit.strength,
-      ld: unitLdLabel(unit),
-      combatResult: staticCombatResult(unit, joined),
+      strength: (unit.strength ?? 1) - lost,
+      ld,
+      ldWithRanks: warbandLd(unit, ld, formation),
+      combatResult: staticCombatResult(unit, joined, unitStrengthNow),
+      formation,
       as: unit.armourSave ?? null,
       mr: mr !== 0 ? `${mr}` : null,
       ward: unit.ward ?? null,
@@ -1007,7 +1038,7 @@ function cardBasics(unit, joined) {
         joinedCharacterProfile(c, grantedRules),
       ),
       unitStrength:
-        (unit.unitStrength ?? 0) +
+        unitStrengthNow +
         joined.reduce((sum, c) => sum + (c.unitStrength ?? 0), 0),
       detachments: detachmentProfiles(unit),
     },
@@ -1159,6 +1190,8 @@ export function buildCombatEntries(army) {
       .join(",");
   return mergeDuplicates(entries, (e) =>
     [
+      // a unit with ranks tracks its own casualties: never merged
+      e.formation ? e.unitId : "",
       e.unitName,
       e.riderI,
       e.riderA,

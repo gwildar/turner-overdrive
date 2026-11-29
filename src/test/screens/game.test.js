@@ -294,10 +294,10 @@ describe("Combat phase with Bretonnia charge army", () => {
     expect(text).toContain("AS:3+");
   });
 
-  it("does not show unit count for merged Knights Errant", () => {
+  it("gives each Knights Errant unit its own card (they track casualties)", () => {
     renderGameScreen(army);
     const text = getApp().textContent;
-    expect(text).not.toMatch(/Knights Errant\s*x\d/);
+    expect(text).toMatch(/Knights Errant\s*x\d/);
   });
 
   it("shows lance weapon under combat units", () => {

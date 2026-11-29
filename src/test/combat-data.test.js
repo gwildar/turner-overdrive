@@ -35,13 +35,20 @@ describe("buildCombatEntries", () => {
     expect(entry).toHaveProperty("riderA");
   });
 
-  it("deduplicates identical units", () => {
-    army = loadArmy("bretonnia");
-    // Bretonnia fixture has 2 identical Peasant Bowmen units that should be deduplicated
+  it("deduplicates identical units without ranks (two Bombards)", () => {
+    army = loadArmy("bretonnian-exiles");
     const rows = buildCombatEntries(army);
-    const peasant = rows.find((r) => r.unitName === "Peasant Bowman");
-    expect(peasant).toBeDefined();
-    expect(peasant.merged).toBe(true);
+    const bombards = rows.filter((r) => r.unitName === "Bombard");
+    expect(bombards).toHaveLength(1);
+    expect(bombards[0].merged).toBe(true);
+  });
+
+  it("keeps identical units with ranks apart: each tracks its own casualties", () => {
+    army = loadArmy("bretonnia");
+    const rows = buildCombatEntries(army);
+    const peasants = rows.filter((r) => r.unitName === "Peasant Bowman");
+    expect(peasants).toHaveLength(2);
+    expect(new Set(peasants.map((r) => r.unitId)).size).toBe(2);
   });
 });
 

@@ -592,6 +592,11 @@ export interface CombatCard {
   ld: string;
   /** Static combat result bonus and musician, beside Leadership */
   combatResult?: StaticCombatResult;
+  unitId?: string;
+  /** Leadership with Warband's Rank Bonus, when ranks raise it */
+  ldWithRanks?: string | null;
+  /** Ranks and Rank Bonus, for units that can claim one */
+  formation?: Formation | null;
   as: string | null;
   mr: string | null;
   ward: string | null;
@@ -651,6 +656,34 @@ export interface LeadershipData {
   generalRange: number;
   bsb: Unit | null;
   bsbRange: number;
+}
+
+/** A unit's formation and Rank Bonus (src/context/formation.js). */
+export interface Formation {
+  /** Models a rank needs to count */
+  perRank: number;
+  /** Maximum Rank Bonus (troop type, +1 for Horde) */
+  max: number;
+  horde: boolean;
+  /** Models wide */
+  width: number;
+  /** Models at the start, joined characters in the ranks included */
+  startModels: number;
+  /** Models now */
+  models: number;
+  /** Casualties so far */
+  lost: number;
+  charactersInRanks: number;
+  ranks: number;
+  /** Ranks with enough models to count */
+  countingRanks: number;
+  disrupted: boolean;
+  /** Rank Bonus now (0 when Disrupted) */
+  bonus: number;
+  /** Casualties before the bonus drops; null when there's none to lose */
+  casualtiesBeforeDrop: number | null;
+  /** The widest it can be and keep its best Rank Bonus */
+  widestAtBest: number;
 }
 
 /** A unit's static combat result bonus, shown on its combat card. */

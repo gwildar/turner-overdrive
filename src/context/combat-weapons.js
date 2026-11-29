@@ -627,9 +627,12 @@ function renderFooter(r) {
  */
 function renderSpells(spells = [], extras = []) {
   if (spells.length === 0) return "";
+  // a Wizard's own spells can miscast: the table under them, folded away
+  const wizard = spells.some((s) => !s.bound);
   return `
     <div class="mt-1 space-y-0.5" data-combat-spells>
       ${renderSpellLines(spells, extras)}
+      ${wizard ? renderMiscastTable({ compact: true }) : ""}
     </div>`;
 }
 
@@ -737,25 +740,16 @@ function renderCombatCard(r) {
 
 /**
  * The Combat Units panel: a card per unit, its spells under whoever casts
- * them
+ * them (a Wizard's Miscast table under their spells)
  * @param {import("../types").Army} army
- * @param {{ miscast?: boolean }} [opts] - miscast: add the Miscast table,
- *   folded away (your turn; the opponent's screen has its own)
  */
-export function renderCombatWeaponsContext(army, { miscast = false } = {}) {
+export function renderCombatWeaponsContext(army) {
   const rows = buildCombatEntries(army);
   if (rows.length === 0) return "";
-  // the Miscast table, folded away, when anyone can cast in combat
-  const casts = rows.some(
-    (r) =>
-      r.spells?.length ||
-      (r.assignedCharProfiles || []).some((c) => c.spells?.length),
-  );
   return panel(
     "combat",
     "Combat Units",
-    `<div class="space-y-2">${rows.map(renderCombatCard).join("")}</div>
-     ${miscast && casts ? renderMiscastTable() : ""}`,
+    `<div class="space-y-2">${rows.map(renderCombatCard).join("")}</div>`,
   );
 }
 

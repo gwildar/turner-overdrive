@@ -7,7 +7,10 @@ import {
 } from "../helpers.js";
 import { unitLabel } from "../utils/unit-name.js";
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 export function renderMovementStatsContext(army) {
   const { isJoined, joinedTo } = joinedCharacters(army);
 

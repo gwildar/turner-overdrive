@@ -4,6 +4,11 @@ import { getRound } from "../state.js";
 import { normaliseRuleName } from "../helpers.js";
 import { getRuleset } from "../parsers/resolve.js";
 
+/**
+ * A rule's text for a step, with the units that have it.
+ * @typedef {{ ruleName: string, description: string, table: any, units: string[] }} RuleGroup
+ */
+
 /** A rule with every phase as a { subPhaseId, description, … } entry. */
 const withPhaseEntries = (rule) => ({
   ...rule,
@@ -29,6 +34,10 @@ const TROOP_TYPE_RULES = {
   Be: ["Large Target", "Lumbering"],
 };
 
+/**
+ * @param {string[]} unitRules
+ * @param {import("../types").Unit} unit
+ */
 function injectMountRules(unitRules, unit) {
   if (!unit.mount) return;
   const mount = unit.mount;
@@ -37,6 +46,9 @@ function injectMountRules(unitRules, unit) {
   }
 }
 
+/**
+ * @param {string[]} unitRules
+ */
 function injectTerrorFear(unitRules) {
   if (
     unitRules.some((r) => normaliseRuleName(r).toLowerCase() === "terror") &&
@@ -46,6 +58,10 @@ function injectTerrorFear(unitRules) {
   }
 }
 
+/**
+ * @param {string[]} unitRules
+ * @param {import("../types").Unit} unit
+ */
 function injectUnitTroopTypeRules(unitRules, unit) {
   const troopType = unit.stats?.[0]?.troopType?.[0];
   if (!troopType) return;
@@ -105,6 +121,11 @@ function buildUnitRules(unit) {
   return { unitRules, resolvedRules };
 }
 
+/**
+ * @param {Record<string, RuleGroup>} grouped
+ * @param {string} title
+ * @returns {string}
+ */
 function renderRulesBlock(grouped, title) {
   const entries = Object.values(grouped);
   if (entries.length === 0) return "";
@@ -191,8 +212,13 @@ function* ruleEntries(army) {
   }
 }
 
-/** Entries grouped by rule and text, listing the units that have each */
+/**
+ * Entries grouped by rule and text, listing the units that have each
+ * @param {Iterable<{ unit: import("../types").Unit, rule: import("../types").SpecialRule, phase: import("../types").RulePhase }>} entries
+ * @returns {Record<string, RuleGroup>}
+ */
 function groupByRule(entries) {
+  /** @type {Record<string, RuleGroup>} */
   const grouped = {};
   for (const { unit, rule, phase } of entries) {
     const key = `${rule.displayName}||${phase.description}`;
@@ -208,7 +234,12 @@ function groupByRule(entries) {
   return grouped;
 }
 
-/** Whether a step would show any special rules (steps with none are skipped) */
+/**
+ * Whether a step would show any special rules (steps with none are skipped)
+ * @param {import("../types").Army} army
+ * @param {string} subPhaseId
+ * @returns {boolean}
+ */
 export function hasSpecialRulesForSubPhase(army, subPhaseId) {
   const ids = subPhaseIdsFor(subPhaseId);
   for (const { phase } of ruleEntries(army))
@@ -216,7 +247,12 @@ export function hasSpecialRulesForSubPhase(army, subPhaseId) {
   return false;
 }
 
-/** Whether your Start of Turn step has special rules this round */
+/**
+ * Whether your Start of Turn step has special rules this round
+ * @param {import("../types").Army} army
+ * @param {number} round
+ * @returns {boolean}
+ */
 export function hasStartOfTurnRules(army, round) {
   for (const { phase } of ruleEntries(army))
     if (
@@ -228,7 +264,12 @@ export function hasStartOfTurnRules(army, round) {
   return false;
 }
 
-/** Special rules for one of your steps */
+/**
+ * Special rules for one of your steps
+ * @param {import("../types").Army} army
+ * @param {{ id: string }} subPhase
+ * @returns {string}
+ */
 export function renderSpecialRulesContext(army, subPhase) {
   const round = getRound();
   const ids = subPhaseIdsFor(subPhase.id).filter(
@@ -243,7 +284,12 @@ export function renderSpecialRulesContext(army, subPhase) {
   return renderRulesBlock(groupByRule(entries), "Special Rules This Step");
 }
 
-/** Special rules for a whole phase of the opponent's turn, step by step */
+/**
+ * Special rules for a whole phase of the opponent's turn, step by step
+ * @param {import("../types").Army} army
+ * @param {{ subPhases: { id: string }[] }} phase
+ * @returns {string}
+ */
 export function renderSpecialRulesForPhase(army, phase) {
   const round = getRound();
   const all = [...ruleEntries(army)].filter(

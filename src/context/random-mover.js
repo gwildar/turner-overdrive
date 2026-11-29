@@ -2,7 +2,10 @@ import { panel } from "./panel.js";
 import { unitLabel } from "../utils/unit-name.js";
 import { randomMovement } from "../helpers.js";
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 export function renderRandomMoverContext(army) {
   const movers = army.units
     .map((u) => ({ unit: u, move: randomMovement(u) }))

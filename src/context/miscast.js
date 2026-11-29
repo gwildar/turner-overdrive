@@ -85,6 +85,10 @@ function activeTable() {
     : { title: "Miscast Table (2D6)", rows: MISCAST_TABLE };
 }
 
+/**
+ * @param {{ roll: string, name: string, effect: string }[]} rows
+ * @returns {string}
+ */
 function miscastTableHtml(rows) {
   return `
     <table class="w-full text-xs mt-2">

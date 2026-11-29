@@ -5,6 +5,9 @@ import { getCasters } from "../army.js";
 import { getSpellSelections } from "../state.js";
 import { renderMiscastTable } from "./miscast.js";
 
+/**
+ * @param {import("../types").Unit} caster
+ */
 export function getKnownSpells(caster) {
   const selections = getSpellSelections();
   const unitSel = selections[caster.id] || {};
@@ -39,7 +42,11 @@ export function getKnownSpells(caster) {
   return spells;
 }
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @param {import("../types").SpellType[]} allowedTypes
+ * @returns {string}
+ */
 export function renderCasterContext(army, allowedTypes) {
   const casters = getCasters(army);
   if (casters.length === 0) return "";

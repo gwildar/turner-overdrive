@@ -58,11 +58,11 @@ describe("Opponent Turn Screen", () => {
     expect(getApp().querySelector("#new-game-btn")).toBeTruthy();
   });
 
-  it("shows OWB view link for OWB armies", () => {
+  it("has no Old World Builder link", () => {
     renderOpponentTurnScreen(army);
-    const link = getApp().querySelector('a[href*="old-world-builder.com"]');
-    expect(link).toBeTruthy();
-    expect(link.href).toContain(army.owbId);
+    expect(
+      getApp().querySelector('a[href*="old-world-builder.com"]'),
+    ).toBeNull();
   });
 
   it("does not show Arch-Lightning Rod during opponent strategy phase", () => {

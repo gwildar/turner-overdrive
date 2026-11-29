@@ -77,6 +77,8 @@ const ITEMS = [
   },
   {
     name: "Cube of Darkness",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 50,
     effect:
@@ -103,6 +105,8 @@ const ITEMS = [
   },
   {
     name: "Becalming Cogitation",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "enchanted-item",
     points: 50,
     effect:
@@ -138,6 +142,8 @@ const ITEMS = [
   },
   {
     name: "Sorcerous Void",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "enchanted-item",
     mr: -3,
     points: 30,

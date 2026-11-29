@@ -134,6 +134,8 @@ export function castingExtrasOf(model, stepId) {
       (i) =>
         i?.type === "arcane-item" &&
         !i.boundSpell &&
+        // dispel items help on your opponent's turn, not your casting
+        !i.opponentOnly &&
         !(i.phases || []).every((p) => p === "passive"),
     )
     .map((i) => ({ name: i.name, text: i.effect }));

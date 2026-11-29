@@ -394,6 +394,8 @@ const ITEMS = [
   },
   {
     name: "Wizard's Familiar",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 35,
     effect: "The bearer gains a +1 modifier to Dispel rolls. 0-1 per Wizard.",

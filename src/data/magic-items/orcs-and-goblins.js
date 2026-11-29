@@ -145,6 +145,8 @@ const ITEMS = [
   },
   {
     name: "Glowy Green Amulet",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "talisman",
     points: 35,
     effect:
@@ -180,6 +182,8 @@ const ITEMS = [
   },
   {
     name: "Glittering Wotnots",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 40,
     effect:
@@ -197,6 +201,8 @@ const ITEMS = [
   },
   {
     name: "Idol of Mork",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 30,
     effect:

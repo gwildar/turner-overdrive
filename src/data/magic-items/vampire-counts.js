@@ -72,6 +72,8 @@ const ITEMS = [
   },
   {
     name: "Skull Staff",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 50,
     effect:

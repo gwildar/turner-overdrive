@@ -340,6 +340,8 @@ const ITEMS = [
   },
   {
     name: "Silver Mirror",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 35,
     effect:
@@ -358,6 +360,8 @@ const ITEMS = [
   },
   {
     name: "Prayer Icon of Quenelles",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 25,
     effect:

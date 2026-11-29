@@ -319,6 +319,8 @@ const ITEMS = [
   },
   {
     name: "Obsidian Lodestone",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "talisman",
     mr: -1,
     points: 20,
@@ -341,6 +343,8 @@ const ITEMS = [
   // ─── Arcane Items ───────────────────────────────────────────────────
   {
     name: "Feedback Scroll",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 60,
     effect:
@@ -350,6 +354,8 @@ const ITEMS = [
   },
   {
     name: "Scroll of Transmogrification",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 50,
     effect:
@@ -385,6 +391,8 @@ const ITEMS = [
   },
   {
     name: "Scroll of Disruption",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 30,
     effect:
@@ -404,6 +412,8 @@ const ITEMS = [
   },
   {
     name: "Dispel Scroll",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 20,
     effect:

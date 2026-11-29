@@ -147,6 +147,8 @@ const ITEMS = [
   },
   {
     name: "Clockwork Compass",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 50,
     effect:
@@ -195,6 +197,8 @@ const ITEMS = [
   // Enchanted Items
   {
     name: "Maw Shard",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "enchanted-item",
     points: 50,
     effect:
@@ -282,6 +286,8 @@ const ITEMS = [
   },
   {
     name: "Dragon's Eye Banner",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "banner",
     points: 30,
     effect:

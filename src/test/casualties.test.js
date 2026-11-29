@@ -191,3 +191,35 @@ describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", 
     expect(text(html)).toMatch(/machine 3\/3 · crew 3\/3 W/);
   });
 });
+
+describe("war machines: what can be hit now", () => {
+  it("combat cards edit only the crew; their Shooting only the machine", async () => {
+    const { renderCasualtyControls } = await import("../context/losses.js");
+    const b = loadArmy("bretonnian-exiles").units.find(
+      (u) => u.name === "Bombard",
+    );
+    const c = casualtiesOf(b);
+    const combat = renderCasualtyControls(b.id, c, { context: "combat" });
+    expect(combat).toContain("One more lost (crew)");
+    expect(combat).not.toContain('aria-label="One more lost"');
+    const shooting = renderCasualtyControls(b.id, c, { context: "shooting" });
+    expect(shooting).toContain('aria-label="One more lost"');
+    expect(shooting).not.toContain("(crew)");
+  });
+});
+
+describe("items against enemy magic", () => {
+  it("the Obsidian Lodestone: your opponent's turn, not your Conjuration", async () => {
+    const { renderMagicItemsContext } = await import("../context/items.js");
+    const { resolveMagicItems } = await import("../parsers/resolve.js");
+    const army = {
+      units: [
+        { name: "Hero", magicItems: resolveMagicItems(["Obsidian Lodestone"]) },
+      ],
+    };
+    expect(renderMagicItemsContext(army, "strategy", "conjuration")).toBe("");
+    expect(renderMagicItemsContext(army, "strategy", null)).toContain(
+      "Obsidian Lodestone",
+    );
+  });
+});

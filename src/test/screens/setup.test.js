@@ -14,6 +14,13 @@ import { version } from "../../../package.json";
 
 describe("Setup Screen", () => {
   describe("without army", () => {
+    it("the title has no version number (it's on the About page)", () => {
+      renderSetupScreen();
+      expect(getApp().querySelector("h1").textContent.trim()).toBe(
+        "Turner Overdrive",
+      );
+    });
+
     it("labels What's New with the current major.minor version", () => {
       renderSetupScreen();
       const majorMinor = version.split(".").slice(0, 2).join(".");

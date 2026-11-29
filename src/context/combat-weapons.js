@@ -463,6 +463,18 @@ function combatResultBadges(card) {
 }
 
 /**
+ * A unit's Leadership to rally: a musician's Steadying Rhythm adds +1 (to
+ * 10). Warband doesn't help: it never applies whilst fleeing.
+ * @param {import("../types").LeadershipRow} r
+ */
+function rallyLeadership(r) {
+  const ld = parseInt(r.ld);
+  const withMusician =
+    r.hasMusician && ld < 10 ? String(Math.min(10, ld + 1)) : null;
+  return `<span class="flex items-center gap-2 shrink-0">${r.hasMusician ? `<span class="text-sm" title="Musician" aria-label="Musician">\u{1F3BA}</span>` : ""}${leadershipPill(r.ld, withMusician, withMusician ? "Leadership to rally (musician's Steadying Rhythm: +1)" : "Leadership")}</span>`;
+}
+
+/**
  * The Leadership pill: base, and with ranks (Warband) when they raise it
  * @param {string} ld
  * @param {string | null} [withRanks]
@@ -685,13 +697,14 @@ export function renderCombatWeaponsContext(army) {
 /**
  * @param {import("../types").Army} army
  * @param {string} [title]
- * @param {{ unitList?: boolean }} [opts] - unitList false: only the
+ * @param {{ unitList?: boolean, rally?: boolean }} [opts] - unitList false: only the
  *   General/BSB ranges (each combat card already shows its Ld)
+ *   rally: a Rally list (a musician adds +1)
  */
 export function renderCombatLeadershipContext(
   army,
   title = "Break Test",
-  { unitList = true } = {},
+  { unitList = true, rally = false } = {},
 ) {
   const { rows, general, generalLd, generalRange, bsb, bsbRange } =
     buildCombatLeadershipData(army);
@@ -717,7 +730,7 @@ export function renderCombatLeadershipContext(
             (r) => `
           <div class="p-2 rounded bg-wh-card flex justify-between items-center">
             <span class="text-wh-text text-sm">${unitLabel(r)}</span>
-            <span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>
+            ${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}
           </div>
         `,
           )

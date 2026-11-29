@@ -644,6 +644,8 @@ export interface LeadershipRow {
   /** A crewed monster's own Ld (used when its crew is gone). */
   ldAlt: string | null;
   ldNum: number;
+  /** Has a musician: +1 Ld to rally (Steadying Rhythm) */
+  hasMusician?: boolean;
   /** Joined characters' names. */
   chars: string[];
 }

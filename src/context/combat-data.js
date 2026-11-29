@@ -650,6 +650,49 @@ export function buildCombatResultEntries(army) {
   ).sort((a, b) => b.total - a.total);
 }
 
+/** A unit's detachments (e.g. the beasts in a Beast Pack), as combat profiles */
+function detachmentProfiles(unit) {
+  return (unit.detachments || []).map((d) => {
+    const dStats = d.stats?.[0];
+    return {
+      name: d.name,
+      strength: d.strength,
+      i: dStats?.I || "?",
+      ws: dStats?.WS || "?",
+      s: dStats?.S || "?",
+      a: dStats?.A || "?",
+      weapons: d.weapons || [],
+    };
+  });
+}
+
+/** The crew a ridden monster carries (e.g. a Cauldron of Blood's crew) */
+function mountCrewProfiles(mount) {
+  return mount.crew.map((c) => ({
+    name: c.name,
+    i: c.i,
+    ws: c.ws,
+    s: c.s,
+    a: c.a,
+    weapons: resolveCrewWeapons(c.equipment || []),
+  }));
+}
+
+/** Banners carried by characters who've joined a unit, with their labels */
+function joinedCharacterBanners(chars) {
+  const banners = chars.flatMap((char) =>
+    (char.magicItems || []).filter(
+      (i) => i.type === "banner" || i.type === "standard",
+    ),
+  );
+  return {
+    names: banners.map((i) => i.name),
+    labels: Object.fromEntries(
+      banners.filter((i) => i.label).map((i) => [i.name, i.label]),
+    ),
+  };
+}
+
 /** @param {import("../types").Army} army */
 export function buildCombatEntries(army) {
   if (army.units.length === 0) return [];
@@ -664,20 +707,8 @@ export function buildCombatEntries(army) {
 
     const assignedChars = joinedTo(u.id);
     const allUnitsForBonuses = [u, ...assignedChars];
-    const charBannerNames = assignedChars.flatMap((char) =>
-      (char.magicItems || [])
-        .filter((i) => i.type === "banner" || i.type === "standard")
-        .map((i) => i.name),
-    );
-    const charBannerLabels = Object.fromEntries(
-      assignedChars.flatMap((char) =>
-        (char.magicItems || [])
-          .filter(
-            (i) => (i.type === "banner" || i.type === "standard") && i.label,
-          )
-          .map((i) => [i.name, i.label]),
-      ),
-    );
+    const { names: charBannerNames, labels: charBannerLabels } =
+      joinedCharacterBanners(assignedChars);
 
     // Shared computation (applies to both stats and no-stats paths)
     const unitMRNum = u.magicResistance ? parseInt(u.magicResistance) : 0;
@@ -708,14 +739,7 @@ export function buildCombatEntries(army) {
       const charTW = mountedTW(charBaseT, charBaseW, charMount);
       const charCrew =
         charIsRiddenMonster && charMount.crew
-          ? charMount.crew.map((c) => ({
-              name: c.name,
-              i: c.i,
-              ws: c.ws,
-              s: c.s,
-              a: c.a,
-              weapons: resolveCrewWeapons(c.equipment || []),
-            }))
+          ? mountCrewProfiles(charMount)
           : [];
       const { itemNames: charItemNames, singleUseItems: charSuItems } =
         buildFilteredItems(char);
@@ -797,18 +821,7 @@ export function buildCombatEntries(army) {
           (u.unitStrength ?? 0) +
           assignedChars.reduce((sum, c) => sum + (c.unitStrength ?? 0), 0),
         crew: [],
-        detachments: (u.detachments || []).map((d) => {
-          const dStats = d.stats?.[0];
-          return {
-            name: d.name,
-            strength: d.strength,
-            i: dStats?.I || "?",
-            ws: dStats?.WS || "?",
-            s: dStats?.S || "?",
-            a: dStats?.A || "?",
-            weapons: d.weapons || [],
-          };
-        }),
+        detachments: detachmentProfiles(u),
       });
       continue;
     }
@@ -1042,16 +1055,7 @@ export function buildCombatEntries(army) {
               : resolveCrewWeapons(c.equipment || []),
         })),
         // Crew from a ridden monster mount (e.g. Death Hag on Cauldron of Blood)
-        ...(isRiddenMonster && mount.crew
-          ? mount.crew.map((c) => ({
-              name: c.name,
-              i: c.i,
-              ws: c.ws,
-              s: c.s,
-              a: c.a,
-              weapons: resolveCrewWeapons(c.equipment || []),
-            }))
-          : []),
+        ...(isRiddenMonster && mount.crew ? mountCrewProfiles(mount) : []),
       ],
       champions: champions.map((champion) => {
         const championWeapons = getChampionWeapons(u);
@@ -1080,18 +1084,7 @@ export function buildCombatEntries(army) {
       unitStrength:
         (u.unitStrength ?? 0) +
         assignedChars.reduce((sum, c) => sum + (c.unitStrength ?? 0), 0),
-      detachments: (u.detachments || []).map((d) => {
-        const dStats = d.stats?.[0];
-        return {
-          name: d.name,
-          strength: d.strength,
-          i: dStats?.I || "?",
-          ws: dStats?.WS || "?",
-          s: dStats?.S || "?",
-          a: dStats?.A || "?",
-          weapons: d.weapons || [],
-        };
-      }),
+      detachments: detachmentProfiles(u),
     });
   }
 

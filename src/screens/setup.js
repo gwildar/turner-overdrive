@@ -393,6 +393,7 @@ function handleFile(file, errorEl) {
       const army = importArmy(json, original);
       currentWarnings = validateArmy(json, army);
       const casters = getCasters(army);
+      /** @type {import("../types").SpellSelections} */
       const selections = {};
       for (const c of casters) {
         selections[c.id] = {};

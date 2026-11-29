@@ -699,3 +699,58 @@ export interface ShootingRow {
   /** The crew member firing it, for a crew weapon. */
   crewName?: string | null;
 }
+
+// ─── Saved in the browser (state.js) ───────────────────────────────────────
+
+/** Who took the first turn; null before the roll-off. */
+export type FirstTurn = "you" | "opponent" | null;
+
+/** "lightweight" hides the movement, shooting and combat helpers. */
+export type DisplayMode = "standard" | "lightweight";
+
+/** Victory points one turn scored for each side. */
+export interface TurnScore {
+  you: number;
+  opponent: number;
+}
+
+/** Scores by round, then by whose turn it was. */
+export type Scores = Record<string, { you: TurnScore; opponent: TurnScore }>;
+
+/** Milliseconds spent per step, by round and whose turn it was. */
+export type Timings = Record<
+  string,
+  { you: Record<string, number>; opponent: Record<string, number> }
+>;
+
+/** Scenario Setup choices. */
+export interface ScenarioOptions {
+  domination: boolean;
+  baggageTrains: boolean;
+  strategicLocations: { enabled: boolean; count: number };
+  specialFeatures: boolean;
+  /** Use the Disastrous Miscast table instead of the Miscast table. */
+  disastrousMiscasts: boolean;
+}
+
+/** Character id → the unit id it has joined (null: on its own). */
+export type CharacterAssignments = Record<string, string | null>;
+
+/**
+ * Spells chosen per caster: unit id → { "loreKey:num:Spell Name": true }.
+ */
+export type SpellSelections = Record<string, Record<string, boolean>>;
+
+/** Composition → chosen Renegade rules version, e.g. { "de-renegade": "v1.5.2.2" }. */
+export type SupplementVersions = Record<string, string>;
+
+/** The blast template tool's last settings. */
+export interface TemplateToolSettings {
+  files: number;
+  ranks: number;
+  /** "25x25": frontage × depth in mm. */
+  base: string;
+  size: 3 | 5;
+  /** Older 75/125 mm templates. */
+  legacy: boolean;
+}

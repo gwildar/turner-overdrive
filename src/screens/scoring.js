@@ -127,7 +127,7 @@ export function bindScoringEvents(army, renderCallback) {
     el.addEventListener("change", () => {
       const r = parseInt(el.dataset.histRound, 10);
       const isOpp = el.dataset.histTurn === "opponent";
-      const player = el.dataset.histPlayer;
+      const player = /** @type {"you" | "opponent"} */ (el.dataset.histPlayer);
       updateScore(r, isOpp, player, parseInt(el.value, 10));
       renderCallback(army);
     });

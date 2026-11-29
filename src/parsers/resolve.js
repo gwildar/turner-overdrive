@@ -18,11 +18,17 @@ function buildRuleIndex(rules) {
 }
 
 /** Item lookup key: lowercase, no accents. */
+/**
+ * An item's lookup key: lower case, no accents, no leading "The" (lists
+ * write "The Axe of Abandon" and "Axe of Abandon" alike)
+ * @param {string} name
+ */
 const itemKey = (name) =>
   name
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/^the\s+/, "");
 
 /**
  * Add items to a name → item map, keeping the first item for each name.
@@ -30,8 +36,10 @@ const itemKey = (name) =>
  */
 function addItems(map, items) {
   for (const item of items) {
-    const key = itemKey(item.name);
-    if (!map[key]) map[key] = item;
+    for (const name of [item.name, ...(item.aliases ?? [])]) {
+      const key = itemKey(name);
+      if (!map[key]) map[key] = item;
+    }
   }
   return map;
 }
@@ -403,12 +411,7 @@ export function findMount(name, ruleset = CORE_RULESET) {
  * Normalize an item name for lookup in MAGIC_ITEM_MAP
  */
 function normaliseItemName(name) {
-  return name
-    .replace(/\s*\(.*$/, "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\*$/, "");
+  return itemKey(name.replace(/\s*\(.*$/, "").replace(/\*$/, ""));
 }
 
 /** @param {Ruleset} ruleset */
@@ -551,7 +554,9 @@ export function resolveMagicShootingWeapons(
   const weapons = [];
   for (const item of magicItems) {
     if (item.type !== "weapon" || !item.phases?.includes("shooting")) continue;
-    const profile = ruleset.rangedWeapons[normaliseItemName(item.name)];
+    const profile =
+      ruleset.rangedWeapons[item.name.toLowerCase()] ??
+      ruleset.rangedWeapons[normaliseItemName(item.name)];
     const range =
       profile?.range ?? item.effect?.match(/Range (\d+)"/)?.[1] ?? null;
     weapons.push({

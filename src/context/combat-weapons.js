@@ -498,13 +498,24 @@ function leadershipPill(ld, withRanks = null, title = "Leadership") {
  * @param {any} ward
  * @param {any} regen
  * @param {import("../types").CombatCard | null} [card] - a unit's card
+ * @param {{ line?: boolean }} [opts] - line: the rule under it
  */
-function statRow(t, w, ld, as_, mr, ward, regen, card = null) {
+function statRow(
+  t,
+  w,
+  ld,
+  as_,
+  mr,
+  ward,
+  regen,
+  card = null,
+  { line = true } = {},
+) {
   const ldTitle = card?.ldWithRanks
     ? "Leadership (Warband: + Rank Bonus; not for Restraint or an Impetuous charge test)"
     : "Leadership";
   const ldPill = ld ? leadershipPill(ld, card?.ldWithRanks, ldTitle) : "";
-  return `<div class="flex items-center gap-2 flex-wrap mt-0.5 pb-1 border-b border-wh-border">
+  return `<div class="flex items-center gap-2 flex-wrap mt-0.5 ${line ? "pb-1 border-b border-wh-border" : ""}">
       <span class="text-wh-text font-mono text-sm">T:${t}</span>
       <span class="text-wh-text font-mono text-sm">W:${w}</span>
       ${as_ ? `<span class="text-blue-400 font-mono text-xs">\u{1F6E1}️AS:${as_}</span>` : ""}
@@ -846,10 +857,10 @@ export function renderDefensiveStatsContext(army) {
             ${(r.chars || [])
               .map(
                 (c) => `
-              <div class="text-sm mt-1 ml-2 border-l border-wh-border pl-2">
+              <div class="text-sm mt-3">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-wh-muted font-semibold">${c.name}${c.mount ? ` (${c.mount})` : ""}</span>
-                  ${statRow(c.t, machineWounds(c.w, c.casualties), c.ld ?? null, c.as, c.mr, c.ward, c.regen)}
+                  ${statRow(c.t, machineWounds(c.w, c.casualties), c.ld ?? null, c.as, c.mr, c.ward, c.regen, null, { line: false })}
                 </div>
                 ${c.casualties && c.id ? renderCasualtyControls(c.id, c.casualties, { character: true, context: "shooting" }) : ""}
               </div>`,

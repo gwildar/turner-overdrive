@@ -604,12 +604,14 @@ export function buildCombatLeadershipData(army) {
       ldAlt,
       ldNum: parseInt(maxLd) || 0,
       chars: assignedChars.map((c) => c.name),
+      hasMusician: Boolean(u.hasMusician),
     });
   }
 
-  const rows = mergeDuplicates(entries, (e) => `${e.name}||${e.ld}`).sort(
-    (a, b) => b.ldNum - a.ldNum,
-  );
+  const rows = mergeDuplicates(
+    entries,
+    (e) => `${e.name}||${e.ld}||${e.hasMusician}`,
+  ).sort((a, b) => b.ldNum - a.ldNum);
 
   const general = army.units.find((u) => u.isGeneral) ?? null;
   const bsb = army.units.find((u) => u.isBSB) ?? null;

@@ -4,7 +4,10 @@ import {
   renderMagicItemsContext,
   renderVirtuesContext,
 } from "../context/items.js";
-import { renderDefensiveStatsContext } from "../context/combat-weapons.js";
+import {
+  renderDefensiveStatsContext,
+  renderCombatLeadershipContext,
+} from "../context/combat-weapons.js";
 import { resolveMagicItems } from "../parsers/resolve.js";
 import { saveCharacterAssignments } from "../state.js";
 import { loadArmy } from "./helpers.js";
@@ -60,5 +63,23 @@ describe("Your opponent's Shooting: Your Units", () => {
     );
     // Yeomen Guard: Ld 6, Warband +3 ranks
     expect(html).toMatch(/Yeomen Guard[^|]*Ld\s*6\s*▸\s*9/);
+  });
+});
+
+describe("Rally Leadership", () => {
+  it("a musician's Steadying Rhythm: +1 to rally, with the musician shown", () => {
+    const html = renderCombatLeadershipContext(
+      loadArmy("bretonnian-exiles"),
+      "Rally Leadership",
+      { rally: true },
+    );
+    // Yeomen Guard: Ld 6, a musician; Warband doesn't apply whilst fleeing
+    expect(text(html)).toMatch(/Yeomen Guard[^|]*Ld\s*6\s*▸\s*7/);
+    expect(html).toContain('title="Musician"');
+  });
+
+  it("the Break Test list is unchanged", () => {
+    const html = renderCombatLeadershipContext(loadArmy("bretonnian-exiles"));
+    expect(html).not.toContain('title="Musician"');
   });
 });

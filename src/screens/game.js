@@ -154,7 +154,10 @@ const PHASE_CASTER_RENDERERS = {
 };
 
 const PHASE_RENDERERS = {
-  rally: [(a) => renderCombatLeadershipContext(a, "Rally Leadership")],
+  rally: [
+    (a) =>
+      renderCombatLeadershipContext(a, "Rally Leadership", { rally: true }),
+  ],
   "declare-charges": [renderChargeContext],
   "compulsory-moves": [renderRandomMoverContext, renderFleeContext],
   "remaining-moves": [renderMovementStatsContext],
@@ -218,7 +221,9 @@ function renderPhaseContext(army, phase, subPhase) {
     subPhase.id === "command" &&
     army.units.some((u) => hasRule(u, "rallying cry"))
   )
-    html += renderCombatLeadershipContext(army, "Rally Leadership");
+    html += renderCombatLeadershipContext(army, "Rally Leadership", {
+      rally: true,
+    });
 
   return html;
 }

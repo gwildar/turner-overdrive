@@ -82,12 +82,11 @@ describe("Game Screen", () => {
     expect(getApp().querySelector("#manage-army-btn")).toBeTruthy();
   });
 
-  it("shows OWB view link for OWB armies", () => {
+  it("has no Old World Builder link", () => {
     renderGameScreen(army);
-    const link = getApp().querySelector('a[href*="old-world-builder.com"]');
-    expect(link).toBeTruthy();
-    expect(link.href).toContain(army.owbId);
-    expect(link.target).toBe("_blank");
+    expect(
+      getApp().querySelector('a[href*="old-world-builder.com"]'),
+    ).toBeNull();
   });
 
   describe("shooting phase", () => {

@@ -28,7 +28,6 @@ export function renderSetupHeader(army, currentPhaseId) {
         </div>
         <div class="flex items-center gap-3">
           <span class="font-mono font-black text-wh-accent">Setup</span>
-          ${army.owbId ? `<a href="https://old-world-builder.com/game-view/${army.owbId}" target="_blank" rel="noopener noreferrer" class="text-xs text-wh-green border border-wh-green/30 px-2 py-1 rounded transition-colors" title="View in Old World Builder">&#128065; OWB</a>` : ""}
           <button id="setup-new-game-btn"
             class="text-xs text-wh-muted hover:text-wh-red border border-wh-border px-2 py-1 rounded transition-colors">
             New Game

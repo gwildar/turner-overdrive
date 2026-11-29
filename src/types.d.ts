@@ -476,8 +476,6 @@ export interface Army {
   composition: string | null;
   /** Community supplement version the army was resolved with, e.g. "v1.5.2.2"; null for none. */
   supplementVersion?: string | null;
-  /** OWB list id, used for the "view in Old World Builder" link. */
-  owbId: string | null;
   units: Unit[];
   /** Sub-phases this army never uses (e.g. Undead skip Rally). */
   skipPhases: SubPhaseId[];

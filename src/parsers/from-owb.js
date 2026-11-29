@@ -642,7 +642,6 @@ export function fromOwb(json) {
     points: json.points || 0,
     composition: composition || null,
     supplementVersion: ruleset.version,
-    owbId: json.id || null,
     units,
     skipPhases: phaseConfig.skipPhases || [],
   };

@@ -12,6 +12,7 @@ import {
   saveCasualties,
   saveDisrupted,
   saveBlunted,
+  saveBlessingLost,
 } from "../state.js";
 import {
   rankRules,
@@ -104,6 +105,19 @@ export function bindFormationControls(army, rerender) {
       rerender(army);
     });
   });
+  /** @type {NodeListOf<HTMLButtonElement>} */ (
+    document.querySelectorAll("[data-blessing-unit]")
+  ).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      // pressed: has the Blessing; clicking marks it lost (or back)
+      saveBlessingLost(
+        btn.dataset.blessingUnit,
+        btn.getAttribute("aria-pressed") === "true",
+      );
+      rerender(army);
+    });
+  });
+
   /** @type {NodeListOf<HTMLButtonElement>} */ (
     document.querySelectorAll("[data-blunted-unit]")
   ).forEach((btn) => {

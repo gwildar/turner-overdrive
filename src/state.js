@@ -23,6 +23,8 @@ const KEYS = {
   formationModes: "tow-formation-modes",
   // Lances blunted this game, and the width they reformed at: { [unitId]: width }
   blunted: "tow-blunted",
+  // Bretonnia: { prayed: boolean, lost: unitId[] } (the Blessings of the Lady)
+  blessing: "tow-blessing",
   activeLores: "tow-active-lores",
   schemaVersion: "tow-schema-version",
   deploymentTime: "tow-deployment-time",
@@ -144,6 +146,7 @@ export function clearArmy() {
   localStorage.removeItem(KEYS.casualties);
   localStorage.removeItem(KEYS.disrupted);
   localStorage.removeItem(KEYS.blunted);
+  localStorage.removeItem(KEYS.blessing);
 }
 
 // Core lore chosen per caster on the spell selection screen: { [unitId]: loreKey }.
@@ -429,6 +432,38 @@ export function resetGame() {
   localStorage.removeItem(KEYS.casualties);
   localStorage.removeItem(KEYS.disrupted);
   localStorage.removeItem(KEYS.blunted);
+  localStorage.removeItem(KEYS.blessing);
+}
+
+// ─── Blessings of the Lady ──────────────────────────────────────────────────
+
+/**
+ * Whether the army knelt and prayed this game, or null if not chosen yet
+ * @returns {boolean | null}
+ */
+export function getPrayed() {
+  return load(KEYS.blessing, null)?.prayed ?? null;
+}
+
+/** @param {boolean} prayed */
+export function savePrayed(prayed) {
+  save(KEYS.blessing, { lost: [], ...load(KEYS.blessing, {}), prayed });
+}
+
+/** @returns {Set<string>} units that have lost the Blessing this game */
+export function getBlessingLost() {
+  return new Set(load(KEYS.blessing, null)?.lost ?? []);
+}
+
+/**
+ * @param {string} unitId
+ * @param {boolean} lost
+ */
+export function saveBlessingLost(unitId, lost) {
+  const ids = getBlessingLost();
+  if (lost) ids.add(unitId);
+  else ids.delete(unitId);
+  save(KEYS.blessing, { ...load(KEYS.blessing, {}), lost: [...ids] });
 }
 
 // ─── Formations, casualties and disruption ──────────────────────────────────

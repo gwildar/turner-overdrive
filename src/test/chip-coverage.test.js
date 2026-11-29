@@ -72,3 +72,23 @@ it("a chip opens its rule in the sheet; ✕ closes it", async () => {
   sheet.querySelector("button[data-close]").click();
   expect(document.getElementById("info-sheet")).toBeNull();
 });
+
+it("a war machine's cannon rules aren't on its combat card (its crew fight)", async () => {
+  const { buildCombatEntries } = await import("../context/combat-data.js");
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnian-exiles");
+  startGame(army);
+  const card = buildCombatEntries(army).find((c) => c.unitName === "Bombard");
+  expect(card.combatRules.join()).not.toMatch(/Multiple Wounds/);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(army);
+  const bombardCard = [...getApp().querySelectorAll("main .bg-wh-card")].find(
+    (el) => el.textContent.includes("Bombard"),
+  );
+  expect(bombardCard.textContent).not.toContain("Multiple Wounds");
+  // but its shooting still has it
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "shoot"));
+  renderGameScreen(army);
+  expect(getApp().textContent).toContain("Multiple Wounds");
+});

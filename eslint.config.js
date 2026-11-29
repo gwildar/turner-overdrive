@@ -15,5 +15,10 @@ export default defineConfig([
     files: ["scripts/**/*.{js,mjs,cjs}"],
     languageOptions: { globals: globals.node },
   },
+  {
+    // Playwright tests run in Node, with page code run in the browser
+    files: ["e2e/**/*.js", "playwright.config.js"],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
   eslintConfigPrettier,
 ]);

@@ -25,7 +25,7 @@ describe("assailment spells on the combat cards", () => {
         cv: "7+",
         range: "Combat",
         template: null,
-        effect: "1 eny unit in combat w/ caster: 2D3 S4 AP-2 hits.",
+        effect: "1 enemy unit in combat with the caster: 2D3 S4 AP-2 hits.",
         bound: { powerLevel: 1, item: "Ring of Fury" },
       },
     ]);
@@ -86,5 +86,14 @@ describe("spell descriptions", () => {
       .flatMap((l) => l.spells.map((s) => s.name))
       .filter((n) => !noText.includes(n) && !spellEffect(n));
     expect(missing).toEqual([]);
+  });
+});
+
+describe("single-use items", () => {
+  it("the Charmed Shield shows its 5+ Ward with the item", async () => {
+    const { renderCombatWeaponsContext } =
+      await import("../context/combat-weapons.js");
+    const html = renderCombatWeaponsContext(loadArmy("bretonnian-exiles"));
+    expect(text(html)).toMatch(/Charmed Shield\s*🔮Ward:5\+\s*\(single use\)/u);
   });
 });

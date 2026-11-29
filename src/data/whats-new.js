@@ -22,4 +22,6 @@ export const WHATS_NEW = [
 export const WHATS_NEW_FIXES = [
   `War Hydra's Fiery Breath: Strength equal to its remaining Wounds (Battle Builder lists had the Salamander's).`,
   `The Spelleater Axe no longer shows as a shooting weapon.`,
+  `Spell descriptions are written out in full words.`,
+  `The Charmed Shield shows its 5+ Ward on the combat card.`,
 ];

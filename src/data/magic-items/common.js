@@ -270,6 +270,8 @@ const ITEMS = [
     effect:
       "Shield. Single use. Gives the bearer a 5+ Ward save against a single wound. After use, becomes an ordinary non-magical shield.",
     phases: ["combat", "shooting"],
+    // shown with the item, not as the bearer's ward: it saves one wound
+    singleUseWard: "5+",
   },
 
   // ─── Talismans ──────────────────────────────────────────────────────

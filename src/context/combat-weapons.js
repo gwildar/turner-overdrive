@@ -420,7 +420,7 @@ function collectCharWeaponRows(ch, apMod = 0) {
  */
 function renderSingleUseItems(items = []) {
   if (items.length === 0) return "";
-  return `<div class="mt-1">${items.map((item) => `<div class="text-xs"><span class="text-wh-accent">\u{1F6E1} ${item.name}</span> <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
+  return `<div class="mt-1">${items.map((item) => `<div class="text-xs"><span class="text-wh-accent">\u{1F6E1} ${item.name}</span>${item.singleUseWard ? ` <span class="text-purple-400 font-mono">\u{1F52E}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
 }
 
 /**

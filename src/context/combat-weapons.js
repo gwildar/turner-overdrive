@@ -659,7 +659,7 @@ function renderBlessing(blessing, unitId) {
  */
 function renderJoinedCharacter(ch, apMod) {
   return `
-    <div class="border-t-2 border-wh-text/40 mt-1.5 pt-1.5">
+    <div class="relative -mt-px border-t-2 border-wh-text/40 pt-1.5">
       <div class="flex justify-between items-center">
         <div class="text-[9px] uppercase tracking-wide text-wh-muted">${ch.name}</div>
         <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>

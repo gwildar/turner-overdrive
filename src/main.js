@@ -14,7 +14,7 @@ import {
 import { showErrorOverlay } from "./error-overlay.js";
 import { PHASES, subPhaseToIndex } from "./phases.js";
 import { router, navigate, redirectLegacyHashRoute } from "./navigate.js";
-import { loadStoredArmy } from "./army.js";
+import { loadStoredArmy, prepareStoredArmy } from "./army.js";
 import { installToolLaunchers } from "./tools/launchers.js";
 
 import { renderSetupScreen } from "./screens/setup.js";
@@ -100,12 +100,16 @@ window.addEventListener("unhandledrejection", (e) => {
   );
 });
 
-try {
-  redirectLegacyHashRoute();
-  router.resolve();
-} catch (err) {
-  showErrorOverlay(err);
-}
+// A stored Battle Builder list is converted with the current catalog
+// before the first screen reads it
+prepareStoredArmy().then(() => {
+  try {
+    redirectLegacyHashRoute();
+    router.resolve();
+  } catch (err) {
+    showErrorOverlay(err);
+  }
+});
 
 installToolLaunchers();
 

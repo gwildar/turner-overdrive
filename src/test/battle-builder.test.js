@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { convertArmyFile, importArmy, parseArmyList } from "../army.js";
@@ -7,7 +7,12 @@ import {
   battleBuilderToOwb,
 } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
-import { getSupplementVersion } from "../state.js";
+import {
+  getSupplementVersion,
+  getArmySource,
+  getArmySourceConverted,
+  saveArmySourceConverted,
+} from "../state.js";
 
 const dir = path.join(
   path.dirname(new URL(import.meta.url).pathname),
@@ -76,14 +81,10 @@ describe("Battle Builder (.bb.json) import", () => {
     );
   });
 
-  it("stores the converted list so a reload doesn't need the catalog", async () => {
-    importArmy(await convertArmyFile(DE));
-    const stored = JSON.parse(
-      Object.values({ ...localStorage })
-        .map(String)
-        .find((v) => v.includes('"source":"battle-builder"')) ?? "null",
-    );
-    expect(stored?.army).toBe("dark-elves");
+  it("stores the uploaded file, and a converted copy", async () => {
+    importArmy(await convertArmyFile(DE), DE);
+    expect(getArmySource()).toEqual(DE);
+    expect(getArmySourceConverted()?.army).toBe("dark-elves");
   });
 
   it("maps units Battle Builder names differently", () => {
@@ -199,5 +200,39 @@ describe("Battle Builder (.bb.json) import", () => {
         catalog,
       ),
     ).toThrow(/tow\/x\/nope/);
+  });
+});
+
+describe("a stored Battle Builder list after an app update", () => {
+  beforeEach(() => vi.resetModules());
+
+  // a fresh copy of army.js, as when the app starts again
+  const freshArmyModule = () => import("../army.js");
+
+  it("is converted again with the current catalog when the app starts", async () => {
+    importArmy(await convertArmyFile(DE), DE);
+    // the copy saved at import is out of date (as after a catalog fix)
+    const stale = await convertArmyFile(DE);
+    stale.special[0].points = 999;
+    saveArmySourceConverted(stale);
+
+    const army = await freshArmyModule();
+    await army.prepareStoredArmy();
+    expect(total(army.loadStoredArmy())).toBe(2400);
+  });
+
+  it("uses the copy converted at import if the catalog can't load", async () => {
+    importArmy(await convertArmyFile(DE), DE);
+    // tell that copy apart: one War Hydra at 999 instead of 165
+    const atImport = await convertArmyFile(DE);
+    atImport.special[0].points = 999;
+    saveArmySourceConverted(atImport);
+    vi.doMock("../data/battle-builder-catalog.json", () => {
+      throw new Error("offline");
+    });
+    const army = await freshArmyModule();
+    await army.prepareStoredArmy();
+    expect(total(army.loadStoredArmy())).toBe(2400 - 165 + 999);
+    vi.doUnmock("../data/battle-builder-catalog.json");
   });
 });

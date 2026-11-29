@@ -1,3 +1,4 @@
+import { WHATS_NEW, WHATS_NEW_FIXES } from "../../data/whats-new.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   renderSetupScreen,
@@ -19,11 +20,11 @@ describe("Setup Screen", () => {
       expect(getApp().textContent).toContain(`What's New — v${majorMinor}`);
     });
 
-    it("tells users in What's New that New Recruit import has been removed", () => {
+    it("shows this release's notes from data/whats-new.js", () => {
       renderSetupScreen();
-      const summary = getApp().querySelector("details");
-      expect(summary.textContent).toContain("New Recruit");
-      expect(summary.textContent).toContain("no longer supported");
+      const notes = getApp().querySelector("details").textContent;
+      for (const { title } of WHATS_NEW) expect(notes).toContain(title);
+      if (WHATS_NEW_FIXES.length) expect(notes).toContain("Fixes");
     });
 
     it("links to report an issue, without the testers call-out", () => {

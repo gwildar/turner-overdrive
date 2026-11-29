@@ -7,6 +7,8 @@ import {
   getArmy,
   getArmySource,
   saveArmySource,
+  getArmySourceConverted,
+  saveArmySourceConverted,
   clearArmy,
   applyActiveLores,
   saveSupplementVersion,
@@ -48,7 +50,7 @@ export function parseArmyList(json) {
 /**
  * An uploaded army file in the shape parseArmyList reads: Old World Builder
  * exports as they are; Battle Builder (.bb.json) exports converted with its
- * catalog, which is loaded only here. The converted list is what's stored.
+ * catalog (loaded only for those).
  */
 export async function convertArmyFile(json) {
   if (!isBattleBuilderList(json)) return json;
@@ -58,10 +60,43 @@ export async function convertArmyFile(json) {
 }
 
 /**
+ * A stored Battle Builder list, converted with the current catalog when the
+ * app started (prepareStoredArmy) or at import, so catalog fixes reach
+ * lists imported before them.
+ */
+let convertedBattleBuilderList = null;
+
+/**
+ * Before the first screen: convert a stored Battle Builder list with the
+ * current catalog. If the catalog can't be loaded (offline, not cached),
+ * the copy converted at import is used instead.
+ */
+export async function prepareStoredArmy() {
+  const source = getArmySource();
+  if (!isBattleBuilderList(source)) return;
+  try {
+    convertedBattleBuilderList = await convertArmyFile(source);
+    saveArmySourceConverted(convertedBattleBuilderList);
+  } catch (err) {
+    console.warn("Battle Builder list kept as converted at import:", err);
+  }
+}
+
+/** The stored list in the shape parseArmyList reads */
+function storedListToParse(source) {
+  if (!isBattleBuilderList(source)) return source;
+  return convertedBattleBuilderList ?? getArmySourceConverted();
+}
+
+/**
  * Parse a newly imported army file and store the file itself. Clears any
  * previous army along with its spell, lore and character choices.
+ * @param {any} json - the list as parseArmyList reads it
+ * @param {any} [original] - the file as uploaded, when it was converted
+ *   (a Battle Builder list): that's what's stored, so it can be converted
+ *   again as the catalog improves
  */
-export function importArmy(json) {
+export function importArmy(json, original = json) {
   // A Battle Builder list names its Renegade rules version: use it, when
   // the app has that version, before parsing
   const versions = SUPPLEMENT_VERSIONS[json?.armyComposition] ?? [];
@@ -69,7 +104,11 @@ export function importArmy(json) {
     saveSupplementVersion(json.armyComposition, json.supplementVersion);
   const army = parseArmyList(json);
   clearArmy();
-  saveArmySource(json);
+  saveArmySource(original);
+  if (original !== json) {
+    saveArmySourceConverted(json);
+    convertedBattleBuilderList = json;
+  }
   return army;
 }
 
@@ -85,8 +124,10 @@ export function importArmy(json) {
 export function loadStoredArmy() {
   const source = getArmySource();
   if (!source) return getArmy();
+  const list = storedListToParse(source);
+  if (!list) return null; // a Battle Builder list not converted yet
   try {
-    return applyActiveLores(parseArmyList(source));
+    return applyActiveLores(parseArmyList(list));
   } catch (err) {
     console.warn("Stored army could not be parsed and was cleared:", err);
     clearArmy();

@@ -693,6 +693,149 @@ function joinedCharacterBanners(chars) {
   };
 }
 
+/**
+ * The mount's combat profile, from wherever this unit keeps it: a ridden
+ * monster or howdah mount (the mount data), a chariot-like crewed unit
+ * whose first line is the beast or vehicle, or a mount line embedded in
+ * the unit's profiles (Knights Errant's warhorses). All null if none.
+ */
+function mountProfile(
+  stats,
+  mount,
+  isRiddenMonster,
+  embedded,
+  hasEmbeddedMount,
+) {
+  if (isRiddenMonster || mount?.a) {
+    // ridden monsters, and mounts that don't change T/W (e.g. howdahs)
+    return {
+      i: mount.i,
+      ws: mount.ws,
+      a: mount.a,
+      s: mount.s,
+      name: mount.name,
+      stomp: mount.stomp,
+      armourBane: mount.armourBane || null,
+    };
+  }
+  if (
+    stats.crewed &&
+    stats.A &&
+    stats.A !== "-" &&
+    !stats.weapons &&
+    !stats.equipment
+  ) {
+    // crewed unit without its own weapons: stats[0] is the mount/vehicle itself
+    const crewedMount = findMount(
+      stats.Name.replace(/\s*\(x?\d+\)$/i, "").trim(),
+    );
+    return {
+      i: parseInt(stats.I) || null,
+      ws: parseInt(stats.WS) || null,
+      a: parseInt(stats.A) || stats.A,
+      s: parseInt(stats.S) || stats.S,
+      name: stats.Name,
+      stomp: crewedMount?.stomp || null,
+      armourBane: crewedMount?.armourBane || null,
+    };
+  }
+  if (hasEmbeddedMount) {
+    const es = embedded.statLine;
+    return {
+      i: parseInt(es.I) || null,
+      ws: parseInt(es.WS) || null,
+      a: parseInt(es.A) || es.A,
+      s: parseInt(es.S) || es.S,
+      name: es.Name,
+      stomp: embedded.mountData?.stomp || null,
+      armourBane: embedded.mountData?.armourBane || null,
+    };
+  }
+  return {
+    i: null,
+    ws: null,
+    a: null,
+    s: null,
+    name: null,
+    stomp: null,
+    armourBane: null,
+  };
+}
+
+/** Weapons from a list of weapon keys, skipping unknown ones */
+const weaponsFromKeys = (keys) =>
+  keys.map((wKey) => getWeapon(COMBAT_WEAPONS, wKey)).filter(Boolean);
+
+/**
+ * Everyone fighting alongside the unit's own models: the beast of a crewed
+ * unit (when it has its own weapons), crew profiles (chariot crew, war
+ * machine crew), and the crew of a ridden monster (Cauldron of Blood).
+ */
+function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
+  const beastFights =
+    stats.crewed &&
+    (stats.weapons || stats.equipment) &&
+    stats.A &&
+    stats.A !== "-";
+  return [
+    ...(beastFights
+      ? [
+          {
+            name: stats.Name,
+            i: stats.I,
+            ws: stats.WS,
+            s: stats.S,
+            a: stats.A,
+            weapons: stats.weapons
+              ? weaponsFromKeys(stats.weapons)
+              : resolveCrewWeapons(stats.equipment || []),
+          },
+        ]
+      : []),
+    ...crew.map((c) => ({
+      name: c.Name,
+      i: c.I,
+      ws: c.WS,
+      s: c.S,
+      a: c.A,
+      weapons:
+        c.weapons?.length > 0
+          ? weaponsFromKeys(c.weapons)
+          : resolveCrewWeapons(c.equipment || []),
+    })),
+    ...(isRiddenMonster && mount.crew ? mountCrewProfiles(mount) : []),
+  ];
+}
+
+/** Magic weapon markers for a champion's own weapons */
+const MAGIC_TAGS = {
+  inline: '<span class="text-wh-phase-combat font-mono ml-1">\u2728</span>',
+  sub: '<div class="text-xs mt-0.5"><span class="text-violet-400">Magical Attacks</span></div>',
+};
+
+/**
+ * Champions (Lordling, Herald…): their own stats where they differ from
+ * the rank and file, and their own weapons if they have any.
+ */
+function championProfiles(unit, champions, rankAndFile) {
+  return champions.map((champion) => {
+    const ownWeapons = getChampionWeapons(unit);
+    return {
+      name: champion.Name,
+      i: champion.I || rankAndFile.i,
+      ws: champion.WS || rankAndFile.ws,
+      s: champion.S || rankAndFile.s,
+      a: champion.A || "?",
+      weapons: ownWeapons || rankAndFile.weapons,
+      tags: ownWeapons
+        ? ownWeapons.some((w) => isWeaponMagical(w))
+          ? MAGIC_TAGS
+          : { inline: "", sub: "" }
+        : null,
+    };
+  });
+}
+
 /** @param {import("../types").Army} army */
 export function buildCombatEntries(army) {
   if (army.units.length === 0) return [];
@@ -917,58 +1060,15 @@ export function buildCombatEntries(army) {
     const riderWS = stats.WS || "?";
     const riderS = stats.S || "?";
 
-    let mountI = null,
-      mountWS = null,
-      mountA = null,
-      mountS = null,
-      mountName = null,
-      mountStomp = null,
-      mountArmourBane = null;
-
-    if (isRiddenMonster) {
-      mountI = mount.i;
-      mountWS = mount.ws;
-      mountA = mount.a;
-      mountS = mount.s;
-      mountName = mount.name;
-      mountStomp = mount.stomp;
-      mountArmourBane = mount.armourBane || null;
-    } else if (mount && mount.a) {
-      // Mount exists but doesn't grant T/W (e.g. howdah mounts like Ancient Stegadon)
-      mountI = mount.i;
-      mountWS = mount.ws;
-      mountA = mount.a;
-      mountS = mount.s;
-      mountName = mount.name;
-      mountStomp = mount.stomp;
-      mountArmourBane = mount.armourBane || null;
-    } else if (
-      stats.crewed &&
-      stats.A &&
-      stats.A !== "-" &&
-      !stats.weapons &&
-      !stats.equipment
-    ) {
-      // Crewed unit without explicit weapons: stats[0] is the mount/vehicle itself
-      mountI = parseInt(stats.I) || null;
-      mountWS = parseInt(stats.WS) || null;
-      mountA = parseInt(stats.A) || stats.A;
-      mountS = parseInt(stats.S) || stats.S;
-      mountName = stats.Name;
-      const cleanName = stats.Name.replace(/\s*\(x?\d+\)$/i, "").trim();
-      const crewedMount = findMount(cleanName);
-      mountStomp = crewedMount?.stomp || null;
-      mountArmourBane = crewedMount?.armourBane || null;
-    } else if (hasEmbeddedMount) {
-      const es = embedded.statLine;
-      mountI = parseInt(es.I) || null;
-      mountWS = parseInt(es.WS) || null;
-      mountA = parseInt(es.A) || es.A;
-      mountS = parseInt(es.S) || es.S;
-      mountName = es.Name;
-      mountStomp = embedded.mountData?.stomp || null;
-      mountArmourBane = embedded.mountData?.armourBane || null;
-    }
+    const {
+      i: mountI,
+      ws: mountWS,
+      a: mountA,
+      s: mountS,
+      name: mountName,
+      stomp: mountStomp,
+      armourBane: mountArmourBane,
+    } = mountProfile(stats, mount, isRiddenMonster, embedded, hasEmbeddedMount);
 
     const {
       itemNames: filteredItemNames,
@@ -1021,61 +1121,12 @@ export function buildCombatEntries(army) {
       bannerLabels: { ...filteredBannerLabels, ...charBannerLabels },
       riderTags: buildRiderTags(u),
       combatRules: extractCombatRules(u),
-      crew: [
-        ...(stats.crewed &&
-        (stats.weapons || stats.equipment) &&
-        stats.A &&
-        stats.A !== "-"
-          ? [
-              {
-                name: stats.Name,
-                i: stats.I,
-                ws: stats.WS,
-                s: stats.S,
-                a: stats.A,
-                weapons: stats.weapons
-                  ? stats.weapons
-                      .map((wKey) => getWeapon(COMBAT_WEAPONS, wKey))
-                      .filter(Boolean)
-                  : resolveCrewWeapons(stats.equipment || []),
-              },
-            ]
-          : []),
-        ...crew.map((c) => ({
-          name: c.Name,
-          i: c.I,
-          ws: c.WS,
-          s: c.S,
-          a: c.A,
-          weapons:
-            c.weapons?.length > 0
-              ? c.weapons
-                  .map((wKey) => getWeapon(COMBAT_WEAPONS, wKey))
-                  .filter(Boolean)
-              : resolveCrewWeapons(c.equipment || []),
-        })),
-        // Crew from a ridden monster mount (e.g. Death Hag on Cauldron of Blood)
-        ...(isRiddenMonster && mount.crew ? mountCrewProfiles(mount) : []),
-      ],
-      champions: champions.map((champion) => {
-        const championWeapons = getChampionWeapons(u);
-        return {
-          name: champion.Name,
-          i: champion.I || riderI,
-          ws: champion.WS || riderWS,
-          s: champion.S || riderS,
-          a: champion.A || "?",
-          weapons: championWeapons || riderWeapons,
-          tags: championWeapons
-            ? championWeapons.some((w) => isWeaponMagical(w))
-              ? {
-                  inline:
-                    '<span class="text-wh-phase-combat font-mono ml-1">\u2728</span>',
-                  sub: '<div class="text-xs mt-0.5"><span class="text-violet-400">Magical Attacks</span></div>',
-                }
-              : { inline: "", sub: "" }
-            : null,
-        };
+      crew: unitCrewProfiles(stats, crew, mount, isRiddenMonster),
+      champions: championProfiles(u, champions, {
+        i: riderI,
+        ws: riderWS,
+        s: riderS,
+        weapons: riderWeapons,
       }),
       riderName: champions.length > 0 ? stats.Name : null,
       apMod,

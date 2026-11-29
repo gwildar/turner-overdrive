@@ -216,3 +216,10 @@ body {
     animation: none;
   }
 }
+
+/* Combat cards: a unit's weapons table right above a joined character's
+   section (which has its own, stronger line) drops its last row's line */
+table:has(+ .joined-section) tbody:last-child tr:last-child,
+table:has(+ div:empty + .joined-section) tbody:last-child tr:last-child {
+  border-bottom-width: 0;
+}

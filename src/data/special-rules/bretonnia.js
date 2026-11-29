@@ -65,7 +65,7 @@ const RULES = [
     description:
       "Immune to Psychology, Magical Attacks, Stubborn. Cannot refuse challenges.",
     phases: ["choose-fight"],
-    ward: "6+ (5+ > S5)",
+    ward: "6+ (5+ vs S5+)",
   },
   {
     id: "the questing vow",

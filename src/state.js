@@ -23,7 +23,8 @@ const KEYS = {
   formationModes: "tow-formation-modes",
   // Lances blunted this game, and the width they reformed at: { [unitId]: width }
   blunted: "tow-blunted",
-  // Bretonnia: { prayed: boolean, lost: unitId[] } (the Blessings of the Lady)
+  // Bretonnia: { prayed: boolean, lost: unitId[], gained: unitId[] } (the
+  // Blessings of the Lady; gained: Exiles' Reclaimed Glory)
   blessing: "tow-blessing",
   activeLores: "tow-active-lores",
   schemaVersion: "tow-schema-version",
@@ -448,6 +449,18 @@ export function getPrayed() {
 /** @param {boolean} prayed */
 export function savePrayed(prayed) {
   save(KEYS.blessing, { lost: [], ...load(KEYS.blessing, {}), prayed });
+}
+
+/** @returns {Set<string>} Exiles units that have gained the Blessing (Reclaimed Glory) */
+export function getBlessingGained() {
+  return new Set(load(KEYS.blessing, null)?.gained ?? []);
+}
+
+/** @param {string} unitId */
+export function saveBlessingGained(unitId) {
+  const ids = getBlessingGained();
+  ids.add(unitId);
+  save(KEYS.blessing, { ...load(KEYS.blessing, {}), gained: [...ids] });
 }
 
 /** @returns {Set<string>} units that have lost the Blessing this game */

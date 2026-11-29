@@ -5,19 +5,36 @@
  * Ward save (5+ against Strength 5+). A unit loses it if it flees, a
  * character if it refuses a challenge. Grail Vow models always have it,
  * without praying (their vow carries the ward).
+ *
+ * Bretonnian Exiles can't pray (Reclaimed Glory, Arcane Journal p. 31): a
+ * unit gains the Blessing during the game by overrunning, or contacting a
+ * fleeing enemy in a charge or pursuit, or (a character and its unit) by
+ * killing an enemy character in a challenge. Once lost, it can't be
+ * regained that way.
  */
 import { hasRule, isRule } from "../helpers.js";
 import { computeWard } from "../parsers/resolve.js";
-import { getPrayed, getBlessingLost } from "../state.js";
+import { getPrayed, getBlessingLost, getBlessingGained } from "../state.js";
 
-export const BLESSING_WARD = "6+ (5+ > S5)";
+export const BLESSING_WARD = "6+ (5+ vs S5+)";
 
 /**
  * Whether the army can pray: it has models with Blessings of the Lady
  * @param {import("../types").Army} army
  */
 export function canPray(army) {
-  return army.units.some((u) => hasRule(u, "blessings of the lady"));
+  return (
+    !isExiles(army) &&
+    army.units.some((u) => hasRule(u, "blessings of the lady"))
+  );
+}
+
+/**
+ * Bretonnian Exiles: no praying; the Blessing is earned (Reclaimed Glory)
+ * @param {import("../types").Army} army
+ */
+export function isExiles(army) {
+  return army.composition === "bretonnian-exiles";
 }
 
 /**
@@ -26,7 +43,19 @@ export function canPray(army) {
  * @param {import("../types").Army} army
  */
 export function hasPrayed(army) {
-  return getPrayed() ?? army.composition !== "bretonnian-exiles";
+  if (isExiles(army)) return false;
+  return getPrayed() ?? true;
+}
+
+/**
+ * Whether a unit has the Blessing now: prayed for (or, Exiles, earned)
+ * and not lost
+ * @param {import("../types").Army} army
+ * @param {import("../types").Unit} unit
+ */
+export function isBlessed(army, unit) {
+  if (getBlessingLost().has(unit.id)) return false;
+  return isExiles(army) ? getBlessingGained().has(unit.id) : hasPrayed(army);
 }
 
 /**
@@ -49,7 +78,7 @@ export function prayedForBlessing(unit) {
 export function wardWithBlessing(army, unit) {
   const own = unit.ward ?? null;
   if (!prayedForBlessing(unit)) return own;
-  if (!hasPrayed(army) || getBlessingLost().has(unit.id))
+  if (!isBlessed(army, unit))
     // without the Blessing, Warriors of Faith (Questing Host) gives nothing
     return hasRule(unit, "warriors of faith")
       ? computeWard(

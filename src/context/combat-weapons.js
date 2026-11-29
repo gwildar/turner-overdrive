@@ -634,20 +634,36 @@ function renderSpells(spells = [], extras = []) {
 }
 
 /**
- * Bretonnia: whether the unit still has the Blessing of the Lady, as a
- * toggle (a unit that flees, or a character that refuses a challenge,
- * loses it)
- * @param {{ has: boolean } | null | undefined} blessing
+ * Bretonnia: the unit's Blessing of the Lady, as a toggle. Having it:
+ * tap when it's lost (it fled, or a character refused a challenge). Lost:
+ * tap to undo. Exiles, not yet earned: tap when it's earned (Reclaimed
+ * Glory: an overrun, catching a fleeing enemy, or a challenge won).
+ * @param {import("../types").BlessingState | null | undefined} blessing
  * @param {string} [unitId]
  */
 function renderBlessing(blessing, unitId) {
   if (!blessing || !unitId) return "";
+  const action = blessing.has ? "lose" : blessing.lost ? "restore" : "gain";
+  const title = {
+    lose: "Tap when lost: the unit flees, or a character refuses a challenge",
+    restore: "Lost. Tap to undo",
+    gain: "Reclaimed Glory: tap when earned (an overrun, contact with a fleeing enemy in a charge or pursuit, or a character killing an enemy character in a challenge)",
+  }[action];
+  const look = blessing.has
+    ? "border-purple-400/60 text-purple-300 bg-purple-400/10"
+    : blessing.lost
+      ? "border-wh-border text-wh-muted line-through"
+      : "border-dashed border-wh-border text-wh-muted";
+  const note = blessing.lost
+    ? "lost"
+    : !blessing.has
+      ? "not yet earned (Reclaimed Glory)"
+      : "";
   return `
     <div class="flex items-center gap-2 mt-1 text-xs text-wh-muted">
-      <button type="button" data-blessing-unit="${unitId}" aria-pressed="${blessing.has}"
-        class="px-2 h-6 rounded border text-[11px] ${blessing.has ? "border-purple-400/60 text-purple-300 bg-purple-400/10" : "border-wh-border text-wh-muted line-through"}"
-        title="Lost if the unit flees or a character refuses a challenge">\u271D Blessing of the Lady</button>
-      ${blessing.has ? "" : `<span class="text-[10px]">lost</span>`}
+      <button type="button" data-blessing-unit="${unitId}" data-blessing-action="${action}" aria-pressed="${blessing.has}"
+        class="px-2 h-6 rounded border text-[11px] ${look}" title="${title}">\u271D Blessing of the Lady</button>
+      ${note ? `<span class="text-[10px]">${note}</span>` : ""}
     </div>`;
 }
 

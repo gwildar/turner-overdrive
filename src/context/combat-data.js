@@ -5,7 +5,13 @@ import { COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { findMount, isBigMount, mountedTW } from "../parsers/resolve.js";
 import { formationOf } from "./formation.js";
 import { combatSpellsOf, castingExtrasOf } from "./combat-spells.js";
-import { wardWithBlessing, prayedForBlessing, hasPrayed } from "./blessing.js";
+import {
+  hasPrayed,
+  isBlessed,
+  isExiles,
+  prayedForBlessing,
+  wardWithBlessing,
+} from "./blessing.js";
 import { getBlessingLost } from "../state.js";
 
 export const HAND_WEAPON = { name: "Hand Weapon", s: "S", ap: "—", rules: [] };
@@ -650,11 +656,17 @@ export function buildCombatLeadershipData(army) {
  * Bretonnian)
  * @param {import("../types").Army} army
  * @param {import("../types").Unit} unit
- * @returns {{ has: boolean } | null}
+ * @returns {import("../types").BlessingState | null}
  */
 function blessingOf(army, unit) {
-  if (!prayedForBlessing(unit) || !hasPrayed(army)) return null;
-  return { has: !getBlessingLost().has(unit.id) };
+  if (!prayedForBlessing(unit)) return null;
+  // Exiles earn it during the game (Reclaimed Glory); others pray for it
+  if (!isExiles(army) && !hasPrayed(army)) return null;
+  return {
+    has: isBlessed(army, unit),
+    lost: getBlessingLost().has(unit.id),
+    earned: isExiles(army),
+  };
 }
 
 /**

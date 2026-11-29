@@ -591,8 +591,8 @@ export interface JoinedCharacterProfile {
   /** Its casting rules and arcane items, listed with its spells */
   castingExtras?: { name: string; text: string }[];
   id?: string;
-  /** Still has the Blessing of the Lady from praying (toggle) */
-  blessing?: { has: boolean } | null;
+  /** The Blessing of the Lady's toggle (earned: Exiles) */
+  blessing?: BlessingState | null;
 }
 
 /** One unit's card on the Combat Units panel (buildCombatEntries). */
@@ -621,8 +621,8 @@ export interface CombatCard {
   ldWithRanks?: string | null;
   /** Ranks and Rank Bonus, for units that can claim one */
   formation?: Formation | null;
-  /** Bretonnia: still has the Blessing of the Lady from praying (toggle) */
-  blessing?: { has: boolean } | null;
+  /** Bretonnia: the Blessing of the Lady's toggle (earned: Exiles) */
+  blessing?: BlessingState | null;
   /** Assailment spells the unit (or a lone character) can cast */
   spells?: CombatSpell[];
   /** Its casting rules and arcane items, listed with its spells */
@@ -721,6 +721,16 @@ export interface CombatSpell {
     item: string;
     note: string | null;
   } | null;
+}
+
+/** A unit's Blessing of the Lady (src/context/blessing.js). */
+export interface BlessingState {
+  /** Has it now */
+  has: boolean;
+  /** Lost it this game (fled, refused a challenge) */
+  lost: boolean;
+  /** Exiles: earned during the game, not prayed for (Reclaimed Glory) */
+  earned: boolean;
 }
 
 /** A unit's formation and Rank Bonus (src/context/formation.js). */

@@ -13,6 +13,7 @@ import {
   saveDisrupted,
   saveBlunted,
   saveBlessingLost,
+  saveBlessingGained,
 } from "../state.js";
 import {
   rankRules,
@@ -109,11 +110,10 @@ export function bindFormationControls(army, rerender) {
     document.querySelectorAll("[data-blessing-unit]")
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
-      // pressed: has the Blessing; clicking marks it lost (or back)
-      saveBlessingLost(
-        btn.dataset.blessingUnit,
-        btn.getAttribute("aria-pressed") === "true",
-      );
+      const id = btn.dataset.blessingUnit;
+      const action = btn.dataset.blessingAction;
+      if (action === "gain") saveBlessingGained(id);
+      else saveBlessingLost(id, action === "lose");
       rerender(army);
     });
   });

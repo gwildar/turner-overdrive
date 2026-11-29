@@ -846,6 +846,8 @@ export interface DefensiveStats {
 /** A unit's row on the "Your Units" panel. */
 export interface DefensiveRow extends DefensiveStats {
   id?: string;
+  /** Losses this game (recorded here in the opponent's Shooting phase) */
+  casualties?: Casualties;
   /** Leadership with Warband's Rank Bonus, when ranks raise it */
   ldWithRanks?: string | null;
   /** Can claim a Rank Bonus (tracks its own casualties) */
@@ -856,7 +858,11 @@ export interface DefensiveRow extends DefensiveStats {
   merged?: boolean;
   ldNum: number;
   /** Joined characters, with their own defences. */
-  chars: (DefensiveStats & { name: string })[];
+  chars: (DefensiveStats & {
+    name: string;
+    id?: string;
+    casualties?: Casualties;
+  })[];
 }
 
 /** One weapon (or a weaponless "other" row) on the Shooting Units panel. */

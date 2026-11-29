@@ -74,7 +74,7 @@ export function renderCasualtyControls(
   // only the crew can be hit in combat, only the machine when shot at:
   // the other is shown, not edited
   const fixed = (label, left, max) =>
-    `<span class="font-mono">${label} ${left}/${max}</span>`;
+    `<span class="inline-flex items-center gap-1">${label} <span class="font-mono text-wh-text">${left}/${max}</span></span>`;
   const steppers = c.crew
     ? (context === "combat"
         ? fixed("Machine", c.max - c.lost, c.max)

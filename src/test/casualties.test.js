@@ -223,3 +223,13 @@ describe("items against enemy magic", () => {
     );
   });
 });
+
+describe("opponent's Shooting: Your Units records losses", () => {
+  it("each unit's defences with its loss controls (a war machine: the machine)", async () => {
+    const { renderDefensiveStatsContext } =
+      await import("../context/combat-weapons.js");
+    const html = renderDefensiveStatsContext(loadArmy("bretonnian-exiles"));
+    expect(html).toContain("data-casualty-row");
+    expect(text(html)).toMatch(/Bombard.*Machine − 0 \+ Crew 3\/3/);
+  });
+});

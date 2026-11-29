@@ -1,3 +1,4 @@
+import { resumeGamePath } from "../resume.js";
 import { version } from "../../package.json";
 import {
   importArmy,
@@ -11,9 +12,6 @@ import {
   saveSpellSelections,
   resetGame,
   getFirstTurn,
-  getIsOpponentTurn,
-  getRound,
-  getPhaseIndex,
   getDisplayMode,
   saveDisplayMode,
   getSupplementVersion,
@@ -23,13 +21,11 @@ import {
   supplementVersions,
   findSupplementVersion,
 } from "../data/supplements/index.js";
-import { getAllSubPhases, PHASES } from "../phases.js";
+
 import { formatSlug } from "../helpers.js";
 import { navigate } from "../navigate.js";
 import { validateArmy } from "../army-validation.js";
 import { getApp, renderScreen } from "./_app.js";
-
-const allSubPhases = getAllSubPhases();
 
 let currentWarnings = [];
 
@@ -447,11 +443,8 @@ function bindArmyActions() {
       const army = loadStoredArmy();
       const casters = getCasters(army);
       navigate(casters.length > 0 ? "/spell-selection" : "/unit-assignment");
-    } else if (getIsOpponentTurn()) {
-      navigate(`/opponent/${getRound()}/${PHASES[getPhaseIndex()].id}`);
     } else {
-      const { phase, subPhase } = allSubPhases[getPhaseIndex()];
-      navigate(`/game/${getRound()}/${phase.id}/${subPhase.id}`);
+      navigate(resumeGamePath());
     }
   });
 

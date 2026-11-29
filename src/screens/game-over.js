@@ -1,8 +1,7 @@
+import { resumeGamePath } from "../resume.js";
 import {
   getScores,
   getRound,
-  getPhaseIndex,
-  getIsOpponentTurn,
   getFirstTurn,
   getTimings,
   getDeploymentTime,
@@ -10,12 +9,10 @@ import {
   saveFirstTurn,
   getScenarioOptions,
 } from "../state.js";
-import { getAllSubPhases, PHASES } from "../phases.js";
+
 import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
 import { renderScoreTable } from "./scoring-table.js";
-
-const allSubPhases = getAllSubPhases();
 
 export function renderGameOverScreen(army) {
   renderScreen(() => {
@@ -177,16 +174,7 @@ export function renderGameOverScreen(army) {
 }
 
 function bindGameOverActions() {
-  const goBack = () => {
-    const round = getRound();
-    const phaseIdx = getPhaseIndex();
-    if (getIsOpponentTurn()) {
-      navigate(`/opponent/${round}/${PHASES[phaseIdx].id}`);
-    } else {
-      const { phase, subPhase } = allSubPhases[phaseIdx];
-      navigate(`/game/${round}/${phase.id}/${subPhase.id}`);
-    }
-  };
+  const goBack = () => navigate(resumeGamePath());
 
   document.getElementById("back-btn")?.addEventListener("click", goBack);
   document.getElementById("back-btn-footer")?.addEventListener("click", goBack);

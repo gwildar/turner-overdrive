@@ -14,10 +14,12 @@
     "prettier": "prettier --write .",
     "crawl:rules": "node scripts/crawl-tow-rules.mjs",
     "compare:rules": "node scripts/compare-tow-data.mjs",
-    "build:bb-catalog": "node scripts/build-battle-builder-catalog.mjs"
+    "build:bb-catalog": "node scripts/build-battle-builder-catalog.mjs",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.2.2",
     "@types/node": "^22.20.7",
     "eslint": "^10.2.0",

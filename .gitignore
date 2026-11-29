@@ -27,3 +27,5 @@ dist-ssr
 .worktrees
 
 .superpowers
+test-results
+playwright-report

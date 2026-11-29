@@ -935,7 +935,7 @@ function cardBasics(unit, joined) {
   const items = buildFilteredItems(unit);
   const joinedBanners = joinedCharacterBanners(joined);
   return {
-    grantedRules, // used by the card builders, not shown
+    grantedRules, // rules items give the whole unit (Poisoned Attacks)
     card: {
       unitName: unit.name,
       customName: unit.customName,
@@ -994,7 +994,7 @@ function unitWithoutStatsCard(unit, { card, grantedRules }) {
  * A unit's combat card: its own models (rider), mount, crew and champions,
  * with Toughness/Wounds as the mount or crew makes them.
  */
-function unitCard(unit, stats, { card }) {
+function unitCard(unit, stats, { card, grantedRules }) {
   const mount = unit.mount ?? null;
   const isRiddenMonster = isBigMount(mount);
   // a mount line inside the unit's profiles (Knights Errant, Pegasus
@@ -1061,7 +1061,9 @@ function unitCard(unit, stats, { card }) {
       mount?.impactHits ||
       embedded?.mountData?.impactHits ||
       (unit.impactHits ?? null),
-    riderTags: buildRiderTags(unit),
+    // rules items give the whole unit, including a joined character's
+    // (Amulet of the Serpent: "the bearer and any unit they join")
+    riderTags: buildRiderTags(unit, grantedRules),
     crew: unitCrewProfiles(stats, crew, mount, isRiddenMonster),
     champions: championProfiles(unit, champions, rider),
     riderName: champions.length > 0 ? stats.Name : null,

@@ -836,6 +836,47 @@ function championProfiles(unit, champions, rankAndFile) {
   });
 }
 
+/**
+ * The weapons the unit's own models fight with (rider) and its mount's.
+ * The mount's are matched first, so a weapon isn't listed twice; a unit
+ * with an embedded mount line (Knights Errant) takes the mount's weapons
+ * from the mount data when its kit names none.
+ */
+function riderAndMountWeapons(unit, stats, crew, embedded) {
+  const { weapons, matched } = matchRiderWeapons(unit);
+  const mountWeapons = matchMountWeapons(unit, matched);
+  if (embedded && mountWeapons.length === 0 && embedded.mountData?.weapons) {
+    for (const weapon of weaponsFromKeys(embedded.mountData.weapons)) {
+      if (matched.has(weapon.name)) continue;
+      matched.add(weapon.name);
+      mountWeapons.push(weapon);
+    }
+  }
+  return { riderWeapons: riderWeaponsOf(stats, weapons, crew), mountWeapons };
+}
+
+/**
+ * Which matched weapons the unit's own models use:
+ * - a crewed unit whose beast fights with its own weapons has no rider
+ *   (the beast is listed with the crew), and a war machine body (A "-")
+ *   doesn't fight: none;
+ * - other crewed units: not the weapons the crew carry;
+ * - anything else with attacks falls back to a hand weapon.
+ */
+function riderWeaponsOf(stats, weapons, crew) {
+  if (stats.crewed && (stats.weapons || stats.equipment || stats.A === "-"))
+    return [];
+  let own = weapons;
+  if (stats.crewed) {
+    const crewWeapons = new Set(
+      crew.flatMap((c) => weaponsFromKeys(c.weapons || [])).map((w) => w.name),
+    );
+    own = weapons.filter((w) => !crewWeapons.has(w.name));
+  }
+  if (own.length === 0 && stats.A !== "-") return [HAND_WEAPON];
+  return own;
+}
+
 /** @param {import("../types").Army} army */
 export function buildCombatEntries(army) {
   if (army.units.length === 0) return [];
@@ -993,68 +1034,12 @@ export function buildCombatEntries(army) {
     const baseT = parseInt(stats.T) || 0;
     const baseW = parseInt(stats.W) || 0;
 
-    const { weapons: riderWeapons, matched } = matchRiderWeapons(u);
-    let mountWeapons = matchMountWeapons(u, matched);
-
-    // For embedded mounts, get weapons from the mount data if available
-    if (
-      hasEmbeddedMount &&
-      mountWeapons.length === 0 &&
-      embedded.mountData?.weapons
-    ) {
-      for (const wKey of embedded.mountData.weapons) {
-        const weapon = getWeapon(COMBAT_WEAPONS, wKey);
-        if (weapon && !matched.has(weapon.name)) {
-          matched.add(weapon.name);
-          mountWeapons.push(weapon);
-        }
-      }
-    }
-
-    // For crewed units with weapons on stat lines, remove those from riderWeapons (they belong to creatures)
-    if (stats.crewed) {
-      const crewWeaponNames = new Set();
-      if (stats.weapons)
-        stats.weapons.forEach((wKey) => {
-          const w = getWeapon(COMBAT_WEAPONS, wKey);
-          if (w) crewWeaponNames.add(w.name);
-        });
-      // Supplement units use stats.equipment (array of raw strings) instead of stats.weapons
-      if (!stats.weapons && stats.equipment)
-        resolveCrewWeapons(stats.equipment).forEach((w) =>
-          crewWeaponNames.add(w.name),
-        );
-      for (const c of crew) {
-        if (c.weapons)
-          c.weapons.forEach((wKey) => {
-            const w = getWeapon(COMBAT_WEAPONS, wKey);
-            if (w) crewWeaponNames.add(w.name);
-          });
-      }
-      if (crewWeaponNames.size > 0) {
-        const filtered = riderWeapons.filter(
-          (w) => !crewWeaponNames.has(w.name),
-        );
-        riderWeapons.length = 0;
-        riderWeapons.push(...filtered);
-      }
-    }
-
-    // Crewed units with weapons on stats[0] have no rider — mount is in crew array
-    if (stats.crewed && (stats.weapons || stats.equipment))
-      riderWeapons.length = 0;
-
-    // War machine bodies (A="-") do not fight — OWB may resolve default weapons onto
-    // the unit but the machine itself has no melee attacks; only crew does.
-    if (stats.crewed && stats.A === "-") riderWeapons.length = 0;
-
-    // War machines (A="-") have no rider attacks — crew handles melee instead.
-    if (
-      riderWeapons.length === 0 &&
-      !(stats.crewed && (stats.weapons || stats.equipment)) &&
-      stats.A !== "-"
-    )
-      riderWeapons.push(HAND_WEAPON);
+    const { riderWeapons, mountWeapons } = riderAndMountWeapons(
+      u,
+      stats,
+      crew,
+      hasEmbeddedMount ? embedded : null,
+    );
 
     const riderI = stats.I || "?";
     const riderWS = stats.WS || "?";

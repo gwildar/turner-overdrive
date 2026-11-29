@@ -815,19 +815,26 @@ export function renderDefensiveStatsContext(army) {
   const rows = buildDefensiveStatsEntries(army);
   if (rows.length === 0) return "";
 
+  // shot at: a war machine loses the machine's Wounds, not the crew's
+  const machineWounds = (w, c) =>
+    c?.kind === "wounds" && c.lost
+      ? `<span class="text-wh-red">${c.max - c.lost}</span><span class="text-wh-muted">/${c.max}</span>`
+      : w;
+
   return panel(
     "shooting",
     "Your Units",
     `
+      <p class="text-xs text-wh-muted mb-2">Record casualties from their shooting and magic here.</p>
       <div class="space-y-1">
         ${rows
           .map(
             (r) => `
-          <div class="p-2 rounded bg-wh-card">
+          <div class="p-2 rounded bg-wh-card ${r.casualties?.destroyed ? "opacity-60" : ""}">
             <div class="flex items-center gap-2 flex-wrap text-sm">
               <span class="text-wh-text font-semibold">${unitLabel(r)}</span>
               <span class="text-wh-muted font-mono text-xs">T:${r.t}</span>
-              <span class="text-wh-muted font-mono text-xs">W:${r.w}</span>
+              <span class="text-wh-muted font-mono text-xs">W:${machineWounds(r.w, r.casualties)}</span>
               ${r.as ? `<span class="text-blue-400 font-mono text-xs">\u{1F6E1}\uFE0FAS:${r.as}</span>` : ""}
               ${r.ward ? `<span class="text-purple-400 font-mono text-xs">\u{1F52E}Ward:${r.ward}</span>` : ""}
               ${r.regen ? `<span class="text-green-400 font-mono text-xs">\u{1F49A}Regen:${r.regen}</span>` : ""}
@@ -835,12 +842,16 @@ export function renderDefensiveStatsContext(army) {
               ${r.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}
               <span class="ml-auto">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}</span>
             </div>
+            ${r.casualties && r.id ? renderCasualtyControls(r.id, r.casualties, { context: "shooting" }) : ""}
             ${(r.chars || [])
               .map(
                 (c) => `
-              <div class="flex items-center gap-2 flex-wrap text-sm mt-1 ml-2 border-l border-wh-border pl-2">
-                <span class="text-wh-muted font-semibold">${c.name}${c.mount ? ` (${c.mount})` : ""}</span>
-                ${statRow(c.t, c.w, c.ld ?? null, c.as, c.mr, c.ward, c.regen)}
+              <div class="text-sm mt-1 ml-2 border-l border-wh-border pl-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-wh-muted font-semibold">${c.name}${c.mount ? ` (${c.mount})` : ""}</span>
+                  ${statRow(c.t, machineWounds(c.w, c.casualties), c.ld ?? null, c.as, c.mr, c.ward, c.regen)}
+                </div>
+                ${c.casualties && c.id ? renderCasualtyControls(c.id, c.casualties, { character: true, context: "shooting" }) : ""}
               </div>`,
               )
               .join("")}

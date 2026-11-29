@@ -1329,11 +1329,20 @@ export function buildDefensiveStatsEntries(army) {
       ldWithRanks: warbandLd(u, stats.ld, formation),
       ranked: Boolean(formation),
       ldNum: parseInt(stats.ld) || 0,
-      chars: joined.map((c) => ({ name: c.name, ...extractStats(c) })),
+      casualties: casualtiesOf(u),
+      chars: joined.map((c) => ({
+        id: c.id,
+        name: c.name,
+        ...extractStats(c),
+        // a joined character flees with its unit
+        casualties: casualtiesOf(c, {
+          unitFleeing: Boolean(casualtiesOf(u).fleeing),
+        }),
+      })),
     });
   }
-  return mergeDuplicates(entries, (e) =>
-    // a unit with ranks has its own casualties: never merged
-    e.ranked ? e.id : `${e.name}||${e.t}||${e.w}||${e.as}`,
-  ).sort((a, b) => b.ldNum - a.ldNum);
+  // every unit records its own losses: never merged
+  return mergeDuplicates(entries, (e) => e.id).sort(
+    (a, b) => b.ldNum - a.ldNum,
+  );
 }

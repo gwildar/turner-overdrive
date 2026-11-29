@@ -114,11 +114,8 @@ function renderOpponentPhaseContext(army, phase) {
     // charge reactions: Stand & Shoot or Fire & Flee
     html += renderShootingContext(army, { chargeReaction: true });
   }
-  if (!lightweight && phase.id === "shooting")
-    html += renderDefensiveStatsContext(army);
-  // casualties from their shooting (and magic)
-  if (phase.id === "shooting")
-    html += renderLossesPanel(army, "Record Losses", "shooting");
+  // your units' defences, and their losses from shooting and magic
+  if (phase.id === "shooting") html += renderDefensiveStatsContext(army);
   if (!lightweight && phase.id === "combat")
     html += renderCombatWeaponsContext(army);
   // assailment spells are on the combat cards, under whoever casts them

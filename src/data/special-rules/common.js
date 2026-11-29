@@ -100,7 +100,9 @@ const RULES = [
     displayName: "Feigned Flight",
     description:
       "If this unit Flees (or Fire & Flees) as a charge reaction, it automatically rallies at the end of its move.",
+    // a charge reaction: your opponent's turn
     phases: ["declare-charges"],
+    opponentOnly: true,
   },
   {
     id: "random movement",

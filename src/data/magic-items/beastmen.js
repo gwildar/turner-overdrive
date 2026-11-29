@@ -230,6 +230,8 @@ const ITEMS = [
   },
   {
     name: "Crown of Horns",
+    // shown with the holder's special rules
+    gainsRules: ["stubborn"],
     type: "enchanted-item",
     points: 45,
     effect: "The character and their unit gains Stubborn.",
@@ -393,6 +395,8 @@ const ITEMS = [
   },
   {
     name: "The Soiled Tapestry",
+    // shown with the holder's special rules
+    gainsRules: ["hatred"],
     type: "banner",
     points: 15,
     effect:

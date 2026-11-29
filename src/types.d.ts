@@ -152,6 +152,11 @@ export interface MagicItem {
   subPhases?: SubPhaseId[];
   yourTurnOnly?: boolean;
   opponentOnly?: boolean;
+  /**
+   * Rules the item's holder gains, listed with its special rules (unlike
+   * grantsRules, not applied to the whole unit's weapons on combat cards)
+   */
+  gainsRules?: string[];
   /** A single-use ward against one wound (Charmed Shield), shown with the item */
   singleUseWard?: string;
   /** Phases where it only matters on your turn (a charge item that also fights) */

@@ -294,6 +294,16 @@ function parseCanonicalUnit(
     }
   }
 
+  // Rules an item says its holder gains (Antlers of the Great Hunt: Move
+  // Through Cover), listed with its special rules
+  for (const item of magicItems) {
+    for (const ruleName of item.gainsRules || []) {
+      if (!specialRules.some((r) => r.id === ruleName)) {
+        specialRules.push(...resolveSpecialRules(ruleName, ruleset));
+      }
+    }
+  }
+
   // Inject rules granted by special rules (e.g. The Exile's Vow grants Stubborn + Veteran)
   for (const rule of [...specialRules]) {
     for (const ruleName of rule.grantsRules || []) {

@@ -185,6 +185,8 @@ const ITEMS = [
   },
   {
     name: "Crusader's Tapestry",
+    // shown with the holder's special rules
+    gainsRules: ["frenzy"],
     type: "banner",
     points: 40,
     effect: "The unit gains the Frenzy special rule. Errantry Crusade only.",
@@ -200,6 +202,8 @@ const ITEMS = [
   },
   {
     name: "Banner of the Zealous Knight",
+    // shown with the holder's special rules
+    gainsRules: ["vanguard"],
     type: "banner",
     points: 25,
     effect: "The unit gains the Vanguard special rule. Bretonnian Exiles only.",
@@ -316,6 +320,8 @@ const ITEMS = [
   },
   {
     name: "Antlers of the Great Hunt",
+    // shown with the holder's special rules
+    gainsRules: ["move through cover"],
     type: "enchanted-item",
     points: 25,
     effect:
@@ -373,6 +379,8 @@ const ITEMS = [
   },
   {
     name: "Virtue of Heroism",
+    // shown with the holder's special rules
+    gainsRules: ["killing blow", "monster slayer"],
     type: "virtue",
     points: 60,
     effect:
@@ -506,6 +514,8 @@ const ITEMS = [
   },
   {
     name: "Pledge of the Hunter",
+    // shown with the holder's special rules
+    gainsRules: ["monster slayer"],
     type: "pledge",
     points: 0,
     effect:
@@ -522,6 +532,8 @@ const ITEMS = [
   },
   {
     name: "Pledge of Victory",
+    // shown with the holder's special rules
+    gainsRules: ["killing blow"],
     type: "pledge",
     points: 0,
     effect:
@@ -554,6 +566,8 @@ const ITEMS = [
   },
   {
     name: "Pledge of Honourable Warfare",
+    // shown with the holder's special rules
+    gainsRules: ["furious charge"],
     type: "pledge",
     points: 0,
     effect:
@@ -570,6 +584,8 @@ const ITEMS = [
   },
   {
     name: "Pledge of Swift Rebuttal",
+    // shown with the holder's special rules
+    gainsRules: ["counter charge"],
     type: "pledge",
     points: 0,
     effect:

@@ -295,6 +295,8 @@ const ITEMS = [
   },
   {
     name: "Banner of the Knights Panther",
+    // shown with the holder's special rules
+    gainsRules: ["unbreakable"],
     type: "banner",
     points: 80,
     effect:

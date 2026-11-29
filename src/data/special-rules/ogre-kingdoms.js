@@ -48,7 +48,7 @@ const RULES = [
     id: "blessings of the volcano god",
     displayName: "Blessings of the Volcano God",
     description: "4+ Ward save against wounds caused by Flaming Attacks.",
-    phases: ["choose-fight", "shoot"],
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
   },
   {
     id: "stone skeleton",
@@ -75,7 +75,7 @@ const RULES = [
     displayName: "Look-out Gnoblar",
     description:
       'Champion/character may make "Look Out, Sir!" with 2+ rank-and-file (instead of 5). With 5+, may re-roll the roll.',
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }],
   },
   {
     id: "largely insignificant",

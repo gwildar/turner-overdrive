@@ -37,7 +37,7 @@ const RULES = [
     displayName: "Dark Pawns",
     description:
       "Friendly units don't take Panic tests when this unit is destroyed or Breaks within 6\", or when it flees through them.",
-    phases: ["shoot", "break-test"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
   },
   {
     id: "unseen threat",

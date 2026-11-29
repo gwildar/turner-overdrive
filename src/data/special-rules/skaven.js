@@ -5,7 +5,7 @@ const RULES = [
     displayName: "Too Horrible To Die",
     description:
       "First time this model loses its last Wound, roll D6: 1-3 removed; 4-5 replaced with a Rat Swarm (Skaven) or equivalent; 6 recovers D3 Wounds.",
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "safe from harm",

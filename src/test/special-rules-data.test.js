@@ -116,7 +116,6 @@ describe("rule reminders added from the tow.whfb.app crawl", () => {
     ["Lance Formation", "choose-fight", "+1 combat result"],
     ["Indomitable (2)", "choose-fight", "Unstable"],
     ["Blood Greed", "choose-fight", "single D6"],
-    ["Ignore Panic", "shoot", "No Panic test"],
     ["Ignore Panic", "break-test", "No Panic test"],
     ["Backstab", "choose-fight", "re-roll failed To Hit"],
     ["Blood Greed", "choose-fight", "+2 Attacks"],
@@ -131,6 +130,47 @@ describe("rule reminders added from the tow.whfb.app crawl", () => {
   ])("%s does not show at %s", (owbText, step) => {
     expect(shows(owbText, step)).toBe("");
   });
+});
+
+describe("Shooting: firing rules on your turn, defensive rules on your opponent's", () => {
+  const armyWithRule = (owbText) => ({
+    units: [{ name: "Test Unit", specialRules: resolveSpecialRules(owbText) }],
+  });
+  const shooting = PHASES.find((p) => p.id === "shooting");
+  const yourShoot = (owbText) =>
+    renderSpecialRulesContext(armyWithRule(owbText), { id: "shoot" });
+  const opponentShooting = (owbText) =>
+    renderSpecialRulesForPhase(armyWithRule(owbText), shooting);
+
+  it.each(["Quick Shot", "Volley Fire", "Multiple Shots"])(
+    "%s: your Shoot step only",
+    (rule) => {
+      expect(yourShoot(rule)).toContain(rule);
+      expect(opponentShooting(rule)).toBe("");
+    },
+  );
+
+  it("shows each rule's text, never 'undefined'", () => {
+    const html = yourShoot("Quick Shot");
+    expect(html).toContain("No -1 To Hit penalty");
+    expect(html).not.toContain("undefined");
+  });
+
+  it("Reserve Move: your Reserve Moves step only", () => {
+    const army = armyWithRule("Reserve Move");
+    expect(renderSpecialRulesContext(army, { id: "reserve-moves" })).toContain(
+      "Reserve Move",
+    );
+    expect(opponentShooting("Reserve Move")).toBe("");
+  });
+
+  it.each(["Ignore Panic", "The Knight's Vow", "Regeneration (5+)"])(
+    "%s: your opponent's Shooting phase only",
+    (rule) => {
+      expect(yourShoot(rule)).toBe("");
+      expect(opponentShooting(rule)).not.toBe("");
+    },
+  );
 });
 
 describe("rules units use that had no app entry (tow.whfb.app crawl)", () => {

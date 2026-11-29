@@ -157,14 +157,14 @@ const RULES = [
     displayName: "Enhanced Regeneration",
     description:
       "Models with Regeneration (X+) may re-roll failed Regeneration saves against Wounds caused by non-magical attacks.",
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "ignore panic",
     displayName: "Ignore Panic",
     description:
       'No Panic test when a friendly unit without Ignore Panic is destroyed or Breaks and flees within 6", or when fled through by a friendly unit without Ignore Panic.',
-    phases: ["shoot", "break-test"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
   },
   {
     id: "fear of elves",

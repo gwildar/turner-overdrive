@@ -19,7 +19,7 @@ const RULES = [
     id: "gromril armour",
     displayName: "Gromril Armour",
     description: "Re-roll natural 1s on Armour Save rolls.",
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     opponentOnly: false,
   },
   {
@@ -135,7 +135,7 @@ const RULES = [
     displayName: "Venerable",
     description:
       'Unless this unit is fleeing, friendly units within 6" may re-roll failed Panic tests.',
-    phases: ["shoot", "break-test"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
   },
   {
     id: "runes of protection",

@@ -106,6 +106,7 @@ const ITEMS = [
     effect:
       'Range 30", S5, AP -1. Armour Bane (2), Magical Attacks, Multiple Wounds (2). Missile weapon only. No Ward or Regeneration saves.',
     phases: ["shooting"],
+    yourTurnOnly: true,
     s: "5",
     ap: "-1",
   },

@@ -194,28 +194,28 @@ const RULES = [
     displayName: "Breath Weapon",
     description:
       "Once per round in Shooting phase. Place flame template from model's front arc. Cannot be used in combat or for Stand & Shoot.",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
   },
   {
     id: "volley fire",
     displayName: "Volley Fire",
     description:
       "Half the models in each rank beyond the front (rounding up) may shoot, in addition to front rank. Cannot use if moved or declared Stand & Shoot.",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
   },
   {
     id: "move & shoot",
     displayName: "Move & Shoot",
     description:
       "Weapon can be used in the Shooting phase even if the model marched.",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
   },
   {
     id: "move or shoot",
     displayName: "Move or Shoot",
     description:
       "Weapon cannot be used if the model moved for any reason this turn (including rallying or reforming).",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
   },
   {
     id: "needs more nails",
@@ -230,33 +230,33 @@ const RULES = [
     displayName: "Multiple Shots",
     description:
       "Fire X shots at -1 To Hit, or a single shot at normal BS. Entire unit must choose the same option.",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
   },
   {
     id: "quick shot",
     displayName: "Quick Shot",
     description:
       "No -1 To Hit penalty for moving and shooting. Can Stand & Shoot regardless of distance.",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
   },
   {
     id: "ignores cover",
     displayName: "Ignores Cover",
     description: "Ignore To Hit modifiers from partial or full cover.",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
   },
   {
     id: "ponderous",
     displayName: "Ponderous",
     description:
       "-2 To Hit when moving and shooting (instead of the normal -1).",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
   },
   {
     id: "cumbersome",
     displayName: "Cumbersome",
     description: "Weapon cannot be used for Stand & Shoot charge reactions.",
-    phases: ["declare-charges", "shoot"],
+    phases: ["declare-charges", { subPhaseId: "shoot", yourTurnOnly: true }],
   },
   {
     id: "evasive",
@@ -271,7 +271,7 @@ const RULES = [
     displayName: "Reserve Move",
     description:
       "After all shooting, if unit did not charge/march/flee, make a basic move (no march). Resolved at end of Shooting phase.",
-    phases: ["reserve-moves"],
+    phases: [{ subPhaseId: "reserve-moves", yourTurnOnly: true }],
   },
   {
     id: "elven reflexes",
@@ -447,14 +447,14 @@ const RULES = [
     displayName: "Flaming Attacks",
     description:
       "Attacks are Flaming. Causes Fear in war beasts/swarms. Does not apply to spells or magic weapons.",
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }, "choose-fight"],
   },
   {
     id: "multiple wounds",
     displayName: "Multiple Wounds",
     description:
       "Each unsaved wound is multiplied by X. Excess wounds do not spill over to other models.",
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }, "choose-fight"],
   },
   {
     id: "regeneration",
@@ -462,6 +462,7 @@ const RULES = [
     phases: [
       {
         subPhaseId: "shoot",
+        opponentOnly: true,
         description:
           "After losing a Wound, roll D6: X+ recovers the Wound (still counts for combat result). AP rules do not affect Regeneration.",
       },

@@ -104,7 +104,12 @@ const RULES = [
     id: "hekarti's blessing",
     displayName: "Hekarti's Blessing",
     description: "Once per game, may re-roll a single failed Casting roll.",
-    phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
+    phases: [
+      "conjuration",
+      "remaining-moves",
+      { subPhaseId: "shoot", yourTurnOnly: true },
+      "choose-fight",
+    ],
   },
   {
     id: "hidden (dark elves)",

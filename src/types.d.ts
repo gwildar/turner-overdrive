@@ -81,7 +81,8 @@ export interface ChargeMod {
 
 export interface RulePhase {
   subPhaseId: RulePhaseId;
-  description: string;
+  /** What it does at this step; the rule's description when left out. */
+  description?: string;
   yourTurnOnly?: boolean;
   opponentOnly?: boolean;
   /** Only shown from this round onwards. */

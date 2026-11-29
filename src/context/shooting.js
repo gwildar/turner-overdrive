@@ -5,6 +5,13 @@ import { usesBlastTemplate, weaponBlastSize } from "../tools/blast-template.js";
 import { getShootingUnits } from "../army.js";
 import { RANGED_WEAPONS, MISFIRE_TABLES, getWeapon } from "../data/weapons.js";
 import { unitLabel } from "../utils/unit-name.js";
+import {
+  getStepInfo,
+  cover,
+  plainChip,
+  renderChip,
+  chipsHtml,
+} from "./chips.js";
 
 /** @param {import("../types").Unit} unit */
 function getBS(unit) {
@@ -119,10 +126,18 @@ function shootingRows(army) {
     (e) => `${e.unitName}||${e.weapon?.name || "other"}||${e.bs}`,
   );
   const weaponRows = rows.filter((r) => r.weapon);
+  // every unit a card stands for (identical units share one)
+  /** @type {Map<string, string[]>} */
+  const idsByName = new Map();
+  for (const u of getShootingUnits(army)) {
+    if (!idsByName.has(u.name)) idsByName.set(u.name, []);
+    idsByName.get(u.name).push(u.id);
+  }
   const groups = new Map();
   for (const r of weaponRows) {
     if (!groups.has(r.unitName))
       groups.set(r.unitName, {
+        unitIds: idsByName.get(r.unitName) ?? [],
         strength: r.strength,
         merged: r.merged,
         customName: r.customName,
@@ -154,9 +169,44 @@ function renderWeaponLine(r, group) {
         ${usesBlastTemplate(w) ? blastTemplateButton({ size: weaponBlastSize(w) }) : ""}
         ${group.championBS && !w.noBS ? `<div class="text-xs text-wh-muted pl-1">Champion: <span class="text-wh-phase-shooting font-mono">BS${group.championBS}</span></div>` : ""}
       </div>
-      ${w.rules?.length ? `<p class="text-xs text-wh-muted mt-0.5">${w.rules.join(", ")}</p>` : ""}
+      ${w.rules?.length ? weaponRulesHtml(w.rules) : ""}
       ${group.hasArrowsOfIsha && w.name.toLowerCase().includes("bow") ? '<p class="text-xs text-wh-accent mt-0.5">+Arrows of Isha: AP -1, Armour Bane (1)</p>' : ""}
     </div>`;
+}
+
+/**
+ * A weapon's rules: on your Shoot step, the ones the app knows are chips
+ * that open their rule (Quick Shot, Volley Fire); the rest stay as text
+ * @param {string[]} rules
+ */
+function weaponRulesHtml(rules) {
+  if (!getStepInfo())
+    return `<p class="text-xs text-wh-muted mt-0.5">${rules.join(", ")}</p>`;
+  return `<div class="flex flex-wrap items-center gap-1 mt-0.5 text-xs text-wh-muted">${rules
+    .map((rule) => {
+      const chip = plainChip(rule, "");
+      return chip
+        ? renderChip({ ...chip, name: rule })
+        : `<span>${rule}</span>`;
+    })
+    .join("")}</div>`;
+}
+
+/**
+ * Your Shoot step: the unit's rules and items at this step, under its name
+ * (covering every unit the card stands for)
+ * @param {string[]} unitIds
+ */
+function groupChips(unitIds) {
+  const info = getStepInfo();
+  if (!info || unitIds.length === 0) return "";
+  for (const id of unitIds) cover(id);
+  // every unit the card stands for (one Glade Lord may carry a bow)
+  const chips = [];
+  for (const id of unitIds)
+    for (const c of info.get(id) ?? [])
+      if (!chips.some((x) => x.key === c.key)) chips.push(c);
+  return chipsHtml(chips);
 }
 
 /** A weapon that can't be used to Stand & Shoot */
@@ -192,6 +242,7 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
         <div class="text-sm font-semibold text-wh-text mb-1">
           ${unitLabel({ name: unitName, strength: group.strength, merged: group.merged, customName: group.customName })}
         </div>
+        ${groupChips(group.unitIds)}
         <div class="space-y-1">${group.weapons.map((r) => renderWeaponLine(r, group)).join("")}</div>
       </div>`,
   );

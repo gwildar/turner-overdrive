@@ -13,6 +13,7 @@ import {
   saveIsOpponentTurn,
 } from "./state.js";
 import { showErrorOverlay, isAppError } from "./error-overlay.js";
+import { installInfoModal } from "./context/chips.js";
 import { PHASES, subPhaseToIndex } from "./phases.js";
 import { router, navigate, redirectLegacyHashRoute } from "./navigate.js";
 import { loadStoredArmy, prepareStoredArmy } from "./army.js";
@@ -115,6 +116,7 @@ prepareStoredArmy().then(() => {
 });
 
 installToolLaunchers();
+installInfoModal();
 
 // Offline cache and automatic updates (see pwa.js); not in dev or tests
 if (import.meta.env.PROD)

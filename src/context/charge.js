@@ -9,6 +9,13 @@ import {
   hasRule,
 } from "../helpers.js";
 import { unitLabel } from "../utils/unit-name.js";
+import {
+  getStepInfo,
+  cover,
+  chipsForNames,
+  plainChip,
+  chipsHtml,
+} from "./chips.js";
 
 // Build lookup: normalised rule name → chargeMod object
 const CHARGE_MOD_RULES = new Map();
@@ -37,7 +44,7 @@ function detectChargeMods(unit, mountData) {
     const mod = CHARGE_MOD_RULES.get(rule.id) ?? CHARGE_MOD_RULES.get(norm);
     if (mod && !seen.has(mod.tag)) {
       seen.add(mod.tag);
-      mods.push(mod);
+      mods.push({ ...mod, source: rule.displayName });
     }
   }
 
@@ -46,7 +53,7 @@ function detectChargeMods(unit, mountData) {
     const mod = CHARGE_MOD_RULES.get("swiftstride");
     if (mod && !seen.has(mod.tag)) {
       seen.add(mod.tag);
-      mods.push(mod);
+      mods.push({ ...mod, source: "Swiftstride" });
     }
   }
 
@@ -54,7 +61,7 @@ function detectChargeMods(unit, mountData) {
   for (const item of unit.magicItems || []) {
     if (item.chargeMod && !seen.has(item.chargeMod.tag)) {
       seen.add(item.chargeMod.tag);
-      mods.push(item.chargeMod);
+      mods.push({ ...item.chargeMod, source: item.name });
     }
   }
 
@@ -79,10 +86,61 @@ function chargeFlags(unit, joined) {
   /** @type {import("../types").ChargeMod[]} */
   const flags = [];
   if (hasRule(unit, "terror"))
-    flags.push({ range: 0, tag: "Terror", color: "red", order: 20 });
+    flags.push({
+      range: 0,
+      tag: "Terror",
+      color: "red",
+      order: 20,
+      source: "Terror",
+    });
   if (impetuous)
-    flags.push({ range: 0, tag: "Impetuous", color: "amber", order: 21 });
+    flags.push({
+      range: 0,
+      tag: "Impetuous",
+      color: "amber",
+      order: 21,
+      source: "Impetuous",
+    });
   return flags;
+}
+
+/**
+ * The charge's modifiers as tags (the opponent's turn): "Swift +3\""
+ * @param {import("../types").ChargeMod[]} mods
+ */
+function chargeTags(mods) {
+  const colors = {
+    green: "text-wh-phase-movement bg-wh-phase-movement/10",
+    orange: "text-orange-400 bg-orange-400/10",
+    red: "text-red-400 bg-red-400/10",
+    amber: "text-amber-300 bg-amber-300/10",
+  };
+  return mods
+    .map(
+      (m) =>
+        `<span class="${colors[m.color] || colors.orange} rounded px-1 text-xs font-mono">${m.tag}${m.range ? ` +${m.range}"` : ""}</span>`,
+    )
+    .join("");
+}
+
+/**
+ * Your Declare Charges step: the charge's modifiers (by their full name,
+ * the distance already counts them) and the unit's other rules and items
+ * at this step, as chips under its name
+ * @param {import("../types").Unit} u
+ * @param {import("../types").ChargeMod[]} mods
+ */
+function chargeChips(u, mods) {
+  const info = getStepInfo();
+  cover(u.id);
+  const mine = info.get(u.id) ?? [];
+  const named = chipsForNames(
+    mine,
+    mods.map((m) => m.source).filter(Boolean),
+    (name) => plainChip(name, u.name),
+  );
+  const shown = new Set(named.map((c) => c.key));
+  return chipsHtml([...named, ...mine.filter((c) => !shown.has(c.key))]);
 }
 
 /**
@@ -119,7 +177,7 @@ export function renderChargeContext(army) {
       for (const item of char.magicItems || []) {
         if (item.chargeMod && !seenTags.has(item.chargeMod.tag)) {
           seenTags.add(item.chargeMod.tag);
-          chargeMods.push(item.chargeMod);
+          chargeMods.push({ ...item.chargeMod, source: item.name });
         }
       }
     }
@@ -164,18 +222,7 @@ export function renderChargeContext(army) {
               <div class="flex justify-between items-center gap-2">
                 <div class="flex flex-wrap items-center gap-1">
                   <span class="text-wh-text">${unitLabel(u)}</span>
-                  ${chargeMods
-                    .map((m) => {
-                      const colors = {
-                        green: "text-wh-phase-movement bg-wh-phase-movement/10",
-                        orange: "text-orange-400 bg-orange-400/10",
-                        red: "text-red-400 bg-red-400/10",
-                        amber: "text-amber-300 bg-amber-300/10",
-                      };
-                      const cls = colors[m.color] || colors.orange;
-                      return `<span class="${cls} rounded px-1 text-xs font-mono">${m.tag}${m.range ? ` +${m.range}"` : ""}</span>`;
-                    })
-                    .join("")}
+                  ${getStepInfo() ? "" : chargeTags(chargeMods)}
                 </div>
                 <div class="text-right">
                   ${
@@ -185,6 +232,7 @@ export function renderChargeContext(army) {
                   }
                 </div>
               </div>
+              ${getStepInfo() ? chargeChips(u, chargeMods) : ""}
               ${
                 hasFly
                   ? `

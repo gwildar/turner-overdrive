@@ -31,34 +31,50 @@ function itemsInPlay(army, phaseId, subPhaseId, include) {
   for (const unit of army.units) {
     for (const item of unit.magicItems || []) {
       if (!item || !include(item)) continue;
-      if (!item.phases?.includes(phaseId)) continue;
-      if (
-        subPhaseId &&
-        item.subPhases &&
-        !subPhaseIdsFor(subPhaseId).some((id) => item.subPhases.includes(id))
-      )
-        continue;
-      if (subPhaseId && item.opponentOnly) continue;
-      if (!subPhaseId && item.yourTurnOnly) continue;
-      // your casting steps list a caster's arcane items with its spells
-      if (
-        subPhaseId &&
-        item.type === "arcane-item" &&
-        [.../** @type {string[]} */ (MAGIC_STEPS), "choose-fight"].some((id) =>
-          subPhaseIdsFor(/** @type {any} */ (subPhaseId)).includes(
-            /** @type {any} */ (id),
-          ),
-        )
-      )
-        continue;
-      // e.g. a charge item that also fights: not in the opponent's Movement
-      if (!subPhaseId && item.yourTurnPhases?.includes(phaseId)) continue;
+      if (!itemShownAt(item, phaseId, subPhaseId)) continue;
       if (!grouped.has(item.name)) grouped.set(item.name, { item, units: [] });
       const { units } = grouped.get(item.name);
       if (!units.includes(unit.name)) units.push(unit.name);
     }
   }
   return [...grouped.values()];
+}
+
+/**
+ * Whether an item matters at a step of your turn (subPhaseId), or in a
+ * phase of your opponent's (subPhaseId null)
+ * @param {any} item
+ * @param {import("../types").PhaseId} phaseId
+ * @param {string | null} subPhaseId
+ */
+export function itemShownAt(item, phaseId, subPhaseId) {
+  if (!item.phases?.includes(phaseId)) return false;
+  if (
+    subPhaseId &&
+    item.subPhases &&
+    !subPhaseIdsFor(/** @type {any} */ (subPhaseId)).some((id) =>
+      item.subPhases.includes(id),
+    )
+  )
+    return false;
+  if (subPhaseId && item.opponentOnly) return false;
+  if (!subPhaseId && item.yourTurnOnly) return false;
+  // your casting steps list a caster's arcane items with its spells
+  if (
+    subPhaseId &&
+    item.type === "arcane-item" &&
+    [.../** @type {string[]} */ (MAGIC_STEPS), "choose-fight"].some((id) =>
+      subPhaseIdsFor(/** @type {any} */ (subPhaseId)).includes(
+        /** @type {any} */ (id),
+      ),
+    )
+  )
+    return false;
+  // e.g. a charge item that also fights: not in the opponent's Movement
+  if (!subPhaseId && item.yourTurnPhases?.includes(phaseId)) return false;
+  if (phaseId === "shooting" && !relevantToShooting(item, subPhaseId))
+    return false;
+  return true;
 }
 
 /**

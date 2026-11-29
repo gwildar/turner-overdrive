@@ -299,7 +299,7 @@ export const MAGIC_STEPS = ["conjuration", "shoot", "remaining-moves"];
  * @param {import("../types").SpecialRule} rule
  * @param {string} stepId
  */
-function inMagicPanel(rule, stepId) {
+export function inMagicPanel(rule, stepId) {
   if (!rule.magic) return false;
   if (/** @type {string[]} */ (MAGIC_STEPS).includes(stepId)) return true;
   // casters' own rules go on the combat cards, under their spells
@@ -312,7 +312,7 @@ function inMagicPanel(rule, stepId) {
  * @param {import("../types").Army} army
  * @param {string} stepId
  */
-function yourRulesAt(army, stepId) {
+export function yourRulesAt(army, stepId) {
   const round = getRound();
   const ids = subPhaseIdsFor(/** @type {any} */ (stepId)).filter(
     (id) => !(army.skipPhases || []).includes(id),

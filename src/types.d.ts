@@ -73,6 +73,8 @@ export interface ChargeMod {
   /** Short label shown in the charge panel, e.g. "Swift". */
   tag: string;
   color: "green" | "orange" | "red" | "amber";
+  /** The rule or item it comes from (its chip) */
+  source?: string;
   /** Display order (lower first). */
   order: number;
 }
@@ -675,6 +677,7 @@ export interface CombatCard {
 
 /** A unit's row in the Break Test / Rally leadership list. */
 export interface LeadershipRow {
+  id?: string;
   name: string;
   customName?: boolean;
   strength: number;

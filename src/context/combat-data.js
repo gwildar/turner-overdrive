@@ -4,6 +4,7 @@ import { hasRule } from "../helpers.js";
 import { COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { findMount, isBigMount, mountedTW } from "../parsers/resolve.js";
 import { formationOf } from "./formation.js";
+import { casualtiesOf } from "./casualties.js";
 import { combatSpellsOf, castingExtrasOf } from "./combat-spells.js";
 import {
   hasPrayed,
@@ -994,7 +995,7 @@ function riderWeaponsOf(stats, weapons, crew) {
  * @param {Set<string>} grantedRules - rules the unit's items give everyone
  * @returns {import("../types").JoinedCharacterProfile}
  */
-function joinedCharacterProfile(char, grantedRules, army) {
+function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
   const stats = char.stats?.[0];
   const { weapons, matched } = matchRiderWeapons(char);
   const mount = char.mount ?? null;
@@ -1033,6 +1034,8 @@ function joinedCharacterProfile(char, grantedRules, army) {
     singleUseItems,
     spells: combatSpellsOf(char),
     castingExtras: castingExtrasOf(char, "choose-fight"),
+    // a joined character flees with its unit
+    casualties: casualtiesOf(char, { unitFleeing: hostFleeing }),
   };
 }
 
@@ -1053,14 +1056,17 @@ function cardBasics(unit, joined, army) {
   const joinedBanners = joinedCharacterBanners(joined);
   const formation = formationOf(unit, joined);
   const ld = unitLdLabel(unit);
-  // casualties so far: models and Unit Strength now
-  const lost = formation?.lost ?? 0;
+  // casualties so far: models and Unit Strength now (a single model's
+  // losses are Wounds, which don't change it)
+  const casualties = casualtiesOf(unit);
+  const lost = casualties.kind === "models" ? casualties.lost : 0;
   const perModel = unit.strength ? (unit.unitStrength ?? 0) / unit.strength : 0;
   const unitStrengthNow = (unit.unitStrength ?? 0) - lost * perModel;
   return {
     grantedRules, // rules items give the whole unit (Poisoned Attacks)
     card: {
       unitId: unit.id,
+      casualties,
       unitName: unit.name,
       customName: unit.customName,
       points: unit.points,
@@ -1084,7 +1090,7 @@ function cardBasics(unit, joined, army) {
       apMod,
       conditionalStrengthMods,
       assignedCharProfiles: joined.map((c) =>
-        joinedCharacterProfile(c, grantedRules, army),
+        joinedCharacterProfile(c, grantedRules, army, casualties.fleeing),
       ),
       unitStrength:
         unitStrengthNow +

@@ -28,7 +28,7 @@ test("Formations: width sets the Rank Bonus; casualties and Disrupted update the
   await expect(ld).toHaveText(/6.*9/); // Warband
 
   // two casualties at 9 wide: down to +2 ranks
-  const more = card.getByRole("button", { name: "One more model lost" });
+  const more = card.getByRole("button", { name: "One more lost" });
   await more.click();
   await more.click();
   await expect(cr).toHaveText(/\+2.*\+4/);

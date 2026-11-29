@@ -34,6 +34,7 @@ import {
   hasStartOfTurnRules,
 } from "../context/special-rules-context.js";
 import { bindFormationControls } from "../context/formation.js";
+import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { renderFleeContext } from "../context/flee.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
@@ -217,6 +218,9 @@ function renderPhaseContext(army, phase, subPhase) {
   }
 
   if (subPhase.id === "scoring") {
+    // running totals: losses and the VP they give away
+    html += renderArmyStatus(army);
+    html += renderLossesPanel(army);
     html += renderPledgesContext(army);
     html += renderScoringUI(army);
   }

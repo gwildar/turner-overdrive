@@ -1,0 +1,119 @@
+/**
+ * Your army's losses and the Victory Points they give your opponent
+ * (rulebook p. 286), as if the game ended now:
+ * - destroyed, or fled off the battlefield: the unit's full points;
+ * - fleeing at the end, or at or below 25% of its starting Unit Strength
+ *   (of its starting Wounds, for a single model whose Unit Strength equals
+ *   its Wounds): half its points, rounded up;
+ * - +100 if the General is slain, fled or fleeing; +50 for the Battle
+ *   Standard Bearer; +50 for each standard taken as a trophy.
+ * Units track models lost; single models (characters, monsters, war
+ * machines) track Wounds lost.
+ */
+import { getCasualties, getUnitStatuses } from "../state.js";
+import { joinedCharacters } from "../utils/characters.js";
+import { isBigMount, mountedTW } from "../parsers/resolve.js";
+
+/**
+ * A single model's starting Wounds (a ridden monster's with its mount's)
+ * @param {import("../types").Unit} unit
+ */
+export function startingWounds(unit) {
+  const stats = unit.stats?.[0];
+  const w = parseInt(stats?.W) || 1;
+  if (!isBigMount(unit.mount)) return w;
+  return mountedTW(parseInt(stats?.T) || 0, w, unit.mount).w || w;
+}
+
+/**
+ * A unit's losses, status and the VP it gives away now
+ * @param {import("../types").Unit} unit
+ * @param {{ unitFleeing?: boolean }} [opts] - a joined character flees
+ *   with its unit
+ * @returns {import("../types").Casualties}
+ */
+export function casualtiesOf(unit, { unitFleeing = false } = {}) {
+  const kind = (unit.strength ?? 1) > 1 ? "models" : "wounds";
+  const max = kind === "models" ? (unit.strength ?? 1) : startingWounds(unit);
+  const lost = Math.min(getCasualties()[unit.id] ?? 0, max);
+  const left = max - lost;
+  const status = getUnitStatuses()[unit.id] ?? {};
+  const destroyed = Boolean(status.destroyed) || left <= 0;
+  const fleeing = !destroyed && (Boolean(status.fleeing) || unitFleeing);
+  // the 25% rule: a unit's models, or a single model's Wounds when its
+  // Unit Strength is its Wounds (monsters); not a lone character
+  const quarterApplies = kind === "models" || (unit.unitStrength ?? 0) === max;
+  const quarterAt = Math.floor(max * 0.25);
+  const quarter = quarterApplies && !destroyed && left <= quarterAt;
+  const points = unit.points ?? 0;
+  const half = Math.ceil(points / 2);
+  const reason = destroyed
+    ? "destroyed"
+    : fleeing
+      ? "fleeing"
+      : quarter
+        ? "quarter"
+        : "";
+  return {
+    kind,
+    max,
+    lost,
+    left,
+    fleeing,
+    destroyed,
+    standardLost: Boolean(status.standardLost),
+    hasStandard: Boolean(unit.hasStandard),
+    quarter,
+    vp: destroyed ? points : fleeing || quarter ? half : 0,
+    reason,
+    toQuarter:
+      quarterApplies && !destroyed && !quarter && quarterAt > 0
+        ? left - quarterAt
+        : null,
+    points,
+  };
+}
+
+/**
+ * The army's running totals: points still on the table, VP conceded and
+ * the bonuses in it, and each unit's losses
+ * @param {import("../types").Army} army
+ */
+export function armyLosses(army) {
+  const { joinedTo } = joinedCharacters(army);
+  /** @type {Map<string, string>} character id → its unit's id */
+  const hostOf = new Map();
+  for (const u of army.units)
+    for (const c of joinedTo(u.id)) hostOf.set(c.id, u.id);
+  const statuses = getUnitStatuses();
+
+  const rows = army.units.map((unit) => ({
+    unit,
+    c: casualtiesOf(unit, {
+      unitFleeing: Boolean(statuses[hostOf.get(unit.id)]?.fleeing),
+    }),
+  }));
+
+  /** @type {{ label: string, vp: number }[]} */
+  const bonuses = [];
+  for (const { unit, c } of rows) {
+    const gone = c.destroyed || c.fleeing;
+    if (unit.isGeneral && gone)
+      bonuses.push({ label: `General (${unit.name})`, vp: 100 });
+    if (unit.isBSB && gone)
+      bonuses.push({ label: `Battle Standard Bearer (${unit.name})`, vp: 50 });
+    if (c.standardLost)
+      bonuses.push({ label: `Standard lost (${unit.name})`, vp: 50 });
+  }
+
+  const totalPoints = rows.reduce((sum, r) => sum + r.c.points, 0);
+  const unitsVP = rows.reduce((sum, r) => sum + r.c.vp, 0);
+  const bonusVP = bonuses.reduce((sum, b) => sum + b.vp, 0);
+  return {
+    totalPoints,
+    pointsLeft: totalPoints - unitsVP,
+    conceded: unitsVP + bonusVP,
+    bonuses,
+    rows,
+  };
+}

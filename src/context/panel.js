@@ -9,6 +9,7 @@ const PANEL_COLOURS = {
   magic: ["border-wh-purple/30", "text-wh-purple"],
   virtues: ["border-blue-400/30", "text-blue-400"],
   rules: ["border-wh-accent/20", "text-wh-accent"],
+  scoring: ["border-wh-phase-scoring/30", "text-wh-phase-scoring"],
 };
 
 /**

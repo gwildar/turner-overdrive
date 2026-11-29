@@ -28,6 +28,7 @@ import {
 } from "../context/combat-weapons.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { bindFormationControls } from "../context/formation.js";
+import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
 import { navigate } from "../navigate.js";
 import { getCasters } from "../army.js";
@@ -115,10 +116,14 @@ function renderOpponentPhaseContext(army, phase) {
   }
   if (!lightweight && phase.id === "shooting")
     html += renderDefensiveStatsContext(army);
+  // casualties from their shooting (and magic)
+  if (phase.id === "shooting") html += renderLossesPanel(army, "Record Losses");
   if (!lightweight && phase.id === "combat")
     html += renderCombatWeaponsContext(army);
   // assailment spells are on the combat cards, under whoever casts them
-  if (phase.id === "scoring") html += renderScoringUI(army);
+  if (phase.id === "scoring")
+    html +=
+      renderArmyStatus(army) + renderLossesPanel(army) + renderScoringUI(army);
   html += renderMagicItemsContext(army, phase.id, null);
   html += renderVirtuesContext(army, phase.id, null);
   html += renderSpecialRulesForPhase(army, phase);

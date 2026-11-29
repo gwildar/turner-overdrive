@@ -1,0 +1,134 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import { casualtiesOf, armyLosses } from "../context/casualties.js";
+import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
+import { buildCombatEntries } from "../context/combat-data.js";
+import {
+  saveCasualties,
+  saveUnitStatus,
+  saveCharacterAssignments,
+  resetGame,
+} from "../state.js";
+import { loadArmy } from "./helpers.js";
+
+const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
+const unit = (over = {}) => ({
+  id: "u.1",
+  name: "Spearmen",
+  category: "core",
+  strength: 20,
+  unitStrength: 20,
+  points: 150,
+  stats: [{ W: "1", T: "3" }],
+  ...over,
+});
+
+beforeEach(() => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+});
+
+describe("Victory Points a unit gives away (rulebook p. 286)", () => {
+  it("nothing while above 25%", () => {
+    saveCasualties("u.1", 14);
+    expect(casualtiesOf(unit())).toMatchObject({
+      left: 6,
+      vp: 0,
+      toQuarter: 1,
+    });
+  });
+
+  it("half (rounded up) at 25% or less of its starting Unit Strength", () => {
+    saveCasualties("u.1", 15);
+    expect(casualtiesOf(unit({ points: 151 }))).toMatchObject({
+      left: 5,
+      quarter: true,
+      vp: 76,
+      reason: "quarter",
+    });
+  });
+
+  it("half if fleeing; full if destroyed (or every model lost)", () => {
+    saveUnitStatus("u.1", "fleeing", true);
+    expect(casualtiesOf(unit())).toMatchObject({ vp: 75, reason: "fleeing" });
+    saveUnitStatus("u.1", "destroyed", true);
+    expect(casualtiesOf(unit())).toMatchObject({
+      vp: 150,
+      reason: "destroyed",
+    });
+    saveUnitStatus("u.1", "destroyed", false);
+    saveUnitStatus("u.1", "fleeing", false);
+    saveCasualties("u.1", 20);
+    expect(casualtiesOf(unit())).toMatchObject({ destroyed: true, vp: 150 });
+  });
+
+  it("a monster (Unit Strength = Wounds): Wounds, 25% of them", () => {
+    const monster = unit({
+      id: "m.1",
+      strength: 1,
+      unitStrength: 8,
+      points: 300,
+      stats: [{ W: "8", T: "6" }],
+    });
+    saveCasualties("m.1", 6);
+    expect(casualtiesOf(monster)).toMatchObject({
+      kind: "wounds",
+      max: 8,
+      left: 2,
+      vp: 150,
+    });
+  });
+
+  it("a lone character: only slain counts", () => {
+    const hero = unit({
+      id: "c.1",
+      category: "characters",
+      strength: 1,
+      unitStrength: 1,
+      points: 120,
+      stats: [{ W: "3", T: "4" }],
+    });
+    saveCasualties("c.1", 2);
+    expect(casualtiesOf(hero)).toMatchObject({
+      kind: "wounds",
+      left: 1,
+      vp: 0,
+    });
+    saveCasualties("c.1", 3);
+    expect(casualtiesOf(hero)).toMatchObject({ destroyed: true, vp: 120 });
+  });
+});
+
+describe("the army's running totals", () => {
+  it("General slain: its points + 100; standard lost: +50", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const general = army.units.find((u) => u.isGeneral);
+    const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+    saveUnitStatus(general.id, "destroyed", true);
+    saveUnitStatus(yeomen.id, "standardLost", true);
+    const { conceded, bonuses, totalPoints, pointsLeft } = armyLosses(army);
+    expect(bonuses.map((b) => b.vp)).toEqual([100, 50]);
+    expect(conceded).toBe(general.points + 150);
+    expect(pointsLeft).toBe(totalPoints - general.points);
+    expect(text(renderArmyStatus(army))).toContain("if the game ended now");
+  });
+
+  it("Losses lists damaged units; the rest are folded under Unharmed", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+    saveCasualties(yeomen.id, 5);
+    const html = renderLossesPanel(army);
+    expect(html.indexOf("Yeomen Guard")).toBeLessThan(html.indexOf("Unharmed"));
+  });
+
+  it("casualties update the combat card's Unit Strength, for units without ranks too", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const yeomen = army.units.find((u) => u.name === "Mounted Yeoman");
+    saveCasualties(yeomen.id, 2);
+    const card = buildCombatEntries(army).find((c) => c.unitId === yeomen.id);
+    expect(card.strength).toBe(4);
+    expect(card.unitStrength).toBe(8); // 2 per model
+    resetGame();
+    expect(casualtiesOf(yeomen).lost).toBe(0);
+  });
+});

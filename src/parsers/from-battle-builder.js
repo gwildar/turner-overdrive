@@ -10,6 +10,7 @@
  */
 
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
+import { RANGED_WEAPONS, COMBAT_WEAPONS } from "../data/weapons.js";
 
 /** @param {any} json */
 export function isBattleBuilderList(json) {
@@ -88,6 +89,20 @@ function loreKey(id, name) {
   if (LORES[id]) return id;
   const n = name.toLowerCase();
   return LORE_NAME_TO_KEY[n] ?? LORE_NAME_TO_KEY[`lore of ${n}`] ?? id;
+}
+
+/**
+ * A weapon's name with its army tag when the app has a version of that
+ * weapon for the army: "Fiery breath" in a Dark Elves list is
+ * "Fiery breath {dark elves}"
+ * @param {string} name
+ * @param {string} army - e.g. "dark-elves"
+ */
+function withFactionTag(name, army) {
+  const tagged = `${name.toLowerCase()} {${army.replace(/-/g, " ")}}`;
+  return RANGED_WEAPONS[tagged] || COMBAT_WEAPONS[tagged]
+    ? `${name} {${army.replace(/-/g, " ")}}`
+    : name;
 }
 
 /** Armour and shields can sit in "equipment" groups */
@@ -278,6 +293,12 @@ export function battleBuilderToOwb(json, catalog) {
     if (selected.length) raw.items.push({ name_en: "Magic Items", selected });
 
     raw.specialRules = { name_en: [...new Set(rules)].join(", ") };
+
+    // Weapons named the same in several armies are told apart the way Old
+    // World Builder does it, "Fiery breath {dark elves}" (the War Hydra's
+    // breath, unlike the Salamander's, is as strong as its remaining Wounds)
+    for (const e of [...raw.equipment, ...raw.options])
+      e.name_en = withFactionTag(e.name_en, army);
 
     const category = CATEGORIES.includes(u.categoryOverride)
       ? u.categoryOverride

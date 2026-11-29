@@ -1276,7 +1276,11 @@ const UNITS = {
         AS: "5",
         Regen: "5+",
         Stomps: "D3",
-        equipment: ["Wicked claws", "serrated maws", "fiery breath"],
+        equipment: [
+          "Wicked claws",
+          "serrated maws",
+          "fiery breath {dark elves}",
+        ],
       },
       {
         A: "1",

@@ -74,6 +74,7 @@ const ITEMS = [
     type: "weapon",
     points: 35,
     effect: "Magical Attacks, Magic Resistance (-2).",
+    // fights in combat; its Magic Resistance matters against enemy spells
     phases: ["combat", "strategy", "shooting"],
     subPhases: ["choose-fight"],
     s: "S",

@@ -1,0 +1,56 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import fs from "fs";
+import { parseArmyList } from "../army.js";
+import { battleBuilderToOwb } from "../parsers/from-battle-builder.js";
+import {
+  resolveMagicItems,
+  resolveMagicShootingWeapons,
+} from "../parsers/resolve.js";
+import { renderShootingContext } from "../context/shooting.js";
+import catalog from "../data/battle-builder-catalog.json";
+import { loadArmy } from "./helpers.js";
+
+const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+
+describe("War Hydra's Fiery Breath: S = remaining Wounds", () => {
+  beforeEach(() => localStorage.clear());
+
+  it("a Battle Builder list gets the Dark Elves breath, not the Salamander's", () => {
+    const json = JSON.parse(
+      fs.readFileSync(
+        "src/test/fixtures/dark-elves-monster-mash.bb.json",
+        "utf8",
+      ),
+    );
+    const army = parseArmyList(battleBuilderToOwb(json, catalog));
+    const hydra = army.units.find((u) => /Hydra/.test(u.name));
+    expect(hydra.shootingWeapons.map((w) => w.s)).toEqual(["W"]);
+    expect(text(renderShootingContext(army))).toContain("S = Wounds left");
+  });
+
+  it("shows S = Wounds left on an Old World Builder list too", () => {
+    const army = loadArmy("de-renegade-draft");
+    expect(text(renderShootingContext(army))).toContain("S = Wounds left");
+  });
+});
+
+describe("magic weapons in the Shooting phase", () => {
+  it("the Spelleater Axe is a hand weapon: not a shooting weapon", () => {
+    const items = resolveMagicItems(["Spelleater Axe"]);
+    expect(resolveMagicShootingWeapons(items)).toEqual([]);
+  });
+
+  it("missile weapons read their range however it's written", () => {
+    const ranges = [
+      "Staff of the Lost Sun",
+      "Death Globe",
+      "The Spear of Kurnous",
+    ].map((n) => resolveMagicShootingWeapons(resolveMagicItems([n]))[0]?.range);
+    expect(ranges).toEqual(['12"', '9"', '18"']);
+  });
+
+  it("the Exiles' Paladin isn't listed as a shooting unit", () => {
+    const army = loadArmy("bretonnian-exiles");
+    expect(text(renderShootingContext(army))).not.toContain("Spelleater Axe");
+  });
+});

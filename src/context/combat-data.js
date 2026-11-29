@@ -654,7 +654,7 @@ export function warbandLd(unit, ld, formation) {
 
 /**
  * A unit's static combat result bonus: Close Order (10+ Unit Strength), a
- * standard, and items that add to combat result (its joined characters'
+ * standard, the Battle Standard (when the BSB is with it), and items that add to combat result (its joined characters'
  * too); and whether it has a musician (which counts when the result is a
  * draw). Characters and ridden monsters get no Close Order bonus.
  * @param {import("../types").Unit} unit
@@ -673,8 +673,14 @@ export function staticCombatResult(
     bonuses.push("Close Order +1");
     total += 1;
   }
-  if (unit.hasStandard) {
+  // the unit's own standard (a BSB's banner counts below instead)
+  if (unit.hasStandard && !unit.isBSB) {
     bonuses.push("Standard +1");
+    total += 1;
+  }
+  // the Battle Standard: +1 more for the unit it's with
+  if ([unit, ...joined].some((m) => m.isBSB)) {
+    bonuses.push("Battle Standard +1");
     total += 1;
   }
   for (const model of [unit, ...joined])

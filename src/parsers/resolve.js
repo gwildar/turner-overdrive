@@ -554,11 +554,20 @@ export function resolveMagicShootingWeapons(
   const weapons = [];
   for (const item of magicItems) {
     if (item.type !== "weapon" || !item.phases?.includes("shooting")) continue;
+    // listed for the Shooting phase for another reason (the Spelleater
+    // Axe's Magic Resistance) but only used in combat
+    if (item.subPhases && !item.subPhases.includes("shoot")) continue;
     const profile =
       ruleset.rangedWeapons[item.name.toLowerCase()] ??
       ruleset.rangedWeapons[normaliseItemName(item.name)];
+    // 'Range 24"', 'Ranged (12"):' or '9" range'
     const range =
-      profile?.range ?? item.effect?.match(/Range (\d+)"/)?.[1] ?? null;
+      profile?.range ??
+      item.effect
+        ?.match(/Range(?:d)? \(?(\d+)"|(\d+)" range/i)
+        ?.slice(1)
+        .find(Boolean) ??
+      null;
     weapons.push({
       ...(profile ?? {}),
       name: item.name,

@@ -299,8 +299,8 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
         <div class="text-sm font-semibold text-wh-text mb-1">
           ${unitLabel({ name: unitName, strength: group.strength, merged: group.merged, customName: group.customName })}
         </div>
-        ${groupChips(group.unitIds, group.sharedRules, group.specificRules)}
         <div class="space-y-1">${group.weapons.map((r) => renderWeaponLine(r, group)).join("")}</div>
+        ${groupChips(group.unitIds, group.sharedRules, group.specificRules)}
       </div>`,
   );
   const others = otherRows.length

@@ -3,6 +3,7 @@ import {
   getCharacterAssignments,
   saveCharacterAssignments,
   saveFormationWidth,
+  saveFormationMode,
 } from "../state.js";
 import { formationOf } from "../context/formation.js";
 import { troopTypeOf, rankBonus } from "../utils/ranks.js";
@@ -89,10 +90,11 @@ function renderAddCharacter(unit, characters, unitOf) {
  */
 function renderAssignedChar(char) {
   return `
-    <div class="flex items-center justify-between mt-1 text-xs text-wh-accent"
+    <div class="flex items-center justify-between gap-2 mt-1.5 pl-2 pr-1 py-1 rounded bg-wh-card text-sm text-wh-accent"
       data-assigned-char="${char.id}">
       <span>${char.name}${renderCharTags(char)}</span>
-      <button class="remove-char-btn ml-2 text-wh-red hover:opacity-75" data-char-id="${char.id}">✕</button>
+      <button type="button" class="remove-char-btn shrink-0 inline-flex items-center gap-1 h-8 px-3 rounded border border-wh-border text-xs text-wh-muted hover:border-wh-red hover:text-wh-red"
+        data-char-id="${char.id}" aria-label="Remove ${char.name} from this unit">✕ Remove</button>
     </div>
   `;
 }
@@ -114,17 +116,20 @@ const STEP_BTN =
 
 /**
  * The block as dots, one per model, rank by rank: the front rank (joined
- * characters in the middle of it) bright, ranks that count marked, a rear
- * rank too short to count faded
+ * characters in the middle of it) bright, ranks that count marked, ranks
+ * too short to count faded. A Lance is drawn as its wedge.
  * @param {import("../types").Formation} f
  */
 function renderFormationDots(f) {
-  const rows = [];
-  for (let r = 0; r < f.ranks; r++) {
-    const inRank = Math.min(f.width, f.models - r * f.width);
-    const counts = r < f.countingRanks;
-    const label =
-      r === 0 ? "front" : !counts ? "\u2013" : r <= f.max ? "+1" : "";
+  const lance = f.mode === "lance";
+  let bonusSoFar = 0;
+  const rows = f.rankSizes.map((inRank, r) => {
+    const counts = inRank >= f.perRank && (lance || f.width >= f.perRank);
+    // in ranks the front rank doesn't add to the bonus; in a Lance every
+    // rank with enough models does
+    const adds = counts && (lance || r > 0) && bonusSoFar < f.max;
+    if (adds) bonusSoFar++;
+    const label = adds ? "+1" : r === 0 ? "front" : counts ? "" : "–";
     const firstChar = Math.floor((inRank - f.charactersInRanks) / 2);
     const dots = Array.from({ length: inRank }, (_, i) => {
       const isChar =
@@ -138,25 +143,67 @@ function renderFormationDots(f) {
             : "border border-wh-border rounded-[2px]";
       return `<span class="w-2 h-2 ${look}"></span>`;
     }).join("");
-    rows.push(`
+    const row = lance
+      ? `<span class="flex gap-[2px] justify-center">${dots}</span>`
+      : `<span class="grid gap-[2px] justify-start" style="grid-template-columns: repeat(${f.width}, 0.5rem)">${dots}</span>`;
+    return `
       <span class="text-[9px] font-mono text-right ${counts ? "text-wh-muted" : "text-wh-muted/50"}">${label}</span>
-      <span class="grid gap-[2px] justify-start" style="grid-template-columns: repeat(${f.width}, 0.5rem)">${dots}</span>`);
-  }
-  return `<div class="grid gap-x-2 gap-y-[2px] items-center overflow-x-auto" style="grid-template-columns: auto 1fr" aria-hidden="true">${rows.join("")}</div>`;
+      ${row}`;
+  });
+  return `<div class="grid gap-x-2 gap-y-[2px] items-center overflow-x-auto ${lance ? "max-w-48" : ""}" style="grid-template-columns: auto 1fr" aria-hidden="true">${rows.join("")}</div>`;
 }
 
 /**
- * Width stepper, the block, its Rank Bonus and width suggestions
+ * Ranks | Lance, for units with Lance Formation
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").Formation} f
+ */
+function renderModeSwitch(unit, f) {
+  if (!f.canLance) return "";
+  const option = (mode, label) => {
+    const on = f.mode === mode;
+    return `<button type="button" data-formation-mode="${mode}" data-unit="${unit.id}" aria-pressed="${on}"
+      class="px-3 h-7 text-xs ${on ? "bg-wh-accent text-wh-bg font-semibold" : "text-wh-muted hover:text-wh-text"}">${label}</button>`;
+  };
+  return `<div class="inline-flex rounded border border-wh-border overflow-hidden" role="group" aria-label="Formation">${option("ranks", "Ranks")}${option("lance", "Lance")}</div>`;
+}
+
+/**
+ * The formation: Ranks or Lance, the width (in ranks), the block, its Rank
+ * Bonus, width suggestions and how many casualties it can take
  * @param {import("../types").Unit} unit
  * @param {import("../types").Formation} f
  */
 function renderFormation(unit, f) {
+  const lance = f.mode === "lance";
+  const next = f.bonus - 1;
+  const casualties =
+    f.casualtiesBeforeDrop === 0
+      ? `The first casualty drops it to +${next}.`
+      : `Can lose ${f.casualtiesBeforeDrop} model${f.casualtiesBeforeDrop === 1 ? "" : "s"} before dropping to +${next}.`;
+
+  if (lance) {
+    // ranks of 1, 2, 3…: the first rank of perRank is rank perRank
+    const needed = (f.perRank * (f.perRank + 1)) / 2;
+    const hint =
+      f.bonus === 0
+        ? `Needs ${needed} models for +1 (a rank of ${f.perRank}).`
+        : casualties;
+    return `
+    <div class="mt-2 space-y-1.5">
+      ${renderModeSwitch(unit, f)}
+      ${renderFormationDots(f)}
+      <div class="text-xs font-mono text-wh-muted" data-formation-summary>Lance ${f.rankSizes.join("·")} · <span class="text-wh-phase-combat font-semibold">Rank Bonus +${f.bonus}</span> (max +${f.max})${f.lanceBonus ? ` · <span class="text-wh-phase-combat font-semibold">Lance +1</span>` : ""}</div>
+      <div class="text-[11px] text-wh-muted border-l-2 border-wh-accent-dim pl-2">${hint}</div>
+    </div>`;
+  }
+
   const rearShort = f.ranks > f.countingRanks && f.width >= f.perRank;
   const note =
     f.width < f.perRank
-      ? ` \u00B7 under ${f.perRank} wide, no ranks count`
+      ? ` · under ${f.perRank} wide, no ranks count`
       : rearShort
-        ? " \u00B7 rear rank doesn't count"
+        ? " · rear rank doesn't count"
         : "";
   // suggestions only when there's a Rank Bonus to be had
   const deepest = f.perRank;
@@ -172,24 +219,23 @@ function renderFormation(unit, f) {
   const hint =
     f.bonus === 0
       ? `Needs ${f.perRank * 2} models in ranks of ${f.perRank} for +1.`
-      : f.casualtiesBeforeDrop === 0
-        ? `The first casualty drops it to +${f.bonus - 1}.`
-        : `Can lose ${f.casualtiesBeforeDrop} model${f.casualtiesBeforeDrop === 1 ? "" : "s"} before dropping to +${f.bonus - 1}.`;
+      : casualties;
   return `
     <div class="mt-2 space-y-1.5">
+      ${renderModeSwitch(unit, f)}
       <div class="flex items-center gap-2 text-xs text-wh-muted">
         Models wide
-        <button type="button" class="${STEP_BTN}" data-width-unit="${unit.id}" data-delta="-1" aria-label="Narrower">\u2212</button>
+        <button type="button" class="${STEP_BTN}" data-width-unit="${unit.id}" data-delta="-1" aria-label="Narrower">−</button>
         <span class="font-mono text-wh-text w-6 text-center" data-formation-width>${f.width}</span>
         <button type="button" class="${STEP_BTN}" data-width-unit="${unit.id}" data-delta="1" aria-label="Wider">+</button>
       </div>
       ${renderFormationDots(f)}
-      <div class="text-xs font-mono text-wh-muted" data-formation-summary>${f.width} wide \u00D7 ${f.ranks} rank${f.ranks === 1 ? "" : "s"}${note} \u00B7 <span class="text-wh-phase-combat font-semibold">Rank Bonus +${f.bonus}</span> (max +${f.max})</div>
+      <div class="text-xs font-mono text-wh-muted" data-formation-summary>${f.width} wide × ${f.ranks} rank${f.ranks === 1 ? "" : "s"}${note} · <span class="text-wh-phase-combat font-semibold">Rank Bonus +${f.bonus}</span> (max +${f.max})</div>
       <div class="flex gap-1.5 flex-wrap">
         ${suggestions
           .map(
             (s) =>
-              `<button type="button" class="text-[11px] font-mono rounded border px-2 py-0.5 ${s.width === f.width ? "border-wh-accent text-wh-accent" : "border-wh-border text-wh-text hover:border-wh-accent"}" data-set-width="${s.width}" data-unit="${unit.id}" aria-pressed="${s.width === f.width}">${s.width} wide \u00B7 ${s.label}</button>`,
+              `<button type="button" class="text-[11px] font-mono rounded border px-2 py-0.5 ${s.width === f.width ? "border-wh-accent text-wh-accent" : "border-wh-border text-wh-text hover:border-wh-accent"}" data-set-width="${s.width}" data-unit="${unit.id}" aria-pressed="${s.width === f.width}">${s.width} wide · ${s.label}</button>`,
           )
           .join("")}
       </div>
@@ -345,6 +391,18 @@ function bindFormationsScreen(army) {
       const width = f.width + Number(btn.dataset.delta);
       if (width < 1 || width > f.startModels) return; // one rank at most
       saveFormationWidth(unit.id, width);
+      renderUnitAssignmentScreen(army);
+    });
+  });
+
+  /** @type {NodeListOf<HTMLElement>} */ (
+    document.querySelectorAll("[data-formation-mode]")
+  ).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      saveFormationMode(
+        btn.dataset.unit,
+        btn.dataset.formationMode === "lance" ? "lance" : "ranks",
+      );
       renderUnitAssignmentScreen(army);
     });
   });

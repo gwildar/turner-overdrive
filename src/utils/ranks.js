@@ -65,9 +65,9 @@ export function joinsRanks(character, unit) {
 
 /**
  * What a unit needs to claim a Rank Bonus, or null if it can't: models per
- * rank and the maximum bonus (Horde +1).
+ * rank and the maximum bonus (Horde +1), and whether it may form a Lance.
  * @param {import("../types").Unit} unit
- * @returns {{ perRank: number, max: number, horde: boolean } | null}
+ * @returns {{ perRank: number, max: number, horde: boolean, canLance: boolean } | null}
  */
 export function rankRules(unit) {
   if (isCharacter(unit)) return null;
@@ -75,7 +75,12 @@ export function rankRules(unit) {
   const table = TROOP_RANKS[troopTypeOf(unit)];
   if (!table) return null;
   const horde = hasRule(unit, "horde");
-  return { perRank: table.perRank, max: table.max + (horde ? 1 : 0), horde };
+  return {
+    perRank: table.perRank,
+    max: table.max + (horde ? 1 : 0),
+    horde,
+    canLance: hasRule(unit, "lance formation"),
+  };
 }
 
 /**
@@ -91,6 +96,57 @@ export function rankBonus(models, width, { perRank, max }) {
   const ranks = full + (rear > 0 ? 1 : 0);
   const counting = width < perRank ? 0 : full + (rear >= perRank ? 1 : 0);
   return { ranks, counting, bonus: Math.max(0, Math.min(counting - 1, max)) };
+}
+
+/**
+ * Models in each rank of a block at a width, front first
+ * @param {number} models
+ * @param {number} width
+ */
+export function rankSizes(models, width) {
+  const sizes = [];
+  for (let left = models; left > 0; left -= width)
+    sizes.push(Math.min(width, left));
+  return sizes;
+}
+
+/**
+ * A Lance (Forces of Fantasy p. 110): ranks of 1, 2, 3… models. It claims
+ * +1 for each rank with enough models for its troop type (so the front
+ * ranks rarely count), up to the troop type's maximum. "complete" ranks
+ * are those with their full count: a blunted Lance reforms that many wide.
+ * @param {number} models
+ * @param {{ perRank: number, max: number }} rules
+ */
+export function lanceRanks(models, { perRank, max }) {
+  const sizes = [];
+  for (let n = 1, left = models; left > 0; n++) {
+    sizes.push(Math.min(n, left));
+    left -= n;
+  }
+  const counting = sizes.filter((size) => size >= perRank).length;
+  const complete = sizes.filter((size, i) => size === i + 1).length;
+  return {
+    sizes,
+    ranks: sizes.length,
+    counting,
+    complete,
+    bonus: Math.min(counting, max),
+  };
+}
+
+/**
+ * Casualties a unit can take before its bonus drops, or null when it has
+ * none to lose
+ * @param {number} models
+ * @param {(models: number) => number} bonusAt - the bonus at a model count
+ */
+export function casualtiesBefore(models, bonusAt) {
+  const now = bonusAt(models);
+  if (now === 0) return null;
+  let lost = 0;
+  while (models - lost - 1 > 0 && bonusAt(models - lost - 1) === now) lost++;
+  return lost;
 }
 
 /**
@@ -115,9 +171,5 @@ export function widestAtBestBonus(models, rules) {
  * @param {{ perRank: number, max: number }} rules
  */
 export function casualtiesBeforeBonusDrops(models, width, rules) {
-  const now = rankBonus(models, width, rules).bonus;
-  if (now === 0) return null;
-  let lost = 0;
-  while (rankBonus(models - lost - 1, width, rules).bonus === now) lost++;
-  return lost;
+  return casualtiesBefore(models, (n) => rankBonus(n, width, rules).bonus);
 }

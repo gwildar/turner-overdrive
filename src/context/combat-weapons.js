@@ -445,10 +445,16 @@ function combatResultBadges(card) {
   const cr = card.combatResult;
   if (!cr) return "";
   const ranks = card.formation?.bonus ?? 0;
-  const parts = [...cr.bonuses, ...(ranks ? [`Ranks +${ranks}`] : [])];
+  const lance = card.formation?.lanceBonus ?? 0;
+  const parts = [
+    ...cr.bonuses,
+    ...(ranks ? [`Ranks +${ranks}`] : []),
+    ...(lance ? ["Lance +1"] : []),
+  ];
+  const withRanks = cr.total + ranks + lance;
   const pill =
-    cr.total + ranks > 0
-      ? `<span class="${PILL} border-wh-phase-combat/40 bg-wh-phase-combat/10 text-wh-phase-combat" title="Combat result: ${parts.join(", ")}"><span class="${PILL_LABEL}">CR</span>${baseToModified(`+${cr.total}`, `+${cr.total + ranks}`)}</span>`
+    withRanks > 0
+      ? `<span class="${PILL} border-wh-phase-combat/40 bg-wh-phase-combat/10 text-wh-phase-combat" title="Combat result: ${parts.join(", ")}"><span class="${PILL_LABEL}">CR</span>${baseToModified(`+${cr.total}`, `+${withRanks}`)}</span>`
       : "";
   const musician = cr.musician
     ? `<span class="shrink-0 text-sm" title="Musician" aria-label="Musician">\u{1F3BA}</span>`
@@ -499,7 +505,26 @@ function renderRanksRow(card) {
   if (!f) return "";
   const rankText = f.disrupted
     ? `Disrupted: no Rank Bonus`
-    : `${f.width} wide × ${f.ranks} · Ranks +${f.bonus}`;
+    : f.mode === "lance"
+      ? `Lance ${f.rankSizes.join("·")} · Ranks +${f.bonus}${f.lanceBonus ? " · Lance +1" : ""}`
+      : `${f.blunted ? "Blunted: " : ""}${f.width} wide × ${f.ranks} · Ranks +${f.bonus}`;
+  const toggle = (attr, label, pressed, extra = "") =>
+    `<button type="button" ${attr} ${extra} aria-pressed="${pressed}"
+        class="px-2 h-6 rounded border text-[11px] ${pressed ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-border text-wh-muted hover:border-wh-accent"}">${label}</button>`;
+  const toggles = [
+    // a Lance that's flanked or fails to make contact is blunted
+    f.canLance && (f.mode === "lance" || f.blunted)
+      ? toggle(
+          `data-blunted-unit="${card.unitId}"`,
+          "Blunted",
+          f.blunted,
+          `data-reform-width="${f.completeRanks}" title="Reforms into Close Order, ${f.completeRanks} wide"`,
+        )
+      : "",
+    f.mode === "ranks"
+      ? toggle(`data-disrupted-unit="${card.unitId}"`, "Disrupted", f.disrupted)
+      : "",
+  ].join("");
   const warning =
     !f.disrupted && f.casualtiesBeforeDrop === 0
       ? `<div class="text-[10px] text-wh-phase-combat mt-0.5">Next casualty loses a rank</div>`
@@ -513,8 +538,7 @@ function renderRanksRow(card) {
         <span class="font-mono text-wh-text w-5 text-center">${f.lost}</span>
         <button type="button" class="${STEP_BTN}" data-casualty-unit="${card.unitId}" data-delta="1" aria-label="One more model lost">+</button>
       </span>
-      <button type="button" data-disrupted-unit="${card.unitId}" aria-pressed="${f.disrupted}"
-        class="px-2 h-6 rounded border text-[11px] ${f.disrupted ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-border text-wh-muted hover:border-wh-accent"}">Disrupted</button>
+      ${toggles}
     </div>${warning}`;
 }
 

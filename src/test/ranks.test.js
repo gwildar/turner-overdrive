@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import {
   rankBonus,
   rankRules,
+  lanceRanks,
   widestAtBestBonus,
   casualtiesBeforeBonusDrops,
   joinsRanks,
@@ -12,6 +13,8 @@ import {
   saveFormationWidth,
   saveCasualties,
   saveDisrupted,
+  saveFormationMode,
+  saveBlunted,
   resetGame,
 } from "../state.js";
 import { loadArmy } from "./helpers.js";
@@ -72,11 +75,17 @@ describe("width suggestions", () => {
 
 describe("rankRules", () => {
   it("by troop type, Horde +1 to the maximum", () => {
-    expect(rankRules(unit("HC"))).toEqual({ perRank: 4, max: 1, horde: false });
+    expect(rankRules(unit("HC"))).toEqual({
+      perRank: 4,
+      max: 1,
+      horde: false,
+      canLance: false,
+    });
     expect(rankRules(unit("RI", { specialRules: [rule("horde")] }))).toEqual({
       perRank: 5,
       max: 3,
       horde: true,
+      canLance: false,
     });
   });
 
@@ -192,5 +201,91 @@ describe("Warband", () => {
     expect(card.strength).toBe(8);
     expect(card.unitStrength).toBe(8);
     expect(card.combatResult.bonuses).not.toContain("Close Order +1");
+  });
+});
+
+describe("Lance Formation", () => {
+  const HC = { perRank: 4, max: 1 };
+  const knights = (over = {}) =>
+    unit("HC", {
+      id: "k.1",
+      strength: 10,
+      unitStrength: 20,
+      specialRules: [rule("lance formation")],
+      ...over,
+    });
+
+  beforeEach(() => {
+    localStorage.clear();
+    resetGame();
+  });
+
+  it("ranks of 1, 2, 3…; +1 for each rank with enough models, up to the maximum", () => {
+    expect(lanceRanks(10, HC)).toEqual({
+      sizes: [1, 2, 3, 4],
+      ranks: 4,
+      counting: 1,
+      complete: 4,
+      bonus: 1,
+    });
+    expect(lanceRanks(9, HC)).toMatchObject({
+      sizes: [1, 2, 3, 3],
+      bonus: 0,
+      complete: 3,
+    });
+    // two ranks of 4+, still capped at +1 for Heavy Cavalry
+    expect(lanceRanks(15, HC)).toMatchObject({ counting: 2, bonus: 1 });
+  });
+
+  it("units with Lance Formation start in a Lance, with +1 at Unit Strength 5+", () => {
+    const f = formationOf(knights());
+    expect(f).toMatchObject({
+      mode: "lance",
+      rankSizes: [1, 2, 3, 4],
+      bonus: 1,
+      lanceBonus: 1,
+    });
+    // 2 knights: Unit Strength 4, no Lance bonus
+    saveCasualties("k.1", 8);
+    expect(formationOf(knights()).lanceBonus).toBe(0);
+  });
+
+  it("can be set to fight in ranks instead", () => {
+    saveFormationMode("k.1", "ranks");
+    expect(formationOf(knights())).toMatchObject({
+      mode: "ranks",
+      width: 4,
+      lanceBonus: 0,
+    });
+  });
+
+  it("blunted: reforms into Close Order, one model per complete rank, for the game", () => {
+    saveBlunted("k.1", 4);
+    const f = formationOf(knights());
+    expect(f).toMatchObject({
+      mode: "ranks",
+      blunted: true,
+      width: 4,
+      lanceBonus: 0,
+    });
+    expect(f.rankSizes).toEqual([4, 4, 2]);
+    expect(f.bonus).toBe(1);
+    // the Formations screen still shows the Lance as deployed
+    expect(formationOf(knights(), [], { atStart: true }).mode).toBe("lance");
+    resetGame();
+    expect(formationOf(knights()).blunted).toBe(false);
+  });
+
+  it("the Grail Knights' card: Lance +1 in the combat result", () => {
+    const army = loadArmy("bretonnia");
+    const card = buildCombatEntries(army).find(
+      (c) => c.unitName === "Grail Knight",
+    );
+    expect(card.formation).toMatchObject({
+      mode: "lance",
+      rankSizes: [1, 2, 3, 2],
+      bonus: 0,
+      lanceBonus: 1,
+    });
   });
 });

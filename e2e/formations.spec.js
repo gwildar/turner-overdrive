@@ -40,3 +40,27 @@ test("Formations: width sets the Rank Bonus; casualties and Disrupted update the
   await expect(ld).toHaveText(/^Ld\s*6$/);
   noErrors();
 });
+
+test("Lance: Grail Knights start in a Lance (+1), Blunted reforms them into Close Order", async ({
+  page,
+}) => {
+  const noErrors = failOnPageErrors(page);
+  await importList(page, "bretonnia.owb.json");
+  await page.goto("/unit-assignment");
+  const grail = page.locator(".unit-card", { hasText: "Grail Knights" });
+  await expect(grail.locator("[data-formation-summary]")).toHaveText(
+    /Lance 1·2·3·2 · Rank Bonus \+0.*Lance \+1/,
+  );
+
+  await startGameDirectly(page);
+  await page.goto("/game/1/combat/choose-fight");
+  const card = page
+    .locator("main .bg-wh-card", { hasText: "Grail Knight" })
+    .first();
+  const cr = card.locator("[title^='Combat result']");
+  await expect(cr).toHaveText(/\+2.*\+3/);
+  await card.getByRole("button", { name: "Blunted" }).click();
+  await expect(cr).toHaveText(/^CR\s*\+2$/);
+  await expect(card).toContainText("Blunted: 3 wide");
+  noErrors();
+});

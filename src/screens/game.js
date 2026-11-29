@@ -34,6 +34,7 @@ import {
   hasStartOfTurnRules,
 } from "../context/special-rules-context.js";
 import { bindFormationControls } from "../context/formation.js";
+import { renderFleeContext } from "../context/flee.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
 import { navigate } from "../navigate.js";
@@ -155,7 +156,7 @@ const PHASE_CASTER_RENDERERS = {
 const PHASE_RENDERERS = {
   rally: [(a) => renderCombatLeadershipContext(a, "Rally Leadership")],
   "declare-charges": [renderChargeContext],
-  "compulsory-moves": [renderRandomMoverContext],
+  "compulsory-moves": [renderRandomMoverContext, renderFleeContext],
   "remaining-moves": [renderMovementStatsContext],
   // Choose & Fight also covers Calculate Combat Result and Break Test
   "choose-fight": [

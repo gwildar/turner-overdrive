@@ -33,7 +33,8 @@ const ITEMS = [
     points: 15,
     effect:
       "Army General only. Friendly models within command range may re-roll any failed Panic or Rally test, unless the character is fleeing.",
-    phases: ["movement"],
+    phases: ["strategy", "shooting", "combat"],
+    subPhases: ["rally", "shoot", "break-test"],
   },
   {
     name: "Longstrider",
@@ -41,6 +42,7 @@ const ITEMS = [
     points: 10,
     effect: "Infantry only. +1 Movement modifier.",
     phases: ["movement"],
+    subPhases: ["declare-charges", "remaining-moves"],
   },
   {
     name: "Beastkiller",
@@ -174,7 +176,8 @@ const ITEMS = [
     points: 25,
     effect:
       "Bearer and their unit may re-roll any failed Fear, Panic, Rally or Terror tests.",
-    phases: ["movement", "combat"],
+    phases: ["strategy", "movement", "shooting", "combat"],
+    subPhases: ["rally", "declare-charges", "shoot", "choose-fight"],
   },
   {
     name: "Daemon-Slayer Scars",

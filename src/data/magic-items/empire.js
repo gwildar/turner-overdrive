@@ -286,6 +286,7 @@ const ITEMS = [
     effect:
       "Must be armed with lances. May re-roll a single natural 1 on Charge rolls. Gains Hatred (Warriors of Chaos, Beastmen Brayherds & Daemonic models). Characters and Inner Circle Knights gain Magic Resistance (-1). Does not apply to mounts.",
     phases: ["movement", "combat"],
+    subPhases: ["declare-charges", "choose-fight"],
     mr: -1,
   },
   {
@@ -365,6 +366,7 @@ const ITEMS = [
     effect:
       "Swiftstride characters only. The bearer and any unit they have joined may re-roll a D6 when using Swiftstride.",
     phases: ["movement"],
+    subPhases: ["declare-charges", "remaining-moves"],
   },
   {
     name: "Shroud of Iron",

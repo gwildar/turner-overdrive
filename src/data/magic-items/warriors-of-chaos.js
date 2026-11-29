@@ -404,7 +404,7 @@ const ITEMS = [
     type: "enchanted-item",
     points: 15,
     effect: `0-1 unit per 1,000 points. Unless they are wearing heavy armour or full plate armour, models with this Chaotic Trait gain the Vanguard special rule.`,
-    phases: ["movement"],
+    phases: ["passive"],
   },
   {
     name: `Prophetic Foresight`,

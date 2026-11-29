@@ -123,6 +123,7 @@ const ITEMS = [
     points: 20,
     effect: "Extra Attacks (+1), Impetuous, Magical Attacks.",
     phases: ["combat", "movement"],
+    subPhases: ["declare-charges", "choose-fight"],
     extremely: true,
     s: "S+1",
     ap: "—",
@@ -247,6 +248,7 @@ const ITEMS = [
     effect:
       "Infantry only. Heavy armour. The wearer gains Move Through Cover and Scouts special rules.",
     phases: ["movement"],
+    subPhases: ["remaining-moves"],
     armourBase: 5,
   },
   {
@@ -456,6 +458,7 @@ const ITEMS = [
     effect:
       "Regular infantry or heavy infantry only. The bearer gains Fly (8) and Swiftstride. However, the bearer cannot join a unit.",
     phases: ["movement"],
+    subPhases: ["declare-charges", "remaining-moves"],
   },
   {
     name: "Healing Potion",
@@ -584,6 +587,7 @@ const ITEMS = [
     points: 30,
     effect: "When the unit declares a charge, it may re-roll its Charge roll.",
     phases: ["movement"],
+    subPhases: ["declare-charges"],
     chargeMod: { range: 0, tag: "Rampage", color: "orange", order: 10 },
   },
   {
@@ -774,6 +778,7 @@ const ITEMS = [
     effect:
       "The bearer gains the Fly (9) special rule. When the bearer flies over an enemy unit during the Movement phase, that unit suffers D6 Strength 2, AP -1 hits.",
     phases: ["movement", "combat"],
+    subPhases: ["declare-charges", "remaining-moves", "choose-fight"],
   },
   {
     name: "Staff of Awakening",
@@ -954,6 +959,7 @@ const ITEMS = [
     effect:
       "A model (friend or foe) wishing to target the bearer with a spell or Bound spell must first pass a Leadership test (its own Ld); if failed, it must choose another target.",
     phases: ["strategy", "movement", "shooting", "combat"],
+    subPhases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
   },
   {
     name: "The Obsidian Pendant",
@@ -980,6 +986,7 @@ const ITEMS = [
     effect:
       "For a Leadership test or Break test, the unit may roll an extra D6 and discard the highest. The unit has -1 Movement.",
     phases: ["strategy", "movement", "combat"],
+    subPhases: ["rally", "declare-charges", "remaining-moves", "choose-fight"],
     label: "Ld/Break: roll 3D6, drop highest; -1 M",
   },
   {
@@ -989,6 +996,7 @@ const ITEMS = [
     effect:
       "Infantry only. The wearer gains the Ethereal, Fly (8) and Loner special rules.",
     phases: ["movement", "combat"],
+    subPhases: ["declare-charges", "remaining-moves", "choose-fight"],
   },
   {
     name: "Barrow-dirt",
@@ -1007,6 +1015,7 @@ const ITEMS = [
     effect:
       "The wearer (not their mount) gains the Furious Charge and Impetuous special rules.",
     phases: ["movement", "combat"],
+    subPhases: ["declare-charges", "choose-fight"],
   },
   {
     name: "The Tome of Oppression",
@@ -1015,6 +1024,7 @@ const ITEMS = [
     effect:
       "Infantry or cavalry only. Once per turn, when an enemy Wizard casts a spell, use it instead of a Wizardly dispel: both roll D6 + Toughness. Bearer higher: spell dispelled, the enemy Wizard takes a S4 AP -1 hit. Enemy higher: spell cast, the bearer takes a S4 AP -1 hit. Draw: dispelled, no hits.",
     phases: ["strategy", "movement", "shooting", "combat"],
+    subPhases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     opponentOnly: true,
   },
   {
@@ -1024,6 +1034,7 @@ const ITEMS = [
     effect:
       "Extremely Common. On a Wizardly dispel, any natural double except double 1 is an unbinding. A natural double 1: outclassed in the art as usual, and roll twice on the Miscast table, applying both.",
     phases: ["strategy", "movement", "shooting", "combat"],
+    subPhases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     opponentOnly: true,
     extremely: true,
   },

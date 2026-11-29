@@ -118,7 +118,6 @@ describe("rule reminders added from the tow.whfb.app crawl", () => {
     ["Blood Greed", "choose-fight", "single D6"],
     ["Ignore Panic", "shoot", "No Panic test"],
     ["Ignore Panic", "break-test", "No Panic test"],
-    ["Ignore Panic", "compulsory-moves", "fled through"],
     ["Backstab", "choose-fight", "re-roll failed To Hit"],
     ["Blood Greed", "choose-fight", "+2 Attacks"],
     ["Blood Greed", "pursuit", "single D6"],

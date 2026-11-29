@@ -877,251 +877,216 @@ function riderWeaponsOf(stats, weapons, crew) {
   return own;
 }
 
-/** @param {import("../types").Army} army */
+/**
+ * The combat profile of a character who has joined a unit: their own
+ * stats, weapons, mount and items, shown on the unit's card.
+ * @param {import("../types").Unit} char
+ * @param {Set<string>} grantedRules - rules the unit's items give everyone
+ */
+function joinedCharacterProfile(char, grantedRules) {
+  const stats = char.stats?.[0];
+  const { weapons, matched } = matchRiderWeapons(char);
+  const mount = char.mount ?? null;
+  const isRiddenMonster = isBigMount(mount);
+  const mountFights = mount?.a && mount.a !== "-";
+  const tw = mountedTW(parseInt(stats?.T) || 0, parseInt(stats?.W) || 0, mount);
+  const { itemNames, singleUseItems } = buildFilteredItems(char);
+  return {
+    name: char.name,
+    points: char.points,
+    i: stats?.I || "?",
+    ws: stats?.WS || "?",
+    s: stats?.S || "?",
+    a: stats?.A ? `${stats.A}${extraAttackBonus(char) ?? ""}` : "?",
+    t: isRiddenMonster ? `${tw.t}` : stats?.T || "?",
+    w: isRiddenMonster ? `${tw.w}` : stats?.W || "?",
+    ld: unitLdLabel(char),
+    as: char.armourSave ?? null,
+    mr: char.magicResistance ? parseInt(char.magicResistance) : null,
+    ward: char.ward ?? null,
+    regen: char.regen ?? null,
+    weapons: weapons.length > 0 ? weapons : [HAND_WEAPON],
+    mountWeapons: matchMountWeapons(char, matched),
+    mountA: mountFights ? mount.a : null,
+    mountS: mountFights ? mount.s : null,
+    mountI: mountFights ? mount.i : null,
+    mountWS: mountFights ? mount.ws : null,
+    mountName: mountFights ? mount.name : null,
+    crew: isRiddenMonster && mount.crew ? mountCrewProfiles(mount) : [],
+    impactHits: isRiddenMonster ? (mount.impactHits ?? null) : null,
+    tags: buildRiderTags(char, grantedRules),
+    combatRules: extractCombatRules(char),
+    itemNames,
+    singleUseItems,
+  };
+}
+
+/**
+ * What every combat card has, whatever the unit: identity, defences,
+ * items and banners (its joined characters' banners too), item bonuses,
+ * joined characters and Unit Strength.
+ */
+function cardBasics(unit, joined) {
+  const mr = unit.magicResistance ? parseInt(unit.magicResistance) : 0;
+  const { apMod, conditionalStrengthMods, grantedRules } = detectItemBonuses([
+    unit,
+    ...joined,
+  ]);
+  const items = buildFilteredItems(unit);
+  const joinedBanners = joinedCharacterBanners(joined);
+  return {
+    grantedRules, // used by the card builders, not shown
+    card: {
+      unitName: unit.name,
+      customName: unit.customName,
+      points: unit.points,
+      strength: unit.strength,
+      ld: unitLdLabel(unit),
+      as: unit.armourSave ?? null,
+      mr: mr !== 0 ? `${mr}` : null,
+      ward: unit.ward ?? null,
+      regen: unit.regen ?? null,
+      singleUseItems: items.singleUseItems,
+      itemNames: items.itemNames,
+      bannerNames: [...items.bannerNames, ...joinedBanners.names],
+      bannerLabels: { ...items.bannerLabels, ...joinedBanners.labels },
+      combatRules: extractCombatRules(unit),
+      apMod,
+      conditionalStrengthMods,
+      assignedCharProfiles: joined.map((c) =>
+        joinedCharacterProfile(c, grantedRules),
+      ),
+      unitStrength:
+        (unit.unitStrength ?? 0) +
+        joined.reduce((sum, c) => sum + (c.unitStrength ?? 0), 0),
+      detachments: detachmentProfiles(unit),
+    },
+  };
+}
+
+/** A unit the app has no profile for: name, items and a hand weapon */
+function unitWithoutStatsCard(unit, { card, grantedRules }) {
+  return {
+    ...card,
+    mount: null,
+    riderI: "?",
+    riderWS: "?",
+    riderS: "?",
+    riderA: "?",
+    t: "?",
+    w: "?",
+    iNum: 0,
+    riderWeapons: [HAND_WEAPON],
+    mountWeapons: [],
+    mountA: null,
+    mountS: null,
+    mountI: null,
+    mountWS: null,
+    mountName: null,
+    stomp: unit.stomp ?? null,
+    impactHits: unit.impactHits ?? null,
+    riderTags: buildRiderTags(unit, grantedRules),
+    crew: [],
+  };
+}
+
+/**
+ * A unit's combat card: its own models (rider), mount, crew and champions,
+ * with Toughness/Wounds as the mount or crew makes them.
+ */
+function unitCard(unit, stats, { card }) {
+  const mount = unit.mount ?? null;
+  const isRiddenMonster = isBigMount(mount);
+  // a mount line inside the unit's profiles (Knights Errant, Pegasus
+  // Knights); not for crewed units, whose beasts are crew
+  const embedded =
+    !isRiddenMonster && !stats.crewed ? findEmbeddedMount(unit) : null;
+  const hasEmbeddedMount = embedded?.statLine.A && embedded.statLine.A !== "-";
+  // units with detachments (Beast Pack) list their animals there instead
+  const champions =
+    unit.category !== "characters" && !unit.detachments?.length
+      ? findChampions(unit)
+      : [];
+  const crew = findCrewProfiles(unit);
+  const { riderWeapons, mountWeapons } = riderAndMountWeapons(
+    unit,
+    stats,
+    crew,
+    hasEmbeddedMount ? embedded : null,
+  );
+  const rider = {
+    i: stats.I || "?",
+    ws: stats.WS || "?",
+    s: stats.S || "?",
+    weapons: riderWeapons,
+  };
+  const mountStats = mountProfile(
+    stats,
+    mount,
+    isRiddenMonster,
+    embedded,
+    hasEmbeddedMount,
+  );
+  const tw = mountedTW(parseInt(stats.T) || 0, parseInt(stats.W) || 0, mount);
+  // a war machine (not a chariot) has the crew's Toughness
+  const crewToughness =
+    stats.crewed &&
+    stats.A === "-" &&
+    !stats.troopType?.some((t) => t.endsWith("Ch"));
+
+  return {
+    ...card,
+    mount: isRiddenMonster || mount?.a ? mount.name : null,
+    riderI: rider.i,
+    riderWS: rider.ws,
+    riderS: rider.s,
+    riderA: stats.A ? `${stats.A}${extraAttackBonus(unit) ?? ""}` : "?",
+    t: isRiddenMonster
+      ? `${tw.t}`
+      : crewToughness
+        ? crew[0]?.T || "?"
+        : stats.T || "?",
+    w: isRiddenMonster ? `${tw.w}` : stats.W || "?",
+    iNum: Math.max(parseInt(rider.i) || 0, parseInt(String(mountStats.i)) || 0),
+    riderWeapons,
+    mountWeapons,
+    mountA: mountStats.a,
+    mountS: mountStats.s,
+    mountI: mountStats.i,
+    mountWS: mountStats.ws,
+    mountName: mountStats.name,
+    mountArmourBane: mountStats.armourBane,
+    stomp: mount?.stomp || mountStats.stomp || (unit.stomp ?? null),
+    impactHits:
+      mount?.impactHits ||
+      embedded?.mountData?.impactHits ||
+      (unit.impactHits ?? null),
+    riderTags: buildRiderTags(unit),
+    crew: unitCrewProfiles(stats, crew, mount, isRiddenMonster),
+    champions: championProfiles(unit, champions, rider),
+    riderName: champions.length > 0 ? stats.Name : null,
+  };
+}
+
+/**
+ * One combat card per unit (joined characters shown with their unit),
+ * identical units on one card, fastest Initiative first.
+ * @param {import("../types").Army} army
+ */
 export function buildCombatEntries(army) {
   if (army.units.length === 0) return [];
-
   const { isJoined, joinedTo } = joinedCharacters(army);
 
   const entries = [];
-
-  for (const u of army.units) {
-    // Skip characters that are assigned to a host unit
-    if (isCharacter(u) && isJoined(u.id)) continue;
-
-    const assignedChars = joinedTo(u.id);
-    const allUnitsForBonuses = [u, ...assignedChars];
-    const { names: charBannerNames, labels: charBannerLabels } =
-      joinedCharacterBanners(assignedChars);
-
-    // Shared computation (applies to both stats and no-stats paths)
-    const unitMRNum = u.magicResistance ? parseInt(u.magicResistance) : 0;
-    const mergedMR = unitMRNum !== 0 ? `${unitMRNum}` : null;
-    const { apMod, conditionalStrengthMods, grantedRules } =
-      detectItemBonuses(allUnitsForBonuses);
-    const assignedCharProfiles = assignedChars.map((char) => {
-      const cStats = char.stats?.[0];
-      const { weapons: charWeapons, matched: charMatched } =
-        matchRiderWeapons(char);
-      const charMountWeapons = matchMountWeapons(char, charMatched);
-      const charMount = char.mount ?? null;
-      const charIsRiddenMonster = isBigMount(charMount);
-      let charMountA = null,
-        charMountS = null,
-        charMountI = null,
-        charMountWS = null,
-        charMountName = null;
-      if (charMount?.a && charMount.a !== "-") {
-        charMountA = charMount.a;
-        charMountS = charMount.s;
-        charMountI = charMount.i;
-        charMountWS = charMount.ws;
-        charMountName = charMount.name;
-      }
-      const charBaseT = parseInt(cStats?.T) || 0;
-      const charBaseW = parseInt(cStats?.W) || 0;
-      const charTW = mountedTW(charBaseT, charBaseW, charMount);
-      const charCrew =
-        charIsRiddenMonster && charMount.crew
-          ? mountCrewProfiles(charMount)
-          : [];
-      const { itemNames: charItemNames, singleUseItems: charSuItems } =
-        buildFilteredItems(char);
-      return {
-        name: char.name,
-        points: char.points,
-        i: cStats?.I || "?",
-        ws: cStats?.WS || "?",
-        s: cStats?.S || "?",
-        a: cStats?.A ? `${cStats.A}${extraAttackBonus(char) ?? ""}` : "?",
-        t: charIsRiddenMonster ? `${charTW.t}` : cStats?.T || "?",
-        w: charIsRiddenMonster ? `${charTW.w}` : cStats?.W || "?",
-        ld: unitLdLabel(char),
-        as: char.armourSave ?? null,
-        mr: char.magicResistance ? parseInt(char.magicResistance) : null,
-        ward: char.ward ?? null,
-        regen: char.regen ?? null,
-        weapons: charWeapons.length > 0 ? charWeapons : [HAND_WEAPON],
-        mountWeapons: charMountWeapons,
-        mountA: charMountA,
-        mountS: charMountS,
-        mountI: charMountI,
-        mountWS: charMountWS,
-        mountName: charMountName,
-        crew: charCrew,
-        impactHits: charIsRiddenMonster ? (charMount.impactHits ?? null) : null,
-        tags: buildRiderTags(char, grantedRules),
-        combatRules: extractCombatRules(char),
-        itemNames: charItemNames,
-        singleUseItems: charSuItems,
-      };
-    });
-
-    const stats = u.stats?.[0];
-    if (!stats) {
-      const {
-        itemNames: noStatsItemNames,
-        bannerNames: noStatsBannerNames,
-        bannerLabels: noStatsBannerLabels,
-        singleUseItems: noStatsSuItems,
-      } = buildFilteredItems(u);
-      entries.push({
-        unitName: u.name,
-        customName: u.customName,
-        points: u.points,
-        strength: u.strength,
-        mount: null,
-        riderI: "?",
-        riderWS: "?",
-        riderS: "?",
-        t: "?",
-        w: "?",
-        ld: unitLdLabel(u),
-        as: u.armourSave ?? null,
-        mr: mergedMR,
-        ward: u.ward ?? null,
-        regen: u.regen ?? null,
-        iNum: 0,
-        riderWeapons: [HAND_WEAPON],
-        riderA: "?",
-        mountWeapons: [],
-        mountA: null,
-        mountS: null,
-        mountI: null,
-        mountWS: null,
-        mountName: null,
-        stomp: u.stomp ?? null,
-        impactHits: u.impactHits ?? null,
-        singleUseItems: noStatsSuItems,
-        itemNames: noStatsItemNames,
-        bannerNames: [...noStatsBannerNames, ...charBannerNames],
-        bannerLabels: { ...noStatsBannerLabels, ...charBannerLabels },
-        riderTags: buildRiderTags(u, grantedRules),
-        combatRules: extractCombatRules(u),
-        apMod,
-        conditionalStrengthMods,
-        assignedCharProfiles,
-        unitStrength:
-          (u.unitStrength ?? 0) +
-          assignedChars.reduce((sum, c) => sum + (c.unitStrength ?? 0), 0),
-        crew: [],
-        detachments: detachmentProfiles(u),
-      });
-      continue;
-    }
-
-    const mount = u.mount ?? null;
-    const isRiddenMonster = isBigMount(mount);
-
-    // Check for embedded mount profile in unit stats (e.g. Knights Errant, Pegasus Knights)
-    // Skip for crewed units — their creature weapons come from stat line weapons field
-    const embedded =
-      !isRiddenMonster && !stats.crewed ? findEmbeddedMount(u) : null;
-    const hasEmbeddedMount =
-      embedded && embedded.statLine.A && embedded.statLine.A !== "-";
-
-    // Check for champion profiles (non-character units only)
-    // Units with detachments (e.g. Beast Pack) use detachments[] for their animal profiles —
-    // skip champion detection so we don't show all possible animals, only the ones present.
-    const champions =
-      u.category !== "characters" && !u.detachments?.length
-        ? findChampions(u)
-        : [];
-
-    // Check for crew profiles (crewed units like chariots)
-    const crew = findCrewProfiles(u);
-
-    const baseT = parseInt(stats.T) || 0;
-    const baseW = parseInt(stats.W) || 0;
-
-    const { riderWeapons, mountWeapons } = riderAndMountWeapons(
-      u,
-      stats,
-      crew,
-      hasEmbeddedMount ? embedded : null,
+  for (const unit of army.units) {
+    if (isCharacter(unit) && isJoined(unit.id)) continue;
+    const basics = cardBasics(unit, joinedTo(unit.id));
+    const stats = unit.stats?.[0];
+    entries.push(
+      stats
+        ? unitCard(unit, stats, basics)
+        : unitWithoutStatsCard(unit, basics),
     );
-
-    const riderI = stats.I || "?";
-    const riderWS = stats.WS || "?";
-    const riderS = stats.S || "?";
-
-    const {
-      i: mountI,
-      ws: mountWS,
-      a: mountA,
-      s: mountS,
-      name: mountName,
-      stomp: mountStomp,
-      armourBane: mountArmourBane,
-    } = mountProfile(stats, mount, isRiddenMonster, embedded, hasEmbeddedMount);
-
-    const {
-      itemNames: filteredItemNames,
-      bannerNames: filteredBannerNames,
-      bannerLabels: filteredBannerLabels,
-      singleUseItems: filteredSuItems,
-    } = buildFilteredItems(u);
-    entries.push({
-      unitName: u.name,
-      customName: u.customName,
-      points: u.points,
-      strength: u.strength,
-      mount: isRiddenMonster || (mount && mount.a) ? mount.name : null,
-      riderI,
-      riderWS,
-      riderS,
-      t: isRiddenMonster
-        ? `${mountedTW(baseT, baseW, mount).t}`
-        : stats.crewed &&
-            stats.A === "-" &&
-            !stats.troopType?.some((t) => t.endsWith("Ch"))
-          ? crew[0]?.T || "?"
-          : stats.T || "?",
-      w: isRiddenMonster
-        ? `${mountedTW(baseT, baseW, mount).w}`
-        : stats.W || "?",
-      ld: unitLdLabel(u),
-      as: u.armourSave ?? null,
-      mr: mergedMR,
-      ward: u.ward ?? null,
-      regen: u.regen ?? null,
-      iNum: Math.max(parseInt(riderI) || 0, parseInt(String(mountI)) || 0),
-      riderWeapons,
-      riderA: stats.A ? `${stats.A}${extraAttackBonus(u) ?? ""}` : "?",
-      mountWeapons,
-      mountA,
-      mountS,
-      mountI,
-      mountWS,
-      mountName,
-      mountArmourBane,
-      stomp: mount?.stomp || mountStomp || (u.stomp ?? null),
-      impactHits:
-        mount?.impactHits ||
-        embedded?.mountData?.impactHits ||
-        (u.impactHits ?? null),
-      singleUseItems: filteredSuItems,
-      itemNames: filteredItemNames,
-      bannerNames: [...filteredBannerNames, ...charBannerNames],
-      bannerLabels: { ...filteredBannerLabels, ...charBannerLabels },
-      riderTags: buildRiderTags(u),
-      combatRules: extractCombatRules(u),
-      crew: unitCrewProfiles(stats, crew, mount, isRiddenMonster),
-      champions: championProfiles(u, champions, {
-        i: riderI,
-        ws: riderWS,
-        s: riderS,
-        weapons: riderWeapons,
-      }),
-      riderName: champions.length > 0 ? stats.Name : null,
-      apMod,
-      conditionalStrengthMods,
-      assignedCharProfiles,
-      unitStrength:
-        (u.unitStrength ?? 0) +
-        assignedChars.reduce((sum, c) => sum + (c.unitStrength ?? 0), 0),
-      detachments: detachmentProfiles(u),
-    });
   }
 
   // Same unit, profile, weapons and items: one card

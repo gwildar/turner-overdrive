@@ -33,6 +33,7 @@ import {
   hasSpecialRulesForSubPhase,
   hasStartOfTurnRules,
 } from "../context/special-rules-context.js";
+import { bindFormationControls } from "../context/formation.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
 import { navigate } from "../navigate.js";
@@ -346,6 +347,7 @@ function nextVisibleIdx(army, from, direction) {
  */
 function bindGameActions(army) {
   bindScoringEvents(army, renderGameScreen);
+  bindFormationControls(army, renderGameScreen);
   bindReminders();
 
   document.getElementById("prev-btn")?.addEventListener("click", () => {

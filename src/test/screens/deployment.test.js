@@ -25,7 +25,7 @@ describe("Deployment screen", () => {
     const header = getApp().querySelector("header");
     expect(header.textContent).toContain(army.name);
     expect(header.textContent).toContain("Deploy");
-    expect(header.textContent).toContain("Characters");
+    expect(header.textContent).toContain("Formations");
     expect(header.textContent).toContain("First Turn");
     expect(header.querySelector("#setup-army-btn")).toBeTruthy();
   });

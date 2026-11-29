@@ -22,7 +22,7 @@ test("Choose & Fight: units, Break Test, Leadership and combat result", async ({
   expect(await cards.count()).toBeGreaterThan(5);
   // static combat result and musician beside it, on units that have them
   await expect(
-    page.locator("main [title^='Static combat result']").first(),
+    page.locator("main [title^='Combat result']").first(),
   ).toBeVisible();
   await expect(page.locator("main [title='Musician']").first()).toBeVisible();
   noErrors();

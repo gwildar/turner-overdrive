@@ -13,6 +13,12 @@ const KEYS = {
   timings: "tow-timings",
   startTime: "tow-start-time",
   assignments: "tow-character-assignments",
+  // Models wide per unit, set on the Formations screen: { [unitId]: width }
+  formations: "tow-formations",
+  // Models lost per unit this game: { [unitId]: count }
+  casualties: "tow-casualties",
+  // Units Disrupted in the current combat phase: { phase, unitIds }
+  disrupted: "tow-disrupted",
   activeLores: "tow-active-lores",
   schemaVersion: "tow-schema-version",
   deploymentTime: "tow-deployment-time",
@@ -129,6 +135,9 @@ export function clearArmy() {
   localStorage.removeItem(KEYS.spellSelections);
   localStorage.removeItem(KEYS.assignments);
   localStorage.removeItem(KEYS.activeLores);
+  localStorage.removeItem(KEYS.formations);
+  localStorage.removeItem(KEYS.casualties);
+  localStorage.removeItem(KEYS.disrupted);
 }
 
 // Core lore chosen per caster on the spell selection screen: { [unitId]: loreKey }.
@@ -411,6 +420,58 @@ export function resetGame() {
   save(KEYS.startTime, null);
   save(KEYS.deploymentTime, null);
   localStorage.removeItem(KEYS.scenario);
+  localStorage.removeItem(KEYS.casualties);
+  localStorage.removeItem(KEYS.disrupted);
+}
+
+// ─── Formations, casualties and disruption ──────────────────────────────────
+
+/** @returns {Record<string, number>} models wide, by unit id */
+export function getFormations() {
+  return load(KEYS.formations, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {number} width - models per rank
+ */
+export function saveFormationWidth(unitId, width) {
+  save(KEYS.formations, { ...getFormations(), [unitId]: width });
+}
+
+/** @returns {Record<string, number>} models lost this game, by unit id */
+export function getCasualties() {
+  return load(KEYS.casualties, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {number} lost
+ */
+export function saveCasualties(unitId, lost) {
+  save(KEYS.casualties, { ...getCasualties(), [unitId]: lost });
+}
+
+/** The combat phase now: a unit is Disrupted only for the one it was set in */
+function currentCombatPhase() {
+  return `${getRound()}:${getIsOpponentTurn() ? "opponent" : "you"}`;
+}
+
+/** @returns {Set<string>} ids of units Disrupted in this combat phase */
+export function getDisruptedUnits() {
+  const saved = load(KEYS.disrupted, null);
+  return new Set(saved?.phase === currentCombatPhase() ? saved.unitIds : []);
+}
+
+/**
+ * @param {string} unitId
+ * @param {boolean} disrupted
+ */
+export function saveDisrupted(unitId, disrupted) {
+  const ids = getDisruptedUnits();
+  if (disrupted) ids.add(unitId);
+  else ids.delete(unitId);
+  save(KEYS.disrupted, { phase: currentCombatPhase(), unitIds: [...ids] });
 }
 
 // Clear all app state

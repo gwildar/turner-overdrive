@@ -3,7 +3,7 @@ import { navigate } from "../navigate.js";
 
 const SETUP_PHASES = [
   { id: "spells", label: "Select Spells", bg: "bg-wh-setup-spells" },
-  { id: "characters", label: "Characters", bg: "bg-wh-setup-characters" },
+  { id: "characters", label: "Formations", bg: "bg-wh-setup-characters" },
   { id: "scenario", label: "Scenario", bg: "bg-wh-setup-scenario" },
   { id: "deploy", label: "Deploy", bg: "bg-wh-setup-deploy" },
   { id: "first-turn", label: "First Turn", bg: "bg-wh-setup-first-turn" },

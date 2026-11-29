@@ -70,27 +70,19 @@ describe("Unit assignment screen", () => {
     ).toBeTruthy();
   });
 
-  it("shows page title in main content, not in header", () => {
+  it("is titled Formations, and says what it's for", () => {
     renderUnitAssignmentScreen(army);
-    const header = getApp().querySelector("header");
     const main = getApp().querySelector("main");
-    expect(header.textContent).not.toContain("Place Characters in Units");
-    expect(main.querySelector("h2").textContent).toContain(
-      "Place Characters in Units",
-    );
-  });
-
-  it("shows Optional subtitle in title block", () => {
-    renderUnitAssignmentScreen(army);
+    expect(main.querySelector("h2").textContent).toContain("Formations");
     const titleBlock = getApp().querySelector("main > div.mb-4");
-    expect(titleBlock.textContent).toContain("Optional");
+    expect(titleBlock.textContent).toContain("Rank Bonus");
   });
 
   it("header shows army name, setup phases, and army button", () => {
     renderUnitAssignmentScreen(army);
     const header = getApp().querySelector("header");
     expect(header.textContent).toContain(army.name);
-    expect(header.textContent).toContain("Characters");
+    expect(header.textContent).toContain("Formations");
     expect(header.textContent).toContain("Deploy");
     expect(header.textContent).toContain("First Turn");
     expect(header.querySelector("#setup-army-btn")).toBeTruthy();

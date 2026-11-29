@@ -1,0 +1,196 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import {
+  rankBonus,
+  rankRules,
+  widestAtBestBonus,
+  casualtiesBeforeBonusDrops,
+  joinsRanks,
+} from "../utils/ranks.js";
+import { formationOf } from "../context/formation.js";
+import { warbandLd, buildCombatEntries } from "../context/combat-data.js";
+import {
+  saveFormationWidth,
+  saveCasualties,
+  saveDisrupted,
+  resetGame,
+} from "../state.js";
+import { loadArmy } from "./helpers.js";
+
+const RI = { perRank: 5, max: 2 };
+const RI_HORDE = { perRank: 5, max: 3 };
+
+const unit = (troopType, over = {}) => ({
+  id: "u.1",
+  name: "Test",
+  category: "core",
+  strength: 20,
+  specialRules: [],
+  stats: [{ troopType: [troopType] }],
+  ...over,
+});
+const rule = (id) => ({ id, displayName: id });
+
+describe("rankBonus", () => {
+  it("+1 per rank behind the first, up to the troop type's maximum", () => {
+    expect(rankBonus(10, 5, RI)).toMatchObject({ ranks: 2, bonus: 1 });
+    expect(rankBonus(33, 5, RI)).toMatchObject({ ranks: 7, bonus: 2 });
+    expect(rankBonus(33, 5, RI_HORDE).bonus).toBe(3);
+  });
+
+  it("a short rear rank counts only if it has enough models", () => {
+    expect(rankBonus(13, 5, RI)).toMatchObject({
+      ranks: 3,
+      counting: 2,
+      bonus: 1,
+    });
+    expect(rankBonus(26, 7, RI)).toMatchObject({
+      ranks: 4,
+      counting: 4,
+      bonus: 2,
+    });
+  });
+
+  it("narrower than the troop type's minimum: no ranks count", () => {
+    expect(rankBonus(20, 4, RI).bonus).toBe(0);
+  });
+});
+
+describe("width suggestions", () => {
+  it("widest that keeps the best bonus: 33 Horde infantry, 9 wide (+3)", () => {
+    expect(widestAtBestBonus(33, RI_HORDE)).toBe(9);
+    expect(rankBonus(33, 9, RI_HORDE).bonus).toBe(3);
+    expect(rankBonus(33, 10, RI_HORDE).bonus).toBe(2);
+  });
+
+  it("casualties before the bonus drops", () => {
+    // 5 wide, +3 needs 4 ranks: 20 models, so 13 can go
+    expect(casualtiesBeforeBonusDrops(33, 5, RI_HORDE)).toBe(13);
+    expect(casualtiesBeforeBonusDrops(10, 5, RI)).toBe(0);
+    expect(casualtiesBeforeBonusDrops(4, 5, RI)).toBeNull();
+  });
+});
+
+describe("rankRules", () => {
+  it("by troop type, Horde +1 to the maximum", () => {
+    expect(rankRules(unit("HC"))).toEqual({ perRank: 4, max: 1, horde: false });
+    expect(rankRules(unit("RI", { specialRules: [rule("horde")] }))).toEqual({
+      perRank: 5,
+      max: 3,
+      horde: true,
+    });
+  });
+
+  it("none for monsters, war machines, skirmishers and characters", () => {
+    expect(rankRules(unit("MCr"))).toBeNull();
+    expect(rankRules(unit("WM"))).toBeNull();
+    expect(
+      rankRules(unit("RI", { specialRules: [rule("skirmishers")] })),
+    ).toBeNull();
+    expect(rankRules(unit("RI", { category: "characters" }))).toBeNull();
+  });
+});
+
+describe("joinsRanks", () => {
+  const onFoot = unit("RI", {
+    category: "characters",
+    stats: [{ troopType: ["RI", "Ch"] }],
+  });
+  it("on foot with infantry, mounted with cavalry", () => {
+    expect(joinsRanks(onFoot, unit("RI"))).toBe(true);
+    expect(joinsRanks(onFoot, unit("HC"))).toBe(false);
+    const onHorse = { ...onFoot, mount: { troopType: "HC" } };
+    expect(joinsRanks(onHorse, unit("HC"))).toBe(true);
+  });
+
+  it("not on a monster", () => {
+    const onDragon = { ...onFoot, mount: { troopType: "MCr" } };
+    expect(joinsRanks(onDragon, unit("RI"))).toBe(false);
+  });
+});
+
+describe("formationOf", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    resetGame();
+  });
+
+  it("starts at the troop type's minimum width", () => {
+    const f = formationOf(unit("RI"));
+    expect(f).toMatchObject({ width: 5, models: 20, ranks: 4, bonus: 2 });
+  });
+
+  it("uses the width set on the Formations screen, and casualties", () => {
+    saveFormationWidth("u.1", 10);
+    saveCasualties("u.1", 8);
+    // 10 + 2: the rear rank is too short to count
+    const f = formationOf(unit("RI"));
+    expect(f).toMatchObject({ width: 10, lost: 8, models: 12, bonus: 0 });
+    // before the game: as deployed
+    expect(formationOf(unit("RI"), [], { atStart: true })).toMatchObject({
+      lost: 0,
+      models: 20,
+      bonus: 1,
+    });
+  });
+
+  it("joined characters fighting the same way take a place in the ranks", () => {
+    const hero = unit("RI", {
+      id: "c.1",
+      category: "characters",
+      strength: 1,
+      stats: [{ troopType: ["RI", "Ch"] }],
+    });
+    const f = formationOf(unit("RI", { strength: 9 }), [hero]);
+    expect(f).toMatchObject({ charactersInRanks: 1, models: 10, bonus: 1 });
+  });
+
+  it("Disrupted: no Rank Bonus, for this combat phase only", () => {
+    saveDisrupted("u.1", true);
+    expect(formationOf(unit("RI"))).toMatchObject({
+      disrupted: true,
+      bonus: 0,
+    });
+    localStorage.setItem("tow-round", "2"); // the next round's combat
+    expect(formationOf(unit("RI")).disrupted).toBe(false);
+  });
+
+  it("a new game clears casualties and keeps the width", () => {
+    saveFormationWidth("u.1", 10);
+    saveCasualties("u.1", 3);
+    resetGame();
+    expect(formationOf(unit("RI"))).toMatchObject({ width: 10, lost: 0 });
+  });
+});
+
+describe("Warband", () => {
+  it("Leadership plus the Rank Bonus, up to 10", () => {
+    const warband = unit("RI", { specialRules: [rule("warband")] });
+    expect(warbandLd(warband, "6", { bonus: 3 })).toBe("9");
+    expect(warbandLd(warband, "9", { bonus: 3 })).toBe("10");
+    expect(warbandLd(warband, "10", { bonus: 3 })).toBeNull();
+    expect(warbandLd(unit("RI"), "6", { bonus: 3 })).toBeNull();
+  });
+
+  it("the Yeomen Guard's card: Horde ranks into CR, Warband into Ld", () => {
+    localStorage.clear();
+    const army = loadArmy("bretonnian-exiles");
+    const card = buildCombatEntries(army).find(
+      (c) => c.unitName === "Yeoman Guard",
+    );
+    expect(card.formation).toMatchObject({ max: 3, bonus: 3 });
+    expect(card.ld).toBe("6");
+    expect(card.ldWithRanks).toBe("9");
+    expect(card.combatResult.bonuses).toContain("Close Order +1");
+  });
+
+  it("casualties: models, Unit Strength and Close Order follow them", () => {
+    localStorage.clear();
+    const army = loadArmy("bretonnian-exiles");
+    const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+    saveCasualties(yeomen.id, 25);
+    const card = buildCombatEntries(army).find((c) => c.unitId === yeomen.id);
+    expect(card.strength).toBe(8);
+    expect(card.unitStrength).toBe(8);
+    expect(card.combatResult.bonuses).not.toContain("Close Order +1");
+  });
+});

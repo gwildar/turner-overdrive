@@ -1,6 +1,7 @@
 import { panel } from "./panel.js";
 import { renderMiscastTable } from "./miscast.js";
 import { renderSpellLines } from "./combat-spells.js";
+import { renderCasualtyControls } from "./losses.js";
 import { displayUnitName, unitLabel } from "../utils/unit-name.js";
 import {
   HAND_WEAPON,
@@ -514,9 +515,6 @@ function statRow(t, w, ld, as_, mr, ward, regen, card = null) {
     </div>`;
 }
 
-const STEP_BTN =
-  "w-7 h-6 rounded bg-wh-surface border border-wh-border text-wh-text leading-none hover:border-wh-accent";
-
 /**
  * A unit's ranks on its combat card: formation and Rank Bonus, models
  * lost, and whether it's Disrupted this combat
@@ -554,13 +552,7 @@ function renderRanksRow(card) {
   return `
     <div class="flex items-center gap-2 flex-wrap mt-1 text-xs text-wh-muted">
       <span class="font-mono">${rankText}</span>
-      <span class="ml-auto inline-flex items-center gap-1">
-        Lost
-        <button type="button" class="${STEP_BTN}" data-casualty-unit="${card.unitId}" data-delta="-1" aria-label="One fewer model lost">−</button>
-        <span class="font-mono text-wh-text w-5 text-center">${f.lost}</span>
-        <button type="button" class="${STEP_BTN}" data-casualty-unit="${card.unitId}" data-delta="1" aria-label="One more model lost">+</button>
-      </span>
-      ${toggles}
+      <span class="ml-auto flex gap-1">${toggles}</span>
     </div>${warning}`;
 }
 
@@ -671,6 +663,16 @@ function renderBlessing(blessing, unitId) {
 }
 
 /**
+ * A single model's Wounds once it has lost some: "1/3"
+ * @param {any} w
+ * @param {import("../types").Casualties} [c]
+ */
+function woundsLabel(w, c) {
+  if (c?.kind !== "wounds" || c.lost === 0) return w;
+  return `<span class="text-wh-red">${c.left}</span><span class="text-wh-muted">/${c.max}</span>`;
+}
+
+/**
  * A joined character's section on its unit's card
  * @param {import("../types").JoinedCharacterProfile} ch
  * @param {number} apMod
@@ -683,8 +685,9 @@ function renderJoinedCharacter(ch, apMod) {
         <div class="text-[9px] uppercase tracking-wide text-wh-muted">${ch.name}</div>
         <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
       </div>
-      ${statRow(ch.t, ch.w, ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
+      ${statRow(ch.t, woundsLabel(ch.w, ch.casualties), ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
       ${renderBlessing(ch.blessing, ch.id)}
+      ${ch.casualties && ch.id ? renderCasualtyControls(ch.id, ch.casualties, { character: true }) : ""}
       ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
       ${ch.impactHits ? `<div class="text-xs text-wh-phase-combat mt-0.5">💥 Impact ${ch.impactHits}</div>` : ""}
       ${renderCombatRulesHtml(ch.combatRules)}
@@ -704,8 +707,9 @@ function renderJoinedCharacter(ch, apMod) {
 function renderCombatCard(r) {
   const joined = r.assignedCharProfiles || [];
   const defences = `
-    ${statRow(r.t, r.w, r.ld, r.as, r.mr, r.ward, r.regen, r)}
+    ${statRow(r.t, woundsLabel(r.w, r.casualties), r.ld, r.as, r.mr, r.ward, r.regen, r)}
     ${renderBlessing(r.blessing, r.unitId)}
+    ${r.casualties && r.unitId ? renderCasualtyControls(r.unitId, r.casualties) : ""}
     ${renderRanksRow(r)}
     ${renderBanners(r)}`;
   const weapons = `
@@ -726,7 +730,7 @@ function renderCombatCard(r) {
            ${renderFooter(r)}
          </div>`;
   return `
-    <div class="p-2 rounded bg-wh-card">
+    <div class="p-2 rounded bg-wh-card ${r.casualties?.destroyed ? "opacity-60" : ""}">
       <div class="flex justify-between items-start">
         <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}</div>
         <div class="text-right shrink-0 ml-2">

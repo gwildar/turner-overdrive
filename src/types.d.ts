@@ -598,6 +598,8 @@ export interface JoinedCharacterProfile {
   id?: string;
   /** The Blessing of the Lady's toggle (earned: Exiles) */
   blessing?: BlessingState | null;
+  /** Wounds lost this game and the VP they give away */
+  casualties?: Casualties;
 }
 
 /** One unit's card on the Combat Units panel (buildCombatEntries). */
@@ -628,6 +630,8 @@ export interface CombatCard {
   formation?: Formation | null;
   /** Bretonnia: the Blessing of the Lady's toggle (earned: Exiles) */
   blessing?: BlessingState | null;
+  /** Losses this game and the VP they give away */
+  casualties?: Casualties;
   /** Assailment spells the unit (or a lone character) can cast */
   spells?: CombatSpell[];
   /** Its casting rules and arcane items, listed with its spells */
@@ -726,6 +730,39 @@ export interface CombatSpell {
     item: string;
     note: string | null;
   } | null;
+}
+
+/** A unit's state this game, for scoring (src/context/casualties.js). */
+export interface UnitStatus {
+  fleeing?: boolean;
+  /** Destroyed or fled off the battlefield */
+  destroyed?: boolean;
+  /** Its standard taken as a trophy */
+  standardLost?: boolean;
+}
+
+/** A unit's losses and what they're worth to the opponent. */
+export interface Casualties {
+  /** Models for a unit, Wounds for a single model */
+  kind: "models" | "wounds";
+  /** Starting models or Wounds */
+  max: number;
+  lost: number;
+  left: number;
+  fleeing: boolean;
+  destroyed: boolean;
+  standardLost: boolean;
+  hasStandard: boolean;
+  /** At or below 25% of its starting Unit Strength (or Wounds) */
+  quarter: boolean;
+  /** VP the opponent scores from this unit if the game ended now */
+  vp: number;
+  /** Why: "destroyed", "fleeing", "quarter" or "" */
+  reason: "destroyed" | "fleeing" | "quarter" | "";
+  /** More losses before it's at 25% (null once it is, or can't be) */
+  toQuarter: number | null;
+  /** Points value */
+  points: number;
 }
 
 /** A unit's Blessing of the Lady (src/context/blessing.js). */

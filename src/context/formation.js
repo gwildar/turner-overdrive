@@ -14,6 +14,7 @@ import {
   saveBlunted,
   saveBlessingLost,
   saveBlessingGained,
+  saveUnitStatus,
 } from "../state.js";
 import {
   rankRules,
@@ -98,14 +99,34 @@ export function bindFormationControls(army, rerender) {
     document.querySelectorAll("[data-casualty-unit]")
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
-      const unit = army.units.find((u) => u.id === btn.dataset.casualtyUnit);
-      if (!unit) return;
-      const lost = getCasualties()[unit.id] ?? 0;
-      const next = lost + Number(btn.dataset.delta);
-      saveCasualties(unit.id, Math.max(0, Math.min(next, unit.strength ?? 1)));
+      const id = btn.dataset.casualtyUnit;
+      // models for a unit, Wounds for a single model
+      const max = Number(btn.dataset.max) || 1;
+      const lost = getCasualties()[id] ?? 0;
+      saveCasualties(
+        id,
+        Math.max(0, Math.min(lost + Number(btn.dataset.delta), max)),
+      );
       rerender(army);
     });
   });
+
+  /** @type {NodeListOf<HTMLButtonElement>} */ (
+    document.querySelectorAll("[data-status-unit]")
+  ).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const flag = /** @type {keyof import("../types").UnitStatus} */ (
+        btn.dataset.status
+      );
+      saveUnitStatus(
+        btn.dataset.statusUnit,
+        flag,
+        btn.getAttribute("aria-pressed") !== "true",
+      );
+      rerender(army);
+    });
+  });
+
   /** @type {NodeListOf<HTMLButtonElement>} */ (
     document.querySelectorAll("[data-blessing-unit]")
   ).forEach((btn) => {

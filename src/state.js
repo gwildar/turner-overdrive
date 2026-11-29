@@ -15,8 +15,11 @@ const KEYS = {
   assignments: "tow-character-assignments",
   // Models wide per unit, set on the Formations screen: { [unitId]: width }
   formations: "tow-formations",
-  // Models lost per unit this game: { [unitId]: count }
+  // Losses per unit this game: models for a unit, Wounds for a single
+  // model (character, monster…): { [unitId]: count }
   casualties: "tow-casualties",
+  // Per unit this game: { [unitId]: { fleeing, destroyed, standardLost } }
+  unitStatus: "tow-unit-status",
   // Units Disrupted in the current combat phase: { phase, unitIds }
   disrupted: "tow-disrupted",
   // Formation per unit that may form a Lance: { [unitId]: "lance" | "ranks" }
@@ -145,6 +148,7 @@ export function clearArmy() {
   localStorage.removeItem(KEYS.formations);
   localStorage.removeItem(KEYS.formationModes);
   localStorage.removeItem(KEYS.casualties);
+  localStorage.removeItem(KEYS.unitStatus);
   localStorage.removeItem(KEYS.disrupted);
   localStorage.removeItem(KEYS.blunted);
   localStorage.removeItem(KEYS.blessing);
@@ -431,9 +435,28 @@ export function resetGame() {
   save(KEYS.deploymentTime, null);
   localStorage.removeItem(KEYS.scenario);
   localStorage.removeItem(KEYS.casualties);
+  localStorage.removeItem(KEYS.unitStatus);
   localStorage.removeItem(KEYS.disrupted);
   localStorage.removeItem(KEYS.blunted);
   localStorage.removeItem(KEYS.blessing);
+}
+
+// ─── Unit status: fleeing, destroyed, standard lost ─────────────────────────
+
+/** @returns {Record<string, import("./types").UnitStatus>} */
+export function getUnitStatuses() {
+  return load(KEYS.unitStatus, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {keyof import("./types").UnitStatus} flag
+ * @param {boolean} on
+ */
+export function saveUnitStatus(unitId, flag, on) {
+  const all = getUnitStatuses();
+  all[unitId] = { ...all[unitId], [flag]: on };
+  save(KEYS.unitStatus, all);
 }
 
 // ─── Blessings of the Lady ──────────────────────────────────────────────────

@@ -13,6 +13,7 @@ import {
 import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
 import { renderScoreTable } from "./scoring-table.js";
+import { renderArmyStatus } from "../context/losses.js";
 
 /**
  * @param {import("../types").Army} army
@@ -59,6 +60,7 @@ export function renderGameOverScreen(army) {
   
         <main class="flex-1 overflow-y-auto p-4">
           <div class="max-w-2xl mx-auto">
+            ${army ? `<div class="mb-6">${renderArmyStatus(army, { final: true })}</div>` : ""}
             <h3 class="text-lg font-bold text-wh-text mb-4">${scoreLabel}</h3>
             ${noObjectives ? "" : renderTotals(totalYou, totalOpponent)}
 

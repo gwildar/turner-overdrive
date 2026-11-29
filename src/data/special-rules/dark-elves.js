@@ -106,7 +106,7 @@ const RULES = [
     description: "Once per game, may re-roll a single failed Casting roll.",
     phases: [
       "conjuration",
-      "remaining-moves",
+      { subPhaseId: "remaining-moves", yourTurnOnly: true },
       { subPhaseId: "shoot", yourTurnOnly: true },
       "choose-fight",
     ],

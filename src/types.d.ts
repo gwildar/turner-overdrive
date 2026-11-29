@@ -143,6 +143,8 @@ export interface MagicItem {
   subPhases?: SubPhaseId[];
   yourTurnOnly?: boolean;
   opponentOnly?: boolean;
+  /** Phases where it only matters on your turn (a charge item that also fights) */
+  yourTurnPhases?: PhaseId[];
   extremely?: boolean;
   singleUse?: boolean;
   maxPerModel?: number;
@@ -721,6 +723,11 @@ export interface DefensiveStats {
 
 /** A unit's row on the "Your Units" panel. */
 export interface DefensiveRow extends DefensiveStats {
+  id?: string;
+  /** Leadership with Warband's Rank Bonus, when ranks raise it */
+  ldWithRanks?: string | null;
+  /** Can claim a Rank Bonus (tracks its own casualties) */
+  ranked?: boolean;
   name: string;
   customName?: boolean;
   strength: number;

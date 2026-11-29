@@ -463,6 +463,16 @@ function combatResultBadges(card) {
 }
 
 /**
+ * The Leadership pill: base, and with ranks (Warband) when they raise it
+ * @param {string} ld
+ * @param {string | null} [withRanks]
+ * @param {string} [title]
+ */
+function leadershipPill(ld, withRanks = null, title = "Leadership") {
+  return `<span class="${PILL} border-wh-accent/40 bg-wh-accent/10 text-wh-accent" title="${title}"><span class="${PILL_LABEL} text-wh-accent-dim">Ld</span>${baseToModified(ld, withRanks ?? ld)}</span>`;
+}
+
+/**
  * T, W and defences; on unit cards, combat result and Leadership pills on
  * the right
  * @param {any} t
@@ -478,9 +488,7 @@ function statRow(t, w, ld, as_, mr, ward, regen, card = null) {
   const ldTitle = card?.ldWithRanks
     ? "Leadership (Warband: + Rank Bonus; not for Restraint or an Impetuous charge test)"
     : "Leadership";
-  const ldPill = ld
-    ? `<span class="${PILL} border-wh-accent/40 bg-wh-accent/10 text-wh-accent" title="${ldTitle}"><span class="${PILL_LABEL} text-wh-accent-dim">Ld</span>${baseToModified(ld, card?.ldWithRanks ?? ld)}</span>`
-    : "";
+  const ldPill = ld ? leadershipPill(ld, card?.ldWithRanks, ldTitle) : "";
   return `<div class="flex items-center gap-2 flex-wrap mt-0.5 pb-1 border-b border-wh-border">
       <span class="text-wh-text font-mono text-sm">T:${t}</span>
       <span class="text-wh-text font-mono text-sm">W:${w}</span>
@@ -745,7 +753,7 @@ export function renderDefensiveStatsContext(army) {
               ${r.regen ? `<span class="text-green-400 font-mono text-xs">\u{1F49A}Regen:${r.regen}</span>` : ""}
               ${r.mr ? `<span class="text-purple-400 font-mono text-xs">\u2728MR:${r.mr}</span>` : ""}
               ${r.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}
-              <span class="text-wh-muted font-mono text-xs ml-auto">Ld${r.ld}</span>
+              <span class="ml-auto">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}</span>
             </div>
             ${(r.chars || [])
               .map(

@@ -43,6 +43,7 @@ const ITEMS = [
     effect: "Infantry only. +1 Movement modifier.",
     phases: ["movement"],
     subPhases: ["declare-charges", "remaining-moves"],
+    yourTurnOnly: true,
   },
   {
     name: "Beastkiller",

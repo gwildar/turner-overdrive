@@ -126,6 +126,7 @@ const ITEMS = [
     effect: "Extra Attacks (+1), Impetuous, Magical Attacks.",
     phases: ["combat", "movement"],
     subPhases: ["declare-charges", "choose-fight"],
+    yourTurnPhases: ["movement"],
     extremely: true,
     s: "S+1",
     ap: "—",
@@ -251,6 +252,7 @@ const ITEMS = [
       "Infantry only. Heavy armour. The wearer gains Move Through Cover and Scouts special rules.",
     phases: ["movement"],
     subPhases: ["remaining-moves"],
+    yourTurnOnly: true,
     armourBase: 5,
   },
   {
@@ -461,6 +463,7 @@ const ITEMS = [
       "Regular infantry or heavy infantry only. The bearer gains Fly (8) and Swiftstride. However, the bearer cannot join a unit.",
     phases: ["movement"],
     subPhases: ["declare-charges", "remaining-moves"],
+    yourTurnOnly: true,
   },
   {
     name: "Healing Potion",
@@ -590,6 +593,7 @@ const ITEMS = [
     effect: "When the unit declares a charge, it may re-roll its Charge roll.",
     phases: ["movement"],
     subPhases: ["declare-charges"],
+    yourTurnOnly: true,
     chargeMod: { range: 0, tag: "Rampage", color: "orange", order: 10 },
   },
   {
@@ -781,6 +785,7 @@ const ITEMS = [
       "The bearer gains the Fly (9) special rule. When the bearer flies over an enemy unit during the Movement phase, that unit suffers D6 Strength 2, AP -1 hits.",
     phases: ["movement", "combat"],
     subPhases: ["declare-charges", "remaining-moves", "choose-fight"],
+    yourTurnPhases: ["movement"],
   },
   {
     name: "Staff of Awakening",
@@ -999,6 +1004,7 @@ const ITEMS = [
       "Infantry only. The wearer gains the Ethereal, Fly (8) and Loner special rules.",
     phases: ["movement", "combat"],
     subPhases: ["declare-charges", "remaining-moves", "choose-fight"],
+    yourTurnPhases: ["movement"],
   },
   {
     name: "Barrow-dirt",
@@ -1018,6 +1024,7 @@ const ITEMS = [
       "The wearer (not their mount) gains the Furious Charge and Impetuous special rules.",
     phases: ["movement", "combat"],
     subPhases: ["declare-charges", "choose-fight"],
+    yourTurnPhases: ["movement"],
   },
   {
     name: "The Tome of Oppression",

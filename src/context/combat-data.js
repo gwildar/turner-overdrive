@@ -1260,17 +1260,23 @@ export function buildDefensiveStatsEntries(army) {
   for (const u of army.units) {
     if (isCharacter(u) && isJoined(u.id)) continue;
     const stats = extractStats(u);
+    const joined = joinedTo(u.id);
+    // as on the combat cards: casualties, and Warband's Ld with ranks
+    const formation = formationOf(u, joined);
     entries.push({
+      id: u.id,
       name: u.name,
       customName: u.customName,
-      strength: u.strength,
+      strength: (u.strength ?? 1) - (formation?.lost ?? 0),
       ...stats,
+      ldWithRanks: warbandLd(u, stats.ld, formation),
+      ranked: Boolean(formation),
       ldNum: parseInt(stats.ld) || 0,
-      chars: joinedTo(u.id).map((c) => ({ name: c.name, ...extractStats(c) })),
+      chars: joined.map((c) => ({ name: c.name, ...extractStats(c) })),
     });
   }
-  return mergeDuplicates(
-    entries,
-    (e) => `${e.name}||${e.t}||${e.w}||${e.as}`,
+  return mergeDuplicates(entries, (e) =>
+    // a unit with ranks has its own casualties: never merged
+    e.ranked ? e.id : `${e.name}||${e.t}||${e.w}||${e.as}`,
   ).sort((a, b) => b.ldNum - a.ldNum);
 }

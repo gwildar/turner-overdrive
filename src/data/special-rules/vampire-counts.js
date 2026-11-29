@@ -6,6 +6,7 @@ const RULES = [
     phases: [
       {
         subPhaseId: "remaining-moves",
+        yourTurnOnly: true,
         description:
           "Cannot march (unless using Fly). Immune to Psychology. Unbreakable — Gives Ground instead of breaking.",
       },
@@ -132,7 +133,10 @@ const RULES = [
     displayName: "Accursed Reliquary",
     description:
       "Friendly Necromantic Undead units within this model's Command range have +1 Movement and +1 Initiative.",
-    phases: ["remaining-moves", "choose-fight"],
+    phases: [
+      { subPhaseId: "remaining-moves", yourTurnOnly: true },
+      "choose-fight",
+    ],
   },
   {
     id: "blasphemous tome",

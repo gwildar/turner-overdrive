@@ -126,6 +126,7 @@ const ITEMS = [
       "Skink Heroes with infantry troop type only. The bearer gains Fly (10) and Swiftstride.",
     phases: ["movement"],
     subPhases: ["declare-charges", "remaining-moves"],
+    yourTurnOnly: true,
   },
   {
     name: "Transcendent Healing",

@@ -159,12 +159,31 @@ function renderWeaponLine(r, group) {
     </div>`;
 }
 
+/** A weapon that can't be used to Stand & Shoot */
+const isCumbersome = (weapon) =>
+  (weapon?.rules || []).some((r) => /^cumbersome\b/i.test(r));
+
 /**
+ * Your shooting units and their weapons. As a charge reaction (your
+ * opponent's Movement phase): titled Stand & Shoot, without Cumbersome
+ * weapons, which can't be used for it.
  * @param {import("../types").Army} army
+ * @param {{ chargeReaction?: boolean }} [opts]
  * @returns {string}
  */
-export function renderShootingContext(army) {
-  const { groups, weaponRows, otherRows } = shootingRows(army);
+export function renderShootingContext(army, { chargeReaction = false } = {}) {
+  const rows = shootingRows(army);
+  const { weaponRows, otherRows } = rows;
+  let { groups } = rows;
+  if (chargeReaction) {
+    const usable = new Map();
+    for (const [name, g] of groups) {
+      const weapons = g.weapons.filter((r) => !isCumbersome(r.weapon));
+      if (weapons.length) usable.set(name, { ...g, weapons });
+    }
+    groups = usable;
+    if (groups.size === 0) return "";
+  }
   if (weaponRows.length === 0 && otherRows.length === 0) return "";
 
   const unitCards = [...groups.entries()].map(
@@ -183,6 +202,14 @@ export function renderShootingContext(army) {
         <p class="text-xs text-wh-text">${otherRows.map((r) => unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, customName: r.customName }) + (r.bs ? ` BS${r.bs}` : "")).join(", ")}</p>
       </div>`
     : "";
+
+  if (chargeReaction)
+    return panel(
+      "shooting",
+      "Stand & Shoot",
+      `<p class="text-xs text-wh-muted mb-2">Charge reaction: shoot at the charging unit before it moves. Not if it starts closer than its Movement, unless the weapon has Quick Shot. Fire &amp; Flee units then flee.</p>
+       <div class="space-y-2">${unitCards.join("")}</div>`,
+    );
 
   return panel(
     "shooting",

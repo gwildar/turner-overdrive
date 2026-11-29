@@ -6,12 +6,20 @@ import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getCasters } from "../army.js";
 import { getApp, renderScreen } from "./_app.js";
 
+/**
+ * @param {import("../types").Unit} unit
+ * @returns {string}
+ */
 function renderMagicItemNames(unit) {
   if (!unit.magicItems?.length) return "";
   const names = unit.magicItems.map((i) => i.name).join(", ");
   return `<div class="text-wh-muted text-[10px] mt-0.5">${names}</div>`;
 }
 
+/**
+ * @param {import("../types").Unit} char
+ * @returns {string}
+ */
 function renderCharTags(char) {
   return [
     char.isGeneral
@@ -23,6 +31,10 @@ function renderCharTags(char) {
   ].join("");
 }
 
+/**
+ * @param {import("../types").Unit} char
+ * @returns {string}
+ */
 function renderCharCard(char) {
   return `
     <div class="p-2 rounded bg-wh-card border border-wh-border cursor-grab active:cursor-grabbing mb-2 select-none touch-none"
@@ -34,6 +46,10 @@ function renderCharCard(char) {
   `;
 }
 
+/**
+ * @param {import("../types").Unit} char
+ * @returns {string}
+ */
 function renderAssignedChar(char) {
   return `
     <div class="flex items-center justify-between mt-1 text-xs text-wh-accent"
@@ -44,6 +60,11 @@ function renderAssignedChar(char) {
   `;
 }
 
+/**
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").Unit[]} assignedChars
+ * @returns {string}
+ */
 function renderUnitCard(unit, assignedChars) {
   return `
     <div class="p-2 rounded border border-wh-border bg-wh-surface mb-2 unit-drop-zone"
@@ -57,6 +78,9 @@ function renderUnitCard(unit, assignedChars) {
   `;
 }
 
+/**
+ * @param {import("../types").Army} army
+ */
 export function renderUnitAssignmentScreen(army) {
   renderScreen(() => {
     const { isJoined, joinedTo } = joinedCharacters(army);
@@ -125,6 +149,9 @@ export function renderUnitAssignmentScreen(army) {
   });
 }
 
+/**
+ * @param {import("../types").Army} army
+ */
 function bindDragDrop(army) {
   /** @type {NodeListOf<HTMLElement>} */ (
     document.querySelectorAll("[data-char-id][draggable]")

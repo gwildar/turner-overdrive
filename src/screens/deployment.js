@@ -16,7 +16,11 @@ const DEPLOYMENT_RULE_IDS = [
 ];
 const POST_DEPLOYMENT_RULE_IDS = ["the arrow of kurnous"];
 
-/** The unit's resolved rules with one of these ids */
+/**
+ * The unit's resolved rules with one of these ids
+ * @param {import("../types").Unit} unit
+ * @param {string[]} ids
+ */
 function rulesWithIds(unit, ids) {
   return (unit.specialRules || []).filter((r) =>
     ids.some((id) => isRule(r, id)),
@@ -32,6 +36,8 @@ const getPostDeploymentRules = (unit) =>
  * Renegade draft's version shows): its deployment entry (The Arrow of
  * Kurnous), else its description (Scouts, Vanguard), else its first step
  * entry (Ambushers only describes itself per step).
+ * @param {import("../types").ResolvedRule} rule
+ * @returns {string}
  */
 function ruleDescription(rule) {
   const phaseEntries = (rule.phases ?? []).filter((p) => typeof p === "object");
@@ -61,6 +67,10 @@ function renderExplainer() {
   `;
 }
 
+/**
+ * @param {import("../types").Unit} unit
+ * @returns {string}
+ */
 function renderUnitCard(unit) {
   const rules = getDeploymentRules(unit);
   return `
@@ -81,6 +91,10 @@ function renderUnitCard(unit) {
   `;
 }
 
+/**
+ * @param {import("../types").DeploymentCard} card
+ * @returns {string}
+ */
 function renderDeploymentCard(card) {
   return `
     <div class="bg-wh-surface border border-${card.colour}/30 rounded-lg p-4 mb-4">
@@ -93,6 +107,10 @@ function renderDeploymentCard(card) {
   `;
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 function renderDeploymentCards(army) {
   const slugCards = ARMY_SLUG_DEPLOYMENT_CARDS[army.armySlug] || [];
   const compositionCards =
@@ -102,6 +120,10 @@ function renderDeploymentCards(army) {
   return [...slugCards, ...compositionCards].map(renderDeploymentCard).join("");
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 function renderDeploymentUnits(army) {
   const units = army.units.filter((u) => getDeploymentRules(u).length > 0);
   if (units.length === 0) return "";
@@ -113,6 +135,10 @@ function renderDeploymentUnits(army) {
   `;
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 function renderPostDeploymentUnits(army) {
   const units = army.units.filter((u) => getPostDeploymentRules(u).length > 0);
   if (units.length === 0) return "";
@@ -142,6 +168,9 @@ function renderPostDeploymentUnits(army) {
   `;
 }
 
+/**
+ * @param {import("../types").Army} army
+ */
 export function renderDeploymentScreen(army) {
   renderScreen(() => {
     if (getStartTime() === null) {

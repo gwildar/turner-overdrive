@@ -8,6 +8,9 @@ export const router = new Navigo("/");
 /** @type {Set<() => void>} */
 const navigationListeners = new Set();
 
+/**
+ * @param {string} path
+ */
 export function navigate(path) {
   router.navigate(path);
   for (const listener of navigationListeners) listener();

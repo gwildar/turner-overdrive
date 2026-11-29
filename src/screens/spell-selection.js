@@ -6,6 +6,11 @@ import {
 } from "../state.js";
 import { formatSlug } from "../helpers.js";
 
+/**
+ * @param {import("../types").Army} army
+ * @param {import("../types").Unit[]} casters
+ * @returns {string}
+ */
 export function renderSpellSelection(army, casters) {
   const selections = getSpellSelections();
 
@@ -285,6 +290,9 @@ function renderSpellCheckbox(loreKey, spell, unitId, unitSelections, disabled) {
   `;
 }
 
+/**
+ * @param {import("../types").Army} army
+ */
 export function bindSpellSelectors(army) {
   /** @type {NodeListOf<HTMLSelectElement>} */ (
     document.querySelectorAll(".lore-select")

@@ -40,6 +40,9 @@ import { getApp, renderScreen } from "./_app.js";
 
 const allSubPhases = getAllSubPhases();
 
+/**
+ * @param {import("../types").Army} army
+ */
 export function renderGameScreen(army) {
   renderScreen(() => {
     if (getStartTime() === null) {
@@ -164,6 +167,12 @@ const PHASE_RENDERERS = {
   ],
 };
 
+/**
+ * @param {import("../types").Army} army
+ * @param {import("../types").Phase} phase
+ * @param {import("../types").Step} subPhase
+ * @returns {string}
+ */
 function renderPhaseContext(army, phase, subPhase) {
   const lightweight = getDisplayMode() === "lightweight";
   let html = "";
@@ -212,6 +221,12 @@ function renderPhaseContext(army, phase, subPhase) {
   return html;
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @param {number} newPhaseIdx
+ * @param {boolean} isOpponentTurn
+ * @param {boolean} [isPrev]
+ */
 function recordAndNavigate(army, newPhaseIdx, isOpponentTurn, isPrev) {
   recordCurrentPhaseTime(false);
   const newRound =
@@ -228,15 +243,27 @@ function recordAndNavigate(army, newPhaseIdx, isOpponentTurn, isPrev) {
   }
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @returns {boolean}
+ */
 function hasReserveMove(army) {
   return army.units.some((u) => hasRule(u, "reserve move"));
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @returns {boolean}
+ */
 function hasCommandContent(army) {
   if (hasSpecialRulesForSubPhase(army, "command")) return true;
   return army.units.some((u) => hasRule(u, "rallying cry"));
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @returns {boolean}
+ */
 function hasStartOfTurnContent(army) {
   if (getScenarioOptions().specialFeatures) return true;
   const round = getRound();
@@ -255,6 +282,9 @@ function hasStartOfTurnContent(army) {
 /**
  * Whether a sub-phase should be skipped for this army (direction-independent).
  * Shared between getVisibleSubPhases and nextVisibleIdx.
+ * @param {import("../types").Army} army
+ * @param {import("../types").SubPhaseId} subPhaseId
+ * @returns {boolean}
  */
 function shouldSkipSubPhase(army, subPhaseId) {
   if (subPhaseId === "reserve-moves" && !hasReserveMove(army)) return true;
@@ -263,6 +293,9 @@ function shouldSkipSubPhase(army, subPhaseId) {
   return false;
 }
 
+/**
+ * @param {import("../types").Army} army
+ */
 function getVisibleSubPhases(army) {
   return allSubPhases.filter(({ subPhase }) => {
     if (subPhase.id === "start-of-turn" && !hasStartOfTurnContent(army))
@@ -271,11 +304,21 @@ function getVisibleSubPhases(army) {
   });
 }
 
-/** Index (into getAllSubPhases()) of the first sub-phase shown at the start of your turn. */
+/**
+ * Index (into getAllSubPhases()) of the first sub-phase shown at the start of your turn.
+ * @param {import("../types").Army} army
+ * @returns {number}
+ */
 export function firstVisibleSubPhaseIdx(army) {
   return nextVisibleIdx(army, -1, 1);
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @param {number} from
+ * @param {1 | -1} direction
+ * @returns {number}
+ */
 function nextVisibleIdx(army, from, direction) {
   let idx = from + direction;
   while (idx >= 0 && idx < allSubPhases.length) {
@@ -298,6 +341,9 @@ function nextVisibleIdx(army, from, direction) {
   return -1;
 }
 
+/**
+ * @param {import("../types").Army} army
+ */
 function bindGameActions(army) {
   bindScoringEvents(army, renderGameScreen);
   bindReminders();

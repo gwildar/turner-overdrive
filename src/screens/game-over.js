@@ -14,6 +14,9 @@ import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
 import { renderScoreTable } from "./scoring-table.js";
 
+/**
+ * @param {import("../types").Army} army
+ */
 export function renderGameOverScreen(army) {
   renderScreen(() => {
     const scores = getScores();
@@ -84,7 +87,12 @@ export function renderGameOverScreen(army) {
   });
 }
 
-/** Your total and the opponent's, side by side */
+/**
+ * Your total and the opponent's, side by side
+ * @param {number} you
+ * @param {number} opponent
+ * @returns {string}
+ */
 function renderTotals(you, opponent) {
   const total = (label, value, colour) => `
     <div class="bg-wh-surface rounded-lg border border-wh-border p-4 text-center">
@@ -94,7 +102,12 @@ function renderTotals(you, opponent) {
   return `<div class="grid grid-cols-2 gap-4 mb-6">${total("Your Total", you, "text-wh-accent")}${total("Opponent Total", opponent, "text-wh-red")}</div>`;
 }
 
-/** A two-column table: label | value (e.g. Condition | VP) */
+/**
+ * A two-column table: label | value (e.g. Condition | VP)
+ * @param {[string, string | number][]} rows
+ * @param {[string, string]} [headings]
+ * @returns {string}
+ */
 function vpTable(rows, [left, right] = ["Condition", "VP"]) {
   return `
     <table class="w-full text-xs">
@@ -108,6 +121,11 @@ function vpTable(rows, [left, right] = ["Condition", "VP"]) {
     </table>`;
 }
 
+/**
+ * @param {string} title
+ * @param {string} body
+ * @returns {string}
+ */
 function scenarioCard(title, body) {
   return `
     <div class="bg-wh-surface rounded-lg border border-wh-border p-4 mb-4">
@@ -116,7 +134,12 @@ function scenarioCard(title, body) {
     </div>`;
 }
 
-/** Victory points for the scenario options in play, to score by hand */
+/**
+ * Victory points for the scenario options in play, to score by hand
+ * @param {import("../types").ScenarioOptions} opts
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 function renderScenarioScoring(opts, army) {
   const cards = [];
   if (opts.baggageTrains)
@@ -138,6 +161,7 @@ function renderScenarioScoring(opts, army) {
     );
   if (opts.domination) {
     // Unit Strength decides each quarter: your units, biggest first
+    /** @type {[string, number][]} */
     const byStrength = army.units
       .slice()
       .sort((a, b) => (b.unitStrength ?? 0) - (a.unitStrength ?? 0))

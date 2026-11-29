@@ -9,6 +9,11 @@ const SETUP_PHASES = [
   { id: "first-turn", label: "First Turn", bg: "bg-wh-setup-first-turn" },
 ];
 
+/**
+ * @param {import("../types").Army} army
+ * @param {string} currentPhaseId
+ * @returns {string}
+ */
 export function renderSetupHeader(army, currentPhaseId) {
   const currentIdx = SETUP_PHASES.findIndex((p) => p.id === currentPhaseId);
   return `

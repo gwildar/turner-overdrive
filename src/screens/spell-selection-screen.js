@@ -4,6 +4,9 @@ import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { renderSpellSelection, bindSpellSelectors } from "./spell-selection.js";
 import { getApp, renderScreen } from "./_app.js";
 
+/**
+ * @param {import("../types").Army} army
+ */
 export function renderSpellSelectionScreen(army) {
   renderScreen(() => {
     const casters = getCasters(army);

@@ -754,3 +754,36 @@ export interface TemplateToolSettings {
   /** Older 75/125 mm templates. */
   legacy: boolean;
 }
+
+/** A problem found in an imported list (army-validation.js). */
+export interface ArmyWarning {
+  unitName: string;
+  message: string;
+}
+
+// ─── The turn (phases.js) ──────────────────────────────────────────────────
+
+/** A step of your turn ("Declare Charges & Charge Reactions"). */
+export interface Step {
+  id: SubPhaseId;
+  name: string;
+  /** Rules Summary lines; "•" starts a sub-point. */
+  rules: string[];
+  /** Steps folded into this one: their rules and items show here too. */
+  merges?: SubPhaseId[];
+  /** A rule shown above everything else on the step, always visible. */
+  pinnedRule?: string;
+  /** Show casters' enchantments and hexes. */
+  showCasters?: boolean;
+  /** Show the shooting panel. */
+  showShooting?: boolean;
+}
+
+/** A phase of the turn (Strategy, Movement…) and its steps. */
+export interface Phase {
+  id: PhaseId;
+  name: string;
+  /** Theme colour name, e.g. "wh-phase-combat". */
+  colour: string;
+  subPhases: Step[];
+}

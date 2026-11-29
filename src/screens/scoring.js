@@ -11,6 +11,10 @@ import {
 } from "../state.js";
 import { renderScoreTable } from "./scoring-table.js";
 
+/**
+ * @param {import("../types").Army | null} [army]
+ * @returns {string}
+ */
 export function renderScoringUI(army = null) {
   const scores = getScores();
   const round = getRound();
@@ -105,6 +109,10 @@ export function renderScoringUI(army = null) {
   `;
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @param {(army: import("../types").Army) => void} renderCallback
+ */
 export function bindScoringEvents(army, renderCallback) {
   const round = getRound();
   const isOpponentTurn = getIsOpponentTurn();

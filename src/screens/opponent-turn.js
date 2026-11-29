@@ -32,6 +32,9 @@ import { getApp, renderScreen } from "./_app.js";
 
 const allSubPhases = getAllSubPhases();
 
+/**
+ * @param {import("../types").Army} army
+ */
 export function renderOpponentTurnScreen(army) {
   renderScreen(() => {
     if (getStartTime() === null) {
@@ -89,6 +92,11 @@ export function renderOpponentTurnScreen(army) {
   });
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @param {import("../types").Phase} phase
+ * @returns {string}
+ */
 function renderOpponentPhaseContext(army, phase) {
   const lightweight = getDisplayMode() === "lightweight";
   let html = "";
@@ -115,6 +123,12 @@ function renderOpponentPhaseContext(army, phase) {
   return html;
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @param {number} newPhaseIdx
+ * @param {boolean} isOpponentTurn
+ * @param {boolean} [isPrev]
+ */
 function recordAndNavigate(army, newPhaseIdx, isOpponentTurn, isPrev) {
   recordCurrentPhaseTime(true);
   if (!isOpponentTurn) {
@@ -131,6 +145,9 @@ function recordAndNavigate(army, newPhaseIdx, isOpponentTurn, isPrev) {
   }
 }
 
+/**
+ * @param {import("../types").Army} army
+ */
 function bindOpponentTurnActions(army) {
   bindScoringEvents(army, renderOpponentTurnScreen);
 

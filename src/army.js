@@ -18,6 +18,8 @@ import { SUPPLEMENT_VERSIONS } from "./data/supplements/index.js";
 /**
  * Parse an Old World Builder (.owb.json) export into the canonical army.
  * OWB files have "army" and direct category arrays (characters, core, special, etc.)
+ * @param {any} json - an Old World Builder export
+ * @returns {import("./types").Army}
  */
 export function parseArmyList(json) {
   // New Recruit / BattleScribe rosters were supported in earlier versions
@@ -51,6 +53,8 @@ export function parseArmyList(json) {
  * An uploaded army file in the shape parseArmyList reads: Old World Builder
  * exports as they are; Battle Builder (.bb.json) exports converted with its
  * catalog (loaded only for those).
+ * @param {any} json
+ * @returns {Promise<any>}
  */
 export async function convertArmyFile(json) {
   if (!isBattleBuilderList(json)) return json;
@@ -82,7 +86,10 @@ export async function prepareStoredArmy() {
   }
 }
 
-/** The stored list in the shape parseArmyList reads */
+/**
+ * The stored list in the shape parseArmyList reads
+ * @param {any} source
+ */
 function storedListToParse(source) {
   if (!isBattleBuilderList(source)) return source;
   return convertedBattleBuilderList ?? getArmySourceConverted();

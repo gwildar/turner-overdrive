@@ -20,7 +20,13 @@ const REMINDERS = {
   conjuration: [{ text: "Dispel remains in play" }],
 };
 
-/** The reminders for a step, as cards; empty if it has none */
+/**
+ * The reminders for a step, as cards; empty if it has none
+ * @param {import("../types").Step} subPhase
+ * @param {import("../types").Army} army
+ * @param {import("../types").Phase} phase
+ * @returns {string}
+ */
 export function renderReminders(subPhase, army, phase) {
   const reminders = (REMINDERS[subPhase.id] ?? []).filter(
     (r) => !r.when || r.when(army),

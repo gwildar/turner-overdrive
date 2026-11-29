@@ -20,68 +20,7 @@ import {
   renderCombatLeadershipContext,
 } from "../context/combat-weapons.js";
 
-// -----------------------------------------------------------------------------
-// Priority rule definitions – displayed prominently at the top of each phase.
-// Extensible: add new entries keyed by subPhase.id.
-// -----------------------------------------------------------------------------
-const PRIORITY_RULES = {
-  "declare-charges": [
-    {
-      text: "Terror tests!",
-      // additional data could be added (e.g., tooltip, icon) in future.
-    },
-  ],
-  conjuration: [
-    {
-      text: "Dispel remains in play",
-    },
-  ],
-};
-
-/** Whether any unit causes Terror (its own rule or its mount's) */
-function hasTerrorUnits(army) {
-  return (army?.units ?? []).some((unit) => hasRule(unit, "terror"));
-}
-
-/**
- * The priority reminders for a step ("Terror tests!"), as animated cards;
- * empty if the step has none.
- */
-function renderPriorityRules(subPhase, army, phase) {
-  let rules = PRIORITY_RULES[subPhase.id] || [];
-  // If this is charge declaration and no unit causes Terror, remove it
-  if (subPhase.id === "declare-charges" && !hasTerrorUnits(army)) {
-    rules = rules.filter((r) => r.text !== "Terror tests!");
-  }
-  if (rules.length === 0) return "";
-  // Each reminder slides in, glows, then fades out (see .priority-reminder
-  // in style.css); tinted with the phase colour, staggered when several.
-  return `<div class="priority-reminders">
-    ${rules
-      .map(
-        (rule, i) => `<div class="priority-reminder" role="status"
-          style="--reminder: var(--color-${phase.colour}); --reminder-index: ${i}">
-          <span class="priority-reminder__icon" aria-hidden="true">!</span>
-          <div>
-            <p class="priority-reminder__label">Don't forget</p>
-            <p class="priority-reminder__text">${rule.text}</p>
-          </div>
-        </div>`,
-      )
-      .join("")}
-  </div>`;
-}
-
-/** Faded-out reminders leave the page (and the screen reader's view) */
-function bindPriorityRules() {
-  for (const el of document.querySelectorAll(".priority-reminder")) {
-    el.addEventListener("animationend", (e) => {
-      if (/** @type {AnimationEvent} */ (e).animationName === "reminder-out")
-        el.remove();
-    });
-  }
-}
-
+import { renderReminders, bindReminders } from "./reminders.js";
 import { renderChargeContext } from "../context/charge.js";
 import { renderMovementStatsContext } from "../context/movement.js";
 import { renderRandomMoverContext } from "../context/random-mover.js";
@@ -131,7 +70,7 @@ export function renderGameScreen(army) {
               <h2 class="text-2xl font-bold text-wh-text">${subPhase.name}</h2>
               <span class="text-xs text-wh-muted">Step ${visibleStep} of ${visibleTotal}</span>
             </div>
-            ${renderPriorityRules(subPhase, army, phase)}
+            ${renderReminders(subPhase, army, phase)}
   
             <!-- Rules -->
             <details class="mb-4">
@@ -361,7 +300,7 @@ function nextVisibleIdx(army, from, direction) {
 
 function bindGameActions(army) {
   bindScoringEvents(army, renderGameScreen);
-  bindPriorityRules();
+  bindReminders();
 
   document.getElementById("prev-btn")?.addEventListener("click", () => {
     const idx = getPhaseIndex();

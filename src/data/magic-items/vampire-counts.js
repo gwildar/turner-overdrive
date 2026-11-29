@@ -141,7 +141,7 @@ const ITEMS = [
       cv: "9+",
       range: "Combat",
       effect:
-        "1 eny unit in combat w/ caster: 2D6 S5 AP-1 hits. After each use roll D6: on 1 the item is destroyed.",
+        "1 enemy unit in combat with the caster: 2D6 S5 AP-1 hits. After each use roll a D6: on a 1 the item is destroyed.",
       powerLevel: 2,
     },
     phases: ["passive"],

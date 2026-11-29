@@ -128,7 +128,8 @@ function renderOpponentPhaseContext(army, phase) {
   // Miscast table shown on opponent's turn only — your caster can miscast a dispel
   // attempt, or the opponent's caster can miscast. Not shown on your own turn since
   // the conjuration sub-phase already has the miscast reference.
-  if (phase.id !== "scoring")
+  // (not in combat: spells and the Miscast table are on the combat cards)
+  if (phase.id !== "scoring" && phase.id !== "combat")
     html += renderMagicForPhase(army, phase, getCasters(army).length > 0);
 
   return html;

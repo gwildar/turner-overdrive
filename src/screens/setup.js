@@ -388,8 +388,9 @@ function handleFile(file, errorEl) {
   const reader = new FileReader();
   reader.onload = async () => {
     try {
-      const json = await convertArmyFile(JSON.parse(String(reader.result)));
-      const army = importArmy(json);
+      const original = JSON.parse(String(reader.result));
+      const json = await convertArmyFile(original);
+      const army = importArmy(json, original);
       currentWarnings = validateArmy(json, army);
       const casters = getCasters(army);
       const selections = {};

@@ -1,6 +1,9 @@
 const KEYS = {
   army: "tow-army",
   armySource: "tow-army-source",
+  // A Battle Builder list converted at import: used if the catalog can't
+  // be loaded to convert the stored original afresh (see army.js)
+  armySourceConverted: "tow-army-source-converted",
   spellSelections: "tow-spell-selections",
   phaseIndex: "tow-phase-index",
   round: "tow-round",
@@ -68,6 +71,14 @@ export function saveArmySource(json) {
   save(KEYS.armySource, json);
 }
 
+export function getArmySourceConverted() {
+  return load(KEYS.armySourceConverted, null);
+}
+
+export function saveArmySourceConverted(json) {
+  save(KEYS.armySourceConverted, json);
+}
+
 export function getArmy() {
   const army = load(KEYS.army, null);
   return army ? applyActiveLores(army) : null;
@@ -80,6 +91,7 @@ export function saveArmy(army) {
 export function clearArmy() {
   localStorage.removeItem(KEYS.army);
   localStorage.removeItem(KEYS.armySource);
+  localStorage.removeItem(KEYS.armySourceConverted);
   localStorage.removeItem(KEYS.spellSelections);
   localStorage.removeItem(KEYS.assignments);
   localStorage.removeItem(KEYS.activeLores);

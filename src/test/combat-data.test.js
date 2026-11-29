@@ -107,6 +107,21 @@ describe("staticCombatResult", () => {
     });
   });
 
+  it("a unit with the BSB gets Battle Standard +1, on top of its own standard", () => {
+    const bsb = { isBSB: true, hasStandard: true, magicItems: [] };
+    expect(
+      staticCombatResult(unit({ hasStandard: true }), [bsb]),
+    ).toMatchObject({
+      total: 2,
+      bonuses: ["Standard +1", "Battle Standard +1"],
+    });
+    // the BSB on its own: +1, not counted twice
+    expect(staticCombatResult(unit(bsb))).toMatchObject({
+      total: 1,
+      bonuses: ["Battle Standard +1"],
+    });
+  });
+
   it("no Close Order bonus under 10 Unit Strength", () => {
     const cr = staticCombatResult(
       unit({

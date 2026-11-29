@@ -398,7 +398,8 @@ export const RANGED_WEAPONS = {
     s: "W",
     ap: "-1",
     noBS: true,
-    rules: ["Breath Weapon", "Flaming Attacks", "S = remaining Wounds"],
+    // s "W": shown as "S = Wounds left"
+    rules: ["Breath Weapon", "Flaming Attacks"],
   },
   "dragon fire": {
     name: "Dragon Fire",

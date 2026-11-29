@@ -763,6 +763,12 @@ export interface Casualties {
   toQuarter: number | null;
   /** Points value */
   points: number;
+  /**
+   * A war machine's crew (split profile, rulebook p. 197): the machine's
+   * Wounds go out of combat, the crew's in combat; either at zero and it's
+   * destroyed
+   */
+  crew?: { max: number; lost: number; left: number };
 }
 
 /** A unit's Blessing of the Lady (src/context/blessing.js). */

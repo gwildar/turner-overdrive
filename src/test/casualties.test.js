@@ -158,3 +158,36 @@ describe("Current Score", () => {
     expect(text(html)).toMatch(/1 unit hit · 108 VP/);
   });
 });
+
+describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", () => {
+  const bombard = () =>
+    loadArmy("bretonnian-exiles").units.find((u) => u.name === "Bombard");
+
+  it("two counters; either at zero destroys it", async () => {
+    const { crewKey } = await import("../context/casualties.js");
+    const b = bombard();
+    expect(casualtiesOf(b)).toMatchObject({
+      max: 3,
+      crew: { max: 3, lost: 0 },
+    });
+    saveCasualties(b.id, 2); // shot at: the machine
+    expect(casualtiesOf(b)).toMatchObject({ lost: 2, destroyed: false });
+    saveCasualties(crewKey(b.id), 3); // combat: the crew
+    expect(casualtiesOf(b)).toMatchObject({ destroyed: true, vp: b.points });
+  });
+
+  it("on the combat card: the crew's Wounds, and -1 Attack per Wound lost", async () => {
+    const { crewKey } = await import("../context/casualties.js");
+    const army = loadArmy("bretonnian-exiles");
+    const b = army.units.find((u) => u.name === "Bombard");
+    saveCasualties(crewKey(b.id), 1);
+    const card = buildCombatEntries(army).find((c) => c.unitName === "Bombard");
+    expect(card.crew[0].a).toBe("2");
+  });
+
+  it("the controls have a Machine and a Crew stepper", () => {
+    const html = renderLossesPanel(loadArmy("bretonnian-exiles"));
+    expect(html).toContain("One more lost (crew)");
+    expect(text(html)).toMatch(/machine 3\/3 · crew 3\/3 W/);
+  });
+});

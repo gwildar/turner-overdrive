@@ -1209,7 +1209,15 @@ function unitCard(unit, stats, { card, grantedRules }) {
     // rules items give the whole unit, including a joined character's
     // (Amulet of the Serpent: "the bearer and any unit they join")
     riderTags: buildRiderTags(unit, grantedRules),
-    crew: unitCrewProfiles(stats, crew, mount, isRiddenMonster),
+    // a war machine's crew: -1 Attack for each Wound they've lost
+    crew: unitCrewProfiles(stats, crew, mount, isRiddenMonster).map((c) =>
+      card.casualties?.crew?.lost && /^\d+$/.test(String(c.a))
+        ? {
+            ...c,
+            a: String(Math.max(0, Number(c.a) - card.casualties.crew.lost)),
+          }
+        : c,
+    ),
     champions: championProfiles(unit, champions, rider),
     riderName: champions.length > 0 ? stats.Name : null,
   };
@@ -1237,7 +1245,7 @@ export function buildCombatEntries(army) {
     );
   }
 
-  // Same unit, profile, weapons and items: one card
+  // (Identical units once shared a card; each now records its own losses)
   const names = (list) =>
     list
       .map((x) => x.name)
@@ -1245,8 +1253,8 @@ export function buildCombatEntries(army) {
       .join(",");
   return mergeDuplicates(entries, (e) =>
     [
-      // a unit with ranks tracks its own casualties: never merged
-      e.formation ? e.unitId : "",
+      // every unit tracks its own casualties: never merged
+      e.unitId,
       e.unitName,
       e.riderI,
       e.riderA,

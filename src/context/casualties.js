@@ -26,6 +26,23 @@ export function startingWounds(unit) {
 }
 
 /**
+ * The key a war machine's crew Wounds are saved under
+ * @param {string} unitId
+ */
+export const crewKey = (unitId) => `${unitId}:crew`;
+
+/**
+ * A war machine's crew Wounds (split profile: its second profile), or
+ * null for anything else
+ * @param {import("../types").Unit} unit
+ */
+export function warMachineCrewWounds(unit) {
+  const [machine, crew] = unit.stats ?? [];
+  if (!machine?.troopType?.includes("WM") || !crew) return null;
+  return parseInt(crew.W) || null;
+}
+
+/**
  * A unit's losses, status and the VP it gives away now
  * @param {import("../types").Unit} unit
  * @param {{ unitFleeing?: boolean }} [opts] - a joined character flees
@@ -35,8 +52,19 @@ export function startingWounds(unit) {
 export function casualtiesOf(unit, { unitFleeing = false } = {}) {
   const kind = (unit.strength ?? 1) > 1 ? "models" : "wounds";
   const max = kind === "models" ? (unit.strength ?? 1) : startingWounds(unit);
-  const lost = Math.min(getCasualties()[unit.id] ?? 0, max);
-  const left = max - lost;
+  const all = getCasualties();
+  const lost = Math.min(all[unit.id] ?? 0, max);
+  // a war machine's crew has its own Wounds (lost in combat)
+  const crewMax = warMachineCrewWounds(unit);
+  const crew =
+    crewMax != null
+      ? (() => {
+          const crewLost = Math.min(all[crewKey(unit.id)] ?? 0, crewMax);
+          return { max: crewMax, lost: crewLost, left: crewMax - crewLost };
+        })()
+      : null;
+  // the model goes when either is at zero; the fuller loss counts
+  const left = Math.min(max - lost, crew ? crew.left * (max / crew.max) : max);
   const status = getUnitStatuses()[unit.id] ?? {};
   const destroyed = Boolean(status.destroyed) || left <= 0;
   const fleeing = !destroyed && (Boolean(status.fleeing) || unitFleeing);
@@ -71,6 +99,7 @@ export function casualtiesOf(unit, { unitFleeing = false } = {}) {
         ? left - quarterAt
         : null,
     points,
+    ...(crew ? { crew } : {}),
   };
 }
 

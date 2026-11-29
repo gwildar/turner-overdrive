@@ -663,13 +663,16 @@ function renderBlessing(blessing, unitId) {
 }
 
 /**
- * A single model's Wounds once it has lost some: "1/3"
+ * A single model's Wounds once it has lost some: "1/3" (a war machine's
+ * crew's, in combat)
  * @param {any} w
  * @param {import("../types").Casualties} [c]
  */
 function woundsLabel(w, c) {
-  if (c?.kind !== "wounds" || c.lost === 0) return w;
-  return `<span class="text-wh-red">${c.left}</span><span class="text-wh-muted">/${c.max}</span>`;
+  // a war machine fights with its crew's profile: their Wounds
+  const { left, max, lost } = c?.crew ?? c ?? {};
+  if (c?.kind !== "wounds" || !lost) return w;
+  return `<span class="text-wh-red">${left}</span><span class="text-wh-muted">/${max}</span>`;
 }
 
 /**

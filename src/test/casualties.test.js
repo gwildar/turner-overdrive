@@ -132,3 +132,29 @@ describe("the army's running totals", () => {
     expect(casualtiesOf(yeomen).lost).toBe(0);
   });
 });
+
+describe("Current Score", () => {
+  it("strategic locations held by each side", async () => {
+    const { saveScenarioOptions, updateScore, getScenarioOptions } =
+      await import("../state.js");
+    const army = loadArmy("bretonnian-exiles");
+    saveScenarioOptions({
+      ...getScenarioOptions(),
+      strategicLocations: { enabled: true, count: 4 },
+    });
+    updateScore(1, false, "you", 2);
+    updateScore(1, false, "opponent", 1);
+    updateScore(1, true, "opponent", 3);
+    const html = text(renderArmyStatus(army));
+    expect(html).toContain("Current Score");
+    expect(html).toMatch(/You 2 .*Opponent 4/);
+  });
+
+  it("Losses is folded, with a count in its header", () => {
+    const army = loadArmy("bretonnian-exiles");
+    saveCasualties(army.units.find((u) => u.name === "Yeoman Guard").id, 25);
+    const html = renderLossesPanel(army);
+    expect(html).toMatch(/^\s*<details[^>]*data-fold="losses"(?![^>]*open)/);
+    expect(text(html)).toMatch(/1 unit hit · 108 VP/);
+  });
+});

@@ -2,6 +2,7 @@
 const RULES = [
   {
     id: "untutored arcanist",
+    magic: true,
     displayName: "Untutored Arcanist",
     description:
       "When rolling on the Miscast table, roll an extra D6 and discard the highest result.",
@@ -132,6 +133,7 @@ const RULES = [
   },
   {
     id: "arcane backlash",
+    magic: true,
     displayName: "Arcane Backlash",
     phases: [
       {

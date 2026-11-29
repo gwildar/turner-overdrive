@@ -4,6 +4,7 @@ import { LORES, getSpellTypeLabel } from "../data/spells.js";
 import { getCasters } from "../army.js";
 import { getSpellSelections } from "../state.js";
 import { renderMiscastTable } from "./miscast.js";
+import { spellEffect } from "../data/spell-effects.js";
 
 /**
  * @param {import("../types").Unit} caster
@@ -91,6 +92,7 @@ export function renderCasterContext(army, allowedTypes) {
                   <span class="text-wh-accent font-mono">${s.cv}</span>
                 </div>
               </div>
+              ${spellEffect(s.name) ? `<p class="text-[11px] text-wh-muted leading-snug mb-1">${spellEffect(s.name)}</p>` : ""}
             `,
               )
               .join("")}

@@ -25,6 +25,7 @@ describe("assailment spells on the combat cards", () => {
         cv: "7+",
         range: "Combat",
         template: null,
+        effect: "1 eny unit in combat w/ caster: 2D3 S4 AP-2 hits.",
         bound: { powerLevel: 1, item: "Ring of Fury" },
       },
     ]);
@@ -67,5 +68,23 @@ describe("assailment spells on the combat cards", () => {
     });
     expect(html).not.toContain("data-combat-spells");
     expect(html).not.toContain("Miscast");
+  });
+});
+
+describe("spell descriptions", () => {
+  it("every core and army lore spell has a short effect", async () => {
+    const { LORES } = await import("../data/spells.js");
+    const { spellEffect } = await import("../data/spell-effects.js");
+    // the engines' spells have no rules-index text yet
+    const noText = [
+      "Light of Death",
+      "Light of Protection",
+      "Engine of the Gods",
+      "Solar Engine (Beam of Chotec)",
+    ];
+    const missing = Object.values(LORES)
+      .flatMap((l) => l.spells.map((s) => s.name))
+      .filter((n) => !noText.includes(n) && !spellEffect(n));
+    expect(missing).toEqual([]);
   });
 });

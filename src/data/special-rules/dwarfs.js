@@ -47,6 +47,7 @@ const RULES = [
   },
   {
     id: "rune lore",
+    magic: true,
     displayName: "Rune Lore",
     description:
       'May attempt a Wizardly Dispel as if a Wizard, without Wizard Levels: Anvil of Doom 24" range, +3; Runelord 21", +2; Runesmith 18", +1.',
@@ -237,6 +238,7 @@ const RULES = [
   },
   {
     id: "blessings of grimnir",
+    magic: true,
     displayName: "Blessings of Grimnir",
     description:
       'May attempt a Wizardly Dispel as if a Wizard: Dispel range 21", +1 to Dispel rolls.',

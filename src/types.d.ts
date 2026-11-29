@@ -91,6 +91,8 @@ export interface RulePhase {
 }
 
 export interface SpecialRule {
+  /** About spells, dispelling or miscasts: the opponent's turn shows it in Magic */
+  magic?: boolean;
   /** Lowercase lookup key, matched against rule names in the army file. */
   id: string;
   displayName: string;
@@ -155,6 +157,8 @@ export interface MagicItem {
     type?: SpellType;
     cv?: string;
     range?: string;
+    /** The item's own spell: what it does, in short */
+    effect?: string;
     powerLevel: number;
   };
   extremely?: boolean;
@@ -684,6 +688,8 @@ export interface CombatSpell {
   cv: string;
   range: string | null;
   template: 3 | 5 | null;
+  /** What it does, in short */
+  effect: string | null;
   /** A bound spell: its Power Level and the item it comes from */
   bound: { powerLevel: number; item: string } | null;
 }

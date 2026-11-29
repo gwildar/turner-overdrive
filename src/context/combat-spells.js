@@ -5,6 +5,7 @@
  */
 import { LORES } from "../data/spells.js";
 import { getKnownSpells } from "./caster.js";
+import { spellEffect } from "../data/spell-effects.js";
 
 /** A spell by name, from any lore */
 function findSpell(name) {
@@ -30,6 +31,7 @@ export function combatSpellsOf(model) {
           cv: s.cv,
           range: s.range ?? null,
           template: s.template ?? null,
+          effect: spellEffect(s.name),
           bound: null,
         }))
     : [];
@@ -46,6 +48,7 @@ export function combatSpellsOf(model) {
         cv: b.cv ?? spell?.cv ?? "",
         range: b.range ?? spell?.range ?? null,
         template: spell?.template ?? null,
+        effect: b.effect ?? spellEffect(spell?.name ?? ""),
         bound: { powerLevel: b.powerLevel, item: item.name },
       },
     ];

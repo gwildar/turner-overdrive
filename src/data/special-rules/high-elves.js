@@ -99,6 +99,7 @@ const RULES = [
   },
   {
     id: "lileath's blessing",
+    magic: true,
     displayName: "Lileath's Blessing",
     description: "Once per turn, re-roll a single failed Casting roll.",
     phases: ["conjuration"],

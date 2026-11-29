@@ -18,7 +18,10 @@ import {
   renderMagicItemsContext,
   renderVirtuesContext,
 } from "../context/items.js";
-import { renderSpecialRulesForPhase } from "../context/special-rules-context.js";
+import {
+  renderSpecialRulesForPhase,
+  renderMagicForPhase,
+} from "../context/special-rules-context.js";
 import {
   renderCombatWeaponsContext,
   renderDefensiveStatsContext,
@@ -26,8 +29,8 @@ import {
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { bindFormationControls } from "../context/formation.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
-import { renderMiscastPanel } from "../context/miscast.js";
 import { navigate } from "../navigate.js";
+import { getCasters } from "../army.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
 
@@ -122,7 +125,8 @@ function renderOpponentPhaseContext(army, phase) {
   // Miscast table shown on opponent's turn only — your caster can miscast a dispel
   // attempt, or the opponent's caster can miscast. Not shown on your own turn since
   // the conjuration sub-phase already has the miscast reference.
-  if (phase.id !== "scoring") html += renderMiscastPanel();
+  if (phase.id !== "scoring")
+    html += renderMagicForPhase(army, phase, getCasters(army).length > 0);
 
   return html;
 }

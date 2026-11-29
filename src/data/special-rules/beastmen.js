@@ -119,6 +119,7 @@ const RULES = [
   },
   {
     id: "soul-eater",
+    magic: true,
     displayName: "Soul-eater",
     description:
       'An enemy Wizard casting within 12" of a Cygor first tests Leadership. If failed, a failed casting attempt is a miscast.',

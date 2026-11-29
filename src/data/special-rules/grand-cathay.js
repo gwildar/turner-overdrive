@@ -228,6 +228,7 @@ const RULES = [
   },
   {
     id: "obsidian sentinel",
+    magic: true,
     displayName: "Obsidian Sentinel",
     description:
       'Magic Resistance (-2). Enemy wizards within 12" must make a Leadership test before casting: failed = -3 to casting roll; passed = -1 to casting roll.',

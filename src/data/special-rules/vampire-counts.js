@@ -115,6 +115,7 @@ const RULES = [
   },
   {
     id: "balefire brazier",
+    magic: true,
     displayName: "Balefire Brazier",
     description:
       'Enemy Wizards within 15" of a model with this rule increase the casting value of their spells by 1.',
@@ -140,6 +141,7 @@ const RULES = [
   },
   {
     id: "blasphemous tome",
+    magic: true,
     displayName: "Blasphemous Tome",
     description:
       "All Wizards (friend or foe) within this model's Command range get +1 to Casting rolls, but a miscast there rolls twice on the Miscast table and applies both.",

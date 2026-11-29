@@ -91,6 +91,8 @@ export interface RulePhase {
 }
 
 export interface SpecialRule {
+  /** About spells, dispelling or miscasts: the opponent's turn shows it in Magic */
+  magic?: boolean;
   /** Lowercase lookup key, matched against rule names in the army file. */
   id: string;
   displayName: string;

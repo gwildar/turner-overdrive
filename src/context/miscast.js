@@ -117,10 +117,15 @@ function miscastTableHtml(rows) {
 }
 
 // Collapsible version — used inline within a spells panel (your turn)
-export function renderMiscastTable() {
+/**
+ * The Miscast table, folded away
+ * @param {{ compact?: boolean }} [opts] - compact: no rule above it, less
+ *   space (under a caster's spells on a combat card)
+ */
+export function renderMiscastTable({ compact = false } = {}) {
   const { title, rows } = activeTable();
   return `
-    <details class="mt-3 pt-3 border-t border-wh-border/50">
+    <details class="${compact ? "mt-1" : "mt-3 pt-3 border-t border-wh-border/50"}">
       <summary class="text-xs text-wh-muted cursor-pointer select-none hover:text-wh-text transition-colors">${title}</summary>
       ${miscastTableHtml(rows)}
     </details>

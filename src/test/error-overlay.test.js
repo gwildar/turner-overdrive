@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { showErrorOverlay } from "../error-overlay.js";
+import { showErrorOverlay, isAppError } from "../error-overlay.js";
 import * as state from "../state.js";
 
 function getOverlay() {
@@ -37,5 +37,39 @@ describe("showErrorOverlay", () => {
     showErrorOverlay(new Error("first"));
     showErrorOverlay(new Error("second"));
     expect(document.querySelectorAll("#error-overlay").length).toBe(1);
+  });
+});
+const ORIGIN = "https://turner-overdrive.example";
+const appError = () => {
+  const e = new TypeError("x is undefined");
+  e.stack = `TypeError: x is undefined\n    at render (${ORIGIN}/assets/index-abc.js:1:200)`;
+  return e;
+};
+
+describe("isAppError: only the app's own errors show the overlay", () => {
+  it("an error thrown in the app's scripts", () => {
+    expect(
+      isAppError(appError(), `${ORIGIN}/assets/index-abc.js`, ORIGIN),
+    ).toBe(true);
+    expect(isAppError(appError(), undefined, ORIGIN)).toBe(true); // a rejection
+  });
+
+  it('not "Script error." (no error object), as from iOS share or extensions', () => {
+    expect(isAppError(null, "", ORIGIN)).toBe(false);
+  });
+
+  it("not an error from another script file", () => {
+    const e = new Error("boom");
+    e.stack = "Error: boom\n    at safari-extension://abc/inject.js:3:4";
+    expect(isAppError(e, "safari-extension://abc/inject.js", ORIGIN)).toBe(
+      false,
+    );
+  });
+
+  it("not a rejection whose stack never touches the app (browser internals)", () => {
+    const e = new Error("The operation was aborted.");
+    e.stack = "";
+    expect(isAppError(e, undefined, ORIGIN)).toBe(false);
+    expect(isAppError("NotAllowedError", undefined, ORIGIN)).toBe(false);
   });
 });

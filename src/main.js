@@ -12,7 +12,7 @@ import {
   savePhaseIndex,
   saveIsOpponentTurn,
 } from "./state.js";
-import { showErrorOverlay } from "./error-overlay.js";
+import { showErrorOverlay, isAppError } from "./error-overlay.js";
 import { PHASES, subPhaseToIndex } from "./phases.js";
 import { router, navigate, redirectLegacyHashRoute } from "./navigate.js";
 import { loadStoredArmy, prepareStoredArmy } from "./army.js";
@@ -91,14 +91,16 @@ if (getSchemaVersion() !== SCHEMA_VERSION) {
 
 resetStartTime();
 
+// Uncaught errors in the app's own code show the overlay; anything else
+// (the browser's or an extension's scripts) is only logged
 window.addEventListener("error", (e) => {
-  showErrorOverlay(e.error || new Error(e.message));
+  if (isAppError(e.error, e.filename)) showErrorOverlay(e.error);
+  else console.warn("Ignored error from outside the app:", e.message);
 });
 
 window.addEventListener("unhandledrejection", (e) => {
-  showErrorOverlay(
-    e.reason instanceof Error ? e.reason : new Error(String(e.reason)),
-  );
+  if (isAppError(e.reason)) showErrorOverlay(e.reason);
+  else console.warn("Ignored rejection from outside the app:", e.reason);
 });
 
 // A stored Battle Builder list is converted with the current catalog

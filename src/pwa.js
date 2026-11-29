@@ -31,7 +31,13 @@ export function setupAutoUpdate() {
     },
     onRegisteredSW(_url, registration) {
       if (registration)
-        setInterval(() => registration.update(), CHECK_EVERY_MS);
+        setInterval(
+          () =>
+            // offline, or iOS suspending the app (e.g. the share sheet):
+            // try again next time
+            registration.update().catch(() => {}),
+          CHECK_EVERY_MS,
+        );
     },
   });
 

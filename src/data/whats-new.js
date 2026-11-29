@@ -5,24 +5,18 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Random Movers`,
-    text: `The Random Movers panel shows each unit's dice (e.g. Squig Hoppers 3D6", Chaos Spawn 2D6+1"), including characters on a Giant Cave Squig. Random movers no longer appear in charge and movement ranges.`,
+    title: `River of Bones`,
+    text: `The Relics of Ancient Barrows: 18 new common magic items for any army, from the Axe of Abandon to Crude Canopics. Tomb Kings get the Barrow Kingdoms rules; Wood Elves get the Spirits of the Forest rules, the Blessings of the Elder Wood and the Kinbands of Athel Loren.`,
   },
   {
-    title: `Battle Builder Lists Stay Current`,
-    text: `A <span class="font-mono text-wh-text">.bb.json</span> list picks up Battle Builder data fixes each time the app starts, without importing it again. Lists imported before 5.4 need one re-import.`,
+    title: `Questing Host`,
+    text: `Bretonnia's Questing Host rules apply where they belong: Holy Weapons and Warriors of Faith (a 5+ Ward) for models with the Questing Vow, Acts of Gallantry for the Grail Reliquae. All twelve Pledges of Honour are in, and the Scoring step lists the pledges sworn and the Victory Points at stake.`,
   },
   {
-    title: `Unit Names`,
-    text: `Every panel shows units the same way: plural names with the model count (Witch Elves x24, Knights Errant, Men-at-Arms), and names you gave your units exactly as you wrote them.`,
+    title: `Honour Thy King`,
+    text: `A Royal Herald leading your Tomb Kings: the Command step shows the Leadership test and its three bonuses (Hasty Advance, Finest Warriors, Swiftest Swords).`,
   },
 ];
 
 /** Fixes in this release */
-export const WHATS_NEW_FIXES = [
-  `A character's item that poisons their unit (Amulet of the Serpent, Da Spider Banner, Vitriolic Totem) now shows on the unit's own attacks.`,
-  `Continue Game no longer fails for a game saved before 5.1.`,
-  `Doomfire Warlocks no longer get the Hellcannon's Doomfire.`,
-  `Evasive from a mount (e.g. a Warhawk) shows for its rider.`,
-  `Deployment rules show the Renegade version's text for Renegade armies.`,
-];
+export const WHATS_NEW_FIXES = [];

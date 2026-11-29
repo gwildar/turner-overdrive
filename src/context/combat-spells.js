@@ -151,7 +151,9 @@ export function renderSpellLines(spells, extras = []) {
     const bound = s.bound
       ? `<span class="text-wh-muted text-[10px]">Bound${s.bound.powerLevel != null ? ` \u00B7 PL${s.bound.powerLevel}` : ""} \u00B7 ${s.bound.item}</span>`
       : "";
+    // each spell a little apart from the one above
     return `
+      <div class="mt-1.5 first:mt-0">
         <div class="flex justify-between items-center gap-2 text-xs">
           <span class="flex items-center gap-1.5 min-w-0 flex-wrap">
             <span class="spell-type-${s.type}"><span aria-hidden="true">\u{1FA84}</span> ${s.name}</span>
@@ -164,7 +166,8 @@ export function renderSpellLines(spells, extras = []) {
           </span>
         </div>
         ${s.effect ? `<p class="text-[11px] text-wh-muted leading-snug">${s.effect}</p>` : ""}
-        ${s.bound?.note ? `<p class="text-[11px] text-wh-muted/80 leading-snug italic">${s.bound.note}</p>` : ""}`;
+        ${s.bound?.note ? `<p class="text-[11px] text-wh-muted/80 leading-snug italic">${s.bound.note}</p>` : ""}
+      </div>`;
   });
   const extraLines = extras.map(
     (e) => `

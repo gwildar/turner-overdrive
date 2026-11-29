@@ -44,13 +44,43 @@ function renderCharTags(char) {
  */
 function renderCharCard(char) {
   return `
-    <div class="p-2 rounded bg-wh-card border border-wh-border cursor-grab active:cursor-grabbing mb-2 select-none touch-none"
-      draggable="true"
-      data-char-id="${char.id}">
+    <div class="p-2 rounded bg-wh-card border border-wh-border" data-char-id="${char.id}">
       <div class="text-sm font-semibold text-wh-text">${char.name}${renderCharTags(char)}</div>
       ${renderMagicItemNames(char)}
     </div>
   `;
+}
+
+/**
+ * "+ Add character" on a unit: characters on their own, then those with
+ * another unit (choosing one moves it here)
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").Unit[]} characters - all the army's characters
+ * @param {(charId: string) => import("../types").Unit | null} unitOf - the
+ *   unit a character has joined
+ */
+function renderAddCharacter(unit, characters, unitOf) {
+  const alone = characters.filter((c) => !unitOf(c.id));
+  const elsewhere = characters.filter(
+    (c) => unitOf(c.id) && unitOf(c.id).id !== unit.id,
+  );
+  if (alone.length + elsewhere.length === 0) return "";
+  const option = (c, where = "") =>
+    `<option value="${c.id}">${c.name}${c.isGeneral ? " (General)" : ""}${c.isBSB ? " (BSB)" : ""}${where}</option>`;
+  return `
+    <label class="sr-only" for="add-char-${unit.id}">Add a character to ${unit.name}</label>
+    <select id="add-char-${unit.id}" data-add-char-to="${unit.id}"
+      class="mt-1.5 w-full text-xs rounded border border-wh-border bg-wh-card text-wh-accent px-2 py-1.5">
+      <option value="">+ Add character</option>
+      ${alone.map((c) => option(c)).join("")}
+      ${
+        elsewhere.length
+          ? `<optgroup label="Move from another unit">${elsewhere
+              .map((c) => option(c, ` \u2014 with ${unitOf(c.id).name}`))
+              .join("")}</optgroup>`
+          : ""
+      }
+    </select>`;
 }
 
 /**
@@ -189,22 +219,24 @@ function renderRankChips(unit) {
 /**
  * @param {import("../types").Unit} unit
  * @param {import("../types").Unit[]} assignedChars
+ * @param {string} addCharacter - the unit's "+ Add character" control
  * @returns {string}
  */
-function renderUnitCard(unit, assignedChars) {
+function renderUnitCard(unit, assignedChars, addCharacter) {
   const formation = formationOf(unit, assignedChars, { atStart: true });
   return `
-    <div class="p-2 rounded border border-wh-border bg-wh-surface mb-2 unit-drop-zone"
+    <div class="p-2 rounded border border-wh-border bg-wh-surface mb-2 unit-card"
       data-unit-id="${unit.id}">
       <div class="flex items-center gap-1.5 flex-wrap">
         <span class="text-sm font-semibold text-wh-text">${displayUnitName(unit.name, unit.strength)}</span>
         ${formation ? renderRankChips(unit) : ""}
       </div>
       ${renderMagicItemNames(unit)}
-      ${formation ? renderFormation(unit, formation) : ""}
-      <div class="assigned-chars min-h-[8px]">
+      <div class="assigned-chars">
         ${assignedChars.map(renderAssignedChar).join("")}
       </div>
+      ${addCharacter}
+      ${formation ? renderFormation(unit, formation) : ""}
     </div>
   `;
 }
@@ -219,32 +251,38 @@ export function renderUnitAssignmentScreen(army) {
     const characters = army.units.filter(isCharacter);
     const regularUnits = army.units.filter((u) => !isCharacter(u));
     const unassignedChars = characters.filter((c) => !isJoined(c.id));
+    const assignments = getCharacterAssignments();
+    /** @param {string} charId */
+    const unitOf = (charId) =>
+      regularUnits.find((u) => u.id === assignments[charId]) ?? null;
 
     getApp().innerHTML = `
       <div class="min-h-dvh flex flex-col">
         ${renderSetupHeader(army, "characters")}
-        <main class="flex-1 p-4 max-w-4xl mx-auto w-full">
+        <main class="flex-1 p-4 max-w-2xl mx-auto w-full">
           <div class="mb-4">
             <h2 class="text-2xl font-bold text-wh-text">Formations</h2>
-            <p class="text-xs text-wh-muted mt-0.5">How wide each unit is deployed, for its Rank Bonus, and which characters join it (hold to drag on mobile).</p>
+            <p class="text-xs text-wh-muted mt-0.5">How wide each unit is deployed, for its Rank Bonus, and which characters join it.</p>
           </div>
-          <div class="flex gap-4">
-            <div class="w-1/3 shrink-0">
-              <h3 class="text-xs font-bold text-wh-muted mb-2 uppercase tracking-wide">Characters</h3>
-              <div id="char-pool"
-                class="min-h-12 rounded border border-dashed border-wh-border p-2"
-                data-pool="true">
-                ${unassignedChars.map(renderCharCard).join("")}
-              </div>
-            </div>
-            <div class="flex-1">
-              <h3 class="text-xs font-bold text-wh-muted mb-2 uppercase tracking-wide">Units</h3>
-              <div id="units-list">
-                ${regularUnits
-                  .map((unit) => renderUnitCard(unit, joinedTo(unit.id)))
-                  .join("")}
-              </div>
-            </div>
+          ${
+            unassignedChars.length
+              ? `<h3 class="text-xs font-bold text-wh-muted mb-2 uppercase tracking-wide">Characters on their own</h3>
+          <div id="solo-chars" class="grid gap-2 mb-4">
+            ${unassignedChars.map(renderCharCard).join("")}
+          </div>`
+              : ""
+          }
+          <h3 class="text-xs font-bold text-wh-muted mb-2 uppercase tracking-wide">Units</h3>
+          <div id="units-list">
+            ${regularUnits
+              .map((unit) =>
+                renderUnitCard(
+                  unit,
+                  joinedTo(unit.id),
+                  renderAddCharacter(unit, characters, unitOf),
+                ),
+              )
+              .join("")}
           </div>
         </main>
         <footer class="sticky bottom-0 bg-wh-surface border-t border-wh-border p-3">
@@ -262,7 +300,7 @@ export function renderUnitAssignmentScreen(army) {
       </div>
     `;
 
-    bindDragDrop(army);
+    bindFormationsScreen(army);
     bindSetupHeaderEvents();
 
     document.getElementById("prev-btn").addEventListener("click", () => {
@@ -280,59 +318,22 @@ export function renderUnitAssignmentScreen(army) {
 }
 
 /**
+ * Adding and removing characters, and unit widths
  * @param {import("../types").Army} army
  */
-function bindDragDrop(army) {
-  /** @type {NodeListOf<HTMLElement>} */ (
-    document.querySelectorAll("[data-char-id][draggable]")
-  ).forEach((el) => {
-    el.addEventListener("dragstart", (e) => {
-      e.dataTransfer.setData("text/plain", el.dataset.charId);
-      el.classList.add("opacity-50");
-    });
-    el.addEventListener("dragend", () => {
-      el.classList.remove("opacity-50");
-    });
-  });
-
-  /** @type {HTMLElement[]} */
-  const dropTargets = [
-    .../** @type {NodeListOf<HTMLElement>} */ (
-      document.querySelectorAll(".unit-drop-zone")
-    ),
-    document.getElementById("char-pool"),
-  ];
-
-  for (const zone of dropTargets) {
-    zone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      zone.style.borderColor = "var(--color-wh-accent)";
-      zone.style.backgroundColor =
-        "color-mix(in srgb, var(--color-wh-accent) 12%, transparent)";
-    });
-    zone.addEventListener("dragleave", (e) => {
-      if (!zone.contains(/** @type {Node | null} */ (e.relatedTarget))) {
-        zone.style.borderColor = "";
-        zone.style.backgroundColor = "";
-      }
-    });
-    zone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      zone.style.borderColor = "";
-      zone.style.backgroundColor = "";
-      const charId = e.dataTransfer.getData("text/plain");
-      if (!charId) return;
-      const assignments = getCharacterAssignments();
-      const unitId = zone.dataset.unitId || null;
-      if (unitId) {
-        assignments[charId] = unitId;
-      } else {
-        delete assignments[charId];
-      }
-      saveCharacterAssignments(assignments);
+function bindFormationsScreen(army) {
+  /** @type {NodeListOf<HTMLSelectElement>} */ (
+    document.querySelectorAll("[data-add-char-to]")
+  ).forEach((select) => {
+    select.addEventListener("change", () => {
+      if (!select.value) return;
+      saveCharacterAssignments({
+        ...getCharacterAssignments(),
+        [select.value]: select.dataset.addCharTo,
+      });
       renderUnitAssignmentScreen(army);
     });
-  }
+  });
 
   /** @type {NodeListOf<HTMLElement>} */ (
     document.querySelectorAll("[data-width-unit]")

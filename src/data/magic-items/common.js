@@ -326,6 +326,8 @@ const ITEMS = [
     points: 20,
     effect:
       "May purchase up to three. One gives Magic Resistance (-1), two gives (-2), three gives (-3).",
+    // each one carried adds -1
+    mrStacks: true,
     phases: ["strategy"],
     subPhases: ["conjuration"],
     extremely: true,

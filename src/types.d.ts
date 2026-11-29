@@ -159,6 +159,8 @@ export interface MagicItem {
   gainsRules?: string[];
   /** A single-use ward against one wound (Charmed Shield), shown with the item */
   singleUseWard?: string;
+  /** Its Magic Resistance adds up with copies of it (Obsidian Lodestone) */
+  mrStacks?: boolean;
   /** Phases where it only matters on your turn (a charge item that also fights) */
   yourTurnPhases?: PhaseId[];
   /**

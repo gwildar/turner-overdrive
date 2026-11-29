@@ -852,50 +852,40 @@ export function computeRegen(magicItems, specialRules) {
  * @returns {string|null} The strongest Magic Resistance, e.g. "-2", or null.
  */
 export function computeMR(magicItems, specialRules, mount) {
+  // Magic Resistance is negative: the most negative is the best. From
+  // different sources it doesn't add up (the best counts), except items
+  // that stack: two Obsidian Lodestones give -2, three -3.
+  /** @type {number[]} */
+  const values = [];
+
   // 1. From mount rules (if a mount is present)
-  let mountMR = null;
-  if (mount && Array.isArray(mount.rules)) {
-    for (const rule of mount.rules) {
-      if (
-        rule &&
-        typeof rule === "string" &&
-        rule.includes("Magic Resistance")
-      ) {
-        const val = extractNumber(rule);
-        if (val !== null) mountMR = Math.max(mountMR ?? val, val);
-      }
+  for (const rule of mount?.rules ?? []) {
+    if (typeof rule === "string" && rule.includes("Magic Resistance")) {
+      const val = extractNumber(rule);
+      if (val !== null) values.push(val);
     }
   }
 
   // 2. From special rules
-  let specialMR = null;
-  if (Array.isArray(specialRules)) {
-    for (const rule of specialRules) {
-      const name = rule.displayName || rule.id || "";
-      if (name.includes("Magic Resistance")) {
-        const val = extractNumber(name);
-        if (val !== null) specialMR = Math.max(specialMR ?? val, val);
-      }
+  for (const rule of specialRules ?? []) {
+    const name = rule.displayName || rule.id || "";
+    if (name.includes("Magic Resistance")) {
+      const val = extractNumber(name);
+      if (val !== null) values.push(val);
     }
   }
 
-  // 3. From magic items
-  let itemsMR = null;
-  if (Array.isArray(magicItems)) {
-    for (const item of magicItems) {
-      if (item && item.mr) {
-        const val = parseInt(item.mr, 10);
-        if (!isNaN(val)) itemsMR = Math.max(itemsMR ?? val, val);
-      }
-    }
+  // 3. From magic items (stacking ones added together)
+  let stacked = 0;
+  for (const item of magicItems ?? []) {
+    const val = parseInt(item?.mr, 10);
+    if (isNaN(val)) continue;
+    if (item.mrStacks) stacked += val;
+    else values.push(val);
   }
-  // Determine the highest of the three sources
-  const maxMR = Math.max(
-    mountMR ?? -Infinity,
-    specialMR ?? -Infinity,
-    itemsMR ?? -Infinity,
-  );
-  return maxMR === -Infinity ? null : `${maxMR}`;
+  if (stacked) values.push(stacked);
+
+  return values.length ? `${Math.min(...values)}` : null;
 }
 
 /**

@@ -590,6 +590,8 @@ export interface CombatCard {
   t: string;
   w: string;
   ld: string;
+  /** Static combat result bonus and musician, beside Leadership */
+  combatResult?: StaticCombatResult;
   as: string | null;
   mr: string | null;
   ward: string | null;
@@ -651,16 +653,12 @@ export interface LeadershipData {
   bsbRange: number;
 }
 
-/** A unit's row on the Static Combat Bonuses panel. */
-export interface CombatResultRow {
-  name: string;
-  customName?: boolean;
-  strength: number;
-  merged?: boolean;
-  /** Total static bonus. */
+/** A unit's static combat result bonus, shown on its combat card. */
+export interface StaticCombatResult {
   total: number;
-  /** What makes it up: "Close Order +1", "Standard +1", "Musician"… */
+  /** What it's made of, e.g. "Standard +1" */
   bonuses: string[];
+  musician: boolean;
 }
 
 /** A model's defences on the opponent's-turn "Your Units" panel. */

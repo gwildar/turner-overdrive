@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { importList, startGameDirectly, failOnPageErrors } from "./helpers.js";
 
-test("Choose & Fight: units, static bonuses, Break Test and Leadership", async ({
+test("Choose & Fight: units, Break Test, Leadership and combat result", async ({
   page,
 }) => {
   const noErrors = failOnPageErrors(page);
@@ -13,13 +13,18 @@ test("Choose & Fight: units, static bonuses, Break Test and Leadership", async (
   await expect(headings.filter({ hasText: "Combat Units" })).toBeVisible();
   await expect(
     headings.filter({ hasText: "Static Combat Bonuses" }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(headings.filter({ hasText: "Break Test" })).toBeVisible();
   await expect(page.locator("main")).toContainText("Inspiring Presence");
 
   // a Leadership pill on every unit card
   const cards = page.locator("main .bg-wh-card:has([title='Leadership'])");
   expect(await cards.count()).toBeGreaterThan(5);
+  // static combat result and musician beside it, on units that have them
+  await expect(
+    page.locator("main [title^='Static combat result']").first(),
+  ).toBeVisible();
+  await expect(page.locator("main [title='Musician']").first()).toBeVisible();
   noErrors();
 });
 

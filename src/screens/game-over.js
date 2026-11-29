@@ -57,100 +57,11 @@ export function renderGameOverScreen(army) {
         <main class="flex-1 overflow-y-auto p-4">
           <div class="max-w-2xl mx-auto">
             <h3 class="text-lg font-bold text-wh-text mb-4">${scoreLabel}</h3>
-            ${
-              noObjectives
-                ? ""
-                : `<div class="grid grid-cols-2 gap-4 mb-6">
-              <div class="bg-wh-surface rounded-lg border border-wh-border p-4 text-center">
-                <div class="text-xs uppercase tracking-wider text-wh-muted mb-1">Your Total</div>
-                <div class="text-4xl font-black text-wh-accent">${totalYou}</div>
-              </div>
-              <div class="bg-wh-surface rounded-lg border border-wh-border p-4 text-center">
-                <div class="text-xs uppercase tracking-wider text-wh-muted mb-1">Opponent Total</div>
-                <div class="text-4xl font-black text-wh-red">${totalOpponent}</div>
-              </div>
-            </div>`
-            }
-  
+            ${noObjectives ? "" : renderTotals(totalYou, totalOpponent)}
+
             <div class="mb-6">${tableHtml}</div>
-  
-            ${
-              scenarioOpts.baggageTrains
-                ? `
-            <div class="bg-wh-surface rounded-lg border border-wh-border p-4 mb-4">
-              <h3 class="text-sm font-bold text-wh-text mb-2">Baggage Trains</h3>
-              <table class="w-full text-xs">
-                <thead><tr class="text-left text-wh-muted">
-                  <th class="pb-1 pr-2 font-medium">Condition</th>
-                  <th class="pb-1 font-medium text-right">VP</th>
-                </tr></thead>
-                <tbody>
-                  <tr><td class="py-0.5 pr-2 text-wh-text">Control your supply train</td><td class="py-0.5 font-mono text-wh-accent text-right">100</td></tr>
-                  <tr><td class="py-0.5 pr-2 text-wh-text">Destroy opponent's supply train</td><td class="py-0.5 font-mono text-wh-accent text-right">250</td></tr>
-                </tbody>
-              </table>
-            </div>`
-                : ""
-            }
-  
-            ${
-              scenarioOpts.specialFeatures
-                ? `
-            <div class="bg-wh-surface rounded-lg border border-wh-border p-4 mb-4">
-              <h3 class="text-sm font-bold text-wh-text mb-2">Special Features</h3>
-              <table class="w-full text-xs">
-                <thead><tr class="text-left text-wh-muted">
-                  <th class="pb-1 pr-2 font-medium">Condition</th>
-                  <th class="pb-1 font-medium text-right">VP</th>
-                </tr></thead>
-                <tbody>
-                  <tr><td class="py-0.5 pr-2 text-wh-text">Control the feature at game end</td><td class="py-0.5 font-mono text-wh-accent text-right">200</td></tr>
-                </tbody>
-              </table>
-            </div>`
-                : ""
-            }
-  
-            ${
-              scenarioOpts.domination
-                ? `
-            <div class="bg-wh-surface rounded-lg border border-wh-border p-4 mb-4">
-              <h3 class="text-sm font-bold text-wh-text mb-2">Domination</h3>
-              <p class="text-wh-muted text-xs mb-2">Score each board quarter separately. Winner = higher Unit Strength (fleeing units don't count).</p>
-              <table class="w-full text-xs">
-                <thead><tr class="text-left text-wh-muted">
-                  <th class="pb-1 pr-2 font-medium">Condition</th>
-                  <th class="pb-1 font-medium text-right">VP</th>
-                </tr></thead>
-                <tbody>
-                  <tr><td class="py-0.5 pr-2 text-wh-text">Control a quarter</td><td class="py-0.5 font-mono text-wh-accent text-right">100</td></tr>
-                  <tr><td class="py-0.5 pr-2 text-wh-text">2:1 US advantage in a quarter</td><td class="py-0.5 font-mono text-wh-accent text-right">+50</td></tr>
-                  <tr><td class="py-0.5 pr-2 text-wh-text">Opponent has 0 US in a quarter</td><td class="py-0.5 font-mono text-wh-accent text-right">+100</td></tr>
-                </tbody>
-              </table>
-              <div class="border-t border-wh-border mt-3 pt-3">
-                <table class="w-full text-xs">
-                  <thead><tr class="text-left text-wh-muted">
-                    <th class="pb-1 pr-2 font-medium">Unit</th>
-                    <th class="pb-1 font-medium text-right">US</th>
-                  </tr></thead>
-                  <tbody>
-                    ${army.units
-                      .slice()
-                      .sort(
-                        (a, b) => (b.unitStrength ?? 0) - (a.unitStrength ?? 0),
-                      )
-                      .map(
-                        (u) =>
-                          `<tr><td class="py-0.5 pr-2 text-wh-text">${u.name}</td><td class="py-0.5 font-mono text-wh-accent text-right">${u.unitStrength ?? 0}</td></tr>`,
-                      )
-                      .join("")}
-                  </tbody>
-                </table>
-              </div>
-            </div>`
-                : ""
-            }
+
+            ${renderScenarioScoring(scenarioOpts, army)}
           </div>
         </main>
   
@@ -171,6 +82,80 @@ export function renderGameOverScreen(army) {
 
     bindGameOverActions();
   });
+}
+
+/** Your total and the opponent's, side by side */
+function renderTotals(you, opponent) {
+  const total = (label, value, colour) => `
+    <div class="bg-wh-surface rounded-lg border border-wh-border p-4 text-center">
+      <div class="text-xs uppercase tracking-wider text-wh-muted mb-1">${label}</div>
+      <div class="text-4xl font-black ${colour}">${value}</div>
+    </div>`;
+  return `<div class="grid grid-cols-2 gap-4 mb-6">${total("Your Total", you, "text-wh-accent")}${total("Opponent Total", opponent, "text-wh-red")}</div>`;
+}
+
+/** A two-column table: label | value (e.g. Condition | VP) */
+function vpTable(rows, [left, right] = ["Condition", "VP"]) {
+  return `
+    <table class="w-full text-xs">
+      <thead><tr class="text-left text-wh-muted">
+        <th class="pb-1 pr-2 font-medium">${left}</th>
+        <th class="pb-1 font-medium text-right">${right}</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(([label, value]) => `<tr><td class="py-0.5 pr-2 text-wh-text">${label}</td><td class="py-0.5 font-mono text-wh-accent text-right">${value}</td></tr>`).join("")}
+      </tbody>
+    </table>`;
+}
+
+function scenarioCard(title, body) {
+  return `
+    <div class="bg-wh-surface rounded-lg border border-wh-border p-4 mb-4">
+      <h3 class="text-sm font-bold text-wh-text mb-2">${title}</h3>
+      ${body}
+    </div>`;
+}
+
+/** Victory points for the scenario options in play, to score by hand */
+function renderScenarioScoring(opts, army) {
+  const cards = [];
+  if (opts.baggageTrains)
+    cards.push(
+      scenarioCard(
+        "Baggage Trains",
+        vpTable([
+          ["Control your supply train", 100],
+          ["Destroy opponent's supply train", 250],
+        ]),
+      ),
+    );
+  if (opts.specialFeatures)
+    cards.push(
+      scenarioCard(
+        "Special Features",
+        vpTable([["Control the feature at game end", 200]]),
+      ),
+    );
+  if (opts.domination) {
+    // Unit Strength decides each quarter: your units, biggest first
+    const byStrength = army.units
+      .slice()
+      .sort((a, b) => (b.unitStrength ?? 0) - (a.unitStrength ?? 0))
+      .map((u) => [u.name, u.unitStrength ?? 0]);
+    cards.push(
+      scenarioCard(
+        "Domination",
+        `<p class="text-wh-muted text-xs mb-2">Score each board quarter separately. Winner = higher Unit Strength (fleeing units don't count).</p>
+        ${vpTable([
+          ["Control a quarter", 100],
+          ["2:1 US advantage in a quarter", "+50"],
+          ["Opponent has 0 US in a quarter", "+100"],
+        ])}
+        <div class="border-t border-wh-border mt-3 pt-3">${vpTable(byStrength, ["Unit", "US"])}</div>`,
+      ),
+    );
+  }
+  return cards.join("");
 }
 
 function bindGameOverActions() {

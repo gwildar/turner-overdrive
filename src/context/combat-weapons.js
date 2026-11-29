@@ -628,7 +628,7 @@ function renderFooter(r) {
 function renderSpells(spells = [], extras = []) {
   if (spells.length === 0) return "";
   return `
-    <div class="mt-1 pt-1 border-t border-wh-border/60 space-y-0.5" data-combat-spells>
+    <div class="mt-1 space-y-0.5" data-combat-spells>
       ${renderSpellLines(spells, extras)}
     </div>`;
 }

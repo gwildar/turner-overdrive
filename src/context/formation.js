@@ -25,6 +25,7 @@ import {
   casualtiesBefore,
   widestAtBestBonus,
 } from "../utils/ranks.js";
+import { bindLossFolds } from "./losses.js";
 
 /**
  * @param {import("../types").Unit} unit
@@ -95,6 +96,7 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
  * @param {(army: import("../types").Army) => void} rerender
  */
 export function bindFormationControls(army, rerender) {
+  bindLossFolds();
   /** @type {NodeListOf<HTMLButtonElement>} */ (
     document.querySelectorAll("[data-casualty-unit]")
   ).forEach((btn) => {

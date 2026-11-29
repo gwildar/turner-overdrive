@@ -72,8 +72,9 @@ export function renderCasualtyControls(unitId, c, { character = false } = {}) {
 }
 
 /**
- * Strategic locations you've held: this turn and in total
- * @returns {{ label: string, now: number, total: number } | null}
+ * Strategic locations (or objectives) held: yours this turn, and each
+ * side's total, from the per-turn table on the Scoring step
+ * @returns {{ label: string, now: number, total: number, opponentTotal: number } | null}
  */
 function locationsHeld() {
   const opts = getScenarioOptions();
@@ -88,14 +89,19 @@ function locationsHeld() {
   const scores = getScores();
   const turn = getIsOpponentTurn() ? "opponent" : "you";
   const now = scores[getRound()]?.[turn]?.you ?? 0;
-  const total = Object.values(scores).reduce(
-    (sum, round) => sum + (round.you?.you ?? 0) + (round.opponent?.you ?? 0),
-    0,
-  );
+  const totalFor = (player) =>
+    Object.values(scores).reduce(
+      (sum, round) =>
+        sum + (round.you?.[player] ?? 0) + (round.opponent?.[player] ?? 0),
+      0,
+    );
+  const total = totalFor("you");
+  const opponentTotal = totalFor("opponent");
   return {
     label: sl.enabled ? "Strategic locations" : "Objectives",
     now,
     total,
+    opponentTotal,
   };
 }
 
@@ -111,7 +117,7 @@ export function renderArmyStatus(army, { final = false } = {}) {
   const held = locationsHeld();
   return panel(
     "scoring",
-    "Your Army",
+    "Current Score",
     `
       <div class="grid grid-cols-2 gap-2">
         <div class="p-2 rounded bg-wh-card">
@@ -126,9 +132,12 @@ export function renderArmyStatus(army, { final = false } = {}) {
       <div class="h-1.5 rounded bg-wh-border overflow-hidden mt-2" aria-hidden="true"><div class="h-full bg-wh-accent" style="width:${pct}%"></div></div>
       ${
         held
-          ? `<div class="flex justify-between items-center p-2 rounded bg-wh-card mt-2 text-sm">
-        <span class="text-[10px] uppercase tracking-wide text-wh-muted">${held.label} held</span>
-        <span class="font-mono text-wh-text">${final ? "" : `${held.now} now · `}${held.total} in total</span>
+          ? `<div class="p-2 rounded bg-wh-card mt-2 text-sm" data-locations>
+        <div class="text-[10px] uppercase tracking-wide text-wh-muted mb-1">${held.label} held</div>
+        <div class="grid grid-cols-2 gap-2 font-mono">
+          <span><span class="text-wh-muted text-xs">You</span> <span class="text-wh-text">${held.total}</span>${final ? "" : ` <span class="text-wh-muted text-xs">(${held.now} now)</span>`}</span>
+          <span><span class="text-wh-muted text-xs">Opponent</span> <span class="text-wh-text">${held.opponentTotal}</span></span>
+        </div>
       </div>`
           : ""
       }
@@ -165,21 +174,38 @@ export function renderLossesPanel(army, title = "Losses") {
     </div>`;
   const damaged = rows.filter((r) => hurt(r.c));
   const unharmed = rows.filter((r) => !hurt(r.c));
-  return panel(
-    "scoring",
-    title,
-    `
-      <div class="space-y-2" data-losses>
+  const conceded = damaged.reduce((sum, r) => sum + r.c.vp, 0);
+  return `
+    <details class="group mb-4 rounded-lg border border-wh-phase-scoring/30 p-4" data-fold="losses" ${openFolds.has("losses") ? "open" : ""}>
+      <summary class="cursor-pointer select-none font-bold text-wh-phase-scoring flex justify-between items-baseline gap-2 list-none">
+        <span><span class="inline-block text-xs mr-1 transition-transform group-open:rotate-90" aria-hidden="true">▶</span>${title}</span>
+        <span class="text-xs font-normal text-wh-muted">${damaged.length} unit${damaged.length === 1 ? "" : "s"} hit${conceded ? ` · <span class="text-wh-red font-mono">${conceded} VP</span>` : ""}</span>
+      </summary>
+      <div class="space-y-2 mt-3" data-losses>
         ${damaged.length ? damaged.map(row).join("") : `<p class="text-xs text-wh-muted">No losses yet.</p>`}
         ${
           unharmed.length
-            ? `<details class="mt-1">
+            ? `<details class="mt-1" data-fold="unharmed" ${openFolds.has("unharmed") ? "open" : ""}>
           <summary class="text-xs text-wh-muted cursor-pointer select-none hover:text-wh-text">Unharmed (${unharmed.length})</summary>
           <div class="space-y-2 mt-2">${unharmed.map(row).join("")}</div>
         </details>`
             : ""
         }
       </div>
-  `,
-  );
+    </details>`;
+}
+
+/** Folded sections left open (Losses, Unharmed): kept across re-renders */
+const openFolds = new Set();
+
+/** Remember which folds are open, so recording a loss doesn't close them */
+export function bindLossFolds() {
+  /** @type {NodeListOf<HTMLDetailsElement>} */ (
+    document.querySelectorAll("details[data-fold]")
+  ).forEach((el) => {
+    el.addEventListener("toggle", () => {
+      if (el.open) openFolds.add(el.dataset.fold);
+      else openFolds.delete(el.dataset.fold);
+    });
+  });
 }

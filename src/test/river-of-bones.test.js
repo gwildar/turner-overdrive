@@ -72,10 +72,23 @@ describe("River of Bones: army special rules", () => {
     "Kinbands of Modryn",
     "Kinbands of Cythral",
     "Kinbands of Torgovann",
+    "Honour Thy King",
   ])("%s is a known rule", (name) => {
     const [rule] = resolveSpecialRules(name);
     expect(rule?.id).toBeTruthy();
     expect(rule.description.length).toBeGreaterThan(20);
+  });
+
+  it("Honour Thy King offers its three bonuses in the Command step", () => {
+    const [rule] = resolveSpecialRules("Honour Thy King");
+    const command = rule.phases.find(
+      (p) => typeof p === "object" && p.subPhaseId === "command",
+    );
+    expect(command.table.map((row) => row.Bonus)).toEqual([
+      "Hasty Advance",
+      "Finest Warriors",
+      "Swiftest Swords",
+    ]);
   });
 
   it("Blessings resolve as items under either name", () => {

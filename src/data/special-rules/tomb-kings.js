@@ -275,9 +275,46 @@ const RULES = [
     id: "vassals of the great land",
     displayName: "Vassals of the Great Land",
     description:
-      "Barrow Kingdoms: all Royal Heralds gain the Honour Thy King special rule (Ravening Hordes p.32), whatever the game type or army size, even if not the General. The General may be mounted on a Necrolith Bone Dragon.",
+      "Barrow Kingdoms: all Royal Heralds gain the Honour Thy King special rule, whatever the game type or army size, even if not the General. The General may be mounted on a Necrolith Bone Dragon.",
     passive: true,
     phases: [],
+  },
+
+  // ─── Champions of Nehekhara (Battle March) ──────────────────────────
+  {
+    id: "honour thy king",
+    displayName: "Honour Thy King",
+    description:
+      "A Royal Herald that is the General of a Battle March army (or any Royal Herald in a Barrow Kingdoms army): in your Command sub-phase, take a Leadership test on its own Ld; if passed, choose a bonus for it, its mount and its unit until your next Start of Turn. A unit can't have both My Will Be Done and Honour Thy King at once.",
+    phases: [
+      {
+        subPhaseId: "command",
+        description:
+          "Leadership test (the Herald's own Ld). If passed, choose one bonus for the Herald, its mount and any unit it has joined, until your next Start of Turn sub-phase. A unit can't have both My Will Be Done and Honour Thy King at once.",
+        yourTurnOnly: true,
+        table: [
+          {
+            Bonus: "Hasty Advance",
+            Effect: "+1 Movement (to a maximum of 10)",
+          },
+          {
+            Bonus: "Finest Warriors",
+            Effect:
+              "In the Combat phase of your turn, re-roll To Hit rolls of a natural 1",
+          },
+          {
+            Bonus: "Swiftest Swords",
+            Effect: "+D3 Initiative (to a maximum of 10)",
+          },
+        ],
+      },
+      {
+        subPhaseId: "choose-fight",
+        description:
+          "If Finest Warriors was chosen this turn: the Herald, its mount and its unit re-roll To Hit rolls of a natural 1. (Swiftest Swords: +D3 Initiative.)",
+        yourTurnOnly: true,
+      },
+    ],
   },
 ];
 

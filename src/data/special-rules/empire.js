@@ -46,7 +46,7 @@ const RULES = [
     displayName: "Holy Fervour",
     description:
       'Unless this unit is fleeing, friendly units within 6" automatically pass Fear tests and may re-roll failed Panic tests.',
-    phases: ["choose-fight", "shoot", "compulsory-moves", "break-test"],
+    phases: ["choose-fight", "shoot", "break-test"],
   },
   {
     id: "symbol of might",

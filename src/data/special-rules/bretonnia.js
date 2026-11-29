@@ -172,7 +172,7 @@ const RULES = [
     aliases: ["the knight's vow"],
     description:
       'No Panic test when a friendly Peasantry unit is destroyed within 6", or flees through this unit. Cannot be joined by (or join) Peasantry characters/units.',
-    phases: ["shoot", "compulsory-moves", "break-test"],
+    phases: ["shoot", "break-test"],
   },
   {
     id: "aura of the lady",

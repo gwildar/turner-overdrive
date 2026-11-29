@@ -309,6 +309,7 @@ const ITEMS = [
     effect:
       "Enemy units wishing to declare a Stand & Shoot or Fire & Flee charge reaction against this unit must first make a Leadership test. If failed, they must Hold instead.",
     phases: ["movement"],
+    subPhases: ["declare-charges"],
   },
 ];
 

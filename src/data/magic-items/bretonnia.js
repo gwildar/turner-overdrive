@@ -202,7 +202,7 @@ const ITEMS = [
     type: "banner",
     points: 25,
     effect: "The unit gains the Vanguard special rule. Bretonnian Exiles only.",
-    phases: ["movement"],
+    phases: ["passive"],
   },
   {
     name: "Sword of the Quest",
@@ -301,6 +301,7 @@ const ITEMS = [
     effect:
       "Enemy units may not choose Stand & Shoot as a charge reaction against this unit.",
     phases: ["movement"],
+    subPhases: ["declare-charges"],
   },
   {
     name: "Falcon-horn of Fredemund",
@@ -318,6 +319,7 @@ const ITEMS = [
     effect:
       "The bearer's unit gains Move Through Cover. Must be mounted on a Bretonnian Warhorse.",
     phases: ["movement"],
+    subPhases: ["remaining-moves"],
   },
   {
     name: "Gauntlet of the Duel",
@@ -406,6 +408,7 @@ const ITEMS = [
     effect:
       'Gains Impetuous. Increases maximum charge range by 3" and may apply +D3 modifier to Charge roll.',
     phases: ["movement"],
+    subPhases: ["declare-charges"],
     grantsRules: ["Impetuous"],
     chargeMod: { range: 3, tag: "Virtue", color: "orange", order: 5 },
   },
@@ -465,6 +468,7 @@ const ITEMS = [
     effect:
       'Model and its unit can march within 8" of an enemy without a Leadership test.',
     phases: ["movement"],
+    subPhases: ["remaining-moves"],
   },
   {
     name: "Virtue of Empathy",
@@ -472,7 +476,7 @@ const ITEMS = [
     points: 5,
     effect:
       "Duke, Baron or Paladin only. Can join units with the Peasantry special rule.",
-    phases: ["movement"],
+    phases: ["passive"],
   },
 
   // ─── Pledges of Honour (Questing Host) ──────────────────────────────
@@ -566,6 +570,7 @@ const ITEMS = [
     effect:
       "Knightly pledge (unit), Questing Knights only. The unit gains the Counter Charge special rule, but your opponent wins a bonus of 50 Victory Points for each failed charge the unit makes during the battle.",
     phases: ["movement", "scoring"],
+    subPhases: ["declare-charges", "scoring"],
   },
   {
     name: "Pledge of Annihilation",
@@ -574,6 +579,7 @@ const ITEMS = [
     effect:
       "Knightly pledge (unit), 0-1 per army. +1 Weapon Skill. Should the unit destroy an enemy unit in combat, or run one down in a pursuit, it gains Hatred (all enemies) for the rest of the game. If it is able to declare a charge in its Declare Charges & Charge Reactions sub-phase, it must do so.",
     phases: ["movement", "combat"],
+    subPhases: ["declare-charges", "choose-fight"],
   },
 ];
 

@@ -54,7 +54,8 @@ const ITEMS = [
     points: 30,
     effect:
       "Infantry only. The unit gains the Vanguard and Reserve Move special rules.",
-    phases: ["movement"],
+    phases: ["shooting"],
+    subPhases: ["reserve-moves"],
   },
   {
     name: "Mirage Banner",

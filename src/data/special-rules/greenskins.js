@@ -59,7 +59,7 @@ const RULES = [
     displayName: "Spiked Ball & Chains",
     aliases: ["spiked ball and chains"],
     description: "Impact Hits caused by this model have AP -3.",
-    phases: ["compulsory-moves", "choose-fight"],
+    phases: ["choose-fight"],
   },
   {
     id: "bonegrinder giant attacks",
@@ -164,7 +164,7 @@ const RULES = [
     displayName: "Ignore Panic",
     description:
       'No Panic test when a friendly unit without Ignore Panic is destroyed or Breaks and flees within 6", or when fled through by a friendly unit without Ignore Panic.',
-    phases: ["shoot", "compulsory-moves", "break-test"],
+    phases: ["shoot", "break-test"],
   },
   {
     id: "fear of elves",

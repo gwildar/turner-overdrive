@@ -37,14 +37,19 @@ describe("optional rules parsed from unit options", () => {
     expect(html).toContain("Tomb Scorpion");
   });
 
-  it("The Terrors Below appears in movement compulsory-moves render", () => {
+  it("The Terrors Below appears in the Command sub-phase, with From Beneath the Sands", () => {
     startGame(army);
     const html = renderSpecialRulesContext(army, {
-      id: "compulsory-moves",
-      label: "Compulsory Moves",
+      id: "command",
+      label: "Command",
     });
     expect(html).toContain("The Terrors Below");
     expect(html).toContain("Tomb Scorpion");
+    const compulsory = renderSpecialRulesContext(army, {
+      id: "compulsory-moves",
+      label: "Compulsory Moves",
+    });
+    expect(compulsory).not.toContain("The Terrors Below");
   });
 });
 

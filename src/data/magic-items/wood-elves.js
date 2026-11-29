@@ -497,6 +497,7 @@ const ITEMS = [
     effect:
       "Blessing of the Elder Wood. Magic Resistance (-2), and a 5+ Ward save against wounds caused by an attack with the Magical Attacks special rule.",
     phases: ["strategy", "movement", "shooting", "combat"],
+    subPhases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     mr: -2,
   },
   {

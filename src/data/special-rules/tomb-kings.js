@@ -88,7 +88,9 @@ const RULES = [
     displayName: "The Terrors Below",
     description:
       "When this unit enters via From Beneath the Sands, nominate one enemy regular or heavy infantry unit within 8\". That unit makes Initiative tests equal to this unit's Unit Strength — each failed test removes one model as a casualty.",
-    phases: ["compulsory-moves"],
+    // placed by From Beneath the Sands, in the Command sub-phase
+    phases: ["command"],
+    yourTurnOnly: true,
   },
   {
     id: "from beneath the sands",

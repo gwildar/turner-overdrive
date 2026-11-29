@@ -1,5 +1,6 @@
 import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
+import { version } from "../../package.json";
 
 export function renderAboutScreen() {
   renderScreen(() => {
@@ -15,7 +16,10 @@ export function renderAboutScreen() {
   
         <main class="flex-1 p-4 max-w-2xl mx-auto w-full space-y-6">
           <div class="bg-wh-surface rounded-lg border border-wh-border p-4 space-y-3">
-            <h2 class="text-lg font-bold text-wh-text">Turner Overdrive</h2>
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 class="text-lg font-bold text-wh-text">Turner Overdrive</h2>
+              <span id="app-version" class="text-xs text-wh-muted">Version ${version}</span>
+            </div>
             <p class="text-wh-muted text-sm">
               A game-day companion for Warhammer: The Old World. Import your army list from Old World Builder and the app gives you a phase-by-phase guide to your army — showing the special rules, spells, magic items, and combat stats that matter at each step of the turn.
             </p>

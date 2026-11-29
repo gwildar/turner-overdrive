@@ -55,9 +55,7 @@ export function renderSetupScreen() {
         <header class="bg-wh-surface p-4 border-b border-wh-border">
           <div class="flex justify-between items-center max-w-2xl mx-auto">
             <div></div>
-            <h1 class="text-xl font-bold text-wh-accent text-center whitespace-nowrap">Turner Overdrive
-              <span class="block text-xs text-wh-muted font-normal font-sans tracking-normal mt-0.5">v${version}</span>
-            </h1>
+            <h1 class="text-xl font-bold text-wh-accent text-center whitespace-nowrap">Turner Overdrive</h1>
             <div class="flex items-center gap-2">
               <button id="about-btn" class="px-3 py-1.5 rounded-lg border border-wh-border text-sm text-wh-muted hover:border-wh-accent hover:text-wh-accent transition-colors">About</button>
               <button id="settings-btn" class="px-3 py-1.5 rounded-lg border border-wh-border text-sm text-wh-muted hover:border-wh-accent hover:text-wh-accent transition-colors flex items-center gap-1.5">&#9881;</button>

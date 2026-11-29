@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { renderAboutScreen } from "../../screens/about.js";
 import { getApp } from "../helpers.js";
+import { version } from "../../../package.json";
 
 describe("About Screen", () => {
   it("shows About heading", () => {
@@ -19,6 +20,13 @@ describe("About Screen", () => {
     expect(getApp().textContent).toContain("Old World Builder");
     expect(getApp().textContent).toContain(
       "Warhammer: The Old World Online Rules Index",
+    );
+  });
+
+  it("shows the app version", () => {
+    renderAboutScreen();
+    expect(getApp().querySelector("#app-version").textContent).toBe(
+      `Version ${version}`,
     );
   });
 

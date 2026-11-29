@@ -147,7 +147,7 @@ describe("Current Score", () => {
     updateScore(1, true, "opponent", 3);
     const html = text(renderArmyStatus(army));
     expect(html).toContain("Current Score");
-    expect(html).toMatch(/You 2 .*Opponent 4/);
+    expect(html).toMatch(/You 2 60 VP .*Opponent 4 120 VP/);
   });
 
   it("Losses is folded, with a count in its header", () => {

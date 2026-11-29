@@ -85,8 +85,10 @@ function bindPriorityRules() {
 import { renderChargeContext } from "../context/charge.js";
 import { renderMovementStatsContext } from "../context/movement.js";
 import { renderRandomMoverContext } from "../context/random-mover.js";
-import { renderMagicItemsContext } from "../context/items.js";
-import { renderVirtuesContext } from "../context/virtues.js";
+import {
+  renderMagicItemsContext,
+  renderVirtuesContext,
+} from "../context/items.js";
 import {
   renderSpecialRulesContext,
   hasSpecialRulesForSubPhase,

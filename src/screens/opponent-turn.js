@@ -14,8 +14,10 @@ import {
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderChargeContext } from "../context/charge.js";
 import { renderCasterContext } from "../context/caster.js";
-import { renderMagicItemsContext } from "../context/items.js";
-import { renderVirtuesContext } from "../context/virtues.js";
+import {
+  renderMagicItemsContext,
+  renderVirtuesContext,
+} from "../context/items.js";
 import { renderSpecialRulesForPhase } from "../context/special-rules-context.js";
 import {
   renderCombatWeaponsContext,

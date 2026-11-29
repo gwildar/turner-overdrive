@@ -10,15 +10,22 @@ function boundSpellTemplateButtons(item) {
     .map((name) => blastTemplateButton({ size: spellTemplateSize(name) }))
     .join("");
 }
-/** @param {import("../types").Army} army */
-export function renderMagicItemsContext(army, phaseId, subPhaseId) {
-  const grouped = {};
 
+/**
+ * The army's items that matter now, each with the units that carry it.
+ * `subPhaseId` is your step, or null in the opponent's turn. Items say when
+ * they apply (phases, steps, your turn or theirs); `include` narrows further.
+ * @param {import("../types").Army} army
+ * @param {import("../types").PhaseId} phaseId
+ * @param {string | null} subPhaseId
+ * @param {(item: any) => boolean} include
+ * @returns {{ item: any, units: string[] }[]}
+ */
+function itemsInPlay(army, phaseId, subPhaseId, include) {
+  const grouped = new Map();
   for (const unit of army.units) {
-    // In canonical schema, magicItems are already resolved objects
-    for (const item of unit.magicItems) {
-      if (!item) continue;
-      if (item.type === "virtue") continue;
+    for (const item of unit.magicItems || []) {
+      if (!item || !include(item)) continue;
       if (!item.phases?.includes(phaseId)) continue;
       if (
         subPhaseId &&
@@ -28,56 +35,87 @@ export function renderMagicItemsContext(army, phaseId, subPhaseId) {
         continue;
       if (subPhaseId && item.opponentOnly) continue;
       if (!subPhaseId && item.yourTurnOnly) continue;
-      // Your shooting phase: show weapons, banners, bound spells
-      // Opponent shooting phase (subPhaseId null): only show defensive items (banners, talismans, etc.)
-      if (
-        phaseId === "shooting" &&
-        !subPhaseId &&
-        (item.type === "weapon" ||
-          item.effect?.toLowerCase().includes("poisoned attacks")) &&
-        !item.mr
-      )
-        continue;
-      if (
-        phaseId === "shooting" &&
-        subPhaseId &&
-        item.type !== "weapon" &&
-        item.type !== "banner" &&
-        !item.effect?.toLowerCase().includes("bound spell")
-      )
-        continue;
-      const key = item.name;
-      if (!grouped[key]) grouped[key] = { item, units: [] };
-      if (!grouped[key].units.includes(unit.name))
-        grouped[key].units.push(unit.name);
+      if (!grouped.has(item.name)) grouped.set(item.name, { item, units: [] });
+      const { units } = grouped.get(item.name);
+      if (!units.includes(unit.name)) units.push(unit.name);
     }
-
-    // In canonical schema, weapons are already resolved and magical ones are in magicItems
-    // So no additional processing needed here
   }
+  return [...grouped.values()];
+}
 
-  const entries = Object.values(grouped);
+/**
+ * Which items to show in a Shooting phase: in yours, weapons, banners and
+ * bound spells; in the opponent's, defensive items only (no weapons or
+ * poison, unless they also give Magic Resistance).
+ */
+function relevantToShooting(item, subPhaseId) {
+  const effect = item.effect?.toLowerCase() ?? "";
+  if (!subPhaseId)
+    return !(
+      (item.type === "weapon" || effect.includes("poisoned attacks")) &&
+      !item.mr
+    );
+  return (
+    item.type === "weapon" ||
+    item.type === "banner" ||
+    effect.includes("bound spell")
+  );
+}
+
+/** @param {import("../types").Army} army */
+export function renderMagicItemsContext(army, phaseId, subPhaseId) {
+  const entries = itemsInPlay(
+    army,
+    phaseId,
+    subPhaseId,
+    (item) =>
+      item.type !== "virtue" &&
+      (phaseId !== "shooting" || relevantToShooting(item, subPhaseId)),
+  );
   if (entries.length === 0) return "";
-
   return panel(
     "magic",
     "Magic Items",
-    `
-      <div class="space-y-2">
-        ${entries
-          .map(
-            ({ item, units }) => `
-          <div class="p-2 rounded bg-wh-card text-sm">
-            <span class="text-wh-accent font-semibold">${item.name}</span>
-            <span class="text-xs text-wh-muted ml-1">${item.type}</span>
-            ${boundSpellTemplateButtons(item)}
-            <p class="text-wh-muted text-xs mt-1">${item.effect}</p>
-            <p class="text-wh-text text-xs mt-1">${units.join(", ")}</p>
-          </div>
-        `,
-          )
-          .join("")}
-      </div>
-  `,
+    `<div class="space-y-2">
+      ${entries
+        .map(
+          ({ item, units }) => `
+        <div class="p-2 rounded bg-wh-card text-sm">
+          <span class="text-wh-accent font-semibold">${item.name}</span>
+          <span class="text-xs text-wh-muted ml-1">${item.type}</span>
+          ${boundSpellTemplateButtons(item)}
+          <p class="text-wh-muted text-xs mt-1">${item.effect}</p>
+          <p class="text-wh-text text-xs mt-1">${units.join(", ")}</p>
+        </div>`,
+        )
+        .join("")}
+    </div>`,
+  );
+}
+
+/** Bretonnian Virtues (kept apart from magic items) */
+export function renderVirtuesContext(army, phaseId, subPhaseId) {
+  const entries = itemsInPlay(
+    army,
+    phaseId,
+    subPhaseId,
+    (item) => item.type === "virtue",
+  );
+  if (entries.length === 0) return "";
+  return panel(
+    "virtues",
+    "Virtues",
+    `<div class="space-y-2">
+      ${entries
+        .map(
+          ({ item, units }) => `
+        <div class="p-2 rounded bg-wh-card text-sm">
+          <span class="text-wh-accent font-semibold">${item.name}</span>
+          <p class="text-wh-muted text-xs mt-1">${item.effect}</p>
+          <p class="text-wh-text text-xs mt-1">${units.join(", ")}</p>
+        </div>`,
+        )
+        .join("")}
+    </div>`,
   );
 }

@@ -1,4 +1,4 @@
-import { findMount, isDiceMovement } from "./parsers/resolve.js";
+import { isDiceMovement } from "./parsers/resolve.js";
 
 /**
  * A random mover's dice (Random Movement): `null` if the unit moves
@@ -22,23 +22,22 @@ export function randomMovement(unit) {
   return { dice: [...dice] };
 }
 
-/** @param {import("./types").Unit} unit */
-export function resolveMovement(unit) {
-  // 1. Inline stats from army file
-  const inlineMv = unit.stats?.[0]?.M;
-  if (inlineMv && inlineMv !== "-") return inlineMv;
-  // 2. Mount lookup (characters on mounts)
-  if (unit.mount) {
-    const mount = findMount(unit.mount);
-    if (mount) return String(mount.m);
-  }
-  // 3. Embedded mount stat line (e.g. Blood Knights with Nightmare)
-  if (unit.stats && unit.stats.length > 1) {
-    for (let i = 1; i < unit.stats.length; i++) {
-      const s = unit.stats[i];
-      if (s.M && s.M !== "-" && s.Ld === "-") return s.M;
-    }
-  }
+/**
+ * A unit's Movement in inches for move and charge ranges: its mount's if
+ * it has one (a mount's Movement replaces the rider's), else its own M,
+ * else the M of a mount line in its profiles (Blood Knights' Nightmares).
+ * Null if unknown, or for a mount that moves randomly (see randomMovement).
+ * @param {import("./types").Unit} unit
+ * @returns {number | null}
+ */
+export function baseMovement(unit) {
+  if (unit.mount) return unit.mount.m;
+  const own = unit.stats?.[0]?.M;
+  if (own && own !== "-") return Number(own);
+  const mountLine = (unit.stats ?? [])
+    .slice(1)
+    .find((s) => s.M && s.M !== "-" && s.Ld === "-");
+  return mountLine ? Number(mountLine.M) : null;
 }
 
 // Phase colour maps — full class names so Tailwind can detect them at build time
@@ -124,14 +123,6 @@ export function extractFlyMovement(unit) {
     .find((d) => /^fly\s*\(/i.test(d.trim()));
   const flyMatch = flyRuleStr ? flyRuleStr.match(/\((\d+)\)/) : null;
   return flyMatch ? Number(flyMatch[1]) : null;
-}
-
-/**
- * Resolve the base movement value (in inches) for charge/movement calculation.
- * Prefers mount.m; falls back to the unit's own M stat; returns null if unknown.
- */
-export function resolveBaseMv(mountData, statMv) {
-  return mountData ? mountData.m : statMv != null ? Number(statMv) : null;
 }
 
 export function formatDuration(ms) {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { extractFlyMovement, resolveBaseMv } from "../helpers.js";
+import { extractFlyMovement, baseMovement } from "../helpers.js";
 
 describe("extractFlyMovement", () => {
   it("returns fly value from Fly (N) special rule", () => {
@@ -18,16 +18,33 @@ describe("extractFlyMovement", () => {
   });
 });
 
-describe("resolveBaseMv", () => {
-  it("uses mountData.m when mount present", () => {
-    expect(resolveBaseMv({ m: 8 }, "4")).toBe(8);
+describe("baseMovement", () => {
+  it("uses the mount's Movement when mounted", () => {
+    expect(
+      baseMovement(
+        /** @type {any} */ ({ mount: { m: 8 }, stats: [{ M: "4" }] }),
+      ),
+    ).toBe(8);
   });
 
-  it("uses mv when no mount", () => {
-    expect(resolveBaseMv(null, "6")).toBe(6);
+  it("uses the unit's own M otherwise", () => {
+    expect(baseMovement(/** @type {any} */ ({ stats: [{ M: "6" }] }))).toBe(6);
   });
 
-  it("returns null when neither available", () => {
-    expect(resolveBaseMv(null, null)).toBeNull();
+  it("falls back to a mount line in the profiles (Blood Knights)", () => {
+    expect(
+      baseMovement(
+        /** @type {any} */ ({
+          stats: [
+            { M: "-", Ld: "7" },
+            { M: "8", Ld: "-" },
+          ],
+        }),
+      ),
+    ).toBe(8);
+  });
+
+  it("is null when unknown", () => {
+    expect(baseMovement(/** @type {any} */ ({ stats: [] }))).toBeNull();
   });
 });

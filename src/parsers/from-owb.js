@@ -1,3 +1,4 @@
+import { hasRule } from "../helpers.js";
 /**
  * Converter from OWB (.owb.json) export format to canonical army schema.
  * This is a refactored version of the logic from army.js, adapted to return
@@ -610,20 +611,24 @@ export function fromOwb(json) {
   if (composition && ARMY_COMPOSITIONS[composition]) {
     const bonusRules = ARMY_COMPOSITIONS[composition].rules || [];
     for (const bonus of bonusRules) {
-      for (const unitId of bonus.unitIds) {
-        for (const unit of units) {
-          if (unit.id.startsWith(unitId + ".")) {
-            // Inject the bonus rule
-            const bonusRule = {
-              id: null,
-              displayName: bonus.rule,
-              phases: [],
-            };
-            if (!unit.specialRules.some((r) => r.displayName === bonus.rule)) {
-              unit.specialRules.push(bonusRule);
-            }
-          }
-        }
+      for (const unit of units) {
+        const byId = (bonus.unitIds ?? []).some((unitId) =>
+          unit.id.startsWith(unitId + "."),
+        );
+        const byRule = bonus.withRule && hasRule(unit, bonus.withRule);
+        if (!byId && !byRule) continue;
+        if (unit.specialRules.some((r) => r.displayName === bonus.rule))
+          continue;
+        // the rule itself, so its ward and the like apply (a name the rules
+        // data doesn't know stays a bare name, shown as written)
+        const [resolved] = resolveSpecialRules(bonus.rule, ruleset);
+        unit.specialRules.push(
+          resolved?.id
+            ? resolved
+            : { id: null, displayName: bonus.rule, phases: [] },
+        );
+        // e.g. Warriors of Faith: a 5+ Ward save
+        unit.ward = computeWard(unit.magicItems, unit.specialRules);
       }
     }
   }

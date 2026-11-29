@@ -27,6 +27,7 @@ import { renderRandomMoverContext } from "../context/random-mover.js";
 import {
   renderMagicItemsContext,
   renderVirtuesContext,
+  renderPledgesContext,
 } from "../context/items.js";
 import {
   renderSpecialRulesContext,
@@ -209,6 +210,7 @@ function renderPhaseContext(army, phase, subPhase) {
   }
 
   if (subPhase.id === "scoring") {
+    html += renderPledgesContext(army);
     html += renderScoringUI(army);
   }
   html += renderSpecialRulesContext(army, subPhase);

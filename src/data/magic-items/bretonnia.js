@@ -474,6 +474,107 @@ const ITEMS = [
       "Duke, Baron or Paladin only. Can join units with the Peasantry special rule.",
     phases: ["movement"],
   },
+
+  // ─── Pledges of Honour (Questing Host) ──────────────────────────────
+  // Sworn by characters (noble) or units (knightly) with a Chivalrous Vow;
+  // Battle Builder lists them like items. Most score at the end of the game
+  // (see the Pledges of Honour panel on the Scoring step).
+  {
+    name: "Pledge of Conquest",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Noble pledge (character). Should the character be within your opponent's deployment zone at the end of the battle, you win a bonus of 50 Victory Points.",
+    phases: ["scoring"],
+  },
+  {
+    name: "Pledge of the Duel",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Noble pledge (character), 0-1 per army. If the character slays the enemy General during a challenge, you win a bonus of 100 Victory Points.",
+    phases: ["combat", "scoring"],
+  },
+  {
+    name: "Pledge of the Hunter",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Noble pledge (character), 0-1 per army. The character gains the Monster Slayer special rule, but can't purchase a magic weapon. Should they fail to slay any enemy models whose troop type is 'monster' during the battle, your opponent wins a bonus of 150 Victory Points.",
+    phases: ["combat", "scoring"],
+  },
+  {
+    name: "Pledge of the Mage-slayer",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Noble pledge (character). If the character slays an enemy Wizard in combat, you win a bonus of 50 Victory Points.",
+    phases: ["combat", "scoring"],
+  },
+  {
+    name: "Pledge of Victory",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Noble pledge (character), 0-1 per army. The character gains the Killing Blow special rule. Should they fail to slay the enemy Battle Standard Bearer during the battle, your opponent wins a bonus of 100 Victory Points.",
+    phases: ["combat", "scoring"],
+  },
+  {
+    name: "Pledge of Wrath",
+    type: "pledge",
+    points: 0,
+    effect:
+      'Noble pledge (character). Should the character destroy an enemy unit in combat, or run one down in a pursuit, they gain +1 Attacks and +3" Command range for the rest of the game.',
+    phases: ["combat"],
+  },
+  {
+    name: "Pledge of the Beast-slayer",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Knightly pledge (unit), 0-1 per army. If the unit destroys an enemy unit in combat whose troop type is 'monstrous infantry', 'monstrous cavalry', 'monstrous creature' or 'behemoth' during the battle, you win a bonus of 50 Victory Points.",
+    phases: ["combat", "scoring"],
+  },
+  {
+    name: "Pledge of Liberation",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Knightly pledge (unit). Should the unit be entirely within your opponent's deployment zone at the end of the battle, you win a bonus of 50 Victory Points.",
+    phases: ["scoring"],
+  },
+  {
+    name: "Pledge of Honourable Warfare",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Knightly pledge (unit), 0-1 per army. The unit gains the Furious Charge special rule. Should it fail to win a round of combat against an enemy unit equipped with missile weapons during the battle, your opponent wins a bonus of 100 Victory Points.",
+    phases: ["combat", "scoring"],
+  },
+  {
+    name: "Pledge of Protection",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Knightly pledge (unit), 0-1 per army. If the unit is controlling an objective (a treasure trove, baggage train, special feature, battlefield quarter, etc.) at the end of the battle, you win a bonus of 50 Victory Points.",
+    phases: ["scoring"],
+  },
+  {
+    name: "Pledge of Swift Rebuttal",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Knightly pledge (unit), Questing Knights only. The unit gains the Counter Charge special rule, but your opponent wins a bonus of 50 Victory Points for each failed charge the unit makes during the battle.",
+    phases: ["movement", "scoring"],
+  },
+  {
+    name: "Pledge of Annihilation",
+    type: "pledge",
+    points: 0,
+    effect:
+      "Knightly pledge (unit), 0-1 per army. +1 Weapon Skill. Should the unit destroy an enemy unit in combat, or run one down in a pursuit, it gains Hatred (all enemies) for the rest of the game. If it is able to declare a charge in its Declare Charges & Charge Reactions sub-phase, it must do so.",
+    phases: ["movement", "combat"],
+  },
 ];
 
 export default ITEMS;

@@ -44,6 +44,17 @@ export const ARMY_COMPOSITIONS = {
       },
     ],
   },
+  "questing-host": {
+    name: "Questing Host",
+    rules: [
+      // the Grail Reliquae is part of a Battle Pilgrims unit
+      { rule: "Acts of Gallantry", unitIds: ["battle-pilgrims"] },
+      { rule: "Holy Weapons", withRule: "the questing vow" },
+      { rule: "Warriors of Faith", withRule: "the questing vow" },
+      // knights and characters with a Chivalrous Vow (they have the Blessing)
+      { rule: "Questing Heroes", withRule: "blessings of the lady" },
+    ],
+  },
   "errantry-crusades": {
     name: "Errantry Crusade",
     rules: [

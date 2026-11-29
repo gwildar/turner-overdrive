@@ -119,7 +119,9 @@ export type MagicItemType =
   | "enchanted-item"
   | "banner"
   | "standard"
-  | "virtue";
+  | "virtue"
+  /** A Bretonnian Pledge of Honour (Questing Host) */
+  | "pledge";
 
 export interface WeaponProfile {
   name: string;
@@ -284,8 +286,11 @@ export interface DeploymentCard {
 
 export interface ArmyComposition {
   name: string;
-  /** Bonus rules injected into units whose id starts with one of unitIds. */
-  rules: { rule: string; unitIds: string[] }[];
+  /**
+   * Bonus rules added to units: those whose id starts with one of unitIds,
+   * and/or those that have the rule withRule (e.g. "the questing vow").
+   */
+  rules: { rule: string; unitIds?: string[]; withRule?: string }[];
   deploymentCards?: DeploymentCard[];
   /** Lore keys swapped for this composition (the v1.5 lores for Renegade armies). */
   loreRemaps?: Record<string, string>;

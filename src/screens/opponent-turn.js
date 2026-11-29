@@ -14,7 +14,6 @@ import {
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderChargeContext } from "../context/charge.js";
 import { renderShootingContext } from "../context/shooting.js";
-import { renderCasterContext } from "../context/caster.js";
 import {
   renderMagicItemsContext,
   renderVirtuesContext,
@@ -115,7 +114,7 @@ function renderOpponentPhaseContext(army, phase) {
     html += renderDefensiveStatsContext(army);
   if (!lightweight && phase.id === "combat")
     html += renderCombatWeaponsContext(army);
-  if (phase.id === "combat") html += renderCasterContext(army, ["assailment"]);
+  // assailment spells are on the combat cards, under whoever casts them
   if (phase.id === "scoring") html += renderScoringUI(army);
   html += renderMagicItemsContext(army, phase.id, null);
   html += renderVirtuesContext(army, phase.id, null);

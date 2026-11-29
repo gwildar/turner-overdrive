@@ -241,8 +241,9 @@ const ITEMS = [
     points: 25,
     effect:
       "May cast Hammerhand (Battle Magic) as a Bound Spell with Power Level 1. 2D3 S4, AP -2 hits on a single enemy unit in combat with the caster.",
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    // an Assailment spell: shown under its bearer on the combat cards
+    boundSpell: { spell: "Hammerhand", powerLevel: 1 },
+    phases: ["passive"],
   },
   {
     name: "Shadow Stalker",

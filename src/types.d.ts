@@ -145,6 +145,18 @@ export interface MagicItem {
   opponentOnly?: boolean;
   /** Phases where it only matters on your turn (a charge item that also fights) */
   yourTurnPhases?: PhaseId[];
+  /**
+   * A spell the bearer can cast as a Bound spell: a lore spell by name, or
+   * the item's own (name, type, Casting Value, range)
+   */
+  boundSpell?: {
+    spell?: string;
+    name?: string;
+    type?: SpellType;
+    cv?: string;
+    range?: string;
+    powerLevel: number;
+  };
   extremely?: boolean;
   singleUse?: boolean;
   maxPerModel?: number;
@@ -570,6 +582,8 @@ export interface JoinedCharacterProfile {
   combatRules: string[];
   itemNames: string[];
   singleUseItems: ResolvedMagicItem[];
+  /** Assailment spells this character can cast */
+  spells?: CombatSpell[];
 }
 
 /** One unit's card on the Combat Units panel (buildCombatEntries). */
@@ -598,6 +612,8 @@ export interface CombatCard {
   ldWithRanks?: string | null;
   /** Ranks and Rank Bonus, for units that can claim one */
   formation?: Formation | null;
+  /** Assailment spells the unit (or a lone character) can cast */
+  spells?: CombatSpell[];
   as: string | null;
   mr: string | null;
   ward: string | null;
@@ -659,6 +675,17 @@ export interface LeadershipData {
   generalRange: number;
   bsb: Unit | null;
   bsbRange: number;
+}
+
+/** A spell on a combat card (src/context/combat-spells.js). */
+export interface CombatSpell {
+  name: string;
+  type: SpellType;
+  cv: string;
+  range: string | null;
+  template: 3 | 5 | null;
+  /** A bound spell: its Power Level and the item it comes from */
+  bound: { powerLevel: number; item: string } | null;
 }
 
 /** A unit's formation and Rank Bonus (src/context/formation.js). */

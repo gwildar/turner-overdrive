@@ -1,4 +1,6 @@
 import { panel } from "./panel.js";
+import { blastTemplateButton } from "../tools/launchers.js";
+import { renderMiscastTable } from "./miscast.js";
 import { displayUnitName, unitLabel } from "../utils/unit-name.js";
 import {
   HAND_WEAPON,
@@ -619,6 +621,34 @@ function renderFooter(r) {
 }
 
 /**
+ * Assailment spells a model can cast, under it on its card: a Wizard's
+ * chosen spells, and bound spells with their Power Level and item
+ * @param {import("../types").CombatSpell[]} [spells]
+ */
+function renderSpells(spells = []) {
+  if (spells.length === 0) return "";
+  return `
+    <div class="mt-1 pt-1 border-t border-wh-border/60 space-y-0.5" data-combat-spells>
+      ${spells
+        .map(
+          (s) => `
+        <div class="flex justify-between items-center gap-2 text-xs">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span class="spell-type-${s.type}"><span aria-hidden="true">\u{1FA84}</span> ${s.name}</span>
+            ${s.template ? blastTemplateButton({ size: s.template }) : ""}
+            ${s.bound ? `<span class="text-wh-muted text-[10px]">Bound \u00B7 PL${s.bound.powerLevel} \u00B7 ${s.bound.item}</span>` : ""}
+          </span>
+          <span class="flex gap-2 shrink-0">
+            ${s.range ? `<span class="text-wh-muted font-mono">${s.range}</span>` : ""}
+            <span class="text-wh-accent font-mono">${s.cv}</span>
+          </span>
+        </div>`,
+        )
+        .join("")}
+    </div>`;
+}
+
+/**
  * A joined character's section on its unit's card
  * @param {import("../types").JoinedCharacterProfile} ch
  * @param {number} apMod
@@ -635,6 +665,7 @@ function renderJoinedCharacter(ch, apMod) {
       ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
       ${ch.impactHits ? `<div class="text-xs text-wh-phase-combat mt-0.5">💥 Impact ${ch.impactHits}</div>` : ""}
       ${renderCombatRulesHtml(ch.combatRules)}
+      ${renderSpells(ch.spells)}
       ${renderSingleUseItems(ch.singleUseItems)}
       ${ch.itemNames?.length > 0 ? `<div class="text-xs text-wh-muted mt-0.5">${ch.itemNames.join(", ")}</div>` : ""}
     </div>`;
@@ -655,7 +686,8 @@ function renderCombatCard(r) {
     ${renderBanners(r)}`;
   const weapons = `
     ${renderUnitWeapons(r)}
-    ${renderCombatRulesHtml(r.combatRules)}`;
+    ${renderCombatRulesHtml(r.combatRules)}
+    ${renderSpells(r.spells)}`;
   const body =
     joined.length === 0
       ? `${defences}
@@ -682,14 +714,27 @@ function renderCombatCard(r) {
     </div>`;
 }
 
-/** @param {import("../types").Army} army */
-export function renderCombatWeaponsContext(army) {
+/**
+ * The Combat Units panel: a card per unit, its spells under whoever casts
+ * them
+ * @param {import("../types").Army} army
+ * @param {{ miscast?: boolean }} [opts] - miscast: add the Miscast table,
+ *   folded away (your turn; the opponent's screen has its own)
+ */
+export function renderCombatWeaponsContext(army, { miscast = false } = {}) {
   const rows = buildCombatEntries(army);
   if (rows.length === 0) return "";
+  // the Miscast table, folded away, when anyone can cast in combat
+  const casts = rows.some(
+    (r) =>
+      r.spells?.length ||
+      (r.assignedCharProfiles || []).some((c) => c.spells?.length),
+  );
   return panel(
     "combat",
     "Combat Units",
-    `<div class="space-y-2">${rows.map(renderCombatCard).join("")}</div>`,
+    `<div class="space-y-2">${rows.map(renderCombatCard).join("")}</div>
+     ${miscast && casts ? renderMiscastTable() : ""}`,
   );
 }
 

@@ -150,7 +150,6 @@ export function renderGameScreen(army) {
 const PHASE_CASTER_RENDERERS = {
   shoot: [(a) => renderCasterContext(a, ["magic-missile", "magical-vortex"])],
   "remaining-moves": [(a) => renderCasterContext(a, ["conveyance"])],
-  "choose-fight": [(a) => renderCasterContext(a, ["assailment"])],
 };
 
 const PHASE_RENDERERS = {
@@ -163,7 +162,8 @@ const PHASE_RENDERERS = {
   "remaining-moves": [renderMovementStatsContext],
   // Choose & Fight also covers Calculate Combat Result and Break Test
   "choose-fight": [
-    renderCombatWeaponsContext,
+    // assailment spells are on the cards, under whoever casts them
+    (a) => renderCombatWeaponsContext(a, { miscast: true }),
     (a) =>
       (a.skipPhases || []).includes("break-test")
         ? ""

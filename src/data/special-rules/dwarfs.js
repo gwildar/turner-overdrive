@@ -94,6 +94,8 @@ const RULES = [
   },
   {
     id: "strike the runes",
+    grantsSpell: true,
+    magic: true,
     displayName: "Strike the Runes",
     description:
       "Can cast the Bound spells (Power Level 2) Rune of Oath & Steel, Rune of Hearth & Home, Rune of Haste & Urgency and Rune of Wrath & Ruin.",

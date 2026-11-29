@@ -186,8 +186,17 @@ const ITEMS = [
     points: 50,
     effect:
       'Bound Hex spell, Power Level 2. At 8+: enemy Wizards within 18" must increase casting value by 2. At 11+: within 36". Lasts until next Start of Turn.',
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: {
+      name: "Master Rune of Calm",
+      type: "hex",
+      cv: "8+/11+",
+      range: "Self",
+      powerLevel: 2,
+      effect:
+        'Until your next Start of Turn: enemy Wizards within 18" (36" at 11+) add +2 to their spells\' casting values.',
+    },
+    phases: ["passive"],
   },
   {
     name: "Master Rune of Balance",

@@ -168,7 +168,13 @@ const ITEMS = [
     points: 25,
     effect:
       'The bearer can cast Doombolt (Dark Magic) as a Bound spell, with a Power Level of 2. Doombolt: Magic Missile, Casting Value 8+, Range 24". Each time it is successfully cast, your opponent rolls a D6: on a 4+ the bearer loses 1 Toughness (min 1).',
-    phases: ["shooting"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: {
+      spell: "Doombolt",
+      powerLevel: 2,
+      note: "Each time it's cast, your opponent rolls a D6: on a 4+ the bearer loses 1 Toughness (min 1).",
+    },
+    phases: ["passive"],
     yourTurnOnly: true,
   },
 ];

@@ -810,6 +810,7 @@ const SUPPLEMENT = {
   specialRules: [
     {
       id: "arcane vassal",
+      magic: "aura",
       displayName: "Arcane Vassal",
       description:
         'Once per turn (not fleeing or in combat), a friendly Slann within 24" may channel a spell through this model: range (and dispel range, unless a vortex), targeting, line of sight and effects are measured from this model.',

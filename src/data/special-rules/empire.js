@@ -62,7 +62,7 @@ const RULES = [
   },
   {
     id: "witch bane",
-    magic: true,
+    magic: "aura",
     displayName: "Witch Bane",
     description:
       "All Wizards (friend or foe) within this model's Command range suffer -2 to Casting rolls.",

@@ -281,17 +281,64 @@ export function hasStartOfTurnRules(army, round) {
  * @returns {string}
  */
 export function renderSpecialRulesContext(army, subPhase) {
+  const entries = yourRulesAt(army, subPhase.id).filter(
+    ({ rule }) => !inMagicPanel(rule, subPhase.id),
+  );
+  return renderRulesBlock(groupByRule(entries), "Special Rules This Step");
+}
+
+/**
+ * Your turn's steps with a Magic panel (Choose & Fight: the combat cards)
+ * @type {import("../types").SubPhaseId[]}
+ */
+export const MAGIC_STEPS = ["conjuration", "shoot", "remaining-moves"];
+
+/**
+ * Whether a rule is shown in the Magic panel (or on the combat cards) at
+ * this step, rather than with the other special rules
+ * @param {import("../types").SpecialRule} rule
+ * @param {string} stepId
+ */
+function inMagicPanel(rule, stepId) {
+  if (!rule.magic) return false;
+  if (/** @type {string[]} */ (MAGIC_STEPS).includes(stepId)) return true;
+  // casters' own rules go on the combat cards, under their spells
+  return stepId === "choose-fight" && rule.magic === true;
+}
+
+/**
+ * Your rule entries at a step of your turn (skipped steps, rounds and the
+ * opponent's-turn-only ones left out)
+ * @param {import("../types").Army} army
+ * @param {string} stepId
+ */
+function yourRulesAt(army, stepId) {
   const round = getRound();
-  const ids = subPhaseIdsFor(subPhase.id).filter(
+  const ids = subPhaseIdsFor(/** @type {any} */ (stepId)).filter(
     (id) => !(army.skipPhases || []).includes(id),
   );
-  const entries = [...ruleEntries(army)].filter(
+  return [...ruleEntries(army)].filter(
     ({ phase }) =>
       ids.includes(phase.subPhaseId) &&
       !(phase.fromRound && round < phase.fromRound) &&
       !phase.opponentOnly,
   );
-  return renderRulesBlock(groupByRule(entries), "Special Rules This Step");
+}
+
+/**
+ * Magic rules at a step of your turn, with the units that have them
+ * @param {import("../types").Army} army
+ * @param {string} stepId
+ * @returns {{ unit: import("../types").Unit, rule: import("../types").SpecialRule, description: string }[]}
+ */
+export function magicRulesAt(army, stepId) {
+  return yourRulesAt(army, stepId)
+    .filter(({ rule }) => rule.magic)
+    .map(({ unit, rule, phase }) => ({
+      unit,
+      rule,
+      description: phase.description,
+    }));
 }
 
 /**

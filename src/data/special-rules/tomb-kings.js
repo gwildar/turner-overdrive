@@ -40,7 +40,7 @@ const RULES = [
   },
   {
     id: "covenant of power",
-    magic: true,
+    magic: "aura",
     displayName: "Covenant of Power",
     description:
       'Friendly Liche Priests within 12" get +1 to Casting rolls; any model (friend or foe) casting a Bound spell within 12" gets +1 (not the Casket\'s own Bound spells).',

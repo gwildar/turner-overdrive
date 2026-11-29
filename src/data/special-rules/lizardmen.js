@@ -32,6 +32,7 @@ const RULES = [
   },
   {
     id: "arcane vassal",
+    magic: "aura",
     displayName: "Arcane Vassal",
     description:
       'Once per turn (not fleeing or in combat), a friendly Slann within 12" may channel a spell through this model: range, targeting, line of sight and effects measured from this model. Not Self spells.',

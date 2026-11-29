@@ -87,8 +87,16 @@ const ITEMS = [
     points: 30,
     effect:
       'Bound spell (Magic Missile), Power Level 1. Casting Value 8+, 18" range. Target enemy unit suffers D3+1 S5 hits, each with -2 AP.',
-    phases: ["strategy", "shooting"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: {
+      name: "Storm Daemon",
+      type: "magic-missile",
+      cv: "8+",
+      range: '18"',
+      powerLevel: 1,
+      effect: "Target enemy unit: D3+1 S5 AP-2 hits.",
+    },
+    phases: ["passive"],
   },
   {
     name: "Warpstone Tokens",

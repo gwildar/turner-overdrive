@@ -119,7 +119,7 @@ const RULES = [
   },
   {
     id: "soul-eater",
-    magic: true,
+    magic: "aura",
     displayName: "Soul-eater",
     description:
       'An enemy Wizard casting within 12" of a Cygor first tests Leadership. If failed, a failed casting attempt is a miscast.',
@@ -143,6 +143,18 @@ const RULES = [
   },
   {
     id: "storm call",
+    boundSpells: [
+      {
+        name: "Storm Call",
+        type: "magic-missile",
+        cv: "7+",
+        range: "Self",
+        powerLevel: 1,
+        effect:
+          'Every unit within 6" (friend or foe, this one too): D3 S4 AP-1 hits. Can be cast in combat.',
+      },
+    ],
+    magic: true,
     displayName: "Storm Call",
     description:
       'Bound spell (Power Level 1), Magic Missile, casting value 7+, range Self, may be cast in combat: every unit within 6" (friend or foe, including this one) suffers D3 S4 AP -1 hits.',

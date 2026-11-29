@@ -95,6 +95,8 @@ const RULES = [
   },
   {
     id: "deepwood coven",
+    grantsSpell: true,
+    magic: true,
     displayName: "Deepwood Coven",
     description:
       "Knows one random Battle Magic or Elementalism spell (or that lore's signature spell), cast as a Bound spell: Power Level 0, 1 with a Handmaiden of the Thorn, 2 with Handmaiden and standard bearer.",

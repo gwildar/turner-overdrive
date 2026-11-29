@@ -10,6 +10,7 @@ const RULES = [
   },
   {
     id: "mastery of the elemental winds",
+    magic: true,
     displayName: "Mastery of the Elemental Winds",
     description:
       'Once per turn, if within 6" of one or more friendly Wizards with this rule, apply a +1 modifier to a casting roll. This modifier does not negate a natural double 1.',
@@ -196,6 +197,8 @@ const RULES = [
   },
   {
     id: "jade sentinel",
+    grantsSpell: true,
+    magic: true,
     displayName: "Jade Sentinel",
     description:
       "Knows one spell (chosen before deployment) from Battle Magic or Elementalism, cast as a Bound spell with Power Level 3.",
@@ -204,6 +207,7 @@ const RULES = [
   },
   {
     id: "mastery of the storm winds",
+    magic: true,
     displayName: "Mastery of the Storm Winds",
     description:
       "May discard up to two randomly generated spells (instead of one), replacing them with spells from Lore of Yang, Lore of Yin, a signature spell, or The Storm Dragon's Fury (Magic Missile, CV 10+, 18\", 2D3 S5 AP-3 Flaming Attacks hits; target must Give Ground).",
@@ -228,7 +232,7 @@ const RULES = [
   },
   {
     id: "obsidian sentinel",
-    magic: true,
+    magic: "aura",
     displayName: "Obsidian Sentinel",
     description:
       'Magic Resistance (-2). Enemy wizards within 12" must make a Leadership test before casting: failed = -3 to casting roll; passed = -1 to casting roll.',

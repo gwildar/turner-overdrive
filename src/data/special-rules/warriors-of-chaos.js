@@ -18,6 +18,7 @@ const RULES = [
   },
   {
     id: "sacrifice",
+    magic: true,
     displayName: "Sacrifice",
     description:
       "Only while joined to a unit: before a Casting roll, remove one model of the unit as a casualty and add its Wounds characteristic to the result (doesn't negate a double 1).",

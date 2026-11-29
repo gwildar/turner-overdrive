@@ -1,3 +1,5 @@
+import { saveSpellSelections } from "../state.js";
+import { renderMagicPanel } from "../context/magic.js";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import {
   STABLE_SUPPLEMENT_RULES,
@@ -597,10 +599,12 @@ describe("supplement version integration — from-owb parse pipeline", () => {
     const army = loadArmy("de-renegade-draft");
     startGame(army);
     saveRound(1);
-    const html = renderSpecialRulesContext(army, {
-      id: "conjuration",
-      label: "Conjuration",
+    // Hekarti's Blessing is listed with the Sorceress's spells
+    const sorceress = army.units.find((u) => u.isCaster);
+    saveSpellSelections({
+      [sorceress.id]: { "dark-magic:1:Word of Pain": true },
     });
+    const html = renderMagicPanel(army, "conjuration", ["enchantment", "hex"]);
     expect(html).toContain("Once per game");
     expect(html).not.toContain("Once per turn");
   });
@@ -610,10 +614,12 @@ describe("supplement version integration — from-owb parse pipeline", () => {
     const army = loadArmy("de-renegade-draft");
     startGame(army);
     saveRound(1);
-    const html = renderSpecialRulesContext(army, {
-      id: "conjuration",
-      label: "Conjuration",
+    // Hekarti's Blessing is listed with the Sorceress's spells
+    const sorceress = army.units.find((u) => u.isCaster);
+    saveSpellSelections({
+      [sorceress.id]: { "dark-magic:1:Word of Pain": true },
     });
+    const html = renderMagicPanel(army, "conjuration", ["enchantment", "hex"]);
     expect(html).toContain("Once per turn");
     expect(html).not.toContain("Once per game");
   });

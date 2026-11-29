@@ -41,6 +41,17 @@ const RULES = [
   },
   {
     id: "blessings of khaine",
+    boundSpells: [
+      {
+        name: "Blessings of Khaine",
+        type: "enchantment",
+        cv: "9+",
+        range: "Command range",
+        effect:
+          "Until your next Start of Turn: the caster and friendly Death Hags, Witch Elves and Sisters of Slaughter in Command range gain Furious Charge, Cleaving Blow or a 5+ Ward (your choice).",
+      },
+    ],
+    magic: true,
     displayName: "Blessings of Khaine",
     description:
       "Bound spell (9+). Until next Start of Turn, caster and friendly Death Hags, Witch Elves, and Sisters of Slaughter within Command range gain one of: Fury of Khaine (Furious Charge), Strength of Khaine (Cleaving Blow), or Bloodshield of Khaine (5+ Ward save).",

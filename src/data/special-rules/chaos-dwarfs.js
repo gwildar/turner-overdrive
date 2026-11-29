@@ -32,6 +32,7 @@ const RULES = [
   },
   {
     id: "sorcerers curse",
+    magic: true,
     displayName: "Sorcerer's Curse",
     aliases: ["sorcerer's curse"],
     description:

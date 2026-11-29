@@ -291,8 +291,9 @@ const ITEMS = [
     points: 25,
     effect:
       "May cast Call of the Wild (Lore of Primal Magic) as a Bound Spell with Power Level 2.",
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: { spell: "Call of the Wild", powerLevel: 2 },
+    phases: ["passive"],
   },
   {
     name: "Many-limbed Fiend",

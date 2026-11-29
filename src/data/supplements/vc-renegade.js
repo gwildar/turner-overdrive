@@ -781,6 +781,7 @@ const SUPPLEMENT = {
     },
     {
       id: "blasphemous tome",
+      magic: "aura",
       displayName: "Blasphemous Tome",
       description:
         "All Wizards (friend or foe) within the Command range of a model with this rule get +1 to Casting rolls, but a miscast there rolls twice on the Miscast table and applies both.",
@@ -788,6 +789,7 @@ const SUPPLEMENT = {
     },
     {
       id: "balefire brazier",
+      magic: "aura",
       displayName: "Balefire Brazier",
       description:
         'Enemy Wizards within 18" of a model with this rule increase the casting value of their spells by 1.',

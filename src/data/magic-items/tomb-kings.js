@@ -107,7 +107,16 @@ const ITEMS = [
     type: "arcane-item",
     points: 50,
     effect: `Type Hex Casting Value 8 Range 21" Until your next Start of Turn sub-phase, the target enemy unit suffers a -1 modifier to its Strength and Initiative characteristics and cannot make any Ward or Regeneration saves. This Bound spell may target an enemy unit engaged in combat.`,
-    phases: ["strategy"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: {
+      name: "Scroll of Withering",
+      type: "hex",
+      cv: "8+",
+      range: '21"',
+      effect:
+        "Until your next Start of Turn: target -1 S, -1 I, and no Ward or Regeneration saves. Can target units in combat.",
+    },
+    phases: ["passive"],
   },
 ];
 

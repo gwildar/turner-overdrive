@@ -1252,6 +1252,8 @@ const SUPPLEMENT = {
     },
     {
       id: "scintillating sorcery",
+      magic: true,
+      grantsSpell: true,
       displayName: "Scintillating Sorcery",
       description:
         "Knows one of Glittering Robe (Illusion), Pink Fire or Gift of Mutation (Lore of Daemons), cast as a Bound spell with Power Level equal to the unit's current Rank Bonus.",

@@ -55,8 +55,8 @@ export function renderSetupScreen() {
         <header class="bg-wh-surface p-4 border-b border-wh-border">
           <div class="flex justify-between items-center max-w-2xl mx-auto">
             <div></div>
-            <h1 class="text-2xl font-bold text-wh-accent text-center">Turner Overdrive
-              <span class="block text-xs text-wh-muted font-normal mt-0.5">v${version}</span>
+            <h1 class="text-xl font-bold text-wh-accent text-center whitespace-nowrap">Turner Overdrive
+              <span class="block text-xs text-wh-muted font-normal font-sans tracking-normal mt-0.5">v${version}</span>
             </h1>
             <div class="flex items-center gap-2">
               <button id="about-btn" class="px-3 py-1.5 rounded-lg border border-wh-border text-sm text-wh-muted hover:border-wh-accent hover:text-wh-accent transition-colors">About</button>
@@ -192,7 +192,7 @@ function renderWhatsNew() {
 function renderUploadSection() {
   return `
     <div class="mt-8">
-      <h2 class="text-base text-wh-muted text-center mb-4">Phase-by-phase rules companion for Warhammer: The Old World.<br />Import your army list to get started.</h2>
+      <p class="text-base text-wh-muted text-center mb-4">Phase-by-phase rules companion for Warhammer: The Old World.<br />Import your army list to get started.</p>
       <div id="drop-zone"
         class="border-2 border-dashed border-wh-border rounded-xl p-12 text-center
                hover:border-wh-accent transition-colors cursor-pointer">

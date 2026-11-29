@@ -1,4 +1,5 @@
 import { resumeGamePath } from "./resume.js";
+import "@fontsource/im-fell-english-sc/latin-400.css";
 import "./style.css";
 import {
   clearAll,

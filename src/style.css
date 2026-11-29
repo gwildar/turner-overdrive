@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-wh-bg: #1a1a2e;
-  --color-wh-surface: #16213e;
-  --color-wh-card: #1e2a47;
-  --color-wh-border: #2a3a5c;
-  --color-wh-text: #e2e8f0;
-  --color-wh-muted: #94a3b8;
-  --color-wh-accent: #c9a84c;
-  --color-wh-accent-dim: #a08535;
+  /* Iron & Parchment: warm charcoal, parchment text, brass accent */
+  --color-wh-bg: #131110;
+  --color-wh-surface: #1b1815;
+  --color-wh-card: #24201b;
+  --color-wh-border: #3b342b;
+  --color-wh-text: #ede4d3;
+  --color-wh-muted: #a89d89;
+  --color-wh-accent: #c8a24a;
+  --color-wh-accent-dim: #9b7d36;
+  /* Headings: an old printed-book face, bundled (works offline) */
+  --font-display: "IM Fell English SC", Georgia, serif;
   --color-wh-red: #dc2626;
   --color-wh-green: #22c55e;
   --color-wh-blue: #3b82f6;
@@ -23,6 +26,14 @@
   --color-wh-setup-scenario: #22c55e;
   --color-wh-setup-deploy: #f97316;
   --color-wh-setup-first-turn: #ec4899;
+}
+
+/* Step titles and panel headings; small uppercase labels stay in the sans */
+h1,
+h2,
+h3:not(.text-xs) {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
 }
 
 body {

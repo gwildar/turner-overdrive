@@ -1,0 +1,325 @@
+/**
+ * Rules and items as chips on the units they belong to, each opening a
+ * bottom-sheet modal with what it does at this step. A few rules players
+ * must not miss (Impetuous, Terror…) also show their text under the chips.
+ *
+ *   const info = stepInfo(army, "declare-charges", "movement");
+ *   html += unitChips(info, unit.id);        // under a unit in a panel
+ *   html += renderUnitsPanel(army, info);    // units no panel showed
+ *
+ * The modal is installed once (installInfoModal, in main.js) and opens any
+ * [data-info] chip from what renderChip registered for it.
+ */
+import { panel } from "./panel.js";
+import { yourRulesAt, inMagicPanel } from "./special-rules-context.js";
+import { itemShownAt } from "./items.js";
+import { joinedCharacters } from "../utils/characters.js";
+import { findRule } from "../data/special-rules.js";
+import { findMagicItem } from "../data/magic-items.js";
+
+/** Rules whose text shows under the chips too: easy to forget, costly */
+const MUST_NOT_MISS = new Set(["impetuous", "terror", "frenzy", "stupidity"]);
+
+/** @type {Map<string, { title: string, kind: string, body: string, units: string[] }>} */
+const registry = new Map();
+
+/**
+ * @typedef {{ key: string, name: string, kind: "rule" | "item", text: string,
+ *   table: Record<string, string>[] | null, units: string[], inline: boolean }} Chip
+ */
+
+/**
+ * Each unit's rules and items at a step of your turn, by the unit they
+ * show on (a joined character's go on its unit)
+ * @param {import("../types").Army} army
+ * @param {string} stepId
+ * @param {import("../types").PhaseId} phaseId
+ * @returns {Map<string, Chip[]>}
+ */
+export function stepInfo(army, stepId, phaseId) {
+  const { joinedTo } = joinedCharacters(army);
+  /** @type {Map<string, string>} */
+  const hostOf = new Map();
+  for (const u of army.units) {
+    hostOf.set(u.id, u.id);
+    for (const c of joinedTo(u.id)) hostOf.set(c.id, u.id);
+  }
+  /** @type {Map<string, Chip[]>} */
+  const byHost = new Map();
+  const add = (unit, chip) => {
+    const host = hostOf.get(unit.id) ?? unit.id;
+    if (!byHost.has(host)) byHost.set(host, []);
+    const list = byHost.get(host);
+    const same = list.find((c) => c.key === chip.key);
+    if (same) {
+      if (!same.units.includes(unit.name)) same.units.push(unit.name);
+    } else list.push({ ...chip, units: [unit.name] });
+  };
+
+  for (const { unit, rule, phase } of yourRulesAt(army, stepId)) {
+    // casting rules live with the spells (Magic panel, combat cards)
+    if (inMagicPanel(rule, stepId)) continue;
+    add(unit, {
+      key: `rule:${rule.id}:${stepId}:${phase.description ?? ""}`.slice(0, 200),
+      name: rule.displayName,
+      kind: "rule",
+      text: phase.description ?? rule.description ?? "",
+      table: phase.table ?? null,
+      units: [],
+      inline: MUST_NOT_MISS.has(rule.id),
+    });
+  }
+  for (const unit of army.units)
+    for (const item of unit.magicItems || []) {
+      if (!item || !itemShownAt(item, phaseId, stepId)) continue;
+      add(unit, {
+        key: `item:${item.name}`,
+        name: item.name,
+        kind: "item",
+        text: item.effect ?? "",
+        table: null,
+        units: [],
+        inline: false,
+      });
+    }
+  return byHost;
+}
+
+/**
+ * One chip, registered for the modal
+ * @param {Chip} chip
+ */
+export function renderChip(chip) {
+  registry.set(chip.key, {
+    title: chip.name,
+    kind: chip.kind,
+    body: `<p>${chip.text}</p>${chip.table ? tableHtml(chip.table) : ""}`,
+    units: chip.units,
+  });
+  const look =
+    chip.kind === "item"
+      ? "border-blue-400/40 text-blue-300 bg-blue-400/10"
+      : "border-wh-accent/40 text-wh-accent bg-wh-accent/10";
+  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] leading-tight ${look} hover:brightness-125">${chip.name}</button>`;
+}
+
+/** The step being rendered (your turn, a chip step), for its panels */
+/** @type {Map<string, Chip[]> | null} */
+let current = null;
+
+/** @param {Map<string, Chip[]> | null} info */
+export function setStepInfo(info) {
+  current = info;
+}
+
+/** The chips for the step being rendered, or null (show text as before) */
+export function getStepInfo() {
+  return current;
+}
+
+/** Units whose chips some panel has shown this render */
+const covered = new Set();
+
+/**
+ * A panel showed this unit's chips its own way (a combat card)
+ * @param {string} hostId
+ */
+export function cover(hostId) {
+  covered.add(hostId);
+}
+
+/**
+ * A chip for a rule or item a panel names that has no entry at this step
+ * (a mount's Counter Charge, a vow): its general description
+ * @param {string} name
+ * @param {string} owner
+ * @returns {Chip | null}
+ */
+export function plainChip(name, owner) {
+  const base = name.replace(/\s*\(.*\)$/, "");
+  const rule = findRule(base.toLowerCase());
+  if (rule)
+    return {
+      key: `rule:${rule.id}:plain`,
+      name,
+      kind: "rule",
+      text: rule.description ?? "",
+      table: null,
+      units: [owner],
+      inline: MUST_NOT_MISS.has(rule.id),
+    };
+  const item = findMagicItem(base);
+  if (item)
+    return {
+      key: `item:${item.name}`,
+      name,
+      kind: "item",
+      text: item.effect ?? "",
+      table: null,
+      units: [owner],
+      inline: false,
+    };
+  return null;
+}
+
+/**
+ * Chips as HTML, with the must-not-miss rules' text under them
+ * @param {Chip[]} chips
+ */
+export function chipsHtml(chips) {
+  if (chips.length === 0) return "";
+  return `
+    <div class="flex flex-wrap gap-1 mt-1" data-chips>${chips.map(renderChip).join("")}</div>
+    ${chips
+      .filter((c) => c.inline)
+      .map(
+        (c) =>
+          `<p class="text-[11px] text-wh-phase-combat leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
+      )
+      .join("")}`;
+}
+
+/** Start a render: no units covered yet */
+export function resetCoverage() {
+  covered.clear();
+}
+
+/**
+ * A unit's chips (and the must-not-miss rules' text), for under its name
+ * @param {Map<string, Chip[]>} info - from stepInfo
+ * @param {string} hostId
+ * @param {{ skip?: (chip: Chip) => boolean }} [opts] - chips the panel
+ *   already shows another way
+ */
+export function unitChips(info, hostId, { skip = () => false } = {}) {
+  covered.add(hostId);
+  const chips = (info.get(hostId) ?? []).filter((c) => !skip(c));
+  if (chips.length === 0) return "";
+  const inline = chips.filter((c) => c.inline);
+  return `
+    <div class="flex flex-wrap gap-1 mt-1" data-chips>${chips.map(renderChip).join("")}</div>
+    ${inline
+      .map(
+        (c) =>
+          `<p class="text-[11px] text-wh-phase-combat leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
+      )
+      .join("")}`;
+}
+
+/**
+ * Units with rules or items at this step that no panel showed
+ * @param {import("../types").Army} army
+ * @param {Map<string, Chip[]>} info
+ * @param {string} [title]
+ */
+export function renderUnitsPanel(army, info, title = "Units") {
+  const rest = army.units.filter(
+    (u) => info.get(u.id)?.length && !covered.has(u.id),
+  );
+  if (rest.length === 0) return "";
+  return panel(
+    "rules",
+    title,
+    `<div class="space-y-1">${rest
+      .map(
+        (u) => `
+      <div class="p-2 rounded bg-wh-card text-sm">
+        <span class="text-wh-text font-semibold">${u.name}</span>
+        ${unitChips(info, u.id)}
+      </div>`,
+      )
+      .join("")}</div>`,
+  );
+}
+
+/**
+ * Chips for names a panel already has (a combat card's rules and items),
+ * looked up in the step's info or, failing that, described plainly
+ * @param {Chip[]} available - the unit's chips at this step
+ * @param {string[]} names
+ * @param {(name: string) => Chip | null} [fallback]
+ */
+export function chipsForNames(available, names, fallback = () => null) {
+  return names
+    .map((name) => {
+      const base = name.replace(/\s*\(.*\)$/, "").toLowerCase();
+      return (
+        available.find(
+          (c) =>
+            c.name.toLowerCase() === name.toLowerCase() ||
+            c.name.toLowerCase() === base,
+        ) ?? fallback(name)
+      );
+    })
+    .filter(Boolean);
+}
+
+function tableHtml(rows) {
+  const keys = Object.keys(rows[0] || {});
+  return `<table class="w-full text-xs mt-2 border border-wh-border">
+    <thead><tr>${keys.map((k) => `<th class="p-1.5 border border-wh-border text-left">${k}</th>`).join("")}</tr></thead>
+    <tbody>${rows
+      .map(
+        (r) =>
+          `<tr>${Object.values(r)
+            .map(
+              (v) =>
+                `<td class="p-1.5 border border-wh-border align-top text-wh-muted">${v}</td>`,
+            )
+            .join("")}</tr>`,
+      )
+      .join("")}</tbody>
+  </table>`;
+}
+
+/** @param {string} s */
+const escapeAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+/**
+ * The modal: a sheet from the bottom of the screen with a chip's rule or
+ * item. Closes on ✕, a tap outside it, or Escape.
+ */
+export function installInfoModal() {
+  document.addEventListener("click", (e) => {
+    const chip = /** @type {HTMLElement} */ (e.target).closest?.("[data-info]");
+    if (!chip) return;
+    const entry = registry.get(/** @type {HTMLElement} */ (chip).dataset.info);
+    if (entry) openSheet(entry);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSheet();
+  });
+}
+
+function closeSheet() {
+  document.getElementById("info-sheet")?.remove();
+}
+
+function openSheet({ title, kind, body, units }) {
+  closeSheet();
+  const sheet = document.createElement("div");
+  sheet.id = "info-sheet";
+  sheet.className = "fixed inset-0 z-50 flex items-end justify-center";
+  sheet.innerHTML = `
+    <div class="absolute inset-0 bg-black/60" data-close></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="info-sheet-title"
+      class="relative w-full max-w-2xl max-h-[75dvh] overflow-y-auto rounded-t-2xl border border-wh-border bg-wh-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-wide text-wh-muted">${kind === "item" ? "Magic item" : "Special rule"}</div>
+          <h3 id="info-sheet-title" class="text-lg text-wh-accent">${title}</h3>
+        </div>
+        <button type="button" data-close class="w-9 h-9 rounded-full border border-wh-border text-wh-muted hover:text-wh-text" aria-label="Close">✕</button>
+      </div>
+      <div class="text-sm text-wh-text mt-2 leading-relaxed">${body}</div>
+      ${units.length ? `<p class="text-xs text-wh-muted mt-3">${units.join(", ")}</p>` : ""}
+    </div>`;
+  sheet.addEventListener("click", (e) => {
+    if (/** @type {HTMLElement} */ (e.target).closest("[data-close]"))
+      closeSheet();
+  });
+  document.body.appendChild(sheet);
+  /** @type {HTMLElement} */ (
+    sheet.querySelector("button[data-close]")
+  ).focus();
+}

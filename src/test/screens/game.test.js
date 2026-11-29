@@ -125,14 +125,14 @@ describe("Game Screen", () => {
       expect(getApp().textContent).toMatch(/\d+pts/);
     });
 
-    it("shows Close Order in Special Rules on combat-result step", () => {
+    it("shows Close Order as a chip on the unit's combat card (no Special Rules panel)", () => {
       savePhaseIndex(9); // choose-fight (includes combat result)
       renderGameScreen(army);
-      const specialRulesPanel = getApp().querySelector(
-        ".border-wh-accent\\/20",
+      const chip = [...getApp().querySelectorAll("[data-info]")].find((b) =>
+        /Close Order/.test(b.textContent),
       );
-      expect(specialRulesPanel).toBeTruthy();
-      expect(specialRulesPanel.textContent).toContain("Close Order");
+      expect(chip).toBeTruthy();
+      expect(getApp().textContent).not.toContain("Special Rules This Step");
     });
   });
 

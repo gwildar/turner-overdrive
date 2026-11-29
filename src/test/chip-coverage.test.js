@@ -1,0 +1,74 @@
+import { it, expect } from "vitest";
+import { renderGameScreen } from "../screens/game.js";
+import { stepInfo } from "../context/chips.js";
+import { savePhaseIndex, saveCharacterAssignments } from "../state.js";
+import { getAllSubPhases } from "../phases.js";
+import { getApp, loadArmy, startGame } from "./helpers.js";
+
+const STEPS = [
+  "rally",
+  "declare-charges",
+  "remaining-moves",
+  "shoot",
+  "choose-fight",
+];
+const all = getAllSubPhases();
+
+it("every rule and item of a chip step is a chip on the page", () => {
+  const missing = [];
+  for (const fx of [
+    "bretonnian-exiles",
+    "bretonnia",
+    "dark-elves",
+    "wood-elves",
+    "vampire-counts",
+    "lizardmen",
+    "grand-cathay",
+    "ogre-kingdoms",
+  ]) {
+    localStorage.clear();
+    saveCharacterAssignments({});
+    const army = loadArmy(fx);
+    startGame(army);
+    for (const step of STEPS) {
+      const idx = all.findIndex((s) => s.subPhase.id === step);
+      savePhaseIndex(idx);
+      renderGameScreen(army);
+      const keys = new Set(
+        [...getApp().querySelectorAll("[data-info]")].map(
+          (b) => b.dataset.info,
+        ),
+      );
+      const names = new Set(
+        [...getApp().querySelectorAll("[data-info]")].map((b) =>
+          b.textContent.trim().replace(/^\S+\s(?=Charmed)/u, ""),
+        ),
+      );
+      const info = stepInfo(army, step, all[idx].phase.id);
+      for (const [, chips] of info)
+        for (const c of chips)
+          if (!keys.has(c.key) && ![...names].some((n) => n.includes(c.name)))
+            missing.push(`${fx} ${step}: ${c.name}`);
+    }
+  }
+  expect(missing).toEqual([]);
+});
+
+it("a chip opens its rule in the sheet; ✕ closes it", async () => {
+  const { installInfoModal } = await import("../context/chips.js");
+  installInfoModal();
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnia");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "declare-charges"));
+  renderGameScreen(army);
+  const chip = [...getApp().querySelectorAll("[data-info]")].find((b) =>
+    b.textContent.includes("Virtue of the Impetuous Knight"),
+  );
+  chip.click();
+  const sheet = document.getElementById("info-sheet");
+  expect(sheet.textContent).toContain("Gains Impetuous");
+  sheet.querySelector("button[data-close]").click();
+  expect(document.getElementById("info-sheet")).toBeNull();
+});

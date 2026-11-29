@@ -34,6 +34,21 @@ import {
   hasStartOfTurnRules,
 } from "../context/special-rules-context.js";
 import { bindFormationControls } from "../context/formation.js";
+import {
+  stepInfo,
+  setStepInfo,
+  resetCoverage,
+  renderUnitsPanel,
+} from "../context/chips.js";
+
+/** Your turn's steps where rules and items are chips on their units */
+const CHIP_STEPS = [
+  "rally",
+  "declare-charges",
+  "remaining-moves",
+  "shoot",
+  "choose-fight",
+];
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { renderFleeContext } from "../context/flee.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
@@ -185,6 +200,12 @@ const PHASE_RENDERERS = {
 function renderPhaseContext(army, phase, subPhase) {
   const lightweight = getDisplayMode() === "lightweight";
   let html = "";
+  // rules and items as chips on their units (the modal shows each)
+  const info = CHIP_STEPS.includes(subPhase.id)
+    ? stepInfo(army, subPhase.id, phase.id)
+    : null;
+  setStepInfo(info);
+  resetCoverage();
 
   if (subPhase.id === "start-of-turn" && getScenarioOptions().specialFeatures)
     html += renderSpecialFeaturesTable();
@@ -210,10 +231,8 @@ function renderPhaseContext(army, phase, subPhase) {
       html += renderer(army);
     }
   }
-  if (subPhase.id !== "reserve-moves" && subPhase.id !== "scoring") {
+  if (!info && subPhase.id !== "reserve-moves" && subPhase.id !== "scoring") {
     html += renderMagicItemsContext(army, phase.id, subPhase.id);
-  }
-  if (subPhase.id !== "reserve-moves" && subPhase.id !== "scoring") {
     html += renderVirtuesContext(army, phase.id, subPhase.id);
   }
 
@@ -224,7 +243,11 @@ function renderPhaseContext(army, phase, subPhase) {
     html += renderPledgesContext(army);
     html += renderScoringUI(army);
   }
-  html += renderSpecialRulesContext(army, subPhase);
+  // chip steps: units no panel showed get theirs here
+  html += info
+    ? renderUnitsPanel(army, info)
+    : renderSpecialRulesContext(army, subPhase);
+  setStepInfo(null);
   if (
     subPhase.id === "command" &&
     army.units.some((u) => hasRule(u, "rallying cry"))

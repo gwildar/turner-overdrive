@@ -31,6 +31,7 @@ import { bindFormationControls } from "../context/formation.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
 import { navigate } from "../navigate.js";
+import { setStepInfo } from "../context/chips.js";
 import { getCasters } from "../army.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
@@ -103,6 +104,8 @@ export function renderOpponentTurnScreen(army) {
  * @returns {string}
  */
 function renderOpponentPhaseContext(army, phase) {
+  // (rules and items as chips come to the opponent's turn later)
+  setStepInfo(null);
   const lightweight = getDisplayMode() === "lightweight";
   let html = "";
 

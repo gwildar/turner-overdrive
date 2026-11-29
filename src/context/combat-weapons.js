@@ -2,6 +2,15 @@ import { panel } from "./panel.js";
 import { renderMiscastTable } from "./miscast.js";
 import { renderSpellLines } from "./combat-spells.js";
 import { renderCasualtyControls } from "./losses.js";
+import {
+  getStepInfo,
+  unitChips,
+  cover,
+  chipsForNames,
+  plainChip,
+  chipsHtml,
+  renderChip,
+} from "./chips.js";
 import { displayUnitName, unitLabel } from "../utils/unit-name.js";
 import {
   HAND_WEAPON,
@@ -421,7 +430,14 @@ function collectCharWeaponRows(ch, apMod = 0) {
  */
 function renderSingleUseItems(items = []) {
   if (items.length === 0) return "";
-  return `<div class="mt-1">${items.map((item) => `<div class="text-xs"><span class="text-wh-accent">\u{1F6E1} ${item.name}</span>${item.singleUseWard ? ` <span class="text-purple-400 font-mono">\u{1F52E}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
+  // on a chip step the name opens the item
+  const name = (item) => {
+    const chip = getStepInfo() ? plainChip(item.name, "") : null;
+    return chip
+      ? renderChip({ ...chip, name: `\u{1F6E1} ${item.name}` })
+      : `<span class="text-wh-accent">\u{1F6E1} ${item.name}</span>`;
+  };
+  return `<div class="mt-1">${items.map((item) => `<div class="text-xs">${name(item)}${item.singleUseWard ? ` <span class="text-purple-400 font-mono">\u{1F52E}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
 }
 
 /**
@@ -584,10 +600,37 @@ function renderUnitWeapons(r) {
  * @param {string[]} rules
  * @returns {string}
  */
-function renderCombatRulesHtml(rules) {
+function renderCombatRulesHtml(rules, chips = null) {
+  if (chips) return chips;
   return rules.length > 0
     ? `<div class="text-xs text-wh-accent mt-0.5">${rules.join(", ")}</div>`
     : "";
+}
+
+/**
+ * On a chip step (your Choose & Fight): a model's rules and items as chips,
+ * plus any other rule it has at this step; null elsewhere (plain text)
+ * @param {string | undefined} hostId - the card's unit
+ * @param {string} owner - the unit or joined character's name
+ * @param {string[]} ruleNames
+ * @param {string[]} itemNames
+ * @param {string[]} [ownLines] - items with a line of their own (single use)
+ */
+function cardChips(hostId, owner, ruleNames, itemNames, ownLines = []) {
+  const info = getStepInfo();
+  if (!info || !hostId) return null;
+  cover(hostId);
+  const mine = (info.get(hostId) ?? []).filter((c) => c.units.includes(owner));
+  const named = chipsForNames(mine, [...ruleNames, ...itemNames], (name) =>
+    plainChip(name, owner),
+  );
+  const shown = new Set(named.map((c) => c.key));
+  // and the rest: its banners and magic weapons (shown in their own blocks,
+  // their effects here), other rules at this step
+  const others = mine.filter(
+    (c) => !shown.has(c.key) && !ownLines.includes(c.name),
+  );
+  return chipsHtml([...named, ...others]);
 }
 
 /**
@@ -617,7 +660,8 @@ function renderFooter(r) {
       .filter((m) => !bannerNameSet.has(m.source))
       .map((m) => `<div class="text-[10px] text-wh-muted">* ${m.source}</div>`)
       .join(""),
-    r.itemNames.length > 0
+    // on a chip step the items are chips with the rules
+    r.itemNames.length > 0 && !getStepInfo()
       ? `<div class="text-xs text-wh-muted mt-0.5">${r.itemNames.join(", ")}</div>`
       : "",
   ].join("");
@@ -692,7 +736,7 @@ function woundsLabel(w, c) {
  * @param {number} apMod
  * @returns {string}
  */
-function renderJoinedCharacter(ch, apMod) {
+function renderJoinedCharacter(ch, apMod, hostId) {
   return `
     <div class="joined-section mt-2 border-t-2 border-wh-text/40 pt-1.5">
       <div class="flex justify-between items-center">
@@ -704,10 +748,19 @@ function renderJoinedCharacter(ch, apMod) {
       ${ch.casualties && ch.id ? renderCasualtyControls(ch.id, ch.casualties, { character: true }) : ""}
       ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
       ${ch.impactHits ? `<div class="text-xs text-wh-phase-combat mt-0.5">💥 Impact ${ch.impactHits}</div>` : ""}
-      ${renderCombatRulesHtml(ch.combatRules)}
+      ${renderCombatRulesHtml(
+        ch.combatRules,
+        cardChips(
+          hostId,
+          ch.name,
+          ch.combatRules,
+          ch.itemNames || [],
+          (ch.singleUseItems || []).map((i) => i.name),
+        ),
+      )}
       ${renderSpells(ch.spells, ch.castingExtras)}
       ${renderSingleUseItems(ch.singleUseItems)}
-      ${ch.itemNames?.length > 0 ? `<div class="text-xs text-wh-muted mt-0.5">${ch.itemNames.join(", ")}</div>` : ""}
+      ${ch.itemNames?.length > 0 && !getStepInfo() ? `<div class="text-xs text-wh-muted mt-0.5">${ch.itemNames.join(", ")}</div>` : ""}
     </div>`;
 }
 
@@ -728,7 +781,16 @@ function renderCombatCard(r) {
     ${renderBanners(r)}`;
   const weapons = `
     ${renderUnitWeapons(r)}
-    ${renderCombatRulesHtml(r.combatRules)}
+    ${renderCombatRulesHtml(
+      r.combatRules,
+      cardChips(
+        r.unitId,
+        r.unitName,
+        r.combatRules,
+        r.itemNames,
+        (r.singleUseItems || []).map((i) => i.name),
+      ),
+    )}
     ${renderSpells(r.spells, r.castingExtras)}`;
   const body =
     joined.length === 0
@@ -740,7 +802,7 @@ function renderCombatCard(r) {
            <div class="text-[9px] uppercase tracking-wide text-wh-muted mb-0.5">${displayUnitName(r.unitName, r.strength)}</div>
            ${defences}
            ${weapons}
-           ${joined.map((ch) => renderJoinedCharacter(ch, r.apMod)).join("")}
+           ${joined.map((ch) => renderJoinedCharacter(ch, r.apMod, r.unitId)).join("")}
            ${renderFooter(r)}
          </div>`;
   return `
@@ -806,9 +868,12 @@ export function renderCombatLeadershipContext(
         ${(unitList ? rows : [])
           .map(
             (r) => `
-          <div class="p-2 rounded bg-wh-card flex justify-between items-center">
-            <span class="text-wh-text text-sm">${unitLabel(r)}</span>
-            ${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}
+          <div class="p-2 rounded bg-wh-card">
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-wh-text text-sm">${unitLabel(r)}</span>
+              ${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}
+            </div>
+            ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
           </div>
         `,
           )

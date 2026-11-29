@@ -258,7 +258,11 @@ const RULES = [
     id: "cumbersome",
     displayName: "Cumbersome",
     description: "Weapon cannot be used for Stand & Shoot charge reactions.",
-    phases: ["declare-charges", { subPhaseId: "shoot", yourTurnOnly: true }],
+    // Stand & Shoot is your reaction to their charge
+    phases: [
+      { subPhaseId: "declare-charges", opponentOnly: true },
+      { subPhaseId: "shoot", yourTurnOnly: true },
+    ],
   },
   {
     id: "evasive",

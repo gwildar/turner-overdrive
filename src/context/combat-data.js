@@ -613,6 +613,7 @@ export function buildCombatLeadershipData(army) {
     const ldAlt = crewedLds && !assignedChars.length ? crewedLds.alt : null;
 
     entries.push({
+      id: u.id,
       name: u.name,
       customName: u.customName,
       strength: u.strength,
@@ -624,10 +625,10 @@ export function buildCombatLeadershipData(army) {
     });
   }
 
-  const rows = mergeDuplicates(
-    entries,
-    (e) => `${e.name}||${e.ld}||${e.hasMusician}`,
-  ).sort((a, b) => b.ldNum - a.ldNum);
+  // a row per unit (each has its own rules and losses)
+  const rows = mergeDuplicates(entries, (e) => e.id).sort(
+    (a, b) => b.ldNum - a.ldNum,
+  );
 
   const general = army.units.find((u) => u.isGeneral) ?? null;
   const bsb = army.units.find((u) => u.isBSB) ?? null;

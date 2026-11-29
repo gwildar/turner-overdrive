@@ -6,6 +6,7 @@ import {
   baseMovement,
 } from "../helpers.js";
 import { unitLabel } from "../utils/unit-name.js";
+import { getStepInfo, unitChips } from "./chips.js";
 
 /**
  * @param {import("../types").Army} army
@@ -96,6 +97,7 @@ export function renderMovementStatsContext(army) {
                 }
               </div>
             </div>
+            ${getStepInfo() ? unitChips(getStepInfo(), u.id) : ""}
           </div>
         `,
           )

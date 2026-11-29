@@ -170,6 +170,8 @@ const ITEMS = [
   },
   {
     name: "Blood of the Shadowgave",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 35,
     effect:
@@ -188,6 +190,8 @@ const ITEMS = [
   },
   {
     name: "Daemon Heart",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 30,
     effect:

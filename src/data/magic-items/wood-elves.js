@@ -140,6 +140,8 @@ const ITEMS = [
   },
   {
     name: "Ariel's Favour",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "talisman",
     mr: -2,
     points: 30,
@@ -167,6 +169,8 @@ const ITEMS = [
   },
   {
     name: "Deepwood Sphere",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 45,
     effect:
@@ -176,6 +180,8 @@ const ITEMS = [
   },
   {
     name: "Oaken Stave",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 40,
     effect:

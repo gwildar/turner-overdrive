@@ -712,7 +712,7 @@ function renderCombatCard(r) {
   const defences = `
     ${statRow(r.t, woundsLabel(r.w, r.casualties), r.ld, r.as, r.mr, r.ward, r.regen, r)}
     ${renderBlessing(r.blessing, r.unitId)}
-    ${r.casualties && r.unitId ? renderCasualtyControls(r.unitId, r.casualties) : ""}
+    ${r.casualties && r.unitId ? renderCasualtyControls(r.unitId, r.casualties, { context: "combat" }) : ""}
     ${renderRanksRow(r)}
     ${renderBanners(r)}`;
   const weapons = `

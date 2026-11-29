@@ -150,6 +150,8 @@ const ITEMS = [
   },
   {
     name: "The Vortex Shard",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 50,
     effect:
@@ -159,6 +161,8 @@ const ITEMS = [
   },
   {
     name: "Sigil of Asuryan",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 40,
     effect:
@@ -168,6 +172,8 @@ const ITEMS = [
   },
   {
     name: "The Trickster's Pendant",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 40,
     effect:
@@ -212,6 +218,8 @@ const ITEMS = [
   },
   {
     name: "Amulet of the Tempest",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "enchanted-item",
     points: 50,
     effect:
@@ -337,6 +345,8 @@ const ITEMS = [
   },
   {
     name: "Banner of Arcane Protection",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "banner",
     mr: -3,
     points: 70,

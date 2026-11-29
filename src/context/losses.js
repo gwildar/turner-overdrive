@@ -51,12 +51,17 @@ export function vpLine(c) {
 /**
  * The casualty row: models (or Wounds) lost, and Fleeing / Destroyed /
  * Standard lost. A joined character: its Wounds and Slain only (it flees
- * with its unit).
+ * with its unit). context: "combat" or "shooting" lets a war machine lose
+ * only its crew's or only the machine's Wounds; "any" both.
  * @param {string} unitId
  * @param {import("../types").Casualties} c
- * @param {{ character?: boolean }} [opts]
+ * @param {{ character?: boolean, context?: "combat" | "shooting" | "any" }} [opts]
  */
-export function renderCasualtyControls(unitId, c, { character = false } = {}) {
+export function renderCasualtyControls(
+  unitId,
+  c,
+  { character = false, context = "any" } = {},
+) {
   const line = vpLine(c);
   /** a "lost" stepper for one counter */
   const stepper = (label, key, lost, max) => `
@@ -66,9 +71,17 @@ export function renderCasualtyControls(unitId, c, { character = false } = {}) {
       <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="1" data-max="${max}" aria-label="One more lost${label === "Crew" ? " (crew)" : ""}">+</button></span>`;
   // a war machine: the machine's Wounds (shooting, magic) and the crew's
   // (combat)
+  // only the crew can be hit in combat, only the machine when shot at:
+  // the other is shown, not edited
+  const fixed = (label, left, max) =>
+    `<span class="font-mono">${label} ${left}/${max}</span>`;
   const steppers = c.crew
-    ? stepper("Machine", unitId, c.lost, c.max) +
-      stepper("Crew", crewKey(unitId), c.crew.lost, c.crew.max)
+    ? (context === "combat"
+        ? fixed("Machine", c.max - c.lost, c.max)
+        : stepper("Machine", unitId, c.lost, c.max)) +
+      (context === "shooting"
+        ? fixed("Crew", c.crew.left, c.crew.max)
+        : stepper("Crew", crewKey(unitId), c.crew.lost, c.crew.max))
     : stepper(
         c.kind === "models" ? "Lost" : "Wounds lost",
         unitId,
@@ -178,8 +191,9 @@ export function renderArmyStatus(army, { final = false } = {}) {
  * under "Unharmed" (open it to record a first casualty)
  * @param {import("../types").Army} army
  * @param {string} [title]
+ * @param {"combat" | "shooting" | "any"} [context] - what can be hit now
  */
-export function renderLossesPanel(army, title = "Losses") {
+export function renderLossesPanel(army, title = "Losses", context = "any") {
   const { rows } = armyLosses(army);
   const hurt = (c) => c.lost > 0 || c.fleeing || c.destroyed || c.standardLost;
   const row = ({ unit, c }) => `
@@ -188,7 +202,7 @@ export function renderLossesPanel(army, title = "Losses") {
         <span class="text-wh-text">${unitLabel({ name: unit.name, strength: unit.strength, customName: unit.customName })}${unit.isGeneral ? ' <span class="text-[10px] text-wh-phase-combat font-bold">GENERAL</span>' : ""}${unit.isBSB ? ' <span class="text-[10px] text-wh-accent font-bold">BSB</span>' : ""}</span>
         <span class="font-mono text-xs text-wh-muted shrink-0">${c.crew ? `machine ${c.max - c.lost}/${c.max} · crew ${c.crew.left}/${c.crew.max} W` : `${c.left}/${c.max} ${c.kind === "models" ? "models" : "W"}`} · ${c.points}pts</span>
       </div>
-      ${renderCasualtyControls(unit.id, c)}
+      ${renderCasualtyControls(unit.id, c, { context })}
     </div>`;
   const damaged = rows.filter((r) => hurt(r.c));
   const unharmed = rows.filter((r) => !hurt(r.c));

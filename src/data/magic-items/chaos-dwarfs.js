@@ -78,6 +78,8 @@ const ITEMS = [
   },
   {
     name: "Vial of Lammasu Blood",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 40,
     effect:

@@ -200,6 +200,8 @@ const ITEMS = [
   },
   {
     name: "Master Rune of Balance",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "talisman",
     points: 35,
     effect:
@@ -217,6 +219,8 @@ const ITEMS = [
   },
   {
     name: "Rune of Spellbreaking",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "talisman",
     points: 25,
     effect:

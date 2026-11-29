@@ -117,7 +117,8 @@ function renderOpponentPhaseContext(army, phase) {
   if (!lightweight && phase.id === "shooting")
     html += renderDefensiveStatsContext(army);
   // casualties from their shooting (and magic)
-  if (phase.id === "shooting") html += renderLossesPanel(army, "Record Losses");
+  if (phase.id === "shooting")
+    html += renderLossesPanel(army, "Record Losses", "shooting");
   if (!lightweight && phase.id === "combat")
     html += renderCombatWeaponsContext(army);
   // assailment spells are on the combat cards, under whoever casts them

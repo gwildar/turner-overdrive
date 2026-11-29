@@ -137,6 +137,8 @@ const ITEMS = [
   },
   {
     name: "Brazen Collar",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "talisman",
     mr: -2,
     points: 20,
@@ -164,6 +166,8 @@ const ITEMS = [
   },
   {
     name: "Infernal Puppet",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "arcane-item",
     points: 50,
     effect:
@@ -324,6 +328,8 @@ const ITEMS = [
   },
   {
     name: "Banner of the Dark Powers",
+    // against enemy spells: your opponent's turn
+    opponentOnly: true,
     type: "banner",
     mr: -3,
     points: 50,

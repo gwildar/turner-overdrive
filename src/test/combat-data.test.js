@@ -35,12 +35,12 @@ describe("buildCombatEntries", () => {
     expect(entry).toHaveProperty("riderA");
   });
 
-  it("deduplicates identical units without ranks (two Bombards)", () => {
+  it("identical units get a card each: each records its own losses", () => {
     army = loadArmy("bretonnian-exiles");
     const rows = buildCombatEntries(army);
     const bombards = rows.filter((r) => r.unitName === "Bombard");
-    expect(bombards).toHaveLength(1);
-    expect(bombards[0].merged).toBe(true);
+    expect(bombards).toHaveLength(2);
+    expect(new Set(bombards.map((r) => r.unitId)).size).toBe(2);
   });
 
   it("keeps identical units with ranks apart: each tracks its own casualties", () => {

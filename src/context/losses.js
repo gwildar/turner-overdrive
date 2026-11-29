@@ -5,7 +5,7 @@
  * running totals. Bound by bindFormationControls (src/context/formation.js).
  */
 import { panel } from "./panel.js";
-import { armyLosses } from "./casualties.js";
+import { armyLosses, crewKey } from "./casualties.js";
 import { unitLabel } from "../utils/unit-name.js";
 import {
   getScores,
@@ -57,14 +57,27 @@ export function vpLine(c) {
  * @param {{ character?: boolean }} [opts]
  */
 export function renderCasualtyControls(unitId, c, { character = false } = {}) {
-  const what = c.kind === "models" ? "Lost" : "Wounds lost";
   const line = vpLine(c);
+  /** a "lost" stepper for one counter */
+  const stepper = (label, key, lost, max) => `
+      <span class="inline-flex items-center gap-1">${label}
+      <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="-1" data-max="${max}" aria-label="One fewer lost${label === "Crew" ? " (crew)" : ""}">\u2212</button>
+      <span class="font-mono text-wh-text w-5 text-center">${lost}</span>
+      <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="1" data-max="${max}" aria-label="One more lost${label === "Crew" ? " (crew)" : ""}">+</button></span>`;
+  // a war machine: the machine's Wounds (shooting, magic) and the crew's
+  // (combat)
+  const steppers = c.crew
+    ? stepper("Machine", unitId, c.lost, c.max) +
+      stepper("Crew", crewKey(unitId), c.crew.lost, c.crew.max)
+    : stepper(
+        c.kind === "models" ? "Lost" : "Wounds lost",
+        unitId,
+        c.lost,
+        c.max,
+      );
   return `
     <div class="flex items-center gap-1.5 flex-wrap mt-1 text-xs text-wh-muted" data-casualty-row>
-      ${what}
-      <button type="button" class="${STEP_BTN}" data-casualty-unit="${unitId}" data-delta="-1" data-max="${c.max}" aria-label="One fewer lost">−</button>
-      <span class="font-mono text-wh-text w-5 text-center">${c.lost}</span>
-      <button type="button" class="${STEP_BTN}" data-casualty-unit="${unitId}" data-delta="1" data-max="${c.max}" aria-label="One more lost">+</button>
+      ${steppers}
       <span class="ml-auto flex gap-1 flex-wrap">
         ${character ? "" : toggle(`data-status-unit="${unitId}" data-status="fleeing"`, "Fleeing", c.fleeing, "amber")}
         ${toggle(`data-status-unit="${unitId}" data-status="destroyed"`, character || c.kind === "wounds" ? "Slain" : "Destroyed", c.destroyed)}
@@ -173,7 +186,7 @@ export function renderLossesPanel(army, title = "Losses") {
     <div class="p-2 rounded bg-wh-card ${c.destroyed ? "opacity-60" : ""}">
       <div class="flex justify-between items-baseline gap-2 text-sm">
         <span class="text-wh-text">${unitLabel({ name: unit.name, strength: unit.strength, customName: unit.customName })}${unit.isGeneral ? ' <span class="text-[10px] text-wh-phase-combat font-bold">GENERAL</span>' : ""}${unit.isBSB ? ' <span class="text-[10px] text-wh-accent font-bold">BSB</span>' : ""}</span>
-        <span class="font-mono text-xs text-wh-muted shrink-0">${c.left}/${c.max} ${c.kind === "models" ? "models" : "W"} · ${c.points}pts</span>
+        <span class="font-mono text-xs text-wh-muted shrink-0">${c.crew ? `machine ${c.max - c.lost}/${c.max} · crew ${c.crew.left}/${c.crew.max} W` : `${c.left}/${c.max} ${c.kind === "models" ? "models" : "W"}`} · ${c.points}pts</span>
       </div>
       ${renderCasualtyControls(unit.id, c)}
     </div>`;

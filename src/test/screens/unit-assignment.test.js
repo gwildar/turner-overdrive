@@ -12,22 +12,79 @@ describe("Unit assignment screen", () => {
     army = loadArmy("bretonnia");
   });
 
-  it("renders a character pool and units list", () => {
+  it("one column: characters on their own, then the units", () => {
     renderUnitAssignmentScreen(army);
-    expect(getApp().querySelector("#char-pool")).toBeTruthy();
+    expect(getApp().querySelector("#solo-chars")).toBeTruthy();
     expect(getApp().querySelector("#units-list")).toBeTruthy();
+    expect(getApp().querySelector("[draggable]")).toBeNull();
+  });
+
+  it("adds a character to a unit from that unit's Add character list", () => {
+    const char = army.units.find((u) => u.category === "characters");
+    const unit = army.units.find((u) => u.category !== "characters");
+    renderUnitAssignmentScreen(army);
+    const select = /** @type {HTMLSelectElement} */ (
+      getApp().querySelector(`[data-add-char-to="${unit.id}"]`)
+    );
+    select.value = char.id;
+    select.dispatchEvent(new Event("change"));
+    const card = getApp().querySelector(`[data-unit-id="${unit.id}"]`);
+    expect(
+      card.querySelector(`[data-assigned-char="${char.id}"]`),
+    ).toBeTruthy();
+    expect(
+      getApp().querySelector(`#solo-chars [data-char-id="${char.id}"]`),
+    ).toBeNull();
+  });
+
+  it("moves a character already with another unit", () => {
+    const char = army.units.find((u) => u.category === "characters");
+    const [first, second] = army.units.filter(
+      (u) => u.category !== "characters",
+    );
+    saveCharacterAssignments({ [char.id]: first.id });
+    renderUnitAssignmentScreen(army);
+    const select = /** @type {HTMLSelectElement} */ (
+      getApp().querySelector(`[data-add-char-to="${second.id}"]`)
+    );
+    expect(select.querySelector("optgroup").textContent).toContain(char.name);
+    select.value = char.id;
+    select.dispatchEvent(new Event("change"));
+    expect(
+      getApp()
+        .querySelector(`[data-unit-id="${first.id}"]`)
+        .querySelector(`[data-assigned-char="${char.id}"]`),
+    ).toBeNull();
+    expect(
+      getApp()
+        .querySelector(`[data-unit-id="${second.id}"]`)
+        .querySelector(`[data-assigned-char="${char.id}"]`),
+    ).toBeTruthy();
+  });
+
+  it("removes a character with its ✕", () => {
+    const char = army.units.find((u) => u.category === "characters");
+    const unit = army.units.find((u) => u.category !== "characters");
+    saveCharacterAssignments({ [char.id]: unit.id });
+    renderUnitAssignmentScreen(army);
+    /** @type {HTMLElement} */ (
+      getApp().querySelector(`.remove-char-btn[data-char-id="${char.id}"]`)
+    ).click();
+    expect(
+      getApp().querySelector(`#solo-chars [data-char-id="${char.id}"]`),
+    ).toBeTruthy();
   });
 
   it("renders a card for each character unit", () => {
     renderUnitAssignmentScreen(army);
-    const charCards = getApp().querySelectorAll("[data-char-id]");
+    const charCards = getApp().querySelectorAll("#solo-chars [data-char-id]");
     const charUnits = army.units.filter((u) =>
       ["characters", "lords", "heroes"].includes(u.category),
     );
     expect(charCards.length).toBe(charUnits.length);
   });
 
-  it("renders a drop zone for each non-character unit", () => {
+  it("renders a card for each non-character unit", () => {
     renderUnitAssignmentScreen(army);
     const dropZones = getApp().querySelectorAll("[data-unit-id]");
     const regularUnits = army.units.filter(
@@ -53,7 +110,7 @@ describe("Unit assignment screen", () => {
     expect(getApp().querySelector("#next-btn")).toBeTruthy();
   });
 
-  it("pre-seeded assignments render in the unit card, not the pool", () => {
+  it("pre-seeded assignments render in the unit card, not on their own", () => {
     const char = army.units.find((u) =>
       ["characters", "lords", "heroes"].includes(u.category),
     );
@@ -62,8 +119,8 @@ describe("Unit assignment screen", () => {
     );
     saveCharacterAssignments({ [char.id]: unit.id });
     renderUnitAssignmentScreen(army);
-    const pool = getApp().querySelector("#char-pool");
-    expect(pool.querySelector(`[data-char-id="${char.id}"]`)).toBeNull();
+    const solo = getApp().querySelector("#solo-chars");
+    expect(solo.querySelector(`[data-char-id="${char.id}"]`)).toBeNull();
     const unitZone = getApp().querySelector(`[data-unit-id="${unit.id}"]`);
     expect(
       unitZone.querySelector(`[data-assigned-char="${char.id}"]`),
@@ -92,14 +149,14 @@ describe("Unit assignment screen", () => {
 
   it("shows GENERAL tag on the general's character card", () => {
     renderUnitAssignmentScreen(army);
-    const cards = [...getApp().querySelectorAll("[data-char-id]")];
+    const cards = [...getApp().querySelectorAll("#solo-chars [data-char-id]")];
     const generalCard = cards.find((c) => c.textContent.includes("GENERAL"));
     expect(generalCard).toBeTruthy();
   });
 
   it("shows BSB tag on the BSB character card", () => {
     renderUnitAssignmentScreen(army);
-    const cards = [...getApp().querySelectorAll("[data-char-id]")];
+    const cards = [...getApp().querySelectorAll("#solo-chars [data-char-id]")];
     const bsbCard = cards.find((c) => c.textContent.includes("BSB"));
     expect(bsbCard).toBeTruthy();
   });

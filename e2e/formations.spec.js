@@ -9,11 +9,11 @@ test("Formations: width sets the Rank Bonus; casualties and Disrupted update the
 
   // Formations screen: the Yeomen Guard (Horde) at the widest width keeping +3
   await page.goto("/unit-assignment");
-  const yeomen = page.locator(".unit-drop-zone", { hasText: "Yeomen Guard" });
+  const yeomen = page.locator(".unit-card", { hasText: "Yeomen Guard" });
   await yeomen.getByRole("button", { name: /widest at best bonus/ }).click();
   await expect(
     page
-      .locator(".unit-drop-zone", { hasText: "Yeomen Guard" })
+      .locator(".unit-card", { hasText: "Yeomen Guard" })
       .locator("[data-formation-summary]"),
   ).toHaveText(/9 wide × 4 ranks · Rank Bonus \+3/);
 

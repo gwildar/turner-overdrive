@@ -153,7 +153,7 @@ function shootingRows(army) {
 /**
  * One weapon of a unit: BS, range, S, AP, rules and template shortcut
  * @param {import("../types").ShootingRow} r
- * @param {{ championBS: string | null, hasArrowsOfIsha: boolean }} group
+ * @param {{ championBS: string | null, hasArrowsOfIsha: boolean, sharedRules?: Set<string>, specificRules?: Set<string> }} group
  * @returns {string}
  */
 function renderWeaponLine(r, group) {
@@ -169,7 +169,7 @@ function renderWeaponLine(r, group) {
         ${usesBlastTemplate(w) ? blastTemplateButton({ size: weaponBlastSize(w) }) : ""}
         ${group.championBS && !w.noBS ? `<div class="text-xs text-wh-muted pl-1">Champion: <span class="text-wh-phase-shooting font-mono">BS${group.championBS}</span></div>` : ""}
       </div>
-      ${w.rules?.length ? weaponRulesHtml(w.rules) : ""}
+      ${w.rules?.length ? weaponRulesHtml(w.rules, group.sharedRules) : ""}
       ${group.hasArrowsOfIsha && w.name.toLowerCase().includes("bow") ? '<p class="text-xs text-wh-accent mt-0.5">+Arrows of Isha: AP -1, Armour Bane (1)</p>' : ""}
     </div>`;
 }
@@ -179,10 +179,13 @@ function renderWeaponLine(r, group) {
  * that open their rule (Quick Shot, Volley Fire); the rest stay as text
  * @param {string[]} rules
  */
-function weaponRulesHtml(rules) {
+function weaponRulesHtml(rules, shared = new Set()) {
   if (!getStepInfo())
     return `<p class="text-xs text-wh-muted mt-0.5">${rules.join(", ")}</p>`;
-  return `<div class="flex flex-wrap items-center gap-1 mt-0.5 text-xs text-wh-muted">${rules
+  // rules every weapon shares are with the unit's name; just this one's here
+  const own = rules.filter((rule) => !shared.has(rule));
+  if (own.length === 0) return "";
+  return `<div class="flex flex-wrap items-center gap-1 mt-0.5 text-xs text-wh-muted">${own
     .map((rule) => {
       const chip = plainChip(rule, "");
       return chip
@@ -193,11 +196,40 @@ function weaponRulesHtml(rules) {
 }
 
 /**
+ * How a unit's weapon rules are split: those every weapon has (the Peasant
+ * Bowmen's Volley Fire) go with its name; those only some weapons have
+ * (the Bombard's Needs More Nails, for grapeshot) stay on those weapons
+ * and out of its chips; a rule the unit already has as a chip isn't
+ * repeated on a weapon
+ * @param {{ weapon: any }[]} weaponRows
+ * @param {string[]} unitChipNames - its rules at this step
+ */
+function splitWeaponRules(weaponRows, unitChipNames) {
+  const lists = weaponRows.map((r) => r.weapon?.rules ?? []);
+  const base = (rule) => rule.replace(/\s*\(.*\)$/, "").toLowerCase();
+  const all = new Set(lists.flat());
+  const shared = new Set(
+    [...all].filter((rule) => lists.every((l) => l.includes(rule))),
+  );
+  const specific = new Set([...all].filter((rule) => !shared.has(rule)));
+  // the unit's own chip covers a shared one already
+  for (const rule of all)
+    if (
+      !specific.has(rule) &&
+      unitChipNames.some((n) => n.toLowerCase() === base(rule))
+    )
+      shared.add(rule);
+  return { shared, specific: new Set([...specific].map(base)) };
+}
+
+/**
  * Your Shoot step: the unit's rules and items at this step, under its name
  * (covering every unit the card stands for)
  * @param {string[]} unitIds
+ * @param {Set<string>} shared - weapon rules shown with the unit's name
+ * @param {Set<string>} [specific] - rules only some weapons have (lower case)
  */
-function groupChips(unitIds) {
+function groupChips(unitIds, shared, specific = new Set()) {
   const info = getStepInfo();
   if (!info || unitIds.length === 0) return "";
   for (const id of unitIds) cover(id);
@@ -205,7 +237,20 @@ function groupChips(unitIds) {
   const chips = [];
   for (const id of unitIds)
     for (const c of info.get(id) ?? [])
-      if (!chips.some((x) => x.key === c.key)) chips.push(c);
+      if (
+        !chips.some((x) => x.key === c.key) &&
+        // a rule one weapon has is on that weapon
+        !specific.has(c.name.toLowerCase())
+      )
+        chips.push(c);
+  // and the weapon rules all its weapons share (Volley Fire, Armour Bane)
+  for (const rule of shared) {
+    const base = rule.replace(/\s*\(.*\)$/, "").toLowerCase();
+    if (chips.some((c) => c.name.toLowerCase() === base || c.name === rule))
+      continue;
+    const chip = plainChip(rule, "");
+    if (chip) chips.push({ ...chip, name: rule });
+  }
   return chipsHtml(chips);
 }
 
@@ -236,13 +281,25 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
   }
   if (weaponRows.length === 0 && otherRows.length === 0) return "";
 
+  // weapon rules shown once with the unit's name (your Shoot step)
+  const info = getStepInfo();
+  for (const group of groups.values()) {
+    const names = info
+      ? group.unitIds.flatMap((id) => (info.get(id) ?? []).map((c) => c.name))
+      : [];
+    const split = info
+      ? splitWeaponRules(group.weapons, names)
+      : { shared: new Set(), specific: new Set() };
+    group.sharedRules = split.shared;
+    group.specificRules = split.specific;
+  }
   const unitCards = [...groups.entries()].map(
     ([unitName, group]) => `
       <div class="p-2 rounded bg-wh-card">
         <div class="text-sm font-semibold text-wh-text mb-1">
           ${unitLabel({ name: unitName, strength: group.strength, merged: group.merged, customName: group.customName })}
         </div>
-        ${groupChips(group.unitIds)}
+        ${groupChips(group.unitIds, group.sharedRules, group.specificRules)}
         <div class="space-y-1">${group.weapons.map((r) => renderWeaponLine(r, group)).join("")}</div>
       </div>`,
   );

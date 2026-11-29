@@ -986,6 +986,32 @@ const RULES = [
       "Reduce the wounds suffered from Unstable by the number in brackets. Not cumulative: a unit uses the highest Indomitable value among its models.",
     phases: ["break-test"],
   },
+
+  // ─── Weapon rules (opened from a weapon on the Shooting Units panel) ───
+  {
+    id: "armour bane",
+    displayName: "Armour Bane",
+    passive: true,
+    phases: [],
+    description:
+      "On a natural 6 To Wound, the weapon's AP improves by X: with Armour Bane (1), an AP of - counts as -1 for that wound's Armour Save.",
+  },
+  {
+    id: "cannon fire",
+    displayName: "Cannon Fire",
+    passive: true,
+    phases: [],
+    description:
+      "1. Choose a target point within line of sight and maximum range. 2. Roll an Artillery dice: Misfire = Misfire table; a number moves the point that many inches directly away from the cannon (the strike point). 3. Bounce: roll another Artillery dice (Misfire: it buries itself); the ball bounces that far, directly away from the cannon. 4. Models under the strike point or the bounce are hit, at most one per rank (front/rear) or per file (flank) of a unit. 5. It stops at a monstrous creature, behemoth, hill, impassable terrain or high obstacle.",
+  },
+  {
+    id: "bombardment",
+    displayName: "Bombardment",
+    passive: true,
+    phases: [],
+    description:
+      "1. Place the blast template's hole over the centre of an enemy unit in sight, between minimum and maximum range. 2. Roll an Artillery dice and a Scatter dice: Misfire = Misfire table; Hit! = on target; an arrow moves the template the Artillery dice roll that way. 3. Models under the template are hit; the one under the central hole takes the higher S and AP in brackets.",
+  },
 ];
 
 export default RULES;

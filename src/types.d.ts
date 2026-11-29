@@ -475,3 +475,227 @@ export interface Army {
   /** Sub-phases this army never uses (e.g. Undead skip Rally). */
   skipPhases: SubPhaseId[];
 }
+
+// ─── Combat and step panels ────────────────────────────────────────────────
+// What the builders in context/combat-data.js and context/shooting.js hand
+// to the renderers. Values come from profiles, so most are strings ("4",
+// "?" when unknown, "-" for none).
+
+/** Small markers next to a weapon line: ✨ magical, ☠️ poisoned, AB(n)… */
+export interface WeaponTags {
+  /** Icons shown on the weapon line. */
+  inline: string;
+  /** Labels shown underneath. */
+  sub: string;
+}
+
+/** An item's +S that only applies sometimes ("+1 on the charge"). */
+export interface ConditionalStrengthMod {
+  /** "+1" */
+  numeric: string;
+  /** "on the charge" */
+  condition: string;
+  /** The item it comes from. */
+  source: string;
+}
+
+/** Someone fighting alongside a unit's models: chariot crew, a beast. */
+export interface CrewProfile {
+  name: string;
+  i: string | number;
+  ws: string | number;
+  s: string | number;
+  a: string | number;
+  weapons: (CombatWeapon | ResolvedWeapon)[];
+}
+
+/** A champion (Lordling, Herald…) on a unit's combat card. */
+export interface ChampionProfile {
+  name: string;
+  i: string;
+  ws: string;
+  s: string;
+  a: string;
+  weapons: (CombatWeapon | ResolvedWeapon)[];
+  /** Markers for the champion's own magic weapon; null if they use the unit's. */
+  tags: WeaponTags | null;
+}
+
+/** A detachment on a combat card (the beasts of a Beast Pack). */
+export interface DetachmentProfile {
+  name: string;
+  strength: number;
+  i: string;
+  ws: string;
+  s: string;
+  a: string;
+  weapons: ResolvedWeapon[];
+}
+
+/** A character who has joined a unit, as a section of its combat card. */
+export interface JoinedCharacterProfile {
+  name: string;
+  points: number;
+  i: string;
+  ws: string;
+  s: string;
+  /** With any extra attacks, e.g. "4+D3". */
+  a: string;
+  t: string;
+  w: string;
+  /** "9", or "8/4" for a crewed monster (crew / beast). */
+  ld: string;
+  as: string | null;
+  mr: number | null;
+  ward: string | null;
+  regen: string | null;
+  weapons: (CombatWeapon | ResolvedWeapon)[];
+  mountWeapons: (CombatWeapon | ResolvedWeapon)[];
+  mountA: string | number | null;
+  mountS: string | number | null;
+  mountI: string | number | null;
+  mountWS: string | number | null;
+  mountName: string | null;
+  crew: CrewProfile[];
+  impactHits: string | null;
+  tags: WeaponTags;
+  combatRules: string[];
+  itemNames: string[];
+  singleUseItems: ResolvedMagicItem[];
+}
+
+/** One unit's card on the Combat Units panel (buildCombatEntries). */
+export interface CombatCard {
+  unitName: string;
+  customName?: boolean;
+  points: number;
+  /** Number of models. */
+  strength: number;
+  /** Set when the card stands for several identical units. */
+  merged?: boolean;
+  /** The mount's name, when it fights or changes T/W. */
+  mount: string | null;
+  riderI: string;
+  riderWS: string;
+  riderS: string;
+  /** With any extra attacks, e.g. "2+1". */
+  riderA: string;
+  t: string;
+  w: string;
+  ld: string;
+  as: string | null;
+  mr: string | null;
+  ward: string | null;
+  regen: string | null;
+  /** Highest Initiative on the card, for ordering. */
+  iNum: number;
+  riderWeapons: (CombatWeapon | ResolvedWeapon)[];
+  mountWeapons: (CombatWeapon | ResolvedWeapon)[];
+  mountA: string | number | null;
+  mountS: string | number | null;
+  mountI: string | number | null;
+  mountWS: string | number | null;
+  mountName: string | null;
+  mountArmourBane?: number | null;
+  stomp: string | null;
+  impactHits: string | null;
+  riderTags: WeaponTags;
+  combatRules: string[];
+  itemNames: string[];
+  singleUseItems: ResolvedMagicItem[];
+  bannerNames: string[];
+  bannerLabels: Record<string, string>;
+  /** AP bonus from items, applied to every weapon. */
+  apMod: number;
+  conditionalStrengthMods: ConditionalStrengthMod[];
+  assignedCharProfiles: JoinedCharacterProfile[];
+  /** The unit's and its joined characters'. */
+  unitStrength: number;
+  crew: CrewProfile[];
+  champions?: ChampionProfile[];
+  /** Label for the rank and file when champions are shown separately. */
+  riderName?: string | null;
+  detachments: DetachmentProfile[];
+}
+
+/** A unit's row in the Break Test / Rally leadership list. */
+export interface LeadershipRow {
+  name: string;
+  customName?: boolean;
+  strength: number;
+  merged?: boolean;
+  /** Highest Ld in the unit, joined characters included. */
+  ld: string;
+  /** A crewed monster's own Ld (used when its crew is gone). */
+  ldAlt: string | null;
+  ldNum: number;
+  /** Joined characters' names. */
+  chars: string[];
+}
+
+/** What buildCombatLeadershipData returns. */
+export interface LeadershipData {
+  rows: LeadershipRow[];
+  general: Unit | null;
+  generalLd: string | null;
+  /** Inspiring Presence range in inches (18 for a Large Target). */
+  generalRange: number;
+  bsb: Unit | null;
+  bsbRange: number;
+}
+
+/** A unit's row on the Static Combat Bonuses panel. */
+export interface CombatResultRow {
+  name: string;
+  customName?: boolean;
+  strength: number;
+  merged?: boolean;
+  /** Total static bonus. */
+  total: number;
+  /** What makes it up: "Close Order +1", "Standard +1", "Musician"… */
+  bonuses: string[];
+}
+
+/** A model's defences on the opponent's-turn "Your Units" panel. */
+export interface DefensiveStats {
+  t: string;
+  w: string;
+  as: string | null;
+  ward: string | null;
+  regen: string | null;
+  mr: string | null;
+  ld: string;
+  hasEvasive: boolean;
+  /** A ridden monster's name, else null. */
+  mount: string | null;
+}
+
+/** A unit's row on the "Your Units" panel. */
+export interface DefensiveRow extends DefensiveStats {
+  name: string;
+  customName?: boolean;
+  strength: number;
+  merged?: boolean;
+  ldNum: number;
+  /** Joined characters, with their own defences. */
+  chars: (DefensiveStats & { name: string })[];
+}
+
+/** One weapon (or a weaponless "other" row) on the Shooting Units panel. */
+export interface ShootingRow {
+  unitName: string;
+  customName?: boolean;
+  strength: number;
+  merged?: boolean;
+  /** The firer's BS; a crew's BS for crew weapons; null for breath weapons. */
+  bs: string | null;
+  /** The firer's S, for weapons at "S" or "S+1". */
+  unitS: string | null;
+  /** The champion's BS when it differs. */
+  championBS: string | null;
+  hasArrowsOfIsha: boolean;
+  /** null: the unit shoots, but with nothing the app knows ("other"). */
+  weapon: ResolvedShootingWeapon | RangedWeapon | null;
+  /** The crew member firing it, for a crew weapon. */
+  crewName?: string | null;
+}

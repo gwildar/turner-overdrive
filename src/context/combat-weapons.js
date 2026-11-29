@@ -11,6 +11,11 @@ import {
   buildDefensiveStatsEntries,
 } from "./combat-data.js";
 
+/**
+ * @param {string} ap
+ * @param {number} mod
+ * @returns {string}
+ */
 function applyApMod(ap, mod) {
   if (!mod) return ap;
   if (!ap || ap === "—") return `${mod}`;
@@ -18,6 +23,11 @@ function applyApMod(ap, mod) {
   return result >= 0 ? "—" : `${result}`;
 }
 
+/**
+ * @param {string} baseS
+ * @param {string} weaponS
+ * @returns {string}
+ */
 function mergeStrength(baseS, weaponS) {
   if (!weaponS) return `${baseS}`;
   if (weaponS === "S") return `${baseS}`;
@@ -36,6 +46,12 @@ const REDUNDANT_RULE_PATTERNS = [
   },
 ];
 
+/**
+ * A weapon's rules as a line of text, without those its tags already show
+ * @param {string[]} rules
+ * @param {import("../types").CombatWeapon | import("../types").ResolvedWeapon} w
+ * @returns {string}
+ */
 function stripRedundantRules(rules, w) {
   if (!rules?.length) return "";
   return rules
@@ -122,6 +138,9 @@ function renderWeaponTable(rows) {
 }
 
 // Collects all weapon row descriptors for a full unit entry
+/**
+ * @param {import("../types").CombatCard} r
+ */
 function collectWeaponRows(r) {
   const rows = [];
   const apMod = r.apMod || 0;
@@ -198,7 +217,7 @@ function collectWeaponRows(r) {
         );
       }
     } else {
-      const totalA = parseInt(c.a) || 0;
+      const totalA = parseInt(String(c.a)) || 0;
       const reservedCount = reserved.reduce(
         (sum, w) => sum + w.reservedAttacks,
         0,
@@ -247,7 +266,7 @@ function collectWeaponRows(r) {
   if (r.mountWeapons.length > 0) {
     const mountI = r.mountI || r.riderI;
     const mountWS = r.mountWS || r.riderWS;
-    const totalA = parseInt(r.mountA) || 0;
+    const totalA = parseInt(String(r.mountA)) || 0;
     const reserved = r.mountWeapons.filter((w) => w.reservedAttacks);
     const remaining = r.mountWeapons.filter((w) => !w.reservedAttacks);
     const reservedCount = reserved.reduce(
@@ -309,6 +328,10 @@ function collectWeaponRows(r) {
 }
 
 // Collects weapon row descriptors for an assigned character profile
+/**
+ * @param {import("../types").JoinedCharacterProfile} ch
+ * @param {number} [apMod]
+ */
 function collectCharWeaponRows(ch, apMod = 0) {
   const rows = [];
 
@@ -321,7 +344,7 @@ function collectCharWeaponRows(ch, apMod = 0) {
   if (ch.mountWeapons?.length > 0) {
     const mountI = ch.mountI || ch.i;
     const mountWS = ch.mountWS || ch.ws;
-    const totalA = parseInt(ch.mountA) || 0;
+    const totalA = parseInt(String(ch.mountA)) || 0;
     const reserved = ch.mountWeapons.filter((w) => w.reservedAttacks);
     const remaining = ch.mountWeapons.filter((w) => !w.reservedAttacks);
     const reservedCount = reserved.reduce(
@@ -389,7 +412,11 @@ function collectCharWeaponRows(ch, apMod = 0) {
   return rows;
 }
 
-/** One-use items (Charmed Shield…) listed on a card */
+/**
+ * One-use items (Charmed Shield…) listed on a card
+ * @param {import("../types").ResolvedMagicItem[]} [items]
+ * @returns {string}
+ */
 function renderSingleUseItems(items = []) {
   if (items.length === 0) return "";
   return `<div class="mt-1">${items.map((item) => `<div class="text-xs"><span class="text-wh-accent">\u{1F6E1} ${item.name}</span> <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
@@ -408,6 +435,10 @@ function statRow(t, w, ld, as_, mr, ward, regen) {
     </div>`;
 }
 
+/**
+ * @param {import("../types").CombatCard} r
+ * @returns {string}
+ */
 function renderUnitWeapons(r) {
   const rows = collectWeaponRows(r);
   const stomp =
@@ -417,12 +448,20 @@ function renderUnitWeapons(r) {
   return renderWeaponTable(rows) + stomp;
 }
 
+/**
+ * @param {string[]} rules
+ * @returns {string}
+ */
 function renderCombatRulesHtml(rules) {
   return rules.length > 0
     ? `<div class="text-xs text-wh-accent mt-0.5">${rules.join(", ")}</div>`
     : "";
 }
 
+/**
+ * @param {import("../types").CombatCard} r
+ * @returns {string}
+ */
 function renderBanners(r) {
   return (r.bannerNames || [])
     .map((name) => {
@@ -435,6 +474,10 @@ function renderBanners(r) {
     .join("");
 }
 
+/**
+ * @param {import("../types").CombatCard} r
+ * @returns {string}
+ */
 function renderFooter(r) {
   const bannerNameSet = new Set(r.bannerNames || []);
   return [
@@ -448,7 +491,12 @@ function renderFooter(r) {
   ].join("");
 }
 
-/** A joined character's section on its unit's card */
+/**
+ * A joined character's section on its unit's card
+ * @param {import("../types").JoinedCharacterProfile} ch
+ * @param {number} apMod
+ * @returns {string}
+ */
 function renderJoinedCharacter(ch, apMod) {
   return `
     <div class="border-t-2 border-wh-text/40 mt-1.5 pt-1.5">
@@ -469,6 +517,8 @@ function renderJoinedCharacter(ch, apMod) {
  * One unit's combat card: name, points and Unit Strength; its defences
  * and banners; its weapons and rules; then any joined characters, each
  * with their own section (the unit's part is then labelled with its name).
+ * @param {import("../types").CombatCard} r
+ * @returns {string}
  */
 function renderCombatCard(r) {
   const joined = r.assignedCharProfiles || [];
@@ -515,7 +565,10 @@ export function renderCombatWeaponsContext(army) {
   );
 }
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 export function renderCombatResultContext(army) {
   const rows = buildCombatResultEntries(army);
   if (rows.length === 0) return "";
@@ -589,7 +642,10 @@ export function renderCombatLeadershipContext(
   );
 }
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 export function renderDefensiveStatsContext(army) {
   const rows = buildDefensiveStatsEntries(army);
   if (rows.length === 0) return "";

@@ -72,7 +72,7 @@ export interface ChargeMod {
   range: number;
   /** Short label shown in the charge panel, e.g. "Swift". */
   tag: string;
-  color: "green" | "orange";
+  color: "green" | "orange" | "red" | "amber";
   /** Display order (lower first). */
   order: number;
 }

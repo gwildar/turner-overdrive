@@ -6,6 +6,7 @@ import {
   normaliseRuleName,
   extractFlyMovement,
   baseMovement,
+  hasRule,
 } from "../helpers.js";
 import { unitLabel } from "../utils/unit-name.js";
 
@@ -62,6 +63,29 @@ function detectChargeMods(unit, mountData) {
 }
 
 /**
+ * Rules that matter when charging but don't change its range: Terror (its
+ * own or its mount's) and Impetuous (its own, or from an item it or a
+ * joined character carries: the Virtue of the Impetuous Knight…)
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").Unit[]} joined
+ * @returns {import("../types").ChargeMod[]}
+ */
+function chargeFlags(unit, joined) {
+  const impetuous =
+    hasRule(unit, "impetuous") ||
+    [unit, ...joined].some((m) =>
+      (m.magicItems || []).some((i) => /\bImpetuous\b/.test(i?.effect ?? "")),
+    );
+  /** @type {import("../types").ChargeMod[]} */
+  const flags = [];
+  if (hasRule(unit, "terror"))
+    flags.push({ range: 0, tag: "Terror", color: "red", order: 20 });
+  if (impetuous)
+    flags.push({ range: 0, tag: "Impetuous", color: "amber", order: 21 });
+  return flags;
+}
+
+/**
  * @param {import("../types").Army} army
  * @returns {string}
  */
@@ -102,6 +126,7 @@ export function renderChargeContext(army) {
     chargeMods.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
     const rangeBonus = chargeMods.reduce((sum, m) => sum + m.range, 0);
+    chargeMods.push(...chargeFlags(u, joinedTo(u.id)));
     const baseMv = baseMovement(u);
     const groundCharge = baseMv != null ? baseMv + 6 + rangeBonus : null;
     const flyCharge = hasFly ? flyMv + 6 + rangeBonus : null;
@@ -136,7 +161,7 @@ export function renderChargeContext(army) {
               assignedChars,
             }) => `
             <div class="text-sm py-1 px-2 rounded bg-wh-card">
-              <div class="flex justify-between items-center">
+              <div class="flex justify-between items-center gap-2">
                 <div class="flex flex-wrap items-center gap-1">
                   <span class="text-wh-text">${unitLabel(u)}</span>
                   ${chargeMods
@@ -144,6 +169,8 @@ export function renderChargeContext(army) {
                       const colors = {
                         green: "text-wh-phase-movement bg-wh-phase-movement/10",
                         orange: "text-orange-400 bg-orange-400/10",
+                        red: "text-red-400 bg-red-400/10",
+                        amber: "text-amber-300 bg-amber-300/10",
                       };
                       const cls = colors[m.color] || colors.orange;
                       return `<span class="${cls} rounded px-1 text-xs font-mono">${m.tag}${m.range ? ` +${m.range}"` : ""}</span>`;

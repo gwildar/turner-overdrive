@@ -83,3 +83,35 @@ describe("Rally Leadership", () => {
     expect(html).not.toContain('title="Musician"');
   });
 });
+
+describe("Max Declarable Charge flags", () => {
+  it("Terror (from a mount) and Impetuous (from a virtue)", async () => {
+    const { renderChargeContext } = await import("../context/charge.js");
+    const html = text(renderChargeContext(loadArmy("bretonnia")));
+    // the Duke rides a Hippogryph (Terror); the Paladin has the Impetuous Knight virtue
+    expect(html).toMatch(/Duke Swift \+3" Terror/);
+    expect(html).toMatch(/Paladin Swift \+3" Virtue \+3" Impetuous/);
+  });
+});
+
+describe("combat card rules line", () => {
+  it("Finest Warhorses, Lance Formation and Peasantry show with Counter Charge", async () => {
+    const { buildCombatEntries } = await import("../context/combat-data.js");
+    const cards = buildCombatEntries(loadArmy("bretonnia"));
+    const knights = cards.find(
+      (c) =>
+        c.unitName === "Knight of the Realm" &&
+        c.combatRules.includes("Lance Formation"),
+    );
+    expect(knights.combatRules).toEqual(
+      expect.arrayContaining([
+        "Counter Charge",
+        "First Charge",
+        "Finest Warhorses",
+        "Lance Formation",
+      ]),
+    );
+    const bowmen = cards.find((c) => c.unitName === "Peasant Bowman");
+    expect(bowmen.combatRules).toContain("Peasantry");
+  });
+});

@@ -1,12 +1,14 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { computeUnitStrength } from "../parsers/resolve.js";
 import { loadArmy } from "./helpers.js";
-import {
-  renderCombatWeaponsContext,
-  renderCombatResultContext,
-} from "../context/combat-weapons.js";
+import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
+import { staticCombatResult } from "../context/combat-data.js";
 import { saveCharacterAssignments } from "../state.js";
 import { renderArmySummary } from "../screens/setup.js";
+
+/** Every unit's static combat result bonuses, as text */
+const combatBonusText = (army) =>
+  army.units.map((u) => staticCombatResult(u).bonuses.join(", ")).join("; ");
 
 function makeUnit(troopTypes, strength, mount = null, w = null) {
   const statBlock = troopTypes.length > 0 ? [{ troopType: troopTypes }] : [];
@@ -184,7 +186,7 @@ describe("Close Order restriction: monsters and characters (US < 10)", () => {
         },
       ],
     };
-    expect(renderCombatResultContext(army)).not.toContain("Close Order");
+    expect(combatBonusText(army)).not.toContain("Close Order");
   });
 
   it("character (category characters, US 1) with Close Order does NOT get the bonus", () => {
@@ -206,7 +208,7 @@ describe("Close Order restriction: monsters and characters (US < 10)", () => {
         },
       ],
     };
-    expect(renderCombatResultContext(army)).not.toContain("Close Order");
+    expect(combatBonusText(army)).not.toContain("Close Order");
   });
 
   it("ridden monster (mount.wBonus > 0, US 6) with Close Order does NOT get the bonus", () => {
@@ -228,14 +230,14 @@ describe("Close Order restriction: monsters and characters (US < 10)", () => {
         },
       ],
     };
-    expect(renderCombatResultContext(army)).not.toContain("Close Order");
+    expect(combatBonusText(army)).not.toContain("Close Order");
   });
 
   it("Great Eagle (MCr, US 5) from wood-elves fixture does NOT get Close Order bonus", () => {
     const army = loadArmy("wood-elves");
     const eagle = army.units.find((u) => u.name === "Great Eagle");
     expect(eagle).toBeDefined();
-    const html = renderCombatResultContext({ units: [eagle] });
+    const html = combatBonusText({ units: [eagle] });
     expect(html).not.toContain("Close Order");
   });
 
@@ -258,7 +260,7 @@ describe("Close Order restriction: monsters and characters (US < 10)", () => {
         },
       ],
     };
-    expect(renderCombatResultContext(army)).not.toContain("Close Order");
+    expect(combatBonusText(army)).not.toContain("Close Order");
   });
 
   it("RI infantry (US 8) with Close Order DOES NOT get the bonus", () => {
@@ -280,7 +282,7 @@ describe("Close Order restriction: monsters and characters (US < 10)", () => {
         },
       ],
     };
-    expect(renderCombatResultContext(army)).not.toContain("Close Order");
+    expect(combatBonusText(army)).not.toContain("Close Order");
   });
 
   it("RI infantry (US 20) with Close Order DOES get the bonus", () => {
@@ -302,7 +304,7 @@ describe("Close Order restriction: monsters and characters (US < 10)", () => {
         },
       ],
     };
-    expect(renderCombatResultContext(army)).toContain("Close Order");
+    expect(combatBonusText(army)).toContain("Close Order");
   });
 });
 

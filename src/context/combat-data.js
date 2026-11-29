@@ -636,60 +636,32 @@ export function buildCombatLeadershipData(army) {
 }
 
 /**
- * @param {import("../types").Army} army
- * @returns {import("../types").CombatResultRow[]}
+ * A unit's static combat result bonus: Close Order (10+ Unit Strength), a
+ * standard, and items that add to combat result (its joined characters'
+ * too); and whether it has a musician (which counts when the result is a
+ * draw). Characters and ridden monsters get no Close Order bonus.
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").Unit[]} [joined] - characters with the unit
+ * @returns {import("../types").StaticCombatResult}
  */
-export function buildCombatResultEntries(army) {
-  if (army.units.length === 0) return [];
-
-  const { isJoined, joinedTo } = joinedCharacters(army);
-
-  const entries = [];
-  for (const u of army.units) {
-    if (isCharacter(u) && isJoined(u.id)) continue;
-
-    const bonuses = [];
-    let total = 0;
-
-    const hasCloseOrder = hasRule(u, "close order");
-    if (hasCloseOrder && u.unitStrength >= 10) {
-      bonuses.push("Close Order +1");
-      total += 1;
-    }
-    if (u.hasStandard) {
-      bonuses.push("Standard +1");
-      total += 1;
-    }
-    if (u.hasMusician) {
-      bonuses.push("Musician");
-    }
-
-    const assignedChars = joinedTo(u.id);
-    const allUnits = [u, ...assignedChars];
-    for (const unit of allUnits) {
-      for (const item of unit.magicItems || []) {
-        if (item.combatResBonus) {
-          bonuses.push(`${item.name} +${item.combatResBonus}`);
-          total += item.combatResBonus;
-        }
-      }
-    }
-
-    if (total === 0 && !u.hasMusician) continue;
-
-    entries.push({
-      name: u.name,
-      customName: u.customName,
-      strength: u.strength,
-      total,
-      bonuses,
-    });
+export function staticCombatResult(unit, joined = []) {
+  const bonuses = [];
+  let total = 0;
+  if (hasRule(unit, "close order") && unit.unitStrength >= 10) {
+    bonuses.push("Close Order +1");
+    total += 1;
   }
-
-  return mergeDuplicates(
-    entries,
-    (e) => `${e.name}||${e.total}||${e.bonuses.join(",")}`,
-  ).sort((a, b) => b.total - a.total);
+  if (unit.hasStandard) {
+    bonuses.push("Standard +1");
+    total += 1;
+  }
+  for (const model of [unit, ...joined])
+    for (const item of model.magicItems || [])
+      if (item.combatResBonus) {
+        bonuses.push(`${item.name} +${item.combatResBonus}`);
+        total += item.combatResBonus;
+      }
+  return { total, bonuses, musician: Boolean(unit.hasMusician) };
 }
 
 /**
@@ -1019,6 +991,7 @@ function cardBasics(unit, joined) {
       points: unit.points,
       strength: unit.strength,
       ld: unitLdLabel(unit),
+      combatResult: staticCombatResult(unit, joined),
       as: unit.armourSave ?? null,
       mr: mr !== 0 ? `${mr}` : null,
       ward: unit.ward ?? null,

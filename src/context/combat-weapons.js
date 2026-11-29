@@ -6,7 +6,6 @@ import {
   weaponPoisonTags,
   mergeTagParts,
   buildCombatEntries,
-  buildCombatResultEntries,
   buildCombatLeadershipData,
   buildDefensiveStatsEntries,
 } from "./combat-data.js";
@@ -422,7 +421,23 @@ function renderSingleUseItems(items = []) {
   return `<div class="mt-1">${items.map((item) => `<div class="text-xs"><span class="text-wh-accent">\u{1F6E1} ${item.name}</span> <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
 }
 
-function statRow(t, w, ld, as_, mr, ward, regen) {
+/**
+ * The static combat result pill (and a musician), beside Leadership
+ * @param {import("../types").StaticCombatResult} [cr]
+ */
+function combatResultBadges(cr) {
+  if (!cr) return "";
+  const pill =
+    cr.total > 0
+      ? `<span class="ml-auto shrink-0 rounded-full border border-wh-phase-combat/40 bg-wh-phase-combat/10 px-2 py-px font-mono text-xs text-wh-phase-combat" title="Static combat result: ${cr.bonuses.join(", ")}"><span class="text-[9px] uppercase tracking-wide mr-1 opacity-80">CR</span>+${cr.total}</span>`
+      : "";
+  const musician = cr.musician
+    ? `<span class="${pill ? "" : "ml-auto "}shrink-0 text-sm" title="Musician" aria-label="Musician">\u{1F3BA}</span>`
+    : "";
+  return pill + musician;
+}
+
+function statRow(t, w, ld, as_, mr, ward, regen, cr = undefined) {
   // as_ avoids shadowing the reserved word 'as'
   return `<div class="flex items-center gap-2 flex-wrap mt-0.5 pb-1 border-b border-wh-border">
       <span class="text-wh-text font-mono text-sm">T:${t}</span>
@@ -431,7 +446,8 @@ function statRow(t, w, ld, as_, mr, ward, regen) {
       ${mr ? `<span class="text-wh-phase-combat font-mono text-xs">\u2728MR:${mr}</span>` : ""}
       ${ward ? `<span class="text-purple-400 font-mono text-xs">\u{1F52E}Ward:${ward}</span>` : ""}
       ${regen ? `<span class="text-green-400 font-mono text-xs">\u{1F49A}Regen:${regen}</span>` : ""}
-      ${ld ? `<span class="ml-auto shrink-0 rounded-full border border-wh-accent/40 bg-wh-accent/10 px-2 py-px font-mono text-xs text-wh-accent" title="Leadership"><span class="text-[9px] uppercase tracking-wide text-wh-accent-dim mr-1">Ld</span>${ld}</span>` : ""}
+      ${combatResultBadges(cr)}
+      ${ld ? `<span class="${cr?.total > 0 || cr?.musician ? "" : "ml-auto "}shrink-0 rounded-full border border-wh-accent/40 bg-wh-accent/10 px-2 py-px font-mono text-xs text-wh-accent" title="Leadership"><span class="text-[9px] uppercase tracking-wide text-wh-accent-dim mr-1">Ld</span>${ld}</span>` : ""}
     </div>`;
 }
 
@@ -523,7 +539,7 @@ function renderJoinedCharacter(ch, apMod) {
 function renderCombatCard(r) {
   const joined = r.assignedCharProfiles || [];
   const defences = `
-    ${statRow(r.t, r.w, r.ld, r.as, r.mr, r.ward, r.regen)}
+    ${statRow(r.t, r.w, r.ld, r.as, r.mr, r.ward, r.regen, r.combatResult)}
     ${renderBanners(r)}`;
   const weapons = `
     ${renderUnitWeapons(r)}
@@ -562,37 +578,6 @@ export function renderCombatWeaponsContext(army) {
     "combat",
     "Combat Units",
     `<div class="space-y-2">${rows.map(renderCombatCard).join("")}</div>`,
-  );
-}
-
-/**
- * @param {import("../types").Army} army
- * @returns {string}
- */
-export function renderCombatResultContext(army) {
-  const rows = buildCombatResultEntries(army);
-  if (rows.length === 0) return "";
-
-  return panel(
-    "combat",
-    "Static Combat Bonuses",
-    `
-      <div class="space-y-1">
-        ${rows
-          .map(
-            (r) => `
-          <div class="p-2 rounded bg-wh-card text-sm">
-            <div class="flex items-center gap-2">
-              <span class="text-wh-text">${unitLabel(r)}</span>
-              <span class="text-wh-phase-combat font-mono text-xs ml-auto">+${r.total}</span>
-            </div>
-            ${r.bonuses.length > 0 ? `<p class="text-xs text-wh-muted mt-0.5">${r.bonuses.join(", ")}</p>` : ""}
-          </div>
-        `,
-          )
-          .join("")}
-      </div>
-  `,
   );
 }
 

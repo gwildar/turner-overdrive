@@ -1765,7 +1765,7 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     expect(ids).not.toContain("pursuit");
   });
 
-  it("shows combat units, static combat bonuses and the Break Test ranges", () => {
+  it("shows combat units and the Break Test ranges (no separate static bonuses panel)", () => {
     const army = loadArmy("bretonnian-exiles");
     startGame(army);
     savePhaseIndex(subPhaseToIndex("combat", "choose-fight"));
@@ -1774,12 +1774,9 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
       (h) => h.textContent,
     );
     expect(headings).toEqual(
-      expect.arrayContaining([
-        "Combat Units",
-        "Static Combat Bonuses",
-        "Break Test",
-      ]),
+      expect.arrayContaining(["Combat Units", "Break Test"]),
     );
+    expect(headings).not.toContain("Static Combat Bonuses");
     expect(getApp().textContent).toContain("Inspiring Presence");
   });
 

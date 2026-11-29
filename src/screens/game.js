@@ -16,7 +16,6 @@ import { renderCasterContext } from "../context/caster.js";
 import { renderShootingContext } from "../context/shooting.js";
 import {
   renderCombatWeaponsContext,
-  renderCombatResultContext,
   renderCombatLeadershipContext,
 } from "../context/combat-weapons.js";
 
@@ -160,7 +159,6 @@ const PHASE_RENDERERS = {
   // Choose & Fight also covers Calculate Combat Result and Break Test
   "choose-fight": [
     renderCombatWeaponsContext,
-    renderCombatResultContext,
     (a) =>
       (a.skipPhases || []).includes("break-test")
         ? ""

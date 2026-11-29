@@ -43,6 +43,7 @@ import {
 
 /** Your turn's steps where rules and items are chips on their units */
 const CHIP_STEPS = [
+  "command",
   "rally",
   "declare-charges",
   "remaining-moves",
@@ -243,11 +244,6 @@ function renderPhaseContext(army, phase, subPhase) {
     html += renderPledgesContext(army);
     html += renderScoringUI(army);
   }
-  // chip steps: units no panel showed get theirs here
-  html += info
-    ? renderUnitsPanel(army, info)
-    : renderSpecialRulesContext(army, subPhase);
-  setStepInfo(null);
   if (
     subPhase.id === "command" &&
     army.units.some((u) => hasRule(u, "rallying cry"))
@@ -255,6 +251,11 @@ function renderPhaseContext(army, phase, subPhase) {
     html += renderCombatLeadershipContext(army, "Rally Leadership", {
       rally: true,
     });
+  // chip steps: units no panel showed get theirs here
+  html += info
+    ? renderUnitsPanel(army, info)
+    : renderSpecialRulesContext(army, subPhase);
+  setStepInfo(null);
 
   return html;
 }

@@ -5,23 +5,17 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Spells where you need them`,
-    text: `Every spell now says what it does, in short. Assailment spells sit on the combat cards under whoever casts them, bound spells from items included (&#129668; Hammerhand from the Ring of Fury). On your opponent's turn, dispel and miscast rules have their own Magic panel, with the Miscast table folded away.`,
+    title: `A Magic panel on your turn`,
+    text: `Conjuration, Shooting and Remaining Moves show each caster's spells with what they do, then their casting rules (Hekarti's Blessing, Untutored Arcanist…) and arcane items. Bound spells from items and rules are proper spells, at the step their spell is cast. Rules affecting Wizards nearby (Witch Bane…) are listed too, with the Miscast table folded away.`,
   },
   {
-    title: `Cleaner steps`,
-    text: `Compulsory Moves, Shooting and your opponent's Movement show only what matters there and then: no charge items when nothing is charging, no Quick Shot on your opponent's turn. A Flee Rolls panel lists units that don't flee 2D6, and a Stand &amp; Shoot panel shows your shooting units when you're charged.`,
-  },
-  {
-    title: `More from ranks and banners`,
-    text: `A unit with the Battle Standard gets +1 combat result. Leadership with Warband shows on your opponent's turn too, and a musician's +1 to rally shows on the Rally list.`,
+    title: `The Blessings of the Lady`,
+    text: `Bretonnia can kneel and pray on the First Turn screen (your opponent then goes first). Knights show their 6+ Ward (5+ vs S5+), with a toggle on each combat card for when it's lost. Grail Vow knights always have it. Bretonnian Exiles can't pray: they earn it in battle (Reclaimed Glory).`,
   },
 ];
 
 /** Fixes in this release */
 export const WHATS_NEW_FIXES = [
-  `War Hydra's Fiery Breath: Strength equal to its remaining Wounds (Battle Builder lists had the Salamander's).`,
-  `The Spelleater Axe no longer shows as a shooting weapon.`,
-  `Spell descriptions are written out in full words.`,
-  `The Charmed Shield shows its 5+ Ward on the combat card.`,
+  `Combat cards: no more double lines above spells or a joined character.`,
+  `Arcane items aren't listed twice on a combat card.`,
 ];

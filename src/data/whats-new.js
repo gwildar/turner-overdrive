@@ -5,18 +5,16 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Advanced scoring`,
-    text: `Record your losses as you play: models or Wounds lost, Fleeing, Destroyed and Standard lost, on the combat cards and on your opponent's Shooting phase. The Scoring step shows your Current Score: points still on the table, the VP your opponent has scored from your losses (as if the game ended now), General, BSB and standard bonuses, and strategic locations held by both sides (30 VP each).`,
+    title: `Tap a rule to read it`,
+    text: `On Rally, Declare Charges, Remaining Moves, Shoot and Choose &amp; Fight, each unit's special rules and items are chips on the unit itself. Tap one to see what it does at this step. Rules you must not miss (Impetuous, Terror, Frenzy, Stupidity) also show their text. No more long Special Rules list at the bottom of these steps.`,
   },
   {
-    title: `War machines`,
-    text: `War machines track the machine's Wounds (lost to shooting) and the crew's (lost in combat) separately; the crew lose an Attack for each Wound.`,
+    title: `A cleaner charge list`,
+    text: `Max Declarable Charge shows each unit's charge rules and items by name under it (Swiftstride, Virtue of the Impetuous Knight, Finest Warhorses), with the distance already counting them.`,
   },
 ];
 
 /** Fixes in this release */
 export const WHATS_NEW_FIXES = [
-  `Magic Resistance takes the best value; Obsidian Lodestones add up (two give -2).`,
-  `Items that only help against enemy magic (Obsidian Lodestone, Dispel Scroll…) show on your opponent's turn.`,
-  `Identical units each get their own combat card.`,
+  `Cumbersome no longer shows on your Declare Charges step (Stand &amp; Shoot is a reaction to their charge).`,
 ];

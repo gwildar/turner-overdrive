@@ -194,7 +194,10 @@ const ITEMS = [
     points: 50,
     effect:
       "A unit with Regeneration (X+) improves its Regeneration save by 1.",
+    // when your units are hit: combat, and your opponent's Shooting phase
+    // (no step of yours in the Shooting phase)
     phases: ["combat", "shooting"],
+    subPhases: ["choose-fight"],
   },
   {
     name: "The Screaming Banner",

@@ -458,6 +458,7 @@ const ITEMS = [
     points: 20,
     effect: "The unit gains the Quick Shot special rule.",
     phases: ["shooting"],
+    yourTurnOnly: true,
   },
   {
     name: "Banner of Midsummer's Eve",
@@ -465,6 +466,7 @@ const ITEMS = [
     points: 15,
     effect: "The unit gains the Ignores Cover special rule.",
     phases: ["shooting"],
+    yourTurnOnly: true,
   },
 
   // ─── Blessings of the Elder Wood (River of Bones: Spirits of the Forest) ──

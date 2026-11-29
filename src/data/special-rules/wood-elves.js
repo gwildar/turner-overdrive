@@ -191,7 +191,7 @@ const RULES = [
     aliases: ["the kinbands of atylwyth"],
     description:
       "The unit may re-roll To Hit rolls of a natural 1. (An army with any of these units may include no more than one Tree Spirit unit per 1,000 points.)",
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }, "choose-fight"],
   },
   {
     id: "kinbands of modryn",
@@ -208,7 +208,11 @@ const RULES = [
     aliases: ["the kinbands of cythral"],
     description:
       "Automatically passes Dangerous Terrain tests, and has a 5+ Ward save against wounds caused by a unit whose troop type is 'monster'.",
-    phases: ["remaining-moves", "shoot", "choose-fight"],
+    phases: [
+      "remaining-moves",
+      { subPhaseId: "shoot", opponentOnly: true },
+      "choose-fight",
+    ],
   },
   {
     id: "kinbands of torgovann",

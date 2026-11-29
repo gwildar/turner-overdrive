@@ -44,7 +44,7 @@ const RULES = [
     displayName: "Quell Panic",
     description:
       'Unless this unit is fleeing, friendly Levies units within 6" may re-roll failed Panic tests.',
-    phases: ["shoot", "break-test"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
   },
   {
     id: "blazing body",
@@ -74,7 +74,7 @@ const RULES = [
     displayName: "Hellbound",
     description:
       "6+ Ward save against wounds from non-magical enemy attacks; gains Fear and Magical Attacks (Terror if it already has Fear). Once per game, may re-roll one Scatter or Artillery dice. -1 to any Misfire table roll.",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }],
     ward: "6+ (non-magical)",
   },
   {

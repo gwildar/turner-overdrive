@@ -50,7 +50,7 @@ const RULES = [
     displayName: "Unbound Spirits",
     description:
       'If the crew is reduced to zero Wounds, roll D6 for every unit (friend or foe) within 12": on 4+ it suffers D6 S3 hits, no armour or Regeneration saves. Then remove the Casket.',
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "banner of the king",
@@ -143,7 +143,7 @@ const RULES = [
     displayName: "Dry as Dust",
     description:
       "When this model suffers an unsaved Wound from a Flaming Attack, opponent rolls D6: 1–3 wound is harmless; 4+ model suffers 1 additional Wound. Excess wounds don't spill over to the unit.",
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "curse of the necropolis",
@@ -196,7 +196,7 @@ const RULES = [
     displayName: "Scarab Prince",
     description:
       'When Apophas loses his last Wound, every enemy unit within 2D6" suffers 2D6 S2 AP -1 hits.',
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "usirians reaper",

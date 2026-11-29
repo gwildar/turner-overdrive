@@ -5,7 +5,7 @@ const RULES = [
     displayName: "Daemonic",
     description:
       "5+ Ward save against wounds caused by non-magical attacks. Also grants: Daemonic Instability, Fear, Immune to Psychology, Magical Attacks, Unbreakable, Warp-spawned. Characters cannot join units without this rule.",
-    phases: ["choose-fight", "shoot"],
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     ward: "5+ (non-magical)",
   },
   {

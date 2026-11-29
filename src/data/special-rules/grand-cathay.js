@@ -82,7 +82,7 @@ const RULES = [
     displayName: "Wailing Spirits",
     description:
       "Any unit that suffers one or more unsaved wounds from this weapon must make a Panic test as if it had taken heavy casualties.",
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }, "choose-fight"],
   },
   {
     id: "tower shields",
@@ -263,6 +263,7 @@ const RULES = [
     phases: [
       {
         subPhaseId: "shoot",
+        yourTurnOnly: true,
         description: "Roll a D6 to determine the bombing run result:",
         table: [
           {
@@ -337,7 +338,7 @@ const RULES = [
     displayName: "Thunderous Impact",
     description:
       'Until your next Start of Turn sub-phase, any unit (friend or foe) within 2D6" of the strike point suffers -1 Movement and cannot use Swiftstride.',
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
   },
 ];
 

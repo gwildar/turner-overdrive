@@ -21,7 +21,8 @@ const withPhaseEntries = (rule) => ({
           opponentOnly: rule.opponentOnly,
           fromRound: rule.fromRound,
         }
-      : entry,
+      : // a step-specific entry without its own text uses the rule's
+        { description: rule.description, ...entry },
   ),
 });
 

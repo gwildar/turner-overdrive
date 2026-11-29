@@ -7,6 +7,9 @@ import { getApp, renderScreen } from "./_app.js";
 
 const allSubPhases = getAllSubPhases();
 
+/**
+ * @param {import("../types").Army} army
+ */
 export function renderFirstTurnScreen(army) {
   renderScreen(() => {
     getApp().innerHTML = `

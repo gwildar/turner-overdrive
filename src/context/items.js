@@ -3,7 +3,11 @@ import { subPhaseIdsFor } from "../phases.js";
 import { TEMPLATE_SPELL_NAMES, spellTemplateSize } from "../data/spells.js";
 import { blastTemplateButton } from "../tools/launchers.js";
 
-/** Template shortcuts for a bound spell that uses one (Ring of Doom → Doombolt) */
+/**
+ * Template shortcuts for a bound spell that uses one (Ring of Doom → Doombolt)
+ * @param {import("../types").ResolvedMagicItem} item
+ * @returns {string}
+ */
 function boundSpellTemplateButtons(item) {
   if (!/bound spell/i.test(item.effect ?? "")) return "";
   return TEMPLATE_SPELL_NAMES.filter((name) => item.effect.includes(name))
@@ -47,6 +51,9 @@ function itemsInPlay(army, phaseId, subPhaseId, include) {
  * Which items to show in a Shooting phase: in yours, weapons, banners and
  * bound spells; in the opponent's, defensive items only (no weapons or
  * poison, unless they also give Magic Resistance).
+ * @param {import("../types").ResolvedMagicItem} item
+ * @param {string | null} subPhaseId
+ * @returns {boolean}
  */
 function relevantToShooting(item, subPhaseId) {
   const effect = item.effect?.toLowerCase() ?? "";
@@ -62,7 +69,12 @@ function relevantToShooting(item, subPhaseId) {
   );
 }
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @param {import("../types").PhaseId} phaseId
+ * @param {string | null} subPhaseId
+ * @returns {string}
+ */
 export function renderMagicItemsContext(army, phaseId, subPhaseId) {
   const entries = itemsInPlay(
     army,
@@ -93,7 +105,13 @@ export function renderMagicItemsContext(army, phaseId, subPhaseId) {
   );
 }
 
-/** Bretonnian Virtues (kept apart from magic items) */
+/**
+ * Bretonnian Virtues (kept apart from magic items)
+ * @param {import("../types").Army} army
+ * @param {import("../types").PhaseId} phaseId
+ * @param {string | null} subPhaseId
+ * @returns {string}
+ */
 export function renderVirtuesContext(army, phaseId, subPhaseId) {
   const entries = itemsInPlay(
     army,

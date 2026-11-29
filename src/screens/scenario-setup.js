@@ -93,6 +93,9 @@ function isChecked(id) {
   return input?.checked ?? false;
 }
 
+/**
+ * @param {import("../types").Army} army
+ */
 export function renderScenarioSetupScreen(army) {
   renderScreen(() => {
     const opts = getScenarioOptions();

@@ -30,6 +30,9 @@ import { getApp, renderScreen } from "./_app.js";
 
 let currentWarnings = [];
 
+/**
+ * @param {import("../types").ArmyWarning[]} w
+ */
 export function setCurrentWarnings(w) {
   currentWarnings = w;
 }
@@ -135,6 +138,8 @@ export function renderSetupScreen() {
 /**
  * Rules version picker for a Renegade (legacy army) list, shown on the army
  * card. Nothing for armies without a choice of community supplement versions.
+ * @param {import("../types").Army} army
+ * @returns {string}
  */
 function renderSupplementVersionPicker(army) {
   const versions = supplementVersions(army.composition);
@@ -228,6 +233,10 @@ function renderUploadSection() {
   `;
 }
 
+/**
+ * @param {import("../types").ArmyWarning[]} warnings
+ * @returns {string}
+ */
 function renderWarningPanel(warnings) {
   const byUnit = {};
   for (const w of warnings) {
@@ -254,6 +263,11 @@ function renderWarningPanel(warnings) {
     </div>`;
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @param {import("../types").ArmyWarning[]} [warnings]
+ * @returns {string}
+ */
 export function renderArmySummary(army, warnings = []) {
   const totalPts = army.units.reduce((sum, u) => sum + u.points, 0);
   const totalUS = army.units.reduce((sum, u) => sum + (u.unitStrength ?? 0), 0);
@@ -297,6 +311,10 @@ export function renderArmySummary(army, warnings = []) {
   `;
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 function renderUnitList(army) {
   const categories = [
     "characters",
@@ -384,6 +402,10 @@ function bindUpload() {
   });
 }
 
+/**
+ * @param {File} file
+ * @param {HTMLElement} errorEl
+ */
 function handleFile(file, errorEl) {
   const reader = new FileReader();
   reader.onload = async () => {
@@ -393,6 +415,7 @@ function handleFile(file, errorEl) {
       const army = importArmy(json, original);
       currentWarnings = validateArmy(json, army);
       const casters = getCasters(army);
+      /** @type {import("../types").SpellSelections} */
       const selections = {};
       for (const c of casters) {
         selections[c.id] = {};

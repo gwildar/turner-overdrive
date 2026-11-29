@@ -83,7 +83,10 @@ function matchRiderWeapons(unit) {
   return { weapons, matched };
 }
 
-/** @param {import("../types").Unit} unit */
+/**
+ * @param {import("../types").Unit} unit
+ * @param {Set<string>} alreadyMatched
+ */
 function matchMountWeapons(unit, alreadyMatched) {
   const weapons = [];
   if (!unit.mount) return weapons;
@@ -122,6 +125,9 @@ function hasRiderMagicalAttacks(unit) {
   return hasRule(unit, "magical attacks") || hasRule(unit, "the grail vow");
 }
 
+/**
+ * @param {import("../types").Unit[]} units
+ */
 function detectItemBonuses(units) {
   let armourBane = 0;
   let apMod = 0;
@@ -160,11 +166,19 @@ function detectItemBonuses(units) {
   };
 }
 
+/**
+ * @param {import("../types").CombatWeapon | import("../types").ResolvedWeapon} w
+ * @returns {boolean}
+ */
 function isWeaponMagical(w) {
   return w.rules?.some((r) => /^Magical Attacks/i.test(r)) || false;
 }
 
-/** @param {import("../types").Unit} unit */
+/**
+ * @param {import("../types").Unit} unit
+ * @param {Set<string> | null} [externalGrantedRules]
+ * @returns {import("../types").WeaponTags}
+ */
 function buildRiderTags(unit, externalGrantedRules = null) {
   const inlineParts = [];
   const subSpans = [];
@@ -209,6 +223,10 @@ function buildRiderTags(unit, externalGrantedRules = null) {
   };
 }
 
+/**
+ * @param {import("../types").CombatWeapon | import("../types").ResolvedWeapon} w
+ * @returns {import("../types").WeaponTags}
+ */
 export function buildMountWeaponTags(w) {
   if (isWeaponMagical(w))
     return {
@@ -218,6 +236,10 @@ export function buildMountWeaponTags(w) {
   return { inline: "", sub: "" };
 }
 
+/**
+ * @param {import("../types").CombatWeapon | import("../types").ResolvedWeapon} w
+ * @returns {import("../types").WeaponTags}
+ */
 export function weaponPoisonTags(w) {
   if (!w.rules?.some((r) => r.toLowerCase().includes("poisoned attacks")))
     return { inline: "", sub: "" };
@@ -228,6 +250,11 @@ export function weaponPoisonTags(w) {
   };
 }
 
+/**
+ * @param {import("../types").WeaponTags | null} t1
+ * @param {import("../types").WeaponTags | null} t2
+ * @returns {import("../types").WeaponTags}
+ */
 export function mergeTagParts(t1, t2) {
   if (!t2.inline && !t2.sub) return t1;
   if (!t1.inline && !t1.sub) return t2;
@@ -322,6 +349,9 @@ function getChampionWeapons(unit) {
   return null;
 }
 
+/**
+ * @param {string[]} equipmentStrings
+ */
 function resolveCrewWeapons(equipmentStrings) {
   const weapons = [];
   const seen = new Set();
@@ -436,7 +466,10 @@ const CAVALRY_TROOP_TYPES = new Set(["LC", "HC", "MCa"]);
 
 const MOUNT_CHARGE_RULES = ["Counter Charge", "Furious Charge", "First Charge"];
 
-/** @param {import("../types").Unit} unit */
+/**
+ * @param {import("../types").Unit} unit
+ * @returns {string[]}
+ */
 function extractCombatRules(unit) {
   const hasMount = !!unit.mount;
   const isCavalryMount = hasMount && !isBigMount(unit.mount);
@@ -482,7 +515,10 @@ function extractCombatRules(unit) {
   return results;
 }
 
-/** @param {import("../types").Unit} u */
+/**
+ * @param {import("../types").Unit} u
+ * @returns {string}
+ */
 function getUnitLd(u) {
   if (u.stats) {
     for (const profile of u.stats) {
@@ -526,7 +562,10 @@ function hasLargeTarget(unit) {
   return hasRule(unit, "large target");
 }
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @returns {import("../types").LeadershipData}
+ */
 export function buildCombatLeadershipData(army) {
   if (army.units.length === 0) {
     return {
@@ -596,7 +635,10 @@ export function buildCombatLeadershipData(army) {
   return { rows, general, generalLd, generalRange, bsb, bsbRange };
 }
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @returns {import("../types").CombatResultRow[]}
+ */
 export function buildCombatResultEntries(army) {
   if (army.units.length === 0) return [];
 
@@ -650,7 +692,11 @@ export function buildCombatResultEntries(army) {
   ).sort((a, b) => b.total - a.total);
 }
 
-/** A unit's detachments (e.g. the beasts in a Beast Pack), as combat profiles */
+/**
+ * A unit's detachments (e.g. the beasts in a Beast Pack), as combat profiles
+ * @param {import("../types").Unit} unit
+ * @returns {import("../types").DetachmentProfile[]}
+ */
 function detachmentProfiles(unit) {
   return (unit.detachments || []).map((d) => {
     const dStats = d.stats?.[0];
@@ -666,7 +712,11 @@ function detachmentProfiles(unit) {
   });
 }
 
-/** The crew a ridden monster carries (e.g. a Cauldron of Blood's crew) */
+/**
+ * The crew a ridden monster carries (e.g. a Cauldron of Blood's crew)
+ * @param {import("../types").Mount} mount
+ * @returns {import("../types").CrewProfile[]}
+ */
 function mountCrewProfiles(mount) {
   return mount.crew.map((c) => ({
     name: c.name,
@@ -678,7 +728,10 @@ function mountCrewProfiles(mount) {
   }));
 }
 
-/** Banners carried by characters who've joined a unit, with their labels */
+/**
+ * Banners carried by characters who've joined a unit, with their labels
+ * @param {import("../types").Unit[]} chars
+ */
 function joinedCharacterBanners(chars) {
   const banners = chars.flatMap((char) =>
     (char.magicItems || []).filter(
@@ -698,6 +751,11 @@ function joinedCharacterBanners(chars) {
  * monster or howdah mount (the mount data), a chariot-like crewed unit
  * whose first line is the beast or vehicle, or a mount line embedded in
  * the unit's profiles (Knights Errant's warhorses). All null if none.
+ * @param {import("../types").UnitProfile} stats
+ * @param {import("../types").Mount | null} mount
+ * @param {boolean} isRiddenMonster
+ * @param {any} embedded
+ * @param {boolean} hasEmbeddedMount
  */
 function mountProfile(
   stats,
@@ -770,6 +828,11 @@ const weaponsFromKeys = (keys) =>
  * Everyone fighting alongside the unit's own models: the beast of a crewed
  * unit (when it has its own weapons), crew profiles (chariot crew, war
  * machine crew), and the crew of a ridden monster (Cauldron of Blood).
+ * @param {import("../types").UnitProfile} stats
+ * @param {import("../types").UnitProfile[]} crew
+ * @param {import("../types").Mount | null} mount
+ * @param {boolean} isRiddenMonster
+ * @returns {import("../types").CrewProfile[]}
  */
 function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
   const beastFights =
@@ -816,6 +879,10 @@ const MAGIC_TAGS = {
 /**
  * Champions (Lordling, Herald…): their own stats where they differ from
  * the rank and file, and their own weapons if they have any.
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").UnitProfile[]} champions
+ * @param {{ i: string, ws: string, s: string, weapons: (import("../types").CombatWeapon | import("../types").ResolvedWeapon)[] }} rankAndFile
+ * @returns {import("../types").ChampionProfile[]}
  */
 function championProfiles(unit, champions, rankAndFile) {
   return champions.map((champion) => {
@@ -841,6 +908,10 @@ function championProfiles(unit, champions, rankAndFile) {
  * The mount's are matched first, so a weapon isn't listed twice; a unit
  * with an embedded mount line (Knights Errant) takes the mount's weapons
  * from the mount data when its kit names none.
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").UnitProfile} stats
+ * @param {import("../types").UnitProfile[]} crew
+ * @param {any} embedded
  */
 function riderAndMountWeapons(unit, stats, crew, embedded) {
   const { weapons, matched } = matchRiderWeapons(unit);
@@ -862,6 +933,9 @@ function riderAndMountWeapons(unit, stats, crew, embedded) {
  *   doesn't fight: none;
  * - other crewed units: not the weapons the crew carry;
  * - anything else with attacks falls back to a hand weapon.
+ * @param {import("../types").UnitProfile} stats
+ * @param {(import("../types").CombatWeapon | import("../types").ResolvedWeapon)[]} weapons
+ * @param {import("../types").UnitProfile[]} crew
  */
 function riderWeaponsOf(stats, weapons, crew) {
   if (stats.crewed && (stats.weapons || stats.equipment || stats.A === "-"))
@@ -882,6 +956,7 @@ function riderWeaponsOf(stats, weapons, crew) {
  * stats, weapons, mount and items, shown on the unit's card.
  * @param {import("../types").Unit} char
  * @param {Set<string>} grantedRules - rules the unit's items give everyone
+ * @returns {import("../types").JoinedCharacterProfile}
  */
 function joinedCharacterProfile(char, grantedRules) {
   const stats = char.stats?.[0];
@@ -925,6 +1000,8 @@ function joinedCharacterProfile(char, grantedRules) {
  * What every combat card has, whatever the unit: identity, defences,
  * items and banners (its joined characters' banners too), item bonuses,
  * joined characters and Unit Strength.
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").Unit[]} joined
  */
 function cardBasics(unit, joined) {
   const mr = unit.magicResistance ? parseInt(unit.magicResistance) : 0;
@@ -964,7 +1041,12 @@ function cardBasics(unit, joined) {
   };
 }
 
-/** A unit the app has no profile for: name, items and a hand weapon */
+/**
+ * A unit the app has no profile for: name, items and a hand weapon
+ * @param {import("../types").Unit} unit
+ * @param {ReturnType<typeof cardBasics>} basics
+ * @returns {import("../types").CombatCard}
+ */
 function unitWithoutStatsCard(unit, { card, grantedRules }) {
   return {
     ...card,
@@ -993,6 +1075,10 @@ function unitWithoutStatsCard(unit, { card, grantedRules }) {
 /**
  * A unit's combat card: its own models (rider), mount, crew and champions,
  * with Toughness/Wounds as the mount or crew makes them.
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").UnitProfile} stats
+ * @param {ReturnType<typeof cardBasics>} basics
+ * @returns {import("../types").CombatCard}
  */
 function unitCard(unit, stats, { card, grantedRules }) {
   const mount = unit.mount ?? null;
@@ -1074,6 +1160,7 @@ function unitCard(unit, stats, { card, grantedRules }) {
  * One combat card per unit (joined characters shown with their unit),
  * identical units on one card, fastest Initiative first.
  * @param {import("../types").Army} army
+ * @returns {import("../types").CombatCard[]}
  */
 export function buildCombatEntries(army) {
   if (army.units.length === 0) return [];
@@ -1112,7 +1199,10 @@ export function buildCombatEntries(army) {
   ).sort((a, b) => b.iNum - a.iNum);
 }
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @returns {import("../types").DefensiveRow[]}
+ */
 export function buildDefensiveStatsEntries(army) {
   if (army.units.length === 0) return [];
 

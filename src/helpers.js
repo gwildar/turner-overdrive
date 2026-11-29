@@ -56,6 +56,10 @@ export const PHASE_TEXT = {
   "wh-phase-scoring": "text-wh-phase-scoring",
 };
 
+/**
+ * @param {string} slug
+ * @returns {string}
+ */
 export function formatSlug(slug) {
   return slug
     .split("-")
@@ -63,6 +67,10 @@ export function formatSlug(slug) {
     .join(" ");
 }
 
+/**
+ * @param {string} name
+ * @returns {string}
+ */
 export function normaliseRuleName(name) {
   // Strip parenthetical parameters: "Armour Bane (2)" → "Armour Bane"
   return name.replace(/\s*\(.*?\)\s*$/, "").trim();
@@ -98,6 +106,11 @@ export function hasRule(unit, id) {
   );
 }
 
+/**
+ * @param {{ id?: string | null, aliases?: string[] }} rule
+ * @param {string} normName
+ * @returns {boolean}
+ */
 export function ruleMatches(rule, normName) {
   if (rule.id === normName.toLowerCase()) return true;
   if (Array.isArray(rule.aliases)) {
@@ -109,6 +122,8 @@ export function ruleMatches(rule, normName) {
 /**
  * Extract fly movement value from a unit's specialRules or mount data.
  * Returns the numeric fly distance, or null if the unit cannot fly.
+ * @param {import("./types").Unit} unit
+ * @returns {number | null}
  */
 export function extractFlyMovement(unit) {
   if (unit.mount) {
@@ -125,6 +140,10 @@ export function extractFlyMovement(unit) {
   return flyMatch ? Number(flyMatch[1]) : null;
 }
 
+/**
+ * @param {number} ms
+ * @returns {string}
+ */
 export function formatDuration(ms) {
   const totalSeconds = Math.floor(ms / 1000);
   const minutes = Math.floor(totalSeconds / 60);

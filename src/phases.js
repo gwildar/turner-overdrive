@@ -1,3 +1,4 @@
+/** The turn: each phase and its steps, in order. @type {import("./types").Phase[]} */
 export const PHASES = [
   {
     id: "strategy",
@@ -65,7 +66,6 @@ export const PHASES = [
           "\u2022 Stand & Shoot \u2014 fire at the chargers before contact.",
           "\u2022 Flee \u2014 the charged unit flees from the chargers.",
         ],
-        showMovement: true,
       },
       {
         id: "compulsory-moves",
@@ -88,7 +88,6 @@ export const PHASES = [
         ],
         pinnedRule:
           "Enemy Sighted: if a unit attempts to march within 8\u201d of an enemy (not fleeing), it must pass a Leadership test or fail to march (but may move normally). Still counts as having marched.",
-        showMovement: true,
       },
     ],
   },

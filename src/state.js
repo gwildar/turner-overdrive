@@ -37,14 +37,26 @@ const DEFAULT_SCENARIO = {
 
 export const SCHEMA_VERSION = "9";
 
+/**
+ * @returns {string | null}
+ */
 export function getSchemaVersion() {
   return load(KEYS.schemaVersion, null);
 }
 
+/**
+ * @param {string} v
+ */
 export function saveSchemaVersion(v) {
   save(KEYS.schemaVersion, v);
 }
 
+/**
+ * @template T
+ * @param {string} key
+ * @param {T} fallback
+ * @returns {T}
+ */
 function load(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -54,6 +66,10 @@ function load(key, fallback) {
   }
 }
 
+/**
+ * @param {string} key
+ * @param {unknown} value
+ */
 function save(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
@@ -63,27 +79,45 @@ function save(key, value) {
 // loadStoredArmy in army.js), so data and settings changes apply without a
 // re-import. getArmy/saveArmy hold a parsed army: older versions of the app
 // stored that instead, and it's still read as a fallback.
+/**
+ * @returns {any} the uploaded list file
+ */
 export function getArmySource() {
   return load(KEYS.armySource, null);
 }
 
+/**
+ * @param {any} json
+ */
 export function saveArmySource(json) {
   save(KEYS.armySource, json);
 }
 
+/**
+ * @returns {any}
+ */
 export function getArmySourceConverted() {
   return load(KEYS.armySourceConverted, null);
 }
 
+/**
+ * @param {any} json
+ */
 export function saveArmySourceConverted(json) {
   save(KEYS.armySourceConverted, json);
 }
 
+/**
+ * @returns {import("./types").Army | null}
+ */
 export function getArmy() {
   const army = load(KEYS.army, null);
   return army ? applyActiveLores(army) : null;
 }
 
+/**
+ * @param {import("./types").Army} army
+ */
 export function saveArmy(army) {
   save(KEYS.army, army);
 }
@@ -99,14 +133,25 @@ export function clearArmy() {
 
 // Core lore chosen per caster on the spell selection screen: { [unitId]: loreKey }.
 // Kept separate from the army so the army itself is never edited after import.
+/**
+ * @returns {Record<string, string>}
+ */
 export function getActiveLores() {
   return load(KEYS.activeLores, {});
 }
 
+/**
+ * @param {string} unitId
+ * @param {string} loreKey
+ */
 export function saveActiveLore(unitId, loreKey) {
   save(KEYS.activeLores, { ...getActiveLores(), [unitId]: loreKey });
 }
 
+/**
+ * @param {import("./types").Army} army
+ * @returns {import("./types").Army}
+ */
 export function applyActiveLores(army) {
   const chosen = getActiveLores();
   for (const unit of army.units) {
@@ -116,68 +161,116 @@ export function applyActiveLores(army) {
 }
 
 // Character assignments: { [characterId]: unitId }
+/**
+ * @returns {import("./types").CharacterAssignments}
+ */
 export function getCharacterAssignments() {
   return load(KEYS.assignments, {});
 }
 
+/**
+ * @param {import("./types").CharacterAssignments} assignments
+ */
 export function saveCharacterAssignments(assignments) {
   save(KEYS.assignments, assignments);
 }
 
 // Spell selections: { [unitId]: [spellKey, ...] }
+/**
+ * @returns {import("./types").SpellSelections}
+ */
 export function getSpellSelections() {
   return load(KEYS.spellSelections, {});
 }
 
+/**
+ * @param {import("./types").SpellSelections} selections
+ */
 export function saveSpellSelections(selections) {
   save(KEYS.spellSelections, selections);
 }
 
 // Phase navigation
+/**
+ * @returns {number}
+ */
 export function getPhaseIndex() {
   return load(KEYS.phaseIndex, 0);
 }
 
+/**
+ * @param {number} index
+ */
 export function savePhaseIndex(index) {
   save(KEYS.phaseIndex, index);
 }
 
 // Round
+/**
+ * @returns {number}
+ */
 export function getRound() {
   return load(KEYS.round, 1);
 }
 
+/**
+ * @param {number} round
+ */
 export function saveRound(round) {
   save(KEYS.round, round);
 }
 
 // Opponent turn
+/**
+ * @returns {boolean}
+ */
 export function getIsOpponentTurn() {
   return load(KEYS.opponentTurn, false);
 }
 
+/**
+ * @param {boolean} value
+ */
 export function saveIsOpponentTurn(value) {
   save(KEYS.opponentTurn, value);
 }
 
 // First turn (who goes first: 'you' or 'opponent')
+/**
+ * @returns {import("./types").FirstTurn}
+ */
 export function getFirstTurn() {
   return load(KEYS.firstTurn, null);
 }
 
+/**
+ * @param {import("./types").FirstTurn} value
+ */
 export function saveFirstTurn(value) {
   save(KEYS.firstTurn, value);
 }
 
 // Scores: { [round]: { you: { you: N, opponent: N }, opponent: { you: N, opponent: N } } }
+/**
+ * @returns {import("./types").Scores}
+ */
 export function getScores() {
   return load(KEYS.scores, {});
 }
 
+/**
+ * @param {import("./types").Scores} scores
+ */
 export function saveScores(scores) {
   save(KEYS.scores, scores);
 }
 
+/**
+ * @param {number} round
+ * @param {boolean} isOpponentTurn
+ * @param {"you" | "opponent"} player
+ * @param {number} score
+ */
 export function updateScore(round, isOpponentTurn, player, score) {
   const turnKey = isOpponentTurn ? "opponent" : "you";
   const scores = getScores();
@@ -192,14 +285,26 @@ export function updateScore(round, isOpponentTurn, player, score) {
 }
 
 // Timings: { [round]: { you: { [phaseIdx]: duration }, opponent: { [phaseIdx]: duration } } }
+/**
+ * @returns {import("./types").Timings}
+ */
 export function getTimings() {
   return load(KEYS.timings, {});
 }
 
+/**
+ * @param {import("./types").Timings} timings
+ */
 export function saveTimings(timings) {
   save(KEYS.timings, timings);
 }
 
+/**
+ * @param {number} round
+ * @param {boolean} isOpponentTurn
+ * @param {number} phaseIdx
+ * @param {number} duration
+ */
 export function recordTiming(round, isOpponentTurn, phaseIdx, duration) {
   const turnKey = isOpponentTurn ? "opponent" : "you";
   const timings = getTimings();
@@ -216,10 +321,16 @@ export function recordTiming(round, isOpponentTurn, phaseIdx, duration) {
   saveTimings(timings);
 }
 
+/**
+ * @returns {number | null}
+ */
 export function getStartTime() {
   return load(KEYS.startTime, null);
 }
 
+/**
+ * @param {number | null} time
+ */
 export function saveStartTime(time) {
   save(KEYS.startTime, time);
 }
@@ -228,6 +339,9 @@ export function resetStartTime() {
   saveStartTime(Date.now());
 }
 
+/**
+ * @param {boolean} isOpponentTurn
+ */
 export function recordCurrentPhaseTime(isOpponentTurn) {
   const startTime = getStartTime();
   if (startTime) {
@@ -242,15 +356,24 @@ export function recordCurrentPhaseTime(isOpponentTurn) {
 }
 
 // Deployment time (ms elapsed during deployment screen)
+/**
+ * @returns {number | null}
+ */
 export function getDeploymentTime() {
   return load(KEYS.deploymentTime, null);
 }
 
+/**
+ * @param {number} ms
+ */
 export function saveDeploymentTime(ms) {
   save(KEYS.deploymentTime, ms);
 }
 
 // Can we go back to the previous turn?
+/**
+ * @returns {boolean}
+ */
 export function canGoBackToPreviousTurn() {
   const round = getRound();
   const firstTurn = getFirstTurn();
@@ -263,11 +386,17 @@ export function canGoBackToPreviousTurn() {
 }
 
 // Scenario options
+/**
+ * @returns {import("./types").ScenarioOptions}
+ */
 export function getScenarioOptions() {
   // Options saved before a setting existed get its default
   return { ...DEFAULT_SCENARIO, ...load(KEYS.scenario, DEFAULT_SCENARIO) };
 }
 
+/**
+ * @param {Partial<import("./types").ScenarioOptions>} opts
+ */
 export function saveScenarioOptions(opts) {
   save(KEYS.scenario, opts);
 }
@@ -291,6 +420,7 @@ export function clearAll() {
   }
 }
 
+/** @type {import("./types").TemplateToolSettings} */
 const DEFAULT_TEMPLATE_TOOL = {
   files: 5,
   ranks: 4,
@@ -299,19 +429,28 @@ const DEFAULT_TEMPLATE_TOOL = {
   legacy: false,
 };
 
-/** @returns {{ files: number, ranks: number, base: string, size: 3 | 5, legacy: boolean }} */
+/** @returns {import("./types").TemplateToolSettings} */
 export function getTemplateToolSettings() {
   return { ...DEFAULT_TEMPLATE_TOOL, ...load(KEYS.templateTool, {}) };
 }
 
+/**
+ * @param {import("./types").TemplateToolSettings} settings
+ */
 export function saveTemplateToolSettings(settings) {
   save(KEYS.templateTool, settings);
 }
 
+/**
+ * @returns {import("./types").DisplayMode}
+ */
 export function getDisplayMode() {
   return load(KEYS.displayMode, "standard");
 }
 
+/**
+ * @param {import("./types").DisplayMode} mode
+ */
 export function saveDisplayMode(mode) {
   save(KEYS.displayMode, mode);
 }
@@ -335,11 +474,18 @@ export function getSupplementVersions() {
   return {};
 }
 
-/** @returns {string | null} the chosen version id, or null for the default */
+/**
+ * @returns {string | null} the chosen version id, or null for the default
+ * @param {string} composition
+ */
 export function getSupplementVersion(composition) {
   return (composition && getSupplementVersions()[composition]) || null;
 }
 
+/**
+ * @param {string} composition
+ * @param {string} versionId
+ */
 export function saveSupplementVersion(composition, versionId) {
   save(KEYS.supplementVersions, {
     ...getSupplementVersions(),

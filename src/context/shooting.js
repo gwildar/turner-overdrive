@@ -38,6 +38,11 @@ function getChampionBS(unit) {
   return null;
 }
 
+/**
+ * @param {string} weaponS
+ * @param {string | null} unitS
+ * @returns {string}
+ */
 function resolveStrength(weaponS, unitS) {
   if (!weaponS || !unitS) return weaponS;
   if (weaponS === "S") return unitS;
@@ -54,6 +59,7 @@ function resolveStrength(weaponS, unitS) {
  * alternative profiles, e.g. grapeshot), or a weaponless "other" row.
  * Weapons are resolved at import, supplement versions included.
  * @param {import("../types").Unit} u
+ * @returns {import("../types").ShootingRow[]}
  */
 function unitShootingEntries(u) {
   const bs = getBS(u);
@@ -129,7 +135,12 @@ function shootingRows(army) {
   return { groups, weaponRows, otherRows: rows.filter((r) => !r.weapon) };
 }
 
-/** One weapon of a unit: BS, range, S, AP, rules and template shortcut */
+/**
+ * One weapon of a unit: BS, range, S, AP, rules and template shortcut
+ * @param {import("../types").ShootingRow} r
+ * @param {{ championBS: string | null, hasArrowsOfIsha: boolean }} group
+ * @returns {string}
+ */
 function renderWeaponLine(r, group) {
   const w = r.weapon;
   return `
@@ -148,7 +159,10 @@ function renderWeaponLine(r, group) {
     </div>`;
 }
 
-/** @param {import("../types").Army} army */
+/**
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
 export function renderShootingContext(army) {
   const { groups, weaponRows, otherRows } = shootingRows(army);
   if (weaponRows.length === 0 && otherRows.length === 0) return "";
@@ -178,6 +192,10 @@ export function renderShootingContext(army) {
   );
 }
 
+/**
+ * @param {import("../types").ShootingRow[]} weaponRows
+ * @returns {string}
+ */
 function renderMisfireTables(weaponRows) {
   const keys = [
     ...new Set(

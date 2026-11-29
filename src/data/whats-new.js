@@ -5,18 +5,16 @@
  */
 export const WHATS_NEW = [
   {
-    title: `River of Bones`,
-    text: `The Relics of Ancient Barrows: 18 new common magic items for any army, from the Axe of Abandon to Crude Canopics. Tomb Kings get the Barrow Kingdoms rules; Wood Elves get the Spirits of the Forest rules, the Blessings of the Elder Wood and the Kinbands of Athel Loren.`,
+    title: `A new look`,
+    text: `Iron &amp; Parchment: warm charcoal, parchment text and brass, with headings in an old printed-book face. Works offline like the rest of the app.`,
   },
   {
-    title: `Questing Host`,
-    text: `Bretonnia's Questing Host rules apply where they belong: Holy Weapons and Warriors of Faith (a 5+ Ward) for models with the Questing Vow, Acts of Gallantry for the Grail Reliquae. All twelve Pledges of Honour are in, and the Scoring step lists the pledges sworn and the Victory Points at stake.`,
-  },
-  {
-    title: `Honour Thy King`,
-    text: `A Royal Herald leading your Tomb Kings: the Command step shows the Leadership test and its three bonuses (Hasty Advance, Finest Warriors, Swiftest Swords).`,
+    title: `Combat result on every card`,
+    text: `Each combat card shows its static combat result (CR +2) beside Leadership, with what makes it up on tap, and a trumpet for a musician. The separate Static Combat Bonuses panel is gone.`,
   },
 ];
 
 /** Fixes in this release */
-export const WHATS_NEW_FIXES = [];
+export const WHATS_NEW_FIXES = [
+  `Using Share on iOS no longer shows "Something went wrong".`,
+];

@@ -18,4 +18,8 @@ export const WHATS_NEW = [
 export const WHATS_NEW_FIXES = [
   `Combat cards: no more double lines above spells or a joined character.`,
   `Arcane items aren't listed twice on a combat card.`,
+  `A Wizard's Miscast table now sits under their spells on the combat card.`,
+  `Max Declarable Charge flags Terror and Impetuous units; combat cards list Finest Warhorses, Lance Formation and Peasantry.`,
+  `Rules an item gives its holder (Antlers of the Great Hunt: Move Through Cover…) show at their step.`,
+  `Feigned Flight shows on your opponent's turn, when you react to a charge.`,
 ];

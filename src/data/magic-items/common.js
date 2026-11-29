@@ -246,6 +246,8 @@ const ITEMS = [
   },
   {
     name: "Trailblazer's Hauberk",
+    // shown with the holder's special rules
+    gainsRules: ["move through cover", "scouts"],
     type: "armour",
     points: 20,
     effect:
@@ -560,6 +562,8 @@ const ITEMS = [
   // ─── Magic Standards (Banners) ──────────────────────────────────────
   {
     name: "Banner of Iron Resolve",
+    // shown with the holder's special rules
+    gainsRules: ["stubborn"],
     type: "banner",
     points: 50,
     effect: "The unit gains the Stubborn special rule.",
@@ -1032,6 +1036,8 @@ const ITEMS = [
   },
   {
     name: "The Crown of Fury",
+    // shown with the holder's special rules
+    gainsRules: ["furious charge", "impetuous"],
     type: "enchanted-item",
     points: 20,
     effect:

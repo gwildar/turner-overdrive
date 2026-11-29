@@ -249,6 +249,8 @@ const ITEMS = [
   },
   {
     name: "Rune of Passage",
+    // shown with the holder's special rules
+    gainsRules: ["move through cover"],
     type: "talisman",
     points: 5,
     effect: "The bearer and their unit gains Move Through Cover.",
@@ -289,6 +291,8 @@ const ITEMS = [
   },
   {
     name: "Rune of Fear",
+    // shown with the holder's special rules
+    gainsRules: ["fear"],
     type: "banner",
     points: 30,
     effect: "The unit gains the Fear special rule.",
@@ -304,6 +308,8 @@ const ITEMS = [
   },
   {
     name: "Strollaz' Rune",
+    // shown with the holder's special rules
+    gainsRules: ["vanguard"],
     type: "banner",
     points: 25,
     effect: "The unit gains Vanguard.",

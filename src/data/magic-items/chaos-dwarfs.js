@@ -148,6 +148,8 @@ const ITEMS = [
   },
   {
     name: "Shroud of the Ancestor",
+    // shown with the holder's special rules
+    gainsRules: ["hatred"],
     type: "banner",
     points: 10,
     effect: "The unit gains Hatred (Dwarfs).",

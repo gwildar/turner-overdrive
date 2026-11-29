@@ -120,6 +120,8 @@ const ITEMS = [
   },
   {
     name: "Banner of Nagarythe",
+    // shown with the holder's special rules
+    gainsRules: ["stubborn"],
     type: "banner",
     points: 65,
     effect:

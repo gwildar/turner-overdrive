@@ -135,8 +135,14 @@ const ITEMS = [
     points: 35,
     effect:
       "Necromancers only. Bound spell (Power Level 2, Casting Value 9+, Assailment). Target enemy unit suffers 2D6 S5 hits, AP -1. Each time used, roll a D6; on a 1, the item is destroyed.",
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    boundSpell: {
+      name: "Hand of Dust",
+      type: "assailment",
+      cv: "9+",
+      range: "Combat",
+      powerLevel: 2,
+    },
+    phases: ["passive"],
   },
   {
     name: "Dark Acolyte",

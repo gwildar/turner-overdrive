@@ -143,9 +143,11 @@ const ITEMS = [
     points: 25,
     effect:
       "Full plate armour (4+). The wearer may cast Hammerhand (Lore of Battle Magic) as a Bound Spell with Power Level 2.",
-    phases: ["combat", "strategy"],
+    // its armour shows in the save; Hammerhand under the wearer on the
+    // combat cards
+    boundSpell: { spell: "Hammerhand", powerLevel: 2 },
+    phases: ["passive"],
     armourBase: 4,
-    subPhases: ["conjuration"],
   },
   {
     name: "The Griffon Helm",

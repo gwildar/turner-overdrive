@@ -49,107 +49,73 @@ function resolveStrength(weaponS, unitS) {
   return weaponS;
 }
 
-/** @param {import("../types").Army} army */
-export function renderShootingContext(army) {
-  const shooters = getShootingUnits(army);
-  if (shooters.length === 0) return "";
-
+/**
+ * One unit's shooting: its mount's breath weapon, its weapons (with any
+ * alternative profiles, e.g. grapeshot), or a weaponless "other" row.
+ * Weapons are resolved at import, supplement versions included.
+ * @param {import("../types").Unit} u
+ */
+function unitShootingEntries(u) {
+  const bs = getBS(u);
+  const champBS = getChampionBS(u);
+  const base = {
+    unitName: u.name,
+    customName: u.customName,
+    strength: u.strength,
+    unitS: getS(u),
+    championBS: champBS && champBS !== bs ? champBS : null,
+    hasArrowsOfIsha: (u.specialRules || [])
+      .map((r) => r.displayName || "")
+      .join(" ")
+      .toLowerCase()
+      .includes("arrows of isha"),
+  };
   const entries = [];
 
-  for (const u of shooters) {
-    let matched = false;
-    const bs = getBS(u);
-    const unitS = getS(u);
-    const champBS = getChampionBS(u);
-    const championBS = champBS && champBS !== bs ? champBS : null;
+  const breath = u.mount?.breath
+    ? getWeapon(RANGED_WEAPONS, u.mount.breath.toLowerCase())
+    : null;
+  if (breath) entries.push({ ...base, bs: null, weapon: breath });
 
-    const specialRulesStr = (u.specialRules || [])
-      .map((r) => r.displayName || "")
-      .join(" ");
-    const hasArrowsOfIsha =
-      specialRulesStr?.toLowerCase().includes("arrows of isha") || false;
-
-    // Check mount breath weapon
-    if (u.mount) {
-      const mount = u.mount;
-      if (mount?.breath) {
-        const breathKey = mount.breath.toLowerCase();
-        const weapon = getWeapon(RANGED_WEAPONS, breathKey);
-        if (weapon) {
-          entries.push({
-            unitName: u.name,
-            customName: u.customName,
-            strength: u.strength,
-            bs: null,
-            unitS,
-            championBS,
-            hasArrowsOfIsha,
-            weapon,
-          });
-          matched = true;
-        }
+  const seen = new Set();
+  for (const weapon of u.shootingWeapons || []) {
+    if (seen.has(weapon.name)) continue;
+    seen.add(weapon.name);
+    // a crew's weapon uses the crew's BS, and its champion doesn't apply
+    const entryFor = (w) => ({
+      ...base,
+      bs: weapon.crewBS || bs,
+      championBS: weapon.crewName ? null : base.championBS,
+      weapon: w,
+      crewName: weapon.crewName || null,
+    });
+    entries.push(entryFor(weapon));
+    for (const altKey of weapon.altProfiles || []) {
+      const alt = getWeapon(RANGED_WEAPONS, altKey);
+      if (alt && !seen.has(alt.name)) {
+        seen.add(alt.name);
+        entries.push(entryFor(alt));
       }
-    }
-
-    // Shooting weapons are resolved at import (including supplement overrides).
-    const matchedWeapons = new Set();
-    for (const weapon of u.shootingWeapons || []) {
-      if (matchedWeapons.has(weapon.name)) continue;
-      matchedWeapons.add(weapon.name);
-      const weaponBS = weapon.crewBS || bs;
-      const weaponCrewName = weapon.crewName || null;
-      const entryFor = (w) => ({
-        unitName: u.name,
-        customName: u.customName,
-        strength: u.strength,
-        bs: weaponBS,
-        unitS,
-        championBS: weaponCrewName ? null : championBS,
-        hasArrowsOfIsha,
-        weapon: w,
-        crewName: weaponCrewName,
-      });
-      entries.push(entryFor(weapon));
-      matched = true;
-
-      // Alternate profiles (e.g. grapeshot)
-      for (const altKey of weapon.altProfiles || []) {
-        const altWeapon = getWeapon(RANGED_WEAPONS, altKey);
-        if (altWeapon && !matchedWeapons.has(altWeapon.name)) {
-          matchedWeapons.add(altWeapon.name);
-          entries.push(entryFor(altWeapon));
-        }
-      }
-    }
-
-    if (!matched) {
-      entries.push({
-        unitName: u.name,
-        customName: u.customName,
-        strength: u.strength,
-        bs,
-        unitS,
-        championBS,
-        hasArrowsOfIsha,
-        weapon: null,
-      });
     }
   }
 
-  // One row per unit, weapon and BS
+  return entries.length > 0 ? entries : [{ ...base, bs, weapon: null }];
+}
+
+/**
+ * The army's shooting rows: weapon rows grouped by unit, and units that
+ * shoot without a weapon the app knows ("other").
+ * @param {import("../types").Army} army
+ */
+function shootingRows(army) {
   const rows = mergeDuplicates(
-    entries,
+    getShootingUnits(army).flatMap(unitShootingEntries),
     (e) => `${e.unitName}||${e.weapon?.name || "other"}||${e.bs}`,
   );
   const weaponRows = rows.filter((r) => r.weapon);
-  const otherRows = rows.filter((r) => !r.weapon);
-
-  if (weaponRows.length === 0 && otherRows.length === 0) return "";
-
-  // Group weapon rows by unit name
   const groups = new Map();
   for (const r of weaponRows) {
-    if (!groups.has(r.unitName)) {
+    if (!groups.has(r.unitName))
       groups.set(r.unitName, {
         strength: r.strength,
         merged: r.merged,
@@ -158,62 +124,57 @@ export function renderShootingContext(army) {
         hasArrowsOfIsha: r.hasArrowsOfIsha,
         weapons: [],
       });
-    }
     groups.get(r.unitName).weapons.push(r);
   }
+  return { groups, weaponRows, otherRows: rows.filter((r) => !r.weapon) };
+}
+
+/** One weapon of a unit: BS, range, S, AP, rules and template shortcut */
+function renderWeaponLine(r, group) {
+  const w = r.weapon;
+  return `
+    <div class="pl-2 border-l-2 border-wh-phase-shooting/20">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-wh-muted text-sm">${w.name}${r.crewName ? ` <span class="text-wh-muted/60 text-xs">(${r.crewName})</span>` : ""}</span>
+        ${r.bs && !w.noBS ? `<span class="text-wh-phase-shooting font-mono text-xs">BS${r.bs}</span>` : ""}
+        <span class="text-wh-phase-shooting font-mono text-xs">${w.range}</span>
+        ${w.s ? `<span class="text-wh-muted font-mono text-xs">S${resolveStrength(w.s, r.unitS)}</span>` : ""}
+        ${w.ap && w.ap !== "—" ? `<span class="text-wh-muted font-mono text-xs">AP${w.ap}</span>` : ""}
+        ${usesBlastTemplate(w) ? blastTemplateButton({ size: weaponBlastSize(w) }) : ""}
+        ${group.championBS && !w.noBS ? `<div class="text-xs text-wh-muted pl-1">Champion: <span class="text-wh-phase-shooting font-mono">BS${group.championBS}</span></div>` : ""}
+      </div>
+      ${w.rules?.length ? `<p class="text-xs text-wh-muted mt-0.5">${w.rules.join(", ")}</p>` : ""}
+      ${group.hasArrowsOfIsha && w.name.toLowerCase().includes("bow") ? '<p class="text-xs text-wh-accent mt-0.5">+Arrows of Isha: AP -1, Armour Bane (1)</p>' : ""}
+    </div>`;
+}
+
+/** @param {import("../types").Army} army */
+export function renderShootingContext(army) {
+  const { groups, weaponRows, otherRows } = shootingRows(army);
+  if (weaponRows.length === 0 && otherRows.length === 0) return "";
+
+  const unitCards = [...groups.entries()].map(
+    ([unitName, group]) => `
+      <div class="p-2 rounded bg-wh-card">
+        <div class="text-sm font-semibold text-wh-text mb-1">
+          ${unitLabel({ name: unitName, strength: group.strength, merged: group.merged, customName: group.customName })}
+        </div>
+        <div class="space-y-1">${group.weapons.map((r) => renderWeaponLine(r, group)).join("")}</div>
+      </div>`,
+  );
+  const others = otherRows.length
+    ? `
+      <div class="p-2 rounded bg-wh-card">
+        <div class="text-sm font-semibold text-wh-text mb-1">Other</div>
+        <p class="text-xs text-wh-text">${otherRows.map((r) => unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, customName: r.customName }) + (r.bs ? ` BS${r.bs}` : "")).join(", ")}</p>
+      </div>`
+    : "";
 
   return panel(
     "shooting",
     "Shooting Units",
-    `
-      <div class="space-y-2">
-        ${[...groups.entries()]
-          .map(
-            ([unitName, group]) => `
-          <div class="p-2 rounded bg-wh-card">
-            <div class="text-sm font-semibold text-wh-text mb-1">
-              ${unitLabel({ name: unitName, strength: group.strength, merged: group.merged, customName: group.customName })}
-            </div>
-            <div class="space-y-1">
-              ${group.weapons
-                .map(
-                  (r) => `
-                <div class="pl-2 border-l-2 border-wh-phase-shooting/20">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-wh-muted text-sm">${r.weapon.name}${r.crewName ? ` <span class="text-wh-muted/60 text-xs">(${r.crewName})</span>` : ""}</span>
-                    ${r.bs && !r.weapon?.noBS ? `<span class="text-wh-phase-shooting font-mono text-xs">BS${r.bs}</span>` : ""}
-                    <span class="text-wh-phase-shooting font-mono text-xs">${r.weapon.range}</span>
-                    ${r.weapon.s ? `<span class="text-wh-muted font-mono text-xs">S${resolveStrength(r.weapon.s, r.unitS)}</span>` : ""}
-                    ${r.weapon.ap && r.weapon.ap !== "—" ? `<span class="text-wh-muted font-mono text-xs">AP${r.weapon.ap}</span>` : ""}
-                    ${usesBlastTemplate(r.weapon) ? blastTemplateButton({ size: weaponBlastSize(r.weapon) }) : ""}
-                    ${group.championBS && !r.weapon?.noBS ? `<div class="text-xs text-wh-muted pl-1">Champion: <span class="text-wh-phase-shooting font-mono">BS${group.championBS}</span></div>` : ""}
-                  </div>
-                  ${r.weapon.rules?.length ? `<p class="text-xs text-wh-muted mt-0.5">${r.weapon.rules.join(", ")}</p>` : ""}
-                  ${group.hasArrowsOfIsha && r.weapon.name.toLowerCase().includes("bow") ? '<p class="text-xs text-wh-accent mt-0.5">+Arrows of Isha: AP -1, Armour Bane (1)</p>' : ""}
-
-                </div>
-              `,
-                )
-                .join("")}
-              
-            </div>
-          </div>
-        `,
-          )
-          .join("")}
-        ${
-          otherRows.length > 0
-            ? `
-          <div class="p-2 rounded bg-wh-card">
-            <div class="text-sm font-semibold text-wh-text mb-1">Other</div>
-            <p class="text-xs text-wh-text">${otherRows.map((r) => unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, customName: r.customName }) + (r.bs ? ` BS${r.bs}` : "")).join(", ")}</p>
-          </div>
-        `
-            : ""
-        }
-      </div>
-      ${renderMisfireTables(weaponRows)}
-  `,
+    `<div class="space-y-2">${unitCards.join("")}${others}</div>
+     ${renderMisfireTables(weaponRows)}`,
   );
 }
 

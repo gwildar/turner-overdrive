@@ -5,16 +5,21 @@
  */
 import {
   getFormations,
+  getFormationModes,
   getCasualties,
   getDisruptedUnits,
+  getBlunted,
   saveCasualties,
   saveDisrupted,
+  saveBlunted,
 } from "../state.js";
 import {
   rankRules,
   rankBonus,
+  rankSizes,
+  lanceRanks,
   joinsRanks,
-  casualtiesBeforeBonusDrops,
+  casualtiesBefore,
   widestAtBestBonus,
 } from "../utils/ranks.js";
 
@@ -22,7 +27,7 @@ import {
  * @param {import("../types").Unit} unit
  * @param {import("../types").Unit[]} [joined] - characters with the unit
  * @param {{ atStart?: boolean }} [opts] - atStart: as deployed, before any
- *   casualties or disruption (the Formations screen)
+ *   casualties, disruption or blunting (the Formations screen)
  * @returns {import("../types").Formation | null} null for units that can't
  *   claim a Rank Bonus (monsters, war machines, skirmishers, characters)
  */
@@ -36,27 +41,53 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
     ? 0
     : Math.min(getCasualties()[unit.id] ?? 0, unit.strength ?? 1);
   const models = startModels - lost;
-  const width = getFormations()[unit.id] ?? rules.perRank;
   const disrupted = !atStart && getDisruptedUnits().has(unit.id);
-  const { ranks, counting, bonus } = rankBonus(models, width, rules);
+  // units that may form a Lance start in one
+  const chosen = rules.canLance
+    ? (getFormationModes()[unit.id] ?? "lance")
+    : "ranks";
+  // a blunted Lance reformed into Close Order: that many wide from then on
+  const bluntedWidth =
+    !atStart && chosen === "lance" ? (getBlunted()[unit.id] ?? null) : null;
+  const mode = chosen === "lance" && bluntedWidth == null ? "lance" : "ranks";
+  const width = bluntedWidth ?? getFormations()[unit.id] ?? rules.perRank;
+
+  const bonusAt =
+    mode === "lance"
+      ? (n) => lanceRanks(n, rules).bonus
+      : (n) => rankBonus(n, width, rules).bonus;
+  const shape =
+    mode === "lance"
+      ? lanceRanks(models, rules)
+      : { ...rankBonus(models, width, rules), sizes: rankSizes(models, width) };
+  // a Lance of Unit Strength 5+ claims +1 combat result
+  const perModel = unit.strength ? (unit.unitStrength ?? 0) / unit.strength : 0;
+  const lanceBonus = mode === "lance" && models * perModel >= 5 ? 1 : 0;
   return {
     ...rules,
+    mode,
+    blunted: bluntedWidth != null,
     width,
     startModels,
     models,
     lost,
     charactersInRanks,
-    ranks,
-    countingRanks: counting,
+    ranks: shape.ranks,
+    rankSizes: shape.sizes,
+    countingRanks: shape.counting,
+    // a Lance's complete ranks: how wide it reforms if blunted
+    completeRanks:
+      mode === "lance" ? lanceRanks(models, rules).complete : shape.ranks,
     disrupted,
-    bonus: disrupted ? 0 : bonus,
-    casualtiesBeforeDrop: casualtiesBeforeBonusDrops(models, width, rules),
+    bonus: disrupted ? 0 : shape.bonus,
+    lanceBonus,
+    casualtiesBeforeDrop: casualtiesBefore(models, bonusAt),
     widestAtBest: widestAtBestBonus(models, rules),
   };
 }
 
 /**
- * Casualty steppers and Disrupted toggles on combat cards
+ * Casualty steppers, and Disrupted and Blunted toggles, on combat cards
  * @param {import("../types").Army} army
  * @param {(army: import("../types").Army) => void} rerender
  */
@@ -70,6 +101,19 @@ export function bindFormationControls(army, rerender) {
       const lost = getCasualties()[unit.id] ?? 0;
       const next = lost + Number(btn.dataset.delta);
       saveCasualties(unit.id, Math.max(0, Math.min(next, unit.strength ?? 1)));
+      rerender(army);
+    });
+  });
+  /** @type {NodeListOf<HTMLButtonElement>} */ (
+    document.querySelectorAll("[data-blunted-unit]")
+  ).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const blunted = btn.getAttribute("aria-pressed") === "true";
+      // reforms into Close Order, one model per complete rank of the Lance
+      saveBlunted(
+        btn.dataset.bluntedUnit,
+        blunted ? null : Number(btn.dataset.reformWidth),
+      );
       rerender(army);
     });
   });

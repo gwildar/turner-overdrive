@@ -19,6 +19,10 @@ const KEYS = {
   casualties: "tow-casualties",
   // Units Disrupted in the current combat phase: { phase, unitIds }
   disrupted: "tow-disrupted",
+  // Formation per unit that may form a Lance: { [unitId]: "lance" | "ranks" }
+  formationModes: "tow-formation-modes",
+  // Lances blunted this game, and the width they reformed at: { [unitId]: width }
+  blunted: "tow-blunted",
   activeLores: "tow-active-lores",
   schemaVersion: "tow-schema-version",
   deploymentTime: "tow-deployment-time",
@@ -136,8 +140,10 @@ export function clearArmy() {
   localStorage.removeItem(KEYS.assignments);
   localStorage.removeItem(KEYS.activeLores);
   localStorage.removeItem(KEYS.formations);
+  localStorage.removeItem(KEYS.formationModes);
   localStorage.removeItem(KEYS.casualties);
   localStorage.removeItem(KEYS.disrupted);
+  localStorage.removeItem(KEYS.blunted);
 }
 
 // Core lore chosen per caster on the spell selection screen: { [unitId]: loreKey }.
@@ -422,6 +428,7 @@ export function resetGame() {
   localStorage.removeItem(KEYS.scenario);
   localStorage.removeItem(KEYS.casualties);
   localStorage.removeItem(KEYS.disrupted);
+  localStorage.removeItem(KEYS.blunted);
 }
 
 // ─── Formations, casualties and disruption ──────────────────────────────────
@@ -437,6 +444,36 @@ export function getFormations() {
  */
 export function saveFormationWidth(unitId, width) {
   save(KEYS.formations, { ...getFormations(), [unitId]: width });
+}
+
+/** @returns {Record<string, "lance" | "ranks">} by unit id */
+export function getFormationModes() {
+  return load(KEYS.formationModes, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {"lance" | "ranks"} mode
+ */
+export function saveFormationMode(unitId, mode) {
+  save(KEYS.formationModes, { ...getFormationModes(), [unitId]: mode });
+}
+
+/** @returns {Record<string, number>} blunted Lances: the width they reformed at */
+export function getBlunted() {
+  return load(KEYS.blunted, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {number | null} width - the Close Order width it reformed at, or
+ *   null when it forms a Lance again
+ */
+export function saveBlunted(unitId, width) {
+  const blunted = { ...getBlunted() };
+  if (width == null) delete blunted[unitId];
+  else blunted[unitId] = width;
+  save(KEYS.blunted, blunted);
 }
 
 /** @returns {Record<string, number>} models lost this game, by unit id */

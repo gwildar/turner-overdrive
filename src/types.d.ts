@@ -663,7 +663,13 @@ export interface Formation {
   /** Maximum Rank Bonus (troop type, +1 for Horde) */
   max: number;
   horde: boolean;
-  /** Models wide */
+  /** Has Lance Formation */
+  canLance: boolean;
+  /** In a Lance (ranks of 1, 2, 3…) or in ranks */
+  mode: "lance" | "ranks";
+  /** A Lance blunted this game, now in Close Order */
+  blunted: boolean;
+  /** Models wide (in ranks) */
   width: number;
   /** Models at the start, joined characters in the ranks included */
   startModels: number;
@@ -673,8 +679,14 @@ export interface Formation {
   lost: number;
   charactersInRanks: number;
   ranks: number;
+  /** Models in each rank, front first */
+  rankSizes: number[];
   /** Ranks with enough models to count */
   countingRanks: number;
+  /** A Lance's complete ranks: the width it reforms at if blunted */
+  completeRanks: number;
+  /** +1 combat result for a Lance of Unit Strength 5+ */
+  lanceBonus: number;
   disrupted: boolean;
   /** Rank Bonus now (0 when Disrupted) */
   bonus: number;

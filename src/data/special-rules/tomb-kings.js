@@ -237,6 +237,48 @@ const RULES = [
     phases: ["choose-fight"],
     yourTurnOnly: true,
   },
+
+  // ─── Barrow Kingdoms (River of Bones: Army of Infamy) ───────────────
+  {
+    id: "battle wizards",
+    displayName: "Battle Wizards",
+    description:
+      "Barrow Kingdoms: Liche Priests may also know spells from the Battle Magic and Dark Magic Lores.",
+    passive: true,
+    phases: [],
+  },
+  {
+    id: "finest charioteers",
+    displayName: "Finest Charioteers",
+    aliases: ["'finest charioteers'"],
+    description:
+      "Barrow Kingdoms (0-2 units of Skeleton Chariots): Initiative 3, Regeneration improves from 6+ to 5+, and gains the First Charge and Khopesh special rules.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "noble cavalry",
+    displayName: "Noble Cavalry",
+    aliases: ["'noble cavalry'"],
+    description:
+      "Barrow Kingdoms (0-2 units of Skeleton Horsemen): Weapon Skill 3, Regeneration improves from 6+ to 5+, and gains the Khopesh special rule.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "shades of death",
+    displayName: "Shades of Death",
+    aliases: ["'shades of death'"],
+    description:
+      "Barrow Kingdoms (0-2 units of Skeleton Skirmishers): the unit gains the Ethereal and Magical Attacks special rules.",
+    phases: ["remaining-moves", "shoot", "choose-fight"],
+  },
+  {
+    id: "vassals of the great land",
+    displayName: "Vassals of the Great Land",
+    description:
+      "Barrow Kingdoms: all Royal Heralds gain the Honour Thy King special rule (Ravening Hordes p.32), whatever the game type or army size, even if not the General. The General may be mounted on a Necrolith Bone Dragon.",
+    passive: true,
+    phases: [],
+  },
 ];
 
 export default RULES;

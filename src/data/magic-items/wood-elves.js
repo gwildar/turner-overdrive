@@ -466,6 +466,48 @@ const ITEMS = [
     effect: "The unit gains the Ignores Cover special rule.",
     phases: ["shooting"],
   },
+
+  // ─── Blessings of the Elder Wood (River of Bones: Spirits of the Forest) ──
+  // Spirits of the Forest only: a character with Tree Spirit may take one;
+  // each once per army.
+  {
+    name: "Blessing of the Oak",
+    aliases: ["Blessings of the Oak"],
+    type: "enchanted-item",
+    points: 50,
+    effect:
+      "Blessing of the Elder Wood. Armoured Hide (1). Immune to Killing Blow, Monster Slayer and Multiple Wounds (X): an unsaved wound from such an attack costs a single Wound.",
+    phases: ["combat", "shooting"],
+    armourMod: -1,
+  },
+  {
+    name: "Blessing of the Ash",
+    aliases: ["Blessings of the Ash"],
+    type: "enchanted-item",
+    points: 45,
+    effect:
+      "Blessing of the Elder Wood. Regeneration improves by 1 (e.g. 5+ to 4+). Enemy models attacking this character must re-roll To Hit rolls of a natural 6.",
+    phases: ["combat", "shooting"],
+  },
+  {
+    name: "Blessing of the Willow",
+    aliases: ["Blessings of the Willow"],
+    type: "enchanted-item",
+    points: 40,
+    effect:
+      "Blessing of the Elder Wood. Magic Resistance (-2), and a 5+ Ward save against wounds caused by an attack with the Magical Attacks special rule.",
+    phases: ["strategy", "movement", "shooting", "combat"],
+    mr: -2,
+  },
+  {
+    name: "Blessing of the Yew",
+    aliases: ["Blessings of the Yew"],
+    type: "enchanted-item",
+    points: 30,
+    effect:
+      "Blessing of the Elder Wood. The first time this character would lose its last Wound, roll a D6: 1, removed as normal; 2-5, it regains one Wound and stays; 6, it recovers D3 lost Wounds (up to its starting Wounds).",
+    phases: ["combat", "shooting"],
+  },
 ];
 
 export default ITEMS;

@@ -866,6 +866,177 @@ const ITEMS = [
     subPhases: ["conjuration"],
     extremely: true,
   },
+
+  // ─── Relics of Ancient Barrows (River of Bones) ─────────────────────
+  // Common magic items: any army may take them.
+  {
+    name: "The Axe of Abandon",
+    type: "weapon",
+    points: 40,
+    effect:
+      "Extra Attacks (D3), Magical Attacks. If a 3 is rolled for the Extra Attacks, the wielder has -1 To Hit until the end of this Combat phase.",
+    phases: ["combat"],
+    s: "S+1",
+    ap: "-2",
+    attacks: "+D3",
+  },
+  {
+    name: "The Briar-bow",
+    type: "weapon",
+    points: 25,
+    effect:
+      "Range 30\". Magical Attacks. If the roll To Hit succeeds, it causes as many hits as an Artillery dice roll. On a Misfire, the wielder is hit once instead and the bow shatters (it can't be used again).",
+    phases: ["shooting"],
+    yourTurnOnly: true,
+    s: "3",
+    ap: "-1",
+  },
+  {
+    name: "The Flaming Sword",
+    type: "weapon",
+    points: 25,
+    effect:
+      "Flaming Attacks, Magical Attacks. Against models with the Flammable special rule it always wounds on a 4+. The wielder can't join a unit with the Regeneration (X+) special rule.",
+    phases: ["combat"],
+    s: "S",
+    ap: "-1",
+  },
+  {
+    name: "Helmcutter",
+    type: "weapon",
+    points: 20,
+    effect:
+      "Magical Attacks. No armour save is allowed against an attack with this weapon if the wielder rolls a natural 6 To Wound.",
+    phases: ["combat"],
+    s: "S",
+    ap: "-1",
+  },
+  {
+    name: "The Armour of Dust",
+    type: "armour",
+    points: 45,
+    effect:
+      "Full plate armour; its armour value can't be improved or modified. Each natural 1 the wearer rolls on an Armour Save: -1 Toughness (min 1) for the rest of the battle.",
+    phases: ["combat", "shooting"],
+    armourBase: 4,
+  },
+  {
+    name: "The Armour of Fate",
+    type: "armour",
+    points: 35,
+    effect:
+      "Infantry or cavalry only. Heavy armour. The wearer may re-roll failed Armour Saves; a natural 1 on the re-roll means a single S5 hit, no armour save.",
+    phases: ["combat", "shooting"],
+    armourBase: 5,
+  },
+  {
+    name: "The Bronze Shield",
+    type: "armour",
+    points: 30,
+    effect:
+      "Shield. The first time the bearer loses Wounds to an Assailment, Magic Missile or Magical Vortex, that spell's caster suffers D3 S4 hits, AP -2 (then the effect is lost).",
+    phases: ["shooting", "combat"],
+  },
+  {
+    name: "The Armour of Jet",
+    type: "armour",
+    points: 20,
+    effect:
+      "Extremely Common. Heavy armour a Wizard may wear without penalty. If a Wizard wearing it miscasts or is outclassed in the art, -1 to their roll on the Miscast table.",
+    phases: ["combat", "shooting"],
+    armourBase: 5,
+    extremely: true,
+  },
+  {
+    name: "The Pariah Stone",
+    type: "talisman",
+    points: 35,
+    effect:
+      "A model (friend or foe) wishing to target the bearer with a spell or Bound spell must first pass a Leadership test (its own Ld); if failed, it must choose another target.",
+    phases: ["strategy", "movement", "shooting", "combat"],
+  },
+  {
+    name: "The Obsidian Pendant",
+    type: "talisman",
+    points: 20,
+    effect:
+      "4+ Ward save against wounds caused by a Magic Missile. If the bearer fails this Ward save, the pendant crumbles and can't be used again.",
+    phases: ["shooting"],
+    opponentOnly: true,
+  },
+  {
+    name: "The Mouldering Banner",
+    type: "banner",
+    points: 25,
+    effect:
+      'Enemy units shooting at the unit carrying it suffer an additional -1 To Hit. Friendly units within 6" of it also suffer an additional -1 To Hit with their shooting.',
+    phases: ["shooting"],
+    label: '-1 to be shot; -1 to shoot within 6"',
+  },
+  {
+    name: "The Banner of the Resolute Dead",
+    type: "banner",
+    points: 15,
+    effect:
+      "For a Leadership test or Break test, the unit may roll an extra D6 and discard the highest. The unit has -1 Movement.",
+    phases: ["strategy", "movement", "combat"],
+    label: "Ld/Break: roll 3D6, drop highest; -1 M",
+  },
+  {
+    name: "Robes of Phakth",
+    type: "enchanted-item",
+    points: 50,
+    effect:
+      "Infantry only. The wearer gains the Ethereal, Fly (8) and Loner special rules.",
+    phases: ["movement", "combat"],
+  },
+  {
+    name: "Barrow-dirt",
+    type: "enchanted-item",
+    points: 20,
+    effect:
+      "0-1 per model. Single use. Breath weapon: S3, AP -3, Breath Weapon, Magical Attacks, Multiple Wounds (2). Afterwards the bearer takes an Initiative test: if failed, they risk being hit as if partially under the flame template.",
+    phases: ["shooting", "combat"],
+    singleUse: true,
+    maxPerModel: 1,
+  },
+  {
+    name: "The Crown of Fury",
+    type: "enchanted-item",
+    points: 20,
+    effect:
+      "The wearer (not their mount) gains the Furious Charge and Impetuous special rules.",
+    phases: ["movement", "combat"],
+  },
+  {
+    name: "The Tome of Oppression",
+    type: "arcane-item",
+    points: 40,
+    effect:
+      "Infantry or cavalry only. Once per turn, when an enemy Wizard casts a spell, use it instead of a Wizardly dispel: both roll D6 + Toughness. Bearer higher: spell dispelled, the enemy Wizard takes a S4 AP -1 hit. Enemy higher: spell cast, the bearer takes a S4 AP -1 hit. Draw: dispelled, no hits.",
+    phases: ["strategy", "movement", "shooting", "combat"],
+    opponentOnly: true,
+  },
+  {
+    name: "Crude Canopics",
+    type: "arcane-item",
+    points: 30,
+    effect:
+      "Extremely Common. On a Wizardly dispel, any natural double except double 1 is an unbinding. A natural double 1: outclassed in the art as usual, and roll twice on the Miscast table, applying both.",
+    phases: ["strategy", "movement", "shooting", "combat"],
+    opponentOnly: true,
+    extremely: true,
+  },
+  {
+    name: "Morithein's Magnifier",
+    type: "arcane-item",
+    points: 25,
+    effect:
+      "Once per turn, before declaring a spell's target: +3\" to its range, but +1 to its Casting Value.",
+    phases: ["strategy", "movement", "shooting", "combat"],
+    subPhases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default ITEMS;

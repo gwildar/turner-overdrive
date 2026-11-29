@@ -140,6 +140,77 @@ const RULES = [
     phases: ["command"],
     yourTurnOnly: true,
   },
+
+  // ─── Spirits of the Forest (River of Bones: Army of Infamy) ─────────
+  {
+    id: "blessings of the elder wood",
+    displayName: "Blessings of the Elder Wood",
+    description:
+      "Spirits of the Forest: a character with the Tree Spirit special rule may take a single Blessing (Oak, Ash, Willow or Yew), each once per army. See the character's magic items.",
+    passive: true,
+    phases: [],
+  },
+  {
+    id: "deepwood ambush",
+    displayName: "Deepwood Ambush",
+    description:
+      'Spirits of the Forest: Dryads and Tree Kin (+1 pt per model), and Branchwraiths, Treemen, Treemen Ancients and Gargantuan Treemen (+10 pts per model), may have Ambushers. An Ambushing unit arriving from Reserves may be placed completely within a wood, not within 6" of an enemy unit, instead of at a battlefield edge.',
+    phases: ["compulsory-moves"],
+    yourTurnOnly: true,
+  },
+
+  // ─── Kinbands of Athel Loren (River of Bones) ───────────────────────
+  // Glade Guard, Eternal Guard, Deepwood Scouts, Wildwood Rangers or Glade
+  // Riders in a Grand Army or an Army of Infamy may belong to one Kindred.
+  {
+    id: "kinbands of cavaroc",
+    displayName: "Kinbands of Cavaroc",
+    aliases: ["the kinbands of cavaroc"],
+    description: "Vanguard, and +1 Movement for the unit and its mounts.",
+    phases: ["remaining-moves"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "kinbands of argwylon",
+    displayName: "Kinbands of Argwylon",
+    aliases: ["the kinbands of argwylon"],
+    description: "The unit gains the Magic Resistance (-1) special rule.",
+    passive: true,
+    phases: [],
+  },
+  {
+    id: "kinbands of atylwyth",
+    displayName: "Kinbands of Atylwyth",
+    aliases: ["the kinbands of atylwyth"],
+    description:
+      "The unit may re-roll To Hit rolls of a natural 1. (An army with any of these units may include no more than one Tree Spirit unit per 1,000 points.)",
+    phases: ["shoot", "choose-fight"],
+  },
+  {
+    id: "kinbands of modryn",
+    displayName: "Kinbands of Modryn",
+    aliases: ["the kinbands of modryn"],
+    description:
+      "During the Shooting phase, the unit may re-roll To Wound rolls of a natural 1.",
+    phases: ["shoot"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "kinbands of cythral",
+    displayName: "Kinbands of Cythral",
+    aliases: ["the kinbands of cythral"],
+    description:
+      "Automatically passes Dangerous Terrain tests, and has a 5+ Ward save against wounds caused by a unit whose troop type is 'monster'.",
+    phases: ["remaining-moves", "shoot", "choose-fight"],
+  },
+  {
+    id: "kinbands of torgovann",
+    displayName: "Kinbands of Torgovann",
+    aliases: ["the kinbands of torgovann"],
+    description:
+      "One non-magical combat weapon (noted on the muster list) has its Armour Piercing improved by 1.",
+    phases: ["choose-fight"],
+  },
 ];
 
 export default RULES;

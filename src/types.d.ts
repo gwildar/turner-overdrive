@@ -131,6 +131,8 @@ export interface WeaponProfile {
 
 export interface MagicItem {
   name: string;
+  /** Other names lists use for it ("Blessings of the Oak") */
+  aliases?: string[];
   type: MagicItemType;
   points: number;
   effect: string;

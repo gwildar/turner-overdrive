@@ -1,20 +1,18 @@
+import { resumeGamePath } from "./resume.js";
 import "./style.css";
 import {
   clearAll,
   getFirstTurn,
-  getIsOpponentTurn,
   getSchemaVersion,
   saveSchemaVersion,
   SCHEMA_VERSION,
   resetStartTime,
-  getRound,
-  getPhaseIndex,
   saveRound,
   savePhaseIndex,
   saveIsOpponentTurn,
 } from "./state.js";
 import { showErrorOverlay } from "./error-overlay.js";
-import { getAllSubPhases, PHASES, subPhaseToIndex } from "./phases.js";
+import { PHASES, subPhaseToIndex } from "./phases.js";
 import { router, navigate, redirectLegacyHashRoute } from "./navigate.js";
 import { loadStoredArmy } from "./army.js";
 import { installToolLaunchers } from "./tools/launchers.js";
@@ -29,8 +27,6 @@ import { renderDeploymentScreen } from "./screens/deployment.js";
 import { renderGameOverScreen } from "./screens/game-over.js";
 import { renderSpellSelectionScreen } from "./screens/spell-selection-screen.js";
 import { renderScenarioSetupScreen } from "./screens/scenario-setup.js";
-
-const allSubPhases = getAllSubPhases();
 
 function guardArmy(fn) {
   const army = loadStoredArmy();
@@ -80,12 +76,8 @@ router
     const army = loadStoredArmy();
     if (!army || !getFirstTurn()) {
       navigate("/");
-    } else if (getIsOpponentTurn()) {
-      const phase = PHASES[getPhaseIndex()];
-      navigate(`/opponent/${getRound()}/${phase.id}`);
     } else {
-      const { phase, subPhase } = allSubPhases[getPhaseIndex()];
-      navigate(`/game/${getRound()}/${phase.id}/${subPhase.id}`);
+      navigate(resumeGamePath());
     }
   });
 

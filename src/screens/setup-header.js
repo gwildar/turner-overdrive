@@ -1,5 +1,5 @@
+import { confirmNewGame } from "./game-header.js";
 import { navigate } from "../navigate.js";
-import { resetGame, saveFirstTurn } from "../state.js";
 
 const SETUP_PHASES = [
   { id: "spells", label: "Select Spells", bg: "bg-wh-setup-spells" },
@@ -56,11 +56,5 @@ export function bindSetupHeaderEvents() {
   });
   document
     .getElementById("setup-new-game-btn")
-    ?.addEventListener("click", () => {
-      if (confirm("Start a new game? This will reset the round counter.")) {
-        resetGame();
-        saveFirstTurn(null);
-        navigate("/");
-      }
-    });
+    ?.addEventListener("click", confirmNewGame);
 }

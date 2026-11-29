@@ -1,6 +1,8 @@
 import { blastTemplateButton } from "../tools/launchers.js";
 import { PHASES } from "../phases.js";
 import { PHASE_BG } from "../helpers.js";
+import { resetGame, saveFirstTurn } from "../state.js";
+import { navigate } from "../navigate.js";
 
 /**
  * Renders the shared game/opponent-turn header.
@@ -56,4 +58,23 @@ export function renderGameHeader({
       <div class="flex gap-1">${progressBar}</div>
     </header>
   `;
+}
+
+/** "New Game": after a confirm, clear the game (not the army) and go home */
+export function confirmNewGame() {
+  if (confirm("Start a new game? This will reset the round counter.")) {
+    resetGame();
+    saveFirstTurn(null);
+    navigate("/");
+  }
+}
+
+/** The game header's buttons, on your turn and the opponent's */
+export function bindGameHeader() {
+  document
+    .getElementById("manage-army-btn")
+    ?.addEventListener("click", () => navigate("/"));
+  document
+    .getElementById("new-game-btn")
+    ?.addEventListener("click", confirmNewGame);
 }

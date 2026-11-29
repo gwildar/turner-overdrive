@@ -1,3 +1,5 @@
+import { WHATS_NEW, WHATS_NEW_FIXES } from "../data/whats-new.js";
+import { resumeGamePath } from "../resume.js";
 import { version } from "../../package.json";
 import {
   importArmy,
@@ -11,9 +13,6 @@ import {
   saveSpellSelections,
   resetGame,
   getFirstTurn,
-  getIsOpponentTurn,
-  getRound,
-  getPhaseIndex,
   getDisplayMode,
   saveDisplayMode,
   getSupplementVersion,
@@ -23,13 +22,11 @@ import {
   supplementVersions,
   findSupplementVersion,
 } from "../data/supplements/index.js";
-import { getAllSubPhases, PHASES } from "../phases.js";
+
 import { formatSlug } from "../helpers.js";
 import { navigate } from "../navigate.js";
 import { validateArmy } from "../army-validation.js";
 import { getApp, renderScreen } from "./_app.js";
-
-const allSubPhases = getAllSubPhases();
 
 let currentWarnings = [];
 
@@ -163,6 +160,16 @@ function renderSupplementVersionPicker(army) {
 
 function renderWhatsNew() {
   const majorMinor = version.split(".").slice(0, 2).join(".");
+  const heading = (title) =>
+    `<p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">${title}</p>`;
+  const notes = WHATS_NEW.map(
+    ({ title, text }, i) =>
+      `<div${i === 0 ? ' class="pt-3"' : ""}>${heading(title)}<p class="text-xs">${text}</p></div>`,
+  );
+  if (WHATS_NEW_FIXES.length)
+    notes.push(
+      `<div>${heading("Fixes")}<ul class="text-xs list-disc list-inside space-y-0.5">${WHATS_NEW_FIXES.map((f) => `<li>${f}</li>`).join("")}</ul></div>`,
+    );
   return `
     <details class="mb-4 group">
       <summary class="flex items-center justify-between cursor-pointer list-none py-2 px-3 rounded-lg border border-wh-border bg-wh-surface hover:border-wh-accent transition-colors">
@@ -171,47 +178,7 @@ function renderWhatsNew() {
         <span class="text-wh-muted text-xs hidden group-open:inline">Hide</span>
       </summary>
       <div class="mt-2 px-3 pb-3 space-y-2 text-sm text-wh-muted border border-wh-border border-t-0 rounded-b-lg bg-wh-surface">
-        <div class="pt-3">
-          <p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">Battle Builder Lists</p>
-          <p class="text-xs">Import lists from <span class="text-wh-text">Battle Builder</span> (oldworldrankings.com/builder) as <span class="font-mono text-wh-text">.bb.json</span>, as well as Old World Builder <span class="font-mono text-wh-text">.owb.json</span>. Composition costs and the Renegade rules version come across with the list. New Recruit files are no longer supported.</p>
-        </div>
-        <div>
-          <p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">Blast Template Tool</p>
-          <p class="text-xs">Tap &#9678; in the game header (or next to a template weapon) to see which models a 3" or 5" blast hits: set the target's files, ranks and base, drag the template to where it landed, and get automatic hits, 4+ rolls and expected hits. Template spells like Doombolt have the shortcut too.</p>
-        </div>
-        <div>
-          <p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">Works Offline</p>
-          <p class="text-xs">Once opened, the app loads with no signal, and you can add it to your home screen. Updates install themselves, but never in the middle of a game.</p>
-        </div>
-        <div>
-          <p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">One Combat Step</p>
-          <p class="text-xs">Choose &amp; Fight now covers Combat Result, Break Test and Follow Up &amp; Pursuit: one screen with your combat units, static combat bonuses and Break Test ranges. Each combat card shows its Leadership.</p>
-        </div>
-        <div>
-          <p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">Renegade Versions Per Army</p>
-          <p class="text-xs">A Renegade army has a rules version picker on its army card: the v1.5 PDF or the latest community draft, now including Chaos Dwarfs, Lizardmen, Vampire Counts and Daemons of Chaos. Draft rules only apply to that army.</p>
-        </div>
-        <div>
-          <p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">Disastrous Miscasts</p>
-          <p class="text-xs">Scenario Setup has a Game Options section: turn on Disastrous Miscasts to use that table instead of the Miscast table.</p>
-        </div>
-        <div>
-          <p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">Reminders</p>
-          <p class="text-xs">"Terror tests!" and "Dispel remains in play" now pop up in the phase colour, then fade away.</p>
-        </div>
-        <div>
-          <p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">Rules Data</p>
-          <p class="text-xs">Units, rules, weapons and magic items checked against tow.whfb.app, with hundreds of rules added. New: Great Stag, Doom Diver, Marks and Blessings of Chaos, Gargantuan Treemen.</p>
-        </div>
-        <div>
-          <p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">Fixes</p>
-          <ul class="text-xs list-disc list-inside space-y-0.5">
-            <li>Behemoths' Unit Strength is their starting Wounds (e.g. War Hydra 5).</li>
-            <li>Characters on chariots, howdahs and monsters get the right Toughness, Wounds and armour.</li>
-            <li>Magic missile weapons (e.g. Hunter's Scorn) appear as shooting attacks, and bound spells from items (e.g. Ring of Doom) show up.</li>
-            <li>Renegade units such as Repeater Crossbowmen have their stats.</li>
-          </ul>
-        </div>
+        ${notes.join("")}
       </div>
     </details>
   `;
@@ -447,11 +414,8 @@ function bindArmyActions() {
       const army = loadStoredArmy();
       const casters = getCasters(army);
       navigate(casters.length > 0 ? "/spell-selection" : "/unit-assignment");
-    } else if (getIsOpponentTurn()) {
-      navigate(`/opponent/${getRound()}/${PHASES[getPhaseIndex()].id}`);
     } else {
-      const { phase, subPhase } = allSubPhases[getPhaseIndex()];
-      navigate(`/game/${getRound()}/${phase.id}/${subPhase.id}`);
+      navigate(resumeGamePath());
     }
   });
 

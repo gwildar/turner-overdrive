@@ -4,8 +4,6 @@ import {
   getPhaseIndex,
   getRound,
   getFirstTurn,
-  saveFirstTurn,
-  resetGame,
   canGoBackToPreviousTurn,
   getStartTime,
   resetStartTime,
@@ -13,11 +11,13 @@ import {
   getDisplayMode,
   getScenarioOptions,
 } from "../state.js";
-import { renderGameHeader } from "./game-header.js";
+import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderChargeContext } from "../context/charge.js";
 import { renderCasterContext } from "../context/caster.js";
-import { renderMagicItemsContext } from "../context/items.js";
-import { renderVirtuesContext } from "../context/virtues.js";
+import {
+  renderMagicItemsContext,
+  renderVirtuesContext,
+} from "../context/items.js";
 import { renderSpecialRulesForPhase } from "../context/special-rules-context.js";
 import {
   renderCombatWeaponsContext,
@@ -152,15 +152,5 @@ function bindOpponentTurnActions(army) {
     }
   });
 
-  document.getElementById("manage-army-btn")?.addEventListener("click", () => {
-    navigate("/");
-  });
-
-  document.getElementById("new-game-btn")?.addEventListener("click", () => {
-    if (confirm("Start a new game? This will reset the round counter.")) {
-      resetGame();
-      saveFirstTurn(null);
-      navigate("/");
-    }
-  });
+  bindGameHeader();
 }

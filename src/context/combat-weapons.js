@@ -389,9 +389,10 @@ function collectCharWeaponRows(ch, apMod = 0) {
   return rows;
 }
 
-function renderSingleUseItems(r) {
-  if (r.singleUseItems.length === 0) return "";
-  return `<div class="mt-1">${r.singleUseItems.map((item) => `<div class="text-xs"><span class="text-wh-accent">\u{1F6E1} ${item.name}</span> <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
+/** One-use items (Charmed Shield…) listed on a card */
+function renderSingleUseItems(items = []) {
+  if (items.length === 0) return "";
+  return `<div class="mt-1">${items.map((item) => `<div class="text-xs"><span class="text-wh-accent">\u{1F6E1} ${item.name}</span> <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
 }
 
 function statRow(t, w, ld, as_, mr, ward, regen) {
@@ -447,75 +448,70 @@ function renderFooter(r) {
   ].join("");
 }
 
+/** A joined character's section on its unit's card */
+function renderJoinedCharacter(ch, apMod) {
+  return `
+    <div class="border-t-2 border-wh-text/40 mt-1.5 pt-1.5">
+      <div class="flex justify-between items-center">
+        <div class="text-[9px] uppercase tracking-wide text-wh-muted">${ch.name}</div>
+        <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
+      </div>
+      ${statRow(ch.t, ch.w, ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
+      ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
+      ${ch.impactHits ? `<div class="text-xs text-wh-phase-combat mt-0.5">💥 Impact ${ch.impactHits}</div>` : ""}
+      ${renderCombatRulesHtml(ch.combatRules)}
+      ${renderSingleUseItems(ch.singleUseItems)}
+      ${ch.itemNames?.length > 0 ? `<div class="text-xs text-wh-muted mt-0.5">${ch.itemNames.join(", ")}</div>` : ""}
+    </div>`;
+}
+
+/**
+ * One unit's combat card: name, points and Unit Strength; its defences
+ * and banners; its weapons and rules; then any joined characters, each
+ * with their own section (the unit's part is then labelled with its name).
+ */
+function renderCombatCard(r) {
+  const joined = r.assignedCharProfiles || [];
+  const defences = `
+    ${statRow(r.t, r.w, r.ld, r.as, r.mr, r.ward, r.regen)}
+    ${renderBanners(r)}`;
+  const weapons = `
+    ${renderUnitWeapons(r)}
+    ${renderCombatRulesHtml(r.combatRules)}`;
+  const body =
+    joined.length === 0
+      ? `${defences}
+         ${renderSingleUseItems(r.singleUseItems)}
+         <div class="mt-1">${weapons}${renderFooter(r)}</div>`
+      : `${renderSingleUseItems(r.singleUseItems)}
+         <div class="mt-1">
+           <div class="text-[9px] uppercase tracking-wide text-wh-muted mb-0.5">${displayUnitName(r.unitName, r.strength)}</div>
+           ${defences}
+           ${weapons}
+           ${joined.map((ch) => renderJoinedCharacter(ch, r.apMod)).join("")}
+           ${renderFooter(r)}
+         </div>`;
+  return `
+    <div class="p-2 rounded bg-wh-card">
+      <div class="flex justify-between items-start">
+        <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}</div>
+        <div class="text-right shrink-0 ml-2">
+          <div class="text-wh-muted text-[10px] font-mono">${r.points}pts</div>
+          <div class="text-wh-muted text-[10px] font-mono">US:${r.unitStrength}</div>
+        </div>
+      </div>
+      ${body}
+    </div>`;
+}
+
 /** @param {import("../types").Army} army */
 export function renderCombatWeaponsContext(army) {
   const rows = buildCombatEntries(army);
   if (rows.length === 0) return "";
-
   return panel(
     "combat",
     "Combat Units",
-    `
-      <div class="space-y-2">
-        ${rows
-          .map(
-            (r) => `
-          <div class="p-2 rounded bg-wh-card">
-            <div class="flex justify-between items-start">
-              <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}</div>
-              <div class="text-right shrink-0 ml-2">
-                <div class="text-wh-muted text-[10px] font-mono">${r.points}pts</div>
-                <div class="text-wh-muted text-[10px] font-mono">US:${r.unitStrength}</div>
-              </div>
-            </div>
-            ${
-              (r.assignedCharProfiles || []).length === 0
-                ? `
-                ${statRow(r.t, r.w, r.ld, r.as, r.mr, r.ward, r.regen)}
-                ${renderBanners(r)}
-                ${renderSingleUseItems(r)}
-                <div class="mt-1">
-                  ${renderUnitWeapons(r)}
-                  ${renderCombatRulesHtml(r.combatRules)}
-                  ${renderFooter(r)}
-                </div>
-              `
-                : `
-                ${renderSingleUseItems(r)}
-                <div class="mt-1">
-                  <div class="text-[9px] uppercase tracking-wide text-wh-muted mb-0.5">${displayUnitName(r.unitName, r.strength)}</div>
-                  ${statRow(r.t, r.w, r.ld, r.as, r.mr, r.ward, r.regen)}
-                  ${renderBanners(r)}
-                  ${renderUnitWeapons(r)}
-                  ${renderCombatRulesHtml(r.combatRules)}
-                  ${(r.assignedCharProfiles || [])
-                    .map(
-                      (ch) => `
-                    <div class="border-t-2 border-wh-text/40 mt-1.5 pt-1.5">
-                      <div class="flex justify-between items-center">
-                        <div class="text-[9px] uppercase tracking-wide text-wh-muted">${ch.name}</div>
-                        <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
-                      </div>
-                      ${statRow(ch.t, ch.w, ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
-                      ${renderWeaponTable(collectCharWeaponRows(ch, r.apMod))}
-                      ${ch.impactHits ? `<div class="text-xs text-wh-phase-combat mt-0.5">💥 Impact ${ch.impactHits}</div>` : ""}
-                      ${renderCombatRulesHtml(ch.combatRules)}
-                      ${ch.singleUseItems?.length > 0 ? `<div class="mt-1">${ch.singleUseItems.map((item) => `<div class="text-xs"><span class="text-wh-accent">\u{1F6E1} ${item.name}</span> <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>` : ""}
-                      ${ch.itemNames?.length > 0 ? `<div class="text-xs text-wh-muted mt-0.5">${ch.itemNames.join(", ")}</div>` : ""}
-                    </div>
-                  `,
-                    )
-                    .join("")}
-                  ${renderFooter(r)}
-                </div>
-              `
-            }
-          </div>
-        `,
-          )
-          .join("")}
-      </div>
-  `,
+    `<div class="space-y-2">${rows.map(renderCombatCard).join("")}</div>`,
   );
 }
 

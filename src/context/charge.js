@@ -3,10 +3,9 @@ import { joinedCharacters } from "../utils/characters.js";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import {
   randomMovement,
-  resolveMovement,
   normaliseRuleName,
   extractFlyMovement,
-  resolveBaseMv,
+  baseMovement,
 } from "../helpers.js";
 import { unitLabel } from "../utils/unit-name.js";
 
@@ -76,7 +75,6 @@ export function renderChargeContext(army) {
   if (unitsToRender.length === 0) return "";
 
   const rows = unitsToRender.map((u) => {
-    const rawMv = resolveMovement(u);
     const mountData = u.mount ?? null;
 
     const flyMv = extractFlyMovement(u);
@@ -97,7 +95,7 @@ export function renderChargeContext(army) {
     chargeMods.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
     const rangeBonus = chargeMods.reduce((sum, m) => sum + m.range, 0);
-    const baseMv = resolveBaseMv(mountData, rawMv);
+    const baseMv = baseMovement(u);
     const groundCharge = baseMv != null ? baseMv + 6 + rangeBonus : null;
     const flyCharge = hasFly ? flyMv + 6 + rangeBonus : null;
     const maxCharge = Math.max(groundCharge || 0, flyCharge || 0);

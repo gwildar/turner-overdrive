@@ -5,6 +5,7 @@ import {
   renderCombatLeadershipContext,
 } from "../context/combat-weapons.js";
 import { saveCharacterAssignments } from "../state.js";
+import { buildCombatEntries } from "../context/combat-data.js";
 import { getCasters } from "../army.js";
 import { fromOwb } from "../parsers/from-owb.js";
 import chaosJson from "./fixtures/chaos.own.json";
@@ -329,5 +330,29 @@ describe("combat screen deduplication — units with different magic items are n
     // Both must appear — if they were merged only one would be shown
     expect(html).toContain("Talisman of the Carrion Crow");
     expect(html).toContain("Crown of Everlasting Conquest");
+  });
+});
+
+describe("a joined character's item that poisons the whole unit", () => {
+  it("shows Poisoned Attacks on the unit's own weapons too", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const baron = army.units.find((u) => u.name === "Baron");
+    const knights = army.units.find((u) => u.name === "Knight of the Realm");
+    baron.magicItems = [
+      ...baron.magicItems,
+      {
+        name: "Amulet of the Serpent",
+        type: "talisman",
+        effect:
+          "The bearer and any unit they join gain the Poisoned Attacks special rule.",
+        phases: ["combat"],
+        grantsRules: ["poisoned attacks"],
+      },
+    ];
+    saveCharacterAssignments({ [baron.id]: knights.id });
+    const card = buildCombatEntries(army).find(
+      (e) => e.unitName === "Knight of the Realm",
+    );
+    expect(card.riderTags.sub).toContain("Poisoned Attacks");
   });
 });

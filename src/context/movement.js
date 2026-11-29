@@ -2,9 +2,8 @@ import { panel } from "./panel.js";
 import { joinedCharacters, isCharacter } from "../utils/characters.js";
 import {
   randomMovement,
-  resolveMovement,
   extractFlyMovement,
-  resolveBaseMv,
+  baseMovement,
 } from "../helpers.js";
 import { unitLabel } from "../utils/unit-name.js";
 
@@ -16,7 +15,6 @@ export function renderMovementStatsContext(army) {
   const rows = army.units
     .filter((u) => !(isCharacter(u) && isJoined(u.id)) && !randomMovement(u))
     .map((u) => {
-      const mountData = u.mount ?? null;
       const chars = joinedTo(u.id).map((c) => c.name);
 
       // Crewed units: use crew M stat; war machines (WM) cannot march, others can
@@ -32,8 +30,7 @@ export function renderMovementStatsContext(army) {
         return { u, baseMv, march: crewMarch, flyMv: null, chars };
       }
 
-      const mv = resolveMovement(u);
-      let baseMv = resolveBaseMv(mountData, mv);
+      let baseMv = baseMovement(u);
       let march = baseMv != null ? baseMv * 2 : null;
       const flyMv = extractFlyMovement(u);
 

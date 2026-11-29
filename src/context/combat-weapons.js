@@ -642,7 +642,8 @@ function renderSpells(spells = []) {
             ${s.range ? `<span class="text-wh-muted font-mono">${s.range}</span>` : ""}
             <span class="text-wh-accent font-mono">${s.cv}</span>
           </span>
-        </div>`,
+        </div>
+        ${s.effect ? `<p class="text-[11px] text-wh-muted leading-snug">${s.effect}</p>` : ""}`,
         )
         .join("")}
     </div>`;

@@ -217,8 +217,9 @@ const ITEMS = [
     points: 40,
     effect:
       'The bearer may cast The Summoning (Lore of Daemonology) as a Bound Spell with Power Level 2. Magic Missile, range 18", 2D6 S4, AP -1 hits.',
-    phases: ["strategy", "shooting"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: { spell: "The Summoning", powerLevel: 2 },
+    phases: ["passive"],
   },
   {
     name: "Extra Arm",

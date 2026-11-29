@@ -208,8 +208,9 @@ const ITEMS = [
     points: 35,
     effect:
       "The wearer can cast the Plague of Rust spell from the Lore of Elementalism as a Bound spell, with a Power Level of 1.",
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: { spell: "Plague of Rust", powerLevel: 1 },
+    phases: ["passive"],
   },
   {
     name: "Spirit Lantern",
@@ -226,8 +227,9 @@ const ITEMS = [
     points: 30,
     effect:
       "The wielder can cast the Unquiet Spirits spell from the Lore of Necromancy as a Bound Spell, with a Power Level of 1.",
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: { spell: "Unquiet Spirits", powerLevel: 1 },
+    phases: ["passive"],
   },
   {
     name: "Golden Lion",

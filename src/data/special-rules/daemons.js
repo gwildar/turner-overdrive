@@ -73,6 +73,8 @@ const RULES = [
   },
   {
     id: "scintillating sorcery",
+    grantsSpell: true,
+    magic: true,
     displayName: "Scintillating Sorcery",
     description:
       "Knows one spell of its Daemonic Alignment (chosen before deployment), cast as a Bound spell with Power Level equal to the unit's current Rank Bonus.",

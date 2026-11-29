@@ -271,8 +271,9 @@ const ITEMS = [
     points: 30,
     effect:
       'Single use. May cast Forest Walker (Lore of Athel Loren) as a Bound Spell with Power Level 3. Allows a character in woodland to relocate to a different woodland at least 6" from enemy.',
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: { spell: "Forest Walker", powerLevel: 3, note: "Single use." },
+    phases: ["passive"],
   },
   {
     name: "Glamour Weave Kindred",
@@ -433,8 +434,9 @@ const ITEMS = [
     points: 25,
     effect:
       "The bearer can cast Swirling Mists (Lore of the Wilds) as a Bound Spell with Power Level 2. Enemy shooting attacks against the unit must re-roll natural 6s To Hit.",
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: { spell: "Swirling Mists", powerLevel: 2 },
+    phases: ["passive"],
   },
   {
     name: "Banner of the Hunter King",

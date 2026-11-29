@@ -243,8 +243,9 @@ const ITEMS = [
     points: 20,
     effect:
       "Single use. May cast Oaken Shield (Lore of Battle Magic) as a Bound Spell with Power Level 3. Grants 5+ Ward save until next Start of Turn.",
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: { spell: "Oaken Shield", powerLevel: 3, note: "Single use." },
+    phases: ["passive"],
     ward: "5+",
   },
   {

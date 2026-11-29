@@ -91,8 +91,15 @@ export interface RulePhase {
 }
 
 export interface SpecialRule {
-  /** About spells, dispelling or miscasts: the opponent's turn shows it in Magic */
-  magic?: boolean;
+  /**
+   * About spells, dispelling or miscasts: shown in the Magic panel. true: a
+   * caster's own rule (under that unit); "aura": affects Wizards around it.
+   */
+  magic?: boolean | "aura";
+  /** Grants a spell to choose or roll for (shown as text in the Magic panel) */
+  grantsSpell?: boolean;
+  /** Bound spells the rule lets the unit cast */
+  boundSpells?: BoundSpell[];
   /** Lowercase lookup key, matched against rule names in the army file. */
   id: string;
   displayName: string;
@@ -153,16 +160,7 @@ export interface MagicItem {
    * A spell the bearer can cast as a Bound spell: a lore spell by name, or
    * the item's own (name, type, Casting Value, range)
    */
-  boundSpell?: {
-    spell?: string;
-    name?: string;
-    type?: SpellType;
-    cv?: string;
-    range?: string;
-    /** The item's own spell: what it does, in short */
-    effect?: string;
-    powerLevel: number;
-  };
+  boundSpell?: BoundSpell;
   extremely?: boolean;
   singleUse?: boolean;
   maxPerModel?: number;
@@ -590,6 +588,8 @@ export interface JoinedCharacterProfile {
   singleUseItems: ResolvedMagicItem[];
   /** Assailment spells this character can cast */
   spells?: CombatSpell[];
+  /** Its casting rules and arcane items, listed with its spells */
+  castingExtras?: { name: string; text: string }[];
 }
 
 /** One unit's card on the Combat Units panel (buildCombatEntries). */
@@ -620,6 +620,8 @@ export interface CombatCard {
   formation?: Formation | null;
   /** Assailment spells the unit (or a lone character) can cast */
   spells?: CombatSpell[];
+  /** Its casting rules and arcane items, listed with its spells */
+  castingExtras?: { name: string; text: string }[];
   as: string | null;
   mr: string | null;
   ward: string | null;
@@ -683,7 +685,23 @@ export interface LeadershipData {
   bsbRange: number;
 }
 
-/** A spell on a combat card (src/context/combat-spells.js). */
+/**
+ * A spell cast as a Bound spell (an item's or a rule's): a lore spell by
+ * name, or its own name, type, Casting Value, range and effect
+ */
+export interface BoundSpell {
+  spell?: string;
+  name?: string;
+  type?: SpellType;
+  cv?: string;
+  range?: string;
+  effect?: string;
+  /** Anything else to know (single use, a cost) */
+  note?: string;
+  powerLevel?: number;
+}
+
+/** A spell a model can cast (src/context/combat-spells.js). */
 export interface CombatSpell {
   name: string;
   type: SpellType;
@@ -692,8 +710,12 @@ export interface CombatSpell {
   template: 3 | 5 | null;
   /** What it does, in short */
   effect: string | null;
-  /** A bound spell: its Power Level and the item it comes from */
-  bound: { powerLevel: number; item: string } | null;
+  /** A bound spell: its Power Level and the item or rule it comes from */
+  bound: {
+    powerLevel: number | null;
+    item: string;
+    note: string | null;
+  } | null;
 }
 
 /** A unit's formation and Rank Bonus (src/context/formation.js). */

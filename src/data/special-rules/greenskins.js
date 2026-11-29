@@ -34,6 +34,7 @@ const RULES = [
   },
   {
     id: "mob rule",
+    magic: true,
     displayName: "Mob Rule",
     description:
       "While joined to a unit of Orcs or Black Orcs with US 10+, +1 to Casting rolls.",
@@ -203,6 +204,7 @@ const RULES = [
   },
   {
     id: "syphoned strength",
+    magic: true,
     displayName: "Syphoned Strength",
     description:
       'Within 3" of a friendly, non-fleeing Troll Mob of US 6+, +1 to Casting rolls.',

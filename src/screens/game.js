@@ -12,7 +12,7 @@ import {
 } from "../state.js";
 import { PHASE_TEXT, hasRule } from "../helpers.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
-import { renderCasterContext } from "../context/caster.js";
+import { renderMagicPanel } from "../context/magic.js";
 import { renderShootingContext } from "../context/shooting.js";
 import {
   renderCombatWeaponsContext,
@@ -148,8 +148,12 @@ export function renderGameScreen(army) {
 }
 
 const PHASE_CASTER_RENDERERS = {
-  shoot: [(a) => renderCasterContext(a, ["magic-missile", "magical-vortex"])],
-  "remaining-moves": [(a) => renderCasterContext(a, ["conveyance"])],
+  shoot: [
+    (a) => renderMagicPanel(a, "shoot", ["magic-missile", "magical-vortex"]),
+  ],
+  "remaining-moves": [
+    (a) => renderMagicPanel(a, "remaining-moves", ["conveyance"]),
+  ],
 };
 
 const PHASE_RENDERERS = {
@@ -185,7 +189,7 @@ function renderPhaseContext(army, phase, subPhase) {
     html += renderSpecialFeaturesTable();
 
   if (subPhase.showCasters)
-    html += renderCasterContext(army, ["enchantment", "hex"]);
+    html += renderMagicPanel(army, subPhase.id, ["enchantment", "hex"]);
   for (const renderer of PHASE_CASTER_RENDERERS[subPhase.id] || []) {
     html += renderer(army);
   }

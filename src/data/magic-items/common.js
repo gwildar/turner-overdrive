@@ -483,7 +483,9 @@ const ITEMS = [
     points: 35,
     effect:
       'The wielder can cast the Fireball spell from the Lore of Battle Magic as a Bound spell, with a Power Level of 1. Fireball, Casting Value: 8+, Range 24"',
-    phases: ["shooting"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: { spell: "Fireball", powerLevel: 1 },
+    phases: ["passive"],
     yourTurnOnly: true,
   },
   {
@@ -511,8 +513,18 @@ const ITEMS = [
     points: 20,
     effect:
       "Single use. The bearer may cast a Bound spell (Power Level 1): Hex, Casting Value 8+, Range: Self. Until your next Start of Turn sub-phase, enemy Wizards within 15\" when attempting to cast must increase that spell's casting value by 2.",
-    phases: ["strategy"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: {
+      name: "Becalming Orb",
+      type: "hex",
+      cv: "8+",
+      range: "Self",
+      powerLevel: 1,
+      effect:
+        "Until your next Start of Turn: enemy Wizards within 15\" add +2 to their spells' casting values.",
+      note: "Single use.",
+    },
+    phases: ["passive"],
   },
   {
     name: "Potion of Toughness",

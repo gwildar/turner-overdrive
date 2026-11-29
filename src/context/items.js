@@ -1,4 +1,5 @@
 import { panel } from "./panel.js";
+import { MAGIC_STEPS } from "./special-rules-context.js";
 import { subPhaseIdsFor } from "../phases.js";
 import { TEMPLATE_SPELL_NAMES, spellTemplateSize } from "../data/spells.js";
 import { blastTemplateButton } from "../tools/launchers.js";
@@ -39,6 +40,17 @@ function itemsInPlay(army, phaseId, subPhaseId, include) {
         continue;
       if (subPhaseId && item.opponentOnly) continue;
       if (!subPhaseId && item.yourTurnOnly) continue;
+      // your casting steps list a caster's arcane items with its spells
+      if (
+        subPhaseId &&
+        item.type === "arcane-item" &&
+        [.../** @type {string[]} */ (MAGIC_STEPS), "choose-fight"].some((id) =>
+          subPhaseIdsFor(/** @type {any} */ (subPhaseId)).includes(
+            /** @type {any} */ (id),
+          ),
+        )
+      )
+        continue;
       // e.g. a charge item that also fights: not in the opponent's Movement
       if (!subPhaseId && item.yourTurnPhases?.includes(phaseId)) continue;
       if (!grouped.has(item.name)) grouped.set(item.name, { item, units: [] });

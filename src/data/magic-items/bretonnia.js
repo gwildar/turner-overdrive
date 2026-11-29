@@ -130,8 +130,9 @@ const ITEMS = [
     points: 15,
     effect:
       "Single use. The bearer may cast Fireball from Battle Magic as a bound spell with Power Level 3. Bretonnian Exiles only.",
-    phases: ["strategy", "shooting"],
-    subPhases: ["conjuration"],
+    // cast from the Magic panel, under its bearer
+    boundSpell: { spell: "Fireball", powerLevel: 3, note: "Single use." },
+    phases: ["passive"],
   },
   {
     name: "The Staff of the Elements",

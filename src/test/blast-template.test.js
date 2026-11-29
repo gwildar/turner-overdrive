@@ -137,7 +137,8 @@ describe("template shortcuts for spells and bound spells", async () => {
   const { spellTemplateSize, TEMPLATE_SPELL_NAMES } =
     await import("../data/spells.js");
   const { renderMagicItemsContext } = await import("../context/items.js");
-  const { renderCasterContext } = await import("../context/caster.js");
+  const { renderMagicPanel } = await import("../context/magic.js");
+  const { resolveMagicItems } = await import("../parsers/resolve.js");
   const { saveSpellSelections } = await import("../state.js");
 
   it("knows which spells place a template, and which size", () => {
@@ -180,10 +181,30 @@ describe("template shortcuts for spells and bound spells", async () => {
       wizardLevel: 2,
     };
     saveSpellSelections({ sorc: { "dark-magic:S:Doombolt": true } });
-    const html = renderCasterContext(/** @type {any} */ ({ units: [caster] }), [
-      "magic-missile",
-    ]);
+    const html = renderMagicPanel(
+      /** @type {any} */ ({ units: [caster] }),
+      "shoot",
+      ["magic-missile"],
+    );
     expect(html).toContain("Doombolt");
+    expect(html).toContain('data-blast-template="3"');
+  });
+
+  it("the Ring of Doom's bound Doombolt is in the Magic panel, under its bearer", () => {
+    const shade = {
+      id: "s",
+      name: "Shade",
+      specialRules: [],
+      magicItems: resolveMagicItems(["Ring of Doom"]),
+    };
+    const html = renderMagicPanel(
+      /** @type {any} */ ({ units: [shade] }),
+      "shoot",
+      ["magic-missile"],
+    );
+    expect(html).toContain("Shade");
+    expect(html).toContain("Doombolt");
+    expect(html).toContain("PL2");
     expect(html).toContain('data-blast-template="3"');
   });
 });

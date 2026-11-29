@@ -4,7 +4,7 @@ import { hasRule } from "../helpers.js";
 import { COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { findMount, isBigMount, mountedTW } from "../parsers/resolve.js";
 import { formationOf } from "./formation.js";
-import { combatSpellsOf } from "./combat-spells.js";
+import { combatSpellsOf, castingExtrasOf } from "./combat-spells.js";
 
 export const HAND_WEAPON = { name: "Hand Weapon", s: "S", ap: "—", rules: [] };
 
@@ -997,6 +997,7 @@ function joinedCharacterProfile(char, grantedRules) {
     itemNames,
     singleUseItems,
     spells: combatSpellsOf(char),
+    castingExtras: castingExtrasOf(char, "choose-fight"),
   };
 }
 
@@ -1043,6 +1044,7 @@ function cardBasics(unit, joined) {
       bannerLabels: { ...items.bannerLabels, ...joinedBanners.labels },
       combatRules: extractCombatRules(unit),
       spells: combatSpellsOf(unit),
+      castingExtras: castingExtrasOf(unit, "choose-fight"),
       apMod,
       conditionalStrengthMods,
       assignedCharProfiles: joined.map((c) =>

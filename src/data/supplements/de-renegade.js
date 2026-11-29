@@ -716,6 +716,7 @@ const SUPPLEMENT = {
     },
     {
       id: "hekarti's blessing",
+      magic: true,
       displayName: "Hekarti's Blessing",
       description:
         "Once per turn, a model with this special rule may re-roll a single failed Casting roll.",

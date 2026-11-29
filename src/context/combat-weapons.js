@@ -1,6 +1,6 @@
 import { panel } from "./panel.js";
-import { blastTemplateButton } from "../tools/launchers.js";
 import { renderMiscastTable } from "./miscast.js";
+import { renderSpellLines } from "./combat-spells.js";
 import { displayUnitName, unitLabel } from "../utils/unit-name.js";
 import {
   HAND_WEAPON,
@@ -625,27 +625,11 @@ function renderFooter(r) {
  * chosen spells, and bound spells with their Power Level and item
  * @param {import("../types").CombatSpell[]} [spells]
  */
-function renderSpells(spells = []) {
+function renderSpells(spells = [], extras = []) {
   if (spells.length === 0) return "";
   return `
     <div class="mt-1 pt-1 border-t border-wh-border/60 space-y-0.5" data-combat-spells>
-      ${spells
-        .map(
-          (s) => `
-        <div class="flex justify-between items-center gap-2 text-xs">
-          <span class="flex items-center gap-1.5 min-w-0">
-            <span class="spell-type-${s.type}"><span aria-hidden="true">\u{1FA84}</span> ${s.name}</span>
-            ${s.template ? blastTemplateButton({ size: s.template }) : ""}
-            ${s.bound ? `<span class="text-wh-muted text-[10px]">Bound \u00B7 PL${s.bound.powerLevel} \u00B7 ${s.bound.item}</span>` : ""}
-          </span>
-          <span class="flex gap-2 shrink-0">
-            ${s.range ? `<span class="text-wh-muted font-mono">${s.range}</span>` : ""}
-            <span class="text-wh-accent font-mono">${s.cv}</span>
-          </span>
-        </div>
-        ${s.effect ? `<p class="text-[11px] text-wh-muted leading-snug">${s.effect}</p>` : ""}`,
-        )
-        .join("")}
+      ${renderSpellLines(spells, extras)}
     </div>`;
 }
 
@@ -666,7 +650,7 @@ function renderJoinedCharacter(ch, apMod) {
       ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
       ${ch.impactHits ? `<div class="text-xs text-wh-phase-combat mt-0.5">💥 Impact ${ch.impactHits}</div>` : ""}
       ${renderCombatRulesHtml(ch.combatRules)}
-      ${renderSpells(ch.spells)}
+      ${renderSpells(ch.spells, ch.castingExtras)}
       ${renderSingleUseItems(ch.singleUseItems)}
       ${ch.itemNames?.length > 0 ? `<div class="text-xs text-wh-muted mt-0.5">${ch.itemNames.join(", ")}</div>` : ""}
     </div>`;
@@ -688,7 +672,7 @@ function renderCombatCard(r) {
   const weapons = `
     ${renderUnitWeapons(r)}
     ${renderCombatRulesHtml(r.combatRules)}
-    ${renderSpells(r.spells)}`;
+    ${renderSpells(r.spells, r.castingExtras)}`;
   const body =
     joined.length === 0
       ? `${defences}

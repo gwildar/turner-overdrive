@@ -68,17 +68,20 @@ describe("magic missile weapons show as shooting attacks", () => {
 });
 
 describe("Ring of Doom", () => {
-  it("shows in your Shooting phase magic items as a Doombolt bound spell", async () => {
-    const { renderMagicItemsContext } = await import("../context/items.js");
+  it("shows in your Shooting phase Magic panel as a Doombolt bound spell", async () => {
+    const { renderMagicPanel } = await import("../context/magic.js");
     const army = {
       units: [
         {
           name: "Dark Elf Shades",
+          specialRules: [],
           magicItems: resolveMagicItems(["Ring of Doom"]),
         },
       ],
     };
-    const html = renderMagicItemsContext(army, "shooting", "shoot");
+    const html = renderMagicPanel(/** @type {any} */ (army), "shoot", [
+      "magic-missile",
+    ]);
     expect(html).toContain("Ring of Doom");
     expect(html).toContain("Doombolt");
   });

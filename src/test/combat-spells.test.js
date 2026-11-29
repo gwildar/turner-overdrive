@@ -26,7 +26,7 @@ describe("assailment spells on the combat cards", () => {
         range: "Combat",
         template: null,
         effect: "1 enemy unit in combat with the caster: 2D3 S4 AP-2 hits.",
-        bound: { powerLevel: 1, item: "Ring of Fury" },
+        bound: { powerLevel: 1, item: "Ring of Fury", note: null },
       },
     ]);
   });

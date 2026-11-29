@@ -17,8 +17,8 @@ export default defineConfig({
         short_name: "Turner Overdrive",
         description:
           "Phase-by-phase rules companion for Warhammer: The Old World.",
-        theme_color: "#1a1a2e",
-        background_color: "#1a1a2e",
+        theme_color: "#131110",
+        background_color: "#131110",
         display: "standalone",
         start_url: "/",
         icons: [
@@ -33,7 +33,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
         // The Battle Builder catalog is only needed to import a .bb.json
         // list: cached the first time it's used, not downloaded up front
         globIgnores: ["**/battle-builder-catalog-*.js"],

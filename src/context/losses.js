@@ -65,7 +65,7 @@ export function renderCasualtyControls(
   const line = vpLine(c);
   /** a "lost" stepper for one counter */
   const stepper = (label, key, lost, max) => `
-      <span class="inline-flex items-center gap-1">${label}
+      <span class="inline-flex items-center gap-1 h-6">${label}
       <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="-1" data-max="${max}" aria-label="One fewer lost${label === "Crew" ? " (crew)" : ""}">\u2212</button>
       <span class="font-mono text-wh-text w-5 text-center">${lost}</span>
       <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="1" data-max="${max}" aria-label="One more lost${label === "Crew" ? " (crew)" : ""}">+</button></span>`;
@@ -74,7 +74,7 @@ export function renderCasualtyControls(
   // only the crew can be hit in combat, only the machine when shot at:
   // the other is shown, not edited
   const fixed = (label, left, max) =>
-    `<span class="inline-flex items-center gap-1">${label} <span class="font-mono text-wh-text">${left}/${max}</span></span>`;
+    `<span class="inline-flex items-center gap-1 h-6">${label} <span class="font-mono text-wh-text">${left}/${max}</span></span>`;
   const steppers = c.crew
     ? (context === "combat"
         ? fixed("Machine", c.max - c.lost, c.max)

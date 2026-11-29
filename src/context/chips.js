@@ -15,6 +15,7 @@ import { yourRulesAt, inMagicPanel } from "./special-rules-context.js";
 import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
+import { isMachineWeaponRule } from "../helpers.js";
 import { findMagicItem } from "../data/magic-items.js";
 
 /** Rules whose text shows under the chips too: easy to forget, costly */
@@ -59,6 +60,12 @@ export function stepInfo(army, stepId, phaseId) {
   for (const { unit, rule, phase } of yourRulesAt(army, stepId)) {
     // casting rules live with the spells (Magic panel, combat cards)
     if (inMagicPanel(rule, stepId)) continue;
+    // in combat, not the war machine's own weapon rules (its crew fight)
+    if (
+      stepId === "choose-fight" &&
+      isMachineWeaponRule(unit, rule.displayName)
+    )
+      continue;
     add(unit, {
       key: `rule:${rule.id}:${stepId}:${phase.description ?? ""}`.slice(0, 200),
       name: rule.displayName,

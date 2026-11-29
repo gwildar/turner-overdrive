@@ -150,3 +150,22 @@ export function formatDuration(ms) {
   const seconds = totalSeconds % 60;
   return `${minutes}:${seconds.toString().padStart(2, "0")}`;
 }
+
+/**
+ * Whether a rule comes from a war machine's own shooting weapon (the
+ * cannon's Multiple Wounds): it doesn't apply when its crew fight in
+ * combat
+ * @param {import("./types").Unit} unit
+ * @param {string} ruleName
+ */
+export function isMachineWeaponRule(unit, ruleName) {
+  if (!unit.stats?.[0]?.troopType?.includes("WM")) return false;
+  const base = (n) =>
+    String(n)
+      .replace(/\s*\(.*\)$/, "")
+      .toLowerCase();
+  const target = base(ruleName);
+  return (unit.shootingWeapons ?? []).some((w) =>
+    (w.rules ?? []).some((r) => base(r) === target),
+  );
+}

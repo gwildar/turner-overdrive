@@ -1,6 +1,6 @@
 import { mergeDuplicates } from "../utils/merge-duplicates.js";
 import { isCharacter, joinedCharacters } from "../utils/characters.js";
-import { hasRule } from "../helpers.js";
+import { hasRule, isMachineWeaponRule } from "../helpers.js";
 import { COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { findMount, isBigMount, mountedTW } from "../parsers/resolve.js";
 import { formationOf } from "./formation.js";
@@ -498,6 +498,8 @@ function extractCombatRules(unit) {
   const hasDetachments = (unit.detachments?.length ?? 0) > 0;
   const results = [];
   for (const rule of unit.specialRules || []) {
+    // a war machine's crew fight with their own weapons, not the cannon's
+    if (isMachineWeaponRule(unit, rule.displayName || "")) continue;
     const lower = (rule.displayName || "")
       .toLowerCase()
       .replace(/\s*\([^)]*\)/g, "")

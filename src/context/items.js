@@ -137,3 +137,37 @@ export function renderVirtuesContext(army, phaseId, subPhaseId) {
     </div>`,
   );
 }
+
+/**
+ * Bretonnian Pledges of Honour sworn in this army, for the Scoring step:
+ * most win or lose Victory Points at the end of the battle.
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
+export function renderPledgesContext(army) {
+  /** @type {Map<string, { item: import("../types").ResolvedMagicItem, units: string[] }>} */
+  const sworn = new Map();
+  for (const unit of army.units)
+    for (const item of unit.magicItems || []) {
+      if (item?.type !== "pledge") continue;
+      if (!sworn.has(item.name)) sworn.set(item.name, { item, units: [] });
+      sworn.get(item.name).units.push(unit.name);
+    }
+  if (sworn.size === 0) return "";
+  return panel(
+    "rules",
+    "Pledges of Honour",
+    `<div class="space-y-2">
+      ${[...sworn.values()]
+        .map(
+          ({ item, units }) => `
+        <div class="p-2 rounded bg-wh-card text-sm">
+          <span class="text-wh-accent font-semibold">${item.name}</span>
+          <p class="text-wh-muted text-xs mt-1">${item.effect}</p>
+          <p class="text-wh-text text-xs mt-1">${units.join(", ")}</p>
+        </div>`,
+        )
+        .join("")}
+    </div>`,
+  );
+}

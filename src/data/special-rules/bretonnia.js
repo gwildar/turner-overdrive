@@ -216,6 +216,47 @@ const RULES = [
       "If he kills an enemy monstrous infantry, monstrous cavalry, monstrous creature or behemoth in combat, he gains Terror for the rest of the game.",
     phases: ["choose-fight"],
   },
+
+  // ─── Questing Host (Army of Infamy) ─────────────────────────────────
+  {
+    id: "acts of gallantry",
+    displayName: "Acts of Gallantry",
+    description:
+      'Questing Host: whilst a Grail Reliquae is within 12" of a model that has the Questing Vow and is not fleeing, its unit gains the Immune to Psychology and Unbreakable special rules.',
+    phases: ["declare-charges", "choose-fight"],
+  },
+  {
+    id: "campaign yeomen",
+    displayName: "Campaign Yeomen",
+    aliases: ["'campaign yeomen'"],
+    passive: true,
+    description:
+      "Questing Host (0-1 unit of Men-at-Arms): Weapon Skill 3 and the Veteran special rule.",
+    phases: [],
+  },
+  {
+    id: "holy weapons",
+    displayName: "Holy Weapons",
+    description:
+      "Questing Host: non-magical great weapons wielded by models with the Questing Vow have Armour Bane (2) instead of Armour Bane (1), and the Magical Attacks special rule.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "questing heroes",
+    displayName: "Questing Heroes",
+    passive: true,
+    description:
+      "Questing Host: characters with a Chivalrous Vow may swear a Noble Pledge of Honour, and units with a Chivalrous Vow a Knightly Pledge of Honour. A unit that has lost the Blessing of the Lady regains it as soon as it completes its Pledge of Honour.",
+    phases: [],
+  },
+  {
+    id: "warriors of faith",
+    displayName: "Warriors of Faith",
+    ward: "5+",
+    description:
+      "Questing Host: whilst they have the Blessing of the Lady, models with the Questing Vow have a 5+ Ward save against any wounds suffered, whatever the Strength of the attack.",
+    phases: ["shoot", "choose-fight"],
+  },
 ];
 
 export default RULES;

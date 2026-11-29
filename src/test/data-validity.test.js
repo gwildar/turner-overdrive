@@ -25,6 +25,7 @@ const ITEM_TYPES = [
   "banner",
   "standard",
   "virtue",
+  "pledge",
 ];
 
 describe("magic item data", () => {

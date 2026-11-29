@@ -14,6 +14,9 @@ import {
   getScenarioOptions,
 } from "../state.js";
 
+/** Strategic Locations: VP for each location held at the end of a turn */
+const STRATEGIC_LOCATION_VP = 30;
+
 const STEP_BTN =
   "w-7 h-6 rounded bg-wh-surface border border-wh-border text-wh-text leading-none hover:border-wh-accent";
 
@@ -74,7 +77,8 @@ export function renderCasualtyControls(unitId, c, { character = false } = {}) {
 /**
  * Strategic locations (or objectives) held: yours this turn, and each
  * side's total, from the per-turn table on the Scoring step
- * @returns {{ label: string, now: number, total: number, opponentTotal: number } | null}
+ * Strategic Locations: 30 VP per location held at the end of each turn.
+ * @returns {{ label: string, now: number, total: number, opponentTotal: number, vpEach: number | null } | null}
  */
 function locationsHeld() {
   const opts = getScenarioOptions();
@@ -102,6 +106,7 @@ function locationsHeld() {
     now,
     total,
     opponentTotal,
+    vpEach: sl.enabled ? STRATEGIC_LOCATION_VP : null,
   };
 }
 
@@ -135,8 +140,8 @@ export function renderArmyStatus(army, { final = false } = {}) {
           ? `<div class="p-2 rounded bg-wh-card mt-2 text-sm" data-locations>
         <div class="text-[10px] uppercase tracking-wide text-wh-muted mb-1">${held.label} held</div>
         <div class="grid grid-cols-2 gap-2 font-mono">
-          <span><span class="text-wh-muted text-xs">You</span> <span class="text-wh-text">${held.total}</span>${final ? "" : ` <span class="text-wh-muted text-xs">(${held.now} now)</span>`}</span>
-          <span><span class="text-wh-muted text-xs">Opponent</span> <span class="text-wh-text">${held.opponentTotal}</span></span>
+          <span><span class="text-wh-muted text-xs">You</span> <span class="text-wh-text">${held.total}</span>${held.vpEach ? ` <span class="text-wh-accent text-xs">${held.total * held.vpEach} VP</span>` : ""}${final ? "" : ` <span class="text-wh-muted text-xs">(${held.now} now)</span>`}</span>
+          <span><span class="text-wh-muted text-xs">Opponent</span> <span class="text-wh-text">${held.opponentTotal}</span>${held.vpEach ? ` <span class="text-wh-accent text-xs">${held.opponentTotal * held.vpEach} VP</span>` : ""}</span>
         </div>
       </div>`
           : ""

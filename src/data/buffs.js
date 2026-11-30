@@ -13,7 +13,8 @@
  *         passed
  *
  * @typedef {{ target: "self" | "other" | "area", until: "turn" | "next-start",
- *   effect?: string, choices?: [string, string][], test?: "failed" }} Buff
+ *   effect?: string, choices?: [string, string][],
+ *   test?: "failed" | "used" }} Buff
  */
 
 /** @type {Record<string, Buff>} rule id → buff */
@@ -103,6 +104,26 @@ export const COMMAND_BUFFS = {
       ],
     ],
   },
+  // the Renegade version is a Leadership test here; the core one is a
+  // bound spell, recorded from the Magic panel like other enchantments
+  "blessings of khaine-renegade": {
+    target: "self",
+    until: "next-start",
+    choices: [
+      [
+        "Fury of Khaine",
+        "Extra Attacks (1); also one friendly Death Hag, Khainite Assassin, Witch Elf or Har Ganeth unit in Command range",
+      ],
+      [
+        "Strength of Khaine",
+        "Cleaving Blow; also one friendly Death Hag, Khainite Assassin, Witch Elf or Har Ganeth unit in Command range",
+      ],
+      [
+        "Bloodshield of Khaine",
+        "5+ Ward save; also one friendly Death Hag, Khainite Assassin, Witch Elf or Har Ganeth unit in Command range",
+      ],
+    ],
+  },
   "primeval roar": {
     target: "area",
     until: "turn",
@@ -185,6 +206,34 @@ export const START_OF_TURN_ROLLS = {
     ],
   },
 };
+
+/**
+ * Items used on the Command step whose effect lasts until your next Start
+ * of Turn (from their text): the bearer's rows on the Command step
+ * @param {import("../types").Unit} unit
+ * @returns {[string, Buff][]}
+ */
+export function itemBuffs(unit) {
+  return (unit.magicItems || [])
+    .filter(
+      (i) =>
+        i?.effect &&
+        /command sub-phase/i.test(i.effect) &&
+        /until (your|the) next start of turn/i.test(i.effect),
+    )
+    .map((i) => [
+      i.name,
+      {
+        target: "self",
+        until: "next-start",
+        test: "used",
+        effect: i.effect
+          .replace(/^\s*single use\.\s*/i, "")
+          .replace(/^[^.]*?\bduring the command sub-phase,?\s*/i, "")
+          .replace(/^\w/, (c) => c.toUpperCase()),
+      },
+    ]);
+}
 
 /**
  * How long a spell's effect lasts, from its text ("Until your next Start

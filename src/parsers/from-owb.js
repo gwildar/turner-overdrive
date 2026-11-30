@@ -1,11 +1,11 @@
-import { formatSlug } from "../helpers.js";
-import { hasRule } from "../helpers.js";
 /**
  * Converter from OWB (.owb.json) export format to canonical army schema.
  * This is a refactored version of the logic from army.js, adapted to return
  * the enriched canonical schema instead of the intermediate parsed format.
  */
 
+import { formatSlug, hasRule, normaliseRuleName } from "../helpers.js";
+import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { LORE_NAME_TO_KEY } from "../data/spells.js";
 import {
   resolveWeapons,
@@ -40,6 +40,24 @@ const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => i.name.toLowerCase()));
 function collectActive(arr) {
   if (!Array.isArray(arr)) return [];
   return arr.filter((item) => item.active).map((item) => item.name_en);
+}
+
+/**
+ * Some lists put a unit's kit among its special rules ("Shields",
+ * "Shortbows", "Asrai longbow"): a name that isn't a known rule but is a
+ * known weapon or armour isn't a rule
+ * @param {string} name
+ */
+function isEquipmentName(name) {
+  const key = normaliseRuleName(name ?? "").toLowerCase();
+  if (!key) return false;
+  if (
+    /^(shields?|light armour|heavy armour|full plate armour|barding)$/.test(key)
+  )
+    return true;
+  return Boolean(
+    getWeapon(RANGED_WEAPONS, key) || getWeapon(COMBAT_WEAPONS, key),
+  );
 }
 
 function formatFaction(armySlug) {
@@ -223,7 +241,9 @@ function parseCanonicalUnit(
     if (!shootingWeapons.some((sw) => sw.name === w.name))
       shootingWeapons.push(w);
   }
-  let specialRules = resolveSpecialRules(specialRulesText, ruleset);
+  let specialRules = resolveSpecialRules(specialRulesText, ruleset).filter(
+    (r) => r.id || !isEquipmentName(r.displayName),
+  );
 
   // Inject rules from supplement unit definition that aren't in the OWB text.
   // Renegade supplement variants (e.g. war-hydra-renegade) may add draft rules

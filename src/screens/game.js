@@ -69,7 +69,7 @@ import {
   renderCommandAbilities,
   renderStartOfTurnRolls,
 } from "../context/effects.js";
-import { COMMAND_BUFFS } from "../data/buffs.js";
+import { COMMAND_BUFFS, itemBuffs } from "../data/buffs.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -321,8 +321,10 @@ function hasReserveMove(army) {
 function hasCommandContent(army) {
   if (hasSpecialRulesForSubPhase(army, "command")) return true;
   if (
-    army.units.some((u) =>
-      Object.keys(COMMAND_BUFFS).some((id) => hasRule(u, id)),
+    army.units.some(
+      (u) =>
+        Object.keys(COMMAND_BUFFS).some((id) => hasRule(u, id)) ||
+        itemBuffs(u).length > 0,
     )
   )
     return true;

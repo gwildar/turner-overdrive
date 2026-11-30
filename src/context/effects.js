@@ -15,7 +15,11 @@ import {
   getIsOpponentTurn,
   getFirstTurn,
 } from "../state.js";
-import { COMMAND_BUFFS, START_OF_TURN_ROLLS } from "../data/buffs.js";
+import {
+  COMMAND_BUFFS,
+  START_OF_TURN_ROLLS,
+  itemBuffs,
+} from "../data/buffs.js";
 import { hasRule } from "../helpers.js";
 import { panel } from "./panel.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
@@ -127,7 +131,8 @@ export function renderCommandAbilities(army) {
     army,
     COMMAND_BUFFS,
     "Command Abilities",
-    "Record a passed test: the effect shows on the unit until it ends.",
+    "Record a passed test or an item used: the effect shows on the unit until it ends.",
+    itemBuffs,
   );
 }
 
@@ -150,13 +155,16 @@ export function renderStartOfTurnRolls(army) {
  * @param {Record<string, import("../data/buffs.js").Buff>} table
  * @param {string} title
  * @param {string} intro
+ * @param {(unit: import("../types").Unit) => [string, import("../data/buffs.js").Buff][]} [extra]
  */
-function renderAbilities(army, table, title, intro) {
-  const rows = army.units.flatMap((unit) =>
-    Object.entries(table)
+function renderAbilities(army, table, title, intro, extra = () => []) {
+  const rows = army.units.flatMap((unit) => [
+    ...Object.entries(table)
       .filter(([id]) => hasRule(unit, id))
       .map(([id, buff]) => ({ unit, id, buff })),
-  );
+    // the unit's items that work the same way
+    ...extra(unit).map(([id, buff]) => ({ unit, id, buff })),
+  ]);
   if (rows.length === 0) return "";
   const effects = activeEffects();
   return panel(
@@ -168,6 +176,22 @@ function renderAbilities(army, table, title, intro) {
         ${rows.map(({ unit, id, buff }) => abilityRow(army, unit, id, buff, effects)).join("")}
       </div>`,
   );
+}
+
+/**
+ * What a toggle says: a test failed, an item used, a spell cast, or a test
+ * passed
+ * @param {string | undefined} test
+ * @param {boolean} on
+ */
+function toggleLabel(test, on) {
+  const [word, mark] =
+    test === "failed"
+      ? ["Failed", "\u2717"]
+      : test === "used"
+        ? ["Used", "\u2713"]
+        : ["Passed", "\u2713"];
+  return on ? `${word} ${mark}` : `${word}?`;
 }
 
 /** A roll's result (Drunken, Elemental Winds), not a test passed */
@@ -222,7 +246,7 @@ function abilityRow(army, unit, ruleId, buff, effects) {
   } else {
     const on = Boolean(current);
     control = `<button type="button" data-effect-toggle='${escapeAttr(JSON.stringify({ ...base, name, unitId: unit.id, effect: buff.effect }))}' aria-pressed="${on}"
-      class="px-2 h-6 rounded border text-[11px] ${on ? (buff.test === "failed" ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10") : "border-wh-border text-wh-muted hover:border-wh-accent"}">${buff.test === "failed" ? (on ? "Failed \u2717" : "Failed?") : on ? "Passed \u2713" : "Passed?"}</button>`;
+      class="px-2 h-6 rounded border text-[11px] ${on ? (buff.test === "failed" ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10") : "border-wh-border text-wh-muted hover:border-wh-accent"}">${toggleLabel(buff.test, on)}</button>`;
   }
   return `
     <div class="p-2 rounded bg-wh-card text-sm">

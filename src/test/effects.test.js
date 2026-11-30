@@ -154,3 +154,74 @@ it("Stupidity failed on Start of Turn shows on the unit's Movement row", () => {
   expect(getApp().textContent).toContain("Stupidity:");
   expect(getApp().textContent).toContain("Can't move");
 });
+
+describe("the gaps", () => {
+  it("an item used on the Command step that lasts is a Command ability", async () => {
+    const { itemBuffs } = await import("../data/buffs.js");
+    const unit = {
+      magicItems: [
+        {
+          name: "Test Charm",
+          effect:
+            "Single use. During the Command sub-phase, make a Leadership test. If passed, until your next Start of Turn sub-phase, this character and their unit gains +D3 WS (max 10).",
+        },
+      ],
+    };
+    const [[name, buff]] = itemBuffs(unit);
+    expect(name).toBe("Test Charm");
+    expect(buff.test).toBe("used");
+    expect(buff.effect).toMatch(/^Make a Leadership test/);
+  });
+
+  it("Blessings of Khaine (Renegade): a Command ability with its bonus", () => {
+    saveCharacterAssignments({});
+    const army = loadArmy("dark-elves");
+    army.units[0].specialRules = [
+      ...(army.units[0].specialRules ?? []),
+      {
+        id: "blessings of khaine-renegade",
+        displayName: "Blessings of Khaine",
+      },
+    ];
+    startGame(army);
+    savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
+    renderGameScreen(army);
+    const sel = [
+      ...getApp().querySelectorAll("select[data-effect-choice]"),
+    ].find((el) => el.textContent.includes("Bloodshield of Khaine"));
+    expect(sel).toBeTruthy();
+  });
+
+  it("a Wight Lord BSB's 🚩 is the Wight Banner", async () => {
+    const { installInfoModal } = await import("../context/chips.js");
+    installInfoModal();
+    saveCharacterAssignments({});
+    const army = loadArmy("bretonnia");
+    const bsb = army.units.find((u) => u.isBSB);
+    bsb.specialRules = [
+      ...(bsb.specialRules ?? []),
+      { id: "wight banner", displayName: "Wight Banner" },
+    ];
+    startGame(army);
+    savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+    renderGameScreen(army);
+    const flag = getApp().querySelector('[data-info="aid:hold-your-ground"]');
+    flag.click();
+    expect(document.getElementById("info-sheet").textContent).toContain(
+      "Wight Banner",
+    );
+    document.getElementById("info-sheet").remove();
+  });
+
+  it("Troll units show 🧌 with the Troll Hag's Ld when it's better", () => {
+    saveCharacterAssignments({});
+    const army = loadArmy("trolls");
+    startGame(army);
+    savePhaseIndex(all.findIndex((s) => s.subPhase.id === "rally"));
+    renderGameScreen(army);
+    const trollLd = [...getApp().querySelectorAll("[data-info]")].filter((b) =>
+      /\u{1F9CC}/u.test(b.textContent),
+    );
+    expect(trollLd.length).toBeGreaterThan(0);
+  });
+});

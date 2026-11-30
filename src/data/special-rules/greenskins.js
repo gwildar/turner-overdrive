@@ -149,7 +149,7 @@ const RULES = [
     id: "slimy shanks",
     displayName: "Slimy Shanks",
     passive: true,
-    phases: [],
+    phases: ["choose-fight"],
     description:
       "Unit ignores the movement penalties for difficult terrain. Enemy models moving into base contact with this unit treat that movement as difficult terrain.",
   },

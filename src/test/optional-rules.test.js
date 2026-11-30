@@ -119,10 +119,10 @@ describe("optional rules: Shield option does not pollute special rules display",
     expect(skeletons).toBeDefined();
     // Shield option should contribute to armour save (via equipment)
     expect(skeletons.armourSave).toBeTruthy();
-    // "Shields" should not be a recognised special rule (id null = bare entry only)
+    // "Shields" is kit, not a special rule: not in the list at all
     const shieldRule = skeletons.specialRules.find(
       (r) => r.displayName?.toLowerCase() === "shields",
     );
-    expect(shieldRule?.id).toBeNull();
+    expect(shieldRule).toBeUndefined();
   });
 });

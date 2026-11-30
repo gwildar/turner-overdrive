@@ -5,7 +5,7 @@
  * running totals. Bound by bindFormationControls (src/context/formation.js).
  */
 import { panel, fold, subFold } from "./panel.js";
-import { armyLosses, crewKey } from "./casualties.js";
+import { armyLosses, casualtiesOf, crewKey } from "./casualties.js";
 import { unitLabel } from "../utils/unit-name.js";
 import {
   getScores,
@@ -248,4 +248,24 @@ export function bindLossFolds() {
       else openFolds.delete(el.dataset.fold);
     });
   });
+}
+
+/**
+ * A model that regrows Wounds (a War Hydra's If One Head Is Severed…): its
+ * Wounds now, which can only be set higher, up to its starting Wounds
+ * @param {import("../types").Unit} unit
+ * @returns {string}
+ */
+export function renderRegrowWounds(unit) {
+  const { max, lost } = casualtiesOf(unit);
+  const left = max - lost;
+  const options = Array.from({ length: max - left + 1 }, (_, i) => left + i)
+    .map(
+      (w) =>
+        `<option value="${w}"${w === left ? " selected" : ""}>${w}</option>`,
+    )
+    .join("");
+  return `<label class="flex items-center gap-2 mt-1 text-xs text-wh-muted">Wounds
+    <select data-regrow-unit="${unit.id}" data-max="${max}" class="bg-wh-surface border border-wh-border rounded px-1 py-0.5 text-wh-text font-mono"${left === max || left === 0 ? " disabled" : ""}>${options}</select>
+    <span>/ ${max}</span></label>`;
 }

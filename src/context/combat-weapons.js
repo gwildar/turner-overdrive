@@ -13,7 +13,7 @@ import {
   registerChip,
   ruleIcon,
 } from "./chips.js";
-import { armyLosses, casualtiesOf } from "./casualties.js";
+import { armyLosses } from "./casualties.js";
 import { hasRule } from "../helpers.js";
 import { findRule } from "../data/special-rules.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
@@ -1217,21 +1217,6 @@ export function renderCombatLeadershipContext(
               <span class="flex items-center gap-2 shrink-0">${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}${aidIcons(/** @type {any} */ (r))}</span>
             </div>
             ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
-            ${
-              // a War Hydra regrows Wounds on Command: its Wounds lost
-              rally &&
-              unitById.get(r.id) &&
-              hasRule(
-                /** @type {any} */ (unitById.get(r.id)),
-                "if one head is severed",
-              )
-                ? renderCasualtyControls(
-                    r.id,
-                    casualtiesOf(/** @type {any} */ (unitById.get(r.id))),
-                    { context: "any" },
-                  )
-                : ""
-            }
           </div>
         `,
           )

@@ -357,13 +357,13 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
   }
 });
 
-it("a War Hydra's Wounds lost can be changed on the Command step (it regrows them)", async () => {
+it("a War Hydra's Wounds can be set higher on the Command step only", async () => {
   const fs = await import("node:fs");
   const catalog = (await import("../data/battle-builder-catalog.json")).default;
   const { battleBuilderToOwb } =
     await import("../parsers/from-battle-builder.js");
   const { parseArmyList } = await import("../army.js");
-  const { getCasualties } = await import("../state.js");
+  const { getCasualties, saveCasualties } = await import("../state.js");
   const army = parseArmyList(
     battleBuilderToOwb(
       JSON.parse(
@@ -376,13 +376,24 @@ it("a War Hydra's Wounds lost can be changed on the Command step (it regrows the
     ),
   );
   startGame(army);
+  const hydra = army.units.find((u) => /hydra/i.test(u.name));
+  saveCasualties(hydra.id, 2);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
   renderGameScreen(army);
-  const hydra = army.units.find((u) => /hydra/i.test(u.name));
-  const plus = getApp().querySelector(
-    `[data-casualty-unit="${hydra.id}"][data-delta="1"]`,
+  // no Wounds-lost steppers on Command; one Wounds dropdown, 3 to 5
+  expect(
+    getApp().querySelector(`[data-casualty-unit="${hydra.id}"]`),
+  ).toBeNull();
+  const selects = getApp().querySelectorAll(
+    `select[data-regrow-unit="${hydra.id}"]`,
   );
-  expect(plus).toBeTruthy();
-  plus.click();
+  expect(selects).toHaveLength(1);
+  expect([...selects[0].options].map((o) => o.value)).toEqual(["3", "4", "5"]);
+  selects[0].value = "4";
+  selects[0].dispatchEvent(new Event("change"));
   expect(getCasualties()[hydra.id]).toBe(1);
+  // not on other steps
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "shoot"));
+  renderGameScreen(army);
+  expect(getApp().querySelector("select[data-regrow-unit]")).toBeNull();
 });

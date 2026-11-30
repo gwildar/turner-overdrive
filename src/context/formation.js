@@ -116,6 +116,19 @@ export function bindFormationControls(army, rerender) {
     });
   });
 
+  // a War Hydra's regrown Wounds: the Wounds it has now
+  /** @type {NodeListOf<HTMLSelectElement>} */ (
+    document.querySelectorAll("[data-regrow-unit]")
+  ).forEach((select) => {
+    select.addEventListener("change", () => {
+      saveCasualties(
+        select.dataset.regrowUnit,
+        Number(select.dataset.max) - Number(select.value),
+      );
+      rerender(army);
+    });
+  });
+
   /** @type {NodeListOf<HTMLButtonElement>} */ (
     document.querySelectorAll("[data-status-unit]")
   ).forEach((btn) => {

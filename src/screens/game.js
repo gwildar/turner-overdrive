@@ -69,8 +69,7 @@ import {
   renderStartOfTurnRolls,
 } from "../context/effects.js";
 import { COMMAND_BUFFS, itemBuffs } from "../data/buffs.js";
-import { renderCasualtyControls } from "../context/losses.js";
-import { casualtiesOf } from "../context/casualties.js";
+import { renderRegrowWounds } from "../context/losses.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -268,10 +267,10 @@ function renderPhaseContext(army, phase, subPhase) {
   html += info
     ? renderUnitsPanel(army, info, "Units", {
         // a War Hydra regrows Wounds on Command (If One Head Is Severed…):
-        // its Wounds lost, which set its Serrated Maws' attacks
+        // its Wounds, which set its Serrated Maws' attacks, can go back up
         extra: (u) =>
           subPhase.id === "command" && hasRule(u, "if one head is severed")
-            ? renderCasualtyControls(u.id, casualtiesOf(u), { context: "any" })
+            ? renderRegrowWounds(u)
             : "",
       })
     : renderSpecialRulesContext(army, subPhase);

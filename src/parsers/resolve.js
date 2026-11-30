@@ -524,6 +524,19 @@ export function resolveWeapons(
 }
 
 /**
+ * The longest key of a weapon table that the text contains ("" if none):
+ * "repeater crossbow" is the repeater crossbow, not a crossbow
+ * @param {string} text - lower-case
+ * @param {Record<string, any>} table
+ */
+function longestKeyIn(text, table) {
+  let best = "";
+  for (const key of Object.keys(table))
+    if (key.length > best.length && text.includes(key)) best = key;
+  return best;
+}
+
+/**
  * Resolve shooting weapons from equipment strings
  * @param {string[]} equipmentStrings
  * @param {Ruleset} [ruleset] - the army's rules data (supplement-aware)
@@ -542,14 +555,7 @@ export function resolveShootingWeapons(
     for (const part of parts) {
       // Use longest-key matching to avoid substring false positives
       // e.g. "repeater crossbow" must not also match "crossbow"
-      let bestKey = null;
-      let bestWeapon = null;
-      for (const [key, weapon] of Object.entries(weaponMap)) {
-        if (part.includes(key) && (!bestKey || key.length > bestKey.length)) {
-          bestKey = key;
-          bestWeapon = weapon;
-        }
-      }
+      const bestWeapon = weaponMap[longestKeyIn(part, weaponMap)];
       if (bestWeapon && !seen.has(bestWeapon.name)) {
         seen.add(bestWeapon.name);
         weapons.push({
@@ -696,6 +702,37 @@ export function resolveMount(mountName, ruleset = CORE_RULESET) {
  * Compute armour save from equipment, armour, magic items, mount, special rules, and stats
  * Based on calculateArmourSave from combat-weapons.js
  */
+/**
+ * Mundane armour's save, best match first: [words, save]
+ * @type {[string[], number][]}
+ */
+const ARMOUR_BASES = [
+  [["gromril"], 4],
+  [["full plate", "chaos armour"], 4],
+  [["heavy"], 5],
+  [["light"], 6],
+];
+
+/**
+ * The save of the first armour named (lower-case strings), or null
+ * @param {string[]} armour
+ * @param {{ gromril?: boolean }} [opts] - gromril: count Gromril armour
+ * @returns {number | null}
+ */
+export function armourBaseOf(armour, { gromril = true } = {}) {
+  for (const a of armour)
+    for (const [words, save] of ARMOUR_BASES)
+      if (
+        (gromril || words[0] !== "gromril") &&
+        words.some((w) => a.includes(w))
+      )
+        return save;
+  return null;
+}
+
+/** An armour value as a save, 2+ at best and 6+ at worst */
+export const clampSave = (n) => Math.max(2, Math.min(6, n));
+
 export function computeArmourSave(
   equipmentStrings,
   armourStrings,
@@ -726,24 +763,8 @@ export function computeArmourSave(
     ...armourStrings.map((s) => s.toLowerCase()),
     ...statsEquipment,
   ];
-  for (const lower of allArmourSources) {
-    if (lower.includes("gromril")) {
-      if (baseAS === null || 4 < baseAS) baseAS = 4;
-      break;
-    }
-    if (lower.includes("full plate") || lower.includes("chaos armour")) {
-      if (baseAS === null || 4 < baseAS) baseAS = 4;
-      break;
-    }
-    if (lower.includes("heavy")) {
-      if (baseAS === null || 5 < baseAS) baseAS = 5;
-      break;
-    }
-    if (lower.includes("light")) {
-      if (baseAS === null || 6 < baseAS) baseAS = 6;
-      break;
-    }
-  }
+  const worn = armourBaseOf(allArmourSources);
+  if (worn !== null && (baseAS === null || worn < baseAS)) baseAS = worn;
 
   // Apply magic item modifiers
   let modifier = 0;
@@ -760,20 +781,15 @@ export function computeArmourSave(
   const hasMagicShield = magicItems.some(
     (item) => item.type === "armour" && item.effect?.startsWith("Shield."),
   );
-  const hasShield =
-    hasMagicShield ||
-    equipmentStrings.some((e) => e.toLowerCase().includes("shield")) ||
-    armourStrings.some((a) => a.toLowerCase().includes("shield")) ||
-    statsEquipment.some((e) => e.includes("shield"));
-  if (hasShield) modifier -= 1;
-  if (
-    armourStrings.some((a) => a.toLowerCase().includes("barding")) ||
-    equipmentStrings.some((e) => e.toLowerCase().includes("barding")) ||
-    mount?.weapons?.includes("barding") ||
-    statsEquipment.some((e) => e.includes("barding"))
-  ) {
-    modifier -= 1;
-  }
+  // the unit's kit: its list's equipment and armour, and its profile's
+  const kit = [
+    ...equipmentStrings.map((e) => e.toLowerCase()),
+    ...armourStrings.map((a) => a.toLowerCase()),
+    ...statsEquipment,
+  ];
+  const kitHas = (word) => kit.some((k) => k.includes(word));
+  if (hasMagicShield || kitHas("shield")) modifier -= 1;
+  if (kitHas("barding") || mount?.weapons?.includes("barding")) modifier -= 1;
 
   // Rules that always change the armour value (e.g. the Chaos Dwarf draft's
   // Blackshard Armour: "improves their armour value by 1"). Conditional
@@ -807,18 +823,12 @@ export function computeArmourSave(
     );
     if (!hasMagicArmourItem) {
       const riderFinalAS = baseAS !== null ? baseAS + modifier : null;
-      if (riderFinalAS === null || mount.as < riderFinalAS) {
-        const clamped = Math.max(2, Math.min(6, mount.as));
-        return `${clamped}+`;
-      }
+      if (riderFinalAS === null || mount.as < riderFinalAS)
+        return `${clampSave(mount.as)}+`;
     }
   }
 
-  if (baseAS === null) return null;
-  const finalAS = baseAS + modifier;
-  if (finalAS > 6) return "6+";
-  if (finalAS < 2) return "2+";
-  return `${finalAS}+`;
+  return baseAS === null ? null : `${clampSave(baseAS + modifier)}+`;
 }
 
 // Helper to extract a number from a rule string like "Magic Resistance (-1)"
@@ -930,13 +940,10 @@ export function computeMR(magicItems, specialRules, mount) {
  * @param {Ruleset} ruleset
  */
 function isRangedWeaponName(part, ruleset) {
-  const longest = (table) =>
-    Object.keys(table)
-      .filter((key) => part.includes(key))
-      .reduce((a, b) => (b.length > a.length ? b : a), "");
-  const ranged = longest(ruleset.rangedWeapons);
+  const ranged = longestKeyIn(part, ruleset.rangedWeapons);
   return (
-    ranged !== "" && ranged.length >= longest(ruleset.combatWeapons).length
+    ranged !== "" &&
+    ranged.length >= longestKeyIn(part, ruleset.combatWeapons).length
   );
 }
 
@@ -965,28 +972,27 @@ export function computePoisonedAttacks(specialRules, ruleset = CORE_RULESET) {
 }
 
 /**
- * Compute stomp attacks from mount or special rules
+ * The bracketed value of the first rule with this name: "Stomp Attacks (D3)"
+ * → "D3"
+ * @param {any[]} specialRules
+ * @param {string} name
  */
-export function computeStomp(mount, specialRules) {
-  if (mount?.stomp) return mount.stomp;
+function ruleValue(specialRules, name) {
+  const pattern = new RegExp(`${name}\\s*\\(([^)]+)\\)`, "i");
   for (const rule of specialRules) {
-    const match = rule.displayName?.match(/Stomp Attacks\s*\(([^)]+)\)/i);
+    const match = rule.displayName?.match(pattern);
     if (match) return match[1];
   }
   return null;
 }
 
-/**
- * Compute impact hits from mount or special rules
- */
-export function computeImpactHits(mount, specialRules) {
-  if (mount?.impactHits) return mount.impactHits;
-  for (const rule of specialRules) {
-    const match = rule.displayName?.match(/Impact Hits\s*\(([^)]+)\)/i);
-    if (match) return match[1];
-  }
-  return null;
-}
+/** Stomp attacks: the mount's, else the unit's Stomp Attacks rule */
+export const computeStomp = (mount, specialRules) =>
+  mount?.stomp || ruleValue(specialRules, "Stomp Attacks");
+
+/** Impact hits: the mount's, else the unit's Impact Hits rule */
+export const computeImpactHits = (mount, specialRules) =>
+  mount?.impactHits || ruleValue(specialRules, "Impact Hits");
 
 /**
  * Derive spell selection behaviour from resolved magic items and special rules.

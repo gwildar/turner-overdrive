@@ -26,6 +26,8 @@ import {
   computeStomp,
   computeImpactHits,
   computeUnitStrength,
+  armourBaseOf,
+  clampSave,
 } from "./resolve.js";
 import {
   ARMY_COMPOSITIONS,
@@ -388,7 +390,7 @@ function specialRulesOf({ id, raw, rulesText, stats, magicItems, ruleset }) {
  */
 function armourSaveIsMounts(armourSave, mount, armour, equipment) {
   if (mount?.as === undefined || !armourSave) return false;
-  const mountSave = Math.max(2, Math.min(6, mount.as));
+  const mountSave = clampSave(mount.as);
   if (
     parseInt(armourSave) !== mountSave ||
     !(
@@ -397,18 +399,10 @@ function armourSaveIsMounts(armourSave, mount, armour, equipment) {
     )
   )
     return false;
-  const worn = armour.map((s) => s.toLowerCase());
-  const riderBase = worn
-    .map((a) =>
-      a.includes("full plate") || a.includes("chaos armour")
-        ? 4
-        : a.includes("heavy")
-          ? 5
-          : a.includes("light")
-            ? 6
-            : null,
-    )
-    .find((b) => b !== null);
+  const riderBase = armourBaseOf(
+    armour.map((s) => s.toLowerCase()),
+    { gromril: false },
+  );
   if (riderBase == null) return true;
   const hasShield = [...equipment, ...armour].some((e) =>
     e.toLowerCase().includes("shield"),

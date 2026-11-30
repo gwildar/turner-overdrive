@@ -1,6 +1,10 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { casualtiesOf, armyLosses } from "../context/casualties.js";
-import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
+import {
+  renderArmyStatus,
+  renderLossesPanel,
+  renderCasualtyControls,
+} from "../context/losses.js";
 import { buildCombatEntries } from "../context/combat-data.js";
 import {
   saveCasualties,
@@ -103,14 +107,24 @@ describe("the army's running totals", () => {
   it("General slain: its points + 100; standard lost: +50", () => {
     const army = loadArmy("bretonnian-exiles");
     const general = army.units.find((u) => u.isGeneral);
-    const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+    const knights = army.units.find((u) => /pegasus knight/i.test(u.name));
     saveUnitStatus(general.id, "destroyed", true);
-    saveUnitStatus(yeomen.id, "standardLost", true);
+    saveUnitStatus(knights.id, "standardLost", true);
     const { conceded, bonuses, totalPoints, pointsLeft } = armyLosses(army);
     expect(bonuses.map((b) => b.vp)).toEqual([100, 50]);
     expect(conceded).toBe(general.points + 150);
     expect(pointsLeft).toBe(totalPoints - general.points);
     expect(text(renderArmyStatus(army))).toContain("if the game ended now");
+  });
+
+  it("Peasantry: a peasant unit's standard isn't a trophy", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+    saveUnitStatus(yeomen.id, "standardLost", true);
+    expect(armyLosses(army).bonuses).toEqual([]);
+    // and no Standard lost button for it
+    const row = renderCasualtyControls(yeomen.id, casualtiesOf(yeomen));
+    expect(row).not.toContain("Standard lost");
   });
 
   it("Losses lists damaged units; the rest are folded under Unharmed", () => {

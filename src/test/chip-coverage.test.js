@@ -336,3 +336,22 @@ it("the musician's 🎺 opens Quick Time on Remaining Moves", () => {
   expect(sheet).toContain("Yeomen Guard x33");
   document.getElementById("info-sheet").remove();
 });
+
+it("Levies get no 👑 or 🚩", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnian-exiles");
+  const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+  // as if they were Levies
+  yeomen.specialRules = [
+    ...(yeomen.specialRules ?? []),
+    { id: "levies", displayName: "Levies" },
+  ];
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(army);
+  const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
+    el.textContent.includes("Yeomen Guard"),
+  );
+  expect(card.querySelector('[data-info^="aid:"]')).toBeNull();
+});

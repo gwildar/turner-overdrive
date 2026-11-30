@@ -13,6 +13,7 @@
 import { getCasualties, getUnitStatuses } from "../state.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { isBigMount, mountedTW } from "../parsers/resolve.js";
+import { hasRule } from "../helpers.js";
 
 /**
  * A single model's starting Wounds (a ridden monster's with its mount's)
@@ -40,6 +41,15 @@ export function warMachineCrewWounds(unit) {
   const [machine, crew] = unit.stats ?? [];
   if (!machine?.troopType?.includes("WM") || !crew) return null;
   return parseInt(crew.W) || null;
+}
+
+/**
+ * Whether the unit carries a standard that can be lost as a trophy (not a
+ * Peasantry unit's)
+ * @param {import("../types").Unit} unit
+ */
+function trophyStandard(unit) {
+  return Boolean(unit.hasStandard) && !hasRule(unit, "peasantry");
 }
 
 /**
@@ -89,8 +99,9 @@ export function casualtiesOf(unit, { unitFleeing = false } = {}) {
     left,
     fleeing,
     destroyed,
-    standardLost: Boolean(status.standardLost),
-    hasStandard: Boolean(unit.hasStandard),
+    // Peasantry: their standard can't be taken as a trophy of war
+    standardLost: trophyStandard(unit) && Boolean(status.standardLost),
+    hasStandard: trophyStandard(unit),
     quarter,
     vp: destroyed ? points : fleeing || quarter ? half : 0,
     reason,

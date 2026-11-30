@@ -99,6 +99,21 @@ const RULES = [
     phases: ["command"],
     yourTurnOnly: true,
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "engine of the gods",
+    displayName: "Engine of the Gods",
+    phases: ["conjuration", { subPhaseId: "shoot", yourTurnOnly: true }],
+    description:
+      "An Ancient Stegadon equipped with an Engine of the Gods gains the following special rules: Arcane Configuration & Burning Alignment",
+  },
+  {
+    id: "solar engine",
+    displayName: "Solar Engine",
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
+    description:
+      "A Bastiladon equipped with a Solar Engine gains the following special rules: Solar Radiance & Beam of Chotec",
+  },
 ];
 
 export default RULES;

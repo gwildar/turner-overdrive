@@ -37,6 +37,21 @@ const RULES = [
     phases: ["shoot"],
     opponentOnly: true,
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "pavise",
+    displayName: "Pavise",
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
+    description:
+      "A pavise gives its wielder a 4+ armour value against attacks made by enemy models that lie within the wielder's front arc. However, a pavise offers no protection to its wielder against attacks made by enemy models that lie within the wielder's flank or rear arcs.",
+  },
+  {
+    id: "weapon teams",
+    displayName: "Weapon Teams",
+    phases: [],
+    description:
+      "Skaven Weapons Teams may ignore the minimum model requirement to form a Detachment. They may only form as many Weapon Team detachments as is noted on their Regimental unit's description.",
+  },
 ];
 
 export default RULES;

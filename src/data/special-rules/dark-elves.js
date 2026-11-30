@@ -161,6 +161,14 @@ const RULES = [
       "This character, their mount, and any unit they have joined cannot lose the Frenzy special rule.",
     phases: [],
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "if one head is severed... another takes its place",
+    displayName: "If One Head Is Severed... Another Takes Its Place",
+    phases: [{ subPhaseId: "command", yourTurnOnly: true }],
+    description:
+      "During your Command sub-phase, roll a D6 for each Wound the War Hydra has lost. It immediately recovers one Wound for each roll of 4+.",
+  },
 ];
 
 export default RULES;

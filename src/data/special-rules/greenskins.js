@@ -227,6 +227,35 @@ const RULES = [
     phases: ["shoot"],
     yourTurnOnly: true,
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "'it & run",
+    displayName: "'It & Run",
+    phases: ["choose-fight"],
+    description:
+      "Should they win a round of combat, Kiknik and any Goblin Wolf Rider Mob he has joined may choose to Fall Back in Good Order rather than making a follow up or pursuit move.",
+  },
+  {
+    id: "all sneaky like",
+    displayName: "All Sneaky Like",
+    phases: [{ subPhaseId: "start-of-turn", fromRound: 2 }],
+    description:
+      "0-1 Goblin Wolf Rider Mobs in the same muster list as Kiknik may have the Ambushers special rule for free. In addition, you may apply a +1 or -1 modifier to the result when rolling to determine if a Goblin Wolf Rider Mob with the Ambushers special rule that is currently held in reserve arrives this turn as reinforcements or is delayed.",
+  },
+  {
+    id: "netters",
+    displayName: "Netters",
+    phases: ["choose-fight"],
+    description:
+      "When this unit's combat is chosen during Step 1.1 of any Choose & Fight Combat subphase, it may attempt to 'entangle' one enemy unit it is engaged with. Roll a D6. On a roll of 1, the unit has entangled itself. On a roll of 2+, the enemy unit is entangled. Until the end of the Combat phase, an entangled unit suffers a -1 modifier to its Strength characteristic (to a minimum of 1). Note that this modifier is not cumulative.",
+  },
+  {
+    id: "warpaint",
+    displayName: "Warpaint",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "Warpaint gives its wearer a 6+ Ward save against any wounds suffered. However, a model with this special rule can never wear armour of any sort (though they may carry a shield).",
+  },
 ];
 
 export default RULES;

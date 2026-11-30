@@ -162,6 +162,56 @@ const RULES = [
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description: "Models in this Chaotic Cult have +1 Toughness.",
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "chainmaker",
+    displayName: "Chainmaker",
+    phases: ["choose-fight", "scoring"],
+    description:
+      "Any enemy standard captured by Frydaal or any unit she has joined is worth 100 Victory Points as a trophy of war.",
+  },
+  {
+    id: "commander & captain",
+    displayName: "Commander & Captain",
+    phases: ["command", "rally", "choose-fight"],
+    description:
+      "Unless she is fleeing, friendly units of Chaos Marauders, Marauder Horsemen, Marauder Tribe Huscarls and Marauder Tribe Berserkers gain a +1 modifier to their Leadership characteristic whilst within Frydaal's Command range (to a maximum of 10).",
+  },
+  {
+    id: "cult of the bloodied hound",
+    displayName: "Cult of the Bloodied Hound",
+    phases: ["choose-fight"],
+    description:
+      "Models belonging to this Chaotic Cult gain a +1 modifier to their Weapon Skill characteristic.",
+  },
+  {
+    id: "cult of the fell raptor",
+    displayName: "Cult of the Fell Raptor",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "Models belonging to this Chaotic Cult gain a 6+ Ward save against any wounds suffered that were caused by a non-magical enemy attack.",
+  },
+  {
+    id: "cult of the slithering serpent",
+    displayName: "Cult of the Slithering Serpent",
+    phases: ["choose-fight"],
+    description:
+      "Models belonging to this Chaotic Cult gain the Poisoned Attacks special rule.",
+  },
+  {
+    id: "peerless raider",
+    displayName: "Peerless Raider",
+    phases: [{ subPhaseId: "start-of-turn", fromRound: 2 }],
+    description:
+      "0-1 unit of Chaos Marauders or Marauder Horsemen in the same muster list as Frydaal may have the Ambushers special rule for free. In addition, if Frydaal is your General, you may apply a +1 or -1 modifier to the result when rolling to determine if she or any unit of Chaos Marauders, Marauder Horsemen, Marauder Tribe Huscarls or Marauder Tribe Berserkers with the Ambushers special rule that is currently held in reserve arrives this turn as reinforcements or is delayed.",
+  },
+  {
+    id: "sea-born raiders",
+    displayName: "Sea-Born Raiders",
+    phases: [{ subPhaseId: "start-of-turn", fromRound: 2 }],
+    description:
+      "Units of Chaos Marauders and Marauder Horsemen within a Wolves of the Sea army may have the Ambushers special rule for +1 point per model. Aspiring Champions whose troop type is 'infantry' or 'cavalry' within a Wolves of the Sea army may have the Ambushers special rule for +10 points per model.",
+  },
 ];
 
 export default RULES;

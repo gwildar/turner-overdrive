@@ -224,6 +224,54 @@ const RULES = [
       "One non-magical combat weapon (noted on the muster list) has its Armour Piercing improved by 1.",
     phases: ["choose-fight"],
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "hagbane tips",
+    displayName: "Hagbane Tips",
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true },
+      { subPhaseId: "declare-charges", opponentOnly: true },
+    ],
+    description:
+      "Even a scratch from an arrow dipped in Hagbane sap can prove fatal. An Asrai longbow with Hagbane Tips has the Poisoned Attacks special rule.",
+  },
+  {
+    id: "moonfire shot",
+    displayName: "Moonfire Shot",
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true },
+      { subPhaseId: "declare-charges", opponentOnly: true },
+    ],
+    description:
+      "Glowing eerily with pale light, the touch of these arrows brings searing agony. An Asrai longbow with Moonfire Shot has the Flaming Attacks and Magical Attacks special rules.",
+  },
+  {
+    id: "swiftshiver shards",
+    displayName: "Swiftshiver Shards",
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true },
+      { subPhaseId: "declare-charges", opponentOnly: true },
+    ],
+    description:
+      "These arrows seem to fly from the bow of their own accord. An Asrai longbow with Swiftshiver Shards has the Multiple Shots (2) special rule.",
+  },
+  {
+    id: "trueflight arrows",
+    displayName: "Trueflight Arrows",
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true },
+      { subPhaseId: "declare-charges", opponentOnly: true },
+    ],
+    description:
+      "These enchanted arrows seek out their targets with unerring accuracy. An Asrai longbow with Trueflight Arrows has the Ignores Cover and Quick Shot special rules.",
+  },
+  {
+    id: "spectral hounds",
+    displayName: "Spectral Hounds",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "Hounds of Orion can only be wounded by magical attacks. In addition, whilst one or more Hounds of Orion remains, Orion himself cannot be targeted by enemy shooting.",
+  },
 ];
 
 export default RULES;

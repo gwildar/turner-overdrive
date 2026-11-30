@@ -473,3 +473,24 @@ it("the opponent's Strategy: Your Units have T, W, saves, Ld aids and losses", (
     units.querySelector('[data-info="rule:peasantry:plain"]'),
   ).toBeTruthy();
 });
+
+it("Mercenary Commander as General: Mercenaries get the 👑", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("trolls");
+  const general = army.units.find((u) => u.isGeneral);
+  general.specialRules = [
+    ...(general.specialRules ?? []),
+    { id: "mercenary commander", displayName: "Mercenary Commander" },
+  ];
+  // a Mercenary unit whose own Ld is lower than the General's
+  const pebble = army.units.find((u) => /Pebble/.test(u.name));
+  for (const p of pebble.stats) if (p.Ld && p.Ld !== "-") p.Ld = "5";
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(army);
+  const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
+    el.textContent.includes("Pebble"),
+  );
+  expect(card.querySelector('[data-info^="aid:"]')).toBeTruthy();
+});

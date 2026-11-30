@@ -1019,7 +1019,14 @@ function computeAids(army) {
     // Battle Standard
     levies: new Set(
       army.units
-        .filter((u) => hasRule(u, "levies") || hasRule(u, "mercenaries"))
+        .filter(
+          (u) =>
+            hasRule(u, "levies") ||
+            // Hans von Löwenhacke as General: Mercenaries may use his
+            // Inspiring Presence (Mercenary Commander)
+            (hasRule(u, "mercenaries") &&
+              !(general && hasRule(general, "mercenary commander"))),
+        )
         .map((u) => u.id),
     ),
     // Troll units may use the Ld of a Troll Hag (Motherly Love) or Ogdruz

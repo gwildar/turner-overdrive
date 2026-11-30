@@ -108,6 +108,14 @@ const RULES = [
       "In combat, enemy models attacking a character on a Lammasu with a magic weapon count as armed with a hand weapon instead.",
     phases: ["choose-fight"],
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "steam carriage",
+    displayName: "Steam Carriage",
+    phases: [{ subPhaseId: "remaining-moves", yourTurnOnly: true }],
+    description:
+      "This model has the Steam Carriage upgrade. It can be moved by a friendly Iron Daemon's Carriage Hauler special rule when it meets that rule's positioning requirements.",
+  },
 ];
 
 export default RULES;

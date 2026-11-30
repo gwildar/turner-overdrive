@@ -319,6 +319,20 @@ function parseCanonicalUnit(
   // Renegade supplement variants (e.g. war-hydra-renegade) may add draft rules
   // (e.g. "If One Head is Severed") that the OWB export doesn't include.
   const versionHasUnits = Object.keys(ruleset.units).length > 0;
+  // …and drop the rules the version takes away: the list's text was
+  // written for the core rules (a v1.5.2.2 Bloodwrack Medusa has no Frenzy)
+  if (versionHasUnits && stats[0]?.rules && ruleset !== CORE_RULESET) {
+    const coreRules = resolveStats(id, raw.name_en, CORE_RULESET)?.[0]?.rules;
+    if (coreRules) {
+      const base = (n) => normaliseRuleName(String(n)).toLowerCase();
+      const kept = new Set(stats[0].rules.map(base));
+      const dropped = new Set(coreRules.map(base).filter((r) => !kept.has(r)));
+      if (dropped.size)
+        specialRules = specialRules.filter(
+          (r) => !dropped.has(base(r.displayName ?? "")),
+        );
+    }
+  }
   if (versionHasUnits && stats[0]?.rules) {
     for (const ruleName of stats[0].rules) {
       const resolved = resolveSpecialRules(ruleName, ruleset);

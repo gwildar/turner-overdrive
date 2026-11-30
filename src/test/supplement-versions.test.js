@@ -24,6 +24,7 @@ import { renderSetupScreen } from "../screens/setup.js";
 import { renderSpecialRulesContext } from "../context/special-rules-context.js";
 import { getApp } from "./helpers.js";
 import deRenegadeJson from "./fixtures/de-renegade-draft.owb.json";
+import deRenegadeListJson from "./fixtures/de-renegade.owb.json";
 
 // The same units as a standard Dark Elves army (no Renegade composition).
 const standardDarkElvesJson = { ...deRenegadeJson, armyComposition: "" };
@@ -382,5 +383,24 @@ describe("Daemons of Chaos: core fixes and the v1.5.2.1 draft", () => {
     expect(b(v15).rules).toContain("Furious Charge");
     expect(b(draft).rules).not.toContain("Furious Charge");
     expect(b(draft)["Impact-Hits"]).toBe("D3+1");
+  });
+});
+
+describe("a draft version takes rules away as well as adding them", () => {
+  afterEach(() => localStorage.clear());
+  const medusaRules = () =>
+    parseArmyList(deRenegadeListJson)
+      .units.find((u) => /medusa/i.test(u.name))
+      .specialRules.map((r) => r.displayName);
+
+  it("v1.5 Bloodwrack Medusa keeps Frenzy", () => {
+    expect(medusaRules()).toContain("Frenzy");
+  });
+
+  it("v1.5.2.2 Bloodwrack Medusa: no Frenzy, Impetuous instead", () => {
+    saveSupplementVersion("de-renegade", "v1.5.2.2");
+    const rules = medusaRules();
+    expect(rules).not.toContain("Frenzy");
+    expect(rules).toContain("Impetuous");
   });
 });

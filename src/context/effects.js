@@ -21,6 +21,7 @@ import {
   itemBuffs,
 } from "../data/buffs.js";
 import { hasRule } from "../helpers.js";
+import { isBigMount } from "../parsers/resolve.js";
 import { panel } from "./panel.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import { roleIcons } from "../utils/roles.js";
@@ -29,6 +30,14 @@ import { findRule } from "../data/special-rules.js";
 import { plainChip, renderChip } from "./chips.js";
 
 /** @typedef {import("../state.js").ActiveEffect} ActiveEffect */
+
+/**
+ * A monster: a monstrous creature or behemoth, or a model riding one
+ * @param {import("../types").Unit} unit
+ */
+const isMonster = (unit) =>
+  (unit.stats?.[0]?.troopType ?? []).some((t) => t === "MCr" || t === "Be") ||
+  isBigMount(unit.mount);
 
 const UNTIL = {
   turn: "until the end of the turn",
@@ -228,6 +237,7 @@ function abilityRow(army, unit, ruleId, buff, effects) {
       class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-xs max-w-[12rem]">
       <option value="">Not used</option>
       ${army.units
+        .filter((u) => buff.targets !== "monster" || isMonster(u))
         .map(
           (u) =>
             `<option value="${u.id}" ${current?.unitId === u.id ? "selected" : ""}>${plainLabel(u)}</option>`,

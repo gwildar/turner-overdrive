@@ -516,9 +516,12 @@ describe("resolveSpecialRules draft awareness", () => {
     expect(rules[0].id).toBe("altar of khaine");
   });
 
-  it("with v1.5, 'if one head is severed' resolves to bare entry", () => {
+  it("with v1.5, 'if one head is severed' resolves to the core rule (Battle Builder lists it)", () => {
     const rules = resolveSpecialRules("If One Head is Severed", DE_V15);
-    expect(rules[0].id).toBeNull();
+    expect(rules[0].id).toBe("if one head is severed");
+    expect(rules[0].displayName).toBe(
+      "If One Head Is Severed... Another Takes Its Place",
+    );
   });
 
   it("with the v1.5.2.2 draft, 'if one head is severed' resolves to the draft rule", () => {

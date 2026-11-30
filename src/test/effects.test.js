@@ -306,3 +306,53 @@ describe("Level of Wizardry", () => {
     ).toBe(4);
   });
 });
+
+it("Goad Beast can only go on a monster (or the Beastmaster's own mount)", () => {
+  saveCharacterAssignments({});
+  const army = loadArmy("de-renegade-draft");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
+  renderGameScreen(army);
+  const sel = [...getApp().querySelectorAll("select[data-effect-target]")].find(
+    (el) => el.dataset.effectTarget.includes("Goad Beast"),
+  );
+  expect(sel).toBeTruthy();
+  const offered = [...sel.options].slice(1).map((o) => o.textContent);
+  expect(offered.length).toBeGreaterThan(0);
+  const byLabel = Object.fromEntries(army.units.map((u) => [u.name, u]));
+  // nothing that isn't a monster or riding one
+  expect(
+    offered.some((t) => /Repeater Crossbow|Dark Rider|Corsair/i.test(t)),
+  ).toBe(false);
+  expect(Object.keys(byLabel).length).toBeGreaterThan(offered.length);
+});
+
+it("a War Hydra has its regrowing-heads rule once, in either version", async () => {
+  const { saveSupplementVersion } = await import("../state.js");
+  const fs = await import("node:fs");
+  const catalog = (await import("../data/battle-builder-catalog.json")).default;
+  const { battleBuilderToOwb } =
+    await import("../parsers/from-battle-builder.js");
+  const { parseArmyList } = await import("../army.js");
+  const { stepInfo } = await import("../context/chips.js");
+  for (const v of [null, "v1.5.2.2"]) {
+    localStorage.clear();
+    if (v) saveSupplementVersion("de-renegade", v);
+    const army = parseArmyList(
+      battleBuilderToOwb(
+        JSON.parse(
+          fs.readFileSync(
+            "src/test/fixtures/dark-elves-monster-mash.bb.json",
+            "utf8",
+          ),
+        ),
+        catalog,
+      ),
+    );
+    const hydra = army.units.find((u) => /hydra/i.test(u.name));
+    const chips = (stepInfo(army, "command", "strategy").get(hydra.id) ?? [])
+      .map((c) => c.name)
+      .filter((n) => /one head is severed/i.test(n));
+    expect(chips, `version ${v ?? "v1.5"}`).toHaveLength(1);
+  }
+});

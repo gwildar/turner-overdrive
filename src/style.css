@@ -16,11 +16,13 @@
   --color-wh-green: #22c55e;
   --color-wh-blue: #3b82f6;
   --color-wh-purple: #a855f7;
-  --color-wh-phase-strategy: #8b5cf6;
+  --color-wh-phase-strategy: #2dd4bf;
   --color-wh-phase-movement: #22c55e;
   --color-wh-phase-shooting: #ef4444;
   --color-wh-phase-combat: #f59e0b;
   --color-wh-phase-scoring: #3b82f6;
+  /* magic panels on every phase: purple (strategy is teal) */
+  --color-wh-magic: #a855f7;
   --color-wh-setup-spells: #a855f7;
   --color-wh-setup-characters: #06b6d4;
   --color-wh-setup-scenario: #22c55e;

@@ -1,3 +1,4 @@
+import { setPanelPhase } from "../context/panel.js";
 import { PHASES, getAllSubPhases } from "../phases.js";
 import {
   getPhaseIndex,
@@ -216,6 +217,7 @@ function renderPhaseContext(army, phase, subPhase) {
     : null;
   setStepInfo(info);
   resetCoverage();
+  setPanelPhase(phase.id);
 
   if (subPhase.id === "start-of-turn" && getScenarioOptions().specialFeatures)
     html += renderSpecialFeaturesTable();
@@ -265,6 +267,7 @@ function renderPhaseContext(army, phase, subPhase) {
     ? renderUnitsPanel(army, info)
     : renderSpecialRulesContext(army, subPhase);
   setStepInfo(null);
+  setPanelPhase(null);
 
   return html;
 }

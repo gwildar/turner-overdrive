@@ -1341,7 +1341,9 @@ describe("Charge ranges with assigned characters", () => {
     saveCharacterAssignments({ "paladin-001": "knights-001" });
     renderGameScreen(army);
 
-    const chargePanel = getApp().querySelector(".border-wh-phase-combat\\/30");
+    const chargePanel = getApp().querySelector(
+      ".border-wh-phase-movement\\/30",
+    );
     const cards = [...chargePanel.querySelectorAll(".bg-wh-card")];
 
     // Knights Errant host: M8 + 6 + 3 (virtue) = 17"
@@ -1365,7 +1367,9 @@ describe("Charge ranges with assigned characters", () => {
     saveCharacterAssignments({});
     renderGameScreen(army);
 
-    const chargePanel = getApp().querySelector(".border-wh-phase-combat\\/30");
+    const chargePanel = getApp().querySelector(
+      ".border-wh-phase-movement\\/30",
+    );
     const cards = [...chargePanel.querySelectorAll(".bg-wh-card")];
 
     const paladinCard = cards.find((c) => c.textContent.includes("Paladin"));
@@ -1387,7 +1391,9 @@ describe("Charge ranges — flying chariots", () => {
     const army = loadArmy("santas-jolly-elves");
     renderGameScreen(army);
 
-    const chargePanel = getApp().querySelector(".border-wh-phase-combat\\/30");
+    const chargePanel = getApp().querySelector(
+      ".border-wh-phase-movement\\/30",
+    );
     expect(chargePanel).toBeTruthy();
 
     const cards = [...chargePanel.querySelectorAll(".bg-wh-card")];

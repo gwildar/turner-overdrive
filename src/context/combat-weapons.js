@@ -852,7 +852,7 @@ export function renderCombatLeadershipContext(
   if (!unitList && !general) return "";
 
   return panel(
-    "combat",
+    "phase",
     title,
     `
       ${

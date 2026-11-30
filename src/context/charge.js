@@ -204,7 +204,7 @@ export function renderChargeContext(army) {
   rows.sort((a, b) => b.maxCharge - a.maxCharge);
 
   return panel(
-    "combat",
+    "phase",
     "Max Declarable Charge",
     `
       <div class="space-y-1">

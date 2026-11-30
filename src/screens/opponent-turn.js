@@ -1,3 +1,4 @@
+import { setPanelPhase } from "../context/panel.js";
 import { PHASES } from "../phases.js";
 import { getAllSubPhases } from "../phases.js";
 import {
@@ -106,6 +107,7 @@ function renderOpponentPhaseContext(army, phase) {
   // your rules and items as chips on your units (the modal shows each)
   const info = opponentPhaseInfo(army, phase);
   resetCoverage();
+  setPanelPhase(phase.id);
 
   if (phase.id === "strategy" && getScenarioOptions().specialFeatures)
     html += renderSpecialFeaturesTable();
@@ -136,6 +138,7 @@ function renderOpponentPhaseContext(army, phase) {
   html += renderUnitsPanel(army, info, "Your Units");
   setStepInfo(null);
   html += magic;
+  setPanelPhase(null);
 
   return html;
 }

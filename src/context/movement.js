@@ -85,17 +85,17 @@ export function renderMovementStatsContext(army) {
                 </div>
                 ${chars.map((c) => `<div class="text-wh-muted text-xs">${c}</div>`).join("")}
               </div>
-              <div class="text-right shrink-0 ml-2">
+              <div class="text-right shrink-0 ml-2 whitespace-nowrap">
+                ${
+                  flyMv != null
+                    ? `<span class="text-blue-400 text-xs mr-1">Fly</span><span class="text-blue-400 font-mono text-xs">${flyMv}"</span><span class="text-wh-muted text-xs mx-1">/</span>`
+                    : ""
+                }
                 <span class="text-wh-phase-movement font-mono text-xs">${baseMv}"</span>
                 ${
                   march != null
                     ? `<span class="text-wh-muted font-mono text-xs ml-2">March ${march}"</span>`
                     : `<span class="text-wh-muted text-xs ml-2">No march</span>`
-                }
-                ${
-                  flyMv != null
-                    ? `<div class="mt-0.5"><span class="text-blue-400 text-xs mr-1">Fly</span><span class="text-blue-400 font-mono text-xs">${flyMv}"</span></div>`
-                    : ""
                 }
               </div>
             </div>

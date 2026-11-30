@@ -93,6 +93,34 @@ function buildWeaponRow(i, ws, s, attacks, weapon, label, tags, apMod = 0) {
   };
 }
 
+/**
+ * A combat weapon's rules: on a chip step, the ones the app knows are
+ * chips that open (Armour Bane, Multiple Wounds), as on shooting cards;
+ * notes ("Charge turn only") stay as text
+ * @param {string} rules - "Armour Bane (1), Charge turn only"
+ */
+function weaponRulesLine(rules) {
+  if (!getStepInfo())
+    return `<span class="text-wh-muted text-[9px]">${rules}</span>`;
+  // split on commas outside brackets ("Multiple Wounds (D3, …)" stays whole)
+  const parts = rules
+    .split(/,\s*(?![^()]*\))/)
+    .map((p) => p.trim().replace(/\.$/, ""))
+    .filter(Boolean);
+  const chips = [];
+  const notes = [];
+  for (const part of parts) {
+    const chip = plainChip(part, "");
+    if (chip) chips.push(renderChip({ ...chip, name: part }));
+    else notes.push(part);
+  }
+  return `<span class="inline-flex flex-wrap items-center gap-1 mt-0.5">${chips.join("")}${
+    notes.length
+      ? `<span class="text-wh-muted text-[10px]">${notes.join(", ")}</span>`
+      : ""
+  }</span>`;
+}
+
 // Renders a row descriptor as a <tbody class="text-xs"> containing one or two <tr>s.
 // Each weapon gets its own tbody so querySelectorAll(".text-xs") still finds individual
 // weapon lines (tests depend on this isolation).
@@ -103,9 +131,7 @@ function renderWeaponRow(row) {
       : row.tags || "";
   const subParts = [
     typeof row.tags === "object" && row.tags !== null ? row.tags.sub || "" : "",
-    row.rules
-      ? `<span class="text-wh-muted text-[9px]">${row.rules}</span>`
-      : "",
+    row.rules ? weaponRulesLine(row.rules) : "",
   ].filter(Boolean);
 
   return `
@@ -134,7 +160,7 @@ function renderWeaponTable(rows) {
     if (row.label !== currentLabel) {
       currentLabel = row.label;
       if (row.label) {
-        html += `<tbody><tr><td colspan="6" class="pl-1 pt-1 text-[9px] uppercase tracking-wide text-wh-accent">${row.label}</td></tr></tbody>`;
+        html += `<tbody><tr><td colspan="6" class="pl-1 pt-1.5 text-[11px] text-wh-accent-dim">${row.label}</td></tr></tbody>`;
       }
     }
     html += renderWeaponRow(row);
@@ -654,7 +680,7 @@ function renderBanners(r) {
       const modHtml = label
         ? `<span class="text-[10px] text-wh-accent-dim ml-2">${label}</span>`
         : "";
-      return `<div class="text-xs mt-0.5 pl-2 border-l-2 border-wh-accent bg-wh-accent/8"><span class="text-[9px] uppercase tracking-wide text-wh-accent-dim mr-1">Banner</span><span class="text-wh-accent">${name}</span>${modHtml}</div>`;
+      return `<div class="text-xs mt-0.5 pl-2 border-l-2 border-wh-accent bg-wh-accent/8"><span class="text-[11px] text-wh-accent-dim mr-1">Banner:</span><span class="text-wh-accent">${name}</span>${modHtml}</div>`;
     })
     .join("");
 }

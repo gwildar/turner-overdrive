@@ -233,7 +233,7 @@ export function renderChargeContext(army) {
                   }
                   ${
                     groundCharge != null
-                      ? `<span class="text-wh-phase-combat font-mono text-xs">${groundCharge}"</span>`
+                      ? `<span class="text-wh-phase-movement font-mono text-xs">${groundCharge}"</span>`
                       : ""
                   }
                 </div>

@@ -1,0 +1,540 @@
+/**
+ * An army list (ListArmy: what a list says, whichever builder made it) to
+ * the Army every screen reads, with the rules data applied: stats, weapons,
+ * rules, items, mount, saves, lores.
+ */
+
+import { formatSlug, hasRule, normaliseRuleName } from "../helpers.js";
+import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
+import { LORE_NAME_TO_KEY } from "../data/spells.js";
+import {
+  resolveWeapons,
+  resolveShootingWeapons,
+  resolveMagicItems,
+  resolveSpecialRules,
+  resolveMount,
+  resolveMagicShootingWeapons,
+  getRuleset,
+  CORE_RULESET,
+  resolveStats,
+  deriveSpellSelectionMode,
+  computeArmourSave,
+  computeWard,
+  computeRegen,
+  computeMR,
+  computePoisonedAttacks,
+  computeStomp,
+  computeImpactHits,
+  computeUnitStrength,
+  armourBaseOf,
+  clampSave,
+} from "./resolve.js";
+import {
+  ARMY_COMPOSITIONS,
+  ARMY_PHASE_CONFIG,
+} from "../data/army-compositions.js";
+import { MAGIC_ITEMS } from "../data/magic-items.js";
+import { getSupplementVersion } from "../state.js";
+
+const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => i.name.toLowerCase()));
+
+/**
+ * Some lists put a unit's kit among its special rules ("Shields",
+ * "Shortbows", "Asrai longbow"), or a Wizard's level and lore: a name that
+ * isn't a known rule but is one of those isn't a rule
+ * @param {string} name
+ */
+export function isNotARule(name) {
+  const key = normaliseRuleName(name ?? "").toLowerCase();
+  if (!key) return false;
+  // a Wizard's level and lore come through as options, not rules
+  if (/^(level \d+( \(or \d+\))? )?wizard( level \d+)?$|^lore of /.test(key))
+    return true;
+  // army-list notes, not rules ("AP -1", "D3 Warpstone Tokens", "Character
+  // Mount", "Selecting Weapon Teams", an "… Misfire Table")
+  if (
+    /^ap -?\d|^d\d+ |misfire table$|^character mount$|^selecting weapon teams$/.test(
+      key,
+    )
+  )
+    return true;
+  if (
+    /^(shields?|light armour|heavy armour|full plate armour|barding)$/.test(key)
+  )
+    return true;
+  return Boolean(
+    getWeapon(RANGED_WEAPONS, key) || getWeapon(COMBAT_WEAPONS, key),
+  );
+}
+
+/**
+ * Whether two names share a word, singular or plural ("Grail Knight",
+ * "Grail Knights"; not "Bloodletter", "Bloodcrushers Of Khorne")
+ * @param {string} a
+ * @param {string} b
+ */
+function sharesAWord(a, b) {
+  const words = (s) =>
+    new Set(
+      String(s)
+        .toLowerCase()
+        .replace(/\{[^}]*\}/g, "")
+        .split(/[^a-z\u00C0-\u024F']+/)
+        .filter((w) => w.length > 2 && !["of", "the", "and"].includes(w))
+        .map((w) =>
+          w
+            .replace(/(men|man)$/, "m")
+            .replace(/ies$/, "y")
+            .replace(/s$/, ""),
+        ),
+    );
+  const wa = words(a);
+  return [...words(b)].some((w) => wa.has(w));
+}
+
+/** A list's unit name in title case with small words lower ("Of" → "of") */
+function formatUnitName(name) {
+  return String(name).replace(/ (Of|The|And) /g, (m) => m.toLowerCase());
+}
+
+function formatFaction(armySlug) {
+  if (!armySlug) return "Unknown Faction";
+  return formatSlug(armySlug);
+}
+
+/** Item types that are magic items; any other (a Gift of Khaine) is a rule */
+const MAGIC_ITEM_TYPES = new Set([
+  "weapon",
+  "armour",
+  "talisman",
+  "enchanted-item",
+  "banner",
+  "standard",
+  "virtue",
+]);
+
+/**
+ * The unit's shooting weapons: its kit's, rules' (breath weapons), magic
+ * missile weapons', and its mount's crew's (a Scourgerunner's harpoon,
+ * shot with the crew's BS)
+ * @param {{ equipment: string[], rulesText: string, isWarMachine: boolean, unitName: string, magicItems: any[], mount: any, ruleset: import("./resolve.js").Ruleset }} kit
+ */
+function shootingWeaponsOf({
+  equipment,
+  rulesText,
+  isWarMachine,
+  unitName,
+  magicItems,
+  mount,
+  ruleset,
+}) {
+  // A war machine's list entry may name only the machine ("Bolt Thrower"),
+  // so its name stands in for equipment — but only then: other units'
+  // names aren't weapons ("Pistoliers" don't carry a lone Pistol)
+  // Rules can grant shooting attacks (breath weapons), but their bracketed
+  // qualifiers name units: "Poisoned Attacks (Doomfire Warlocks and Master
+  // only)" doesn't arm anyone with Doomfire
+  const rulesForWeapons = rulesText.replace(/\([^)]*\)/g, "");
+  const kitShooting = resolveShootingWeapons(
+    [...equipment, rulesForWeapons],
+    ruleset,
+  );
+  const weapons =
+    kitShooting.length > 0 || !isWarMachine
+      ? kitShooting
+      : resolveShootingWeapons([unitName], ruleset);
+  // Magic bows and other magic missile weapons (e.g. Hunter's Scorn)
+  for (const w of resolveMagicShootingWeapons(magicItems, ruleset))
+    if (!weapons.some((sw) => sw.name === w.name)) weapons.push(w);
+  for (const crew of mount?.crew ?? [])
+    for (const sw of resolveShootingWeapons(crew.equipment || [], ruleset)) {
+      if (weapons.some((w) => w.name === sw.name)) continue;
+      sw.crewBS = crew.bs && crew.bs !== "-" ? crew.bs : null;
+      sw.crewName = crew.name;
+      weapons.push(sw);
+    }
+  return weapons;
+}
+
+/**
+ * The unit's special rules: its list's text, then what the rules version,
+ * its gifts, its items and its rules add, less what items take away
+ * @param {{ unit: import("../types").ListUnit, rulesText: string, stats: any[], magicItems: any[], ruleset: import("./resolve.js").Ruleset }} args
+ */
+function specialRulesOf({ unit, rulesText, stats, magicItems, ruleset }) {
+  let rules = resolveSpecialRules(rulesText, ruleset).filter(
+    (r) => r.id || !isNotARule(r.displayName),
+  );
+  const sameName = (a, b) =>
+    a.displayName?.toLowerCase() === b.displayName?.toLowerCase();
+  /** a named rule, unless the unit has it (by id or name) */
+  const addNamed = (name, { needName = false } = {}) => {
+    for (const r of resolveSpecialRules(name, ruleset))
+      if (
+        r.id &&
+        !rules.some(
+          (sr) =>
+            sr.id === r.id ||
+            ((!needName || sr.displayName) && sameName(sr, r)),
+        )
+      )
+        rules.push(r);
+  };
+  /** rules something grants, unless the unit has one with that id */
+  const grant = (names = []) => {
+    for (const name of names)
+      if (!rules.some((r) => r.id === name))
+        rules.push(...resolveSpecialRules(name, ruleset));
+  };
+
+  // The rules version's own unit: rules its draft adds (a Renegade War
+  // Hydra's "If One Head is Severed"), and drops those it takes away (the
+  // list's text was written for the core rules: a v1.5.2.2 Bloodwrack
+  // Medusa has no Frenzy)
+  const versionRules =
+    Object.keys(ruleset.units).length > 0 ? stats[0]?.rules : null;
+  if (versionRules && ruleset !== CORE_RULESET) {
+    const coreRules = resolveStats(unit.id, unit.name, CORE_RULESET)?.[0]
+      ?.rules;
+    if (coreRules) {
+      const base = (n) => normaliseRuleName(String(n)).toLowerCase();
+      const kept = new Set(versionRules.map(base));
+      const dropped = new Set(coreRules.map(base).filter((r) => !kept.has(r)));
+      if (dropped.size)
+        rules = rules.filter((r) => !dropped.has(base(r.displayName ?? "")));
+    }
+  }
+  for (const name of versionRules ?? []) addNamed(name, { needName: true });
+
+  // Gifts and the like chosen as items are rules (Rune of Khaine)
+  for (const item of unit.items)
+    if (!item.holder && !MAGIC_ITEM_TYPES.has(item.type)) addNamed(item.name);
+
+  // Rules items grant (Alter Kindred aspects) or say their holder gains
+  // (Antlers of the Great Hunt: Move Through Cover), then rules that grant
+  // rules (The Exile's Vow: Stubborn and Veteran)
+  for (const item of magicItems) grant(item.grantsRules);
+  for (const item of magicItems) grant(item.gainsRules);
+  for (const rule of [...rules]) grant(rule.grantsRules);
+
+  // Rules items take away (Da Thinkin' Orc's 'At: no Impetuous)
+  const removed = new Set(
+    magicItems.flatMap((item) => item.removesRules || []),
+  );
+  return removed.size ? rules.filter((r) => !removed.has(r.id)) : rules;
+}
+
+/**
+ * Whether a ridden monster's natural save is the rider's save, making the
+ * rider's mundane armour wasted points (an import warning). Only when the
+ * rider's own armour would be no better, to avoid false positives (heavy
+ * armour and a shield, 4+, on a 4+ mount)
+ * @param {string | null} armourSave
+ * @param {any} mount
+ * @param {string[]} armour
+ * @param {string[]} equipment
+ */
+function armourSaveIsMounts(armourSave, mount, armour, equipment) {
+  if (mount?.as === undefined || !armourSave) return false;
+  const mountSave = clampSave(mount.as);
+  if (
+    parseInt(armourSave) !== mountSave ||
+    !(
+      armour.length > 0 ||
+      equipment.some((e) => e.toLowerCase().includes("armour"))
+    )
+  )
+    return false;
+  const riderBase = armourBaseOf(
+    armour.map((s) => s.toLowerCase()),
+    { gromril: false },
+  );
+  if (riderBase == null) return true;
+  const hasShield = [...equipment, ...armour].some((e) =>
+    e.toLowerCase().includes("shield"),
+  );
+  // equal counts: the mundane armour is wasted
+  return riderBase - (hasShield ? 1 : 0) >= mountSave;
+}
+
+/**
+ * The unit's command group: General, BSB, standard, musician, champion
+ * @param {string[]} command - its members' names
+ */
+function commandFlagsOf(command) {
+  const active = command.map((name) => name.toLowerCase());
+  return {
+    isGeneral: active.includes("general"),
+    isBSB: active.includes("battle standard bearer"),
+    hasChampion: active.some(
+      (n) =>
+        !n.includes("standard bearer") &&
+        !n.includes("musician") &&
+        !n.includes("general"),
+    ),
+    hasStandard: active.some((n) => n.includes("standard bearer")),
+    hasMusician: active.some((n) => n.includes("musician")),
+  };
+}
+
+/**
+ * The unit's lores: a Cursed Coven's or Vortex of Souls', else its list's;
+ * a bound-spell engine's (Engine of the Gods, Solar Engine); each as the
+ * chosen rules version names it ("naggaroth" → "naggaroth-renegade")
+ * @param {import("../types").ListUnit} unit
+ * @param {any[]} specialRules
+ * @param {string} kitText - equipment and rules text
+ * @param {Record<string, string>} loreRemaps
+ */
+function loresOf(unit, specialRules, kitText, loreRemaps) {
+  const has = (id) => specialRules.some((r) => r.id === id);
+  const lores = has("vortex of souls")
+    ? ["vortex-of-souls"]
+    : has("cursed coven")
+      ? ["dark-magic", "daemonology"]
+      : [...unit.lores];
+  const text = kitText.toLowerCase();
+  for (const [name, lore] of [
+    ["engine of the gods", "engine-of-the-gods"],
+    ["solar engine", "solar-engine"],
+  ])
+    if (text.includes(name) && !lores.includes(lore)) lores.push(lore);
+  return lores.map((l) => loreRemaps[l] || l);
+}
+
+/**
+ * Lores its special rules name (a faction lore), remapped as above
+ * (LORE_NAME_TO_KEY may give draft lore keys whatever the version)
+ * @param {string} rulesText
+ * @param {Record<string, string>} loreRemaps
+ */
+function factionLoresOf(rulesText, loreRemaps) {
+  const found = [];
+  for (const rule of rulesText ? rulesText.split(",") : []) {
+    const key =
+      LORE_NAME_TO_KEY[
+        rule
+          .trim()
+          .replace(/\s*\{[^}]*\}/g, "")
+          .replace(/\*$/, "")
+          .trim()
+          .toLowerCase()
+      ];
+    if (key && !found.includes(key)) found.push(key);
+  }
+  return found.map((l) => loreRemaps[l] || l);
+}
+
+/**
+ * Display name: the player's name for it, else its profile's (singular),
+ * else its list name (plural)
+ * @param {import("../types").ListUnit} unit
+ * @param {any[]} stats
+ */
+function displayNameOf(unit, stats) {
+  let name = unit.customName || "";
+  if (!name && stats?.[0]) {
+    name = stats[0].Name;
+    // the first profile is a rider whose name isn't the unit's: Bloodcrushers
+    // of Khorne are Bloodletters on Juggernauts
+    if (unit.name && !sharesAWord(name, unit.name))
+      name = formatUnitName(unit.name);
+  }
+  return (name || unit.name || "Unit").replace(/\{[^}]*\}/g, "").trim();
+}
+
+/**
+ * A detachment (the beasts in a Wood Elf Beast Pack)
+ * @param {import("../types").ListDetachment} det
+ * @param {import("./resolve.js").Ruleset} ruleset
+ */
+function parseDetachment(det, ruleset) {
+  return {
+    id: det.id,
+    name: det.name,
+    strength: det.strength,
+    points: det.points,
+    stats: resolveStats(det.id, det.name, ruleset),
+    weapons: resolveWeapons(det.equipment, [], ruleset),
+    specialRules: resolveSpecialRules(det.rules.join(", "), ruleset),
+  };
+}
+
+/**
+ * A unit of an army list, with the rules data applied
+ * @param {import("../types").ListUnit} u
+ * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
+ * @returns {import("../types").Unit}
+ */
+function unitFromList(u, ruleset = CORE_RULESET) {
+  const id = u.id;
+  const equipment = [...u.equipment, ...u.options];
+  const armour = [...u.armour];
+  const rulesText = [...u.rules, u.options.join(", ")]
+    .filter(Boolean)
+    .join(", ");
+  // magic items: the unit's, those named among its gear (named characters),
+  // then its command group's ("Sword of Might (Champion)")
+  const magicItemNames = u.items.filter((i) => !i.holder).map((i) => i.name);
+  for (const part of [...equipment, ...armour].flatMap((e) =>
+    e.split(",").map((s) => s.trim()),
+  ))
+    if (MAGIC_ITEM_NAMES.has(part.toLowerCase())) magicItemNames.push(part);
+  const commandItems = new Set();
+  for (const item of u.items.filter((i) => i.holder)) {
+    magicItemNames.push(`${item.name} (${item.holder})`);
+    commandItems.add(item.name.toLowerCase());
+  }
+
+  // Stats from units.js (source of truth)
+  const stats = resolveStats(id, u.name, ruleset);
+  // A list that names no equipment at all (Battle Builder's Merwyrm): the
+  // unit's own kit from its profile (a single-profile unit only: a Squig
+  // Herd's kit is split between herders and squigs)
+  if (u.equipment.length === 0 && stats.length === 1 && stats[0]?.equipment)
+    equipment.push(...stats[0].equipment);
+
+  const weapons = resolveWeapons(equipment, magicItemNames, ruleset);
+  // a command group's items are the champion's (a standard's is the unit's)
+  const magicItems = resolveMagicItems(magicItemNames, ruleset).map((item) =>
+    commandItems.has(item.name.toLowerCase()) && item.type !== "banner"
+      ? { ...item, championOnly: true }
+      : item,
+  );
+  const specialRules = specialRulesOf({
+    unit: u,
+    rulesText,
+    stats,
+    magicItems,
+    ruleset,
+  });
+  const spellSelectionMode = deriveSpellSelectionMode(magicItems, specialRules);
+
+  const mount = resolveMount(u.mount, ruleset);
+  const shootingWeapons = shootingWeaponsOf({
+    equipment,
+    rulesText,
+    isWarMachine: (stats[0]?.troopType ?? []).includes("WM"),
+    unitName: u.name || "",
+    magicItems,
+    mount,
+    ruleset,
+  });
+
+  const armourSave = computeArmourSave(
+    equipment,
+    armour,
+    magicItems,
+    mount,
+    specialRules,
+    stats,
+  );
+  // stats[0].Stomps / stats[0]["Impact-Hits"] are authoritative for supplement overrides
+  // (e.g. war-hydra-renegade has D3+1 stomps vs legacy D3 in the OWB fixture text).
+  const stomp = stats?.[0]?.Stomps ?? computeStomp(mount, specialRules);
+  const impactHits =
+    stats?.[0]?.["Impact-Hits"] ??
+    computeImpactHits(mount, specialRules) ??
+    magicItems.find((item) => item.impactHits)?.impactHits ??
+    null;
+
+  // lores drive spell selection only; whether the unit picks spells is
+  // spellSelectionMode
+  const lores = loresOf(
+    u,
+    specialRules,
+    [...equipment, rulesText].join(", "),
+    ruleset.loreRemaps,
+  );
+  const isCaster = lores.length > 0;
+
+  /** @type {Omit<import("../types").Unit, "unitStrength">} */
+  const unit = {
+    id,
+    name: displayNameOf(u, stats),
+    // a name the player gave the unit, shown as written (not pluralised)
+    customName: Boolean(u.customName),
+    category: u.category,
+    strength: u.strength,
+    points: u.points,
+    stats,
+    weapons,
+    shootingWeapons,
+    magicItems,
+    specialRules,
+    mount: mount || null,
+    armourSave,
+    armourSaveFromMount: armourSaveIsMounts(
+      armourSave,
+      mount,
+      armour,
+      equipment,
+    ),
+    ward: computeWard(magicItems, specialRules),
+    regen: computeRegen(magicItems, specialRules),
+    magicResistance: computeMR(magicItems, specialRules, mount),
+    poisonedAttacks: computePoisonedAttacks(specialRules, ruleset),
+    stomp,
+    impactHits,
+    detachments: u.detachments.map((det) => parseDetachment(det, ruleset)),
+    ...commandFlagsOf(u.command),
+    isCaster,
+    wizardLevel: isCaster ? u.wizardLevel : null,
+    lores,
+    spellSelectionMode,
+    activeLore: u.activeLore || null,
+    factionLores: factionLoresOf(rulesText, ruleset.loreRemaps),
+  };
+
+  return { ...unit, unitStrength: computeUnitStrength(unit) };
+}
+
+/**
+ * An army list, with the rules data applied: the Army every screen reads
+ * @param {import("../types").ListArmy} list
+ * @returns {import("../types").Army}
+ */
+export function armyFromList(list) {
+  const composition = list.composition || "";
+  // Core data, plus the chosen supplement version for Renegade compositions
+  const ruleset = getRuleset(composition, getSupplementVersion(composition));
+  const units = list.units.map((u) => unitFromList(u, ruleset));
+
+  // Apply Army of Infamy composition bonuses if applicable
+  if (composition && ARMY_COMPOSITIONS[composition]) {
+    const bonusRules = ARMY_COMPOSITIONS[composition].rules || [];
+    for (const bonus of bonusRules) {
+      for (const unit of units) {
+        const byId = (bonus.unitIds ?? []).some((unitId) =>
+          unit.id.startsWith(unitId + "."),
+        );
+        const byRule = bonus.withRule && hasRule(unit, bonus.withRule);
+        if (!byId && !byRule) continue;
+        if (unit.specialRules.some((r) => r.displayName === bonus.rule))
+          continue;
+        // the rule itself, so its ward and the like apply (a name the rules
+        // data doesn't know stays a bare name, shown as written)
+        const [resolved] = resolveSpecialRules(bonus.rule, ruleset);
+        unit.specialRules.push(
+          resolved?.id
+            ? resolved
+            : { id: null, displayName: bonus.rule, phases: [] },
+        );
+        // e.g. Warriors of Faith: a 5+ Ward save
+        unit.ward = computeWard(unit.magicItems, unit.specialRules);
+      }
+    }
+  }
+
+  const phaseConfig = ARMY_PHASE_CONFIG[list.army] || {};
+  return {
+    name: list.name || "Unknown Army",
+    armySlug: list.army || "",
+    faction: formatFaction(list.army),
+    points: list.points || 0,
+    composition: composition || null,
+    supplementVersion: ruleset.version,
+    units,
+    skipPhases: phaseConfig.skipPhases || [],
+  };
+}

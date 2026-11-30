@@ -15,7 +15,7 @@ import process from "node:process";
 import path from "node:path";
 import catalog from "../data/battle-builder-catalog.json";
 import { battleBuilderToOwb } from "../parsers/from-battle-builder.js";
-import { isNotARule } from "../parsers/from-owb.js";
+import { isNotARule } from "../parsers/army-from-list.js";
 import { parseArmyList } from "../army.js";
 import { findRule } from "../data/special-rules.js";
 import { findMagicItem } from "../data/magic-items.js";

@@ -500,6 +500,76 @@ export interface Unit {
   unitStrength: number;
 }
 
+/**
+ * An army list as the app reads it, whatever builder made it: what the list
+ * says, before any rules data is applied (armyFromList turns it into an
+ * Army). Old World Builder files become one through owbToList, Battle
+ * Builder files through bbToList.
+ */
+export interface ListArmy {
+  format: "list";
+  name: string;
+  /** The army's slug, e.g. "dark-elves" */
+  army: string;
+  /** The composition, e.g. "de-renegade"; "" for none */
+  composition: string;
+  points: number;
+  /** The Renegade rules version the list was built for, if it says */
+  supplementVersion?: string | null;
+  units: ListUnit[];
+}
+
+/** One unit of a list, as the list gives it */
+export interface ListUnit {
+  /** "<unit key>.<anything unique>": stats are looked up by the key */
+  id: string;
+  /** The list's name for the unit ("Repeater Crossbowmen") */
+  name: string;
+  /** A name the player gave it */
+  customName?: string;
+  category: UnitCategory;
+  strength: number;
+  /** Its whole cost: models, options, items, detachments */
+  points: number;
+  /** Weapons and kit, as listed (one entry may name several) */
+  equipment: string[];
+  armour: string[];
+  /** Options chosen (upgrades, attachments): their names may be rules */
+  options: string[];
+  /** Special rules as listed (one entry may hold several, comma-separated) */
+  rules: string[];
+  /** Magic items, and the like chosen as items (Gifts of Khaine) */
+  items: ListItem[];
+  /** The mount ridden, or null on foot */
+  mount: string | null;
+  /** Command group: "General", "Battle Standard Bearer", "Musician", a champion… */
+  command: string[];
+  lores: string[];
+  activeLore: string | null;
+  /** The Level of Wizardry the list gives, if any */
+  wizardLevel: number | null;
+  detachments: ListDetachment[];
+}
+
+export interface ListItem {
+  name: string;
+  /** "weapon", "armour", "talisman", "enchanted-item", "banner", "standard",
+   * "virtue"; anything else (a gift) is a rule */
+  type?: string;
+  /** The command-group model carrying it ("Champion"), if not the unit */
+  holder?: string;
+}
+
+/** A detachment of a unit (the beasts in a Wood Elf Beast Pack) */
+export interface ListDetachment {
+  id: string;
+  name: string;
+  strength: number;
+  points: number;
+  equipment: string[];
+  rules: string[];
+}
+
 export interface Army {
   name: string;
   /** OWB army id, e.g. "dark-elves". */

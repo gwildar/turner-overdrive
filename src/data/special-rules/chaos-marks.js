@@ -3,9 +3,14 @@ const RULES = [
   {
     id: "mark of chaos undivided",
     displayName: "Mark of Chaos Undivided",
-    passive: true,
+
     description: "Re-roll any failed Fear, Panic, or Terror tests.",
-    phases: [],
+    // Fear and Terror when charged or fighting; Panic when shot at
+    phases: [
+      { subPhaseId: "declare-charges", opponentOnly: true },
+      { subPhaseId: "shoot", opponentOnly: true },
+      "choose-fight",
+    ],
   },
   {
     id: "mark of khorne",

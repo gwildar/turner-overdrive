@@ -180,6 +180,8 @@ for (const t of data.traits)
     n: msg(t.name),
     k: kindOf.get(t.categoryId) ?? null,
     c: t.cost ?? 0,
+    // a unit's Chaotic Traits cost per model (Unnatural Fortitude: 2 each)
+    ...(t.costScaling === "perModel" ? { pm: 1 } : {}),
   };
 
 // Force templates: the rules version Renegade ones name ("Renegades V2

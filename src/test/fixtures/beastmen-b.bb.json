@@ -1,0 +1,346 @@
+{
+  "name": "Imported list (shared)",
+  "factionId": "tow/beastmen-brayherds",
+  "forceTemplateId": "tow/beastmen-brayherds/wild-herd",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "compositionRuleIds": [],
+  "pointsLimit": 2000,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/beastmen-brayherds/bray-shaman",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "bray-shaman-wizard-level",
+          "optionId": "level-2-wizard"
+        },
+        {
+          "groupId": "bray-shaman-lore",
+          "optionId": "lore-of-daemonology"
+        },
+        {
+          "groupId": "bray-shaman-default-equipment",
+          "optionId": "braystaff"
+        },
+        {
+          "groupId": "bray-shaman-mount",
+          "optionId": "on-foot"
+        }
+      ],
+      "traitIds": ["tow/common/spelleater-axe", "tow/common/lore-familiar"]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/beastmen-brayherds/bray-shaman",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "bray-shaman-wizard-level",
+          "optionId": "level-1-wizard"
+        },
+        {
+          "groupId": "bray-shaman-lore",
+          "optionId": "lore-of-daemonology"
+        },
+        {
+          "groupId": "bray-shaman-default-equipment",
+          "optionId": "braystaff"
+        },
+        {
+          "groupId": "bray-shaman-mount",
+          "optionId": "on-foot"
+        }
+      ],
+      "traitIds": ["tow/common/ruby-ring-of-ruin"]
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/beastmen-brayherds/bray-shaman",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "bray-shaman-wizard-level",
+          "optionId": "level-1-wizard"
+        },
+        {
+          "groupId": "bray-shaman-lore",
+          "optionId": "lore-of-daemonology"
+        },
+        {
+          "groupId": "bray-shaman-default-equipment",
+          "optionId": "braystaff"
+        },
+        {
+          "groupId": "bray-shaman-mount",
+          "optionId": "on-foot"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/beastmen-brayherds/great-bray-shaman",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "great-bray-shaman-wizard-level",
+          "optionId": "level-4-wizard"
+        },
+        {
+          "groupId": "great-bray-shaman-lore",
+          "optionId": "lore-of-elementalism"
+        },
+        {
+          "groupId": "great-bray-shaman-default-equipment",
+          "optionId": "braystaff"
+        },
+        {
+          "groupId": "great-bray-shaman-mount",
+          "optionId": "on-foot"
+        }
+      ],
+      "traitIds": ["tow/common/tome-of-spellcraft"]
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/beastmen-brayherds/great-bray-shaman",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "great-bray-shaman-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "great-bray-shaman-wizard-level",
+          "optionId": "level-3-wizard"
+        },
+        {
+          "groupId": "great-bray-shaman-lore",
+          "optionId": "lore-of-elementalism"
+        },
+        {
+          "groupId": "great-bray-shaman-default-equipment",
+          "optionId": "braystaff"
+        },
+        {
+          "groupId": "great-bray-shaman-mount",
+          "optionId": "on-foot"
+        }
+      ],
+      "traitIds": [
+        "tow/beastmen-brayherds/chaos-mutations/gnarled-hide",
+        "tow/beastmen-brayherds/chaos-mutations/slug-skin",
+        "tow/beastmen-brayherds-magic-items/the-black-maul",
+        "tow/beastmen-brayherds-magic-items/full-plate-chaos-armour"
+      ]
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/beastmen-brayherds/wargor",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "wargor-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "wargor-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "wargor-bsb",
+          "optionId": "battle-standard-bearer"
+        },
+        {
+          "groupId": "wargor-mount",
+          "optionId": "on-foot"
+        }
+      ],
+      "traitIds": [
+        "tow/beastmen-brayherds-magic-items/vitriolic-totem",
+        "tow/common/charmed-shield"
+      ]
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/beastmen-brayherds/gor-herds",
+      "quantity": 44,
+      "selectedOptions": [
+        {
+          "groupId": "gor-herds-base-equipment",
+          "optionId": "additional-hand-weapons"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "true-horn"
+        },
+        {
+          "groupId": "gor-herds-true-horn-equipment",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": ["tow/common/monster-hunter-s-tapestry"]
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/beastmen-brayherds/gor-herds",
+      "quantity": 13,
+      "selectedOptions": [
+        {
+          "groupId": "gor-herds-base-equipment",
+          "optionId": "additional-hand-weapons"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "true-horn"
+        },
+        {
+          "groupId": "gor-herds-true-horn-equipment",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": ["tow/beastmen-brayherds-magic-items/scourge-of-the-burdened"]
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/beastmen-brayherds/gor-herds",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "gor-herds-base-equipment",
+          "optionId": "additional-hand-weapons"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "true-horn"
+        },
+        {
+          "groupId": "gor-herds-true-horn-equipment",
+          "optionId": "great-weapon"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u10",
+      "unitEntryId": "tow/beastmen-brayherds/gor-herds",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "gor-herds-base-equipment",
+          "optionId": "additional-hand-weapons"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "true-horn"
+        },
+        {
+          "groupId": "gor-herds-true-horn-equipment",
+          "optionId": "great-weapon"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u11",
+      "unitEntryId": "tow/beastmen-brayherds/primal-warherds",
+      "quantity": 21,
+      "modelQuantities": {
+        "primal-warherds/gor": 11,
+        "primal-warherds/ungor": 10
+      },
+      "selectedOptions": [
+        {
+          "groupId": "primal-warherds-ambushers",
+          "optionId": "ambushers"
+        },
+        {
+          "groupId": "primal-warherds-gor-weapon",
+          "optionId": "gor-additional-hand-weapons"
+        },
+        {
+          "groupId": "primal-warherds-ungor-weapon",
+          "optionId": "ungor-thrusting-spears"
+        },
+        {
+          "groupId": "primal-warherds-command",
+          "optionId": "foe-render"
+        },
+        {
+          "groupId": "primal-warherds-foe-render-equipment",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "primal-warherds-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "primal-warherds-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u12",
+      "unitEntryId": "tow/beastmen-brayherds/ungor-herds",
+      "quantity": 12,
+      "selectedOptions": [
+        {
+          "groupId": "ungor-herds-weapon",
+          "optionId": "shortbows"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u13",
+      "unitEntryId": "tow/beastmen-brayherds/harpies",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "harpies-default-equipment",
+          "optionId": "hand-weapons-claws"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u14",
+      "unitEntryId": "tow/beastmen-brayherds/harpies",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "harpies-default-equipment",
+          "optionId": "hand-weapons-claws"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u15",
+      "unitEntryId": "tow/beastmen-brayherds/herdstone",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    }
+  ],
+  "id": "32db0900-05fd-433a-831c-835e0e094686",
+  "builderEditedAt": "2026-11-30T12:24:24.850Z"
+}

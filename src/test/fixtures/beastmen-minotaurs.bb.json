@@ -1,0 +1,370 @@
+{
+  "name": "Minotaur Blood Herd",
+  "factionId": "tow/beastmen-brayherds",
+  "forceTemplateId": "tow/beastmen-brayherds/minotaur-blood-herd",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "pointsLimit": 2600,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/beastmen-brayherds/doombull",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "doombull-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "doombull-shield",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "doombull-armour",
+          "optionId": "no-armour"
+        }
+      ],
+      "traitIds": [
+        "tow/common/scale-of-false-promise",
+        "tow/common/talisman-of-protection",
+        "tow/beastmen-brayherds-magic-items/scimitar-of-skultar"
+      ]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/beastmen-brayherds/bray-shaman",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "bray-shaman-default-equipment",
+          "optionId": "braystaff"
+        },
+        {
+          "groupId": "bray-shaman-wizard-level",
+          "optionId": "level-2-wizard"
+        },
+        {
+          "groupId": "bray-shaman-mount",
+          "optionId": "on-foot"
+        },
+        {
+          "groupId": "bray-shaman-lore",
+          "optionId": "lore-of-elementalism"
+        }
+      ],
+      "traitIds": ["tow/beastmen-brayherds-magic-items/daemon-heart"]
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/beastmen-brayherds/centigor-chieftain",
+      "customName": "Warhoof",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "centigor-chieftain-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "centigor-chieftain-thrown",
+          "optionId": "throwing-axes"
+        },
+        {
+          "groupId": "centigor-chieftain-shield",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "centigor-chieftain-armour",
+          "optionId": "no-armour"
+        }
+      ],
+      "traitIds": ["tow/beastmen-brayherds-magic-items/full-plate-chaos-armour"]
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/beastmen-brayherds/doombull",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "doombull-weapon",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "doombull-shield",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "doombull-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "doombull-armour",
+          "optionId": "no-armour"
+        }
+      ],
+      "traitIds": [
+        "tow/common/armour-of-destiny",
+        "tow/common/periapt-of-soul-exchange"
+      ]
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/beastmen-brayherds/gorebull",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "gorebull-weapon",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "gorebull-shield",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "gorebull-bsb",
+          "optionId": "battle-standard-bearer"
+        },
+        {
+          "groupId": "gorebull-armour",
+          "optionId": "no-armour"
+        }
+      ],
+      "traitIds": ["tow/beastmen-brayherds-magic-items/full-plate-chaos-armour"]
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/beastmen-brayherds/bray-shaman",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "bray-shaman-default-equipment",
+          "optionId": "braystaff"
+        },
+        {
+          "groupId": "bray-shaman-wizard-level",
+          "optionId": "level-1-wizard"
+        },
+        {
+          "groupId": "bray-shaman-mount",
+          "optionId": "on-foot"
+        },
+        {
+          "groupId": "bray-shaman-lore",
+          "optionId": "lore-of-daemonology"
+        }
+      ],
+      "traitIds": ["tow/beastmen-brayherds-magic-items/chalice-of-dark-rain"]
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/beastmen-brayherds/centigor-chieftain",
+      "customName": "Warhoof",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "centigor-chieftain-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "centigor-chieftain-thrown",
+          "optionId": "throwing-axes"
+        },
+        {
+          "groupId": "centigor-chieftain-shield",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "centigor-chieftain-armour",
+          "optionId": "no-armour"
+        }
+      ],
+      "traitIds": ["tow/beastmen-brayherds-magic-items/full-plate-chaos-armour"]
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/beastmen-brayherds/herdstone",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/beastmen-brayherds/minotaur-herds",
+      "quantity": 4,
+      "selectedOptions": [
+        {
+          "groupId": "minotaur-herds-default-equipment",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "minotaur-herds-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "minotaur-herds-weapon",
+          "optionId": "great-weapon",
+          "quantity": 4
+        },
+        {
+          "groupId": "minotaur-herds-shield",
+          "optionId": "shield",
+          "quantity": 4
+        },
+        {
+          "groupId": "minotaur-herds-command",
+          "optionId": "bloodkine"
+        },
+        {
+          "groupId": "minotaur-herds-command",
+          "optionId": "standard-bearer"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u10",
+      "unitEntryId": "tow/beastmen-brayherds/gor-herds",
+      "quantity": 29,
+      "selectedOptions": [
+        {
+          "groupId": "gor-herds-base-equipment",
+          "optionId": "additional-hand-weapons"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "true-horn"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "gor-herds-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": ["tow/common/monster-hunter-s-tapestry"]
+    },
+    {
+      "id": "imported-u11",
+      "unitEntryId": "tow/beastmen-brayherds/ungor-herds",
+      "quantity": 15,
+      "selectedOptions": [
+        {
+          "groupId": "ungor-herds-weapon",
+          "optionId": "shortbows"
+        },
+        {
+          "groupId": "ungor-herds-command",
+          "optionId": "half-horn"
+        },
+        {
+          "groupId": "ungor-herds-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "ungor-herds-ambushers",
+          "optionId": "ambushers"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u12",
+      "unitEntryId": "tow/beastmen-brayherds/minotaur-herds",
+      "quantity": 4,
+      "selectedOptions": [
+        {
+          "groupId": "minotaur-herds-default-equipment",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "minotaur-herds-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "minotaur-herds-weapon",
+          "optionId": "great-weapon",
+          "quantity": 4
+        },
+        {
+          "groupId": "minotaur-herds-shield",
+          "optionId": "shield",
+          "quantity": 4
+        },
+        {
+          "groupId": "minotaur-herds-command",
+          "optionId": "bloodkine"
+        },
+        {
+          "groupId": "minotaur-herds-command",
+          "optionId": "standard-bearer"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u13",
+      "unitEntryId": "tow/beastmen-brayherds/centigor-herds",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "centigor-herds-weapon",
+          "optionId": "great-weapons-replace-shields"
+        },
+        {
+          "groupId": "centigor-herds-equipment",
+          "optionId": "throwing-axes"
+        },
+        {
+          "groupId": "centigor-herds-command",
+          "optionId": "gorehoof"
+        },
+        {
+          "groupId": "centigor-herds-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "centigor-herds-ambushers",
+          "optionId": "ambushers"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u14",
+      "unitEntryId": "tow/beastmen-brayherds/dragon-ogres",
+      "quantity": 3,
+      "selectedOptions": [
+        {
+          "groupId": "dragon-ogres-weapon",
+          "optionId": "great-weapons"
+        },
+        {
+          "groupId": "dragon-ogres-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "dragon-ogres-command",
+          "optionId": "shartak"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u15",
+      "unitEntryId": "tow/beastmen-brayherds/harpies",
+      "quantity": 10,
+      "selectedOptions": [
+        {
+          "groupId": "harpies-default-equipment",
+          "optionId": "hand-weapons-claws"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "id": "0d3f6377-73eb-4c41-aadf-b9004489ebde",
+  "builderEditedAt": "2026-11-30T12:25:29.140Z"
+}

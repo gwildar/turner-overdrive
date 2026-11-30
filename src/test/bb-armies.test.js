@@ -30,6 +30,10 @@ const loadBB = (name) =>
     ),
   );
 const LISTS = {
+  // a unit's Chaotic Traits cost per model
+  "warriors-of-chaos": 2200,
+  "beastmen-minotaurs": 2600,
+  "beastmen-a": 2000,
   "empire-grand-army": 1984,
   "empire-nuln": 2170,
   "grand-cathay": 1998,
@@ -77,7 +81,14 @@ describe("Battle Builder lists: Empire, Grand Cathay and Dwarfs", () => {
     expect(general.specialRules.map((r) => r.id)).toContain("hold the line!");
   });
 
-  it.each([...Object.keys(LISTS), "dwarfs", "dwarfs-expeditionary"])(
+  it.each([
+    ...Object.keys(LISTS),
+    "dwarfs",
+    "dwarfs-expeditionary",
+    "beastmen-minotaurs",
+    "beastmen-a",
+    "beastmen-b",
+  ])(
     "%s: every step shows its rules and items as chips, with no errors",
     (name) => {
       const army = loadBB(name);

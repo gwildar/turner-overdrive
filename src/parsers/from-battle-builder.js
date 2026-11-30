@@ -290,7 +290,13 @@ export function battleBuilderToOwb(json, catalog) {
       .filter((id) => catalog.traits[id])
       .map((id) => {
         const t = catalog.traits[id];
-        return { name_en: t.n, type: t.k, points: template.t?.[id] ?? t.c };
+        const cost = template.t?.[id] ?? t.c;
+        // some cost per model (a unit's Chaotic Traits)
+        return {
+          name_en: t.n,
+          type: t.k,
+          points: t.pm ? cost * strength : cost,
+        };
       });
     if (selected.length) raw.items.push({ name_en: "Magic Items", selected });
 

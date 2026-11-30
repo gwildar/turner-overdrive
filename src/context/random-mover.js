@@ -1,4 +1,5 @@
 import { panel } from "./panel.js";
+import { getStepInfo, unitChips } from "./chips.js";
 import { unitLabel } from "../utils/unit-name.js";
 import { randomMovement } from "../helpers.js";
 
@@ -37,6 +38,7 @@ export function renderRandomMoverContext(army) {
               <span class="flex items-center gap-1 shrink-0" title="Roll for the maximum distance moved">${dice}</span>
             </div>
             ${move.dice.length > 1 ? '<p class="text-[11px] text-wh-muted mt-0.5">Different dice in the unit: roll each and use the lowest.</p>' : ""}
+            ${getStepInfo() ? unitChips(getStepInfo(), u.id) : ""}
           </div>
         `;
           })

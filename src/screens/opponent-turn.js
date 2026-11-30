@@ -15,14 +15,6 @@ import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderChargeContext } from "../context/charge.js";
 import { renderShootingContext } from "../context/shooting.js";
 import {
-  renderMagicItemsContext,
-  renderVirtuesContext,
-} from "../context/items.js";
-import {
-  renderSpecialRulesForPhase,
-  renderMagicForPhase,
-} from "../context/special-rules-context.js";
-import {
   renderCombatWeaponsContext,
   renderDefensiveStatsContext,
 } from "../context/combat-weapons.js";
@@ -31,7 +23,13 @@ import { bindFormationControls } from "../context/formation.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
 import { navigate } from "../navigate.js";
-import { setStepInfo } from "../context/chips.js";
+import {
+  setStepInfo,
+  opponentPhaseInfo,
+  resetCoverage,
+  renderUnitsPanel,
+} from "../context/chips.js";
+import { renderMiscastTable } from "../context/miscast.js";
 import { getCasters } from "../army.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
@@ -104,36 +102,42 @@ export function renderOpponentTurnScreen(army) {
  * @returns {string}
  */
 function renderOpponentPhaseContext(army, phase) {
-  // (rules and items as chips come to the opponent's turn later)
-  setStepInfo(null);
   const lightweight = getDisplayMode() === "lightweight";
   let html = "";
+  // your rules and items as chips on your units (the modal shows each)
+  const info = opponentPhaseInfo(army, phase);
+  resetCoverage();
 
   if (phase.id === "strategy" && getScenarioOptions().specialFeatures)
     html += renderSpecialFeaturesTable();
 
   if (!lightweight && phase.id === "movement") {
+    // folded away: its units get their chips below, not hidden in here
+    setStepInfo(null);
     html += `<details><summary class="text-sm font-bold text-wh-phase-combat mb-3">Charge Distances</summary>${renderChargeContext(army)}</details>`;
+    setStepInfo(info);
     // charge reactions: Stand & Shoot or Fire & Flee
     html += renderShootingContext(army, { chargeReaction: true });
   }
+  setStepInfo(info);
   // your units' defences, and their losses from shooting and magic
   if (phase.id === "shooting") html += renderDefensiveStatsContext(army);
   if (!lightweight && phase.id === "combat")
     html += renderCombatWeaponsContext(army);
-  // assailment spells are on the combat cards, under whoever casts them
   if (phase.id === "scoring")
     html +=
       renderArmyStatus(army) + renderLossesPanel(army) + renderScoringUI(army);
-  html += renderMagicItemsContext(army, phase.id, null);
-  html += renderVirtuesContext(army, phase.id, null);
-  html += renderSpecialRulesForPhase(army, phase);
-  // Miscast table shown on opponent's turn only — your caster can miscast a dispel
-  // attempt, or the opponent's caster can miscast. Not shown on your own turn since
-  // the conjuration sub-phase already has the miscast reference.
-  // (not in combat: spells and the Miscast table are on the combat cards)
-  if (phase.id !== "scoring" && phase.id !== "combat")
-    html += renderMagicForPhase(army, phase, getCasters(army).length > 0);
+  // units no panel showed
+  html += renderUnitsPanel(army, info, "Your Units");
+  setStepInfo(null);
+  // a Wizard may miscast dispelling (not in combat: spells and the table
+  // are on the combat cards)
+  if (
+    phase.id !== "scoring" &&
+    phase.id !== "combat" &&
+    getCasters(army).length > 0
+  )
+    html += `<div class="mb-4 rounded-lg border border-wh-purple/30 px-4 pb-3">${renderMiscastTable()}</div>`;
 
   return html;
 }

@@ -918,6 +918,7 @@ export function renderDefensiveStatsContext(army) {
               ${r.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}
               <span class="ml-auto">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}</span>
             </div>
+            ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
             ${r.casualties && r.id ? renderCasualtyControls(r.id, r.casualties, { context: "shooting" }) : ""}
             ${(r.chars || [])
               .map(

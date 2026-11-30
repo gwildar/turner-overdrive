@@ -11,10 +11,15 @@
  * [data-info] chip from what renderChip registered for it.
  */
 import { panel } from "./panel.js";
-import { yourRulesAt, inMagicPanel } from "./special-rules-context.js";
+import {
+  yourRulesAt,
+  inMagicPanel,
+  opponentRulesIn,
+} from "./special-rules-context.js";
 import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
+import { unitLabel } from "../utils/unit-name.js";
 import { isMachineWeaponRule } from "../helpers.js";
 import { findMagicItem } from "../data/magic-items.js";
 
@@ -38,6 +43,50 @@ const registry = new Map();
  * @returns {Map<string, Chip[]>}
  */
 export function stepInfo(army, stepId, phaseId) {
+  const rules = yourRulesAt(army, stepId).filter(
+    ({ unit, rule }) =>
+      // casting rules live with the spells (Magic panel, combat cards)
+      !inMagicPanel(rule, stepId) &&
+      // the Reserve Move panel explains its own rule
+      !(stepId === "reserve-moves" && rule.id === "reserve move") &&
+      // in combat, not the war machine's own weapon rules (its crew fight)
+      !(
+        stepId === "choose-fight" && isMachineWeaponRule(unit, rule.displayName)
+      ),
+  );
+  return collectInfo(
+    army,
+    rules,
+    (item) =>
+      itemShownAt(item, phaseId, stepId) &&
+      // the Scoring step lists pledges in their own panel
+      !(stepId === "scoring" && item.type === "pledge"),
+  );
+}
+
+/**
+ * Each unit's rules and items in a phase of your opponent's turn
+ * @param {import("../types").Army} army
+ * @param {{ id: import("../types").PhaseId, subPhases: { id: string }[] }} phase
+ * @returns {Map<string, Chip[]>}
+ */
+export function opponentPhaseInfo(army, phase) {
+  const rules = opponentRulesIn(army, phase).filter(
+    ({ unit, rule }) =>
+      !(phase.id === "combat" && isMachineWeaponRule(unit, rule.displayName)),
+  );
+  return collectInfo(army, rules, (item) => itemShownAt(item, phase.id, null));
+}
+
+/**
+ * Rule entries and items as chips, by the unit they show on (a joined
+ * character's on its unit)
+ * @param {import("../types").Army} army
+ * @param {{ unit: import("../types").Unit, rule: import("../types").SpecialRule, phase: import("../types").RulePhase }[]} rules
+ * @param {(item: any) => boolean} itemShown
+ * @returns {Map<string, Chip[]>}
+ */
+function collectInfo(army, rules, itemShown) {
   const { joinedTo } = joinedCharacters(army);
   /** @type {Map<string, string>} */
   const hostOf = new Map();
@@ -54,20 +103,29 @@ export function stepInfo(army, stepId, phaseId) {
     const same = list.find((c) => c.key === chip.key);
     if (same) {
       if (!same.units.includes(unit.name)) same.units.push(unit.name);
-    } else list.push({ ...chip, units: [unit.name] });
+      return;
+    }
+    // one chip per rule: a rule with an entry for each step of the phase
+    // (Peasantry in Start of Turn and Command) shows both texts in one
+    const named = list.find(
+      (c) => c.kind === chip.kind && c.name === chip.name,
+    );
+    if (named) {
+      if (chip.text && !named.text.includes(chip.text))
+        named.text = named.text ? `${named.text} ${chip.text}` : chip.text;
+      named.table ??= chip.table;
+      named.inline ||= chip.inline;
+      if (!named.units.includes(unit.name)) named.units.push(unit.name);
+      return;
+    }
+    list.push({ ...chip, units: [unit.name] });
   };
-
-  for (const { unit, rule, phase } of yourRulesAt(army, stepId)) {
-    // casting rules live with the spells (Magic panel, combat cards)
-    if (inMagicPanel(rule, stepId)) continue;
-    // in combat, not the war machine's own weapon rules (its crew fight)
-    if (
-      stepId === "choose-fight" &&
-      isMachineWeaponRule(unit, rule.displayName)
-    )
-      continue;
+  for (const { unit, rule, phase } of rules)
     add(unit, {
-      key: `rule:${rule.id}:${stepId}:${phase.description ?? ""}`.slice(0, 200),
+      key: `rule:${rule.id}:${phase.subPhaseId}:${phase.description ?? ""}`.slice(
+        0,
+        200,
+      ),
       name: rule.displayName,
       kind: "rule",
       text: phase.description ?? rule.description ?? "",
@@ -75,10 +133,9 @@ export function stepInfo(army, stepId, phaseId) {
       units: [],
       inline: MUST_NOT_MISS.has(rule.id),
     });
-  }
   for (const unit of army.units)
     for (const item of unit.magicItems || []) {
-      if (!item || !itemShownAt(item, phaseId, stepId)) continue;
+      if (!item || !itemShown(item)) continue;
       add(unit, {
         key: `item:${item.name}`,
         name: item.name,
@@ -231,7 +288,7 @@ export function renderUnitsPanel(army, info, title = "Units") {
       .map(
         (u) => `
       <div class="p-2 rounded bg-wh-card text-sm">
-        <span class="text-wh-text font-semibold">${u.name}</span>
+        <span class="text-wh-text font-semibold">${unitLabel(u)}</span>
         ${unitChips(info, u.id)}
       </div>`,
       )

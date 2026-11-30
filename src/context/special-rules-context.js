@@ -342,20 +342,29 @@ export function magicRulesAt(army, stepId) {
 }
 
 /**
+ * Your rule entries in a whole phase of the opponent's turn, step by step
+ * @param {import("../types").Army} army
+ * @param {{ subPhases: { id: string }[] }} phase
+ */
+export function opponentRulesIn(army, phase) {
+  const round = getRound();
+  const all = [...ruleEntries(army)].filter(
+    ({ phase: p }) => !(p.fromRound && round < p.fromRound) && !p.yourTurnOnly,
+  );
+  return phase.subPhases.flatMap((sub) => {
+    const ids = subPhaseIdsFor(/** @type {any} */ (sub.id));
+    return all.filter(({ phase: p }) => ids.includes(p.subPhaseId));
+  });
+}
+
+/**
  * Special rules for a whole phase of the opponent's turn, step by step
  * @param {import("../types").Army} army
  * @param {{ subPhases: { id: string }[] }} phase
  * @returns {string}
  */
 export function renderSpecialRulesForPhase(army, phase) {
-  const round = getRound();
-  const all = [...ruleEntries(army)].filter(
-    ({ phase: p }) => !(p.fromRound && round < p.fromRound) && !p.yourTurnOnly,
-  );
-  const inStepOrder = phase.subPhases.flatMap((sub) => {
-    const ids = subPhaseIdsFor(sub.id);
-    return all.filter(({ phase: p }) => ids.includes(p.subPhaseId));
-  });
+  const inStepOrder = opponentRulesIn(army, phase);
   // rules about spells, dispelling and miscasts are in the Magic panel
   return renderRulesBlock(
     groupByRule(inStepOrder.filter(({ rule }) => !rule.magic)),

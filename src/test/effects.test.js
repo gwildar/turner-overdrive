@@ -356,3 +356,33 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
     expect(chips, `version ${v ?? "v1.5"}`).toHaveLength(1);
   }
 });
+
+it("a War Hydra's Wounds lost can be changed on the Command step (it regrows them)", async () => {
+  const fs = await import("node:fs");
+  const catalog = (await import("../data/battle-builder-catalog.json")).default;
+  const { battleBuilderToOwb } =
+    await import("../parsers/from-battle-builder.js");
+  const { parseArmyList } = await import("../army.js");
+  const { getCasualties } = await import("../state.js");
+  const army = parseArmyList(
+    battleBuilderToOwb(
+      JSON.parse(
+        fs.readFileSync(
+          "src/test/fixtures/dark-elves-monster-mash.bb.json",
+          "utf8",
+        ),
+      ),
+      catalog,
+    ),
+  );
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
+  renderGameScreen(army);
+  const hydra = army.units.find((u) => /hydra/i.test(u.name));
+  const plus = getApp().querySelector(
+    `[data-casualty-unit="${hydra.id}"][data-delta="1"]`,
+  );
+  expect(plus).toBeTruthy();
+  plus.click();
+  expect(getCasualties()[hydra.id]).toBe(1);
+});

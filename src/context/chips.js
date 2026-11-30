@@ -363,8 +363,15 @@ export function unitChips(info, hostId, { skip = () => false } = {}) {
  * @param {import("../types").Army} army
  * @param {Map<string, Chip[]>} info
  * @param {string} [title]
+ * @param {{ extra?: (unit: import("../types").Unit) => string }} [opts] -
+ *   extra: more for a unit's row (a War Hydra's Wounds lost on Command)
  */
-export function renderUnitsPanel(army, info, title = "Units") {
+export function renderUnitsPanel(
+  army,
+  info,
+  title = "Units",
+  { extra = () => "" } = {},
+) {
   const rest = army.units.filter(
     (u) => remainingChips(info, u.id).length && !covered.has(u.id),
   );
@@ -378,6 +385,7 @@ export function renderUnitsPanel(army, info, title = "Units") {
       <div class="p-2 rounded bg-wh-card text-sm">
         <span class="text-wh-text font-semibold">${unitLabel(u)}${roleIcons(u)}</span>
         ${unitChips(info, u.id)}
+        ${extra(u)}
       </div>`,
       )
       .join("")}</div>`,

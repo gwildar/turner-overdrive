@@ -75,13 +75,16 @@ function missingItems() {
   return gaps;
 }
 
-/** An army of every unit of a faction, as Battle Builder would export it */
-function everyUnit(f) {
+/**
+ * An army of every unit of a faction, as Battle Builder would export it,
+ * in a composition (its Grand Army unless given)
+ */
+function everyUnit(f, template = `tow/${f}/grand-army`) {
   const ids = Object.keys(catalog.units).filter((id) => faction(id) === f);
   return {
     name: `Every ${f} unit`,
     factionId: `tow/${f}`,
-    forceTemplateId: `tow/${f}/grand-army`,
+    forceTemplateId: template,
     pointsLimit: 99999,
     units: ids.map((id, i) => ({
       id: `u${i}`,
@@ -96,16 +99,35 @@ const FACTIONS = [...new Set(Object.keys(catalog.units).map(faction))].sort();
 
 describe("data completeness against Battle Builder's catalog", () => {
   const gaps = new Set([...missingRules(), ...missingItems()]);
-  const noProfile = new Set();
   const armies = Object.fromEntries(
     FACTIONS.map((f) => [
       f,
       parseArmyList(battleBuilderToOwb(everyUnit(f), catalog)),
     ]),
   );
-  for (const [f, army] of Object.entries(armies))
-    for (const u of army.units)
-      if (!u.stats?.length) noProfile.add(`profile ${f}: ${u.name}`);
+  // a unit has a profile if it has one in any of its army's compositions
+  // (Renegade-only units aren't in the Grand Army)
+  const withProfile = new Set();
+  const without = new Set();
+  for (const f of FACTIONS) {
+    const templates = [
+      `tow/${f}/grand-army`,
+      ...Object.keys(catalog.forceTemplates || {}).filter(
+        (t) => t.startsWith(`tow/${f}/`) && /renegade/.test(t),
+      ),
+    ];
+    const ids = Object.keys(catalog.units).filter((id) => faction(id) === f);
+    for (const t of templates)
+      for (const u of parseArmyList(
+        battleBuilderToOwb(everyUnit(f, t), catalog),
+      ).units) {
+        // by Battle Builder's name for it ("….bb3" is the 4th unit)
+        const n = Number(u.id.split(".bb")[1]);
+        const name = catalog.units[ids[n]]?.n ?? u.name;
+        (u.stats?.length ? withProfile : without).add(`profile ${f}: ${name}`);
+      }
+  }
+  const noProfile = new Set([...without].filter((p) => !withProfile.has(p)));
   const found = [...gaps, ...noProfile].sort();
 
   it("has no new gaps, and the baseline lists no filled ones", () => {

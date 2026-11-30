@@ -1,4 +1,3 @@
-import { mergeDuplicates } from "../utils/merge-duplicates.js";
 import { isCharacter, joinedCharacters } from "../utils/characters.js";
 import { hasRule, isMachineWeaponRule } from "../helpers.js";
 import { COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
@@ -366,14 +365,18 @@ function getChampionWeapons(unit) {
 /**
  * @param {string[]} equipmentStrings
  */
+/** @type {string[] | null} */
+let weaponKeysLongestFirst = null;
+
 function resolveCrewWeapons(equipmentStrings) {
   const weapons = [];
   const seen = new Set();
-  // Sort keys longest-first so more specific keys (e.g. "two hand weapons") win over
-  // shorter substrings (e.g. "hand weapon") when both match the same equipment string.
-  const sortedKeys = Object.keys(COMBAT_WEAPONS).sort(
-    (a, b) => b.length - a.length,
-  );
+  // Keys longest-first so more specific keys (e.g. "two hand weapons") win over
+  // shorter substrings (e.g. "hand weapon") when both match the same equipment
+  // string (sorted once: the weapons don't change)
+  const sortedKeys = (weaponKeysLongestFirst ??= Object.keys(
+    COMBAT_WEAPONS,
+  ).sort((a, b) => b.length - a.length));
   for (const equipStr of equipmentStrings) {
     const lower = equipStr.toLowerCase();
     for (const key of sortedKeys) {
@@ -541,6 +544,14 @@ function extractCombatRules(unit) {
  * @param {import("../types").Unit} u
  * @returns {string}
  */
+/**
+ * Rows for panels that once merged identical units: every unit now
+ * records its own losses, so each keeps its own row
+ * @template T
+ * @param {T[]} entries
+ */
+const ownRows = (entries) => entries.map((e) => ({ ...e, merged: false }));
+
 function getUnitLd(u) {
   if (u.stats) {
     for (const profile of u.stats) {
@@ -631,33 +642,20 @@ export function buildCombatLeadershipData(army) {
   }
 
   // a row per unit (each has its own rules and losses)
-  const rows = mergeDuplicates(entries, (e) => e.id).sort(
-    (a, b) => b.ldNum - a.ldNum,
-  );
+  const rows = ownRows(entries).sort((a, b) => b.ldNum - a.ldNum);
 
   const general = army.units.find((u) => u.isGeneral) ?? null;
   const bsb = army.units.find((u) => u.isBSB) ?? null;
 
-  let generalLd = null;
-  let generalRange = 12;
-  if (general) {
-    if (general.stats) {
-      for (const profile of general.stats) {
-        if (profile.Ld && profile.Ld !== "-") {
-          generalLd = profile.Ld;
-          break;
-        }
-      }
-    }
-    if (hasLargeTarget(general)) generalRange = 18;
-  }
-
-  let bsbRange = 12;
-  if (bsb) {
-    if (hasLargeTarget(bsb)) bsbRange = 18;
-  }
-
-  return { rows, general, generalLd, generalRange, bsb, bsbRange };
+  const ld = general ? getUnitLd(general) : "?";
+  return {
+    rows,
+    general,
+    generalLd: ld === "?" ? null : ld,
+    generalRange: general && hasLargeTarget(general) ? 18 : 12,
+    bsb,
+    bsbRange: bsb && hasLargeTarget(bsb) ? 18 : 12,
+  };
 }
 
 /**
@@ -1251,27 +1249,8 @@ export function buildCombatEntries(army) {
     );
   }
 
-  // (Identical units once shared a card; each now records its own losses)
-  const names = (list) =>
-    list
-      .map((x) => x.name)
-      .sort()
-      .join(",");
-  return mergeDuplicates(entries, (e) =>
-    [
-      // every unit tracks its own casualties: never merged
-      e.unitId,
-      e.unitName,
-      e.riderI,
-      e.riderA,
-      e.t,
-      e.w,
-      e.as,
-      names(e.riderWeapons),
-      names(e.mountWeapons),
-      [...e.itemNames, ...e.singleUseItems.map((i) => i.name)].sort().join(","),
-    ].join("||"),
-  ).sort((a, b) => b.iNum - a.iNum);
+  // every unit records its own losses, so each has its own card
+  return ownRows(entries).sort((a, b) => b.iNum - a.iNum);
 }
 
 /**
@@ -1296,15 +1275,7 @@ export function buildDefensiveStatsEntries(army) {
     const ward = wardWithBlessing(army, u);
     const regen = u.regen ?? null;
     const mr = u.magicResistance ?? null;
-    let ld = "?";
-    if (u.stats) {
-      for (const profile of u.stats) {
-        if (profile.Ld && profile.Ld !== "-") {
-          ld = profile.Ld;
-          break;
-        }
-      }
-    }
+    const ld = getUnitLd(u);
     const hasEvasive = hasRule(u, "evasive");
     return {
       t,
@@ -1326,6 +1297,7 @@ export function buildDefensiveStatsEntries(army) {
     const joined = joinedTo(u.id);
     // as on the combat cards: casualties, and Warband's Ld with ranks
     const formation = formationOf(u, joined);
+    const casualties = casualtiesOf(u);
     entries.push({
       id: u.id,
       name: u.name,
@@ -1335,20 +1307,18 @@ export function buildDefensiveStatsEntries(army) {
       ldWithRanks: warbandLd(u, stats.ld, formation),
       ranked: Boolean(formation),
       ldNum: parseInt(stats.ld) || 0,
-      casualties: casualtiesOf(u),
+      casualties,
       chars: joined.map((c) => ({
         id: c.id,
         name: c.name,
         ...extractStats(c),
         // a joined character flees with its unit
         casualties: casualtiesOf(c, {
-          unitFleeing: Boolean(casualtiesOf(u).fleeing),
+          unitFleeing: Boolean(casualties.fleeing),
         }),
       })),
     });
   }
   // every unit records its own losses: never merged
-  return mergeDuplicates(entries, (e) => e.id).sort(
-    (a, b) => b.ldNum - a.ldNum,
-  );
+  return ownRows(entries).sort((a, b) => b.ldNum - a.ldNum);
 }

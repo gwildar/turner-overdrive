@@ -106,9 +106,11 @@ export function renderMagicPanel(army, stepId, types) {
  * away. Those chips aren't repeated under the unit elsewhere.
  * @param {import("../types").Army} army
  * @param {Map<string, import("./chips.js").Chip[]>} info - opponentPhaseInfo
+ * @param {{ showMR?: boolean }} [opts] - showMR: each unit's Magic
+ *   Resistance (when no Your Units rows show it)
  * @returns {string}
  */
-export function renderOpponentMagicPanel(army, info) {
+export function renderOpponentMagicPanel(army, info, { showMR = true } = {}) {
   const { joinedTo } = joinedCharacters(army);
   /** @type {Map<string, string>} */
   const hostOf = new Map();
@@ -126,7 +128,7 @@ export function renderOpponentMagicPanel(army, info) {
     })
     .filter(
       ({ unit, chips }) =>
-        unit.isCaster || chips.length > 0 || unit.magicResistance,
+        unit.isCaster || chips.length > 0 || (showMR && unit.magicResistance),
     );
   if (rows.length === 0) return "";
   for (const { host, chips } of rows)
@@ -143,7 +145,7 @@ export function renderOpponentMagicPanel(army, info) {
             <div class="flex justify-between items-center gap-2">
               <span class="text-wh-text font-semibold">${unitLabel(unit)}${roleIcons(unit)}</span>
               <span class="flex items-center gap-2 shrink-0">
-                ${unit.magicResistance ? `<span class="text-purple-400 font-mono text-xs" title="Magic Resistance">\u2728MR:${unit.magicResistance}</span>` : ""}
+                ${showMR && unit.magicResistance ? `<span class="text-purple-400 font-mono text-xs" title="Magic Resistance">\u2728MR:${unit.magicResistance}</span>` : ""}
               </span>
             </div>
             ${chipsHtml(chips)}

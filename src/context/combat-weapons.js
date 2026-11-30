@@ -15,6 +15,7 @@ import {
 } from "./chips.js";
 import { armyLosses } from "./casualties.js";
 import { hasRule } from "../helpers.js";
+import { findRule } from "../data/special-rules.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import {
   HAND_WEAPON,
@@ -873,7 +874,8 @@ function renderCombatCard(r) {
  * @type {{ general: { ld: number | null, name: string, range: number, chip: import("./chips.js").Chip, id: string } | null,
  *   bsb: { name: string, range: number, chip: import("./chips.js").Chip, id: string } | null,
  *   levies: Set<string>,
- *   vow: { ids: Set<string>, ld: number | null, peasants: Set<string> } }}
+ *   vow: { ids: Set<string>, ld: number | null, peasants: Set<string> },
+ *   troll?: { id: string, name: string, ld: number, rule: string } | null }}
  */
 let aids = {
   general: null,
@@ -881,6 +883,18 @@ let aids = {
   levies: new Set(),
   vow: { ids: new Set(), ld: null, peasants: new Set() },
 };
+
+/** Troll units (by name), which may use a Troll Hag's or Ogdruz's Ld */
+let trollUnits = new Set();
+/** @param {import("../types").Army} army */
+const trollUnitIds = (army) =>
+  new Set(army.units.filter((u) => /troll/i.test(u.name)).map((u) => u.id));
+
+/** Characters whose Ld Troll units may use: [rule id, rule name] */
+const TROLL_LD_RULES = [
+  ["motherly love", "Motherly Love"],
+  ["da troll calla", "Da Troll Calla"],
+];
 
 /** The vows whose bearer's Ld peasants may use (Peasantry) */
 const VOWS = ["the knights vow", "the questing vow", "the grail vow"];
@@ -991,10 +1005,32 @@ function computeAids(army) {
         army.units.filter((u) => hasRule(u, "peasantry")).map((u) => u.id),
       ),
     },
-    // Levies can use neither the General's Ld nor the Battle Standard
+    // Levies and Mercenaries can use neither the General's Ld nor the
+    // Battle Standard
     levies: new Set(
-      army.units.filter((u) => hasRule(u, "levies")).map((u) => u.id),
+      army.units
+        .filter((u) => hasRule(u, "levies") || hasRule(u, "mercenaries"))
+        .map((u) => u.id),
     ),
+    // Troll units may use the Ld of a Troll Hag (Motherly Love) or Ogdruz
+    // (Da Troll Calla) within Command range
+    troll: (() => {
+      const sources = army.units.filter(
+        (u) => !down.has(u.id) && TROLL_LD_RULES.some(([id]) => hasRule(u, id)),
+      );
+      if (!sources.length) return null;
+      const best = sources.reduce((a, b) =>
+        (ldOf.get(b.id) ?? 0) > (ldOf.get(a.id) ?? 0) ? b : a,
+      );
+      const [, ruleName] =
+        TROLL_LD_RULES.find(([id]) => hasRule(best, id)) ?? [];
+      return {
+        id: best.id,
+        name: best.name,
+        ld: ldOf.get(best.id) ?? 0,
+        rule: ruleName,
+      };
+    })(),
     general:
       general && !down.has(general.id)
         ? {
@@ -1021,9 +1057,14 @@ function computeAids(army) {
             range: bsbRange,
             chip: {
               key: "aid:hold-your-ground",
-              name: "Hold Your Ground",
+              // a Wight Lord's Wight Banner replaces Hold Your Ground
+              name: hasRule(bsb, "wight banner")
+                ? "Wight Banner"
+                : "Hold Your Ground",
               kind: /** @type {const} */ ("rule"),
-              text: `Unless the Battle Standard Bearer (${bsb.name}) is fleeing, friendly units within ${bsbRange}" of them may re-roll the 2D6 for a Break test (the second roll stands), and re-roll any failed Panic or Rally test.`,
+              text: hasRule(bsb, "wight banner")
+                ? `${findRule("wight banner")?.description ?? ""} (${bsb.name}, within ${bsbRange}".)`
+                : `Unless the Battle Standard Bearer (${bsb.name}) is fleeing, friendly units within ${bsbRange}" of them may re-roll the 2D6 for a Break test (the second roll stands), and re-roll any failed Panic or Rally test.`,
               table: null,
               units: [bsb.name],
               inline: false,
@@ -1051,8 +1092,12 @@ function aidIcons(card) {
     registerChip(chip);
     return `<button type="button" data-info="${chip.key}" title="${title}" aria-label="${title}" class="font-mono text-xs text-wh-text hover:brightness-125">${label}</button>`;
   };
-  const { general, bsb, vow } = aids;
+  const { general, bsb, vow, troll } = aids;
   return [
+    // a Troll Hag's or Ogdruz's Ld, for Troll units, when it's better
+    troll && troll.id !== id && trollUnits.has(id) && troll.ld > own
+      ? `<span class="font-mono text-xs text-wh-text">${ruleIcon(troll.rule, `\u{1F9CC}${troll.ld}`, `${troll.rule}: Ld ${troll.ld} within Command range of ${troll.name}`)}</span>`
+      : "",
     // Peasantry: a vow-bearer's Ld within 6", when it's better
     vow.peasants.has(id) && vow.ld && vow.ld > own
       ? `<span class="font-mono text-xs text-wh-accent">${ruleIcon("Peasantry", `${HELM}${vow.ld}`, `Peasantry: Ld ${vow.ld} within 6" of a Knight with a vow`)}</span>`
@@ -1081,6 +1126,7 @@ function aidIcons(card) {
  */
 export function renderCombatWeaponsContext(army) {
   aids = computeAids(army);
+  trollUnits = trollUnitIds(army);
   roles = {
     general: army.units.find((u) => u.isGeneral)?.id ?? "",
     bsb: army.units.find((u) => u.isBSB)?.id ?? "",
@@ -1113,6 +1159,7 @@ export function renderCombatLeadershipContext(
   if (!unitList && !general) return "";
   // the General's and BSB's aids by each Ld, as on the combat cards
   aids = computeAids(army);
+  trollUnits = trollUnitIds(army);
   const unitById = new Map(army.units.map((u) => [u.id, u]));
 
   return panel(

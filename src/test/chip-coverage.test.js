@@ -1,4 +1,4 @@
-import { it, expect } from "vitest";
+import { describe, it, expect } from "vitest";
 import { renderGameScreen } from "../screens/game.js";
 import { stepInfo, opponentPhaseInfo } from "../context/chips.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
@@ -374,4 +374,58 @@ it("Peasantry: peasants show a vow-bearer's Ld; Levies show their rule on Rally"
   expect(
     getApp().querySelector('[data-info^="rule:the knights vow"]'),
   ).toBeTruthy();
+});
+
+describe("combat cards show the rules that change a combat", () => {
+  const chipsOn = (fx) => {
+    localStorage.clear();
+    saveCharacterAssignments({});
+    const army = loadArmy(fx);
+    startGame(army);
+    savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+    renderGameScreen(army);
+    return (name) =>
+      [...getApp().querySelectorAll("main .bg-wh-card")]
+        .filter((el) => el.textContent.includes(name))
+        .flatMap((el) =>
+          [...el.querySelectorAll("[data-info]")].map((b) =>
+            b.textContent.trim(),
+          ),
+        );
+  };
+  it.each([
+    ["bretonnian-exiles", "The Green Knight", "Ethereal"],
+    ["vampire-counts", "Tomb Banshee", "Terror"],
+    ["vampire-counts", "Tomb Banshee", "Indomitable (1)"],
+    ["vampire-counts", "Blood Knight", "Flammable"],
+    ["mc-skeleton-horde", "Tomb Prince", "Indomitable (2)"],
+    ["trolls", "Kevin", "Giant Attacks"],
+    ["trolls", "Kevin", "Pick Up And..."],
+    ["dark-elves", "Doomfire Warlock", "Dark Runes"],
+  ])("%s: %s has %s", (fx, unit, rule) => {
+    expect(
+      chipsOn(fx)(unit).some((c) => c.startsWith(rule.replace(/ \(.*/, ""))),
+    ).toBe(true);
+  });
+
+  it("Mercenaries get no 👑 or 🚩", () => {
+    const army = loadArmy("trolls");
+    localStorage.clear();
+    saveCharacterAssignments({});
+    startGame(army);
+    savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+    renderGameScreen(army);
+    const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
+      el.textContent.includes("Pebble"),
+    );
+    expect(card.querySelector('[data-info^="aid:"]')).toBeNull();
+  });
+});
+
+it("findRule: by name or alias, apostrophes and footnote marks ignored", async () => {
+  const { findRule } = await import("../data/special-rules.js");
+  expect(findRule("The Exile's Vow")?.id).toBe("exile's vow");
+  expect(findRule("the exile’s vow")?.id).toBe("exile's vow");
+  expect(findRule("The Knight's Vow")?.id).toBe("the knights vow");
+  expect(findRule("*Giant Attacks")?.displayName).toBe("Giant Attacks");
 });

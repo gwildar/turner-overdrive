@@ -384,7 +384,7 @@ const RULES = [
           "When a Terror-causing unit declares a charge, the target takes Ld test — failed = must Flee. Also causes Fear.",
       },
       {
-        subPhaseId: "break-test",
+        subPhaseId: "choose-fight",
         description:
           "If the winning side includes Terror-causing units, losing units suffer -1 Ld on Break tests.",
       },
@@ -528,7 +528,7 @@ const RULES = [
     id: "ethereal",
     displayName: "Ethereal",
     passive: true,
-    phases: [],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     description:
       "Treats all terrain as open ground. Can only be wounded by Magical attacks. Non-Ethereal characters cannot join.",
   },
@@ -544,7 +544,7 @@ const RULES = [
     id: "flammable",
     displayName: "Flammable",
     passive: true,
-    phases: [],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     description: "Cannot make Regeneration saves against Flaming attacks.",
   },
   {
@@ -627,7 +627,11 @@ const RULES = [
     id: "mercenaries",
     displayName: "Mercenaries",
     passive: true,
-    phases: [],
+    phases: [
+      { subPhaseId: "command", yourTurnOnly: true },
+      { subPhaseId: "rally", yourTurnOnly: true },
+      "choose-fight",
+    ],
     description:
       "Cannot benefit from Inspiring Presence or Hold your Ground. Cannot be joined by characters from a different army list.",
   },
@@ -989,7 +993,8 @@ const RULES = [
     displayName: "Indomitable",
     description:
       "Reduce the wounds suffered from Unstable by the number in brackets. Not cumulative: a unit uses the highest Indomitable value among its models.",
-    phases: ["break-test"],
+    // at Choose & Fight: Undead armies skip the Break Test step
+    phases: ["choose-fight"],
   },
 
   // ─── Weapon rules (opened from a weapon on the Shooting Units panel) ───
@@ -1050,6 +1055,66 @@ const RULES = [
     phases: [],
     description:
       "If the combat result is a draw, the side with a musician in the front rank of one or more of its units claims +1 combat result point. If both sides have one, they cancel out and neither claims it.",
+  },
+  // ─── From the rules index: rules the app had no text for ───
+  {
+    id: "impact hits",
+    displayName: "Impact Hits",
+    phases: ["choose-fight"],
+    description:
+      "Only a charging model that moved 3\" or more and is in base contact. Resolved against the charged unit when the combat is chosen, before challenges. They hit automatically, at the model's unmodified Strength.",
+  },
+  {
+    id: "stomp attacks",
+    displayName: "Stomp Attacks",
+    phases: ["choose-fight"],
+    description:
+      "Only a model in base contact with the enemy. Made last, after all other attacks (even Initiative 1). They hit automatically, at the model's unmodified Strength.",
+  },
+  {
+    id: "big 'uns",
+    displayName: "Big 'Uns",
+    phases: ["choose-fight"],
+    description: "When engaged in combat, +1 Strength and Armour Bane (1).",
+  },
+  {
+    id: "implacable defence",
+    displayName: "Implacable Defence",
+    phases: ["choose-fight"],
+    description:
+      "In Close Order and using shields, the unit may choose not to Give Ground when it loses a round of combat, unless the winning side's Unit Strength is more than twice its own.",
+  },
+  {
+    id: "ogre loader",
+    displayName: "Ogre Loader",
+    aliases: ["mercenary crew"],
+    phases: [
+      { subPhaseId: "remaining-moves", yourTurnOnly: true },
+      "choose-fight",
+    ],
+    description:
+      "An extra Ogre crew member who can't leave the war machine: its crew gain +1 Movement and Stubborn.",
+  },
+  {
+    id: "arcane bodkins",
+    displayName: "Arcane Bodkins",
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
+    description:
+      "Armour offers no protection against these arrows: an Asrai longbow with Arcane Bodkins has AP -2.",
+  },
+  {
+    id: "sepulchral animus",
+    displayName: "Sepulchral Animus",
+    magic: true,
+    phases: ["conjuration", { subPhaseId: "shoot", yourTurnOnly: true }],
+    description:
+      "Once per turn, before a Casting roll, a Liche Priest may nominate a friendly Nehekharan Undead swarm, monstrous infantry, monstrous cavalry, monstrous creature or behemoth within Command range: it loses a Wound, and the Casting roll gets +1 (a natural double 1 still fails).",
+  },
+  {
+    id: "crown of horns",
+    displayName: "Crown of Horns",
+    phases: ["choose-fight"],
+    description: "The Longma's horns: Armour Bane (1).",
   },
 ];
 

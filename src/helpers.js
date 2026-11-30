@@ -78,8 +78,12 @@ export function formatSlug(slug) {
  * @returns {string}
  */
 export function normaliseRuleName(name) {
-  // Strip parenthetical parameters: "Armour Bane (2)" → "Armour Bane"
-  return name.replace(/\s*\(.*?\)\s*$/, "").trim();
+  // Strip parenthetical parameters: "Armour Bane (2)" → "Armour Bane",
+  // and an army list's footnote mark: "*Giant Attacks" → "Giant Attacks"
+  return name
+    .replace(/\s*\(.*?\)\s*$/, "")
+    .replace(/^\*+|\*+$/g, "")
+    .trim();
 }
 
 /**

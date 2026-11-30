@@ -503,3 +503,17 @@ it("a lord with only a lance also fights with his hand weapon", () => {
     "Lance",
   ]);
 });
+
+it("a rule's chip keeps its parameter: Hatred (High Elves)", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("dark-elves");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(army);
+  const chips = [...getApp().querySelectorAll("main [data-info]")].map((b) =>
+    b.textContent.trim(),
+  );
+  expect(chips).toContain("Hatred (High Elves)");
+  expect(chips).not.toContain("Hatred");
+});

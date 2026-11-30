@@ -90,13 +90,13 @@ export function renderCasualtyControls(
         c.max,
       );
   return `
-    <div class="mt-1 text-xs text-wh-muted" data-casualty-row>
-      <div class="flex items-center gap-1.5 flex-wrap">${steppers}</div>
-      <div class="flex justify-end gap-1 flex-wrap mt-1">
+    <div class="flex items-center gap-1.5 flex-wrap mt-1 text-xs text-wh-muted" data-casualty-row>
+      ${steppers}
+      <span class="ml-auto flex gap-1 flex-wrap">
         ${character ? "" : toggle(`data-status-unit="${unitId}" data-status="fleeing"`, "Fleeing", c.fleeing, "amber")}
         ${toggle(`data-status-unit="${unitId}" data-status="destroyed"`, character || c.kind === "wounds" ? "Slain" : "Destroyed", c.destroyed)}
         ${c.hasStandard ? toggle(`data-status-unit="${unitId}" data-status="standardLost"`, "Standard lost", c.standardLost) : ""}
-      </div>
+      </span>
     </div>
     ${line ? `<div class="text-[11px] mt-0.5">${line}</div>` : ""}`;
 }

@@ -378,7 +378,11 @@ export const RANGED_WEAPONS = {
     range: "Template",
     s: "4",
     ap: "—",
-    rules: ["Breath Weapon. No armour saves. -1 WS on wounded models."],
+    rules: [
+      "Breath Weapon",
+      "No armour saves against its wounds (Ward and Regeneration saves as normal).",
+      "Until your next Start of Turn, every model in a unit with one or more unsaved wounds from it has -1 Weapon Skill (minimum 1).",
+    ],
   },
   // Lizardmen Salamander — fixed template, auto-hit (no BS roll)
   "fiery breath": {
@@ -398,7 +402,11 @@ export const RANGED_WEAPONS = {
     ap: "-1",
     noBS: true,
     // s "W": shown as "S = Wounds left"
-    rules: ["Breath Weapon", "Flaming Attacks"],
+    rules: [
+      "Breath Weapon",
+      "Flaming Attacks",
+      "Strength equals the model's remaining Wounds.",
+    ],
   },
   "dragon fire": {
     name: "Dragon Fire",
@@ -412,7 +420,10 @@ export const RANGED_WEAPONS = {
     range: "Template",
     s: "2",
     ap: "—",
-    rules: ["Breath Weapon. No armour saves."],
+    rules: [
+      "Breath Weapon",
+      "No armour saves against its wounds (Ward and Regeneration saves as normal).",
+    ],
   },
   "dark fire of chaos": {
     name: "Dark Fire of Chaos",
@@ -426,7 +437,10 @@ export const RANGED_WEAPONS = {
     range: "Template",
     s: "2",
     ap: "-2",
-    rules: ["Breath Weapon. -1 Initiative on wounded models."],
+    rules: [
+      "Breath Weapon",
+      "An enemy unit with one or more unsaved wounds from it has -1 Initiative until your next Start of Turn.",
+    ],
   },
   "swamp breath": {
     name: "Swamp Breath",
@@ -434,7 +448,8 @@ export const RANGED_WEAPONS = {
     s: "3",
     ap: "-2",
     rules: [
-      "Breath Weapon. Units suffering one or more unsaved wounds must take a Panic test as if they had taken heavy casualties.",
+      "Breath Weapon",
+      "A unit with one or more unsaved wounds from it takes a Panic test as if it had taken heavy casualties.",
     ],
   },
 
@@ -655,7 +670,10 @@ export const RANGED_WEAPONS = {
     range: "Template",
     s: "2",
     ap: "—",
-    rules: ["Breath Weapon. No armour saves."],
+    rules: [
+      "Breath Weapon",
+      "No armour saves against its wounds (Ward and Regeneration saves as normal).",
+    ],
   },
 
   // ── From tow.whfb.app weapon profiles (snapshot 2026-11-27) ──

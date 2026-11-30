@@ -185,7 +185,13 @@ function weaponRulesHtml(rules, shared = new Set()) {
   if (!getStepInfo())
     return `<p class="text-xs text-wh-muted mt-0.5">${rules.join(", ")}</p>`;
   // rules every weapon shares are with the unit's name; just this one's here
-  const own = rules.filter((rule) => !shared.has(rule));
+  // "Breath Weapon. No armour saves." is a rule then a note: split them
+  const own = rules
+    .filter((rule) => !shared.has(rule))
+    .flatMap((rule) => {
+      const m = /^([^.]+?)\.\s+(.+)$/.exec(rule);
+      return m && plainChip(m[1], "") ? [m[1], m[2]] : [rule];
+    });
   if (own.length === 0) return "";
   return `<div class="flex flex-wrap items-center gap-1 mt-0.5 text-xs text-wh-muted">${own
     .map((rule) => {
@@ -210,10 +216,16 @@ function splitWeaponRules(weaponRows, unitChipNames) {
   const lists = weaponRows.map((r) => r.weapon?.rules ?? []);
   const base = (rule) => rule.replace(/\s*\(.*\)$/, "").toLowerCase();
   const all = new Set(lists.flat());
+  // only rules move up to the unit's name; a weapon's notes ("No armour
+  // saves…") stay on its line
   const shared = new Set(
-    [...all].filter((rule) => lists.every((l) => l.includes(rule))),
+    [...all].filter(
+      (rule) => lists.every((l) => l.includes(rule)) && plainChip(rule, ""),
+    ),
   );
-  const specific = new Set([...all].filter((rule) => !shared.has(rule)));
+  const specific = new Set(
+    [...all].filter((rule) => !shared.has(rule) && plainChip(rule, "")),
+  );
   // the unit's own chip covers a shared one already
   for (const rule of all)
     if (

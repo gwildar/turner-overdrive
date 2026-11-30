@@ -210,6 +210,8 @@ export interface CombatWeapon {
   attacks?: string;
   /** Attacks that must be made with this weapon (split from the model's A). */
   reservedAttacks?: number;
+  /** "wounds": as many attacks as the model has Wounds left (Serrated Maws). */
+  attacksFrom?: "wounds";
   range?: string;
 }
 

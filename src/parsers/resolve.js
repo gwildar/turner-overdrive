@@ -498,6 +498,7 @@ export function resolveWeapons(
           magical: false,
           attacks: weapon.attacks || null,
           reservedAttacks: weapon.reservedAttacks || null,
+          ...(weapon.attacksFrom ? { attacksFrom: weapon.attacksFrom } : {}),
         });
       }
     }

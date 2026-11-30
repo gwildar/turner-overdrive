@@ -33,7 +33,7 @@ test("Choose & Fight: units, General and BSB aids, Leadership and combat result"
   await expect(
     page.locator("main [title^='Combat result']").first(),
   ).toBeVisible();
-  await expect(page.locator("main [title='Musician']").first()).toBeVisible();
+  await expect(page.locator("main [title^='Musician']").first()).toBeVisible();
   noErrors();
 });
 

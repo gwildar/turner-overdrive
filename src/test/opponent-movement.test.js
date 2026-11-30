@@ -75,12 +75,15 @@ describe("Rally Leadership", () => {
     );
     // Yeomen Guard: Ld 6, a musician; Warband doesn't apply whilst fleeing
     expect(text(html)).toMatch(/Yeomen Guard[^|]*Ld\s*6\s*▸\s*7/);
-    expect(html).toContain('title="Musician"');
+    // the 🎺 opens Steadying Rhythm
+    expect(html).toMatch(
+      /data-info="rule:steadying rhythm:plain"[^>]*title="Musician: Steadying Rhythm/,
+    );
   });
 
   it("the Break Test list is unchanged", () => {
     const html = renderCombatLeadershipContext(loadArmy("bretonnian-exiles"));
-    expect(html).not.toContain('title="Musician"');
+    expect(html).not.toContain('title="Musician');
   });
 });
 

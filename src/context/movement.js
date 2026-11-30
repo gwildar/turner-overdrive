@@ -6,8 +6,8 @@ import {
   baseMovement,
   hasRule,
 } from "../helpers.js";
-import { unitLabel } from "../utils/unit-name.js";
-import { getStepInfo, unitChips } from "./chips.js";
+import { unitLabel, plainLabel } from "../utils/unit-name.js";
+import { getStepInfo, unitChips, ruleIcon } from "./chips.js";
 import { roleIcons } from "../utils/roles.js";
 
 /**
@@ -82,6 +82,7 @@ export function renderMovementStatsContext(army) {
               <div>
                 <div class="flex flex-wrap items-center gap-1">
                   <span class="text-wh-text">${unitLabel(u)}${roleIcons(u)}</span>
+                  ${u.hasMusician ? `<span class="text-xs">${ruleIcon("Quick Time", "\u{1F3BA}", 'Musician: Quick Time (+1 Ld to march within 8" of an enemy)', plainLabel(u))}</span>` : ""}
                 </div>
                 ${chars.map((c) => `<div class="text-wh-muted text-xs">${c}</div>`).join("")}
               </div>

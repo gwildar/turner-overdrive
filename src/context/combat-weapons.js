@@ -11,6 +11,7 @@ import {
   chipsHtml,
   renderChip,
   registerChip,
+  ruleIcon,
 } from "./chips.js";
 import { armyLosses } from "./casualties.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
@@ -505,7 +506,7 @@ function combatResultBadges(card) {
       ? `<span class="${PILL} border-wh-phase-combat/40 bg-wh-phase-combat/10 text-wh-phase-combat" title="Combat result: ${parts.join(", ")}"><span class="${PILL_LABEL}">CR</span>${baseToModified(`+${cr.total}`, `+${withRanks}`)}</span>`
       : "";
   const musician = cr.musician
-    ? `<span class="shrink-0 text-sm" title="Musician" aria-label="Musician">\u{1F3BA}</span>`
+    ? `<span class="shrink-0 text-sm">${ruleIcon("Onwards to Victory!", "\u{1F3BA}", "Musician: Onwards to Victory! (+1 combat result in a draw)")}</span>`
     : "";
   return pill + musician;
 }
@@ -519,7 +520,7 @@ function rallyLeadership(r) {
   const ld = parseInt(r.ld);
   const withMusician =
     r.hasMusician && ld < 10 ? String(Math.min(10, ld + 1)) : null;
-  return `<span class="flex items-center gap-2 shrink-0">${r.hasMusician ? `<span class="text-sm" title="Musician" aria-label="Musician">\u{1F3BA}</span>` : ""}${leadershipPill(r.ld, withMusician, withMusician ? "Leadership to rally (musician's Steadying Rhythm: +1)" : "Leadership")}</span>`;
+  return `<span class="flex items-center gap-2 shrink-0">${r.hasMusician ? `<span class="text-sm">${ruleIcon("Steadying Rhythm", "\u{1F3BA}", "Musician: Steadying Rhythm (+1 Ld to rally)", plainLabel(r))}</span>` : ""}${leadershipPill(r.ld, withMusician, withMusician ? "Leadership to rally (musician's Steadying Rhythm: +1)" : "Leadership")}</span>`;
 }
 
 /**

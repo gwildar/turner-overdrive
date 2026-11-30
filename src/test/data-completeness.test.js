@@ -14,7 +14,7 @@ import fs from "node:fs";
 import process from "node:process";
 import path from "node:path";
 import catalog from "../data/battle-builder-catalog.json";
-import { battleBuilderToOwb } from "../parsers/from-battle-builder.js";
+import { bbToList } from "../parsers/from-battle-builder.js";
 import { isNotARule } from "../parsers/army-from-list.js";
 import { parseArmyList } from "../army.js";
 import { findRule } from "../data/special-rules.js";
@@ -100,10 +100,7 @@ const FACTIONS = [...new Set(Object.keys(catalog.units).map(faction))].sort();
 describe("data completeness against Battle Builder's catalog", () => {
   const gaps = new Set([...missingRules(), ...missingItems()]);
   const armies = Object.fromEntries(
-    FACTIONS.map((f) => [
-      f,
-      parseArmyList(battleBuilderToOwb(everyUnit(f), catalog)),
-    ]),
+    FACTIONS.map((f) => [f, parseArmyList(bbToList(everyUnit(f), catalog))]),
   );
   // a unit has a profile if it has one in any of its army's compositions
   // (Renegade-only units aren't in the Grand Army)
@@ -118,9 +115,7 @@ describe("data completeness against Battle Builder's catalog", () => {
     ];
     const ids = Object.keys(catalog.units).filter((id) => faction(id) === f);
     for (const t of templates)
-      for (const u of parseArmyList(
-        battleBuilderToOwb(everyUnit(f, t), catalog),
-      ).units) {
+      for (const u of parseArmyList(bbToList(everyUnit(f, t), catalog)).units) {
         // by Battle Builder's name for it ("….bb3" is the 4th unit)
         const n = Number(u.id.split(".bb")[1]);
         const name = catalog.units[ids[n]]?.n ?? u.name;

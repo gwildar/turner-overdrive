@@ -39,6 +39,17 @@ import { getSupplementVersion } from "../state.js";
 const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => i.name.toLowerCase()));
 
 /**
+ * The Level of Wizardry a name or rules text gives ("Level 2 Wizard",
+ * "Level 3 (or 4) Wizard": the first, "Wizard Level 4"), or null
+ * @param {string} text
+ * @returns {number | null}
+ */
+export function wizardLevelIn(text) {
+  const m = /level\s*(\d)\b[^,]*wizard|wizard level\s*(\d)/i.exec(text ?? "");
+  return m ? Number(m[1] ?? m[2]) : null;
+}
+
+/**
  * Some lists put a unit's kit among its special rules ("Shields",
  * "Shortbows", "Asrai longbow"), or a Wizard's level and lore: a name that
  * isn't a known rule but is one of those isn't a rule

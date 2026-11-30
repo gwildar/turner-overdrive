@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { parseArmyList } from "../army.js";
-import { battleBuilderToOwb } from "../parsers/from-battle-builder.js";
+import { bbToList } from "../parsers/from-battle-builder.js";
 import { resolveMagicItems, resolveSpecialRules } from "../parsers/resolve.js";
 import { renderPledgesContext } from "../context/items.js";
 import catalog from "../data/battle-builder-catalog.json";
@@ -13,7 +13,7 @@ let army;
 beforeEach(() => {
   localStorage.clear();
   army = parseArmyList(
-    battleBuilderToOwb(
+    bbToList(
       {
         factionId: B,
         forceTemplateId: `${B}/questing-host`,
@@ -98,7 +98,7 @@ describe("Questing Host", () => {
 
   it("other compositions don't get Questing Host rules", () => {
     const grand = parseArmyList(
-      battleBuilderToOwb(
+      bbToList(
         {
           factionId: B,
           forceTemplateId: `${B}/grand-army`,

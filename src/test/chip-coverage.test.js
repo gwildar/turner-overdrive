@@ -151,7 +151,7 @@ it("your opponent's turn: a Magic panel with your Wizards and the Oaken Stave", 
   expect(units?.textContent ?? "").not.toContain("Oaken Stave");
 });
 
-it("the opponent's Magic panel shows a unit's stacked Magic Resistance", () => {
+it("the opponent's Strategy: Your Units show stacked MR (not the Magic panel)", () => {
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("wood-elves");
@@ -161,10 +161,14 @@ it("the opponent's Magic panel shows a unit's stacked Magic Resistance", () => {
   saveIsOpponentTurn(true);
   savePhaseIndex(0);
   renderOpponentTurnScreen(army);
-  const magic = [...getApp().querySelectorAll("main h3")]
-    .find((h) => h.textContent === "Magic")
-    .closest("div");
-  expect(magic.textContent).toContain(`MR:${unit.magicResistance}`);
+  const panelOf = (title) =>
+    [...getApp().querySelectorAll("main h3")]
+      .find((h) => h.textContent === title)
+      ?.closest("div");
+  expect(panelOf("Your Units").textContent).toContain(
+    `MR:${unit.magicResistance}`,
+  );
+  expect(panelOf("Magic")?.textContent ?? "").not.toContain("MR:");
 });
 
 it("a destroyed unit fades, not the character with it", async () => {
@@ -442,5 +446,30 @@ it("combat cards: a vow-bearer's helm opens their vow", () => {
   );
   expect(
     card.querySelector('[data-info^="rule:the knights vow"]'),
+  ).toBeTruthy();
+});
+
+it("the opponent's Strategy: Your Units have T, W, saves, Ld aids and losses", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnia");
+  startGame(army);
+  saveIsOpponentTurn(true);
+  savePhaseIndex(0);
+  renderOpponentTurnScreen(army);
+  const units = [...getApp().querySelectorAll("main h3")]
+    .find((h) => h.textContent === "Your Units")
+    .closest("div");
+  expect(units.textContent).toContain("T:");
+  expect(units.querySelector("[data-casualty-row]")).toBeTruthy();
+  // Inspiring Presence, Hold Your Ground and the peasants' vow Ld
+  expect(
+    units.querySelector('[data-info="aid:inspiring-presence"]'),
+  ).toBeTruthy();
+  expect(
+    units.querySelector('[data-info="aid:hold-your-ground"]'),
+  ).toBeTruthy();
+  expect(
+    units.querySelector('[data-info="rule:peasantry:plain"]'),
   ).toBeTruthy();
 });

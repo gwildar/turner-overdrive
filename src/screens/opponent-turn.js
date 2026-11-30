@@ -115,7 +115,10 @@ function renderOpponentPhaseContext(army, phase) {
   // spells and the Miscast table are on the combat cards)
   const magic =
     phase.id !== "scoring" && phase.id !== "combat"
-      ? renderOpponentMagicPanel(army, info)
+      ? renderOpponentMagicPanel(army, info, {
+          // MR is on the Your Units rows in these phases
+          showMR: phase.id !== "strategy" && phase.id !== "shooting",
+        })
       : "";
 
   if (!lightweight && phase.id === "movement") {
@@ -127,7 +130,13 @@ function renderOpponentPhaseContext(army, phase) {
     html += renderShootingContext(army, { chargeReaction: true });
   }
   setStepInfo(info);
-  // your units' defences, and their losses from shooting and magic
+  // your units' defences and Ld, and their losses: from magic (hexes,
+  // vortices) in Strategy, from shooting and magic in Shooting
+  if (phase.id === "strategy")
+    html += renderDefensiveStatsContext(army, {
+      intro:
+        "Their hexes and vortices: your units' Ld, MR and saves. Record losses here.",
+    });
   if (phase.id === "shooting") html += renderDefensiveStatsContext(army);
   if (!lightweight && phase.id === "combat")
     html += renderCombatWeaponsContext(army);

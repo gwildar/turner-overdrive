@@ -1197,9 +1197,17 @@ export function renderCombatLeadershipContext(
  * @param {import("../types").Army} army
  * @returns {string}
  */
-export function renderDefensiveStatsContext(army) {
+export function renderDefensiveStatsContext(
+  army,
+  { intro = "Record casualties from their shooting and magic here." } = {},
+) {
   const rows = buildDefensiveStatsEntries(army);
   if (rows.length === 0) return "";
+  // the Ld aids by each row (👑, 🚩, a vow's helm, 🧌), as on the cards
+  aids = computeAids(army);
+  trollUnits = trollUnitIds(army);
+  cardUnits = new Map(army.units.map((u) => [u.id, u]));
+  const unitOf = (id) => cardUnits.get(id);
 
   // shot at: a war machine loses the machine's Wounds, not the crew's
   const machineWounds = (w, c) =>
@@ -1208,10 +1216,10 @@ export function renderDefensiveStatsContext(army) {
       : w;
 
   return panel(
-    "shooting",
+    "phase",
     "Your Units",
     `
-      <p class="text-xs text-wh-muted mb-2">Record casualties from their shooting and magic here.</p>
+      <p class="text-xs text-wh-muted mb-2">${intro}</p>
       <div class="space-y-1">
         ${rows
           .map(
@@ -1219,7 +1227,7 @@ export function renderDefensiveStatsContext(army) {
           <div class="p-2 rounded bg-wh-card">
             <div class="${r.casualties?.destroyed ? "opacity-60" : ""}">
             <div class="flex items-center gap-2 flex-wrap text-sm">
-              <span class="text-wh-text font-semibold">${unitLabel(r)}${roleIcons(army.units.find((u) => u.id === r.id) ?? {})}</span>
+              <span class="text-wh-text font-semibold">${unitLabel(r)}${roleIcons(unitOf(r.id) ?? {})}${unitOf(r.id) ? vowIcon(/** @type {any} */ (unitOf(r.id))) : ""}</span>
               <span class="text-wh-muted font-mono text-xs">T:${r.t}</span>
               <span class="text-wh-muted font-mono text-xs">W:${machineWounds(r.w, r.casualties)}</span>
               ${r.as ? `<span class="text-blue-400 font-mono text-xs">\u{1F6E1}\uFE0FAS:${r.as}</span>` : ""}
@@ -1227,7 +1235,7 @@ export function renderDefensiveStatsContext(army) {
               ${r.regen ? `<span class="text-green-400 font-mono text-xs">\u{1F49A}Regen:${r.regen}</span>` : ""}
               ${r.mr ? `<span class="text-purple-400 font-mono text-xs">\u2728MR:${r.mr}</span>` : ""}
               ${r.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}
-              <span class="ml-auto">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}</span>
+              <span class="ml-auto flex items-center gap-2">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}${aidIcons(/** @type {any} */ (r))}</span>
             </div>
             ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
             ${r.casualties && r.id ? renderCasualtyControls(r.id, r.casualties, { context: "shooting" }) : ""}
@@ -1237,7 +1245,7 @@ export function renderDefensiveStatsContext(army) {
                 (c) => `
               <div class="text-sm mt-3">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-wh-muted font-semibold">${c.name}${c.mount ? ` (${c.mount})` : ""}</span>
+                  <span class="text-wh-muted font-semibold">${c.name}${c.mount ? ` (${c.mount})` : ""}${roleIcons(unitOf(c.id) ?? {})}${unitOf(c.id) ? vowIcon(/** @type {any} */ (unitOf(c.id))) : ""}</span>
                   ${statRow(c.t, machineWounds(c.w, c.casualties), c.ld ?? null, c.as, c.mr, c.ward, c.regen, null, { line: false })}
                 </div>
                 ${c.casualties && c.id ? renderCasualtyControls(c.id, c.casualties, { character: true, context: "shooting" }) : ""}

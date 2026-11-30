@@ -4,11 +4,9 @@ import { getAllSubPhases } from "../phases.js";
 import {
   getPhaseIndex,
   getRound,
-  getFirstTurn,
   canGoBackToPreviousTurn,
   getStartTime,
   resetStartTime,
-  recordCurrentPhaseTime,
   getScenarioOptions,
 } from "../state.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
@@ -22,7 +20,6 @@ import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { bindFormationControls } from "../context/formation.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
-import { navigate } from "../navigate.js";
 import {
   setStepInfo,
   opponentPhaseInfo,
@@ -32,6 +29,8 @@ import {
 import { renderOpponentMagicPanel } from "../context/magic.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
+import { navFooter } from "./nav-footer.js";
+import { goToStep } from "./turn-nav.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -69,25 +68,14 @@ export function renderOpponentTurnScreen(army) {
         </main>
   
         <!-- Footer nav -->
-        <footer class="sticky bottom-0 bg-wh-surface border-t border-wh-border p-3">
-          <div class="max-w-2xl mx-auto flex gap-3">
-            <button id="prev-btn"
-              class="flex-1 py-3 rounded-lg font-semibold text-lg transition-colors
-              ${
-                isFirst && !canGoBackToPreviousTurn()
-                  ? "bg-wh-card text-wh-muted cursor-not-allowed opacity-50"
-                  : "bg-wh-card text-wh-text hover:bg-wh-border"
-              }"
-              ${isFirst && !canGoBackToPreviousTurn() ? "disabled" : ""}>
-              ${isFirst && canGoBackToPreviousTurn() ? "&#8592; Your Turn" : "&#8592; Previous"}
-            </button>
-            <button id="next-btn"
-              class="flex-1 py-3 rounded-lg font-bold text-lg transition-colors
-              bg-wh-accent text-wh-bg hover:bg-wh-accent-dim">
-              ${isLast ? "End Turn &#10226;" : "Next &#8594;"}
-            </button>
-          </div>
-        </footer>
+        ${navFooter({
+          back:
+            isFirst && canGoBackToPreviousTurn()
+              ? "&#8592; Your Turn"
+              : "&#8592; Previous",
+          backDisabled: isFirst && !canGoBackToPreviousTurn(),
+          next: isLast ? "End Turn &#10226;" : "Next &#8594;",
+        })}
       </div>
     `;
 
@@ -152,28 +140,6 @@ function renderOpponentPhaseContext(army, phase) {
 
 /**
  * @param {import("../types").Army} army
- * @param {number} newPhaseIdx
- * @param {boolean} isOpponentTurn
- * @param {boolean} [isPrev]
- */
-function recordAndNavigate(army, newPhaseIdx, isOpponentTurn, isPrev) {
-  recordCurrentPhaseTime(true);
-  if (!isOpponentTurn) {
-    const newRound =
-      isPrev && getFirstTurn() === "opponent"
-        ? getRound() - 1
-        : !isPrev && getFirstTurn() === "you"
-          ? getRound() + 1
-          : getRound();
-    const { phase, subPhase } = allSubPhases[newPhaseIdx];
-    navigate(`/game/${newRound}/${phase.id}/${subPhase.id}`);
-  } else {
-    navigate(`/opponent/${getRound()}/${PHASES[newPhaseIdx].id}`);
-  }
-}
-
-/**
- * @param {import("../types").Army} army
  */
 function bindOpponentTurnActions(army) {
   bindScoringEvents(army, renderOpponentTurnScreen);
@@ -182,18 +148,38 @@ function bindOpponentTurnActions(army) {
   document.getElementById("prev-btn")?.addEventListener("click", () => {
     const idx = getPhaseIndex();
     if (idx > 0) {
-      recordAndNavigate(army, idx - 1, true, true);
+      goToStep({
+        fromOpponent: true,
+        toOpponent: true,
+        index: idx - 1,
+        back: true,
+      });
     } else if (canGoBackToPreviousTurn()) {
-      recordAndNavigate(army, allSubPhases.length - 1, false, true);
+      goToStep({
+        fromOpponent: true,
+        toOpponent: false,
+        index: allSubPhases.length - 1,
+        back: true,
+      });
     }
   });
 
   document.getElementById("next-btn")?.addEventListener("click", () => {
     const idx = getPhaseIndex();
     if (idx < PHASES.length - 1) {
-      recordAndNavigate(army, idx + 1, true, false);
+      goToStep({
+        fromOpponent: true,
+        toOpponent: true,
+        index: idx + 1,
+        back: false,
+      });
     } else {
-      recordAndNavigate(army, firstVisibleSubPhaseIdx(army), false, false);
+      goToStep({
+        fromOpponent: true,
+        toOpponent: false,
+        index: firstVisibleSubPhaseIdx(army),
+        back: false,
+      });
     }
   });
 

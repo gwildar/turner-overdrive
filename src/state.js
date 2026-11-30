@@ -32,7 +32,8 @@ const KEYS = {
   // Blessings of the Lady; gained: Exiles' Reclaimed Glory)
   blessing: "tow-blessing",
   activeLores: "tow-active-lores",
-  schemaVersion: "tow-schema-version",
+  // (the key keeps its old name: renaming it would wipe saved games)
+  storageVersion: "tow-schema-version",
   deploymentTime: "tow-deployment-time",
   scenario: "tow-scenario",
   supplementVersions: "tow-supplement-versions",
@@ -54,20 +55,27 @@ const DEFAULT_SCENARIO = {
   channelling: false,
 };
 
-export const SCHEMA_VERSION = "9";
+/**
+ * The version of what's saved in the browser. Changing it wipes everything
+ * saved (the army and any game in progress) when the app next loads, so
+ * only bump it when saved game state changes shape: armies are re-read
+ * from their original file on every load, so parser and data changes
+ * don't need it.
+ */
+export const STORAGE_VERSION = "9";
 
 /**
  * @returns {string | null}
  */
-export function getSchemaVersion() {
-  return load(KEYS.schemaVersion, null);
+export function getStorageVersion() {
+  return load(KEYS.storageVersion, null);
 }
 
 /**
  * @param {string} v
  */
-export function saveSchemaVersion(v) {
-  save(KEYS.schemaVersion, v);
+export function saveStorageVersion(v) {
+  save(KEYS.storageVersion, v);
 }
 
 /**

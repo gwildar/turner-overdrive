@@ -277,3 +277,28 @@ it("a war machine's combat card has We're Not Paid to Fight", async () => {
     "crew abandon it",
   );
 });
+
+it("the rule sheet lists every unit with the rule, by unit name", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnian-exiles");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "declare-charges"));
+  renderGameScreen(army);
+  const chip = [...getApp().querySelectorAll("[data-info]")].find(
+    (b) => b.textContent.trim() === "Swiftstride",
+  );
+  chip.click();
+  const sheet = document.getElementById("info-sheet").textContent;
+  expect(sheet).toContain("Mounted Yeomen x6");
+  expect(sheet).toContain("Paladin");
+  expect(sheet).toContain("Pegasus Knights x6");
+  expect(sheet).not.toContain("Mounted Yeoman ");
+  document.getElementById("info-sheet").remove();
+});
+
+it("Kingdom of Bretonnia: small words stay lower-case", async () => {
+  const { formatSlug } = await import("../helpers.js");
+  expect(formatSlug("kingdom-of-bretonnia")).toBe("Kingdom of Bretonnia");
+  expect(formatSlug("the-empire-of-man")).toBe("The Empire of Man");
+});

@@ -8,7 +8,7 @@ import {
   baseMovement,
   hasRule,
 } from "../helpers.js";
-import { unitLabel } from "../utils/unit-name.js";
+import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import {
   getStepInfo,
   cover,
@@ -137,7 +137,7 @@ function chargeChips(u, mods) {
   const named = chipsForNames(
     mine,
     mods.map((m) => m.source).filter(Boolean),
-    (name) => plainChip(name, u.name),
+    (name) => plainChip(name, u.name, plainLabel(u)),
   );
   const shown = new Set(named.map((c) => c.key));
   return chipsHtml([...named, ...mine.filter((c) => !shown.has(c.key))]);

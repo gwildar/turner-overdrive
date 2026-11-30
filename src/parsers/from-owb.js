@@ -1,3 +1,4 @@
+import { formatSlug } from "../helpers.js";
 import { hasRule } from "../helpers.js";
 /**
  * Converter from OWB (.owb.json) export format to canonical army schema.
@@ -43,10 +44,7 @@ function collectActive(arr) {
 
 function formatFaction(armySlug) {
   if (!armySlug) return "Unknown Faction";
-  return armySlug
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  return formatSlug(armySlug);
 }
 
 /**

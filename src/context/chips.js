@@ -19,7 +19,7 @@ import {
 import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
-import { unitLabel } from "../utils/unit-name.js";
+import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import { isMachineWeaponRule } from "../helpers.js";
 import { findMagicItem } from "../data/magic-items.js";
 
@@ -32,7 +32,9 @@ const registry = new Map();
 /**
  * @typedef {{ key: string, name: string, kind: "rule" | "item", text: string,
  *   table: Record<string, string>[] | null, units: string[], inline: boolean,
- *   magic?: boolean }} Chip
+ *   magic?: boolean, labels?: string[] }} Chip
+ * units: who has it, as panels match it (model names); labels: the same
+ * units as the sheet names them ("Mounted Yeomen x6")
  */
 
 /**
@@ -101,9 +103,11 @@ function collectInfo(army, rules, itemShown) {
     const host = hostOf.get(unit.id) ?? unit.id;
     if (!byHost.has(host)) byHost.set(host, []);
     const list = byHost.get(host);
+    const label = plainLabel(unit);
     const same = list.find((c) => c.key === chip.key);
     if (same) {
       if (!same.units.includes(unit.name)) same.units.push(unit.name);
+      if (!same.labels?.includes(label)) same.labels?.push(label);
       return;
     }
     // one chip per rule: a rule with an entry for each step of the phase
@@ -117,9 +121,10 @@ function collectInfo(army, rules, itemShown) {
       named.table ??= chip.table;
       named.inline ||= chip.inline;
       if (!named.units.includes(unit.name)) named.units.push(unit.name);
+      if (!named.labels?.includes(label)) named.labels?.push(label);
       return;
     }
-    list.push({ ...chip, units: [unit.name] });
+    list.push({ ...chip, units: [unit.name], labels: [label] });
   };
   for (const { unit, rule, phase } of rules)
     add(unit, {
@@ -161,11 +166,16 @@ function collectInfo(army, rules, itemShown) {
  * @param {Chip} chip
  */
 export function registerChip(chip) {
+  // a chip drawn on several units: the sheet lists all of them
+  const before = registry.get(chip.key)?.units ?? [];
+  const units = [...before];
+  for (const u of chip.labels ?? chip.units)
+    if (u && !units.includes(u)) units.push(u);
   registry.set(chip.key, {
     title: chip.name,
     kind: chip.kind,
     body: `<p>${chip.text}</p>${chip.table ? tableHtml(chip.table) : ""}`,
-    units: chip.units,
+    units,
   });
 }
 
@@ -212,9 +222,10 @@ export function cover(hostId) {
  * (a mount's Counter Charge, a vow): its general description
  * @param {string} name
  * @param {string} owner
+ * @param {string} [label] - the owner as the sheet names it
  * @returns {Chip | null}
  */
-export function plainChip(name, owner) {
+export function plainChip(name, owner, label = owner) {
   const base = name.replace(/\s*\(.*\)$/, "");
   const rule = findRule(base.toLowerCase());
   if (rule)
@@ -225,6 +236,7 @@ export function plainChip(name, owner) {
       text: rule.description ?? "",
       table: null,
       units: [owner],
+      labels: [label],
       inline: MUST_NOT_MISS.has(rule.id),
     };
   const item = findMagicItem(base);
@@ -236,6 +248,7 @@ export function plainChip(name, owner) {
       text: item.effect ?? "",
       table: null,
       units: [owner],
+      labels: [label],
       inline: false,
     };
   return null;
@@ -285,6 +298,7 @@ export function remainingChips(info, hostId) {
 /** Start a render: no units covered yet */
 export function resetCoverage() {
   covered.clear();
+  registry.clear();
   shownChips.clear();
 }
 

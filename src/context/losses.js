@@ -148,7 +148,7 @@ export function renderArmyStatus(army, { final = false } = {}) {
   const held = locationsHeld();
   return panel(
     "scoring",
-    "Current Score",
+    final ? "Final Score" : "Current Score",
     `
       <div class="grid grid-cols-2 gap-2">
         <div class="p-2 rounded bg-wh-card">

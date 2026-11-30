@@ -147,7 +147,9 @@ describe("Game Over Screen", () => {
       specialFeatures: false,
     });
     renderGameOverScreen(army);
-    const html = getApp().innerHTML;
+    // the Domination section (the Losses list above it names units too)
+    const all = getApp().innerHTML;
+    const html = all.slice(all.lastIndexOf("Domination"));
     expect(html).toContain("Repeater Crossbowman");
     expect(html.indexOf("Repeater Crossbowman")).toBeLessThan(
       html.indexOf("Dark Rider"),

@@ -61,9 +61,15 @@ export const PHASE_TEXT = {
  * @returns {string}
  */
 export function formatSlug(slug) {
+  // small words stay lower-case after the first ("Kingdom of Bretonnia")
+  const SMALL = new Set(["of", "the", "and", "in", "on", "a", "an", "to"]);
   return slug
     .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .map((w, i) =>
+      i > 0 && SMALL.has(w.toLowerCase())
+        ? w.toLowerCase()
+        : w.charAt(0).toUpperCase() + w.slice(1),
+    )
     .join(" ");
 }
 

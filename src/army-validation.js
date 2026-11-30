@@ -124,20 +124,24 @@ function checkNoStatProfile(rawJson, army) {
 }
 
 function checkPeasantBowmenSkirmishers(rawJson) {
-  const warnings = [];
+  // one warning per unit name, however many units of it there are
+  /** @type {Map<string, number>} */
+  const without = new Map();
   for (const unit of getRawUnits(rawJson)) {
     if (!unit.name_en?.toLowerCase().includes("peasant bow")) continue;
     const hasSkirmishers = (unit.options || []).some(
       (o) => o.name_en?.toLowerCase() === "skirmishers" && o.active === true,
     );
-    if (!hasSkirmishers) {
-      warnings.push({
-        unitName: unit.name_en,
-        message: "Skirmishers option is not selected — is this intentional?",
-      });
-    }
+    if (!hasSkirmishers)
+      without.set(unit.name_en, (without.get(unit.name_en) ?? 0) + 1);
   }
-  return warnings;
+  return [...without].map(([unitName, n]) => ({
+    unitName,
+    message:
+      n === 1
+        ? "Skirmishers option is not selected — is this intentional?"
+        : `Skirmishers option is not selected on ${n === 2 ? "either unit" : `any of the ${n} units`} — is this intentional?`,
+  }));
 }
 
 function checkExilesMissingVow(rawJson) {

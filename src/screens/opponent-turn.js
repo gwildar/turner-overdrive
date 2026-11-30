@@ -114,8 +114,9 @@ function renderOpponentPhaseContext(army, phase) {
   const magic =
     phase.id !== "scoring" && phase.id !== "combat"
       ? renderOpponentMagicPanel(army, info, {
-          // MR is on the Your Units rows in these phases
-          showMR: phase.id !== "strategy" && phase.id !== "shooting",
+          // Strategy's panel is Movement's (with MR); Shooting's Your Units
+          // rows already show it
+          showMR: phase.id !== "shooting",
         })
       : "";
   // after the scenario's tables, above your units

@@ -90,7 +90,7 @@ export function renderCasualtyControls(
         c.max,
       );
   return `
-    <div class="flex items-center gap-1.5 flex-wrap mt-1 text-xs text-wh-muted" data-casualty-row>
+    <div class="flex items-center gap-1.5 flex-wrap mt-1 mb-2 text-xs text-wh-muted" data-casualty-row>
       ${steppers}
       <span class="ml-auto flex gap-1 flex-wrap">
         ${character ? "" : toggle(`data-status-unit="${unitId}" data-status="fleeing"`, "Fleeing", c.fleeing, "amber")}

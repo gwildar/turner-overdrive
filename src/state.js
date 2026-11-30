@@ -50,6 +50,8 @@ const DEFAULT_SCENARIO = {
   specialFeatures: false,
   // Use the Disastrous Miscast table instead of the Miscast table
   disastrousMiscasts: false,
+  // Channelling the Winds of Magic: each Wizard has a pool of Channelling dice
+  channelling: false,
 };
 
 export const SCHEMA_VERSION = "9";

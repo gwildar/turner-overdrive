@@ -37,6 +37,35 @@ import { getSupplementVersion } from "../state.js";
 const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => i.name.toLowerCase()));
 
 /** Returns name_en values for all active items in an array (safe if arr is not an array). */
+/**
+ * A Wizard's Level of Wizardry: from the active "Level N Wizard" option
+ * (under "Wizard"), or a fixed level in the rules text ("Level 4 Wizard",
+ * "Level 3 (or 4) Wizard": the first); null if neither says
+ * @param {any[]} options
+ * @param {string} rulesText
+ * @returns {number | null}
+ */
+function levelOfWizardry(options, rulesText) {
+  const levelIn = (/** @type {string} */ s) =>
+    /level\s*(\d)\b[^,]*wizard|wizard level\s*(\d)/i.exec(s ?? "");
+  /** @param {any[]} opts */
+  const fromOptions = (opts) => {
+    for (const o of opts || []) {
+      if (!o?.active) continue;
+      const m = levelIn(o.name_en);
+      if (m) return Number(m[1] ?? m[2]);
+      const nested = fromOptions(o.options);
+      if (nested) return nested;
+    }
+    return null;
+  };
+  const fromRules = levelIn(rulesText);
+  return (
+    fromOptions(options) ??
+    (fromRules ? Number(fromRules[1] ?? fromRules[2]) : null)
+  );
+}
+
 function collectActive(arr) {
   if (!Array.isArray(arr)) return [];
   return arr.filter((item) => item.active).map((item) => item.name_en);
@@ -544,6 +573,9 @@ function parseCanonicalUnit(
   }
 
   const isCaster = lores.length > 0;
+  const wizardLevel = isCaster
+    ? levelOfWizardry(raw.options, specialRulesText)
+    : null;
 
   // Extract faction lores from special rules
   const factionLores = [];
@@ -636,6 +668,7 @@ function parseCanonicalUnit(
     hasStandard,
     hasMusician,
     isCaster,
+    wizardLevel,
     lores,
     spellSelectionMode,
     activeLore: raw.activeLore || null,

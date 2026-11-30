@@ -484,6 +484,8 @@ export interface Unit {
   hasStandard: boolean;
   hasMusician: boolean;
   isCaster: boolean;
+  /** Level of Wizardry (1-4), or null if the list doesn't say. */
+  wizardLevel?: number | null;
   /** Lore keys this caster can use. */
   lores: string[];
   spellSelectionMode: SpellSelectionMode;
@@ -917,6 +919,8 @@ export interface ScenarioOptions {
   specialFeatures: boolean;
   /** Use the Disastrous Miscast table instead of the Miscast table. */
   disastrousMiscasts: boolean;
+  /** Channelling the Winds of Magic: Wizards have Channelling dice. */
+  channelling?: boolean;
 }
 
 /** Character id → the unit id it has joined (null: on its own). */

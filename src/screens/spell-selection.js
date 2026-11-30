@@ -5,6 +5,7 @@ import {
   saveActiveLore,
 } from "../state.js";
 import { formatSlug } from "../helpers.js";
+import { wizardryLine } from "../utils/wizardry.js";
 
 /**
  * @param {import("../types").Army} army
@@ -32,6 +33,7 @@ export function renderSpellSelection(army, casters) {
                 <div class="mb-2">
                   <span class="font-semibold text-wh-text">${caster.name}</span>
                 </div>
+${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizardryLine(caster, { channelling: true })}</div>` : ""}
                 <p class="text-xs text-wh-muted mb-2">Bound Spells — always available, no selection required.</p>
                 <div class="space-y-1">
                   ${boundSpells
@@ -78,6 +80,7 @@ export function renderSpellSelection(army, casters) {
               <span class="font-semibold text-wh-text">${caster.name}</span>
               ${canChoose ? '<span class="text-xs bg-wh-purple/20 text-wh-purple px-1.5 py-0.5 rounded">Lore Familiar</span>' : ""}
             </div>
+${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizardryLine(caster, { channelling: true })}</div>` : ""}
 
             <!-- Core lore selector -->
             ${
@@ -130,6 +133,7 @@ function renderAllLoresCasterSection(caster, unitSelections, badge) {
           <span class="font-semibold text-wh-text">${caster.name}</span>
           <span class="text-xs bg-wh-purple/20 text-wh-purple px-1.5 py-0.5 rounded">${badge}</span>
         </div>
+${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizardryLine(caster, { channelling: true })}</div>` : ""}
         <p class="text-xs text-wh-muted">No spells available.</p>
       </div>
     `;
@@ -141,6 +145,7 @@ function renderAllLoresCasterSection(caster, unitSelections, badge) {
         <span class="font-semibold text-wh-text">${caster.name}</span>
         <span class="text-xs bg-wh-purple/20 text-wh-purple px-1.5 py-0.5 rounded">${badge}</span>
       </div>
+${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizardryLine(caster, { channelling: true })}</div>` : ""}
       <p class="text-xs text-wh-muted mb-3">Select spells from all available lores.</p>
       ${renderableLores
         .map((loreKey) => {

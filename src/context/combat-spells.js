@@ -157,7 +157,7 @@ export function renderSpellLines(
 ) {
   const spellLines = spells.map((s) => {
     const bound = s.bound
-      ? `<span class="text-wh-muted text-[10px]">Bound${s.bound.powerLevel != null ? ` \u00B7 PL${s.bound.powerLevel}` : ""} \u00B7 ${s.bound.item}</span>`
+      ? `<span class="text-wh-muted text-[10px]">Bound \u00B7 ${s.bound.powerLevel != null ? `+${s.bound.powerLevel} to cast (Power Level)` : "+0 to cast"} \u00B7 ${s.bound.item}</span>`
       : "";
     // each spell a little apart from the one above
     return `

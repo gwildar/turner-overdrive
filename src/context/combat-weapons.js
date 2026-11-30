@@ -28,6 +28,7 @@ import {
 } from "./combat-data.js";
 import { roleTags, roleIcons } from "../utils/roles.js";
 import { effectLines, effectsOn, unitEffectLines } from "./effects.js";
+import { wizardryLine } from "../utils/wizardry.js";
 
 /**
  * @param {string} ap
@@ -712,12 +713,14 @@ function renderFooter(r) {
  * chosen spells, and bound spells with their Power Level and item
  * @param {import("../types").CombatSpell[]} [spells]
  */
-function renderSpells(spells = [], extras = []) {
+function renderSpells(spells = [], extras = [], unitId = "") {
   if (spells.length === 0) return "";
+  const wizardry = wizardryLine(cardUnits.get(unitId) ?? {});
   // a Wizard's own spells can miscast: the table under them, folded away
   const wizard = spells.some((s) => !s.bound);
   return `
     <div class="mt-1 space-y-0.5" data-combat-spells>
+      ${wizardry ? `<div>${wizardry}</div>` : ""}
       ${renderSpellLines(spells, extras)}
       ${wizard ? renderMiscastTable({ compact: true }) : ""}
     </div>`;
@@ -800,7 +803,7 @@ function renderJoinedCharacter(ch, apMod, hostId) {
           (ch.singleUseItems || []).map((i) => i.name),
         ),
       )}
-      ${renderSpells(ch.spells, ch.castingExtras)}
+      ${renderSpells(ch.spells, ch.castingExtras, ch.id)}
       ${renderSingleUseItems(ch.singleUseItems)}
       ${ch.itemNames?.length > 0 && !getStepInfo() ? `<div class="text-xs text-wh-muted mt-0.5">${ch.itemNames.join(", ")}</div>` : ""}
     </div>`;
@@ -840,7 +843,7 @@ function renderCombatCard(r) {
         }),
       ),
     )}
-    ${renderSpells(r.spells, r.castingExtras)}`;
+    ${renderSpells(r.spells, r.castingExtras, r.unitId)}`;
   // a unit with no models left fades; its joined characters fight on
   const fade = r.casualties?.destroyed ? "opacity-60" : "";
   const body =
@@ -1148,7 +1151,12 @@ export function renderCombatWeaponsContext(army) {
   roles = {
     general: army.units.find((u) => u.isGeneral)?.id ?? "",
     bsb: army.units.find((u) => u.isBSB)?.id ?? "",
-    wizards: new Set(army.units.filter((u) => u.isCaster).map((u) => u.id)),
+    // Wizards have a Level of Wizardry (not a Bastiladon's Bound spells)
+    wizards: new Set(
+      army.units
+        .filter((u) => u.isCaster && u.wizardLevel !== null)
+        .map((u) => u.id),
+    ),
   };
   const rows = buildCombatEntries(army);
   if (rows.length === 0) return "";

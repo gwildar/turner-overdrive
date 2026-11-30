@@ -120,6 +120,8 @@ function renderOpponentPhaseContext(army, phase) {
           showMR: phase.id !== "strategy" && phase.id !== "shooting",
         })
       : "";
+  // after the scenario's tables, above your units
+  html += magic;
 
   if (!lightweight && phase.id === "movement") {
     // folded away: its units get their chips below, not hidden in here
@@ -146,7 +148,6 @@ function renderOpponentPhaseContext(army, phase) {
   // units no panel showed
   html += renderUnitsPanel(army, info, "Your Units");
   setStepInfo(null);
-  html += magic;
   setPanelPhase(null);
 
   return html;

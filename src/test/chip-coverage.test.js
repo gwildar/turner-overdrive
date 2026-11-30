@@ -1,31 +1,66 @@
 import { it, expect } from "vitest";
 import { renderGameScreen } from "../screens/game.js";
-import { stepInfo } from "../context/chips.js";
-import { savePhaseIndex, saveCharacterAssignments } from "../state.js";
+import { stepInfo, opponentPhaseInfo } from "../context/chips.js";
+import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
+import { PHASES } from "../phases.js";
+import {
+  savePhaseIndex,
+  saveCharacterAssignments,
+  saveIsOpponentTurn,
+} from "../state.js";
 import { getAllSubPhases } from "../phases.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
 
-const STEPS = [
-  "rally",
-  "declare-charges",
-  "remaining-moves",
-  "shoot",
-  "choose-fight",
-];
 const all = getAllSubPhases();
+const STEPS = all.map((s) => s.subPhase.id);
+const ARMIES = [
+  "bretonnian-exiles",
+  "bretonnia",
+  "dark-elves",
+  "wood-elves",
+  "vampire-counts",
+  "lizardmen",
+  "grand-cathay",
+  "ogre-kingdoms",
+];
+
+/** what the page shows as chips: their keys, and their names */
+function pageChips() {
+  const els = [...getApp().querySelectorAll("[data-info]")];
+  return {
+    keys: new Set(els.map((b) => b.dataset.info)),
+    names: els.map((b) =>
+      b.textContent.trim().replace(/^\S+\s(?=Charmed)/u, ""),
+    ),
+  };
+}
+
+it("every rule and item of your opponent's phase is a chip on the page", () => {
+  const missing = [];
+  for (const fx of ARMIES) {
+    localStorage.clear();
+    saveCharacterAssignments({});
+    const army = loadArmy(fx);
+    startGame(army);
+    saveIsOpponentTurn(true);
+    PHASES.forEach((phase, i) => {
+      savePhaseIndex(i);
+      renderOpponentTurnScreen(army);
+      const { keys, names } = pageChips();
+      for (const [, chips] of opponentPhaseInfo(army, phase))
+        for (const c of chips)
+          if (!keys.has(c.key) && !names.some((n) => n.includes(c.name)))
+            missing.push(`${fx} ${phase.id}: ${c.name}`);
+    });
+    // no old panels on your opponent's turn
+    expect(getApp().textContent).not.toContain("Special Rules This Phase");
+  }
+  expect(missing).toEqual([]);
+});
 
 it("every rule and item of a chip step is a chip on the page", () => {
   const missing = [];
-  for (const fx of [
-    "bretonnian-exiles",
-    "bretonnia",
-    "dark-elves",
-    "wood-elves",
-    "vampire-counts",
-    "lizardmen",
-    "grand-cathay",
-    "ogre-kingdoms",
-  ]) {
+  for (const fx of ARMIES) {
     localStorage.clear();
     saveCharacterAssignments({});
     const army = loadArmy(fx);

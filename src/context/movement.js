@@ -4,6 +4,7 @@ import {
   randomMovement,
   extractFlyMovement,
   baseMovement,
+  hasRule,
 } from "../helpers.js";
 import { unitLabel } from "../utils/unit-name.js";
 import { getStepInfo, unitChips } from "./chips.js";
@@ -101,6 +102,46 @@ export function renderMovementStatsContext(army) {
           </div>
         `,
           )
+          .join("")}
+      </div>
+  `,
+  );
+}
+
+/**
+ * Reserve Moves: the units that can make one, prominent, with how far, and
+ * the rule (it's short)
+ * @param {import("../types").Army} army
+ * @returns {string}
+ */
+export function renderReserveMoveContext(army) {
+  const { isJoined } = joinedCharacters(army);
+  const units = army.units.filter(
+    (u) =>
+      !(isCharacter(u) && isJoined(u.id)) &&
+      hasRule(u, "reserve move") &&
+      baseMovement(u) != null,
+  );
+  if (units.length === 0) return "";
+  const info = getStepInfo();
+  return panel(
+    "shooting",
+    "Reserve Move",
+    `
+      <p class="text-xs text-wh-muted mb-2">After all shooting, a unit that didn't charge, march or flee this turn may make a basic move (no march).</p>
+      <div class="space-y-1">
+        ${units
+          .map((u) => {
+            const mv = baseMovement(u);
+            return `
+          <div class="text-sm py-1.5 px-2 rounded bg-wh-card">
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-wh-text font-semibold">${unitLabel(u)}</span>
+              <span class="shrink-0"><span class="text-wh-muted text-xs mr-1">may move</span><span class="text-wh-phase-movement font-mono">${mv}"</span></span>
+            </div>
+            ${info ? unitChips(info, u.id) : ""}
+          </div>`;
+          })
           .join("")}
       </div>
   `,

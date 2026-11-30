@@ -21,7 +21,10 @@ import {
 
 import { renderReminders, bindReminders } from "./reminders.js";
 import { renderChargeContext } from "../context/charge.js";
-import { renderMovementStatsContext } from "../context/movement.js";
+import {
+  renderMovementStatsContext,
+  renderReserveMoveContext,
+} from "../context/movement.js";
 import { renderRandomMoverContext } from "../context/random-mover.js";
 import {
   renderMagicItemsContext,
@@ -41,14 +44,19 @@ import {
   renderUnitsPanel,
 } from "../context/chips.js";
 
-/** Your turn's steps where rules and items are chips on their units */
+/** Your turn: rules and items are chips on their units at every step */
 const CHIP_STEPS = [
+  "start-of-turn",
   "command",
+  "conjuration",
   "rally",
   "declare-charges",
+  "compulsory-moves",
   "remaining-moves",
   "shoot",
+  "reserve-moves",
   "choose-fight",
+  "scoring",
 ];
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { renderFleeContext } from "../context/flee.js";
@@ -181,6 +189,7 @@ const PHASE_RENDERERS = {
   "declare-charges": [renderChargeContext],
   "compulsory-moves": [renderRandomMoverContext, renderFleeContext],
   "remaining-moves": [renderMovementStatsContext],
+  "reserve-moves": [renderReserveMoveContext],
   // Choose & Fight also covers Calculate Combat Result and Break Test
   "choose-fight": [
     // assailment spells are on the cards, under whoever casts them

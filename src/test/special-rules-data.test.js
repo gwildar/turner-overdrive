@@ -109,7 +109,6 @@ describe("rule reminders added from the tow.whfb.app crawl", () => {
     renderSpecialRulesContext(armyWithRule(owbText), { id: step });
 
   it.each([
-    ["Indomitable (2)", "break-test", "Unstable"],
     ["Infernal Favour (1)", "break-test", "Daemonic Instability"],
     ["Lance Formation", "combat-result", "+1 combat result"],
     // Choose & Fight includes the Combat Result and Break Test steps

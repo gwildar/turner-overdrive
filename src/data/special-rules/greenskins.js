@@ -112,7 +112,7 @@ const RULES = [
     displayName: "Da Troll Calla",
     description:
       "Unless he is fleeing, friendly Troll Mobs within Ogdruz's Command range may use his Leadership characteristic instead of their own.",
-    phases: ["command"],
+    phases: ["command", "rally", "choose-fight"],
   },
   {
     id: "ignore goblin panic",
@@ -134,7 +134,7 @@ const RULES = [
     id: "motherly love",
     displayName: "Motherly Love",
     passive: true,
-    phases: [],
+    phases: ["command", "rally", "choose-fight"],
     description:
       "Friendly Troll units within Command range may use this model's Leadership for Leadership tests and may re-roll failed Regeneration saves.",
   },

@@ -93,6 +93,34 @@ export const ARCANE_FAMILIAR = {
  * @returns {object|undefined}
  */
 export function findRule(name) {
-  const lower = name.toLowerCase();
-  return SPECIAL_RULES.find((r) => r.id.toLowerCase() === lower);
+  if (!name) return undefined;
+  return ruleIndex().get(ruleKey(name));
+}
+
+/** A rule name as a lookup key: lower case, apostrophes ignored ("The
+ * Exile's Vow", "the exile’s vow" and "the exiles vow" are one) */
+const ruleKey = (name) =>
+  String(name)
+    .toLowerCase()
+    .replace(/['\u2019]/g, "")
+    // "*Giant Attacks": an army list's footnote mark
+    .replace(/^\*+|\*+$/g, "")
+    .trim();
+
+/** @type {Map<string, object> | null} */
+let index = null;
+/** Every rule by its id, display name and aliases (first one wins) */
+function ruleIndex() {
+  if (index) return index;
+  index = new Map();
+  const add = (key, rule) => {
+    if (key && !index.has(ruleKey(key))) index.set(ruleKey(key), rule);
+  };
+  // ids first, so an id always beats another rule's name or alias
+  for (const r of SPECIAL_RULES) add(r.id, r);
+  for (const r of SPECIAL_RULES) {
+    add(r.displayName, r);
+    for (const a of r.aliases ?? []) add(a, r);
+  }
+  return index;
 }

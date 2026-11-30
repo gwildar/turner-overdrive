@@ -6,8 +6,8 @@ const RULES = [
     passive: true,
     description:
       "5+ Ward save against any wound caused by a non-magical attack.",
-    phases: [],
-    ward: "5+ (non-magical shooting)",
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
+    ward: "5+ (vs non-magical)",
   },
   {
     id: "eternal hatred",
@@ -101,7 +101,7 @@ const RULES = [
     passive: true,
     description:
       "Death Hag selects one gift: Cry of War, Rune of Khaine (Extra Attacks +D3), or Witchbrew.",
-    phases: [],
+    phases: ["choose-fight"],
   },
   {
     id: "goad beast",

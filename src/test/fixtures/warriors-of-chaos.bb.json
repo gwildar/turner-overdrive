@@ -1,0 +1,228 @@
+{
+  "name": "Dont look at the Dragons!",
+  "factionId": "tow/warriors-of-chaos",
+  "forceTemplateId": "tow/warriors-of-chaos/grand-army",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "compositionRuleIds": ["tow/grand-melee", "tow/combined-arms"],
+  "pointsLimit": 2200,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/warriors-of-chaos/exalted-champion",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "exalted-champion-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "exalted-champion-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "exalted-champion-default-option",
+          "optionId": "mark-of-chaos"
+        },
+        {
+          "groupId": "exalted-champion-mark-of-chaos",
+          "optionId": "mark-of-nurgle"
+        },
+        {
+          "groupId": "exalted-champion-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "exalted-champion-mount",
+          "optionId": "chaos-dragon"
+        }
+      ],
+      "traitIds": [
+        "tow/warriors-of-chaos-magic-items/favour-of-the-gods",
+        "tow/warriors-of-chaos-magic-items/favour-of-the-gods",
+        "tow/warriors-of-chaos-magic-items/talisman-of-the-carrion-crow",
+        "tow/warriors-of-chaos-magic-items/brazen-collar"
+      ]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/warriors-of-chaos/exalted-champion",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "exalted-champion-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "exalted-champion-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "exalted-champion-default-option",
+          "optionId": "mark-of-chaos"
+        },
+        {
+          "groupId": "exalted-champion-mark-of-chaos",
+          "optionId": "mark-of-nurgle"
+        },
+        {
+          "groupId": "exalted-champion-bsb",
+          "optionId": "battle-standard-bearer"
+        },
+        {
+          "groupId": "exalted-champion-mount",
+          "optionId": "chaos-dragon"
+        }
+      ],
+      "traitIds": [
+        "tow/warriors-of-chaos-magic-items/favour-of-the-gods",
+        "tow/warriors-of-chaos-magic-items/favour-of-the-gods",
+        "tow/warriors-of-chaos-magic-items/crown-of-everlasting-conquest"
+      ]
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/warriors-of-chaos/chaos-knights",
+      "quantity": 9,
+      "selectedOptions": [
+        {
+          "groupId": "chaos-knights-lances",
+          "optionId": "lances"
+        },
+        {
+          "groupId": "chaos-knights-default-equipment",
+          "optionId": "hand-weapons-shields"
+        },
+        {
+          "groupId": "chaos-knights-default-armour",
+          "optionId": "heavy-armour-barding"
+        },
+        {
+          "groupId": "chaos-knights-default-option",
+          "optionId": "mark-of-chaos"
+        },
+        {
+          "groupId": "chaos-knights-mark-of-chaos",
+          "optionId": "mark-of-nurgle"
+        },
+        {
+          "groupId": "chaos-knights-command",
+          "optionId": "champion"
+        },
+        {
+          "groupId": "chaos-knights-command",
+          "optionId": "standard-bearer"
+        }
+      ],
+      "traitIds": [
+        "tow/warriors-of-chaos-magic-items/brazen-collar",
+        "tow/common/totem-of-wrath",
+        "tow/warriors-of-chaos-chaotic-traits-units/enhanced-reflexes"
+      ]
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/warriors-of-chaos/chaos-marauders",
+      "quantity": 24,
+      "selectedOptions": [
+        {
+          "groupId": "chaos-marauders-weapons",
+          "optionId": "great-weapons"
+        },
+        {
+          "groupId": "chaos-marauders-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "chaos-marauders-armour",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "chaos-marauders-chaotic-cult",
+          "optionId": "cult-of-the-carrion-crow"
+        },
+        {
+          "groupId": "chaos-marauders-command",
+          "optionId": "marauder-chieftain"
+        },
+        {
+          "groupId": "chaos-marauders-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "chaos-marauders-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": [
+        "tow/warriors-of-chaos-magic-items/taskmaster-s-scourge",
+        "tow/warriors-of-chaos-chaotic-traits-units/unnatural-fortitude",
+        "tow/common/monster-hunter-s-tapestry"
+      ]
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/warriors-of-chaos/chaos-warhounds",
+      "quantity": 6,
+      "selectedOptions": [
+        {
+          "groupId": "chaos-warhounds-default-equipment",
+          "optionId": "claws-and-fangs-hand-weapons"
+        },
+        {
+          "groupId": "chaos-warhounds-handler-weapon",
+          "optionId": "hand-weapon"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/warriors-of-chaos/chaos-warhounds",
+      "quantity": 6,
+      "selectedOptions": [
+        {
+          "groupId": "chaos-warhounds-default-equipment",
+          "optionId": "claws-and-fangs-hand-weapons"
+        },
+        {
+          "groupId": "chaos-warhounds-handler-weapon",
+          "optionId": "hand-weapon"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/warriors-of-chaos/warpfire-dragons",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "warpfire-dragons-default-equipment",
+          "optionId": "wicked-claws-warpfire-blast"
+        },
+        {
+          "groupId": "warpfire-dragons-default-equipment",
+          "optionId": "warpfire-blast"
+        },
+        {
+          "groupId": "warpfire-dragons-default-armour",
+          "optionId": "draconic-scales-full-plate-armour"
+        },
+        {
+          "groupId": "warpfire-dragons-wizard",
+          "optionId": "level-1-wizard"
+        },
+        {
+          "groupId": "warpfire-dragons-lore",
+          "optionId": "lore-of-battle-magic"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "id": "e5e3f60b-912c-4950-a8f3-86c8c01d5e6d",
+  "builderEditedAt": "2026-11-30T12:26:42.719Z"
+}

@@ -166,8 +166,7 @@ const RULES = [
     displayName: "Mixed Unit",
     description:
       "Gors and Ungors have different WS and T. Enemy shooting hits are split as evenly as possible between them before rolling To Wound; in combat, enemies attack models in the fighting rank.",
-    phases: ["shoot", "choose-fight"],
-    opponentOnly: true,
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "father of beasts",
@@ -210,6 +209,78 @@ const RULES = [
         ],
       },
     ],
+  },
+  // ─── From Battle Builder's rules (Beastmen lists) ───
+  {
+    id: "braystaff",
+    displayName: "Braystaff",
+    phases: ["choose-fight"],
+    description:
+      "When its combat is chosen, use it offensively (a great weapon) or defensively (a hand weapon, and the wielder's Armour Value is 5+).",
+  },
+  {
+    id: "cursed by the gods",
+    displayName: "Cursed by the Gods",
+    phases: [],
+    passive: true,
+    description:
+      "Gigantic Spawn of Khorne: Impact Hits (D3), Killing Blow. Of Nurgle: Poisoned Attacks, Regeneration (5+). Of Slaanesh: Counter Charge, Strikes First. Of Tzeentch: Flaming Attacks, Magical Attacks, Magic Resistance (-2).",
+  },
+  {
+    id: "gigantic spawn of khorne",
+    displayName: "Gigantic Spawn of Khorne",
+    phases: ["choose-fight"],
+    description: "Impact Hits (D3) and Killing Blow.",
+  },
+  {
+    id: "gigantic spawn of nurgle",
+    displayName: "Gigantic Spawn of Nurgle",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description: "Poisoned Attacks and Regeneration (5+).",
+  },
+  {
+    id: "gigantic spawn of slaanesh",
+    displayName: "Gigantic Spawn of Slaanesh",
+    phases: ["choose-fight"],
+    description: "Counter Charge and Strikes First.",
+  },
+  {
+    id: "gigantic spawn of tzeentch",
+    displayName: "Gigantic Spawn of Tzeentch",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description: "Flaming Attacks, Magical Attacks and Magic Resistance (-2).",
+  },
+  // the Herdstone
+  {
+    id: "a tingle in the air",
+    displayName: "A Tingle in the Air",
+    magic: "aura",
+    phases: [{ subPhaseId: "conjuration", opponentOnly: true }],
+    description:
+      "The unit that controls the Herdstone gains Magic Resistance (-1).",
+  },
+  {
+    id: "dark sorcery",
+    displayName: "Dark Sorcery",
+    magic: "aura",
+    phases: ["conjuration", { subPhaseId: "shoot", yourTurnOnly: true }],
+    description:
+      'If a Beastmen Brayherds unit controls the Herdstone: friendly Beastmen Brayherds Wizards within 12" get +1 to Casting rolls; enemy Wizards within 12" get -1.',
+  },
+  {
+    id: "fearsome edifice",
+    displayName: "Fearsome Edifice",
+    phases: ["declare-charges", "choose-fight"],
+    description:
+      'Enemy units within 12" of a controlled Herdstone suffer -1 Leadership on Fear, Panic and Terror tests.',
+  },
+  {
+    id: "victory points",
+    displayName: "Victory Points",
+    aliases: ["herdstone victory points"],
+    phases: ["scoring"],
+    description:
+      "Whoever controls the Herdstone at the end of the battle scores 200 bonus Victory Points.",
   },
 ];
 

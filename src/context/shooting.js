@@ -161,7 +161,7 @@ function shootingRows(army) {
 function renderWeaponLine(r, group) {
   const w = r.weapon;
   return `
-    <div class="pl-2 border-l-2 border-wh-phase-shooting/20">
+    <div>
       <div class="flex items-center gap-2 flex-wrap">
         <span class="text-wh-muted text-sm">${w.name}${r.crewName ? ` <span class="text-wh-muted/60 text-xs">(${r.crewName})</span>` : ""}</span>
         ${r.bs && !w.noBS ? `<span class="text-wh-phase-shooting font-mono text-xs">BS${r.bs}</span>` : ""}

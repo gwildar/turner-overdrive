@@ -10,7 +10,7 @@ describe("banner highlight in combat card", () => {
     const html = renderCombatWeaponsContext(army);
     // Verify banner name appears inside the gold-highlighted row
     expect(html).toMatch(
-      /border-l-2 border-wh-accent[^<]*<span[^>]*text-wh-accent-dim[^>]*>Banner<\/span><span[^>]*text-wh-accent[^>]*>Totem of Wrath<\/span>/,
+      /border-l-2 border-wh-accent[^<]*<span[^>]*text-wh-accent-dim[^>]*>Banner:<\/span><span[^>]*text-wh-accent[^>]*>Totem of Wrath<\/span>/,
     );
   });
 

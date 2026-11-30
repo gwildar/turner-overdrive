@@ -34,7 +34,9 @@ describe("your opponent's turn: a Magic panel", () => {
       phase("combat"),
       true,
     );
-    expect(html).toMatch(/<details[^>]*>\s*<summary[^>]*>[^<]*Miscast/);
+    expect(html).toMatch(
+      /<details[^>]*>\s*<summary[^>]*>(?:<span[^>]*>[^<]*<\/span>)?[^<]*Miscast/,
+    );
   });
 
   it("nothing for an army with no Wizards and no magic rules", () => {

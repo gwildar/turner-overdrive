@@ -15,6 +15,7 @@ import { getApp, renderScreen } from "./_app.js";
 import { renderScoreTable } from "./scoring-table.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { bindFormationControls } from "../context/formation.js";
+import { panel } from "../context/panel.js";
 
 /**
  * @param {import("../types").Army} army
@@ -53,19 +54,15 @@ export function renderGameOverScreen(army) {
       <div class="min-h-dvh flex flex-col">
         <header class="bg-wh-surface border-b border-wh-border p-3">
           <div class="flex items-center justify-between">
-            <button id="back-btn" class="text-wh-muted hover:text-wh-accent text-sm transition-colors">&#8592; Back</button>
-            <h1 class="text-lg font-bold text-wh-text">Game Over</h1>
-            <div></div>
+            <h1 class="text-lg font-bold text-wh-text mx-auto">Game Over</h1>
           </div>
         </header>
   
         <main class="flex-1 overflow-y-auto p-4">
           <div class="max-w-2xl mx-auto">
             ${army ? `<div class="mb-6">${renderArmyStatus(army, { final: true })}${renderLossesPanel(army)}</div>` : ""}
-            <h3 class="text-lg font-bold text-wh-text mb-4">${scoreLabel}</h3>
             ${noObjectives ? "" : renderTotals(totalYou, totalOpponent)}
-
-            <div class="mb-6">${tableHtml}</div>
+            ${panel("scoring", scoreLabel, tableHtml)}
 
             ${renderScenarioScoring(scenarioOpts, army)}
           </div>

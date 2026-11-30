@@ -4,7 +4,7 @@
  * Destroyed, Standard lost; the VP it gives away), and the Scoring step's
  * running totals. Bound by bindFormationControls (src/context/formation.js).
  */
-import { panel } from "./panel.js";
+import { panel, fold, subFold } from "./panel.js";
 import { armyLosses, crewKey } from "./casualties.js";
 import { unitLabel } from "../utils/unit-name.js";
 import {
@@ -90,13 +90,13 @@ export function renderCasualtyControls(
         c.max,
       );
   return `
-    <div class="flex items-center gap-1.5 flex-wrap mt-1 text-xs text-wh-muted" data-casualty-row>
-      ${steppers}
-      <span class="ml-auto flex gap-1 flex-wrap">
+    <div class="mt-1 text-xs text-wh-muted" data-casualty-row>
+      <div class="flex items-center gap-1.5 flex-wrap">${steppers}</div>
+      <div class="flex justify-end gap-1 flex-wrap mt-1">
         ${character ? "" : toggle(`data-status-unit="${unitId}" data-status="fleeing"`, "Fleeing", c.fleeing, "amber")}
         ${toggle(`data-status-unit="${unitId}" data-status="destroyed"`, character || c.kind === "wounds" ? "Slain" : "Destroyed", c.destroyed)}
         ${c.hasStandard ? toggle(`data-status-unit="${unitId}" data-status="standardLost"`, "Standard lost", c.standardLost) : ""}
-      </span>
+      </div>
     </div>
     ${line ? `<div class="text-[11px] mt-0.5">${line}</div>` : ""}`;
 }
@@ -208,24 +208,31 @@ export function renderLossesPanel(army, title = "Losses", context = "any") {
   const damaged = rows.filter((r) => hurt(r.c));
   const unharmed = rows.filter((r) => !hurt(r.c));
   const conceded = damaged.reduce((sum, r) => sum + r.c.vp, 0);
-  return `
-    <details class="group mb-4 rounded-lg border border-wh-phase-scoring/30 p-4" data-fold="losses" ${openFolds.has("losses") ? "open" : ""}>
-      <summary class="cursor-pointer select-none font-bold text-wh-phase-scoring flex justify-between items-baseline gap-2 list-none">
-        <span><span class="inline-block text-xs mr-1 transition-transform group-open:rotate-90" aria-hidden="true">▶</span>${title}</span>
-        <span class="text-xs font-normal text-wh-muted">${damaged.length} unit${damaged.length === 1 ? "" : "s"} hit${conceded ? ` · <span class="text-wh-red font-mono">${conceded} VP</span>` : ""}</span>
-      </summary>
-      <div class="space-y-2 mt-3" data-losses>
+  return fold(
+    "scoring",
+    title,
+    `<div class="space-y-2" data-losses>
         ${damaged.length ? damaged.map(row).join("") : `<p class="text-xs text-wh-muted">No losses yet.</p>`}
         ${
           unharmed.length
-            ? `<details class="mt-1" data-fold="unharmed" ${openFolds.has("unharmed") ? "open" : ""}>
-          <summary class="text-xs text-wh-muted cursor-pointer select-none hover:text-wh-text">Unharmed (${unharmed.length})</summary>
-          <div class="space-y-2 mt-2">${unharmed.map(row).join("")}</div>
-        </details>`
+            ? subFold(
+                `Unharmed (${unharmed.length})`,
+                `<div class="space-y-2">${unharmed.map(row).join("")}</div>`,
+                {
+                  key: "unharmed",
+                  open: openFolds.has("unharmed"),
+                  cls: "mt-1",
+                },
+              )
             : ""
         }
-      </div>
-    </details>`;
+      </div>`,
+    {
+      key: "losses",
+      open: openFolds.has("losses"),
+      summary: `${damaged.length} unit${damaged.length === 1 ? "" : "s"} hit${conceded ? ` · <span class="text-wh-red font-mono">${conceded} VP</span>` : ""}`,
+    },
+  );
 }
 
 /** Folded sections left open (Losses, Unharmed): kept across re-renders */

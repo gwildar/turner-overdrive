@@ -29,6 +29,20 @@ export function setPanelPhase(phaseId) {
 }
 
 /**
+ * A panel's border and title classes ("phase" and "rules": the phase shown)
+ * @param {keyof typeof PANEL_COLOURS | "phase"} colour
+ */
+function coloursFor(colour) {
+  const key =
+    (colour === "phase" || colour === "rules") && currentPhase
+      ? currentPhase
+      : colour === "phase"
+        ? "rules"
+        : colour;
+  return PANEL_COLOURS[key];
+}
+
+/**
  * @param {keyof typeof PANEL_COLOURS | "phase"} colour - "phase": the
  *   colour of the phase being shown ("rules" too, when there is one)
  * @param {string} title
@@ -36,17 +50,58 @@ export function setPanelPhase(phaseId) {
  * @param {{ titleGap?: "mb-1" | "mb-2" | "mb-3" }} [opts]
  */
 export function panel(colour, title, body, { titleGap = "mb-3" } = {}) {
-  const key =
-    (colour === "phase" || colour === "rules") && currentPhase
-      ? currentPhase
-      : colour === "phase"
-        ? "rules"
-        : colour;
-  const [border, text] = PANEL_COLOURS[key];
+  const [border, text] = coloursFor(colour);
   return `
     <div class="bg-wh-surface rounded-lg border ${border} p-4 mb-4">
       <h3 class="text-sm font-bold ${text} ${titleGap}">${title}</h3>
       ${body}
     </div>
+  `;
+}
+
+/**
+ * A panel that folds: the panel's border and title, a chevron, and a
+ * short summary on the right ("2 units hit")
+ * @param {keyof typeof PANEL_COLOURS | "phase"} colour
+ * @param {string} title
+ * @param {string} body
+ * @param {{ summary?: string, key?: string, open?: boolean }} [opts] -
+ *   key: data-fold, for folds kept open across re-renders
+ */
+export function fold(
+  colour,
+  title,
+  body,
+  { summary = "", key = "", open = false } = {},
+) {
+  const [border, text] = coloursFor(colour);
+  return `
+    <details class="group bg-wh-surface rounded-lg border ${border} p-4 mb-4" ${key ? `data-fold="${key}"` : ""} ${open ? "open" : ""}>
+      <summary class="cursor-pointer select-none list-none flex justify-between items-baseline gap-2">
+        <h3 class="text-sm font-bold ${text} flex items-baseline gap-1.5"><span class="text-xs transition-transform group-open:rotate-90" aria-hidden="true">\u25B8</span>${title}</h3>
+        ${summary ? `<span class="text-xs text-wh-muted">${summary}</span>` : ""}
+      </summary>
+      <div class="mt-3">${body}</div>
+    </details>
+  `;
+}
+
+/**
+ * A fold inside a panel (the Miscast table, Unharmed units): a smaller
+ * chevron title in muted text
+ * @param {string} title
+ * @param {string} body
+ * @param {{ key?: string, open?: boolean, cls?: string }} [opts]
+ */
+export function subFold(
+  title,
+  body,
+  { key = "", open = false, cls = "mt-3" } = {},
+) {
+  return `
+    <details class="group/sub ${cls}" ${key ? `data-fold="${key}"` : ""} ${open ? "open" : ""}>
+      <summary class="cursor-pointer select-none list-none text-xs font-semibold text-wh-muted hover:text-wh-text flex items-baseline gap-1.5"><span class="transition-transform group-open/sub:rotate-90" aria-hidden="true">\u25B8</span>${title}</summary>
+      <div class="mt-2">${body}</div>
+    </details>
   `;
 }

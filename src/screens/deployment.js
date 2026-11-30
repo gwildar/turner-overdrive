@@ -54,8 +54,8 @@ function ruleDescription(rule) {
 
 function renderExplainer() {
   return `
-    <div class="bg-wh-surface border border-wh-border rounded-lg p-4 mb-4">
-      <div class="text-xs uppercase tracking-wider text-wh-muted mb-2">Deployment sequence</div>
+    <div class="bg-wh-surface border border-wh-accent/20 rounded-lg p-4 mb-4">
+      <h3 class="text-sm font-bold text-wh-accent mb-3">Deployment Sequence</h3>
       <ol class="space-y-1.5 text-sm text-wh-text list-decimal list-inside">
         <li>Roll off — higher result picks deployment zone and deploys first</li>
         <li>Alternate deploying one unit at a time. Characters may join a unit or deploy separately.</li>
@@ -182,6 +182,7 @@ export function renderDeploymentScreen(army) {
         <main class="flex-1 p-4 max-w-4xl mx-auto w-full">
           <div class="mb-4">
             <h2 class="text-2xl font-bold text-wh-text">Deployment</h2>
+            <p class="text-sm text-wh-muted mt-1">The order of deployment, and your units with deployment rules.</p>
           </div>
           ${renderDeploymentCards(army)}
           ${renderExplainer()}

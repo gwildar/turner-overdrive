@@ -1,0 +1,483 @@
+{
+  "name": "Renegades Imbalance",
+  "factionId": "tow/renegade-crowns",
+  "forceTemplateId": "tow/renegade-crowns/grand-army",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "pointsLimit": 2200,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/renegade-crowns/renegade-prince",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "command",
+          "optionId": "general"
+        },
+        {
+          "groupId": "infamous-origin",
+          "optionId": "the-noble-outlaw"
+        },
+        {
+          "groupId": "the-noble-outlaw-options",
+          "optionId": "-hold-the-line"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "warhorse"
+        },
+        {
+          "groupId": "the-might-of-miragliano-options",
+          "optionId": "stubborn-tilean-stoicism"
+        },
+        {
+          "groupId": "the-renegade-knight-options",
+          "optionId": "noble-disdain-veteran"
+        },
+        {
+          "groupId": "the-wandering-diestro-options",
+          "optionId": "feint-dodge"
+        }
+      ],
+      "traitIds": [
+        "tow/common/arch-lightning-rod",
+        "tow/common/sword-of-sorrow"
+      ]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/renegade-crowns/renegade-prince",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "infamous-origin",
+          "optionId": "the-renegade-knight"
+        },
+        {
+          "groupId": "the-renegade-knight-options",
+          "optionId": "noble-disdain-veteran"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "barded-warhorse"
+        },
+        {
+          "groupId": "the-might-of-miragliano-options",
+          "optionId": "stubborn-tilean-stoicism"
+        },
+        {
+          "groupId": "the-noble-outlaw-options",
+          "optionId": "-hold-the-line"
+        },
+        {
+          "groupId": "the-wandering-diestro-options",
+          "optionId": "feint-dodge"
+        }
+      ],
+      "traitIds": [
+        "tow/common/cackling-blade",
+        "tow/common/paymaster-s-coin",
+        "tow/common/charmed-shield",
+        "tow/kingdom-of-bretonnia-magic-items/gauntlet-of-the-duel"
+      ]
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/renegade-crowns/outcast-wizard",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "wizard-level",
+          "optionId": "level-3-wizard"
+        },
+        {
+          "groupId": "infamous-origin",
+          "optionId": "the-noble-outlaw"
+        },
+        {
+          "groupId": "the-noble-outlaw-options",
+          "optionId": "-hold-the-line"
+        },
+        {
+          "groupId": "the-noble-outlaw-level",
+          "optionId": "shortbow"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "warhorse-bretonnia"
+        },
+        {
+          "groupId": "lore",
+          "optionId": "daemonology"
+        },
+        {
+          "groupId": "the-might-of-miragliano-options",
+          "optionId": "stubborn-tilean-stoicism"
+        },
+        {
+          "groupId": "the-renegade-knight-options",
+          "optionId": "noble-disdain-veteran"
+        },
+        {
+          "groupId": "the-wandering-diestro-options",
+          "optionId": "feint-dodge"
+        }
+      ],
+      "traitIds": [
+        "tow/common/tome-of-spellcraft",
+        "tow/common/ring-of-doom",
+        "tow/empire-of-man-magic-items/wizard-s-staff"
+      ]
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/renegade-crowns/outcast-wizard",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "wizard-level",
+          "optionId": "level-3-wizard"
+        },
+        {
+          "groupId": "infamous-origin",
+          "optionId": "the-noble-outlaw"
+        },
+        {
+          "groupId": "the-noble-outlaw-options",
+          "optionId": "-hold-the-line"
+        },
+        {
+          "groupId": "the-noble-outlaw-level",
+          "optionId": "shortbow"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "warhorse-bretonnia"
+        },
+        {
+          "groupId": "lore",
+          "optionId": "daemonology"
+        },
+        {
+          "groupId": "the-might-of-miragliano-options",
+          "optionId": "stubborn-tilean-stoicism"
+        },
+        {
+          "groupId": "the-renegade-knight-options",
+          "optionId": "noble-disdain-veteran"
+        },
+        {
+          "groupId": "the-wandering-diestro-options",
+          "optionId": "feint-dodge"
+        }
+      ],
+      "traitIds": [
+        "tow/empire-of-man-magic-items/twin-tailed-wand",
+        "tow/empire-of-man-magic-items/wizard-s-staff"
+      ]
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/renegade-crowns/outcast-wizard",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "wizard-level",
+          "optionId": "level-1-wizard"
+        },
+        {
+          "groupId": "infamous-origin",
+          "optionId": "the-noble-outlaw"
+        },
+        {
+          "groupId": "the-noble-outlaw-options",
+          "optionId": "-hold-the-line"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "warhorse-bretonnia"
+        },
+        {
+          "groupId": "lore",
+          "optionId": "daemonology"
+        },
+        {
+          "groupId": "the-might-of-miragliano-options",
+          "optionId": "stubborn-tilean-stoicism"
+        },
+        {
+          "groupId": "the-renegade-knight-options",
+          "optionId": "noble-disdain-veteran"
+        },
+        {
+          "groupId": "the-wandering-diestro-options",
+          "optionId": "feint-dodge"
+        }
+      ],
+      "traitIds": [
+        "tow/common/ruby-ring-of-ruin",
+        "tow/common/hunters-scorn",
+        "tow/empire-of-man-magic-items/wizard-s-staff"
+      ]
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/renegade-crowns/hireling-outriders",
+      "quantity": 9,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "shortbows"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "options",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "options",
+          "optionId": "feigned-flight"
+        },
+        {
+          "groupId": "options",
+          "optionId": "reserve-move"
+        },
+        {
+          "groupId": "command",
+          "optionId": "captain"
+        },
+        {
+          "groupId": "command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "hireling-outriders-default-mount",
+          "optionId": "warhorses"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/renegade-crowns/hireling-outriders",
+      "quantity": 9,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "shortbows"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "options",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "options",
+          "optionId": "feigned-flight"
+        },
+        {
+          "groupId": "options",
+          "optionId": "reserve-move"
+        },
+        {
+          "groupId": "command",
+          "optionId": "captain"
+        },
+        {
+          "groupId": "command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "hireling-outriders-default-mount",
+          "optionId": "warhorses"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/renegade-crowns/empire-archers",
+      "quantity": 15,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "warbows"
+        },
+        {
+          "groupId": "command",
+          "optionId": "marksman-champion"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/renegade-crowns/empire-archers",
+      "quantity": 15,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "warbows"
+        },
+        {
+          "groupId": "command",
+          "optionId": "marksman-champion"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u10",
+      "unitEntryId": "tow/renegade-crowns/empire-archers",
+      "quantity": 15,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "warbows"
+        },
+        {
+          "groupId": "command",
+          "optionId": "marksman-champion"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u11",
+      "unitEntryId": "tow/renegade-crowns/veteran-freeblades",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "lances"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "options",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "options",
+          "optionId": "lance-formation-noble-disdain"
+        },
+        {
+          "groupId": "command",
+          "optionId": "veteran-commander-champion"
+        },
+        {
+          "groupId": "command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "barded-warhorses"
+        }
+      ],
+      "traitIds": ["tow/common/totem-of-wrath"]
+    },
+    {
+      "id": "imported-u12",
+      "unitEntryId": "tow/renegade-crowns/border-princes-bombard",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "bombard-hand-weapons"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "light-armour"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u13",
+      "unitEntryId": "tow/renegade-crowns/border-princes-bombard",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "bombard-hand-weapons"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "light-armour"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u14",
+      "unitEntryId": "tow/dwarfen-mountain-holds/doomseekers",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u15",
+      "unitEntryId": "tow/dwarfen-mountain-holds/doomseekers",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    }
+  ],
+  "id": "a1df4b71-0dc2-4bb9-aeb0-fe399ed58fff",
+  "builderEditedAt": "2026-11-30T17:28:36.563Z"
+}

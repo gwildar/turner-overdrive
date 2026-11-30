@@ -30,6 +30,10 @@ const loadBB = (name) =>
     ),
   );
 const LISTS = {
+  "renegade-crowns": 2200,
+  daemons: 1944,
+  "daemons-khorne": 1996,
+  "daemons-renegade": 2598,
   "tomb-kings": 2000,
   skaven: 2400,
   // a unit's Chaotic Traits cost per model
@@ -188,4 +192,10 @@ it("a Renegade unit keeps the options its template moves into a new group", () =
   const army = loadBB("chaos-dwarfs-garrison");
   const bulls = army.units.find((u) => /bull centaur/i.test(u.name));
   expect(bulls.points).toBe(195);
+});
+
+it("a unit named after its rider keeps its own name: Bloodcrushers of Khorne", () => {
+  const names = loadBB("daemons").units.map((u) => u.name);
+  expect(names).toContain("Bloodcrushers of Khorne");
+  expect(names).not.toContain("Bloodletter");
 });

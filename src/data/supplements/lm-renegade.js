@@ -853,7 +853,6 @@ const SUPPLEMENT = {
       description:
         "Attacks against this unit use the highest Weapon Skill of the rider, crew or monster.",
       phases: ["choose-fight"],
-      opponentOnly: true,
     },
     {
       id: "chameleon",

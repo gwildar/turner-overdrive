@@ -44,13 +44,15 @@ function collectActive(arr) {
 
 /**
  * Some lists put a unit's kit among its special rules ("Shields",
- * "Shortbows", "Asrai longbow"): a name that isn't a known rule but is a
- * known weapon or armour isn't a rule
+ * "Shortbows", "Asrai longbow"), or a Wizard's level and lore: a name that
+ * isn't a known rule but is one of those isn't a rule
  * @param {string} name
  */
-function isEquipmentName(name) {
+function isNotARule(name) {
   const key = normaliseRuleName(name ?? "").toLowerCase();
   if (!key) return false;
+  // a Wizard's level and lore come through as options, not rules
+  if (/^(level \d+( \(or \d+\))? )?wizard$|^lore of /.test(key)) return true;
   if (
     /^(shields?|light armour|heavy armour|full plate armour|barding)$/.test(key)
   )
@@ -242,7 +244,7 @@ function parseCanonicalUnit(
       shootingWeapons.push(w);
   }
   let specialRules = resolveSpecialRules(specialRulesText, ruleset).filter(
-    (r) => r.id || !isEquipmentName(r.displayName),
+    (r) => r.id || !isNotARule(r.displayName),
   );
 
   // Inject rules from supplement unit definition that aren't in the OWB text.

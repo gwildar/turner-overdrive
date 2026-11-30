@@ -616,11 +616,18 @@ export function resolveSpecialRules(rulesString, ruleset = CORE_RULESET) {
 
   const index = ruleset.ruleIndex;
   const rules = [];
-  const parts = rulesString.split(",").map((s) => s.trim());
+  // commas inside brackets belong to the rule: "Hatred (enemy Wizards, Orcs
+  // & Goblins)" is one rule
+  const parts = rulesString.split(/,(?![^()]*\))/).map((s) => s.trim());
 
   for (const rawPart of parts) {
     // Strip trailing * — OWB uses it as a footnote marker for conditional rules
-    const part = rawPart.replace(/\*$/, "").trim();
+    // and quotes round a rule's name ("“Hold the Line!”")
+    const part = rawPart
+      .replace(/\*$/, "")
+      .trim()
+      .replace(/^[\u201C"]+|[\u201D"]+$/g, "")
+      .trim();
     // Strip {annotation} (e.g. "{renegade}", "{dark elves}") for fallback lookup
     const cleanPart = part.replace(/\s*\{[^}]*\}/g, "").trim();
 

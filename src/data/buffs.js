@@ -12,7 +12,8 @@
  * test:   "failed" - recorded when the test is failed (Stupidity), not
  *         passed
  *
- * @typedef {{ target: "self" | "other" | "area", until: "turn" | "next-start",
+ * @typedef {{ target: "self" | "other" | "area",
+ *   until: "turn" | "next-start" | "moves",
  *   effect?: string, choices?: [string, string][],
  *   test?: "failed" | "used" }} Buff
  */
@@ -123,6 +124,13 @@ export const COMMAND_BUFFS = {
         "5+ Ward save; also one friendly Death Hag, Khainite Assassin, Witch Elf or Har Ganeth unit in Command range",
       ],
     ],
+  },
+  // Entrenched until the unit moves: ended by hand (✕)
+  "dig in!": {
+    target: "self",
+    until: "moves",
+    effect:
+      "Entrenched: behind partial cover and defending a low linear obstacle",
   },
   "primeval roar": {
     target: "area",

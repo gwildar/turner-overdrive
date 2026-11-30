@@ -197,7 +197,6 @@ const RULES = [
     description:
       "Enemy units cannot claim bonus combat result points for being engaged with this model's flank or rear arc.",
     phases: ["combat-result"],
-    opponentOnly: true,
   },
   {
     id: "ghoulish glamour",
@@ -205,7 +204,6 @@ const RULES = [
     description:
       "Enemy models must pass a Leadership test before rolling To Hit during Combat. If failed, only natural 6s hit.",
     phases: ["choose-fight"],
-    opponentOnly: true,
   },
 ];
 

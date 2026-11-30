@@ -228,7 +228,10 @@ export function cover(hostId) {
  */
 export function plainChip(name, owner, label = owner) {
   const base = name.replace(/\s*\(.*\)$/, "");
-  const rule = findRule(base.toLowerCase());
+  // "The Knight's Vow" is kept as "the knights vow"
+  const rule =
+    findRule(base.toLowerCase()) ??
+    findRule(base.toLowerCase().replace(/['\u2019]/g, ""));
   if (rule)
     return {
       key: `rule:${rule.id}:plain`,

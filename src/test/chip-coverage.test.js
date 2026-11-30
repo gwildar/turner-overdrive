@@ -355,3 +355,23 @@ it("Levies get no 👑 or 🚩", () => {
   );
   expect(card.querySelector('[data-info^="aid:"]')).toBeNull();
 });
+
+it("Peasantry: peasants show a vow-bearer's Ld; Levies show their rule on Rally", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnia");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "rally"));
+  renderGameScreen(army);
+  const row = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
+    el.textContent.includes("Peasant Bowmen"),
+  );
+  const helm = row.querySelector('[data-info="rule:peasantry:plain"]');
+  expect(helm?.textContent).toMatch(/\d/);
+  expect(row.querySelector('[data-info^="aid:"]')).toBeNull(); // Levies
+  expect(row.textContent).toContain("Levies");
+  // the vow-bearers' helms open their vow
+  expect(
+    getApp().querySelector('[data-info^="rule:the knights vow"]'),
+  ).toBeTruthy();
+});

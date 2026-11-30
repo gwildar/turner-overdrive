@@ -224,7 +224,12 @@ export function renderChargeContext(army) {
                   <span class="text-wh-text">${unitLabel(u)}</span>
                   ${getStepInfo() ? "" : chargeTags(chargeMods)}
                 </div>
-                <div class="text-right">
+                <div class="text-right shrink-0">
+                  ${
+                    hasFly
+                      ? `<span class="text-blue-400 text-xs mr-1">Fly</span><span class="text-blue-400 font-mono text-xs">${flyCharge}"</span>${groundCharge != null ? '<span class="text-wh-muted text-xs mx-1">/</span>' : ""}`
+                      : ""
+                  }
                   ${
                     groundCharge != null
                       ? `<span class="text-wh-phase-combat font-mono text-xs">${groundCharge}"</span>`
@@ -233,16 +238,6 @@ export function renderChargeContext(army) {
                 </div>
               </div>
               ${getStepInfo() ? chargeChips(u, chargeMods) : ""}
-              ${
-                hasFly
-                  ? `
-                <div class="flex justify-end mt-0.5">
-                  <span class="text-blue-400 text-xs mr-1">Fly</span>
-                  <span class="text-blue-400 font-mono text-xs">${flyCharge}"</span>
-                </div>
-              `
-                  : ""
-              }
               ${
                 assignedChars.length > 0
                   ? `<div class="text-wh-muted text-[10px] mt-0.5">${assignedChars.map((c) => c.name).join(", ")}</div>`

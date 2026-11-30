@@ -34,7 +34,6 @@ const KEYS = {
   activeLores: "tow-active-lores",
   schemaVersion: "tow-schema-version",
   deploymentTime: "tow-deployment-time",
-  displayMode: "tow-display-mode",
   scenario: "tow-scenario",
   supplementVersions: "tow-supplement-versions",
   // Blast template tool: formation, base and template last used
@@ -614,21 +613,7 @@ export function saveTemplateToolSettings(settings) {
   save(KEYS.templateTool, settings);
 }
 
-/**
- * @returns {import("./types").DisplayMode}
- */
-export function getDisplayMode() {
-  return load(KEYS.displayMode, "standard");
-}
-
-/**
- * @param {import("./types").DisplayMode} mode
- */
-export function saveDisplayMode(mode) {
-  save(KEYS.displayMode, mode);
-}
-
-// Community supplement versions, chosen per army composition in Settings:
+// Community supplement versions, chosen per army composition on the army summary:
 // { "de-renegade": "v1.5.2.2", ... }. A composition with no entry uses its
 // default version (see SUPPLEMENT_VERSIONS in data/supplements/index.js).
 

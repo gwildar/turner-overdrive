@@ -894,9 +894,6 @@ export interface ShootingRow {
 /** Who took the first turn; null before the roll-off. */
 export type FirstTurn = "you" | "opponent" | null;
 
-/** "lightweight" hides the movement, shooting and combat helpers. */
-export type DisplayMode = "standard" | "lightweight";
-
 /** Victory points one turn scored for each side. */
 export interface TurnScore {
   you: number;

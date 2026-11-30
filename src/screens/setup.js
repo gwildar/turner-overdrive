@@ -13,8 +13,6 @@ import {
   saveSpellSelections,
   resetGame,
   getFirstTurn,
-  getDisplayMode,
-  saveDisplayMode,
   getSupplementVersion,
   saveSupplementVersion,
 } from "../state.js";
@@ -38,16 +36,9 @@ export function setCurrentWarnings(w) {
   currentWarnings = w;
 }
 
-function settingsModal() {
-  return /** @type {HTMLDialogElement | null} */ (
-    document.getElementById("settings-modal")
-  );
-}
-
 export function renderSetupScreen() {
   renderScreen(() => {
     const army = loadStoredArmy();
-    const currentMode = getDisplayMode();
     const wasRecovered = sessionStorage.getItem("tow-recovered");
     sessionStorage.removeItem("tow-recovered");
 
@@ -59,7 +50,6 @@ export function renderSetupScreen() {
             <h1 class="text-xl font-bold text-wh-accent text-center whitespace-nowrap">Turner Overdrive</h1>
             <div class="flex items-center gap-2">
               <button id="about-btn" class="px-3 py-1.5 rounded-lg border border-wh-border text-sm text-wh-muted hover:border-wh-accent hover:text-wh-accent transition-colors">About</button>
-              <button id="settings-btn" class="px-3 py-1.5 rounded-lg border border-wh-border text-sm text-wh-muted hover:border-wh-accent hover:text-wh-accent transition-colors flex items-center gap-1.5">&#9881;</button>
             </div>
           </div>
         </header>
@@ -71,23 +61,6 @@ export function renderSetupScreen() {
         </main>
       </div>
   
-      <dialog id="settings-modal" class="bg-wh-surface border border-wh-border rounded-lg p-6 w-full max-w-sm backdrop:bg-black/60 m-auto">
-        <h2 class="text-lg font-bold text-wh-text mb-1">Display Mode</h2>
-        <p class="text-xs text-wh-muted mb-4">Lightweight mode hides combat, movement, and shooting panels. Keeps spells, magic items, and special rules.</p>
-        <div class="flex flex-col gap-3">
-          <button id="mode-standard"
-            class="px-4 py-3 rounded-lg border text-sm font-semibold transition-colors ${currentMode === "standard" ? "border-wh-accent text-wh-accent bg-wh-accent/10" : "border-wh-border text-wh-muted hover:border-wh-accent hover:text-wh-accent"}">
-            Standard
-            <span class="block text-xs font-normal mt-0.5 ${currentMode === "standard" ? "text-wh-accent/70" : "text-wh-muted"}">All panels shown</span>
-          </button>
-          <button id="mode-lightweight"
-            class="px-4 py-3 rounded-lg border text-sm font-semibold transition-colors ${currentMode === "lightweight" ? "border-wh-accent text-wh-accent bg-wh-accent/10" : "border-wh-border text-wh-muted hover:border-wh-accent hover:text-wh-accent"}">
-            Lightweight
-            <span class="block text-xs font-normal mt-0.5 ${currentMode === "lightweight" ? "text-wh-accent/70" : "text-wh-muted"}">Spells, items &amp; rules only</span>
-          </button>
-        </div>
-        <button id="settings-close" class="mt-4 w-full py-2 text-sm text-wh-muted hover:text-wh-text transition-colors">Close</button>
-      </dialog>
     `;
 
     if (army) {
@@ -99,28 +72,6 @@ export function renderSetupScreen() {
     document.getElementById("about-btn")?.addEventListener("click", () => {
       navigate("/about");
     });
-
-    document.getElementById("settings-btn")?.addEventListener("click", () => {
-      settingsModal()?.showModal();
-    });
-
-    document.getElementById("settings-close")?.addEventListener("click", () => {
-      settingsModal()?.close();
-    });
-
-    document.getElementById("mode-standard")?.addEventListener("click", () => {
-      saveDisplayMode("standard");
-      settingsModal()?.close();
-      renderSetupScreen();
-    });
-
-    document
-      .getElementById("mode-lightweight")
-      ?.addEventListener("click", () => {
-        saveDisplayMode("lightweight");
-        settingsModal()?.close();
-        renderSetupScreen();
-      });
 
     for (const select of document.querySelectorAll(
       "select[data-supplement-composition]",

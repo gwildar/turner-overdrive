@@ -1782,12 +1782,16 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     expect(headings).toContain("Combat Units");
     expect(headings).not.toContain("Break Test");
     expect(headings).not.toContain("Static Combat Bonuses");
-    // chips on the General's and BSB's cards
-    const chips = [...getApp().querySelectorAll("[data-info]")].map((b) =>
-      b.textContent.trim(),
+    // what they give, on the General's and BSB's cards, with their tags
+    const lines = [...getApp().querySelectorAll("[data-info]")].map((b) =>
+      b.textContent.replace(/\s+/g, " ").trim(),
     );
-    expect(chips).toContain("Inspiring Presence");
-    expect(chips).toContain("Hold Your Ground");
+    expect(lines.some((t) => t.includes("Inspiring Presence:"))).toBe(true);
+    expect(lines.some((t) => t.includes("Hold Your Ground:"))).toBe(true);
+    expect(getApp().textContent).toContain("GENERAL");
+    expect(getApp().textContent).toContain("BSB");
+    expect(getApp().querySelector(".border-l-wh-accent")).toBeTruthy();
+    expect(getApp().querySelector(".border-l-wh-red")).toBeTruthy();
     // icons by the cards' Ld
     const icons = () =>
       [

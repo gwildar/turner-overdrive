@@ -90,6 +90,30 @@ export function opponentPhaseInfo(army, phase) {
 }
 
 /**
+ * A rule as the unit has it, with its parameter: "Hatred (High Elves)",
+ * "Armour Bane (1)"; the rule's own name if the unit's has none
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").SpecialRule} rule
+ */
+function nameOnUnit(unit, rule) {
+  const base = (/** @type {string} */ n) =>
+    n
+      .replace(/\s*\(.*\)\s*$/, "")
+      .replace(/^\*+|\*+$/g, "")
+      .trim()
+      .toLowerCase();
+  const own = (unit.specialRules || []).find(
+    (r) =>
+      r?.displayName &&
+      /\(.+\)/.test(r.displayName) &&
+      base(r.displayName) === base(rule.displayName),
+  );
+  return own
+    ? own.displayName.replace(/^\*+|\*+$/g, "").trim()
+    : rule.displayName;
+}
+
+/**
  * Rule entries and items as chips, by the unit they show on (a joined
  * character's on its unit)
  * @param {import("../types").Army} army
@@ -140,7 +164,7 @@ function collectInfo(army, rules, itemShown) {
         0,
         200,
       ),
-      name: rule.displayName,
+      name: nameOnUnit(unit, rule),
       kind: "rule",
       text: phase.description ?? rule.description ?? "",
       table: phase.table ?? null,
@@ -371,13 +395,13 @@ export function chipsForNames(available, names, fallback = () => null) {
   return names
     .map((name) => {
       const base = name.replace(/\s*\(.*\)$/, "").toLowerCase();
-      return (
-        available.find(
-          (c) =>
-            c.name.toLowerCase() === name.toLowerCase() ||
-            c.name.toLowerCase() === base,
-        ) ?? fallback(name)
+      const chip = available.find(
+        (c) =>
+          c.name.toLowerCase() === name.toLowerCase() ||
+          c.name.toLowerCase() === base,
       );
+      // keep the unit's own parameter: "Hatred (High Elves)", not "Hatred"
+      return chip ? { ...chip, name } : fallback(name);
     })
     .filter(Boolean);
 }

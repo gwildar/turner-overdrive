@@ -5,32 +5,33 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Abilities and spells that last`,
-    text: `Record a passed Command ability (Eternal Taskmaster, My Will Be Done, Prayers…), a Start of Turn test or roll (Stupidity, Drunken…), or a lasting enchantment you cast (Oaken Shield…). It shows on the unit until it ends: the end of your turn, your next Start of Turn, or when you end it.`,
+    title: `Level of Wizardry`,
+    text: `Each Wizard's casting bonus and Dispel range (with items like the Prayer Icon of Quenelles), on every magic step. Turn on Channelling in the game options to see each Wizard's Channelling dice when choosing spells.`,
   },
   {
-    title: `Leadership help on every list`,
-    text: `👑 the General's Ld, 🚩 Hold Your Ground (or the Wight Banner), a helm with a Knight's Ld for peasants, and 🧌 a Troll Hag's Ld: beside each unit's Ld on combat cards, Rally Leadership and Your Units. Levies and Mercenaries get none.`,
+    title: `Breath weapons in full`,
+    text: `Every breath weapon has its Breath Weapon chip and its whole note: Briny Breath's -1 Initiative, Noxious Breath's -1 Weapon Skill and no armour saves, and the rest. No BS shown, as they hit automatically.`,
   },
   {
-    title: `Your units on your opponent's Strategy`,
-    text: `Toughness, Wounds, saves, Magic Resistance and Ld for their hexes and vortices, with losses recorded right there. The Magic panel now comes first.`,
+    title: `War Hydras and Merwyrms`,
+    text: `A War Hydra's Serrated Maws attack once per Wound it has left, and on the Command step you can set its Wounds back up as its heads regrow. A Merwyrm fights with its Lashing Talons and Serpentine Tail.`,
   },
   {
-    title: `Who's who`,
-    text: `👑 General, 🚩 BSB and ✨ Wizard marked the same way everywhere, with a coloured edge on their combat cards.`,
+    title: `Your opponent's turn, like yours`,
+    text: `Their charges get the same Max Declarable Charge panel as yours (folded away), with Terror showing the Fear it causes; their Strategy Magic panel matches Movement's.`,
   },
   {
-    title: `More rules on the combat cards`,
-    text: `Ethereal, Flammable, Indomitable, Terror, Giant Attacks, Dark Runes and more; weapon rules as chips; the musician's 🎺 opens its rule.`,
+    title: `More armies, checked`,
+    text: `Lists from Battle Builder and Old World Rankings for most armies now test the app, with 44 more rules given their text and Renegade draft versions taking rules away as well as adding them.`,
   },
 ];
 
 /** Fixes in this release */
 export const WHATS_NEW_FIXES = [
-  `Battle Builder lists keep a musician the catalog lists with a shield.`,
-  `A Peasantry unit's standard isn't a trophy (no +50 VP).`,
-  `The rule sheet lists every unit with the rule.`,
-  `Rules named with an apostrophe (The Exile's Vow) are found.`,
-  `A destroyed unit's characters go on alone, and rejoin if the losses are undone.`,
+  `Breath weapons can't Stand & Shoot.`,
+  `Hatred shows who it's against: Hatred (High Elves).`,
+  `A lord with only a lance also has a hand weapon after the charge.`,
+  `Goad Beast only targets monsters.`,
+  `A War Hydra's regrowing heads show once.`,
+  `Battle Builder points for per-model upgrades and Renegade templates.`,
 ];

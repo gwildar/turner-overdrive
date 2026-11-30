@@ -204,8 +204,10 @@ export function battleBuilderToOwb(json, catalog) {
       const optRules = (opt.r || []).filter(
         (r) => r.toLowerCase() !== opt.n.toLowerCase(),
       );
+      // a command group member is one, whatever kit the catalog lists with
+      // it (Battle Builder gives the Mounted Yeomen's musician a shield)
       const kind =
-        !opt.e?.length || group.l === "mount"
+        !opt.e?.length || group.l === "mount" || group.l === "command"
           ? group.l
           : opt.e.every((e) => ARMOUR_RE.test(e))
             ? "armour"

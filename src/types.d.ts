@@ -370,6 +370,8 @@ export interface ResolvedWeapon {
   magical: boolean;
   attacks: string | null;
   reservedAttacks: number | null;
+  /** "wounds": as many attacks as the model has Wounds left (Serrated Maws). */
+  attacksFrom?: "wounds";
   profiles?: WeaponProfile[] | null;
 }
 

@@ -1,4 +1,4 @@
-import { fromOwb } from "./parsers/from-owb.js";
+import { checkOwbList, fromOwb } from "./parsers/from-owb.js";
 import {
   isBattleBuilderList,
   battleBuilderToOwb,
@@ -41,6 +41,7 @@ export function parseArmyList(json) {
     json?.characters !== undefined ||
     json?.core !== undefined
   ) {
+    checkOwbList(json);
     return fromOwb(json);
   }
 

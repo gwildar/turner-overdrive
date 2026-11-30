@@ -4,9 +4,9 @@ import "./style.css";
 import {
   clearAll,
   getFirstTurn,
-  getSchemaVersion,
-  saveSchemaVersion,
-  SCHEMA_VERSION,
+  getStorageVersion,
+  saveStorageVersion,
+  STORAGE_VERSION,
   resetStartTime,
   saveRound,
   savePhaseIndex,
@@ -85,9 +85,9 @@ router
 
 // ─── Init ───────────────────────────────────────────────────────────────────
 
-if (getSchemaVersion() !== SCHEMA_VERSION) {
+if (getStorageVersion() !== STORAGE_VERSION) {
   clearAll();
-  saveSchemaVersion(SCHEMA_VERSION);
+  saveStorageVersion(STORAGE_VERSION);
 }
 
 resetStartTime();

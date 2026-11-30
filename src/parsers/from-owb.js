@@ -651,8 +651,46 @@ function parseCanonicalUnit(
   return { ...unit, unitStrength: computeUnitStrength(unit) };
 }
 
+/** The list's unit categories, in the order they're read */
+const OWB_CATEGORIES = [
+  "characters",
+  "core",
+  "special",
+  "rare",
+  "mercenaries",
+  "allies",
+  "lords",
+  "heroes",
+];
+
 /**
- * Convert OWB export JSON to canonical army schema
+ * Check an Old World Builder list has what the parser relies on: its units
+ * in category lists, each a unit with a name. A file that isn't one fails
+ * here with a message saying what's wrong, not deep inside the parser.
+ * @param {any} json
+ */
+export function checkOwbList(json) {
+  const notOwb = "This doesn't look like an Old World Builder list";
+  if (!json || typeof json !== "object" || Array.isArray(json))
+    throw new Error(`${notOwb}.`);
+  for (const category of OWB_CATEGORIES) {
+    const units = json[category];
+    if (units === undefined) continue;
+    if (!Array.isArray(units))
+      throw new Error(`${notOwb}: its "${category}" isn't a list of units.`);
+    units.forEach((unit, i) => {
+      if (!unit || typeof unit !== "object" || typeof unit.name_en !== "string")
+        throw new Error(
+          `${notOwb}: unit ${i + 1} in "${category}" has no name.`,
+        );
+    });
+  }
+  if (!OWB_CATEGORIES.some((c) => json[c]?.length))
+    throw new Error("This army list has no units.");
+}
+
+/**
+ * Convert OWB export JSON to the app's army format (types.d.ts: Army)
  * @param {any} json - the parsed .owb.json file
  * @returns {import("../types").Army}
  */
@@ -660,16 +698,7 @@ export function fromOwb(json) {
   /** @type {import("../types").Unit[]} */
   const units = [];
   /** @type {import("../types").UnitCategory[]} */
-  const categories = [
-    "characters",
-    "core",
-    "special",
-    "rare",
-    "mercenaries",
-    "allies",
-    "lords",
-    "heroes",
-  ];
+  const categories = /** @type {any} */ (OWB_CATEGORIES);
 
   const composition = json.armyComposition || "";
   // Core data, plus the chosen supplement version for Renegade compositions

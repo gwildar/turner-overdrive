@@ -460,3 +460,14 @@ describe("checkPeasantBowmenSkirmishers", () => {
     ).toHaveLength(0);
   });
 });
+
+describe("checkPeasantBowmenSkirmishers", () => {
+  it("warns once for two Peasant Bowmen units without Skirmishers", () => {
+    const army = parseArmyList(bretonnianExilesJson);
+    const warnings = validateArmy(bretonnianExilesJson, army).filter((w) =>
+      w.message.includes("Skirmishers"),
+    );
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0].message).toContain("either unit");
+  });
+});

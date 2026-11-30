@@ -60,7 +60,7 @@ export function renderFleeContext(army) {
     "movement",
     "Flee Rolls",
     `
-      <p class="text-xs text-wh-muted mb-2">Fleeing units move 2D6" straight ahead. These roll differently:</p>
+      <p class="text-xs text-wh-muted mb-2">These units roll their flee distance differently:</p>
       <div class="space-y-1">
         ${[...groups.values()]
           .map(({ roll, names }) => {

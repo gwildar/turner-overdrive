@@ -89,7 +89,7 @@ export function renderScoreTable({
           });
           return `<tr class="${isCurrent ? "bg-wh-accent/5" : ""}">
             <td class="px-3 py-2 text-wh-muted font-mono">${turn === turnsInOrder[0] ? r : ""}</td>
-            <td class="px-3 py-2 text-wh-muted italic text-xs capitalize">${turn === "you" ? "Yours" : "Opponents"}</td>
+            <td class="px-3 py-2 text-wh-muted italic text-xs capitalize">${turn === "you" ? "Yours" : "Opponent's"}</td>
             ${scoreCells}
             <td class="px-3 py-2 font-mono text-xs">${timeCell}</td>
           </tr>`;

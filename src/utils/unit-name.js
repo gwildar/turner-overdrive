@@ -47,6 +47,16 @@ export function unitLabel({
   return `${shown}${mountName}${count}`;
 }
 
+/**
+ * A unit's name as plain text, for lists of who has a rule ("Mounted
+ * Yeomen x6", "Baron")
+ * @param {{ name: string, strength?: number, customName?: boolean }} unit
+ */
+export function plainLabel({ name, strength = 1, customName = false }) {
+  const shown = customName ? name : displayUnitName(name, strength);
+  return strength > 1 ? `${shown} x${strength}` : shown;
+}
+
 /** "Witch Elves", 1 → "Witch Elf"; "Witch Elf", 24 → "Witch Elves" */
 export function displayUnitName(name, strength) {
   const singular = toSingular(name);

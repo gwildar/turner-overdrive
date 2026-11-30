@@ -41,22 +41,15 @@ export function renderAboutScreen() {
             </p>
             <p class="text-wh-muted text-sm">
               Huge thanks to <a href="https://tow.whfb.app" target="_blank" rel="noopener noreferrer"
-                class="text-wh-accent hover:underline">Warhammer: The Old World Online Rules Index</a>. for their excellent resource as well.
-            </p>
-          </div>
-  
-          <div class="bg-wh-surface rounded-lg border border-wh-border p-4 space-y-3">
-            <h2 class="text-lg font-bold text-wh-text">OWB View button</h2>
-            <p class="text-wh-muted text-sm">
-              The View in OWB button links to your army list in Old World Builder. This only works if you created the army on the same device and browser — OWB stores army lists locally.
+                class="text-wh-accent hover:underline">Warhammer: The Old World Online Rules Index</a> for their excellent resource as well.
             </p>
           </div>
   
           <div class="bg-wh-surface rounded-lg border border-wh-border p-4 space-y-3">
             <h2 class="text-lg font-bold text-wh-text">A note on rules</h2>
             <p class="text-wh-muted text-sm">
-              This app uses abbreviated rules for brevity, for the exact wording please use <a href="https://tow.whfb.app" target="_blank" rel="noopener noreferrer"
-                class="text-wh-accent hover:underline">Warhammer: The Old World Online Rules Index</a>
+              This app shortens some rules for brevity. For the exact wording, use the <a href="https://tow.whfb.app" target="_blank" rel="noopener noreferrer"
+                class="text-wh-accent hover:underline">Warhammer: The Old World Online Rules Index</a>.
             </p>
           
           </div>
@@ -85,7 +78,7 @@ export function renderAboutScreen() {
               Warhammer World logo, White Dwarf, the White Dwarf logo, and all associated logos,
               marks, names, races, race insignia, characters, vehicles, locations, units,
               illustrations and images from the Warhammer world are either \u00AE, TM and/or
-              \u00A9 Copyright Games Workshop Ltd 2000-2024, variably registered in the UK and
+              \u00A9 Copyright Games Workshop Ltd 2000-2026, variably registered in the UK and
               other countries around the world. Used without permission. No challenge to their
               status intended. All Rights Reserved to their respective owners.
             </p>

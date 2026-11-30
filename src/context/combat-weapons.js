@@ -13,7 +13,7 @@ import {
   registerChip,
 } from "./chips.js";
 import { armyLosses } from "./casualties.js";
-import { unitLabel } from "../utils/unit-name.js";
+import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import {
   HAND_WEAPON,
   buildMountWeaponTags,
@@ -618,13 +618,20 @@ function renderCombatRulesHtml(rules, chips = null) {
  * @param {string[]} itemNames
  * @param {string[]} [ownLines] - items with a line of their own (single use)
  */
-function cardChips(hostId, owner, ruleNames, itemNames, ownLines = []) {
+function cardChips(
+  hostId,
+  owner,
+  ruleNames,
+  itemNames,
+  ownLines = [],
+  label = owner,
+) {
   const info = getStepInfo();
   if (!info || !hostId) return null;
   cover(hostId);
   const mine = (info.get(hostId) ?? []).filter((c) => c.units.includes(owner));
   const named = chipsForNames(mine, [...ruleNames, ...itemNames], (name) =>
-    plainChip(name, owner),
+    plainChip(name, owner, label),
   );
   const shown = new Set(named.map((c) => c.key));
   // and the rest: its banners and magic weapons (shown in their own blocks,
@@ -793,6 +800,11 @@ function renderCombatCard(r) {
         r.combatRules,
         r.itemNames,
         (r.singleUseItems || []).map((i) => i.name),
+        plainLabel({
+          name: r.unitName,
+          strength: r.strength,
+          customName: r.customName,
+        }),
       ),
     )}
     ${renderSpells(r.spells, r.castingExtras)}`;
@@ -1030,7 +1042,7 @@ export function renderCombatLeadershipContext(
           ? `
         <div class="p-2 rounded bg-wh-card mb-2">
           <p class="text-xs"><span class="font-semibold text-wh-text">Inspiring Presence:</span> <span class="text-wh-muted">Units within ${generalRange}" of ${general.name} (Ld${generalLd}) may use their Ld.</span></p>
-          ${bsb ? `<p class="text-xs mt-1"><span class="font-semibold text-wh-text">Hold Your Ground:</span> <span class="text-wh-muted">Units within ${bsbRange}" of ${bsb.name} may re-roll Break tests.</span></p>` : ""}
+          ${bsb ? `<p class="text-xs mt-1"><span class="font-semibold text-wh-text">Hold Your Ground:</span> <span class="text-wh-muted">Units within ${bsbRange}" of ${bsb.name} may re-roll ${rally ? "failed Rally tests" : "Break tests"}.</span></p>` : ""}
         </div>`
           : ""
       }

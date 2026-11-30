@@ -542,6 +542,6 @@ it("Terror's reminder has its text on your opponent's charge table too", () => {
     .map((p) => p.textContent.trim())
     .filter((t) => t.startsWith("Terror:"));
   expect(lines.length).toBeGreaterThan(0);
-  for (const t of lines)
-    expect(t.length).toBeGreaterThan("Terror:".length + 10);
+  // on their turn, the Fear it causes is what matters
+  for (const t of lines) expect(t).toMatch(/Causes Fear/);
 });

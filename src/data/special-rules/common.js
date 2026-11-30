@@ -385,6 +385,13 @@ const RULES = [
           "When a Terror-causing unit declares a charge, the target takes Ld test — failed = must Flee. Also causes Fear.",
       },
       {
+        // their charges: what matters is the Fear it causes
+        subPhaseId: "declare-charges",
+        opponentOnly: true,
+        description:
+          "Causes Fear: an enemy unit with a lower Unit Strength that wants to charge it must first pass a Leadership test, or it can't charge (a failed charge).",
+      },
+      {
         subPhaseId: "choose-fight",
         description:
           "If the winning side includes Terror-causing units, losing units suffer -1 Ld on Break tests.",

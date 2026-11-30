@@ -43,6 +43,10 @@ export function renderAboutScreen() {
               Huge thanks to <a href="https://tow.whfb.app" target="_blank" rel="noopener noreferrer"
                 class="text-wh-accent hover:underline">Warhammer: The Old World Online Rules Index</a> for their excellent resource as well.
             </p>
+            <p class="text-wh-muted text-sm">
+              Thanks also to <a href="https://oldworldrankings.com/army_lists" target="_blank" rel="noopener noreferrer"
+                class="text-wh-accent hover:underline">Old World Rankings</a>, whose published army lists help test the app against real armies.
+            </p>
           </div>
   
           <div class="bg-wh-surface rounded-lg border border-wh-border p-4 space-y-3">

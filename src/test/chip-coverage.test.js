@@ -429,3 +429,18 @@ it("findRule: by name or alias, apostrophes and footnote marks ignored", async (
   expect(findRule("The Knight's Vow")?.id).toBe("the knights vow");
   expect(findRule("*Giant Attacks")?.displayName).toBe("Giant Attacks");
 });
+
+it("combat cards: a vow-bearer's helm opens their vow", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnia");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(army);
+  const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
+    el.textContent.includes("Knights of the Realm"),
+  );
+  expect(
+    card.querySelector('[data-info^="rule:the knights vow"]'),
+  ).toBeTruthy();
+});

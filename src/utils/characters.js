@@ -1,4 +1,5 @@
 import { getCharacterAssignments } from "../state.js";
+import { casualtiesOf } from "../context/casualties.js";
 
 /** Army list categories that hold characters */
 export const CHARACTER_CATEGORIES = new Set(["characters", "lords", "heroes"]);
@@ -17,14 +18,24 @@ export function isCharacter(unit) {
  *   for (const char of joinedTo(unit.id))  // characters with this unit
  *
  * @param {import("../types").Army} army
+ * @param {{ keepDestroyed?: boolean }} [opts] - keepDestroyed: the
+ *   assignments as saved (the Formations screen), dead units and all
  */
-export function joinedCharacters(army) {
+export function joinedCharacters(army, { keepDestroyed = false } = {}) {
   const unitById = new Map(army.units.map((u) => [u.id, u]));
   const joinedIds = new Set();
   /** @type {Map<string, import("../types").Unit[]>} */
   const byHost = new Map();
   for (const [charId, hostId] of Object.entries(getCharacterAssignments())) {
     if (!hostId) continue;
+    // a unit with no models left: its characters go on alone (the
+    // assignment stays, so undoing the losses joins them again)
+    if (!keepDestroyed && unitById.has(hostId)) {
+      const host = /** @type {import("../types").Unit} */ (
+        unitById.get(hostId)
+      );
+      if (casualtiesOf(host).destroyed) continue;
+    }
     joinedIds.add(charId);
     const char = unitById.get(charId);
     if (!char) continue;

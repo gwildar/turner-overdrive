@@ -24,6 +24,13 @@ import { isMachineWeaponRule } from "../helpers.js";
 import { findMagicItem } from "../data/magic-items.js";
 import { roleIcons } from "../utils/roles.js";
 
+/** Rules whose chips stand out: Terror in red, Swiftstride in green */
+const RULE_TINTS = {
+  terror: "border-wh-red/50 text-wh-red bg-wh-red/10",
+  swiftstride:
+    "border-wh-phase-movement/50 text-wh-phase-movement bg-wh-phase-movement/10",
+};
+
 /** Rules whose text shows under the chips too: easy to forget, costly */
 const MUST_NOT_MISS = new Set(["impetuous", "terror", "frenzy", "stupidity"]);
 
@@ -186,10 +193,12 @@ export function registerChip(chip) {
  */
 export function renderChip(chip) {
   registerChip(chip);
+  const ruleId = chip.kind === "rule" ? chip.key.split(":")[1] : "";
   const look =
     chip.kind === "item"
       ? "border-blue-400/40 text-blue-300 bg-blue-400/10"
-      : "border-wh-accent/40 text-wh-accent bg-wh-accent/10";
+      : (RULE_TINTS[ruleId] ??
+        "border-wh-accent/40 text-wh-accent bg-wh-accent/10");
   return `<button type="button" data-info="${escapeAttr(chip.key)}" class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] leading-tight ${look} hover:brightness-125">${chip.name}</button>`;
 }
 
@@ -270,7 +279,7 @@ export function chipsHtml(chips) {
       .filter((c) => c.inline)
       .map(
         (c) =>
-          `<p class="text-[11px] text-wh-phase-combat leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
+          `<p class="text-[11px] ${c.key.startsWith("rule:terror:") ? "text-wh-red" : "text-wh-phase-combat"} leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
       )
       .join("")}`;
 }
@@ -323,7 +332,7 @@ export function unitChips(info, hostId, { skip = () => false } = {}) {
     ${inline
       .map(
         (c) =>
-          `<p class="text-[11px] text-wh-phase-combat leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
+          `<p class="text-[11px] ${c.key.startsWith("rule:terror:") ? "text-wh-red" : "text-wh-phase-combat"} leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
       )
       .join("")}`;
 }

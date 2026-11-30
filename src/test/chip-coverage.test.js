@@ -150,3 +150,19 @@ it("your opponent's turn: a Magic panel with your Wizards and the Oaken Stave", 
   );
   expect(units?.textContent ?? "").not.toContain("Oaken Stave");
 });
+
+it("the opponent's Magic panel shows a unit's stacked Magic Resistance", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("wood-elves");
+  const unit = army.units.find((u) => u.magicResistance);
+  expect(unit).toBeTruthy();
+  startGame(army);
+  saveIsOpponentTurn(true);
+  savePhaseIndex(0);
+  renderOpponentTurnScreen(army);
+  const magic = [...getApp().querySelectorAll("main h3")]
+    .find((h) => h.textContent === "Magic")
+    .closest("div");
+  expect(magic.textContent).toContain(`MR:${unit.magicResistance}`);
+});

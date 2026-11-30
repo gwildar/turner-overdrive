@@ -259,6 +259,31 @@ const RULES = [
       "Questing Host: whilst they have the Blessing of the Lady, models with the Questing Vow have a 5+ Ward save against any wounds suffered, whatever the Strength of the attack.",
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "burning braziers",
+    displayName: "Burning Braziers",
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true },
+      { subPhaseId: "declare-charges", opponentOnly: true },
+    ],
+    description:
+      "The longbows of a unit equipped with burning braziers gain the Flaming Attacks special rule.",
+  },
+  {
+    id: "defensive stakes",
+    displayName: "Defensive Stakes",
+    phases: ["deployment", "choose-fight"],
+    description:
+      "When a unit equipped with defensive stakes is deployed, the stakes are placed in base contact with its front arc and will remain there for the duration of the game, unless the unit moves - should the unit move for any reason (including reforming), the stakes are lost and are removed from play. All measurement to and from the unit is done from the unit itself - ignore the stakes. Enemy units can charge the front of a unit equipped with defensive stakes as normal but do not have to physically cross the stakes to do so. Instead, the front rank of a charging unit moves into base contact with the stakes, making a disordered charge and becoming Disrupted. A model whose troop type is cavalry or chariot must make a Dangerous Terrain test if it ends its charge move in base contact with the stakes.",
+  },
+  {
+    id: "the crusader's vow",
+    displayName: "The Crusader's Vow",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "The Crusader's Vow is a Chivalrous Vow. A model with this Chivalrous Vow has the Veteran special rule. In addition, a model with this Chivalrous Vow does not have to make a Panic test when a friendly unit with the Peasantry special rule is destroyed whilst within 6\" of it, or when it is fled through by a friendly unit with the Peasantry special rule. A unit with this Chivalrous Vow cannot be joined by a character with the Peasantry special rule. A character with this Chivalrous Vow cannot join a unit with the Peasantry special rule.",
+  },
 ];
 
 export default RULES;

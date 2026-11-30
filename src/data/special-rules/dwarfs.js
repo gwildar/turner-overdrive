@@ -311,6 +311,42 @@ const RULES = [
     description:
       "This war machine has -1 Toughness (minimum 1) and doesn't have the Move or Shoot special rule.",
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "miner's cart",
+    displayName: "Miner's Cart",
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true },
+      { subPhaseId: "declare-charges", opponentOnly: true },
+    ],
+    description:
+      "Any Dwarf unit that is within 3\" of a friendly Miner's Cart that is not fleeing or engaged in combat may make a Stand & Shoot charge reaction and/or a shooting attack as if it were equipped with Blasting Charges. Additionally, when a Miner's Cart loses its last Wound to an enemy attack during the Combat phase, roll a D6. On a roll of 4+, the Miner's Cart explodes and every unit (friend or foe) within 3\" suffers D6 Strength 3 hits, each with an AP of -1 and with the Flaming Attacks special rule.",
+  },
+  {
+    id: "oathstone",
+    displayName: "Oathstone",
+    phases: [
+      "choose-fight",
+      { subPhaseId: "declare-charges", opponentOnly: true },
+      { subPhaseId: "shoot", opponentOnly: true },
+    ],
+    description:
+      "Challenges issued by a character with an Oathstone cannot be refused. In addition, a character with an Oathstone and any unit they have joined automatically passes any Panic tests they are required to make, but cannot choose to Flee as a charge reaction.",
+  },
+  {
+    id: "wards of grimnir",
+    displayName: "Wards of Grimnir",
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "- Any unit in a Slayer Host Army of Infamy that includes a standard bearer may purchase Wards of Grimnir for +1 point per model. A unit with Wards of Grimnir has a 6+ Ward save against any wounds suffered during the Shooting phase that were caused by a non-magical enemy attack.",
+  },
+  {
+    id: "whirling doom",
+    displayName: "Whirling Doom",
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
+    description:
+      "With a single salvo of spinning axes, a Goblin-hewer can cut through several ranks of troops. When shooting a Goblin-hewer, roll an Artillery dice before making any rolls To Hit. The number of shots fired is equal to the roll of the Artillery dice plus a D3 modifier: • Per rank (including the rear rank, even if it is incomplete), if the Goblin-hewer lies in the unit's front or rear arc. • Per file, if the Goblin-hewer lies in the unit's flank arc. However, if a misfire is rolled on the Artillery dice, no shots are fired and a critical fault has occurred. Roll immediately on the appropriate Misfire table to determine exactly what.",
+  },
 ];
 
 export default RULES;

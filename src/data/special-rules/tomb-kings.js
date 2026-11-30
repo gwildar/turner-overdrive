@@ -318,6 +318,14 @@ const RULES = [
       },
     ],
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "skulls of the foe",
+    displayName: "Skulls of the Foe",
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
+    description:
+      'Until your next Start of Turn sub-phase, any enemy unit that was within 2D6" of the central hole of the blast template after scattering suffers a -1 modifier to its Leadership characteristic (to a minimum of 2).',
+  },
 ];
 
 export default RULES;

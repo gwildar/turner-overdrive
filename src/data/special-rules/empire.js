@@ -222,6 +222,63 @@ const RULES = [
     description:
       "Each War Wagon crew member carries a different weapon (blunderbuss, long rifle, repeating rifle, ball & chain, hooked halberd, man-catcher) as well as a hand weapon. Those with missile weapons may shoot; in combat each uses their unique weapon or their hand weapon. Roll each weapon's dice separately.",
   },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "guardians of the temple",
+    displayName: "Guardians of the Temple",
+    phases: ["choose-fight"],
+    description:
+      "When engaged in combat, a model with this special rule may re-roll any rolls To Hit of a natural 1.",
+  },
+  {
+    id: "mercenary commander",
+    displayName: "Mercenary Commander",
+    phases: ["command", "rally", "choose-fight"],
+    description:
+      "If Hans is the army's General, friendly units with the Mercenaries special rule may benefit from his Inspiring Presence rule and may be joined by him. In addition, friendly Mercenary units are not subject to the Misbehaving Mercenaries rules.",
+  },
+  {
+    id: "order of the blazing sun",
+    displayName: "Order of the Blazing Sun",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "Models belonging to the Order of the Blazing Sun: • Gain the Evasive and Flaming Attacks special rule. In addition, a Grand Master, Chapter Master or unit of Inner Circle Knights belonging to the Order of the Blazing Sun: • May claim an additional bonus of +1 combat result point when calculating its combat result during a turn in which it charges. This bonus is not cumulative.",
+  },
+  {
+    id: "order of the knights panther",
+    displayName: "Order of the Knights Panther",
+    phases: ["declare-charges", "choose-fight"],
+    description:
+      "Models belonging to the Order of the Knights Panther: • Must be armed with lances (note that models able to purchase magic weapons may do so as normal). • May re-roll a single dice that rolls a natural 1 when making a Charge roll, before discarding any dice that are required to be discarded. • Gain the Hatred (Warriors of Chaos, Beastmen Brayherds & Daemonic models) special rule. In addition, a Grand Master, Chapter Master or unit of Inner Circle Knights belonging to the Order of the Knights Panther: • Gains the Magic Resistance (-1) special rule.",
+  },
+  {
+    id: "order of the knights of morr",
+    displayName: "Order of the Knights of Morr",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "Models belonging to the Order of the Knights of Morr: • Gain the Hatred (Undead models) special rule. • Have a 6+ Ward save against any wounds suffered that were caused by a non-magical enemy attack. In addition, a Grand Master, Chapter Master or unit of Inner Circle Knights belonging to the Order of the Knights of Morr: • Gains the Fear and Magical Attacks special rules.",
+  },
+  {
+    id: "order of the white wolf",
+    displayName: "Order of the White Wolf",
+    phases: ["choose-fight"],
+    description:
+      "Models belonging to the Order of the White Wolf: • Must be equipped with either great weapons or halberds, which they may replace with wolf hammers for free (note that models able to purchase magic weapons may do so as normal). • Gain the Furious Charge special rule. In addition, a Grand Master, Chapter Master or unit of Inner Circle Knights belonging to the Order of the White Wolf: • Has a 5+ Ward save against any wounds suffered that were caused by an attack that has the Flaming Attacks special rule.",
+  },
+  {
+    id: "strategic mastery",
+    displayName: "Strategic Mastery",
+    phases: ["deployment"],
+    description:
+      "In scenarios where players roll off to determine who takes the first turn, you may apply a +1 or -1 modifier to the result of your roll.",
+  },
+  {
+    id: "two heads",
+    displayName: "Two Heads",
+    phases: ["choose-fight"],
+    description:
+      "Through careful and selective breeding, the menageries and zoos of the Empire have been able to produce young Griffons with not one, but two heads. An Imperial Griffon with Two Heads gains a +1 modifier to its Attacks characteristic.",
+  },
 ];
 
 export default RULES;

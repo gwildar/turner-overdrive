@@ -426,6 +426,7 @@ const RULES = [
   {
     id: "timmm-berrr!",
     displayName: "Timmm-berrr!",
+    aliases: ["timmm-berr!"],
     description:
       "When a behemoth is slain, roll off to determine fall direction. Units in base contact in that arc suffer D6 hits at model's S with AP -1.",
     phases: ["choose-fight"],
@@ -1113,6 +1114,35 @@ const RULES = [
     displayName: "Crown of Horns",
     phases: ["choose-fight"],
     description: "The Longma's horns: Armour Bane (1).",
+  },
+  // ─── From Battle Builder's rules (data-completeness gaps) ───
+  {
+    id: "feint & dodge",
+    displayName: "Feint & Dodge",
+    phases: ["choose-fight"],
+    description:
+      "Once per game, when an enemy model directs its attacks against a model with this special rule, you may make that enemy model re-roll its successful rolls To Hit.",
+  },
+  {
+    id: "noble disdain",
+    displayName: "Noble Disdain",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      'A model with this special rule whose troop type is Cavalry does not have to make a Panic test when a friendly unit whose troop type is infantry is destroyed whilst within 6" of it, or when it is fled through by a friendly unit whose troop type is infantry.',
+  },
+  {
+    id: "phalanx",
+    displayName: "Phalanx",
+    phases: ["remaining-moves", "choose-fight"],
+    description:
+      "A Close Order unit in which the majority of models have this special rule is considered to be in Combat Order rather than Marching Column even if it is deeper than it is wide, provided it contains enough models per rank to claim a rank bonus. Whilst such a unit is deeper than it is wide it can claim a rank bonus and can perform a charge move, but cannot march at triple its Movement characteristic. In addition, should such a unit be charged by an enemy unit with the First Charge special rule, it does not become Disrupted. If a unit with this special rule wishes to adopt Marching Column and march at triple its Movement characteristic, it must be deeper than it is wide and contain fewer models per rank than it requires to claim a rank bonus.",
+  },
+  {
+    id: "tilean stoicism",
+    displayName: "Tilean Stoicism",
+    phases: ["choose-fight"],
+    description:
+      "Should a character with this special rule join a unit prior to making their first Break Test of the game (i.e., whilst Stubborn), that unit gains the Stubborn special rule. However, should the character leave a unit they have joined for any reason prior to making their first Break Test of the game, that unit immediately loses the Stubborn special rule.",
   },
 ];
 

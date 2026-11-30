@@ -84,12 +84,22 @@ function stripRedundantRules(rules, w) {
 }
 
 // Builds a plain descriptor for one weapon row — no HTML yet
+/** The card's model's Wounds left, while its weapon rows are built */
+/** @type {number | null} */
+let woundsLeft = null;
+
 function buildWeaponRow(i, ws, s, attacks, weapon, label, tags, apMod = 0) {
   return {
     i,
     ws,
     displayS: mergeStrength(s, weapon.s),
-    displayA: weapon.attacks ? `${attacks}${weapon.attacks}` : `${attacks}`,
+    // a War Hydra's Serrated Maws: as many attacks as it has Wounds left
+    displayA:
+      weapon.attacksFrom === "wounds" && woundsLeft != null
+        ? `${woundsLeft}`
+        : weapon.attacks
+          ? `${attacks}${weapon.attacks}`
+          : `${attacks}`,
     label: label || null,
     name: weapon.name,
     ap: applyApMod(weapon.ap, apMod),
@@ -187,6 +197,11 @@ function renderWeaponTable(rows) {
  * @param {import("../types").CombatCard} r
  */
 function collectWeaponRows(r) {
+  // the model's Wounds left (Serrated Maws attack once per Wound)
+  woundsLeft =
+    r.casualties?.kind === "wounds"
+      ? r.casualties.max - r.casualties.lost
+      : parseInt(String(r.w)) || null;
   const rows = [];
   const apMod = r.apMod || 0;
 

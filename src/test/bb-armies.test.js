@@ -12,9 +12,11 @@ import {
   saveCharacterAssignments,
   saveIsOpponentTurn,
   saveRound,
+  saveCasualties,
 } from "../state.js";
 import { getAllSubPhases, PHASES } from "../phases.js";
 import { findRule } from "../data/special-rules.js";
+import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
 import { getApp, startGame } from "./helpers.js";
 
 const dir = path.join(
@@ -206,4 +208,30 @@ it("a Renegade unit has a profile under the default v1.5 too (the Despot)", () =
     /despot/i.test(u.name),
   );
   expect(despot.stats.length).toBeGreaterThan(0);
+});
+
+describe("monsters' attacks", () => {
+  const card = (army, name) => {
+    const d = document.createElement("div");
+    d.innerHTML = renderCombatWeaponsContext(army);
+    return [...d.querySelectorAll(".bg-wh-card")]
+      .find((c) => c.textContent.includes(name))
+      .textContent.replace(/\s+/g, " ");
+  };
+
+  it("a War Hydra: 2 Wicked Claws; Serrated Maws, one per Wound left", () => {
+    const army = loadBB("dark-elves-monster-mash");
+    const hydra = army.units.find((u) => /hydra/i.test(u.name));
+    expect(card(army, "War Hydra")).toMatch(/A2 WS4 S5 AP-2 Wicked Claws/);
+    expect(card(army, "War Hydra")).toMatch(/A5 WS4 S5 - Serrated Maws/);
+    saveCasualties(hydra.id, 2);
+    expect(card(army, "War Hydra")).toMatch(/A3 WS4 S5 - Serrated Maws/);
+    localStorage.clear();
+  });
+
+  it("a Merwyrm (no kit in the list): its talons and tail, one tail attack", () => {
+    const text = card(loadBB("dark-elves-monster-mash"), "Merwyrm");
+    expect(text).toMatch(/Lashing Talons/);
+    expect(text).toMatch(/A1 WS6 S8 AP-2 Serpentine Tail/);
+  });
 });

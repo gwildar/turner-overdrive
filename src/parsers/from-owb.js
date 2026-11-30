@@ -283,6 +283,17 @@ function parseCanonicalUnit(
   // Look up stats from units.js (source of truth)
   const stats = resolveStats(id, raw.name_en, ruleset);
 
+  // A list that names no equipment at all (Battle Builder's Merwyrm): the
+  // unit's own kit from its profile
+  // (a single-profile unit only: a Squig Herd's kit is split between
+  // herders and squigs, so herders don't get the squigs' Huge Gobs)
+  if (
+    collectActive(raw.equipment).length === 0 &&
+    stats.length === 1 &&
+    stats[0]?.equipment
+  )
+    equipment.push(...stats[0].equipment);
+
   // Resolve weapons and items (composition-aware for supplement overrides)
   const weapons = resolveWeapons(equipment, magicItemNames, ruleset);
   // A war machine's list entry may name only the machine ("Bolt Thrower"),

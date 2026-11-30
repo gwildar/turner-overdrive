@@ -1517,10 +1517,12 @@ export const COMBAT_WEAPONS = {
     name: "Serrated Maws",
     s: "S",
     ap: "—",
+    // a War Hydra: one attack per Wound it has left (its 2 are claws)
+    attacksFrom: "wounds",
     rules: [
       "Armour Bane (1)",
       "Multiple Wounds (2)",
-      "extra attacks +remaining Wounds",
+      "Attacks = remaining Wounds",
     ],
   },
 
@@ -1561,6 +1563,8 @@ export const COMBAT_WEAPONS = {
     s: "S+2",
     ap: "-2",
     rules: ["Strike Last. Must make one attack per turn with this weapon."],
+    // one of the Merwyrm's attacks each turn; the rest are its talons
+    reservedAttacks: 1,
   },
 
   // ─── Ogre Kingdoms Combat ─────────────────────────────────────────────

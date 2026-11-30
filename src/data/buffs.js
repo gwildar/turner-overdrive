@@ -141,8 +141,8 @@ export const COMMAND_BUFFS = {
   },
   "goad beast": {
     target: "other",
-    // a monster: a monstrous creature or behemoth, or a model riding one
-    // (the Beastmaster's own mount too)
+    // a monstrous creature or behemoth, or a model riding one (the
+    // Beastmaster's own mount too); not a chariot or howdah
     targets: "monster",
     until: "turn",
     effect: "+D3 Attacks (max 10)",

@@ -21,7 +21,6 @@ import {
   itemBuffs,
 } from "../data/buffs.js";
 import { hasRule } from "../helpers.js";
-import { isBigMount } from "../parsers/resolve.js";
 import { panel } from "./panel.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import { roleIcons } from "../utils/roles.js";
@@ -35,9 +34,15 @@ import { plainChip, renderChip } from "./chips.js";
  * A monster: a monstrous creature or behemoth, or a model riding one
  * @param {import("../types").Unit} unit
  */
+/** Monstrous creatures and behemoths (not chariots, howdahs or cavalry) */
+const MONSTER_TYPES = new Set(["MCr", "Be"]);
+/**
+ * A monstrous creature or behemoth, or a model riding one
+ * @param {import("../types").Unit} unit
+ */
 const isMonster = (unit) =>
-  (unit.stats?.[0]?.troopType ?? []).some((t) => t === "MCr" || t === "Be") ||
-  isBigMount(unit.mount);
+  (unit.stats?.[0]?.troopType ?? []).some((t) => MONSTER_TYPES.has(t)) ||
+  MONSTER_TYPES.has(unit.mount?.troopType ?? "");
 
 const UNTIL = {
   turn: "until the end of the turn",

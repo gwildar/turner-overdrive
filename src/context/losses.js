@@ -199,7 +199,7 @@ export function renderLossesPanel(army, title = "Losses", context = "any") {
   const row = ({ unit, c }) => `
     <div class="p-2 rounded bg-wh-card ${c.destroyed ? "opacity-60" : ""}">
       <div class="flex justify-between items-baseline gap-2 text-sm">
-        <span class="text-wh-text">${unitLabel({ name: unit.name, strength: unit.strength, customName: unit.customName })}${unit.isGeneral ? ' <span class="text-[10px] text-wh-phase-combat font-bold">GENERAL</span>' : ""}${unit.isBSB ? ' <span class="text-[10px] text-wh-accent font-bold">BSB</span>' : ""}</span>
+        <span class="text-wh-text">${unitLabel({ name: unit.name, strength: unit.strength, customName: unit.customName })}${unit.isGeneral ? ' <span class="text-[10px] text-wh-accent font-bold">\u{1F451} GENERAL</span>' : ""}${unit.isBSB ? ' <span class="text-[10px] text-wh-red font-bold">\u{1F6A9} BSB</span>' : ""}</span>
         <span class="font-mono text-xs text-wh-muted shrink-0">${c.crew ? `machine ${c.max - c.lost}/${c.max} · crew ${c.crew.left}/${c.crew.max} W` : `${c.left}/${c.max} ${c.kind === "models" ? "models" : "W"}`} · ${c.points}pts</span>
       </div>
       ${renderCasualtyControls(unit.id, c, { context })}

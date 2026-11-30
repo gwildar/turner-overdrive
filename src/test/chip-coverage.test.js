@@ -179,9 +179,11 @@ it("a destroyed unit fades, not the character with it", async () => {
   saveUnitStatus(host.id, "destroyed", true);
   /** the character's name on the page: whether it's faded */
   const faded = (text) => {
-    const els = [...getApp().querySelectorAll("main *")].filter(
-      (el) =>
-        el.childElementCount === 0 && el.textContent.trim().startsWith(text),
+    const els = [...getApp().querySelectorAll("main *")].filter((el) =>
+      // its own text (a GENERAL / BSB tag may follow it)
+      [...el.childNodes].some(
+        (n) => n.nodeType === 3 && n.textContent.trim().startsWith(text),
+      ),
     );
     expect(els.length).toBeGreaterThan(0);
     return els.some((el) => el.closest(".opacity-60"));
@@ -225,4 +227,26 @@ it("a destroyed unit's characters go on alone, and rejoin if the losses are undo
   // a mistake: undone, it's back with its unit
   saveUnitStatus(host.id, "destroyed", false);
   expect(joinedCharacters(army).isJoined(ch.id)).toBe(true);
+});
+
+it("a unit with both the General and the BSB: both edges, tags and lines", () => {
+  localStorage.clear();
+  const army = loadArmy("bretonnian-exiles");
+  const host = army.units.find((u) => /knights? of the realm/i.test(u.name));
+  const general = army.units.find((u) => u.isGeneral);
+  const bsb = army.units.find((u) => u.isBSB);
+  saveCharacterAssignments({ [general.id]: host.id, [bsb.id]: host.id });
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(army);
+  const card = [...getApp().querySelectorAll("main .bg-wh-card")].find(
+    (el) =>
+      el.textContent.includes("GENERAL") && el.textContent.includes("BSB"),
+  );
+  expect(card).toBeTruthy();
+  expect(card.className).toContain("border-l-wh-accent");
+  expect(card.className).toContain("border-r-wh-red");
+  const text = card.textContent.replace(/\s+/g, " ");
+  expect(text).toContain("Inspiring Presence:");
+  expect(text).toContain("Hold Your Ground:");
 });

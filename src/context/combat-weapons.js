@@ -618,14 +618,7 @@ function renderCombatRulesHtml(rules, chips = null) {
  * @param {string[]} itemNames
  * @param {string[]} [ownLines] - items with a line of their own (single use)
  */
-function cardChips(
-  hostId,
-  owner,
-  ruleNames,
-  itemNames,
-  ownLines = [],
-  extra = [],
-) {
+function cardChips(hostId, owner, ruleNames, itemNames, ownLines = []) {
   const info = getStepInfo();
   if (!info || !hostId) return null;
   cover(hostId);
@@ -639,7 +632,7 @@ function cardChips(
   const others = mine.filter(
     (c) => !shown.has(c.key) && !ownLines.includes(c.name),
   );
-  return chipsHtml([...named, ...others, ...extra]);
+  return chipsHtml([...named, ...others]);
 }
 
 /**
@@ -749,10 +742,11 @@ function renderJoinedCharacter(ch, apMod, hostId) {
   return `
     <div class="joined-section mt-2 border-t-2 border-wh-text/40 pt-1.5">
       <div class="flex justify-between items-center">
-        <div class="text-[9px] uppercase tracking-wide text-wh-muted">${ch.name}</div>
+        <div class="text-[9px] uppercase tracking-wide text-wh-muted">${ch.name}${roleTags(ch.id)}</div>
         <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
       </div>
       ${statRow(ch.t, woundsLabel(ch.w, ch.casualties), ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
+      ${aidLines(ch.id)}
       ${renderBlessing(ch.blessing, ch.id)}
       ${ch.casualties && ch.id ? renderCasualtyControls(ch.id, ch.casualties, { character: true }) : ""}
       ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
@@ -765,7 +759,6 @@ function renderJoinedCharacter(ch, apMod, hostId) {
           ch.combatRules,
           ch.itemNames || [],
           (ch.singleUseItems || []).map((i) => i.name),
-          aidChips(ch.id),
         ),
       )}
       ${renderSpells(ch.spells, ch.castingExtras)}
@@ -785,6 +778,7 @@ function renderCombatCard(r) {
   const joined = r.assignedCharProfiles || [];
   const defences = `
     ${statRow(r.t, woundsLabel(r.w, r.casualties), r.ld, r.as, r.mr, r.ward, r.regen, r)}
+    ${aidLines(r.unitId)}
     ${renderBlessing(r.blessing, r.unitId)}
     ${r.casualties && r.unitId ? renderCasualtyControls(r.unitId, r.casualties, { context: "combat" }) : ""}
     ${renderRanksRow(r)}
@@ -799,7 +793,6 @@ function renderCombatCard(r) {
         r.combatRules,
         r.itemNames,
         (r.singleUseItems || []).map((i) => i.name),
-        aidChips(r.unitId),
       ),
     )}
     ${renderSpells(r.spells, r.castingExtras)}`;
@@ -821,9 +814,9 @@ function renderCombatCard(r) {
            ${renderFooter(r)}
          </div>`;
   return `
-    <div class="p-2 rounded bg-wh-card ${joined.length === 0 ? fade : ""}">
+    <div class="p-2 rounded bg-wh-card ${joined.length === 0 ? fade : ""} ${roleEdge([r.unitId, ...joined.map((ch) => ch.id)])}">
       <div class="flex justify-between items-start ${joined.length ? fade : ""}">
-        <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}</div>
+        <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}${roleTags(r.unitId)}</div>
         <div class="text-right shrink-0 ml-2">
           <div class="text-wh-muted text-[10px] font-mono">${r.points}pts</div>
           <div class="text-wh-muted text-[10px] font-mono">US:${r.unitStrength}</div>
@@ -841,6 +834,69 @@ function renderCombatCard(r) {
  *   bsb: { name: string, range: number, chip: import("./chips.js").Chip, id: string } | null }}
  */
 let aids = { general: null, bsb: null };
+
+/** The General's and BSB's ids (alive or not), for their tags and edges */
+let roles = { general: "", bsb: "" };
+
+/**
+ * GENERAL / BSB tags for a name
+ * @param {string} id
+ */
+function roleTags(id) {
+  return [
+    id && id === roles.general
+      ? '<span class="ml-1 text-[10px] font-bold text-wh-accent whitespace-nowrap">\u{1F451} GENERAL</span>'
+      : "",
+    id && id === roles.bsb
+      ? '<span class="ml-1 text-[10px] font-bold text-wh-red whitespace-nowrap">\u{1F6A9} BSB</span>'
+      : "",
+  ].join("");
+}
+
+/**
+ * What the General or BSB gives, under their stats (taps open the rule);
+ * nothing while they're dead or fleeing
+ * @param {string} id
+ */
+function aidLines(id) {
+  const line = (chip, icon, colour, text) => {
+    registerChip(chip);
+    return `<button type="button" data-info="${chip.key}" class="block w-full text-left text-xs mt-1 hover:brightness-125">${icon} <span class="font-semibold ${colour}">${chip.name}:</span> <span class="text-wh-muted">${text}</span></button>`;
+  };
+  const { general, bsb } = aids;
+  return [
+    general && general.id === id
+      ? line(
+          general.chip,
+          "\u{1F451}",
+          "text-wh-accent",
+          `units within ${general.range}" may use Ld ${general.ld ?? "—"}`,
+        )
+      : "",
+    bsb && bsb.id === id
+      ? line(
+          bsb.chip,
+          "\u{1F6A9}",
+          "text-wh-red",
+          `units within ${bsb.range}" may re-roll Break tests`,
+        )
+      : "",
+  ].join("");
+}
+
+/**
+ * A gold left edge for the General's card, red for the BSB's (both: gold
+ * left, red right)
+ * @param {string[]} ids - the unit and its joined characters
+ */
+function roleEdge(ids) {
+  const g = ids.includes(roles.general);
+  const b = ids.includes(roles.bsb);
+  return [
+    g ? "border-l-4 border-l-wh-accent" : b ? "border-l-4 border-l-wh-red" : "",
+    g && b ? "border-r-4 border-r-wh-red" : "",
+  ].join(" ");
+}
 
 /** @param {import("../types").Army} army */
 function computeAids(army) {
@@ -892,16 +948,6 @@ function computeAids(army) {
 }
 
 /**
- * The General's and BSB's chips, on the card of whichever of them this is
- * @param {string} unitId
- */
-function aidChips(unitId) {
-  return [aids.general, aids.bsb]
-    .filter((a) => a && a.id === unitId)
-    .map((a) => /** @type {any} */ (a).chip);
-}
-
-/**
  * 👑 and 🚩 by a card's Ld: the General's Ld if it's better than the
  * unit's own, and the Battle Standard's re-roll; each opens its rule
  * @param {import("../types").CombatCard} card
@@ -941,6 +987,10 @@ function aidIcons(card) {
  */
 export function renderCombatWeaponsContext(army) {
   aids = computeAids(army);
+  roles = {
+    general: army.units.find((u) => u.isGeneral)?.id ?? "",
+    bsb: army.units.find((u) => u.isBSB)?.id ?? "",
+  };
   const rows = buildCombatEntries(army);
   if (rows.length === 0) return "";
   return panel(

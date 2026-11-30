@@ -17,57 +17,16 @@ import { unitEffectLines, movesUnit } from "./effects.js";
  */
 export function renderMovementStatsContext(army) {
   const { isJoined, joinedTo } = joinedCharacters(army);
-
   // Random movers move in Compulsory Moves (see Random Movers), not here
   const rows = army.units
     .filter((u) => !(isCharacter(u) && isJoined(u.id)) && !randomMovement(u))
-    .map((u) => {
-      const chars = joinedTo(u.id).map((c) => `${c.name}${roleIcons(c)}`);
-
-      // Crewed units: use crew M stat; war machines (WM) cannot march, others can
-      const isWM = u.stats?.[0]?.troopType?.includes("WM");
-      const crewProfile =
-        u.stats?.[0]?.crewed === true
-          ? u.stats.find((s) => s.Ld && s.Ld !== "-")
-          : null;
-      if (crewProfile) {
-        const baseMv =
-          crewProfile.M && crewProfile.M !== "-" ? Number(crewProfile.M) : null;
-        const crewMarch = isWM ? null : baseMv != null ? baseMv * 2 : null;
-        return { u, baseMv, march: crewMarch, flyMv: null, chars };
-      }
-
-      let baseMv = baseMovement(u);
-      let march = baseMv != null ? baseMv * 2 : null;
-      const flyMv = extractFlyMovement(u);
-
-      // Run with the Pack: unit moves at the majority M when beasts outnumber keepers
-      if (u.detachments && u.detachments.length > 0) {
-        const keeperCount = u.strength || 1;
-        const mCounts = {};
-        let totalBeastCount = 0;
-        for (const d of u.detachments) {
-          const dM = d.stats?.[0]?.M;
-          if (dM && dM !== "-") {
-            const count = d.strength || 1;
-            totalBeastCount += count;
-            mCounts[dM] = (mCounts[dM] || 0) + count;
-          }
-        }
-        if (totalBeastCount > keeperCount) {
-          const majorityM = Number(
-            Object.entries(mCounts).reduce((a, b) => (b[1] > a[1] ? b : a))[0],
-          );
-          baseMv = majorityM;
-          march = majorityM * 2;
-        }
-      }
-
-      return { u, baseMv, march, flyMv, chars };
-    })
+    .map((u) => ({
+      u,
+      ...movementOf(u),
+      chars: joinedTo(u.id).map((c) => `${c.name}${roleIcons(c)}`),
+    }))
     .filter(({ baseMv }) => baseMv != null)
     .sort((a, b) => b.baseMv - a.baseMv);
-
   if (rows.length === 0) return "";
 
   return panel(
@@ -75,9 +34,75 @@ export function renderMovementStatsContext(army) {
     "Movement",
     `
       <div class="space-y-1">
-        ${rows
-          .map(
-            ({ u, baseMv, march, flyMv, chars }) => `
+        ${rows.map((row) => renderMovementRow(row, army)).join("")}
+      </div>
+  `,
+  );
+}
+
+/**
+ * A unit's Movement, march and fly. A crewed unit moves at its crew's M (a
+ * war machine can't march); a beast pack whose beasts outnumber their
+ * keepers at its beasts' commonest M (Run with the Pack)
+ * @param {import("../types").Unit} u
+ * @returns {{ baseMv: number | null, march: number | null, flyMv: number | null }}
+ */
+function movementOf(u) {
+  const isWM = u.stats?.[0]?.troopType?.includes("WM");
+  const crewProfile =
+    u.stats?.[0]?.crewed === true
+      ? u.stats.find((s) => s.Ld && s.Ld !== "-")
+      : null;
+  if (crewProfile) {
+    const baseMv =
+      crewProfile.M && crewProfile.M !== "-" ? Number(crewProfile.M) : null;
+    return {
+      baseMv,
+      march: isWM || baseMv == null ? null : baseMv * 2,
+      flyMv: null,
+    };
+  }
+  const packM = packMovement(u);
+  const baseMv = packM ?? baseMovement(u);
+  return {
+    baseMv,
+    march: baseMv != null ? baseMv * 2 : null,
+    flyMv: extractFlyMovement(u),
+  };
+}
+
+/**
+ * Run with the Pack: the beasts' commonest M when they outnumber their
+ * keepers, else null
+ * @param {import("../types").Unit} u
+ */
+function packMovement(u) {
+  if (!u.detachments?.length) return null;
+  /** @type {Record<string, number>} */
+  const mCounts = {};
+  let beasts = 0;
+  for (const d of u.detachments) {
+    const dM = d.stats?.[0]?.M;
+    if (dM && dM !== "-") {
+      const count = d.strength || 1;
+      beasts += count;
+      mCounts[dM] = (mCounts[dM] || 0) + count;
+    }
+  }
+  if (beasts <= (u.strength || 1)) return null;
+  return Number(
+    Object.entries(mCounts).reduce((a, b) => (b[1] > a[1] ? b : a))[0],
+  );
+}
+
+/**
+ * One unit's line: name (and a musician's Quick Time), joined characters,
+ * then fly, Movement and march
+ * @param {{ u: import("../types").Unit, baseMv: number | null, march: number | null, flyMv: number | null, chars: string[] }} row
+ * @param {import("../types").Army} army
+ */
+function renderMovementRow({ u, baseMv, march, flyMv, chars }, army) {
+  return `
           <div class="text-sm py-1 px-2 rounded bg-wh-card">
             <div class="flex justify-between items-start">
               <div>
@@ -104,12 +129,7 @@ export function renderMovementStatsContext(army) {
             ${getStepInfo() ? unitChips(getStepInfo(), u.id) : ""}
             ${unitEffectLines(army, u.id, movesUnit)}
           </div>
-        `,
-          )
-          .join("")}
-      </div>
-  `,
-  );
+        `;
 }
 
 /**

@@ -34,6 +34,80 @@ const grantsSpell = (unit) =>
     (r) => r?.grantsSpell || (r?.id && findRule(r.id)?.grantsSpell),
   );
 
+/** Every spell type: whether the unit has any spells at all */
+const ALL_TYPES = /** @type {import("../types").SpellType[]} */ ([
+  "enchantment",
+  "hex",
+  "magic-missile",
+  "magical-vortex",
+  "conveyance",
+  "assailment",
+]);
+
+/**
+ * Rules that affect Wizards around them at this step (Witch Bane…): each
+ * rule's text and the units that have it
+ * @param {import("../types").Army} army
+ * @param {string} stepId
+ */
+function aurasAt(army, stepId) {
+  /** @type {Map<string, { text: string, units: string[] }>} */
+  const around = new Map();
+  for (const { unit, rule, description } of magicRulesAt(army, stepId)) {
+    if (rule.magic !== "aura") continue;
+    if (!around.has(rule.displayName))
+      around.set(rule.displayName, { text: description, units: [] });
+    const { units } = around.get(rule.displayName);
+    if (!units.includes(unit.name)) units.push(unit.name);
+  }
+  return around;
+}
+
+/**
+ * A caster's block: name and wizardry, then its spells (an enchantment
+ * that lasts has a control to record it, and on whom)
+ * @param {import("../types").Army} army
+ * @param {string} stepId
+ * @param {{ unit: import("../types").Unit, spells: any[], extras: any[] }} block
+ */
+function renderCasterBlock(army, stepId, { unit, spells, extras }) {
+  const none =
+    spells.length > 0
+      ? ""
+      : `<p class="text-[11px] text-wh-muted">${castableSpells(unit, ALL_TYPES).length ? "No Enchantment or Hex spells to cast now." : `No spells chosen. <a href="/spell-selection" class="text-wh-accent hover:underline">Choose spells</a>`}</p>`;
+  const control = (s) => {
+    const until =
+      s.type === "enchantment" ? spellDuration(s.effect ?? "") : null;
+    return until ? spellCastControl(army, unit, s, until) : "";
+  };
+  return `
+          <div class="p-2 rounded bg-wh-card space-y-0.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-2">
+              <span class="font-semibold text-wh-text text-sm">${unit.name}</span>
+              ${wizardryLine(unit, { both: stepId === "conjuration" })}
+            </div>
+            ${none}
+            ${renderSpellLines(spells, extras, { control })}
+          </div>`;
+}
+
+/**
+ * "Also affecting casting": the auras, with who has them
+ * @param {ReturnType<typeof aurasAt>} around
+ */
+function renderAuras(around) {
+  if (!around.size) return "";
+  return `<div class="p-2 rounded bg-wh-card">
+          <div class="text-xs uppercase tracking-wide text-wh-muted mb-1">Also affecting casting</div>
+          ${[...around.entries()]
+            .map(
+              ([name, { text, units }]) =>
+                `<p class="text-[11px] leading-snug"><span class="text-wh-accent">${name}:</span> <span class="text-wh-muted">${text}</span> <span class="text-wh-text">(${units.join(", ")})</span></p>`,
+            )
+            .join("")}
+        </div>`;
+}
+
 /**
  * @param {import("../types").Army} army
  * @param {string} stepId
@@ -56,18 +130,7 @@ export function renderMagicPanel(army, stepId, types) {
         // spells even with nothing to cast
         (stepId === "conjuration" && unit.isCaster && unit.wizardLevel),
     );
-
-  // rules that affect Wizards around them (Witch Bane…)
-  /** @type {Map<string, { text: string, units: string[] }>} */
-  const around = new Map();
-  for (const { unit, rule, description } of magicRulesAt(army, stepId)) {
-    if (rule.magic !== "aura") continue;
-    if (!around.has(rule.displayName))
-      around.set(rule.displayName, { text: description, units: [] });
-    const { units } = around.get(rule.displayName);
-    if (!units.includes(unit.name)) units.push(unit.name);
-  }
-
+  const around = aurasAt(army, stepId);
   if (blocks.length === 0 && around.size === 0) return "";
 
   const title =
@@ -77,45 +140,8 @@ export function renderMagicPanel(army, stepId, types) {
     title,
     `
       <div class="space-y-2">
-        ${blocks
-          .map(
-            ({ unit, spells, extras }) => `
-          <div class="p-2 rounded bg-wh-card space-y-0.5">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-2">
-              <span class="font-semibold text-wh-text text-sm">${unit.name}</span>
-              ${wizardryLine(unit, { both: stepId === "conjuration" })}
-            </div>
-            ${
-              spells.length === 0
-                ? `<p class="text-[11px] text-wh-muted">${castableSpells(unit, ["enchantment", "hex", "magic-missile", "magical-vortex", "conveyance", "assailment"]).length ? "No Enchantment or Hex spells to cast now." : `No spells chosen. <a href="/spell-selection" class="text-wh-accent hover:underline">Choose spells</a>`}</p>`
-                : ""
-            }
-            ${renderSpellLines(spells, extras, {
-              // an enchantment that lasts: record it, on whom
-              control: (s) => {
-                const until =
-                  s.type === "enchantment"
-                    ? spellDuration(s.effect ?? "")
-                    : null;
-                return until ? spellCastControl(army, unit, s, until) : "";
-              },
-            })}
-          </div>`,
-          )
-          .join("")}
-        ${
-          around.size
-            ? `<div class="p-2 rounded bg-wh-card">
-          <div class="text-xs uppercase tracking-wide text-wh-muted mb-1">Also affecting casting</div>
-          ${[...around.entries()]
-            .map(
-              ([name, { text, units }]) =>
-                `<p class="text-[11px] leading-snug"><span class="text-wh-accent">${name}:</span> <span class="text-wh-muted">${text}</span> <span class="text-wh-text">(${units.join(", ")})</span></p>`,
-            )
-            .join("")}
-        </div>`
-            : ""
-        }
+        ${blocks.map((block) => renderCasterBlock(army, stepId, block)).join("")}
+        ${renderAuras(around)}
       </div>
       ${blocks.length ? renderMiscastTable() : ""}
   `,

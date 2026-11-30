@@ -146,64 +146,97 @@ function chargeChips(u, mods) {
 }
 
 /**
+ * A unit's charge distances (ground and fly), with what changes them: its
+ * own and its joined characters' items and rules
+ * @param {import("../types").Unit} u
+ * @param {import("../types").Unit[]} joined - characters with the unit
+ */
+function chargeRowOf(u, joined) {
+  const flyMv = extractFlyMovement(u);
+  const chargeMods = detectChargeMods(u, u.mount ?? null);
+  // the joined characters' items (one of each kind)
+  const seenTags = new Set(chargeMods.map((m) => m.tag));
+  for (const item of joined.flatMap((c) => c.magicItems || [])) {
+    if (item.chargeMod && !seenTags.has(item.chargeMod.tag)) {
+      seenTags.add(item.chargeMod.tag);
+      chargeMods.push({ ...item.chargeMod, source: item.name });
+    }
+  }
+  chargeMods.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  const rangeBonus = chargeMods.reduce((sum, m) => sum + m.range, 0);
+  chargeMods.push(...chargeFlags(u, joined));
+  const baseMv = baseMovement(u);
+  const groundCharge = baseMv != null ? baseMv + 6 + rangeBonus : null;
+  const flyCharge = flyMv != null ? flyMv + 6 + rangeBonus : null;
+  return {
+    u,
+    groundCharge,
+    flyCharge,
+    chargeMods,
+    maxCharge: Math.max(groundCharge || 0, flyCharge || 0),
+    joined,
+  };
+}
+
+/**
+ * One unit's line: its name and changes, then its fly and ground charge
+ * @param {ReturnType<typeof chargeRowOf>} row
  * @param {import("../types").Army} army
+ */
+function renderChargeRow(
+  { u, groundCharge, flyCharge, chargeMods, joined },
+  army,
+) {
+  const fly =
+    flyCharge != null
+      ? `<span class="text-blue-400 text-xs mr-1">Fly</span><span class="text-blue-400 font-mono text-xs">${flyCharge}"</span>${groundCharge != null ? '<span class="text-wh-muted text-xs mx-1">/</span>' : ""}`
+      : "";
+  const ground =
+    groundCharge != null
+      ? `<span class="text-wh-phase-movement font-mono text-xs">${groundCharge}"</span>`
+      : "";
+  return `
+            <div class="text-sm py-1 px-2 rounded bg-wh-card">
+              <div class="flex justify-between items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1">
+                  <span class="text-wh-text">${unitLabel(u)}${roleIcons(u)}</span>
+                  ${getStepInfo() ? "" : chargeTags(chargeMods)}
+                </div>
+                <div class="text-right shrink-0">
+                  ${fly}
+                  ${ground}
+                </div>
+              </div>
+              ${getStepInfo() ? chargeChips(u, chargeMods) : ""}
+              ${unitEffectLines(army, u.id, movesUnit)}
+              ${
+                joined.length > 0
+                  ? `<div class="text-wh-muted text-[10px] mt-0.5">${joined.map((c) => `${c.name}${roleIcons(c)}`).join(", ")}</div>`
+                  : ""
+              }
+            </div>
+        `;
+}
+
+/**
+ * Max Declarable Charge: each unit that can declare one, furthest first
+ * (not joined characters, war machines or random movers; chariots can)
+ * @param {import("../types").Army} army
+ * @param {{ folded?: boolean }} [opts] - folded: closed until tapped
  * @returns {string}
  */
 export function renderChargeContext(army, { folded = false } = {}) {
-  const units = army.units;
-  if (units.length === 0) return "";
-
   const { isJoined, joinedTo } = joinedCharacters(army);
-
-  // Exclude assigned characters, war machines and random movers (none can
-  // declare a charge). Chariots (HCh, Ch, etc.) can charge.
-  const unitsToRender = units.filter(
-    (u) =>
-      !isJoined(u.id) &&
-      !u.stats?.[0]?.troopType?.includes("WM") &&
-      !randomMovement(u),
-  );
-  if (unitsToRender.length === 0) return "";
-
-  const rows = unitsToRender.map((u) => {
-    const mountData = u.mount ?? null;
-
-    const flyMv = extractFlyMovement(u);
-    const hasFly = flyMv != null;
-
-    const chargeMods = detectChargeMods(u, mountData);
-
-    // Merge chargeMods from assigned characters' magic items
-    const seenTags = new Set(chargeMods.map((m) => m.tag));
-    for (const char of joinedTo(u.id)) {
-      for (const item of char.magicItems || []) {
-        if (item.chargeMod && !seenTags.has(item.chargeMod.tag)) {
-          seenTags.add(item.chargeMod.tag);
-          chargeMods.push({ ...item.chargeMod, source: item.name });
-        }
-      }
-    }
-    chargeMods.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-
-    const rangeBonus = chargeMods.reduce((sum, m) => sum + m.range, 0);
-    chargeMods.push(...chargeFlags(u, joinedTo(u.id)));
-    const baseMv = baseMovement(u);
-    const groundCharge = baseMv != null ? baseMv + 6 + rangeBonus : null;
-    const flyCharge = hasFly ? flyMv + 6 + rangeBonus : null;
-    const maxCharge = Math.max(groundCharge || 0, flyCharge || 0);
-    const assignedChars = joinedTo(u.id);
-    return {
-      u,
-      groundCharge,
-      flyCharge,
-      hasFly,
-      chargeMods,
-      maxCharge,
-      assignedChars,
-    };
-  });
-
-  rows.sort((a, b) => b.maxCharge - a.maxCharge);
+  const rows = army.units
+    .filter(
+      (u) =>
+        !isJoined(u.id) &&
+        !u.stats?.[0]?.troopType?.includes("WM") &&
+        !randomMovement(u),
+    )
+    .map((u) => chargeRowOf(u, joinedTo(u.id)))
+    .sort((a, b) => b.maxCharge - a.maxCharge);
+  if (rows.length === 0) return "";
 
   return (
     folded
@@ -214,46 +247,7 @@ export function renderChargeContext(army, { folded = false } = {}) {
     "Max Declarable Charge",
     `
       <div class="space-y-1">
-        ${rows
-          .map(
-            ({
-              u,
-              groundCharge,
-              flyCharge,
-              hasFly,
-              chargeMods,
-              assignedChars,
-            }) => `
-            <div class="text-sm py-1 px-2 rounded bg-wh-card">
-              <div class="flex justify-between items-center gap-2">
-                <div class="flex flex-wrap items-center gap-1">
-                  <span class="text-wh-text">${unitLabel(u)}${roleIcons(u)}</span>
-                  ${getStepInfo() ? "" : chargeTags(chargeMods)}
-                </div>
-                <div class="text-right shrink-0">
-                  ${
-                    hasFly
-                      ? `<span class="text-blue-400 text-xs mr-1">Fly</span><span class="text-blue-400 font-mono text-xs">${flyCharge}"</span>${groundCharge != null ? '<span class="text-wh-muted text-xs mx-1">/</span>' : ""}`
-                      : ""
-                  }
-                  ${
-                    groundCharge != null
-                      ? `<span class="text-wh-phase-movement font-mono text-xs">${groundCharge}"</span>`
-                      : ""
-                  }
-                </div>
-              </div>
-              ${getStepInfo() ? chargeChips(u, chargeMods) : ""}
-              ${unitEffectLines(army, u.id, movesUnit)}
-              ${
-                assignedChars.length > 0
-                  ? `<div class="text-wh-muted text-[10px] mt-0.5">${assignedChars.map((c) => `${c.name}${roleIcons(c)}`).join(", ")}</div>`
-                  : ""
-              }
-            </div>
-        `,
-          )
-          .join("")}
+        ${rows.map((row) => renderChargeRow(row, army)).join("")}
       </div>
   `,
   );

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { importList, startGameDirectly, failOnPageErrors } from "./helpers.js";
 
-test("Choose & Fight: units, Break Test, Leadership and combat result", async ({
+test("Choose & Fight: units, General and BSB aids, Leadership and combat result", async ({
   page,
 }) => {
   const noErrors = failOnPageErrors(page);
@@ -14,8 +14,17 @@ test("Choose & Fight: units, Break Test, Leadership and combat result", async ({
   await expect(
     headings.filter({ hasText: "Static Combat Bonuses" }),
   ).toHaveCount(0);
-  await expect(headings.filter({ hasText: "Break Test" })).toBeVisible();
+  // no Break Test panel: the General's and BSB's aids are on the cards
+  await expect(headings.filter({ hasText: "Break Test" })).toHaveCount(0);
   await expect(page.locator("main")).toContainText("Inspiring Presence");
+  await expect(page.locator("main")).toContainText("Hold Your Ground");
+  await page
+    .locator('main [data-info="aid:inspiring-presence"]', {
+      hasText: "\u{1F451}",
+    })
+    .first()
+    .click();
+  await expect(page.locator("#info-sheet")).toContainText("Inspiring Presence");
 
   // a Leadership pill on every unit card
   const cards = page.locator("main .bg-wh-card:has([title='Leadership'])");

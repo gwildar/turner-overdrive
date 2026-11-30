@@ -194,11 +194,8 @@ const PHASE_RENDERERS = {
   // Choose & Fight also covers Calculate Combat Result and Break Test
   "choose-fight": [
     // assailment spells are on the cards, under whoever casts them
+    // the General's and BSB's aids are on the cards (👑, 🚩)
     renderCombatWeaponsContext,
-    (a) =>
-      (a.skipPhases || []).includes("break-test")
-        ? ""
-        : renderCombatLeadershipContext(a, "Break Test", { unitList: false }),
   ],
 };
 

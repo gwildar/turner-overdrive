@@ -157,16 +157,24 @@ function collectInfo(army, rules, itemShown) {
 }
 
 /**
- * One chip, registered for the modal
+ * Register a chip for the modal without drawing it (an icon that opens it)
  * @param {Chip} chip
  */
-export function renderChip(chip) {
+export function registerChip(chip) {
   registry.set(chip.key, {
     title: chip.name,
     kind: chip.kind,
     body: `<p>${chip.text}</p>${chip.table ? tableHtml(chip.table) : ""}`,
     units: chip.units,
   });
+}
+
+/**
+ * One chip, registered for the modal
+ * @param {Chip} chip
+ */
+export function renderChip(chip) {
+  registerChip(chip);
   const look =
     chip.kind === "item"
       ? "border-blue-400/40 text-blue-300 bg-blue-400/10"

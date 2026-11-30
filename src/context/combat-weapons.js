@@ -10,7 +10,9 @@ import {
   plainChip,
   chipsHtml,
   renderChip,
+  registerChip,
 } from "./chips.js";
+import { armyLosses } from "./casualties.js";
 import { displayUnitName, unitLabel } from "../utils/unit-name.js";
 import {
   HAND_WEAPON,
@@ -538,7 +540,7 @@ function statRow(
       ${mr ? `<span class="text-wh-phase-combat font-mono text-xs">✨MR:${mr}</span>` : ""}
       ${ward ? `<span class="text-purple-400 font-mono text-xs">\u{1F52E}Ward:${ward}</span>` : ""}
       ${regen ? `<span class="text-green-400 font-mono text-xs">\u{1F49A}Regen:${regen}</span>` : ""}
-      <span class="ml-auto flex items-center gap-2">${card ? combatResultBadges(card) : ""}${ldPill}</span>
+      <span class="ml-auto flex items-center gap-2">${card ? combatResultBadges(card) : ""}${ldPill}${card ? aidIcons(card) : ""}</span>
     </div>`;
 }
 
@@ -616,7 +618,14 @@ function renderCombatRulesHtml(rules, chips = null) {
  * @param {string[]} itemNames
  * @param {string[]} [ownLines] - items with a line of their own (single use)
  */
-function cardChips(hostId, owner, ruleNames, itemNames, ownLines = []) {
+function cardChips(
+  hostId,
+  owner,
+  ruleNames,
+  itemNames,
+  ownLines = [],
+  extra = [],
+) {
   const info = getStepInfo();
   if (!info || !hostId) return null;
   cover(hostId);
@@ -630,7 +639,7 @@ function cardChips(hostId, owner, ruleNames, itemNames, ownLines = []) {
   const others = mine.filter(
     (c) => !shown.has(c.key) && !ownLines.includes(c.name),
   );
-  return chipsHtml([...named, ...others]);
+  return chipsHtml([...named, ...others, ...extra]);
 }
 
 /**
@@ -756,6 +765,7 @@ function renderJoinedCharacter(ch, apMod, hostId) {
           ch.combatRules,
           ch.itemNames || [],
           (ch.singleUseItems || []).map((i) => i.name),
+          aidChips(ch.id),
         ),
       )}
       ${renderSpells(ch.spells, ch.castingExtras)}
@@ -789,6 +799,7 @@ function renderCombatCard(r) {
         r.combatRules,
         r.itemNames,
         (r.singleUseItems || []).map((i) => i.name),
+        aidChips(r.unitId),
       ),
     )}
     ${renderSpells(r.spells, r.castingExtras)}`;
@@ -823,11 +834,113 @@ function renderCombatCard(r) {
 }
 
 /**
+ * The General's Inspiring Presence and the Battle Standard's Hold Your
+ * Ground for this render: chips on their cards, icons by every card's Ld.
+ * Gone while the General or BSB is dead or fleeing.
+ * @type {{ general: { ld: number | null, name: string, range: number, chip: import("./chips.js").Chip, id: string } | null,
+ *   bsb: { name: string, range: number, chip: import("./chips.js").Chip, id: string } | null }}
+ */
+let aids = { general: null, bsb: null };
+
+/** @param {import("../types").Army} army */
+function computeAids(army) {
+  const { general, generalLd, generalRange, bsb, bsbRange } =
+    buildCombatLeadershipData(army);
+  const down = new Set(
+    armyLosses(army)
+      .rows.filter(({ c }) => c.destroyed || c.fleeing)
+      .map(({ unit }) => unit.id),
+  );
+  const ld = parseInt(generalLd ?? "") || null;
+  return {
+    general:
+      general && !down.has(general.id)
+        ? {
+            id: general.id,
+            name: general.name,
+            ld,
+            range: generalRange,
+            chip: {
+              key: "aid:inspiring-presence",
+              name: "Inspiring Presence",
+              kind: /** @type {const} */ ("rule"),
+              text: `Unless the General (${general.name}) is fleeing, friendly units within ${generalRange}" of them may use their Leadership${ld ? ` (${ld})` : ""} instead of their own (so rally your General first!).`,
+              table: null,
+              units: [general.name],
+              inline: false,
+            },
+          }
+        : null,
+    bsb:
+      bsb && !down.has(bsb.id)
+        ? {
+            id: bsb.id,
+            name: bsb.name,
+            range: bsbRange,
+            chip: {
+              key: "aid:hold-your-ground",
+              name: "Hold Your Ground",
+              kind: /** @type {const} */ ("rule"),
+              text: `Unless the Battle Standard Bearer (${bsb.name}) is fleeing, friendly units within ${bsbRange}" of them may re-roll the 2D6 for a Break test (the second roll stands), and re-roll any failed Panic or Rally test.`,
+              table: null,
+              units: [bsb.name],
+              inline: false,
+            },
+          }
+        : null,
+  };
+}
+
+/**
+ * The General's and BSB's chips, on the card of whichever of them this is
+ * @param {string} unitId
+ */
+function aidChips(unitId) {
+  return [aids.general, aids.bsb]
+    .filter((a) => a && a.id === unitId)
+    .map((a) => /** @type {any} */ (a).chip);
+}
+
+/**
+ * 👑 and 🚩 by a card's Ld: the General's Ld if it's better than the
+ * unit's own, and the Battle Standard's re-roll; each opens its rule
+ * @param {import("../types").CombatCard} card
+ */
+function aidIcons(card) {
+  const own = Math.max(
+    parseInt(String(card.ld ?? "")) || 0,
+    parseInt(String(card.ldWithRanks ?? "")) || 0,
+  );
+  const icon = (chip, label, title) => {
+    registerChip(chip);
+    return `<button type="button" data-info="${chip.key}" title="${title}" aria-label="${title}" class="font-mono text-xs text-wh-text hover:brightness-125">${label}</button>`;
+  };
+  const { general, bsb } = aids;
+  return [
+    general?.ld && general.ld > own
+      ? icon(
+          general.chip,
+          `\u{1F451}${general.ld}`,
+          `Inspiring Presence: Ld ${general.ld} within ${general.range}" of ${general.name}`,
+        )
+      : "",
+    bsb
+      ? icon(
+          bsb.chip,
+          "\u{1F6A9}",
+          `Hold Your Ground: re-roll Break tests within ${bsb.range}" of ${bsb.name}`,
+        )
+      : "",
+  ].join("");
+}
+
+/**
  * The Combat Units panel: a card per unit, its spells under whoever casts
  * them (a Wizard's Miscast table under their spells)
  * @param {import("../types").Army} army
  */
 export function renderCombatWeaponsContext(army) {
+  aids = computeAids(army);
   const rows = buildCombatEntries(army);
   if (rows.length === 0) return "";
   return panel(

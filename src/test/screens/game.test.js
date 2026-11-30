@@ -1,3 +1,4 @@
+import { saveUnitStatus } from "../../state.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderGameScreen } from "../../screens/game.js";
 import * as Nav from "../../navigate.js";
@@ -1770,7 +1771,7 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     expect(ids).not.toContain("pursuit");
   });
 
-  it("shows combat units and the Break Test ranges (no separate static bonuses panel)", () => {
+  it("puts Inspiring Presence and Hold Your Ground on the cards, not a Break Test panel", () => {
     const army = loadArmy("bretonnian-exiles");
     startGame(army);
     savePhaseIndex(subPhaseToIndex("combat", "choose-fight"));
@@ -1778,11 +1779,34 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     const headings = [...getApp().querySelectorAll("h3")].map(
       (h) => h.textContent,
     );
-    expect(headings).toEqual(
-      expect.arrayContaining(["Combat Units", "Break Test"]),
-    );
+    expect(headings).toContain("Combat Units");
+    expect(headings).not.toContain("Break Test");
     expect(headings).not.toContain("Static Combat Bonuses");
-    expect(getApp().textContent).toContain("Inspiring Presence");
+    // chips on the General's and BSB's cards
+    const chips = [...getApp().querySelectorAll("[data-info]")].map((b) =>
+      b.textContent.trim(),
+    );
+    expect(chips).toContain("Inspiring Presence");
+    expect(chips).toContain("Hold Your Ground");
+    // icons by the cards' Ld
+    const icons = () =>
+      [
+        ...getApp().querySelectorAll(
+          '[data-info="aid:inspiring-presence"], [data-info="aid:hold-your-ground"]',
+        ),
+      ].filter((b) => /\u{1F451}|\u{1F6A9}/u.test(b.textContent));
+    expect(icons().length).toBeGreaterThan(0);
+    // the General and BSB slain: no icons; undone: back
+    const general = army.units.find((u) => u.isGeneral);
+    const bsb = army.units.find((u) => u.isBSB);
+    saveUnitStatus(general.id, "destroyed", true);
+    saveUnitStatus(bsb.id, "destroyed", true);
+    renderGameScreen(army);
+    expect(icons()).toHaveLength(0);
+    saveUnitStatus(general.id, "destroyed", false);
+    saveUnitStatus(bsb.id, "destroyed", false);
+    renderGameScreen(army);
+    expect(icons().length).toBeGreaterThan(0);
   });
 
   it("shows Leadership next to T and W on each combat card", () => {

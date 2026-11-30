@@ -15,7 +15,7 @@ import {
   getIsOpponentTurn,
   getFirstTurn,
 } from "../state.js";
-import { COMMAND_BUFFS } from "../data/buffs.js";
+import { COMMAND_BUFFS, START_OF_TURN_ROLLS } from "../data/buffs.js";
 import { hasRule } from "../helpers.js";
 import { panel } from "./panel.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
@@ -115,7 +115,7 @@ export function unitEffectLines(army, unitId, only) {
 
 /** Effects that change how far a unit moves */
 export const movesUnit = (/** @type {ActiveEffect} */ e) =>
-  /movement|fly|charge/i.test(e.effect);
+  /movement|move|fly|charge/i.test(e.effect);
 
 /**
  * The Command step: each ability that lasts beyond it, with a control to
@@ -123,8 +123,37 @@ export const movesUnit = (/** @type {ActiveEffect} */ e) =>
  * @param {import("../types").Army} army
  */
 export function renderCommandAbilities(army) {
+  return renderAbilities(
+    army,
+    COMMAND_BUFFS,
+    "Command Abilities",
+    "Record a passed test: the effect shows on the unit until it ends.",
+  );
+}
+
+/**
+ * Start of Turn: tests and rolls whose result lasts (Stupidity, Drunken…)
+ * @param {import("../types").Army} army
+ */
+export function renderStartOfTurnRolls(army) {
+  return renderAbilities(
+    army,
+    START_OF_TURN_ROLLS,
+    "Start of Turn Rolls",
+    "Record a failed test or the roll: the effect shows on the unit until it ends.",
+  );
+}
+
+/**
+ * A panel of abilities, each with a control to record its result
+ * @param {import("../types").Army} army
+ * @param {Record<string, import("../data/buffs.js").Buff>} table
+ * @param {string} title
+ * @param {string} intro
+ */
+function renderAbilities(army, table, title, intro) {
   const rows = army.units.flatMap((unit) =>
-    Object.entries(COMMAND_BUFFS)
+    Object.entries(table)
       .filter(([id]) => hasRule(unit, id))
       .map(([id, buff]) => ({ unit, id, buff })),
   );
@@ -132,14 +161,18 @@ export function renderCommandAbilities(army) {
   const effects = activeEffects();
   return panel(
     "phase",
-    "Command Abilities",
+    title,
     `
-      <p class="text-xs text-wh-muted mb-2">Record a passed test: the effect shows on the unit until it ends.</p>
+      <p class="text-xs text-wh-muted mb-2">${intro}</p>
       <div class="space-y-1">
         ${rows.map(({ unit, id, buff }) => abilityRow(army, unit, id, buff, effects)).join("")}
       </div>`,
   );
 }
+
+/** A roll's result (Drunken, Elemental Winds), not a test passed */
+const isRoll = (/** @type {import("../data/buffs.js").Buff} */ b) =>
+  Object.values(START_OF_TURN_ROLLS).includes(b);
 
 /**
  * @param {import("../types").Army} army
@@ -178,7 +211,7 @@ function abilityRow(army, unit, ruleId, buff, effects) {
   } else if (buff.choices) {
     control = `<select data-effect-choice='${escapeAttr(JSON.stringify({ ...base, name, unitId: unit.id, choices: buff.choices }))}' aria-label="${escapeAttr(name)}: bonus"
       class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-xs max-w-[12rem]">
-      <option value="">Not passed</option>
+      <option value="">${buff.test === "failed" || isRoll(buff) ? "No effect" : "Not passed"}</option>
       ${buff.choices
         .map(
           ([choice], i) =>
@@ -189,7 +222,7 @@ function abilityRow(army, unit, ruleId, buff, effects) {
   } else {
     const on = Boolean(current);
     control = `<button type="button" data-effect-toggle='${escapeAttr(JSON.stringify({ ...base, name, unitId: unit.id, effect: buff.effect }))}' aria-pressed="${on}"
-      class="px-2 h-6 rounded border text-[11px] ${on ? "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10" : "border-wh-border text-wh-muted hover:border-wh-accent"}">${on ? "Passed ✓" : "Passed?"}</button>`;
+      class="px-2 h-6 rounded border text-[11px] ${on ? (buff.test === "failed" ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10") : "border-wh-border text-wh-muted hover:border-wh-accent"}">${buff.test === "failed" ? (on ? "Failed \u2717" : "Failed?") : on ? "Passed \u2713" : "Passed?"}</button>`;
   }
   return `
     <div class="p-2 rounded bg-wh-card text-sm">

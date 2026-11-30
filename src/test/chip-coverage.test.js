@@ -494,3 +494,12 @@ it("Mercenary Commander as General: Mercenaries get the 👑", () => {
   );
   expect(card.querySelector('[data-info^="aid:"]')).toBeTruthy();
 });
+
+it("a lord with only a lance also fights with his hand weapon", () => {
+  const army = loadArmy("dark-elves");
+  const dreadlord = army.units.find((u) => /Dreadlord/.test(u.name));
+  expect(dreadlord.weapons.map((w) => w.name)).toEqual([
+    "Hand Weapon",
+    "Lance",
+  ]);
+});

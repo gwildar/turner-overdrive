@@ -31,7 +31,8 @@ const registry = new Map();
 
 /**
  * @typedef {{ key: string, name: string, kind: "rule" | "item", text: string,
- *   table: Record<string, string>[] | null, units: string[], inline: boolean }} Chip
+ *   table: Record<string, string>[] | null, units: string[], inline: boolean,
+ *   magic?: boolean }} Chip
  */
 
 /**
@@ -132,6 +133,7 @@ function collectInfo(army, rules, itemShown) {
       table: phase.table ?? null,
       units: [],
       inline: MUST_NOT_MISS.has(rule.id),
+      magic: Boolean(rule.magic),
     });
   for (const unit of army.units)
     for (const item of unit.magicItems || []) {
@@ -144,6 +146,11 @@ function collectInfo(army, rules, itemShown) {
         table: null,
         units: [],
         inline: false,
+        // against spells: Dispel Scroll, Oaken Stave, Lodestones
+        magic:
+          item.type === "arcane-item" ||
+          Boolean(item.boundSpell) ||
+          item.mr != null,
       });
     }
   return byHost;
@@ -243,9 +250,34 @@ export function chipsHtml(chips) {
       .join("")}`;
 }
 
+/** Chips a panel showed on their own (the Magic panel), as host|key */
+const shownChips = new Set();
+
+/**
+ * A panel showed this chip of the unit's (the Magic panel): the unit's
+ * other panels leave it out
+ * @param {string} hostId
+ * @param {string} key
+ */
+export function markShown(hostId, key) {
+  shownChips.add(`${hostId}|${key}`);
+}
+
+/**
+ * The unit's chips no panel has shown on their own yet
+ * @param {Map<string, Chip[]>} info
+ * @param {string} hostId
+ */
+export function remainingChips(info, hostId) {
+  return (info.get(hostId) ?? []).filter(
+    (c) => !shownChips.has(`${hostId}|${c.key}`),
+  );
+}
+
 /** Start a render: no units covered yet */
 export function resetCoverage() {
   covered.clear();
+  shownChips.clear();
 }
 
 /**
@@ -257,7 +289,7 @@ export function resetCoverage() {
  */
 export function unitChips(info, hostId, { skip = () => false } = {}) {
   covered.add(hostId);
-  const chips = (info.get(hostId) ?? []).filter((c) => !skip(c));
+  const chips = remainingChips(info, hostId).filter((c) => !skip(c));
   if (chips.length === 0) return "";
   const inline = chips.filter((c) => c.inline);
   return `
@@ -278,7 +310,7 @@ export function unitChips(info, hostId, { skip = () => false } = {}) {
  */
 export function renderUnitsPanel(army, info, title = "Units") {
   const rest = army.units.filter(
-    (u) => info.get(u.id)?.length && !covered.has(u.id),
+    (u) => remainingChips(info, u.id).length && !covered.has(u.id),
   );
   if (rest.length === 0) return "";
   return panel(

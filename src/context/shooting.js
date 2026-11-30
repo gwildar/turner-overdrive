@@ -11,6 +11,7 @@ import {
   plainChip,
   renderChip,
   chipsHtml,
+  remainingChips,
 } from "./chips.js";
 
 /** @param {import("../types").Unit} unit */
@@ -236,7 +237,7 @@ function groupChips(unitIds, shared, specific = new Set()) {
   // every unit the card stands for (one Glade Lord may carry a bow)
   const chips = [];
   for (const id of unitIds)
-    for (const c of info.get(id) ?? [])
+    for (const c of remainingChips(info, id))
       if (
         !chips.some((x) => x.key === c.key) &&
         // a rule one weapon has is on that weapon

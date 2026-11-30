@@ -127,3 +127,26 @@ it("a war machine's cannon rules aren't on its combat card (its crew fight)", as
   renderGameScreen(army);
   expect(getApp().textContent).toContain("Multiple Wounds");
 });
+
+it("your opponent's turn: a Magic panel with your Wizards and the Oaken Stave", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("wood-elves");
+  startGame(army);
+  saveIsOpponentTurn(true);
+  savePhaseIndex(0);
+  renderOpponentTurnScreen(army);
+  const panels = [...getApp().querySelectorAll("main h3")].map((h) =>
+    h.closest("div"),
+  );
+  const magic = panels.find(
+    (p) => p.querySelector("h3").textContent === "Magic",
+  );
+  expect(magic.textContent).toContain("Oaken Stave");
+  expect(magic.textContent).toContain("Wizard");
+  expect(magic.textContent).toContain("Miscast");
+  const units = panels.find(
+    (p) => p.querySelector("h3").textContent === "Your Units",
+  );
+  expect(units?.textContent ?? "").not.toContain("Oaken Stave");
+});

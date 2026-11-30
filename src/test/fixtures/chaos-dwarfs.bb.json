@@ -1,0 +1,253 @@
+{
+  "name": "Imported list (shared)",
+  "factionId": "tow/chaos-dwarfs",
+  "forceTemplateId": "tow/chaos-dwarfs/grand-army",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "compositionRuleIds": [],
+  "pointsLimit": 2000,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/chaos-dwarfs/sorcerer-prophet",
+      "customName": "Nadszyszkownik Kilkujadek",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "sorcerer-prophet-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "sorcerer-prophet-wizard-level",
+          "optionId": "level-3-wizard"
+        },
+        {
+          "groupId": "sorcerer-prophet-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "sorcerer-prophet-mount",
+          "optionId": "bale-taurus"
+        },
+        {
+          "groupId": "sorcerer-prophet-lore",
+          "optionId": "lore-of-daemonology"
+        },
+        {
+          "groupId": "sorcerer-prophet-default-equipment",
+          "optionId": "hand-weapon"
+        }
+      ],
+      "traitIds": [
+        "tow/common/armour-of-destiny",
+        "tow/chaos-dwarfs-magic-items/mantle-of-stone"
+      ]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/orc-and-goblin-tribes/black-orc-warboss",
+      "customName": "Nadszyszkownik Smerda Jajeczny",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "black-orc-warboss-weapons",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "black-orc-warboss-default-armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "black-orc-warboss-mounts",
+          "optionId": "wyvern"
+        }
+      ],
+      "traitIds": [
+        "tow/common/talisman-of-protection",
+        "tow/orc-and-goblin-tribes-magic-items/trollhide-trousers",
+        "tow/common/elixir-of-power",
+        "tow/orc-and-goblin-tribes-magic-items/-eadbuttin-at"
+      ]
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/chaos-dwarfs/hobgoblin-khan",
+      "customName": "Grzegorz Brzęczyszczykiewicz",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "hobgoblin-khan-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "hobgoblin-khan-default-option",
+          "optionId": "ranged-weapon"
+        },
+        {
+          "groupId": "hobgoblin-khan-mount",
+          "optionId": "giant-wolf"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/chaos-dwarfs/infernal-guard",
+      "customName": "Chłopcy Radarowcy",
+      "quantity": 16,
+      "selectedOptions": [
+        {
+          "groupId": "infernal-guard-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "infernal-guard-equipment",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "infernal-guard-special-rules",
+          "optionId": "drilled"
+        },
+        {
+          "groupId": "infernal-guard-command",
+          "optionId": "deathmask"
+        },
+        {
+          "groupId": "infernal-guard-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "infernal-guard-command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "infernal-guard-weapons",
+          "optionId": "hand-weapons"
+        }
+      ],
+      "traitIds": [
+        "tow/common/ring-of-doom",
+        "tow/chaos-dwarfs-magic-items/ashen-banner"
+      ]
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/chaos-dwarfs/hobgoblin-cutthroats",
+      "customName": "ORMO",
+      "quantity": 22,
+      "selectedOptions": [
+        {
+          "groupId": "hobgoblin-cutthroats-default-equipment",
+          "optionId": "hand-weapons-shields"
+        },
+        {
+          "groupId": "hobgoblin-cutthroats-command",
+          "optionId": "boss"
+        },
+        {
+          "groupId": "hobgoblin-cutthroats-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/chaos-dwarfs/hobgoblin-cutthroats",
+      "customName": "ORMO",
+      "quantity": 22,
+      "selectedOptions": [
+        {
+          "groupId": "hobgoblin-cutthroats-default-equipment",
+          "optionId": "hand-weapons-shields"
+        },
+        {
+          "groupId": "hobgoblin-cutthroats-command",
+          "optionId": "boss"
+        },
+        {
+          "groupId": "hobgoblin-cutthroats-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/orc-and-goblin-tribes/black-orc-mobs",
+      "customName": "ZOMO",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "black-orc-mobs-shields",
+          "optionId": "shields",
+          "quantity": 3
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/chaos-dwarfs/iron-daemon",
+      "customName": "Ursus",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "iron-daemon-default-equipment",
+          "optionId": "steam-cannonade-hand-weapons"
+        },
+        {
+          "groupId": "iron-daemon-crew-equipment",
+          "optionId": "hand-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/chaos-dwarfs/iron-daemon",
+      "customName": "Bizon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "iron-daemon-default-equipment",
+          "optionId": "steam-cannonade-hand-weapons"
+        },
+        {
+          "groupId": "iron-daemon-crew-equipment",
+          "optionId": "hand-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u10",
+      "unitEntryId": "tow/chaos-dwarfs/hobgoblin-wolf-riders",
+      "customName": "Janosikowe Zbóje",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "hobgoblin-wolf-riders-equipment",
+          "optionId": "cavalry-spear"
+        },
+        {
+          "groupId": "hobgoblin-wolf-riders-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "hobgoblin-wolf-riders-command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "hobgoblin-wolf-riders-giant-wolf-equipment",
+          "optionId": "claws-and-fangs"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "id": "ec84ebc1-26ef-42b7-bdc0-a408dbeceffc",
+  "builderEditedAt": "2026-11-30T13:08:01.048Z"
+}

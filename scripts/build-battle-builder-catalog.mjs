@@ -132,6 +132,10 @@ function applyOverrides(entry, o = {}, grantedTags = []) {
         : t,
     );
   const removedGroups = new Set(o.removeGroupIds || []);
+  // the template's own groups keep their options: removeOptionIds takes
+  // options out of the unit's groups (a Renegade list moves the Bull
+  // Centaurs' great weapon and shield into a group of its own)
+  const addedGroups = new Set((o.addSelectionGroups || []).map((g) => g.id));
   u.selectionGroups = [
     ...(u.selectionGroups || []).filter((g) => !removedGroups.has(g.id)),
     ...(o.addSelectionGroups || []),
@@ -142,7 +146,9 @@ function applyOverrides(entry, o = {}, grantedTags = []) {
     const addedIds = new Set(added.map((x) => x.id));
     g.options = [
       ...g.options.filter(
-        (x) => !removedOptions.has(x.id) && !addedIds.has(x.id),
+        (x) =>
+          (addedGroups.has(g.id) || !removedOptions.has(x.id)) &&
+          !addedIds.has(x.id),
       ),
       ...added,
     ].map((x) => ({

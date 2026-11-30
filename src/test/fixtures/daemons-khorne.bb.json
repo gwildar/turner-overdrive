@@ -1,0 +1,184 @@
+{
+  "name": "Khorne Daemons",
+  "factionId": "tow/daemons-of-chaos",
+  "forceTemplateId": "tow/daemons-of-chaos/doc-renegade",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "compositionRuleIds": [],
+  "pointsLimit": 2000,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/daemons-of-chaos/bloodthirster-renegade",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "bloodthirster-renegade-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "bloodthirster-renegade-weapon",
+          "optionId": "great-axe"
+        },
+        {
+          "groupId": "bloodthirster-renegade-default-armour",
+          "optionId": "full-plate-daemonic-flesh"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/daemons-of-chaos/bloodthirster-renegade",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "bloodthirster-renegade-weapon",
+          "optionId": "great-axe"
+        },
+        {
+          "groupId": "bloodthirster-renegade-default-armour",
+          "optionId": "full-plate-daemonic-flesh"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/daemons-of-chaos/herald-of-khorne-renegade",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "herald-of-khorne-renegade-mount",
+          "optionId": "juggernaut-of-khorne"
+        },
+        {
+          "groupId": "herald-of-khorne-renegade-default-equipment",
+          "optionId": "hellblade"
+        },
+        {
+          "groupId": "herald-of-khorne-renegade-locus",
+          "optionId": "daemonic-locus"
+        }
+      ],
+      "traitIds": [
+        "tow/daemons-of-chaos/renegade-daemonic-gifts-khorne/axe-of-khorne"
+      ]
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/daemons-of-chaos/flesh-hounds-of-khorne-renegade",
+      "quantity": 6,
+      "selectedOptions": [
+        {
+          "groupId": "flesh-hounds-of-khorne-renegade-default-equipment",
+          "optionId": "hand-weapons-claws-and-fangs"
+        },
+        {
+          "groupId": "flesh-hounds-of-khorne-renegade-default-armour",
+          "optionId": "heavy-armour-brazen-scales"
+        }
+      ],
+      "traitIds": [],
+      "categoryOverride": "core"
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/daemons-of-chaos/flesh-hounds-of-khorne-renegade",
+      "quantity": 6,
+      "selectedOptions": [
+        {
+          "groupId": "flesh-hounds-of-khorne-renegade-default-equipment",
+          "optionId": "hand-weapons-claws-and-fangs"
+        },
+        {
+          "groupId": "flesh-hounds-of-khorne-renegade-default-armour",
+          "optionId": "heavy-armour-brazen-scales"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/daemons-of-chaos/flesh-hounds-of-khorne-renegade",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "flesh-hounds-of-khorne-renegade-default-equipment",
+          "optionId": "hand-weapons-claws-and-fangs"
+        },
+        {
+          "groupId": "flesh-hounds-of-khorne-renegade-default-armour",
+          "optionId": "heavy-armour-brazen-scales"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/daemons-of-chaos/bloodcrushers-of-khorne-renegade",
+      "quantity": 4,
+      "selectedOptions": [
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-default-equipment",
+          "optionId": "hellblades-brass-bound-hooves"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-default-equipment",
+          "optionId": "brass-bound-hooves"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-command",
+          "optionId": "bloodreaper"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-default-armour",
+          "optionId": "heavy-armour-brazen-scales"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-default-armour",
+          "optionId": "barding-brazen-hide"
+        }
+      ],
+      "traitIds": [
+        "tow/daemons-of-chaos/renegade-daemonic-icons-khorne/skull-totem"
+      ]
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/daemons-of-chaos/bloodcrushers-of-khorne-renegade",
+      "quantity": 3,
+      "selectedOptions": [
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-default-equipment",
+          "optionId": "hellblades-brass-bound-hooves"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-default-equipment",
+          "optionId": "brass-bound-hooves"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-command",
+          "optionId": "bloodreaper"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-default-armour",
+          "optionId": "heavy-armour-brazen-scales"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-renegade-default-armour",
+          "optionId": "barding-brazen-hide"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "id": "d1b3b854-22b7-4c52-9657-d603c6d16656",
+  "builderEditedAt": "2026-11-30T17:26:37.063Z"
+}

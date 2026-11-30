@@ -1,0 +1,228 @@
+{
+  "name": "Imported list (shared)",
+  "factionId": "tow/daemons-of-chaos",
+  "forceTemplateId": "tow/daemons-of-chaos/grand-army",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "pointsLimit": 2000,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/daemons-of-chaos/bloodthirster",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "bloodthirster-weapon",
+          "optionId": "bloodflail"
+        },
+        {
+          "groupId": "bloodthirster-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "bloodthirster-default-armour",
+          "optionId": "heavy-armour"
+        }
+      ],
+      "traitIds": [
+        "tow/daemons-of-chaos/daemonic-gifts-khorne/collar-of-khorne",
+        "tow/daemons-of-chaos/daemonic-gifts-khorne/armour-of-khorne"
+      ]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/daemons-of-chaos/daemon-prince",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "daemon-prince-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "daemon-prince-equipment",
+          "optionId": "fly"
+        },
+        {
+          "groupId": "daemon-prince-alignment",
+          "optionId": "daemon-of-tzeentch"
+        },
+        {
+          "groupId": "daemon-prince-wizard",
+          "optionId": "level-4-wizard"
+        },
+        {
+          "groupId": "daemon-prince-lore",
+          "optionId": "lore-of-dark-magic"
+        },
+        {
+          "groupId": "daemon-prince-default-option",
+          "optionId": "no-daemonic-alignment"
+        },
+        {
+          "groupId": "daemon-prince-default-equipment",
+          "optionId": "hand-weapon-ensorcelled-weapon"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/daemons-of-chaos/chaos-furies",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "chaos-furies-alignment",
+          "optionId": "daemons-of-khorne"
+        },
+        {
+          "groupId": "chaos-furies-default-equipment",
+          "optionId": "daemonic-talons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/daemons-of-chaos/chaos-furies",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "chaos-furies-alignment",
+          "optionId": "daemons-of-khorne"
+        },
+        {
+          "groupId": "chaos-furies-default-equipment",
+          "optionId": "daemonic-talons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/daemons-of-chaos/chaos-furies",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "chaos-furies-alignment",
+          "optionId": "daemons-of-khorne"
+        },
+        {
+          "groupId": "chaos-furies-default-equipment",
+          "optionId": "daemonic-talons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/daemons-of-chaos/flesh-hounds-of-khorne",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "flesh-hounds-of-khorne-special-rules",
+          "optionId": "vanguard"
+        },
+        {
+          "groupId": "flesh-hounds-of-khorne-default-armour",
+          "optionId": "light-armour-calloused-hides"
+        },
+        {
+          "groupId": "flesh-hounds-of-khorne-default-equipment",
+          "optionId": "hand-weapons-claws-and-fangs"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/daemons-of-chaos/flesh-hounds-of-khorne",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "flesh-hounds-of-khorne-special-rules",
+          "optionId": "vanguard"
+        },
+        {
+          "groupId": "flesh-hounds-of-khorne-default-armour",
+          "optionId": "light-armour-calloused-hides"
+        },
+        {
+          "groupId": "flesh-hounds-of-khorne-default-equipment",
+          "optionId": "hand-weapons-claws-and-fangs"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/daemons-of-chaos/bloodcrushers-of-khorne",
+      "quantity": 4,
+      "selectedOptions": [
+        {
+          "groupId": "bloodcrushers-of-khorne-command",
+          "optionId": "bloodreaper"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-default-armour",
+          "optionId": "light-armour-calloused-hides"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-default-armour",
+          "optionId": "barding-brazen-hide"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-default-equipment",
+          "optionId": "hellblades-brass-bound-hooves"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-default-equipment",
+          "optionId": "brass-bound-hooves"
+        }
+      ],
+      "traitIds": [
+        "tow/daemons-of-chaos/daemonic-icons-khorne/great-standard-of-sundering"
+      ],
+      "categoryOverride": "special"
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/daemons-of-chaos/bloodcrushers-of-khorne",
+      "quantity": 4,
+      "selectedOptions": [
+        {
+          "groupId": "bloodcrushers-of-khorne-command",
+          "optionId": "bloodreaper"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-default-armour",
+          "optionId": "light-armour-calloused-hides"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-default-armour",
+          "optionId": "barding-brazen-hide"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-default-equipment",
+          "optionId": "hellblades-brass-bound-hooves"
+        },
+        {
+          "groupId": "bloodcrushers-of-khorne-default-equipment",
+          "optionId": "brass-bound-hooves"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "id": "a5dc3176-dde8-4aaf-bb36-c494e26a2bd3",
+  "builderEditedAt": "2026-11-30T17:27:06.613Z"
+}

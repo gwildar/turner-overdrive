@@ -71,6 +71,36 @@ export function isNotARule(name) {
   );
 }
 
+/**
+ * Whether two names share a word, singular or plural ("Grail Knight",
+ * "Grail Knights"; not "Bloodletter", "Bloodcrushers Of Khorne")
+ * @param {string} a
+ * @param {string} b
+ */
+function sharesAWord(a, b) {
+  const words = (s) =>
+    new Set(
+      String(s)
+        .toLowerCase()
+        .replace(/\{[^}]*\}/g, "")
+        .split(/[^a-z\u00C0-\u024F']+/)
+        .filter((w) => w.length > 2 && !["of", "the", "and"].includes(w))
+        .map((w) =>
+          w
+            .replace(/(men|man)$/, "m")
+            .replace(/ies$/, "y")
+            .replace(/s$/, ""),
+        ),
+    );
+  const wa = words(a);
+  return [...words(b)].some((w) => wa.has(w));
+}
+
+/** A list's unit name in title case with small words lower ("Of" → "of") */
+function formatUnitName(name) {
+  return String(name).replace(/ (Of|The|And) /g, (m) => m.toLowerCase());
+}
+
 function formatFaction(armySlug) {
   if (!armySlug) return "Unknown Faction";
   return formatSlug(armySlug);
@@ -545,6 +575,10 @@ function parseCanonicalUnit(
   let displayName = raw.name || "";
   if (!displayName && stats?.[0]) {
     displayName = stats[0].Name;
+    // the first profile is a rider whose name isn't the unit's: Bloodcrushers
+    // of Khorne are Bloodletters on Juggernauts
+    if (raw.name_en && !sharesAWord(displayName, raw.name_en))
+      displayName = formatUnitName(raw.name_en);
   }
   if (!displayName) {
     displayName = raw.name_en || "Unit";

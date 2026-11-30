@@ -160,16 +160,19 @@ function shootingRows(army) {
  */
 function renderWeaponLine(r, group) {
   const w = r.weapon;
+  // a breath weapon hits automatically: no BS to show
+  const noBS =
+    w.noBS || (w.rules ?? []).some((rule) => /^Breath Weapon\b/.test(rule));
   return `
     <div>
       <div class="flex items-center gap-2 flex-wrap">
         <span class="text-wh-muted text-sm">${w.name}${r.crewName ? ` <span class="text-wh-muted/60 text-xs">(${r.crewName})</span>` : ""}</span>
-        ${r.bs && !w.noBS ? `<span class="text-wh-phase-shooting font-mono text-xs">BS${r.bs}</span>` : ""}
+        ${r.bs && !noBS ? `<span class="text-wh-phase-shooting font-mono text-xs">BS${r.bs}</span>` : ""}
         <span class="text-wh-phase-shooting font-mono text-xs">${w.range}</span>
         ${w.s ? `<span class="text-wh-muted font-mono text-xs">${w.s === "W" ? "S = Wounds left" : `S${resolveStrength(w.s, r.unitS)}`}</span>` : ""}
         ${w.ap && w.ap !== "—" ? `<span class="text-wh-muted font-mono text-xs">AP${w.ap}</span>` : ""}
         ${usesBlastTemplate(w) ? blastTemplateButton({ size: weaponBlastSize(w) }) : ""}
-        ${group.championBS && !w.noBS ? `<div class="text-xs text-wh-muted pl-1">Champion: <span class="text-wh-phase-shooting font-mono">BS${group.championBS}</span></div>` : ""}
+        ${group.championBS && !noBS ? `<div class="text-xs text-wh-muted pl-1">Champion: <span class="text-wh-phase-shooting font-mono">BS${group.championBS}</span></div>` : ""}
       </div>
       ${w.rules?.length ? weaponRulesHtml(w.rules, group.sharedRules) : ""}
       ${group.hasArrowsOfIsha && w.name.toLowerCase().includes("bow") ? '<p class="text-xs text-wh-accent mt-0.5">+Arrows of Isha: AP -1, Armour Bane (1)</p>' : ""}

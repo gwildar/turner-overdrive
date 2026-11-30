@@ -568,5 +568,11 @@ it("breath weapons: the Breath Weapon chip, and their notes in full", async () =
     b.textContent.trim(),
   );
   expect(chips).toContain("Breath Weapon");
+  // a breath weapon hits automatically: no BS on its line
+  const line = [...getApp().querySelectorAll("main span")].find(
+    (el) => el.textContent.trim() === "Noxious Breath",
+  )?.parentElement;
+  expect(line, "Noxious Breath line").toBeTruthy();
+  expect(line.textContent).not.toMatch(/BS\d/);
   expect(getApp().textContent).toContain("-1 Weapon Skill");
 });

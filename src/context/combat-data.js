@@ -531,6 +531,9 @@ function extractCombatRules(unit) {
   if (mountRules.includes("Strike First")) {
     results.push("Strike First (mount)");
   }
+  // every war machine: its crew flee and leave it if it Breaks
+  if (unit.stats?.[0]?.troopType?.includes("WM"))
+    results.push("We're Not Paid to Fight");
   return results;
 }
 

@@ -13,7 +13,7 @@ import {
   registerChip,
 } from "./chips.js";
 import { armyLosses } from "./casualties.js";
-import { displayUnitName, unitLabel } from "../utils/unit-name.js";
+import { unitLabel } from "../utils/unit-name.js";
 import {
   HAND_WEAPON,
   buildMountWeaponTags,
@@ -742,7 +742,7 @@ function renderJoinedCharacter(ch, apMod, hostId) {
   return `
     <div class="joined-section mt-2 border-t-2 border-wh-text/40 pt-1.5 ${roleEdge(ch.id)}">
       <div class="flex justify-between items-center">
-        <div class="text-[9px] uppercase tracking-wide text-wh-muted">${ch.name}${roleTags(ch.id)}</div>
+        <div class="text-sm font-semibold text-wh-text">${ch.name}${roleTags(ch.id)}</div>
         <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
       </div>
       ${statRow(ch.t, woundsLabel(ch.w, ch.casualties), ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
@@ -806,7 +806,6 @@ function renderCombatCard(r) {
       : `${renderSingleUseItems(r.singleUseItems)}
          <div class="mt-1">
            <div class="${fade}">
-             <div class="text-[9px] uppercase tracking-wide text-wh-muted mb-0.5">${displayUnitName(r.unitName, r.strength)}</div>
              ${defences}
              ${weapons}
            </div>

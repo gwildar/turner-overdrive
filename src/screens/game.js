@@ -69,6 +69,8 @@ import {
   renderStartOfTurnRolls,
 } from "../context/effects.js";
 import { COMMAND_BUFFS, itemBuffs } from "../data/buffs.js";
+import { renderCasualtyControls } from "../context/losses.js";
+import { casualtiesOf } from "../context/casualties.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -264,7 +266,14 @@ function renderPhaseContext(army, phase, subPhase) {
     });
   // chip steps: units no panel showed get theirs here
   html += info
-    ? renderUnitsPanel(army, info)
+    ? renderUnitsPanel(army, info, "Units", {
+        // a War Hydra regrows Wounds on Command (If One Head Is Severed…):
+        // its Wounds lost, which set its Serrated Maws' attacks
+        extra: (u) =>
+          subPhase.id === "command" && hasRule(u, "if one head is severed")
+            ? renderCasualtyControls(u.id, casualtiesOf(u), { context: "any" })
+            : "",
+      })
     : renderSpecialRulesContext(army, subPhase);
   setStepInfo(null);
   setPanelPhase(null);

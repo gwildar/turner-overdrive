@@ -151,7 +151,7 @@ it("your opponent's turn: a Magic panel with your Wizards and the Oaken Stave", 
   expect(units?.textContent ?? "").not.toContain("Oaken Stave");
 });
 
-it("the opponent's Strategy: Your Units show stacked MR (not the Magic panel)", () => {
+it("the opponent's Strategy: Your Units and the Magic panel show stacked MR", () => {
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("wood-elves");
@@ -168,7 +168,8 @@ it("the opponent's Strategy: Your Units show stacked MR (not the Magic panel)", 
   expect(panelOf("Your Units").textContent).toContain(
     `MR:${unit.magicResistance}`,
   );
-  expect(panelOf("Magic")?.textContent ?? "").not.toContain("MR:");
+  // the Magic panel is the same as Movement's
+  expect(panelOf("Magic").textContent).toContain(`MR:${unit.magicResistance}`);
 });
 
 it("a destroyed unit fades, not the character with it", async () => {

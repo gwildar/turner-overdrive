@@ -15,6 +15,10 @@ import {
 } from "./combat-spells.js";
 import { findRule } from "../data/special-rules.js";
 import { getSpellTypeLabel } from "../data/spells.js";
+import { chipsHtml, markShown } from "./chips.js";
+import { joinedCharacters } from "../utils/characters.js";
+import { unitLabel } from "../utils/unit-name.js";
+import { getCasters } from "../army.js";
 
 /**
  * A rule that grants a spell to choose or roll for (Jade Sentinel…), at
@@ -90,6 +94,58 @@ export function renderMagicPanel(army, stepId, types) {
         }
       </div>
       ${blocks.length ? renderMiscastTable() : ""}
+  `,
+  );
+}
+
+/**
+ * Your opponent's turn: a Magic panel with your Wizards and every unit
+ * with rules or items against their spells (Dispel Scroll, Oaken Stave,
+ * Lodestones, Untutored Arcanist…), as chips, and the Miscast table folded
+ * away. Those chips aren't repeated under the unit elsewhere.
+ * @param {import("../types").Army} army
+ * @param {Map<string, import("./chips.js").Chip[]>} info - opponentPhaseInfo
+ * @returns {string}
+ */
+export function renderOpponentMagicPanel(army, info) {
+  const { joinedTo } = joinedCharacters(army);
+  /** @type {Map<string, string>} */
+  const hostOf = new Map();
+  for (const u of army.units) {
+    hostOf.set(u.id, hostOf.get(u.id) ?? u.id);
+    for (const c of joinedTo(u.id)) hostOf.set(c.id, u.id);
+  }
+  const rows = army.units
+    .map((unit) => {
+      const host = hostOf.get(unit.id) ?? unit.id;
+      const chips = (info.get(host) ?? []).filter(
+        (c) => c.magic && c.units.includes(unit.name),
+      );
+      return { unit, host, chips };
+    })
+    .filter(({ unit, chips }) => unit.isCaster || chips.length > 0);
+  if (rows.length === 0) return "";
+  for (const { host, chips } of rows)
+    for (const c of chips) markShown(host, c.key);
+  return panel(
+    "magic",
+    "Magic",
+    `
+      <div class="space-y-1">
+        ${rows
+          .map(
+            ({ unit, chips }) => `
+          <div class="p-2 rounded bg-wh-card text-sm">
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-wh-text font-semibold">${unitLabel(unit)}</span>
+              ${unit.isCaster ? '<span class="text-[11px] text-wh-purple shrink-0">Wizard</span>' : ""}
+            </div>
+            ${chipsHtml(chips)}
+          </div>`,
+          )
+          .join("")}
+      </div>
+      ${getCasters(army).length ? renderMiscastTable() : ""}
   `,
   );
 }

@@ -29,8 +29,7 @@ import {
   resetCoverage,
   renderUnitsPanel,
 } from "../context/chips.js";
-import { renderMiscastTable } from "../context/miscast.js";
-import { getCasters } from "../army.js";
+import { renderOpponentMagicPanel } from "../context/magic.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
 
@@ -110,6 +109,12 @@ function renderOpponentPhaseContext(army, phase) {
 
   if (phase.id === "strategy" && getScenarioOptions().specialFeatures)
     html += renderSpecialFeaturesTable();
+  // your Wizards and what you have against their spells (not in combat:
+  // spells and the Miscast table are on the combat cards)
+  const magic =
+    phase.id !== "scoring" && phase.id !== "combat"
+      ? renderOpponentMagicPanel(army, info)
+      : "";
 
   if (!lightweight && phase.id === "movement") {
     // folded away: its units get their chips below, not hidden in here
@@ -130,14 +135,7 @@ function renderOpponentPhaseContext(army, phase) {
   // units no panel showed
   html += renderUnitsPanel(army, info, "Your Units");
   setStepInfo(null);
-  // a Wizard may miscast dispelling (not in combat: spells and the table
-  // are on the combat cards)
-  if (
-    phase.id !== "scoring" &&
-    phase.id !== "combat" &&
-    getCasters(army).length > 0
-  )
-    html += `<div class="mb-4 rounded-lg border border-wh-purple/30 px-4 pb-3">${renderMiscastTable()}</div>`;
+  html += magic;
 
   return html;
 }

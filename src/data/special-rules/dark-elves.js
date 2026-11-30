@@ -163,8 +163,14 @@ const RULES = [
   },
   // ─── From Battle Builder's rules (data-completeness gaps) ───
   {
-    id: "if one head is severed... another takes its place",
+    // the same id as the Renegade draft's, which replaces it when chosen:
+    // a unit never has both
+    id: "if one head is severed",
     displayName: "If One Head Is Severed... Another Takes Its Place",
+    aliases: [
+      "if one head is severed... another takes its place",
+      "if one head is severed\u2026another takes its place",
+    ],
     phases: [{ subPhaseId: "command", yourTurnOnly: true }],
     description:
       "During your Command sub-phase, roll a D6 for each Wound the War Hydra has lost. It immediately recovers one Wound for each roll of 4+.",

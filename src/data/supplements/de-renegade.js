@@ -744,7 +744,11 @@ const SUPPLEMENT = {
     {
       id: "if one head is severed",
       displayName: "If One Head is Severed\u2026Another Takes Its Place",
-      aliases: ["If One Head is Severed\u2026Another Takes Its Place"],
+      aliases: [
+        "If One Head is Severed\u2026Another Takes Its Place",
+        // as the army lists write it
+        "If One Head Is Severed... Another Takes Its Place",
+      ],
       description:
         "In your Command sub-phase, roll a D6 for each wound this model has lost. On a 4+ the model immediately recovers that wound.",
       phases: ["command"],

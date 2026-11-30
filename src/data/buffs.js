@@ -15,7 +15,9 @@
  * @typedef {{ target: "self" | "other" | "area",
  *   until: "turn" | "next-start" | "moves",
  *   effect?: string, choices?: [string, string][],
- *   test?: "failed" | "used" }} Buff
+ *   test?: "failed" | "used", targets?: "monster" }} Buff
+ * targets: "monster" - only monstrous creatures and behemoths (and models
+ *         riding one) may be picked
  */
 
 /** @type {Record<string, Buff>} rule id → buff */
@@ -139,6 +141,9 @@ export const COMMAND_BUFFS = {
   },
   "goad beast": {
     target: "other",
+    // a monster: a monstrous creature or behemoth, or a model riding one
+    // (the Beastmaster's own mount too)
+    targets: "monster",
     until: "turn",
     effect: "+D3 Attacks (max 10)",
   },

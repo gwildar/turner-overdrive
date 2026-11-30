@@ -307,7 +307,7 @@ describe("Level of Wizardry", () => {
   });
 });
 
-it("Goad Beast can only go on a monster (or the Beastmaster's own mount)", () => {
+it("Goad Beast only goes on monstrous creatures and behemoths (or a model riding one)", () => {
   saveCharacterAssignments({});
   const army = loadArmy("de-renegade-draft");
   startGame(army);
@@ -317,14 +317,19 @@ it("Goad Beast can only go on a monster (or the Beastmaster's own mount)", () =>
     (el) => el.dataset.effectTarget.includes("Goad Beast"),
   );
   expect(sel).toBeTruthy();
-  const offered = [...sel.options].slice(1).map((o) => o.textContent);
-  expect(offered.length).toBeGreaterThan(0);
-  const byLabel = Object.fromEntries(army.units.map((u) => [u.name, u]));
-  // nothing that isn't a monster or riding one
-  expect(
-    offered.some((t) => /Repeater Crossbow|Dark Rider|Corsair/i.test(t)),
-  ).toBe(false);
-  expect(Object.keys(byLabel).length).toBeGreaterThan(offered.length);
+  const offered = new Set([...sel.options].map((o) => o.value).filter(Boolean));
+  const monster = (u) =>
+    ["MCr", "Be"].some(
+      (t) => u.stats?.[0]?.troopType?.includes(t) || u.mount?.troopType === t,
+    );
+  const expected = army.units.filter(monster).map((u) => u.id);
+  expect(expected.length).toBeGreaterThan(0);
+  expect([...offered].sort()).toEqual(expected.sort());
+  // a chariot, howdah or monstrous cavalry isn't a monster
+  const notMonsters = army.units.filter((u) =>
+    /Ch$|MCa/.test(u.mount?.troopType ?? ""),
+  );
+  for (const u of notMonsters) expect(offered.has(u.id), u.name).toBe(false);
 });
 
 it("a War Hydra has its regrowing-heads rule once, in either version", async () => {

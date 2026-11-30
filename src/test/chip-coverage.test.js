@@ -166,3 +166,36 @@ it("the opponent's Magic panel shows a unit's stacked Magic Resistance", () => {
     .closest("div");
   expect(magic.textContent).toContain(`MR:${unit.magicResistance}`);
 });
+
+it("a destroyed unit fades, not the character with it", async () => {
+  const { saveUnitStatus } = await import("../state.js");
+  localStorage.clear();
+  const army = loadArmy("bretonnian-exiles");
+  const host = army.units.find((u) => /knights? of the realm/i.test(u.name));
+  const ch = army.units.find((u) => /paladin/i.test(u.name));
+  expect(host && ch, army.units.map((u) => u.name).join(", ")).toBeTruthy();
+  saveCharacterAssignments({ [ch.id]: host.id });
+  startGame(army);
+  saveUnitStatus(host.id, "destroyed", true);
+  /** the character's name on the page: whether it's faded */
+  const faded = (text) => {
+    const els = [...getApp().querySelectorAll("main *")].filter(
+      (el) =>
+        el.childElementCount === 0 && el.textContent.trim().startsWith(text),
+    );
+    expect(els.length).toBeGreaterThan(0);
+    return els.some((el) => el.closest(".opacity-60"));
+  };
+  /** and the unit's own part is */
+  const unitFaded = () =>
+    getApp().querySelectorAll("main .opacity-60").length > 0;
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(army);
+  expect(faded(ch.name)).toBe(false);
+  expect(unitFaded()).toBe(true);
+  saveIsOpponentTurn(true);
+  savePhaseIndex(PHASES.findIndex((p) => p.id === "shooting"));
+  renderOpponentTurnScreen(army);
+  expect(faded(ch.name)).toBe(false);
+  expect(unitFaded()).toBe(true);
+});

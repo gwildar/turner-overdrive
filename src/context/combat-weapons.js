@@ -792,6 +792,8 @@ function renderCombatCard(r) {
       ),
     )}
     ${renderSpells(r.spells, r.castingExtras)}`;
+  // a unit with no models left fades; its joined characters fight on
+  const fade = r.casualties?.destroyed ? "opacity-60" : "";
   const body =
     joined.length === 0
       ? `${defences}
@@ -799,15 +801,17 @@ function renderCombatCard(r) {
          <div class="mt-1">${weapons}${renderFooter(r)}</div>`
       : `${renderSingleUseItems(r.singleUseItems)}
          <div class="mt-1">
-           <div class="text-[9px] uppercase tracking-wide text-wh-muted mb-0.5">${displayUnitName(r.unitName, r.strength)}</div>
-           ${defences}
-           ${weapons}
+           <div class="${fade}">
+             <div class="text-[9px] uppercase tracking-wide text-wh-muted mb-0.5">${displayUnitName(r.unitName, r.strength)}</div>
+             ${defences}
+             ${weapons}
+           </div>
            ${joined.map((ch) => renderJoinedCharacter(ch, r.apMod, r.unitId)).join("")}
            ${renderFooter(r)}
          </div>`;
   return `
-    <div class="p-2 rounded bg-wh-card ${r.casualties?.destroyed ? "opacity-60" : ""}">
-      <div class="flex justify-between items-start">
+    <div class="p-2 rounded bg-wh-card ${joined.length === 0 ? fade : ""}">
+      <div class="flex justify-between items-start ${joined.length ? fade : ""}">
         <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}</div>
         <div class="text-right shrink-0 ml-2">
           <div class="text-wh-muted text-[10px] font-mono">${r.points}pts</div>
@@ -906,7 +910,8 @@ export function renderDefensiveStatsContext(army) {
         ${rows
           .map(
             (r) => `
-          <div class="p-2 rounded bg-wh-card ${r.casualties?.destroyed ? "opacity-60" : ""}">
+          <div class="p-2 rounded bg-wh-card">
+            <div class="${r.casualties?.destroyed ? "opacity-60" : ""}">
             <div class="flex items-center gap-2 flex-wrap text-sm">
               <span class="text-wh-text font-semibold">${unitLabel(r)}</span>
               <span class="text-wh-muted font-mono text-xs">T:${r.t}</span>
@@ -920,6 +925,7 @@ export function renderDefensiveStatsContext(army) {
             </div>
             ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
             ${r.casualties && r.id ? renderCasualtyControls(r.id, r.casualties, { context: "shooting" }) : ""}
+            </div>
             ${(r.chars || [])
               .map(
                 (c) => `

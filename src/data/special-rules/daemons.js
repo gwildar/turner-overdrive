@@ -37,7 +37,6 @@ const RULES = [
     description:
       "Hatred (Daemons of Tzeentch). Enemy models directing attacks against this model must re-roll To Hit rolls of a natural 6.",
     phases: ["choose-fight"],
-    opponentOnly: true,
   },
   {
     id: "daemon of slaanesh",

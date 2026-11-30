@@ -1,0 +1,252 @@
+{
+  "name": "Imported list (shared)",
+  "factionId": "tow/empire-of-man",
+  "forceTemplateId": "tow/empire-of-man/grand-army",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "pointsLimit": 2000,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/empire-of-man/engineer",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "engineer-weapon",
+          "optionId": "grenade-launching-blunderbuss"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/empire-of-man/grand-master",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "grand-master-shield",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "grand-master-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "grand-master-mount",
+          "optionId": "demigryph"
+        },
+        {
+          "groupId": "grand-master-armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "grand-master-knightly-order",
+          "optionId": "fiery-heart"
+        },
+        {
+          "groupId": "grand-master-weapon",
+          "optionId": "hand-weapon"
+        }
+      ],
+      "traitIds": [
+        "tow/common/meteor-hammer",
+        "tow/common/daemon-blood-steed",
+        "tow/empire-of-man-magic-items/the-white-cloak"
+      ]
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/empire-of-man/wizard-lord",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "wizard-lord-mount",
+          "optionId": "empire-warhorse"
+        },
+        {
+          "groupId": "wizard-lord-wizard-level",
+          "optionId": "level-3-wizard"
+        },
+        {
+          "groupId": "wizard-lord-lore",
+          "optionId": "lore-of-elementalism"
+        },
+        {
+          "groupId": "wizard-lord-default-equipment",
+          "optionId": "hand-weapon"
+        }
+      ],
+      "traitIds": ["tow/common/lore-familiar"]
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/empire-of-man/empire-knights",
+      "quantity": 7,
+      "selectedOptions": [
+        {
+          "groupId": "empire-knights-weapons",
+          "optionId": "lances"
+        },
+        {
+          "groupId": "empire-knights-command",
+          "optionId": "preceptor"
+        },
+        {
+          "groupId": "empire-knights-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "empire-knights-unit-options",
+          "optionId": "drilled"
+        },
+        {
+          "groupId": "empire-knights-unit-options",
+          "optionId": "stubborn"
+        },
+        {
+          "groupId": "empire-knights-default-armour",
+          "optionId": "heavy-armour-barding"
+        }
+      ],
+      "traitIds": ["tow/common/monster-hunter-s-tapestry"]
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/empire-of-man/free-company-militia",
+      "quantity": 10,
+      "selectedOptions": [
+        {
+          "groupId": "free-company-militia-detachment",
+          "optionId": "detachment"
+        },
+        {
+          "groupId": "free-company-militia-default-equipment",
+          "optionId": "additional-hand-weapons-throwing-weapons-mixed-weapons"
+        },
+        {
+          "groupId": "free-company-militia-default-equipment",
+          "optionId": "throwing-weapons-mixed-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/empire-of-man/veteran-state-troops",
+      "quantity": 21,
+      "selectedOptions": [
+        {
+          "groupId": "veteran-state-troops-shields",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "veteran-state-troops-weapons",
+          "optionId": "halberds"
+        },
+        {
+          "groupId": "veteran-state-troops-command",
+          "optionId": "sergeant"
+        },
+        {
+          "groupId": "veteran-state-troops-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "veteran-state-troops-command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "veteran-state-troops-default-armour",
+          "optionId": "light-armour"
+        }
+      ],
+      "traitIds": ["tow/common/banner-of-iron-resolve"]
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/empire-of-man/demigryph-knights",
+      "quantity": 3,
+      "selectedOptions": [
+        {
+          "groupId": "demigryph-knights-armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "demigryph-knights-weapons",
+          "optionId": "lances"
+        },
+        {
+          "groupId": "demigryph-knights-command",
+          "optionId": "demigryph-preceptor"
+        },
+        {
+          "groupId": "demigryph-knights-command",
+          "optionId": "standard-bearer"
+        }
+      ],
+      "traitIds": ["tow/empire-of-man-magic-items/witch-hunter-s-ward"]
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/empire-of-man/great-cannon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "great-cannon-default-equipment",
+          "optionId": "great-cannon-hand-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/empire-of-man/great-cannon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "great-cannon-default-equipment",
+          "optionId": "great-cannon-hand-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u10",
+      "unitEntryId": "tow/empire-of-man/empire-steam-tank",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "empire-steam-tank-default-equipment",
+          "optionId": "steam-cannon"
+        },
+        {
+          "groupId": "empire-steam-tank-default-equipment",
+          "optionId": "steam-gun"
+        },
+        {
+          "groupId": "empire-steam-tank-engineer-equipment",
+          "optionId": "hand-weapon"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u11",
+      "unitEntryId": "tow/empire-of-man/empire-war-wagon",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u12",
+      "unitEntryId": "tow/dwarfen-mountain-holds/doomseekers",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    }
+  ],
+  "id": "115d45f6-0c08-4ae1-a41f-8cfc9e593d9c",
+  "builderEditedAt": "2026-11-30T11:57:53.166Z"
+}

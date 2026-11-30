@@ -1,0 +1,257 @@
+{
+  "name": "Imported list (shared)",
+  "factionId": "tow/empire-of-man",
+  "forceTemplateId": "tow/empire-of-man/city-state-of-nuln",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "compositionRuleIds": [],
+  "secretObjectiveIds": [],
+  "pointsLimit": 2200,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/empire-of-man/general-of-the-empire",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "general-of-the-empire-weapon",
+          "optionId": "handgun"
+        },
+        {
+          "groupId": "general-of-the-empire-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "general-of-the-empire-shield",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "general-of-the-empire-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "general-of-the-empire-mount",
+          "optionId": "empire-warhorse"
+        }
+      ],
+      "traitIds": [
+        "tow/empire-of-man-magic-items/squintsoffen-s-marvellous-magnifier",
+        "tow/empire-of-man-magic-items/witch-hunter-s-ward"
+      ]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/empire-of-man/master-mage",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "master-mage-default-equipment",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "master-mage-wizard-level",
+          "optionId": "level-1-wizard"
+        },
+        {
+          "groupId": "master-mage-mount",
+          "optionId": "on-foot"
+        },
+        {
+          "groupId": "master-mage-lore",
+          "optionId": "lore-of-illusion"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/empire-of-man/engineer",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/empire-of-man/engineer",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/empire-of-man/engineer",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/empire-of-man/nuln-veteran-state-troops",
+      "quantity": 29,
+      "selectedOptions": [
+        {
+          "groupId": "nuln-veteran-state-troops-default-equipment",
+          "optionId": "halberds"
+        },
+        {
+          "groupId": "nuln-veteran-state-troops-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "nuln-veteran-state-troops-shields",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "nuln-veteran-state-troops-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "nuln-veteran-state-troops-command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "nuln-veteran-state-troops-command",
+          "optionId": "sergeant"
+        }
+      ],
+      "traitIds": ["tow/empire-of-man-magic-items/griffon-standard"]
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/empire-of-man/outriders",
+      "quantity": 17,
+      "selectedOptions": [
+        {
+          "groupId": "outriders-default-equipment",
+          "optionId": "hand-weapons-pistols-repeater-handguns"
+        },
+        {
+          "groupId": "outriders-default-equipment",
+          "optionId": "repeater-handguns"
+        },
+        {
+          "groupId": "outriders-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "outriders-veteran-designation",
+          "optionId": "veteran-outriders"
+        },
+        {
+          "groupId": "outriders-command",
+          "optionId": "sharpshooter"
+        },
+        {
+          "groupId": "outriders-default-mount",
+          "optionId": "empire-warhorse"
+        }
+      ],
+      "traitIds": [],
+      "categoryOverride": "core"
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/empire-of-man/great-cannon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "great-cannon-default-equipment",
+          "optionId": "great-cannon-hand-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/empire-of-man/great-cannon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "great-cannon-default-equipment",
+          "optionId": "great-cannon-hand-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u10",
+      "unitEntryId": "tow/empire-of-man/great-cannon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "great-cannon-default-equipment",
+          "optionId": "great-cannon-hand-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u11",
+      "unitEntryId": "tow/empire-of-man/great-cannon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "great-cannon-default-equipment",
+          "optionId": "great-cannon-hand-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u12",
+      "unitEntryId": "tow/empire-of-man/great-cannon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "great-cannon-default-equipment",
+          "optionId": "great-cannon-hand-weapons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u13",
+      "unitEntryId": "tow/empire-of-man/empire-steam-tank",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "empire-steam-tank-default-equipment",
+          "optionId": "steam-cannon"
+        },
+        {
+          "groupId": "empire-steam-tank-default-equipment",
+          "optionId": "steam-gun"
+        },
+        {
+          "groupId": "empire-steam-tank-engineer-equipment",
+          "optionId": "hand-weapon"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u14",
+      "unitEntryId": "tow/empire-of-man/empire-steam-tank",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "empire-steam-tank-default-equipment",
+          "optionId": "steam-cannon"
+        },
+        {
+          "groupId": "empire-steam-tank-default-equipment",
+          "optionId": "steam-gun"
+        },
+        {
+          "groupId": "empire-steam-tank-engineer-equipment",
+          "optionId": "hand-weapon"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "id": "44f32772-db50-4c7a-bf8e-f541e99b6178",
+  "builderEditedAt": "2026-11-30T11:57:11.423Z"
+}

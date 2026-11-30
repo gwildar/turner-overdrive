@@ -1,0 +1,394 @@
+{
+  "name": "Dean Ward",
+  "factionId": "tow/dwarfen-mountain-holds",
+  "forceTemplateId": "tow/dwarfen-mountain-holds/grand-army",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.2"
+  },
+  "pointsLimit": 2500,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/dwarfen-mountain-holds/king",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "king-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "king-default-armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "king-command",
+          "optionId": "general"
+        },
+        {
+          "groupId": "king-mount",
+          "optionId": "shieldbearers"
+        }
+      ],
+      "traitIds": [
+        "tow/dwarfen-mountain-holds-runic-items/master-rune-of-smiting",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-preservation",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-fury"
+      ]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/dwarfen-mountain-holds/thane",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "thane-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "thane-default-armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "thane-equipment",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "thane-command",
+          "optionId": "battle-standard-bearer"
+        },
+        {
+          "groupId": "thane-mount",
+          "optionId": "shieldbearers"
+        }
+      ],
+      "traitIds": [
+        "tow/dwarfen-mountain-holds-runic-items/master-rune-of-grungni",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-battle",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-courage",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-preservation",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-stone",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-passage"
+      ]
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/dwarfen-mountain-holds/thane",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "thane-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "thane-default-armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "thane-equipment",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "thane-mount",
+          "optionId": "on-foot"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/dwarfen-mountain-holds/runelord",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "runelord-default-equipment",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "runelord-equipment",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "runelord-default-armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "runelord-equipment",
+          "optionId": "shield"
+        }
+      ],
+      "traitIds": [
+        "tow/dwarfen-mountain-holds-runic-items/master-rune-of-balance",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-spellbreaking",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-spellbreaking"
+      ]
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/dwarfen-mountain-holds/dwarf-warriors",
+      "quantity": 20,
+      "selectedOptions": [
+        {
+          "groupId": "dwarf-warriors-base-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "dwarf-warriors-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "dwarf-warriors-base-equipment",
+          "optionId": "great-weapons"
+        },
+        {
+          "groupId": "dwarf-warriors-base-equipment",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "dwarf-warriors-veterancy",
+          "optionId": "drilled"
+        },
+        {
+          "groupId": "dwarf-warriors-command",
+          "optionId": "veteran"
+        },
+        {
+          "groupId": "dwarf-warriors-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "dwarf-warriors-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": ["tow/dwarfen-mountain-holds-runic-items/rune-of-battle"]
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/dwarfen-mountain-holds/dwarf-warriors",
+      "quantity": 20,
+      "selectedOptions": [
+        {
+          "groupId": "dwarf-warriors-base-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "dwarf-warriors-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "dwarf-warriors-base-equipment",
+          "optionId": "great-weapons"
+        },
+        {
+          "groupId": "dwarf-warriors-base-equipment",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "dwarf-warriors-command",
+          "optionId": "veteran"
+        },
+        {
+          "groupId": "dwarf-warriors-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "dwarf-warriors-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": [
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-battle",
+        "tow/dwarfen-mountain-holds-runic-items/rune-of-courage"
+      ]
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/dwarfen-mountain-holds/rangers",
+      "quantity": 16,
+      "selectedOptions": [
+        {
+          "groupId": "rangers-base-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "rangers-base-equipment",
+          "optionId": "crossbows"
+        },
+        {
+          "groupId": "rangers-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "rangers-base-equipment",
+          "optionId": "great-weapons"
+        },
+        {
+          "groupId": "rangers-base-equipment",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "rangers-command",
+          "optionId": "ol-deadeye"
+        },
+        {
+          "groupId": "rangers-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "rangers-command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "rangers-ranger-equipment",
+          "optionId": "throwing-axes-extra"
+        }
+      ],
+      "traitIds": ["tow/dwarfen-mountain-holds-runic-items/rune-of-courage"]
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/dwarfen-mountain-holds/thunderers",
+      "quantity": 14,
+      "selectedOptions": [
+        {
+          "groupId": "thunderers-base-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "thunderers-base-equipment",
+          "optionId": "handguns"
+        },
+        {
+          "groupId": "thunderers-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "thunderers-base-equipment",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "thunderers-command",
+          "optionId": "veteran"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u10",
+      "unitEntryId": "tow/dwarfen-mountain-holds/gyrocopters",
+      "quantity": 2,
+      "selectedOptions": [
+        {
+          "groupId": "gyrocopters-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "gyrocopters-default-equipment",
+          "optionId": "steam-gun"
+        },
+        {
+          "groupId": "gyrocopters-default-armour",
+          "optionId": "full-plate-armour"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u11",
+      "unitEntryId": "tow/dwarfen-mountain-holds/gyrocopters",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "gyrocopters-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "gyrocopters-equipment",
+          "optionId": "clattergun"
+        },
+        {
+          "groupId": "gyrocopters-default-armour",
+          "optionId": "full-plate-armour"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u12",
+      "unitEntryId": "tow/dwarfen-mountain-holds/cannon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "cannon-machine-weapon",
+          "optionId": "cannon"
+        },
+        {
+          "groupId": "cannon-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "cannon-default-armour",
+          "optionId": "light-armour"
+        }
+      ],
+      "traitIds": ["tow/dwarfen-mountain-holds-runic-items/rune-of-reloading"]
+    },
+    {
+      "id": "imported-u13",
+      "unitEntryId": "tow/dwarfen-mountain-holds/grudge-thrower",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "grudge-thrower-machine-weapon",
+          "optionId": "stone-thrower"
+        },
+        {
+          "groupId": "grudge-thrower-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "grudge-thrower-default-armour",
+          "optionId": "light-armour"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u14",
+      "unitEntryId": "tow/dwarfen-mountain-holds/dwarf-cart",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "dwarf-cart-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "dwarf-cart-upgrade",
+          "optionId": "bugmans-cart"
+        },
+        {
+          "groupId": "dwarf-cart-pony-equipment",
+          "optionId": "iron-shod-hooves"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u15",
+      "unitEntryId": "tow/dwarfen-mountain-holds/doomseekers",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u16",
+      "unitEntryId": "tow/dwarfen-mountain-holds/doomseekers",
+      "quantity": 1,
+      "selectedOptions": [],
+      "traitIds": []
+    }
+  ],
+  "id": "a400856f-43de-49e8-8852-2e5851dfad9d",
+  "builderEditedAt": "2026-11-30T12:00:11.459Z"
+}

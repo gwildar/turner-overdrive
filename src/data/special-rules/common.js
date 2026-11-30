@@ -69,7 +69,6 @@ const RULES = [
         description: "Cannot make Restraint tests — must pursue.",
       },
     ],
-    yourTurnOnly: true,
   },
   {
     id: "impetuous",
@@ -485,7 +484,6 @@ const RULES = [
     description:
       "Enemy models must pass Ld test before rolling To Hit against this model; if failed, only natural 6s hit.",
     phases: ["choose-fight"],
-    opponentOnly: true,
   },
   {
     id: "armoured hide",

@@ -1,0 +1,393 @@
+{
+  "name": "I Don't Like Cathay (But Cathay Like Me)",
+  "builderEditedAt": "2026-11-30T11:55:08.470Z",
+  "factionId": "tow/grand-cathay",
+  "forceTemplateId": "tow/grand-cathay/grand-army",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "compositionRuleIds": ["tow/combined-arms", "tow/grand-melee"],
+  "pointsLimit": 2000,
+  "units": [
+    {
+      "id": "e9162f6c-64c8-42ed-a71a-38e3c070e0af",
+      "unitEntryId": "tow/grand-cathay/shugengan-lord",
+      "customName": "Your Own Personal Jesus",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "shugengan-lord-natural-weapons",
+          "optionId": "iron-talons"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "yang-or-yin",
+          "optionId": "lore-of-yang"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "great-spirit-longma"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "lore",
+          "optionId": "illusion"
+        },
+        {
+          "groupId": "command",
+          "optionId": "general"
+        },
+        {
+          "groupId": "wizard-level",
+          "optionId": "level-3-wizard"
+        }
+      ],
+      "traitIds": [
+        "tow/grand-cathay-magic-items/jade-blade-of-the-great-fleet",
+        "tow/grand-cathay-magic-items/learned-feng-shi-bo"
+      ]
+    },
+    {
+      "id": "3ceb50bd-a3f3-4c42-89f2-4e5aada5f17d",
+      "unitEntryId": "tow/grand-cathay/shugengan-lord",
+      "customName": "The Antichrist Superstar",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "shugengan-lord-natural-weapons",
+          "optionId": "iron-talons"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "yang-or-yin",
+          "optionId": "lore-of-yang"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "great-spirit-longma"
+        },
+        {
+          "groupId": "lore",
+          "optionId": "illusion"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "wizard-level",
+          "optionId": "level-3-wizard"
+        }
+      ],
+      "traitIds": [
+        "tow/grand-cathay-magic-items/the-monkey-king-s-wisdom",
+        "tow/grand-cathay-magic-items/scrolls-of-wei-jin"
+      ]
+    },
+    {
+      "id": "aec538a7-ce46-44b4-ad28-66c8e67c0f61",
+      "unitEntryId": "tow/grand-cathay/shugengan",
+      "customName": "Sweet Dreams..",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "shugengan-natural-weapons",
+          "optionId": "iron-talons"
+        },
+        {
+          "groupId": "yang-or-yin",
+          "optionId": "lore-of-yang"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "great-spirit-longma"
+        },
+        {
+          "groupId": "wizard-level",
+          "optionId": "level-1-wizard"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "lore",
+          "optionId": "high-magic"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "celestial-blade"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "f14e2fbd-9221-428b-82e1-e00d75af7e94",
+      "unitEntryId": "tow/grand-cathay/jade-warriors",
+      "customName": "The Beautiful People",
+      "quantity": 15,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapons-shields"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "command",
+          "optionId": "jade-officer-champion"
+        },
+        {
+          "groupId": "command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "jade-warriors-veterans",
+          "optionId": "drilled"
+        }
+      ],
+      "traitIds": [
+        "tow/common/ring-of-doom",
+        "tow/grand-cathay-magic-items/icon-of-heavenly-fury"
+      ]
+    },
+    {
+      "id": "3688a97e-d8e6-4e43-b86f-732586e5441c",
+      "unitEntryId": "tow/grand-cathay/peasant-levy",
+      "customName": "Mobscene",
+      "quantity": 20,
+      "selectedOptions": [
+        {
+          "groupId": "armour",
+          "optionId": "no-armour"
+        },
+        {
+          "groupId": "options",
+          "optionId": "ambushers"
+        },
+        {
+          "groupId": "command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "command",
+          "optionId": "peasant-elder-champion"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapons-long-spears"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "f826ed18-c88c-4541-aca3-1559ce467abe",
+      "unitEntryId": "tow/grand-cathay/peasant-levy",
+      "customName": "Disposable Teens",
+      "quantity": 12,
+      "selectedOptions": [
+        {
+          "groupId": "armour",
+          "optionId": "no-armour"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapons-warbows"
+        },
+        {
+          "groupId": "options",
+          "optionId": "skirmishers"
+        },
+        {
+          "groupId": "command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "bcf8e32a-a4ec-432d-b46e-332c1b903e7d",
+      "unitEntryId": "tow/grand-cathay/peasant-levy",
+      "customName": "The Nobodies",
+      "quantity": 12,
+      "selectedOptions": [
+        {
+          "groupId": "armour",
+          "optionId": "no-armour"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapons-warbows"
+        },
+        {
+          "groupId": "options",
+          "optionId": "skirmishers"
+        },
+        {
+          "groupId": "command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "f53621cb-23d3-4267-8fa1-f7fe1ede4ec2",
+      "unitEntryId": "tow/grand-cathay/peasant-levy",
+      "customName": "We Know Where You Fucking Live",
+      "quantity": 12,
+      "selectedOptions": [
+        {
+          "groupId": "armour",
+          "optionId": "no-armour"
+        },
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapons-warbows"
+        },
+        {
+          "groupId": "options",
+          "optionId": "skirmishers"
+        },
+        {
+          "groupId": "command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "f611a22b-4ef3-4ee4-8f04-be567bda0d8d",
+      "unitEntryId": "tow/grand-cathay/sky-lantern",
+      "customName": "Putting Holes in Happiness",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "sky-lantern-crane-guns"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "armour-value"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "21a6144d-f086-4ce5-9c7e-5247def18ca7",
+      "unitEntryId": "tow/grand-cathay/sky-lantern",
+      "customName": "This Is The New Shit",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "sky-lantern-crane-guns"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "armour-value"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "6f3bd63b-3594-407b-9ee8-b4f8ff4d6be6",
+      "unitEntryId": "tow/grand-cathay/cathayan-grand-cannon",
+      "customName": "Get Your Gunn",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "grand-cannon"
+        },
+        {
+          "groupId": "cathayan-grand-cannon-crew-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "options",
+          "optionId": "ogre-loader"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "9eaeb947-ba72-4f22-ba56-2ef20967e14d",
+      "unitEntryId": "tow/grand-cathay/cathayan-grand-cannon",
+      "customName": "Arma-goddamn-motherfuckin-geddon",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "grand-cannon"
+        },
+        {
+          "groupId": "cathayan-grand-cannon-crew-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "options",
+          "optionId": "ogre-loader"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "de361315-480c-4112-b8f2-389152ccd5a7",
+      "unitEntryId": "tow/grand-cathay/astromancer",
+      "customName": "The Astromancer - Smells Like Children",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "weapons",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "options",
+          "optionId": "lore-of-yang"
+        },
+        {
+          "groupId": "mount",
+          "optionId": "on-foot"
+        },
+        {
+          "groupId": "lore",
+          "optionId": "battle-magic"
+        },
+        {
+          "groupId": "wizard-level",
+          "optionId": "level-1-wizard"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "id": "36dff65f-86d4-4c9b-a42e-95e44ad0f7f2"
+}

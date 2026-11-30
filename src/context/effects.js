@@ -34,6 +34,7 @@ const UNTIL = {
   turn: "until the end of the turn",
   "next-start": "until your next Start of Turn",
   dispelled: "Remains in Play",
+  moves: "until the unit moves",
 };
 
 /**
@@ -41,7 +42,8 @@ const UNTIL = {
  * @param {ActiveEffect} e
  */
 export function isActive(e) {
-  if (e.until === "dispelled") return true;
+  // these last until you end them
+  if (e.until === "dispelled" || e.until === "moves") return true;
   const round = getRound();
   const opponent = getIsOpponentTurn();
   if (e.until === "turn") return round === e.round && !opponent;

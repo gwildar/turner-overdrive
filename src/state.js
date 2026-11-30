@@ -672,7 +672,8 @@ export function saveSupplementVersion(composition, versionId) {
 /**
  * @typedef {{ id: string, source: "ability" | "spell", name: string,
  *   effect: string, ownerId: string, unitId: string,
- *   until: "turn" | "next-start" | "dispelled", round: number }} ActiveEffect
+ *   until: "turn" | "next-start" | "dispelled" | "moves",
+ *   round: number }} ActiveEffect
  */
 
 /** @returns {ActiveEffect[]} */

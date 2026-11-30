@@ -12,8 +12,7 @@ const RULES = [
     displayName: "Safe From Harm",
     description:
       "Enemy shooting at a Rat Ogre unit with Packmasters: roll D6 per hit — 1-4 hits a Rat Ogre. In combat, enemies must attack models in base contact (or the closest in the fighting rank).",
-    phases: ["shoot", "choose-fight"],
-    opponentOnly: true,
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "deploying weapon teams",

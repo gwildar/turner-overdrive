@@ -65,8 +65,7 @@ const RULES = [
     displayName: "Sworn Protector",
     description:
       'If a Monarch of Nehekhara within 3" suffers a hit, you may transfer the hit and all its effects to this model.',
-    phases: ["shoot", "choose-fight"],
-    opponentOnly: true,
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "vortex of souls",

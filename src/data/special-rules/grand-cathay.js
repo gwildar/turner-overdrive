@@ -76,7 +76,6 @@ const RULES = [
     description:
       'Any unit of Jade Warriors or Jade Lancers within 3" of a friendly Mercenary unit may re-roll To Hit rolls of 1 during the Combat phase.',
     phases: ["choose-fight"],
-    yourTurnOnly: true,
   },
   {
     id: "wailing spirits",
@@ -336,7 +335,6 @@ const RULES = [
     description:
       "All units of Jade Warriors and Jade Lancers in an army led by Miao Ying gain Hatred (Warriors of Chaos & Daemonic models).",
     phases: ["choose-fight"],
-    yourTurnOnly: true,
   },
   {
     id: "thunderous impact",

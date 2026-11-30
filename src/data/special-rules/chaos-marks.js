@@ -20,7 +20,6 @@ const RULES = [
     description:
       "Enemy models directing attacks against this model must re-roll To Hit rolls of a natural 6.",
     phases: ["choose-fight"],
-    opponentOnly: true,
   },
   {
     id: "mark of slaanesh",

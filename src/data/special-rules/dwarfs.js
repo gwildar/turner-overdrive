@@ -35,7 +35,6 @@ const RULES = [
     description:
       "When reduced to zero Wounds by an enemy attack during Combat, the unit that killed it suffers a S3 AP -1 hit (or the attacking model if in a challenge).",
     phases: ["choose-fight"],
-    opponentOnly: true,
   },
   {
     id: "dwarf crafted",
@@ -290,6 +289,27 @@ const RULES = [
     description:
       "Once the Grudgestone is set, Thorgrim and his unit replace Hatred (Orcs & Goblins) with Hatred (all enemies).",
     phases: ["choose-fight"],
+  },
+  // ─── From Battle Builder's rules (Dwarf lists) ───
+  {
+    id: "bugman's cart",
+    displayName: "Bugman's Cart",
+    phases: [{ subPhaseId: "command", yourTurnOnly: true }],
+    description:
+      "In your Command sub-phase, any Dwarf unit not fleeing or engaged within 6\" of a friendly Bugman's Cart (itself not fleeing or engaged) gains +1 Movement until the end of the turn. Not cumulative.",
+  },
+  {
+    id: "expeditionary marksmen",
+    displayName: "Expeditionary Marksmen",
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
+    description: "No negative To Hit modifiers for moving and shooting.",
+  },
+  {
+    id: "function over form",
+    displayName: "Function Over Form",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "This war machine has -1 Toughness (minimum 1) and doesn't have the Move or Shoot special rule.",
   },
 ];
 

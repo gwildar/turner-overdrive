@@ -1,0 +1,169 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import catalog from "../data/battle-builder-catalog.json";
+import { battleBuilderToOwb } from "../parsers/from-battle-builder.js";
+import { parseArmyList } from "../army.js";
+import { renderGameScreen } from "../screens/game.js";
+import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
+import { stepInfo, opponentPhaseInfo } from "../context/chips.js";
+import {
+  savePhaseIndex,
+  saveCharacterAssignments,
+  saveIsOpponentTurn,
+  saveRound,
+} from "../state.js";
+import { getAllSubPhases, PHASES } from "../phases.js";
+import { findRule } from "../data/special-rules.js";
+import { getApp, startGame } from "./helpers.js";
+
+const dir = path.join(
+  path.dirname(new URL(import.meta.url).pathname),
+  "fixtures",
+);
+/** A Battle Builder list, converted and parsed as the app does */
+const loadBB = (name) =>
+  parseArmyList(
+    battleBuilderToOwb(
+      JSON.parse(fs.readFileSync(path.join(dir, `${name}.bb.json`), "utf8")),
+      catalog,
+    ),
+  );
+const LISTS = {
+  "empire-grand-army": 1984,
+  "empire-nuln": 2170,
+  "grand-cathay": 1998,
+};
+const all = getAllSubPhases();
+
+beforeEach(() => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+});
+
+describe("Battle Builder lists: Empire, Grand Cathay and Dwarfs", () => {
+  it.each(Object.entries(LISTS))("%s imports at %i points", (name, pts) => {
+    const army = loadBB(name);
+    expect(army.units.reduce((s, u) => s + u.points, 0)).toBe(pts);
+  });
+
+  it("a Hatred list stays one rule; a Wizard's level and lore aren't rules", () => {
+    const army = loadBB("empire-grand-army");
+    const gm = army.units.find((u) => u.name === "Grand Master");
+    const names = gm.specialRules.map((r) => r.displayName);
+    expect(names).toContain("Hatred (enemy Wizards, Orcs & Goblins)");
+    expect(names.some((n) => /^Orcs & Goblins\)/.test(n))).toBe(false);
+    for (const name of Object.keys(LISTS))
+      for (const u of loadBB(name).units)
+        expect(
+          u.specialRules.filter((r) =>
+            /^wizard$|^lore of /i.test(r.displayName),
+          ),
+        ).toEqual([]);
+  });
+
+  it("the Empire rules from these lists are known", () => {
+    for (const n of [
+      "“Hold the Line!”",
+      "Fiery Heart",
+      "Order of the Fiery Heart",
+      "Big Guns Know No Fear",
+      "Veteran Outriders",
+    ])
+      expect(findRule(n.replace(/[“”]/g, "")), n).toBeTruthy();
+    const general = loadBB("empire-nuln").units.find(
+      (u) => u.name === "General of the Empire",
+    );
+    expect(general.specialRules.map((r) => r.id)).toContain("hold the line!");
+  });
+
+  it.each([...Object.keys(LISTS), "dwarfs", "dwarfs-expeditionary"])(
+    "%s: every step shows its rules and items as chips, with no errors",
+    (name) => {
+      const army = loadBB(name);
+      startGame(army);
+      saveRound(2);
+      const missing = [];
+      for (const [i, { subPhase, phase }] of all.entries()) {
+        savePhaseIndex(i);
+        renderGameScreen(army);
+        const keys = new Set(
+          [...getApp().querySelectorAll("[data-info]")].map(
+            (b) => b.dataset.info,
+          ),
+        );
+        const names = [...getApp().querySelectorAll("[data-info]")].map((b) =>
+          b.textContent.trim(),
+        );
+        for (const [, chips] of stepInfo(army, subPhase.id, phase.id))
+          for (const c of chips)
+            if (!keys.has(c.key) && !names.some((n) => n.includes(c.name)))
+              missing.push(`${subPhase.id}: ${c.name}`);
+      }
+      saveIsOpponentTurn(true);
+      PHASES.forEach((phase, i) => {
+        savePhaseIndex(i);
+        renderOpponentTurnScreen(army);
+        const keys = new Set(
+          [...getApp().querySelectorAll("[data-info]")].map(
+            (b) => b.dataset.info,
+          ),
+        );
+        const names = [...getApp().querySelectorAll("[data-info]")].map((b) =>
+          b.textContent.trim(),
+        );
+        for (const [, chips] of opponentPhaseInfo(army, phase))
+          for (const c of chips)
+            if (!keys.has(c.key) && !names.some((n) => n.includes(c.name)))
+              missing.push(`opponent ${phase.id}: ${c.name}`);
+      });
+      expect(missing).toEqual([]);
+    },
+  );
+});
+
+describe("Dwarfs from Battle Builder", () => {
+  const cardChips = (army, unitName, opponent = false) => {
+    startGame(army);
+    if (opponent) {
+      saveIsOpponentTurn(true);
+      savePhaseIndex(PHASES.findIndex((p) => p.id === "combat"));
+      renderOpponentTurnScreen(army);
+    } else {
+      savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+      renderGameScreen(army);
+    }
+    const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
+      el.textContent.includes(unitName),
+    );
+    return [...card.querySelectorAll("[data-info]")].map((b) =>
+      b.textContent.trim(),
+    );
+  };
+
+  it("Deathblow is on a Doomseeker's card in both turns' combat", () => {
+    expect(cardChips(loadBB("dwarfs"), "Doomseeker")).toContain("Deathblow");
+    expect(cardChips(loadBB("dwarfs"), "Doomseeker", true)).toContain(
+      "Deathblow",
+    );
+  });
+
+  it("Function Over Form is on the Cannon's combat card", () => {
+    expect(cardChips(loadBB("dwarfs-expeditionary"), "Cannon")).toContain(
+      "Function Over Form",
+    );
+  });
+
+  it('"Dig In!" is a Command ability that lasts until the unit moves', () => {
+    const army = loadBB("dwarfs-expeditionary");
+    startGame(army);
+    savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
+    renderGameScreen(army);
+    const toggle = [...getApp().querySelectorAll("[data-effect-toggle]")].find(
+      (b) => b.dataset.effectToggle.includes("Dig In"),
+    );
+    expect(toggle).toBeTruthy();
+    toggle.click();
+    expect(getApp().textContent).toContain("until the unit moves");
+  });
+});

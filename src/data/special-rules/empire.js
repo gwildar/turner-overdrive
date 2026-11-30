@@ -29,8 +29,7 @@ const RULES = [
     displayName: "Master of Battle",
     description:
       "A joined unit of Empire Knights, Inner Circle Knights or Demigryph Knights gains Immune to Psychology (lost if this model leaves).",
-    passive: true,
-    phases: [],
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
   },
   {
     id: "feel no pain",
@@ -185,6 +184,43 @@ const RULES = [
       "If he slays an enemy in a challenge in a turn he charged, he may issue a second challenge, fought immediately (not his mount).",
     phases: ["choose-fight"],
     yourTurnOnly: true,
+  },
+  // ─── From the rules index (Empire lists from Battle Builder) ───
+  {
+    id: "hold the line!",
+    displayName: "Hold the Line!",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "This character and any unit they have joined automatically pass any Panic tests.",
+  },
+  {
+    id: "order of the fiery heart",
+    displayName: "Order of the Fiery Heart",
+    aliases: ["fiery heart"],
+    phases: ["choose-fight"],
+    description:
+      "Hatred (enemy Wizards, Orcs & Goblins); +1 Initiative in the first round of any combat. A Grand Master, Chapter Master or Inner Circle Knights of the Order may re-roll To Hit or To Wound rolls of a natural 1 in the Combat phase. Can only be joined by a Grand Master or Chapter Master of the Order, a Lector or a Priest of Sigmar.",
+  },
+  {
+    id: "big guns know no fear",
+    displayName: "Big Guns Know No Fear",
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    description:
+      "City-state of Nuln: Engineers (and any unit they've joined) are Immune to Psychology while a friendly war machine is within their Command range.",
+  },
+  {
+    id: "veteran outriders",
+    displayName: "Veteran Outriders",
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
+    description:
+      "City-state of Nuln, 0-1 unit: its missile weapons aren't subject to the Ponderous special rule.",
+  },
+  {
+    id: "assorted weapons",
+    displayName: "Assorted Weapons",
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }, "choose-fight"],
+    description:
+      "Each War Wagon crew member carries a different weapon (blunderbuss, long rifle, repeating rifle, ball & chain, hooked halberd, man-catcher) as well as a hand weapon. Those with missile weapons may shoot; in combat each uses their unique weapon or their hand weapon. Roll each weapon's dice separately.",
   },
 ];
 

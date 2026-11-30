@@ -44,8 +44,7 @@ const RULES = [
     displayName: "Beast Handlers",
     description:
       "Enemy shooting at the Pack: roll D6 per hit — 1-4 hits a Salamander/Razordon, 5+ a Skink Handler. In combat, enemies must attack models in base contact (or the closest in the fighting rank).",
-    phases: ["shoot", "choose-fight"],
-    opponentOnly: true,
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "arcane shield",

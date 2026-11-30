@@ -481,9 +481,12 @@ export function resolveWeapons(
     }
   }
 
-  // Default to hand weapon if nothing matched
-  if (weapons.length === 0) {
-    weapons.push({
+  // Default to hand weapon if nothing matched; and a model whose weapons
+  // only work on the turn it charges (a lance) has its hand weapon for the
+  // other rounds: Old World Builder lists some lords with just "Lance"
+  const chargeOnly = (w) => w.rules.some((r) => /charge turn only/i.test(r));
+  if (weapons.length === 0 || weapons.every(chargeOnly)) {
+    weapons.unshift({
       name: "Hand Weapon",
       s: "S",
       ap: "—",

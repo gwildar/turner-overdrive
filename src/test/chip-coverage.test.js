@@ -257,3 +257,23 @@ it("a unit with both the General and the BSB: their edges, tags and lines", () =
   expect(text).toContain("Inspiring Presence:");
   expect(text).toContain("Hold Your Ground:");
 });
+
+it("a war machine's combat card has We're Not Paid to Fight", async () => {
+  const { buildCombatEntries } = await import("../context/combat-data.js");
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnian-exiles");
+  startGame(army);
+  const card = buildCombatEntries(army).find((c) => c.unitName === "Bombard");
+  expect(card.combatRules).toContain("We're Not Paid to Fight");
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(army);
+  const chip = [...getApp().querySelectorAll("[data-info]")].find(
+    (b) => b.textContent.trim() === "We're Not Paid to Fight",
+  );
+  expect(chip).toBeTruthy();
+  chip.click();
+  expect(document.getElementById("info-sheet").textContent).toContain(
+    "crew abandon it",
+  );
+});

@@ -1012,6 +1012,15 @@ const RULES = [
     description:
       "1. Place the blast template's hole over the centre of an enemy unit in sight, between minimum and maximum range. 2. Roll an Artillery dice and a Scatter dice: Misfire = Misfire table; Hit! = on target; an arrow moves the template the Artillery dice roll that way. 3. Models under the template are hit; the one under the central hole takes the higher S and AP in brackets.",
   },
+  {
+    id: "we're not paid to fight",
+    displayName: "We're Not Paid to Fight",
+    passive: true,
+    // shown on every war machine's combat card (Choose & Fight)
+    phases: [],
+    description:
+      "If a war machine Breaks and flees from combat, its crew abandon it: the model is destroyed and removed from play. A war machine that loses a round of combat may still Fall Back in Good Order or Give Ground as normal.",
+  },
 ];
 
 export default RULES;

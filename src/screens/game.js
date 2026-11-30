@@ -65,7 +65,10 @@ import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
 import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
-import { renderCommandAbilities } from "../context/effects.js";
+import {
+  renderCommandAbilities,
+  renderStartOfTurnRolls,
+} from "../context/effects.js";
 import { COMMAND_BUFFS } from "../data/buffs.js";
 
 const allSubPhases = getAllSubPhases();
@@ -260,8 +263,10 @@ function renderPhaseContext(army, phase, subPhase) {
     html += renderPledgesContext(army);
     html += renderScoringUI(army);
   }
-  // abilities tested now whose effect lasts (Eternal Taskmaster…)
+  // abilities tested now whose effect lasts (Eternal Taskmaster…), and
+  // Start of Turn tests and rolls (Stupidity, Drunken…)
   if (subPhase.id === "command") html += renderCommandAbilities(army);
+  if (subPhase.id === "start-of-turn") html += renderStartOfTurnRolls(army);
   if (
     subPhase.id === "command" &&
     army.units.some((u) => hasRule(u, "rallying cry"))

@@ -135,3 +135,22 @@ it("an effect is recorded once per source", () => {
   });
   expect(activeEffects().map((e) => e.unitId)).toEqual(["b"]);
 });
+
+it("Stupidity failed on Start of Turn shows on the unit's Movement row", () => {
+  saveCharacterAssignments({});
+  const army = loadArmy("dark-elves");
+  startGame(army);
+  saveFirstTurn("you");
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "start-of-turn"));
+  renderGameScreen(army);
+  expect(getApp().textContent).toContain("Start of Turn Rolls");
+  const toggle = [...getApp().querySelectorAll("[data-effect-toggle]")].find(
+    (b) => b.dataset.effectToggle.includes("Stupidity"),
+  );
+  expect(toggle.textContent).toContain("Failed?");
+  toggle.click();
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "remaining-moves"));
+  renderGameScreen(army);
+  expect(getApp().textContent).toContain("Stupidity:");
+  expect(getApp().textContent).toContain("Can't move");
+});

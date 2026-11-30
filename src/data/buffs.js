@@ -9,8 +9,11 @@
  * until:  "turn" - the end of this turn
  *         "next-start" - your next Start of Turn
  *
+ * test:   "failed" - recorded when the test is failed (Stupidity), not
+ *         passed
+ *
  * @typedef {{ target: "self" | "other" | "area", until: "turn" | "next-start",
- *   effect?: string, choices?: [string, string][] }} Buff
+ *   effect?: string, choices?: [string, string][], test?: "failed" }} Buff
  */
 
 /** @type {Record<string, Buff>} rule id → buff */
@@ -124,6 +127,62 @@ export const COMMAND_BUFFS = {
     target: "other",
     until: "turn",
     effect: "Regeneration save improves by 1",
+  },
+};
+
+/**
+ * Start of Turn: tests and rolls whose result lasts (a failed Stupidity
+ * test, a Drunken roll), recorded there and shown on the unit
+ * @type {Record<string, Buff>}
+ */
+export const START_OF_TURN_ROLLS = {
+  stupidity: {
+    target: "self",
+    until: "next-start",
+    test: "failed",
+    effect: "Can't move, shoot, cast or dispel; must Hold if charged",
+  },
+  "wilful beast": {
+    target: "self",
+    until: "next-start",
+    test: "failed",
+    effect: "The mount has Frenzy (not the rider; no +1 Attack for the rider)",
+  },
+  "spirit of galrauch": {
+    target: "self",
+    until: "next-start",
+    test: "failed",
+    effect:
+      "Wizard Level 1 (one spell a turn) and Random Movement (2D6); in combat D3 of his attacks hit himself",
+  },
+  "indiscriminate hunger": {
+    target: "self",
+    until: "turn",
+    test: "failed",
+    effect:
+      "Attacks the nearest friendly unit this turn instead of the nearest enemy",
+  },
+  drunken: {
+    target: "self",
+    until: "next-start",
+    choices: [
+      ["Unsteady (1)", "Random Movement, Movement D6+2"],
+      ["Belligerent Drunks (6)", "Frenzy"],
+    ],
+  },
+  "the elemental winds": {
+    target: "area",
+    until: "turn",
+    choices: [
+      [
+        "Winds of Yang (3-4)",
+        'Lore of Yang Wizards: +3" range for Dispel and Enchantment spells; Will of the Dragons: +1 M or +1 I',
+      ],
+      [
+        "Winds of Yin (5-6)",
+        'Lore of Yin Wizards: +3" range for Hex and Magic Missile spells; Will of the Dragons: +1 WS or +1 Ld',
+      ],
+    ],
   },
 };
 

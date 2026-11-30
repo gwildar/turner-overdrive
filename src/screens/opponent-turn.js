@@ -121,7 +121,7 @@ function renderOpponentPhaseContext(army, phase) {
   if (!lightweight && phase.id === "movement") {
     // folded away: its units get their chips below, not hidden in here
     setStepInfo(null);
-    html += `<details><summary class="text-sm font-bold text-wh-phase-combat mb-3">Charge Distances</summary>${renderChargeContext(army)}</details>`;
+    html += renderChargeContext(army, { folded: true });
     setStepInfo(info);
     // charge reactions: Stand & Shoot or Fire & Flee
     html += renderShootingContext(army, { chargeReaction: true });

@@ -1,4 +1,4 @@
-import { panel } from "./panel.js";
+import { panel, subFold } from "./panel.js";
 import { getScenarioOptions } from "../state.js";
 
 const MISCAST_TABLE = [
@@ -124,12 +124,9 @@ function miscastTableHtml(rows) {
  */
 export function renderMiscastTable({ compact = false } = {}) {
   const { title, rows } = activeTable();
-  return `
-    <details class="${compact ? "mt-1" : "mt-3 pt-3 border-t border-wh-border/50"}">
-      <summary class="text-xs text-wh-muted cursor-pointer select-none hover:text-wh-text transition-colors">${title}</summary>
-      ${miscastTableHtml(rows)}
-    </details>
-  `;
+  return subFold(title, miscastTableHtml(rows), {
+    cls: compact ? "mt-1" : "mt-3 pt-3 border-t border-wh-border/50",
+  });
 }
 
 // Always-visible panel — used on the opponent turn screen

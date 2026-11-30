@@ -1,4 +1,4 @@
-import { setPanelPhase } from "../context/panel.js";
+import { setPanelPhase, panel } from "../context/panel.js";
 import { PHASES, getAllSubPhases } from "../phases.js";
 import {
   getPhaseIndex,
@@ -101,6 +101,11 @@ export function renderGameScreen(army) {
               <h2 class="text-2xl font-bold text-wh-text">${subPhase.name}</h2>
               <span class="text-xs text-wh-muted">Step ${visibleStep} of ${visibleTotal}</span>
             </div>
+            ${
+              subPhase.pinnedRule
+                ? `<p class="text-sm text-wh-muted -mt-2 mb-4">${subPhase.pinnedRule}</p>`
+                : ""
+            }
             ${renderReminders(subPhase, army, phase)}
   
             <!-- Rules -->
@@ -127,18 +132,7 @@ export function renderGameScreen(army) {
             </details>
   
             <!-- Pinned rule -->
-            ${
-              subPhase.pinnedRule
-                ? `<div class="bg-wh-surface rounded-lg border border-wh-border p-4 mb-4">
-              <ul class="space-y-2">
-                <li class="flex gap-2 text-sm">
-                  <span class="${PHASE_TEXT[phase.colour]} mt-0.5 shrink-0">&#9654;</span>
-                  <span>${subPhase.pinnedRule}</span>
-                </li>
-              </ul>
-            </div>`
-                : ""
-            }
+
   
             <!-- Contextual army info -->
             ${renderPhaseContext(army, phase, subPhase)}
@@ -219,8 +213,20 @@ function renderPhaseContext(army, phase, subPhase) {
   if (subPhase.id === "start-of-turn" && getScenarioOptions().specialFeatures)
     html += renderSpecialFeaturesTable();
 
-  if (subPhase.showCasters)
-    html += renderMagicPanel(army, subPhase.id, ["enchantment", "hex"]);
+  if (subPhase.showCasters) {
+    const magic = renderMagicPanel(army, subPhase.id, ["enchantment", "hex"]);
+    const wizards = army.units.filter((u) => u.isCaster);
+    // Wizards with no spells chosen: say so, rather than an empty step
+    html +=
+      magic ||
+      (subPhase.id === "conjuration" && wizards.length
+        ? panel(
+            "magic",
+            "Magic",
+            `<p class="text-sm text-wh-muted">No spells chosen for ${wizards.map((w) => w.name).join(", ")}. <a href="/spell-selection" data-nav class="text-wh-accent hover:underline">Choose spells</a></p>`,
+          )
+        : "");
+  }
   for (const renderer of PHASE_CASTER_RENDERERS[subPhase.id] || []) {
     html += renderer(army);
   }

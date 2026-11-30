@@ -56,22 +56,15 @@ describe("Game Over Screen", () => {
     expect(getApp().querySelector("table select")).toBeNull();
   });
 
-  it("shows Back button in header and footer", () => {
+  it("shows one Back button, in the footer", () => {
     renderGameOverScreen(army);
-    expect(getApp().querySelector("#back-btn")).toBeTruthy();
+    expect(getApp().querySelector("#back-btn")).toBeNull();
     expect(getApp().querySelector("#back-btn-footer")).toBeTruthy();
   });
 
   it("shows New Game button", () => {
     renderGameOverScreen(army);
     expect(getApp().querySelector("#new-game-btn")).toBeTruthy();
-  });
-
-  it("header Back navigates to game screen when not opponent turn", () => {
-    vi.spyOn(Nav, "navigate").mockImplementation(() => {});
-    renderGameOverScreen(army);
-    getApp().querySelector("#back-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/game/1/strategy/start-of-turn");
   });
 
   it("footer Back navigates to game screen when not opponent turn", () => {
@@ -85,7 +78,7 @@ describe("Game Over Screen", () => {
     saveIsOpponentTurn(true);
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderGameOverScreen(army);
-    getApp().querySelector("#back-btn").click();
+    getApp().querySelector("#back-btn-footer").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/opponent/1/strategy");
   });
 

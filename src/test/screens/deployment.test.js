@@ -38,7 +38,7 @@ describe("Deployment screen", () => {
 
   it("shows deployment sequence explainer", () => {
     renderDeploymentScreen(army);
-    expect(getApp().textContent).toContain("Deployment sequence");
+    expect(getApp().textContent).toContain("Deployment Sequence");
     expect(getApp().textContent).toContain("Roll off");
     expect(getApp().textContent).toContain("Alternate deploying");
   });

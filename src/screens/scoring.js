@@ -10,6 +10,7 @@ import {
   getScenarioOptions,
 } from "../state.js";
 import { renderScoreTable } from "./scoring-table.js";
+import { panel } from "../context/panel.js";
 
 /**
  * @param {import("../types").Army | null} [army]
@@ -65,8 +66,10 @@ export function renderScoringUI(army = null) {
   });
 
   return `
-    <div class="mt-8 border-t border-wh-border pt-6 pb-4">
-      <h3 class="text-lg font-bold text-wh-text mb-4">${scoreLabel}</h3>
+    ${panel(
+      "scoring",
+      scoreLabel,
+      `
 
       ${
         noObjectives
@@ -105,7 +108,8 @@ export function renderScoringUI(army = null) {
           End Game
         </button>
       </div>
-    </div>
+    `,
+    )}
   `;
 }
 

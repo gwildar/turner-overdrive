@@ -16,8 +16,7 @@ export function renderSpellSelection(army, casters) {
 
   return `
     <div class="bg-wh-surface rounded-lg border border-wh-border p-4">
-      <h3 class="text-lg font-bold text-wh-purple mb-3">Spell Selection</h3>
-      <p class="text-sm text-wh-muted mb-4">Select spells for each caster.</p>
+      <h3 class="text-sm font-bold text-wh-purple mb-3">Wizards</h3>
 
       ${casters
         .map((caster) => {

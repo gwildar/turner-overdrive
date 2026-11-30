@@ -1,4 +1,4 @@
-import { panel } from "./panel.js";
+import { panel, fold } from "./panel.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import {
@@ -148,7 +148,7 @@ function chargeChips(u, mods) {
  * @param {import("../types").Army} army
  * @returns {string}
  */
-export function renderChargeContext(army) {
+export function renderChargeContext(army, { folded = false } = {}) {
   const units = army.units;
   if (units.length === 0) return "";
 
@@ -204,7 +204,11 @@ export function renderChargeContext(army) {
 
   rows.sort((a, b) => b.maxCharge - a.maxCharge);
 
-  return panel(
+  return (
+    folded
+      ? (c, t, b) => fold(c, t, b, { summary: `${rows.length} units` })
+      : panel
+  )(
     "phase",
     "Max Declarable Charge",
     `

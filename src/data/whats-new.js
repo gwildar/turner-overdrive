@@ -5,16 +5,26 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Tap a rule to read it`,
-    text: `On Rally, Declare Charges, Remaining Moves, Shoot and Choose &amp; Fight, each unit's special rules and items are chips on the unit itself. Tap one to see what it does at this step. Rules you must not miss (Impetuous, Terror, Frenzy, Stupidity) also show their text. No more long Special Rules list at the bottom of these steps.`,
+    title: `Rules on the units, every step`,
+    text: `Every step of your turn and every phase of your opponent's now puts each unit's special rules and items on the unit as chips. Tap one to read it. The long Special Rules, Magic Items and Virtues lists are gone.`,
   },
   {
-    title: `A cleaner charge list`,
-    text: `Max Declarable Charge shows each unit's charge rules and items by name under it (Swiftstride, Virtue of the Impetuous Knight, Finest Warhorses), with the distance already counting them.`,
+    title: `A Magic panel on your opponent's turn`,
+    text: `Your Wizards, what you have against their spells (Dispel Scroll, Oaken Stave, Lodestones…) and each unit's Magic Resistance, with the Miscast table folded inside.`,
+  },
+  {
+    title: `Reserve Moves`,
+    text: `A Reserve Move panel lists the units that may make one and how far.`,
+  },
+  {
+    title: `New colours`,
+    text: `Panels take their phase's colour. Strategy is now teal and Magic is purple.`,
   },
 ];
 
 /** Fixes in this release */
 export const WHATS_NEW_FIXES = [
-  `Cumbersome no longer shows on your Declare Charges step (Stand &amp; Shoot is a reaction to their charge).`,
+  `Shooting cards show each rule once: the unit's rules below its weapons, and a weapon's own rules (Needs More Nails, Multiple Wounds) on that weapon. Armour Bane, Cannon Fire and Bombardment can now be opened.`,
+  `A war machine's cannon rules no longer show on its combat card.`,
+  `The fly charge distance is next to the ground one (Fly 19" / 15").`,
 ];

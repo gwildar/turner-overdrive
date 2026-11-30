@@ -20,6 +20,8 @@ import { joinedCharacters } from "../utils/characters.js";
 import { unitLabel } from "../utils/unit-name.js";
 import { getCasters } from "../army.js";
 import { roleIcons } from "../utils/roles.js";
+import { spellCastControl } from "./effects.js";
+import { spellDuration } from "../data/buffs.js";
 
 /**
  * A rule that grants a spell to choose or roll for (Jade Sentinel…), at
@@ -76,7 +78,16 @@ export function renderMagicPanel(army, stepId, types) {
             ({ unit, spells, extras }) => `
           <div class="p-2 rounded bg-wh-card space-y-0.5">
             <div class="font-semibold text-wh-text text-sm">${unit.name}</div>
-            ${renderSpellLines(spells, extras)}
+            ${renderSpellLines(spells, extras, {
+              // an enchantment that lasts: record it, on whom
+              control: (s) => {
+                const until =
+                  s.type === "enchantment"
+                    ? spellDuration(s.effect ?? "")
+                    : null;
+                return until ? spellCastControl(army, unit, s, until) : "";
+              },
+            })}
           </div>`,
           )
           .join("")}

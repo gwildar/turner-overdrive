@@ -1,0 +1,142 @@
+/**
+ * Command-step abilities whose effect lasts beyond the step: what each
+ * gives once its Leadership test is passed, who it affects and until when.
+ * The app records them on the Command step and reminds you on later steps.
+ *
+ * target: "self" - the character, its mount and the unit it has joined
+ *         "other" - one friendly unit the player picks
+ *         "area" - friendly units within a range (shown on the bearer)
+ * until:  "turn" - the end of this turn
+ *         "next-start" - your next Start of Turn
+ *
+ * @typedef {{ target: "self" | "other" | "area", until: "turn" | "next-start",
+ *   effect?: string, choices?: [string, string][] }} Buff
+ */
+
+/** @type {Record<string, Buff>} rule id → buff */
+export const COMMAND_BUFFS = {
+  "eternal taskmaster": {
+    target: "self",
+    until: "next-start",
+    effect: "+1 Attack (Extra Attacks) and Hatred (all enemies)",
+  },
+  "infernal taskmaster": {
+    target: "self",
+    until: "next-start",
+    effect: "+1 Attack (Extra Attacks) and Hatred (all enemies)",
+  },
+  "waaagh!": {
+    target: "self",
+    until: "next-start",
+    effect: "Re-roll To Hit rolls of 1; +1 combat result",
+  },
+  "prayer of the damned": {
+    target: "self",
+    until: "next-start",
+    effect:
+      "6+ Ward (5+ against wounds in combat from Fear- or Terror-causing enemies)",
+  },
+  "butcher's cauldron": {
+    target: "self",
+    until: "next-start",
+    effect: "Regeneration (5+)",
+  },
+  "spectral coach": {
+    target: "self",
+    until: "next-start",
+    effect: "Incorporeal: Ethereal and Fly (10); no Impact Hits",
+  },
+  "my will be done": {
+    target: "self",
+    until: "next-start",
+    choices: [
+      ["Forward to Glory!", "+D3 Movement"],
+      ["My Worthy Champions!", "+1 Weapon Skill"],
+      ["Strike like the Cobra!", "+D3 Initiative"],
+    ],
+  },
+  "honour thy king": {
+    target: "self",
+    until: "next-start",
+    choices: [
+      ["Finest Warriors", "Re-roll To Hit rolls of a natural 1"],
+      ["Swiftest Swords", "+D3 Initiative"],
+      ["Another bonus", "See the rule"],
+    ],
+  },
+  "prayers of sigmar": {
+    target: "self",
+    until: "next-start",
+    choices: [
+      ["Hammer of Sigmar", "+1 Strength and +1 Attack"],
+      ["Shield of Sigmar", "5+ Ward"],
+      [
+        "Sigmar's Condemnation",
+        "Causes Fear; wounds automatically on a 6 against Chaos and Undead",
+      ],
+    ],
+  },
+  "prayers of ulric": {
+    target: "self",
+    until: "next-start",
+    choices: [
+      ["Battle Howl", "Terror and +1 Strength"],
+      ["Winter's Fury", "Flaming Attacks; re-roll To Wound rolls of 1"],
+      ["Wolf's Speed", '+D3" Movement'],
+    ],
+  },
+  "discipline of the dragon": {
+    target: "area",
+    until: "next-start",
+    choices: [
+      ["Defiance of the Dragon", 'Stubborn, Cathayan units within 12"'],
+      [
+        "Strength of the Everlasting Empire",
+        "Can't be wounded on a 2, Cathayan units within 12\"",
+      ],
+      [
+        "Fury of the Falling Blade",
+        '+1 Movement; re-roll Charge, Flee and Pursuit, Cathayan units within 12"',
+      ],
+    ],
+  },
+  "primeval roar": {
+    target: "area",
+    until: "turn",
+    effect: 'Furious Charge for friendly Lizardmen units within 7"',
+  },
+  "goad beast": {
+    target: "other",
+    until: "turn",
+    effect: "+D3 Attacks (max 10)",
+  },
+  "immortal overseer": {
+    target: "other",
+    until: "next-start",
+    effect: "+D3 Initiative (max 10)",
+  },
+  "relentless march": {
+    target: "other",
+    until: "turn",
+    effect: "+D3 Movement (max 10)",
+  },
+  "stone shaper": {
+    target: "other",
+    until: "turn",
+    effect: "Regeneration save improves by 1",
+  },
+};
+
+/**
+ * How long a spell's effect lasts, from its text ("Until your next Start
+ * of Turn: …", "Remains in Play. …"), or null for one that doesn't last
+ * @param {string} effect
+ * @returns {"turn" | "next-start" | "dispelled" | null}
+ */
+export function spellDuration(effect) {
+  if (!effect) return null;
+  if (/^\s*remains in play/i.test(effect)) return "dispelled";
+  if (/until your next start of turn/i.test(effect)) return "next-start";
+  if (/until the end of (the|this) turn/i.test(effect)) return "turn";
+  return null;
+}

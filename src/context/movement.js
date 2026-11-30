@@ -9,6 +9,7 @@ import {
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import { getStepInfo, unitChips, ruleIcon } from "./chips.js";
 import { roleIcons } from "../utils/roles.js";
+import { unitEffectLines, movesUnit } from "./effects.js";
 
 /**
  * @param {import("../types").Army} army
@@ -101,6 +102,7 @@ export function renderMovementStatsContext(army) {
               </div>
             </div>
             ${getStepInfo() ? unitChips(getStepInfo(), u.id) : ""}
+            ${unitEffectLines(army, u.id, movesUnit)}
           </div>
         `,
           )

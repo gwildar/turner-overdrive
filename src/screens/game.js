@@ -65,6 +65,8 @@ import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
 import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
+import { renderCommandAbilities } from "../context/effects.js";
+import { COMMAND_BUFFS } from "../data/buffs.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -258,6 +260,8 @@ function renderPhaseContext(army, phase, subPhase) {
     html += renderPledgesContext(army);
     html += renderScoringUI(army);
   }
+  // abilities tested now whose effect lasts (Eternal Taskmaster…)
+  if (subPhase.id === "command") html += renderCommandAbilities(army);
   if (
     subPhase.id === "command" &&
     army.units.some((u) => hasRule(u, "rallying cry"))
@@ -311,6 +315,12 @@ function hasReserveMove(army) {
  */
 function hasCommandContent(army) {
   if (hasSpecialRulesForSubPhase(army, "command")) return true;
+  if (
+    army.units.some((u) =>
+      Object.keys(COMMAND_BUFFS).some((id) => hasRule(u, id)),
+    )
+  )
+    return true;
   return army.units.some((u) => hasRule(u, "rallying cry"));
 }
 

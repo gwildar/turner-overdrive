@@ -147,8 +147,14 @@ export function castingExtrasOf(model, stepId) {
  * @param {import("../types").CombatSpell[]} spells
  * @param {{ name: string, text: string }[]} [extras]
  * @returns {string}
+ * @param {{ control?: (spell: any) => string }} [opts] - control: a
+ *   control beside each spell (recording a lasting enchantment as cast)
  */
-export function renderSpellLines(spells, extras = []) {
+export function renderSpellLines(
+  spells,
+  extras = [],
+  { control = () => "" } = {},
+) {
   const spellLines = spells.map((s) => {
     const bound = s.bound
       ? `<span class="text-wh-muted text-[10px]">Bound${s.bound.powerLevel != null ? ` \u00B7 PL${s.bound.powerLevel}` : ""} \u00B7 ${s.bound.item}</span>`
@@ -162,7 +168,8 @@ export function renderSpellLines(spells, extras = []) {
             ${s.template ? blastTemplateButton({ size: s.template }) : ""}
             ${bound}
           </span>
-          <span class="flex gap-2 shrink-0">
+          <span class="flex gap-2 shrink-0 items-center">
+            ${control(s)}
             ${s.range ? `<span class="text-wh-muted font-mono">${s.range}</span>` : ""}
             <span class="text-wh-accent font-mono">${s.cv}</span>
           </span>

@@ -18,6 +18,8 @@ const KEYS = {
   // Losses per unit this game: models for a unit, Wounds for a single
   // model (character, monster…): { [unitId]: count }
   casualties: "tow-casualties",
+  // abilities and spells in effect (Eternal Taskmaster, Oaken Shield…)
+  effects: "tow-active-effects",
   // Per unit this game: { [unitId]: { fleeing, destroyed, standardLost } }
   unitStatus: "tow-unit-status",
   // Units Disrupted in the current combat phase: { phase, unitIds }
@@ -152,6 +154,7 @@ export function clearArmy() {
   localStorage.removeItem(KEYS.disrupted);
   localStorage.removeItem(KEYS.blunted);
   localStorage.removeItem(KEYS.blessing);
+  localStorage.removeItem(KEYS.effects);
 }
 
 // Core lore chosen per caster on the spell selection screen: { [unitId]: loreKey }.
@@ -439,6 +442,7 @@ export function resetGame() {
   localStorage.removeItem(KEYS.disrupted);
   localStorage.removeItem(KEYS.blunted);
   localStorage.removeItem(KEYS.blessing);
+  localStorage.removeItem(KEYS.effects);
 }
 
 // ─── Unit status: fleeing, destroyed, standard lost ─────────────────────────
@@ -661,4 +665,22 @@ export function saveSupplementVersion(composition, versionId) {
     [composition]: versionId,
   });
   localStorage.removeItem(KEYS.supplementsEnabled);
+}
+
+// ─── Abilities and spells in effect ─────────────────────────────────────────
+
+/**
+ * @typedef {{ id: string, source: "ability" | "spell", name: string,
+ *   effect: string, ownerId: string, unitId: string,
+ *   until: "turn" | "next-start" | "dispelled", round: number }} ActiveEffect
+ */
+
+/** @returns {ActiveEffect[]} */
+export function getActiveEffects() {
+  return load(KEYS.effects, []);
+}
+
+/** @param {ActiveEffect[]} effects */
+export function saveActiveEffects(effects) {
+  save(KEYS.effects, effects);
 }

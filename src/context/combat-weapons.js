@@ -27,6 +27,7 @@ import {
   buildDefensiveStatsEntries,
 } from "./combat-data.js";
 import { roleTags, roleIcons } from "../utils/roles.js";
+import { effectLines, effectsOn, unitEffectLines } from "./effects.js";
 
 /**
  * @param {string} ap
@@ -784,6 +785,7 @@ function renderJoinedCharacter(ch, apMod, hostId) {
       </div>
       ${statRow(ch.t, woundsLabel(ch.w, ch.casualties), ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
       ${aidLines(ch.id)}
+      ${effectLines(effectsOn([ch.id]))}
       ${renderBlessing(ch.blessing, ch.id)}
       ${ch.casualties && ch.id ? renderCasualtyControls(ch.id, ch.casualties, { character: true }) : ""}
       ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
@@ -816,6 +818,7 @@ function renderCombatCard(r) {
   const defences = `
     ${statRow(r.t, woundsLabel(r.w, r.casualties), r.ld, r.as, r.mr, r.ward, r.regen, r)}
     ${aidLines(r.unitId)}
+    ${effectLines(effectsOn([r.unitId]))}
     ${renderBlessing(r.blessing, r.unitId)}
     ${r.casualties && r.unitId ? renderCasualtyControls(r.unitId, r.casualties, { context: "combat" }) : ""}
     ${renderRanksRow(r)}
@@ -1237,6 +1240,7 @@ export function renderDefensiveStatsContext(
               ${r.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}
               <span class="ml-auto flex items-center gap-2">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}${aidIcons(/** @type {any} */ (r))}</span>
             </div>
+            ${r.id ? unitEffectLines(army, r.id) : ""}
             ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
             ${r.casualties && r.id ? renderCasualtyControls(r.id, r.casualties, { context: "shooting" }) : ""}
             </div>

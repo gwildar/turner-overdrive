@@ -26,6 +26,7 @@ import {
   widestAtBestBonus,
 } from "../utils/ranks.js";
 import { bindLossFolds } from "./losses.js";
+import { bindEffectControls } from "./effects.js";
 
 /**
  * @param {import("../types").Unit} unit
@@ -97,6 +98,8 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
  */
 export function bindFormationControls(army, rerender) {
   bindLossFolds();
+  // abilities and spells in effect: record, choose, target, end
+  bindEffectControls(() => rerender(army));
   /** @type {NodeListOf<HTMLButtonElement>} */ (
     document.querySelectorAll("[data-casualty-unit]")
   ).forEach((btn) => {

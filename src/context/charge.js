@@ -17,6 +17,7 @@ import {
   chipsHtml,
 } from "./chips.js";
 import { roleIcons } from "../utils/roles.js";
+import { unitEffectLines, movesUnit } from "./effects.js";
 
 // Build lookup: normalised rule name → chargeMod object
 const CHARGE_MOD_RULES = new Map();
@@ -243,6 +244,7 @@ export function renderChargeContext(army, { folded = false } = {}) {
                 </div>
               </div>
               ${getStepInfo() ? chargeChips(u, chargeMods) : ""}
+              ${unitEffectLines(army, u.id, movesUnit)}
               ${
                 assignedChars.length > 0
                   ? `<div class="text-wh-muted text-[10px] mt-0.5">${assignedChars.map((c) => `${c.name}${roleIcons(c)}`).join(", ")}</div>`

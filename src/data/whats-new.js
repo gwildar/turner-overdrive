@@ -5,26 +5,32 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Rules on the units, every step`,
-    text: `Every step of your turn and every phase of your opponent's now puts each unit's special rules and items on the unit as chips. Tap one to read it. The long Special Rules, Magic Items and Virtues lists are gone.`,
+    title: `Abilities and spells that last`,
+    text: `Record a passed Command ability (Eternal Taskmaster, My Will Be Done, Prayers…), a Start of Turn test or roll (Stupidity, Drunken…), or a lasting enchantment you cast (Oaken Shield…). It shows on the unit until it ends: the end of your turn, your next Start of Turn, or when you end it.`,
   },
   {
-    title: `A Magic panel on your opponent's turn`,
-    text: `Your Wizards, what you have against their spells (Dispel Scroll, Oaken Stave, Lodestones…) and each unit's Magic Resistance, with the Miscast table folded inside.`,
+    title: `Leadership help on every list`,
+    text: `👑 the General's Ld, 🚩 Hold Your Ground (or the Wight Banner), a helm with a Knight's Ld for peasants, and 🧌 a Troll Hag's Ld: beside each unit's Ld on combat cards, Rally Leadership and Your Units. Levies and Mercenaries get none.`,
   },
   {
-    title: `Reserve Moves`,
-    text: `A Reserve Move panel lists the units that may make one and how far.`,
+    title: `Your units on your opponent's Strategy`,
+    text: `Toughness, Wounds, saves, Magic Resistance and Ld for their hexes and vortices, with losses recorded right there. The Magic panel now comes first.`,
   },
   {
-    title: `New colours`,
-    text: `Panels take their phase's colour. Strategy is now teal and Magic is purple.`,
+    title: `Who's who`,
+    text: `👑 General, 🚩 BSB and ✨ Wizard marked the same way everywhere, with a coloured edge on their combat cards.`,
+  },
+  {
+    title: `More rules on the combat cards`,
+    text: `Ethereal, Flammable, Indomitable, Terror, Giant Attacks, Dark Runes and more; weapon rules as chips; the musician's 🎺 opens its rule.`,
   },
 ];
 
 /** Fixes in this release */
 export const WHATS_NEW_FIXES = [
-  `Shooting cards show each rule once: the unit's rules below its weapons, and a weapon's own rules (Needs More Nails, Multiple Wounds) on that weapon. Armour Bane, Cannon Fire and Bombardment can now be opened.`,
-  `A war machine's cannon rules no longer show on its combat card.`,
-  `The fly charge distance is next to the ground one (Fly 19" / 15").`,
+  `Battle Builder lists keep a musician the catalog lists with a shield.`,
+  `A Peasantry unit's standard isn't a trophy (no +50 VP).`,
+  `The rule sheet lists every unit with the rule.`,
+  `Rules named with an apostrophe (The Exile's Vow) are found.`,
+  `A destroyed unit's characters go on alone, and rejoin if the losses are undone.`,
 ];

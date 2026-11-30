@@ -229,7 +229,7 @@ it("a destroyed unit's characters go on alone, and rejoin if the losses are undo
   expect(joinedCharacters(army).isJoined(ch.id)).toBe(true);
 });
 
-it("a unit with both the General and the BSB: both edges, tags and lines", () => {
+it("a unit with both the General and the BSB: their edges, tags and lines", () => {
   localStorage.clear();
   const army = loadArmy("bretonnian-exiles");
   const host = army.units.find((u) => /knights? of the realm/i.test(u.name));
@@ -244,8 +244,15 @@ it("a unit with both the General and the BSB: both edges, tags and lines", () =>
       el.textContent.includes("GENERAL") && el.textContent.includes("BSB"),
   );
   expect(card).toBeTruthy();
-  expect(card.className).toContain("border-l-wh-accent");
-  expect(card.className).toContain("border-r-wh-red");
+  // the edges are on each character's section, not the unit's card
+  expect(card.className).not.toContain("border-l-wh");
+  const sections = [...card.querySelectorAll(".joined-section")];
+  expect(
+    sections.find((el) => el.textContent.includes("GENERAL")).className,
+  ).toContain("border-l-wh-accent");
+  expect(
+    sections.find((el) => el.textContent.includes("BSB")).className,
+  ).toContain("border-l-wh-red");
   const text = card.textContent.replace(/\s+/g, " ");
   expect(text).toContain("Inspiring Presence:");
   expect(text).toContain("Hold Your Ground:");

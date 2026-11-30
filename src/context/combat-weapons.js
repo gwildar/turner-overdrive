@@ -740,7 +740,7 @@ function woundsLabel(w, c) {
  */
 function renderJoinedCharacter(ch, apMod, hostId) {
   return `
-    <div class="joined-section mt-2 border-t-2 border-wh-text/40 pt-1.5">
+    <div class="joined-section mt-2 border-t-2 border-wh-text/40 pt-1.5 ${roleEdge(ch.id)}">
       <div class="flex justify-between items-center">
         <div class="text-[9px] uppercase tracking-wide text-wh-muted">${ch.name}${roleTags(ch.id)}</div>
         <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
@@ -814,7 +814,7 @@ function renderCombatCard(r) {
            ${renderFooter(r)}
          </div>`;
   return `
-    <div class="p-2 rounded bg-wh-card ${joined.length === 0 ? fade : ""} ${roleEdge([r.unitId, ...joined.map((ch) => ch.id)])}">
+    <div class="p-2 rounded bg-wh-card ${joined.length === 0 ? fade : ""} ${roleEdge(r.unitId)}">
       <div class="flex justify-between items-start ${joined.length ? fade : ""}">
         <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}${roleTags(r.unitId)}</div>
         <div class="text-right shrink-0 ml-2">
@@ -836,7 +836,8 @@ function renderCombatCard(r) {
 let aids = { general: null, bsb: null };
 
 /** The General's and BSB's ids (alive or not), for their tags and edges */
-let roles = { general: "", bsb: "" };
+/** @type {{ general: string, bsb: string, wizards: Set<string> }} */
+let roles = { general: "", bsb: "", wizards: new Set() };
 
 /**
  * GENERAL / BSB tags for a name
@@ -849,6 +850,9 @@ function roleTags(id) {
       : "",
     id && id === roles.bsb
       ? '<span class="ml-1 text-[10px] font-bold text-wh-red whitespace-nowrap">\u{1F6A9} BSB</span>'
+      : "",
+    id && roles.wizards.has(id)
+      ? '<span class="ml-1 text-[10px] font-bold text-wh-magic whitespace-nowrap">\u2728 WIZARD</span>'
       : "",
   ].join("");
 }
@@ -885,17 +889,16 @@ function aidLines(id) {
 }
 
 /**
- * A gold left edge for the General's card, red for the BSB's (both: gold
- * left, red right)
- * @param {string[]} ids - the unit and its joined characters
+ * A coloured left edge for a character (or a unit) with a role: gold for
+ * the General, red for the BSB, purple for a Wizard (in that order)
+ * @param {string} id
  */
-function roleEdge(ids) {
-  const g = ids.includes(roles.general);
-  const b = ids.includes(roles.bsb);
-  return [
-    g ? "border-l-4 border-l-wh-accent" : b ? "border-l-4 border-l-wh-red" : "",
-    g && b ? "border-r-4 border-r-wh-red" : "",
-  ].join(" ");
+function roleEdge(id) {
+  if (!id) return "";
+  if (id === roles.general) return "border-l-4 border-l-wh-accent pl-2";
+  if (id === roles.bsb) return "border-l-4 border-l-wh-red pl-2";
+  if (roles.wizards.has(id)) return "border-l-4 border-l-wh-magic pl-2";
+  return "";
 }
 
 /** @param {import("../types").Army} army */
@@ -990,6 +993,7 @@ export function renderCombatWeaponsContext(army) {
   roles = {
     general: army.units.find((u) => u.isGeneral)?.id ?? "",
     bsb: army.units.find((u) => u.isBSB)?.id ?? "",
+    wizards: new Set(army.units.filter((u) => u.isCaster).map((u) => u.id)),
   };
   const rows = buildCombatEntries(army);
   if (rows.length === 0) return "";

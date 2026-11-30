@@ -31,6 +31,14 @@ describe("Battle Builder (.bb.json) import", () => {
     expect(isBattleBuilderList(load("de-renegade-draft.owb.json"))).toBe(false);
   });
 
+  it("keeps a full command group, even a musician listed with a shield", () => {
+    const army = parseArmyList(battleBuilderToOwb(BRET, catalog));
+    const yeomen = army.units.find((u) => u.name === "les Cavaliers Pleutres");
+    expect(yeomen.hasChampion).toBe(true);
+    expect(yeomen.hasStandard).toBe(true);
+    expect(yeomen.hasMusician).toBe(true);
+  });
+
   it("asks for conversion before parsing", () => {
     expect(() => parseArmyList(DE)).toThrow(/converted/);
   });

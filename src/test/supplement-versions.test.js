@@ -174,15 +174,6 @@ describe("army card — Renegade rules version picker", () => {
     expect(picker()).toBeNull();
   });
 
-  it("is no longer in Settings", () => {
-    renderSetupScreen();
-    expect(
-      document.querySelector(
-        "#settings-modal select[data-supplement-composition]",
-      ),
-    ).toBeNull();
-  });
-
   it("saves the chosen version and applies it to the army straight away", () => {
     importArmy(deRenegadeJson);
     renderSetupScreen();

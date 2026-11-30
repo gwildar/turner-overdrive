@@ -8,7 +8,6 @@ import {
   getStartTime,
   resetStartTime,
   recordCurrentPhaseTime,
-  getDisplayMode,
   getScenarioOptions,
 } from "../state.js";
 import { PHASE_TEXT, hasRule } from "../helpers.js";
@@ -205,7 +204,6 @@ const PHASE_RENDERERS = {
  * @returns {string}
  */
 function renderPhaseContext(army, phase, subPhase) {
-  const lightweight = getDisplayMode() === "lightweight";
   let html = "";
   // rules and items as chips on their units (the modal shows each)
   const info = CHIP_STEPS.includes(subPhase.id)
@@ -236,20 +234,10 @@ function renderPhaseContext(army, phase, subPhase) {
     html += renderer(army);
   }
 
-  if (!lightweight && subPhase.showShooting)
-    html += renderShootingContext(army);
+  if (subPhase.showShooting) html += renderShootingContext(army);
 
-  const blockedInLightweight = new Set([
-    "declare-charges",
-    "remaining-moves",
-    "choose-fight",
-    "rally",
-  ]);
-
-  if (!lightweight || !blockedInLightweight.has(subPhase.id)) {
-    for (const renderer of PHASE_RENDERERS[subPhase.id] || []) {
-      html += renderer(army);
-    }
+  for (const renderer of PHASE_RENDERERS[subPhase.id] || []) {
+    html += renderer(army);
   }
   if (!info && subPhase.id !== "reserve-moves" && subPhase.id !== "scoring") {
     html += renderMagicItemsContext(army, phase.id, subPhase.id);

@@ -9,7 +9,6 @@ import {
   getStartTime,
   resetStartTime,
   recordCurrentPhaseTime,
-  getDisplayMode,
   getScenarioOptions,
 } from "../state.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
@@ -102,7 +101,6 @@ export function renderOpponentTurnScreen(army) {
  * @returns {string}
  */
 function renderOpponentPhaseContext(army, phase) {
-  const lightweight = getDisplayMode() === "lightweight";
   let html = "";
   // your rules and items as chips on your units (the modal shows each)
   const info = opponentPhaseInfo(army, phase);
@@ -123,7 +121,7 @@ function renderOpponentPhaseContext(army, phase) {
   // after the scenario's tables, above your units
   html += magic;
 
-  if (!lightweight && phase.id === "movement") {
+  if (phase.id === "movement") {
     // folded away: its units get their chips below, not hidden in here
     setStepInfo(null);
     html += renderChargeContext(army, { folded: true });
@@ -140,8 +138,7 @@ function renderOpponentPhaseContext(army, phase) {
         "Their hexes and vortices: your units' Ld, MR and saves. Record losses here.",
     });
   if (phase.id === "shooting") html += renderDefensiveStatsContext(army);
-  if (!lightweight && phase.id === "combat")
-    html += renderCombatWeaponsContext(army);
+  if (phase.id === "combat") html += renderCombatWeaponsContext(army);
   if (phase.id === "scoring")
     html +=
       renderArmyStatus(army) + renderLossesPanel(army) + renderScoringUI(army);

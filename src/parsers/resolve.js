@@ -1,7 +1,10 @@
 import { COMBAT_WEAPONS, RANGED_WEAPONS } from "../data/weapons.js";
 import { CORE_MAGIC_ITEMS } from "../data/magic-items.js";
 import { CORE_RULES } from "../data/special-rules.js";
-import { findSupplementVersion } from "../data/supplements/index.js";
+import {
+  findSupplementVersion,
+  SUPPLEMENT_VERSIONS,
+} from "../data/supplements/index.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
 import { UNIT_STATS } from "../data/units.js";
 
@@ -57,6 +60,9 @@ function addItems(map, items) {
  * @property {Record<string, any>} items - item key → magic item
  * @property {Record<string, any>} combatWeapons
  * @property {Record<string, any>} rangedWeapons
+ * @property {Record<string, import("../types").UnitEntry>} [fallbackUnits] -
+ *   every version's units of the composition (newest winning), for a unit
+ *   the chosen version has no profile for
  * @property {Record<string, import("../types").UnitEntry>} units -
  *   supplement unit entries, checked before UNIT_STATS
  * @property {Record<string, string>} loreRemaps
@@ -111,6 +117,14 @@ export function getRuleset(composition = "", versionId = null) {
       ...lowestFirst.map((l) => l.ranged_weapons || {}),
     ),
     units: Object.assign({}, ...lowestFirst.map((l) => l.units || {})),
+    // every version's units, the newest winning: a profile for a unit the
+    // chosen version doesn't have (v1.5 has no Skaven Dregs, the drafts do)
+    fallbackUnits: Object.assign(
+      {},
+      ...(SUPPLEMENT_VERSIONS[comp] ?? []).flatMap((v) =>
+        [...v.layers].reverse().map((l) => l.units || {}),
+      ),
+    ),
     loreRemaps: version?.loreRemaps ?? compConfig.loreRemaps ?? {},
   };
   rulesets.set(cacheKey, ruleset);
@@ -300,6 +314,14 @@ export function resolveStats(id, name, ruleset = CORE_RULESET) {
   for (const k of plain) {
     const found = resolveStats(k, undefined, ruleset);
     if (found.length) return found;
+  }
+  // a unit the chosen version has no profile for: another version's
+  for (const key of keys) {
+    const entry =
+      key &&
+      (ruleset.fallbackUnits?.[key] ??
+        ruleset.fallbackUnits?.[key + "-renegade"]);
+    if (entry) return resolveUnitEntry(entry);
   }
   return [];
 }

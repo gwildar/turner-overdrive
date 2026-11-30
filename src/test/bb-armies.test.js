@@ -199,3 +199,11 @@ it("a unit named after its rider keeps its own name: Bloodcrushers of Khorne", (
   expect(names).toContain("Bloodcrushers of Khorne");
   expect(names).not.toContain("Bloodletter");
 });
+
+it("a Renegade unit has a profile under the default v1.5 too (the Despot)", () => {
+  localStorage.clear();
+  const despot = loadBB("chaos-dwarfs-garrison").units.find((u) =>
+    /despot/i.test(u.name),
+  );
+  expect(despot.stats.length).toBeGreaterThan(0);
+});

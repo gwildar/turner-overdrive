@@ -872,9 +872,37 @@ function renderCombatCard(r) {
  * Gone while the General or BSB is dead or fleeing.
  * @type {{ general: { ld: number | null, name: string, range: number, chip: import("./chips.js").Chip, id: string } | null,
  *   bsb: { name: string, range: number, chip: import("./chips.js").Chip, id: string } | null,
- *   levies: Set<string> }}
+ *   levies: Set<string>,
+ *   vow: { ids: Set<string>, ld: number | null, peasants: Set<string> } }}
  */
-let aids = { general: null, bsb: null, levies: new Set() };
+let aids = {
+  general: null,
+  bsb: null,
+  levies: new Set(),
+  vow: { ids: new Set(), ld: null, peasants: new Set() },
+};
+
+/** The vows whose bearer's Ld peasants may use (Peasantry) */
+const VOWS = ["the knights vow", "the questing vow", "the grail vow"];
+
+/** A knight's great helm, for the vows (no emoji fits) */
+const HELM = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" class="inline-block align-[-2px]"><path fill="currentColor" d="M3 6.5C3 3.5 5.2 1.5 8 1.5s5 2 5 5V14a.5.5 0 0 1-.5.5h-9A.5.5 0 0 1 3 14V6.5Zm1.5 1.5v1.2h7V8h-7Zm3 2.4V13h1v-2.6h-1Z"/></svg>`;
+
+/**
+ * The helm after a vow-bearer's name: opens their vow
+ * @param {import("../types").Unit} unit
+ */
+function vowIcon(unit) {
+  const vow = VOWS.find((v) => hasRule(unit, v));
+  if (!vow) return "";
+  const name =
+    vow === "the knights vow"
+      ? "The Knight's Vow"
+      : vow === "the questing vow"
+        ? "The Questing Vow"
+        : "The Grail Vow";
+  return `<span class="ml-1 text-wh-accent">${ruleIcon(name, HELM, `${name}: peasants within 6" may use this model's Ld`, plainLabel(unit))}</span>`;
+}
 
 /** The General's and BSB's ids (alive or not), for their tags and edges */
 /** @type {{ general: string, bsb: string, wizards: Set<string> }} */
@@ -939,7 +967,7 @@ function roleEdge(id) {
 
 /** @param {import("../types").Army} army */
 function computeAids(army) {
-  const { general, generalLd, generalRange, bsb, bsbRange } =
+  const { general, generalLd, generalRange, bsb, bsbRange, rows } =
     buildCombatLeadershipData(army);
   const down = new Set(
     armyLosses(army)
@@ -947,7 +975,22 @@ function computeAids(army) {
       .map(({ unit }) => unit.id),
   );
   const ld = parseInt(generalLd ?? "") || null;
+  // Peasantry: the best Ld of a model with a Knight's, Questing or Grail
+  // Vow that isn't fleeing (within 6" of the peasants)
+  const vowed = army.units.filter((u) => VOWS.some((v) => hasRule(u, v)));
+  const ldOf = new Map(rows.map((r) => [r.id, parseInt(r.ld) || 0]));
+  const vowLd = Math.max(
+    0,
+    ...vowed.filter((u) => !down.has(u.id)).map((u) => ldOf.get(u.id) ?? 0),
+  );
   return {
+    vow: {
+      ids: new Set(vowed.map((u) => u.id)),
+      ld: vowLd || null,
+      peasants: new Set(
+        army.units.filter((u) => hasRule(u, "peasantry")).map((u) => u.id),
+      ),
+    },
     // Levies can use neither the General's Ld nor the Battle Standard
     levies: new Set(
       army.units.filter((u) => hasRule(u, "levies")).map((u) => u.id),
@@ -998,7 +1041,8 @@ function computeAids(army) {
 function aidIcons(card) {
   // a card (unitId) or a Rally row (id)
   const id = card.unitId ?? /** @type {any} */ (card).id;
-  if (aids.levies?.has(id)) return "";
+  // Levies: neither the General's Ld nor the Battle Standard (a vow's, yes)
+  const levies = aids.levies?.has(id);
   const own = Math.max(
     parseInt(String(card.ld ?? "")) || 0,
     parseInt(String(card.ldWithRanks ?? "")) || 0,
@@ -1007,16 +1051,20 @@ function aidIcons(card) {
     registerChip(chip);
     return `<button type="button" data-info="${chip.key}" title="${title}" aria-label="${title}" class="font-mono text-xs text-wh-text hover:brightness-125">${label}</button>`;
   };
-  const { general, bsb } = aids;
+  const { general, bsb, vow } = aids;
   return [
-    general?.ld && general.ld > own
+    // Peasantry: a vow-bearer's Ld within 6", when it's better
+    vow.peasants.has(id) && vow.ld && vow.ld > own
+      ? `<span class="font-mono text-xs text-wh-accent">${ruleIcon("Peasantry", `${HELM}${vow.ld}`, `Peasantry: Ld ${vow.ld} within 6" of a Knight with a vow`)}</span>`
+      : "",
+    !levies && general?.ld && general.ld > own
       ? icon(
           general.chip,
           `\u{1F451}${general.ld}`,
           `Inspiring Presence: Ld ${general.ld} within ${general.range}" of ${general.name}`,
         )
       : "",
-    bsb
+    !levies && bsb
       ? icon(
           bsb.chip,
           "\u{1F6A9}",
@@ -1077,7 +1125,7 @@ export function renderCombatLeadershipContext(
             (r) => `
           <div class="p-2 rounded bg-wh-card">
             <div class="flex justify-between items-center gap-2">
-              <span class="text-wh-text text-sm">${unitLabel(r)}${roleIcons(unitById.get(r.id) ?? {})}</span>
+              <span class="text-wh-text text-sm">${unitLabel(r)}${roleIcons(unitById.get(r.id) ?? {})}${unitById.get(r.id) ? vowIcon(/** @type {any} */ (unitById.get(r.id))) : ""}</span>
               <span class="flex items-center gap-2 shrink-0">${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}${aidIcons(/** @type {any} */ (r))}</span>
             </div>
             ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}

@@ -613,8 +613,9 @@ const RULES = [
   {
     id: "levies",
     displayName: "Levies",
-    passive: true,
-    phases: [],
+    // rallying (no Hold Your Ground) and Break tests (no General, no BSB;
+    // other units ignore their rout for Panic)
+    phases: [{ subPhaseId: "rally", yourTurnOnly: true }, "choose-fight"],
     description:
       "Cannot benefit from Inspiring Presence or Hold your Ground. Other units ignore this unit's rout for Panic.",
   },

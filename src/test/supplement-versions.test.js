@@ -404,3 +404,18 @@ describe("a draft version takes rules away as well as adding them", () => {
     expect(rules).toContain("Impetuous");
   });
 });
+
+describe("Doomfire Warlocks' Dark Runes by version", () => {
+  afterEach(() => localStorage.clear());
+  const warlocks = () =>
+    parseArmyList(deRenegadeListJson).units.find((u) =>
+      /doomfire/i.test(u.name),
+    );
+  it("v1.5: 5+ Ward against non-magical attacks", () => {
+    expect(warlocks().ward).toBe("5+ (vs non-magical)");
+  });
+  it("v1.5.2.2: 4+ Ward against any wounds", () => {
+    saveSupplementVersion("de-renegade", "v1.5.2.2");
+    expect(warlocks().ward).toBe("4+");
+  });
+});

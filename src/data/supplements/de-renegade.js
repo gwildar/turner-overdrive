@@ -724,6 +724,15 @@ const SUPPLEMENT = {
       yourTurnOnly: true,
     },
     {
+      // v1.5.2.2: a 4+ Ward against any wounds (core: 5+ vs non-magical)
+      id: "dark runes",
+      displayName: "Dark Runes",
+      passive: true,
+      description: "4+ Ward save against any wounds suffered.",
+      phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
+      ward: "4+",
+    },
+    {
       // Draft: PL2 requires US5+ with Master (not US10+ as in core)
       id: "cursed coven",
       displayName: "Cursed Coven",

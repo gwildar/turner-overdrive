@@ -1021,6 +1021,31 @@ const RULES = [
     description:
       "If a war machine Breaks and flees from combat, its crew abandon it: the model is destroyed and removed from play. A war machine that loses a round of combat may still Fall Back in Good Order or Give Ground as normal.",
   },
+  // ─── A musician's rules (the 🎺 on a unit opens the one for the step) ───
+  {
+    id: "steadying rhythm",
+    displayName: "Steadying Rhythm",
+    passive: true,
+    phases: [],
+    description:
+      "If a fleeing unit contains a musician, it may apply a +1 modifier to its Leadership whenever it attempts to rally, up to a maximum of Leadership 10.",
+  },
+  {
+    id: "quick time",
+    displayName: "Quick Time",
+    passive: true,
+    phases: [],
+    description:
+      'Should a unit that contains a musician wish to march whilst within 8" of an enemy unit, it may apply a +1 modifier to its Leadership, up to a maximum of Leadership 10, when making its Leadership test.',
+  },
+  {
+    id: "onwards to victory",
+    displayName: "Onwards to Victory!",
+    passive: true,
+    phases: [],
+    description:
+      "If the combat result is a draw, the side with a musician in the front rank of one or more of its units claims +1 combat result point. If both sides have one, they cancel out and neither claims it.",
+  },
 ];
 
 export default RULES;

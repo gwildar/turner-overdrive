@@ -319,3 +319,20 @@ it("Rally Leadership: the General's and BSB's aids by each Ld, not a text box", 
   // the General is marked in the list
   expect(getApp().querySelector('[title="General"]')).toBeTruthy();
 });
+
+it("the musician's 🎺 opens Quick Time on Remaining Moves", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnian-exiles");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "remaining-moves"));
+  renderGameScreen(army);
+  expect(getApp().textContent).toContain("Quick Time");
+  const horn = getApp().querySelector('[data-info="rule:quick time:plain"]');
+  expect(horn).toBeTruthy();
+  horn.click();
+  const sheet = document.getElementById("info-sheet").textContent;
+  expect(sheet).toContain("within 8");
+  expect(sheet).toContain("Yeomen Guard x33");
+  document.getElementById("info-sheet").remove();
+});

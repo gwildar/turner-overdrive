@@ -87,7 +87,7 @@ export const PHASES = [
           "Units can march (double move) but cannot shoot this turn if they do.",
         ],
         pinnedRule:
-          "Enemy Sighted: if a unit attempts to march within 8\u201d of an enemy (not fleeing), it must pass a Leadership test or fail to march (but may move normally). Still counts as having marched.",
+          "Enemy Sighted: if a unit attempts to march within 8\u201d of an enemy (not fleeing), it must pass a Leadership test or fail to march (but may move normally). Still counts as having marched. A unit with a musician (\u{1F3BA}) adds +1 to its Leadership for this test, up to 10 (Quick Time).",
       },
     ],
   },

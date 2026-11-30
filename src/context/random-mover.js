@@ -2,6 +2,7 @@ import { panel } from "./panel.js";
 import { getStepInfo, unitChips } from "./chips.js";
 import { unitLabel } from "../utils/unit-name.js";
 import { randomMovement } from "../helpers.js";
+import { roleIcons } from "../utils/roles.js";
 
 /**
  * @param {import("../types").Army} army
@@ -33,7 +34,7 @@ export function renderRandomMoverContext(army) {
           <div class="text-sm py-1 px-2 rounded bg-wh-card">
             <div class="flex justify-between items-center gap-2">
               <div class="flex items-center gap-1">
-                <span class="text-wh-text">${unitLabel({ ...u, mount: u.mount?.mDice ? u.mount.name : null })}</span>
+                <span class="text-wh-text">${unitLabel({ ...u, mount: u.mount?.mDice ? u.mount.name : null })}${roleIcons(u)}</span>
               </div>
               <span class="flex items-center gap-1 shrink-0" title="Roll for the maximum distance moved">${dice}</span>
             </div>

@@ -13,6 +13,7 @@ import { displayUnitName } from "../utils/unit-name.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getCasters } from "../army.js";
 import { getApp, renderScreen } from "./_app.js";
+import { roleTags } from "../utils/roles.js";
 
 /**
  * @param {import("../types").Unit} unit
@@ -29,14 +30,7 @@ function renderMagicItemNames(unit) {
  * @returns {string}
  */
 function renderCharTags(char) {
-  return [
-    char.isGeneral
-      ? '<span class="text-wh-phase-combat text-[10px] font-bold ml-1">GENERAL</span>'
-      : "",
-    char.isBSB
-      ? '<span class="text-wh-accent text-[10px] font-bold ml-1">BSB</span>'
-      : "",
-  ].join("");
+  return roleTags(char);
 }
 
 /**

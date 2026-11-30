@@ -16,6 +16,7 @@ import {
   plainChip,
   chipsHtml,
 } from "./chips.js";
+import { roleIcons } from "../utils/roles.js";
 
 // Build lookup: normalised rule name → chargeMod object
 const CHARGE_MOD_RULES = new Map();
@@ -221,7 +222,7 @@ export function renderChargeContext(army) {
             <div class="text-sm py-1 px-2 rounded bg-wh-card">
               <div class="flex justify-between items-center gap-2">
                 <div class="flex flex-wrap items-center gap-1">
-                  <span class="text-wh-text">${unitLabel(u)}</span>
+                  <span class="text-wh-text">${unitLabel(u)}${roleIcons(u)}</span>
                   ${getStepInfo() ? "" : chargeTags(chargeMods)}
                 </div>
                 <div class="text-right shrink-0">
@@ -240,7 +241,7 @@ export function renderChargeContext(army) {
               ${getStepInfo() ? chargeChips(u, chargeMods) : ""}
               ${
                 assignedChars.length > 0
-                  ? `<div class="text-wh-muted text-[10px] mt-0.5">${assignedChars.map((c) => c.name).join(", ")}</div>`
+                  ? `<div class="text-wh-muted text-[10px] mt-0.5">${assignedChars.map((c) => `${c.name}${roleIcons(c)}`).join(", ")}</div>`
                   : ""
               }
             </div>

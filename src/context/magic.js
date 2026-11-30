@@ -19,6 +19,7 @@ import { chipsHtml, markShown } from "./chips.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { unitLabel } from "../utils/unit-name.js";
 import { getCasters } from "../army.js";
+import { roleIcons } from "../utils/roles.js";
 
 /**
  * A rule that grants a spell to choose or roll for (Jade Sentinel…), at
@@ -140,9 +141,8 @@ export function renderOpponentMagicPanel(army, info) {
             ({ unit, chips }) => `
           <div class="p-2 rounded bg-wh-card text-sm">
             <div class="flex justify-between items-center gap-2">
-              <span class="text-wh-text font-semibold">${unitLabel(unit)}</span>
+              <span class="text-wh-text font-semibold">${unitLabel(unit)}${roleIcons(unit)}</span>
               <span class="flex items-center gap-2 shrink-0">
-                ${unit.isCaster ? '<span class="text-[11px] text-wh-magic">Wizard</span>' : ""}
                 ${unit.magicResistance ? `<span class="text-purple-400 font-mono text-xs" title="Magic Resistance">\u2728MR:${unit.magicResistance}</span>` : ""}
               </span>
             </div>

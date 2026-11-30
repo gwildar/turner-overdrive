@@ -89,8 +89,8 @@ describe("Max Declarable Charge flags", () => {
     const { renderChargeContext } = await import("../context/charge.js");
     const html = text(renderChargeContext(loadArmy("bretonnia")));
     // the Duke rides a Hippogryph (Terror); the Paladin has the Impetuous Knight virtue
-    expect(html).toMatch(/Duke Swift \+3" Terror/);
-    expect(html).toMatch(/Paladin Swift \+3" Virtue \+3" Impetuous/);
+    expect(html).toMatch(/Duke (?:\S+ )?Swift \+3" Terror/);
+    expect(html).toMatch(/Paladin (?:\S+ )?Swift \+3" Virtue \+3" Impetuous/);
   });
 });
 

@@ -8,6 +8,7 @@ import {
 } from "../helpers.js";
 import { unitLabel } from "../utils/unit-name.js";
 import { getStepInfo, unitChips } from "./chips.js";
+import { roleIcons } from "../utils/roles.js";
 
 /**
  * @param {import("../types").Army} army
@@ -20,7 +21,7 @@ export function renderMovementStatsContext(army) {
   const rows = army.units
     .filter((u) => !(isCharacter(u) && isJoined(u.id)) && !randomMovement(u))
     .map((u) => {
-      const chars = joinedTo(u.id).map((c) => c.name);
+      const chars = joinedTo(u.id).map((c) => `${c.name}${roleIcons(c)}`);
 
       // Crewed units: use crew M stat; war machines (WM) cannot march, others can
       const isWM = u.stats?.[0]?.troopType?.includes("WM");
@@ -80,7 +81,7 @@ export function renderMovementStatsContext(army) {
             <div class="flex justify-between items-start">
               <div>
                 <div class="flex flex-wrap items-center gap-1">
-                  <span class="text-wh-text">${unitLabel(u)}</span>
+                  <span class="text-wh-text">${unitLabel(u)}${roleIcons(u)}</span>
                 </div>
                 ${chars.map((c) => `<div class="text-wh-muted text-xs">${c}</div>`).join("")}
               </div>
@@ -136,7 +137,7 @@ export function renderReserveMoveContext(army) {
             return `
           <div class="text-sm py-1.5 px-2 rounded bg-wh-card">
             <div class="flex justify-between items-center gap-2">
-              <span class="text-wh-text font-semibold">${unitLabel(u)}</span>
+              <span class="text-wh-text font-semibold">${unitLabel(u)}${roleIcons(u)}</span>
               <span class="shrink-0"><span class="text-wh-muted text-xs mr-1">may move</span><span class="text-wh-phase-movement font-mono">${mv}"</span></span>
             </div>
             ${info ? unitChips(info, u.id) : ""}

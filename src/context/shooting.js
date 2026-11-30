@@ -13,6 +13,7 @@ import {
   chipsHtml,
   remainingChips,
 } from "./chips.js";
+import { roleIcons } from "../utils/roles.js";
 
 /** @param {import("../types").Unit} unit */
 function getBS(unit) {
@@ -298,7 +299,7 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
     ([unitName, group]) => `
       <div class="p-2 rounded bg-wh-card">
         <div class="text-sm font-semibold text-wh-text mb-1">
-          ${unitLabel({ name: unitName, strength: group.strength, merged: group.merged, customName: group.customName })}
+          ${unitLabel({ name: unitName, strength: group.strength, merged: group.merged, customName: group.customName })}${group.unitIds.length === 1 ? roleIcons(army.units.find((u) => u.id === group.unitIds[0]) ?? {}) : ""}
         </div>
         <div class="space-y-1">${group.weapons.map((r) => renderWeaponLine(r, group)).join("")}</div>
         <div class="mt-2">${groupChips(group.unitIds, group.sharedRules, group.specificRules)}</div>

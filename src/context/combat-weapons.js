@@ -23,6 +23,7 @@ import {
   buildCombatLeadershipData,
   buildDefensiveStatsEntries,
 } from "./combat-data.js";
+import { roleTags, roleIcons } from "../utils/roles.js";
 
 /**
  * @param {string} ap
@@ -749,7 +750,7 @@ function renderJoinedCharacter(ch, apMod, hostId) {
   return `
     <div class="joined-section mt-2 border-t-2 border-wh-text/40 pt-1.5 ${roleEdge(ch.id)}">
       <div class="flex justify-between items-center">
-        <div class="text-sm font-semibold text-wh-text">${ch.name}${roleTags(ch.id)}</div>
+        <div class="text-sm font-semibold text-wh-text">${ch.name}${roleTagsFor(ch.id)}</div>
         <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
       </div>
       ${statRow(ch.t, woundsLabel(ch.w, ch.casualties), ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
@@ -827,7 +828,7 @@ function renderCombatCard(r) {
   return `
     <div class="p-2 rounded bg-wh-card ${joined.length === 0 ? fade : ""} ${roleEdge(r.unitId)}">
       <div class="flex justify-between items-start ${joined.length ? fade : ""}">
-        <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}${roleTags(r.unitId)}</div>
+        <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}${roleTagsFor(r.unitId)}</div>
         <div class="text-right shrink-0 ml-2">
           <div class="text-wh-muted text-[10px] font-mono">${r.points}pts</div>
           <div class="text-wh-muted text-[10px] font-mono">US:${r.unitStrength}</div>
@@ -854,18 +855,13 @@ let roles = { general: "", bsb: "", wizards: new Set() };
  * GENERAL / BSB tags for a name
  * @param {string} id
  */
-function roleTags(id) {
-  return [
-    id && id === roles.general
-      ? '<span class="ml-1 text-[10px] font-bold text-wh-accent whitespace-nowrap">\u{1F451} GENERAL</span>'
-      : "",
-    id && id === roles.bsb
-      ? '<span class="ml-1 text-[10px] font-bold text-wh-red whitespace-nowrap">\u{1F6A9} BSB</span>'
-      : "",
-    id && roles.wizards.has(id)
-      ? '<span class="ml-1 text-[10px] font-bold text-wh-magic whitespace-nowrap">\u2728 WIZARD</span>'
-      : "",
-  ].join("");
+function roleTagsFor(id) {
+  if (!id) return "";
+  return roleTags({
+    isGeneral: id === roles.general,
+    isBSB: id === roles.bsb,
+    isCaster: roles.wizards.has(id),
+  });
 }
 
 /**
@@ -1028,32 +1024,25 @@ export function renderCombatLeadershipContext(
   title = "Break Test",
   { unitList = true, rally = false } = {},
 ) {
-  const { rows, general, generalLd, generalRange, bsb, bsbRange } =
-    buildCombatLeadershipData(army);
+  const { rows, general } = buildCombatLeadershipData(army);
   if (rows.length === 0) return "";
   if (!unitList && !general) return "";
+  // the General's and BSB's aids by each Ld, as on the combat cards
+  aids = computeAids(army);
+  const unitById = new Map(army.units.map((u) => [u.id, u]));
 
   return panel(
     "phase",
     title,
     `
-      ${
-        general
-          ? `
-        <div class="p-2 rounded bg-wh-card mb-2">
-          <p class="text-xs"><span class="font-semibold text-wh-text">Inspiring Presence:</span> <span class="text-wh-muted">Units within ${generalRange}" of ${general.name} (Ld${generalLd}) may use their Ld.</span></p>
-          ${bsb ? `<p class="text-xs mt-1"><span class="font-semibold text-wh-text">Hold Your Ground:</span> <span class="text-wh-muted">Units within ${bsbRange}" of ${bsb.name} may re-roll ${rally ? "failed Rally tests" : "Break tests"}.</span></p>` : ""}
-        </div>`
-          : ""
-      }
       <div class="space-y-1">
         ${(unitList ? rows : [])
           .map(
             (r) => `
           <div class="p-2 rounded bg-wh-card">
             <div class="flex justify-between items-center gap-2">
-              <span class="text-wh-text text-sm">${unitLabel(r)}</span>
-              ${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}
+              <span class="text-wh-text text-sm">${unitLabel(r)}${roleIcons(unitById.get(r.id) ?? {})}</span>
+              <span class="flex items-center gap-2 shrink-0">${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}${aidIcons(/** @type {any} */ (r))}</span>
             </div>
             ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
           </div>
@@ -1091,7 +1080,7 @@ export function renderDefensiveStatsContext(army) {
           <div class="p-2 rounded bg-wh-card">
             <div class="${r.casualties?.destroyed ? "opacity-60" : ""}">
             <div class="flex items-center gap-2 flex-wrap text-sm">
-              <span class="text-wh-text font-semibold">${unitLabel(r)}</span>
+              <span class="text-wh-text font-semibold">${unitLabel(r)}${roleIcons(army.units.find((u) => u.id === r.id) ?? {})}</span>
               <span class="text-wh-muted font-mono text-xs">T:${r.t}</span>
               <span class="text-wh-muted font-mono text-xs">W:${machineWounds(r.w, r.casualties)}</span>
               ${r.as ? `<span class="text-blue-400 font-mono text-xs">\u{1F6E1}\uFE0FAS:${r.as}</span>` : ""}

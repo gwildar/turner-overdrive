@@ -5,6 +5,7 @@ import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
+import { navFooter } from "./nav-footer.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -48,14 +49,7 @@ export function renderFirstTurnScreen(army) {
             </div>
           </div>
         </main>
-        <footer class="sticky bottom-0 bg-wh-surface border-t border-wh-border p-3">
-          <div class="max-w-2xl mx-auto flex gap-3">
-            <button id="prev-btn"
-              class="flex-1 py-3 rounded-lg font-semibold text-lg transition-colors bg-wh-card text-wh-text hover:bg-wh-border">
-              &#8592; Back
-            </button>
-          </div>
-        </footer>
+        ${navFooter({ next: null })}
       </div>
     `;
 

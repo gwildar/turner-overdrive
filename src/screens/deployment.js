@@ -7,6 +7,7 @@ import { getStartTime, saveDeploymentTime, resetStartTime } from "../state.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getApp, renderScreen } from "./_app.js";
+import { navFooter } from "./nav-footer.js";
 
 const DEPLOYMENT_RULE_IDS = [
   "scouts",
@@ -189,18 +190,7 @@ export function renderDeploymentScreen(army) {
           ${renderDeploymentUnits(army)}
           ${renderPostDeploymentUnits(army)}
         </main>
-        <footer class="sticky bottom-0 bg-wh-surface border-t border-wh-border p-3">
-          <div class="max-w-2xl mx-auto flex gap-3">
-            <button id="prev-btn"
-              class="flex-1 py-3 rounded-lg font-semibold text-lg transition-colors bg-wh-card text-wh-text hover:bg-wh-border">
-              &#8592; Back
-            </button>
-            <button id="next-btn"
-              class="flex-1 py-3 rounded-lg font-bold text-lg transition-colors bg-wh-accent text-wh-bg hover:bg-wh-accent-dim">
-              Next &#8594;
-            </button>
-          </div>
-        </footer>
+        ${navFooter()}
       </div>
     `;
 

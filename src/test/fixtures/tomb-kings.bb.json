@@ -1,0 +1,290 @@
+{
+  "name": "Tomb Kings",
+  "factionId": "tow/tomb-kings-of-khemri",
+  "forceTemplateId": "tow/tomb-kings-of-khemri/grand-army",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "compositionRuleIds": [],
+  "pointsLimit": 2000,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/tomb-kings-of-khemri/tomb-king",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "tomb-king-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "tomb-king-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "tomb-king-shield",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "tomb-king-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "tomb-king-mount",
+          "optionId": "necrolith-bone-dragon"
+        }
+      ],
+      "traitIds": [
+        "tow/common/armour-of-destiny",
+        "tow/common/periapt-of-soul-exchange"
+      ]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/tomb-kings-of-khemri/tomb-king",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "tomb-king-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "tomb-king-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "tomb-king-mount",
+          "optionId": "necrolith-bone-dragon"
+        }
+      ],
+      "traitIds": [
+        "tow/common/talisman-of-protection",
+        "tow/common/paymaster-s-coin",
+        "tow/common/arch-lightning-rod"
+      ]
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/tomb-kings-of-khemri/mortuary-priest",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "mortuary-priest-default-equipment",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "mortuary-priest-wizard-level",
+          "optionId": "level-1-wizard"
+        },
+        {
+          "groupId": "mortuary-priest-hierophant",
+          "optionId": "hierophant"
+        },
+        {
+          "groupId": "mortuary-priest-mount",
+          "optionId": "on-foot"
+        },
+        {
+          "groupId": "mortuary-priest-lore",
+          "optionId": "elementalism"
+        }
+      ],
+      "traitIds": ["tow/common/ruby-ring-of-ruin"]
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-archers",
+      "quantity": 13,
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-archers-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "skeleton-archers-default-equipment",
+          "optionId": "warbows"
+        },
+        {
+          "groupId": "skeleton-archers-command",
+          "optionId": "master-of-arrows"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-archers",
+      "quantity": 13,
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-archers-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "skeleton-archers-default-equipment",
+          "optionId": "warbows"
+        },
+        {
+          "groupId": "skeleton-archers-command",
+          "optionId": "master-of-arrows"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-skirmishers",
+      "quantity": 10,
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-skirmishers-weapons",
+          "optionId": "warbows"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-horse-archers",
+      "quantity": 6,
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-horse-archers-default-equipment",
+          "optionId": "hand-weapons-warbows"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-horse-archers",
+      "quantity": 6,
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-horse-archers-default-equipment",
+          "optionId": "hand-weapons-warbows"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-horse-archers",
+      "quantity": 6,
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-horse-archers-default-equipment",
+          "optionId": "hand-weapons-warbows"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u10",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-chariots",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-chariots-default-equipment",
+          "optionId": "hand-weapons-cavalry-spears-warbows"
+        },
+        {
+          "groupId": "skeleton-chariots-command",
+          "optionId": "master-charioteer"
+        },
+        {
+          "groupId": "skeleton-chariots-default-armour",
+          "optionId": "4"
+        }
+      ],
+      "traitIds": ["tow/common/ring-of-doom"]
+    },
+    {
+      "id": "imported-u11",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-chariots",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-chariots-default-equipment",
+          "optionId": "hand-weapons-cavalry-spears-warbows"
+        },
+        {
+          "groupId": "skeleton-chariots-command",
+          "optionId": "master-charioteer"
+        },
+        {
+          "groupId": "skeleton-chariots-default-armour",
+          "optionId": "4"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u12",
+      "unitEntryId": "tow/tomb-kings-of-khemri/carrion",
+      "quantity": 2,
+      "selectedOptions": [
+        {
+          "groupId": "carrion-default-equipment",
+          "optionId": "hand-weapons-beaks-and-talons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u13",
+      "unitEntryId": "tow/tomb-kings-of-khemri/carrion",
+      "quantity": 2,
+      "selectedOptions": [
+        {
+          "groupId": "carrion-default-equipment",
+          "optionId": "hand-weapons-beaks-and-talons"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u14",
+      "unitEntryId": "tow/tomb-kings-of-khemri/necrosphinx",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "necrosphinx-default-equipment",
+          "optionId": "cleaving-blades-decapitating-strike"
+        },
+        {
+          "groupId": "necrosphinx-default-equipment",
+          "optionId": "decapitating-strike"
+        },
+        {
+          "groupId": "necrosphinx-default-armour",
+          "optionId": "heavy-armour"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u15",
+      "unitEntryId": "tow/tomb-kings-of-khemri/necrosphinx",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "necrosphinx-default-equipment",
+          "optionId": "cleaving-blades-decapitating-strike"
+        },
+        {
+          "groupId": "necrosphinx-default-equipment",
+          "optionId": "decapitating-strike"
+        },
+        {
+          "groupId": "necrosphinx-default-armour",
+          "optionId": "heavy-armour"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "id": "13250982-846d-48ae-b14f-a58e508502ec",
+  "builderEditedAt": "2026-11-30T13:12:30.935Z"
+}

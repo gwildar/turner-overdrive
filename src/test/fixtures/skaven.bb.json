@@ -1,0 +1,238 @@
+{
+  "name": "Imported list (shared)",
+  "factionId": "tow/skaven",
+  "forceTemplateId": "tow/skaven/grand-army",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.3"
+  },
+  "pointsLimit": 2400,
+  "units": [
+    {
+      "id": "imported-u1",
+      "unitEntryId": "tow/skaven/skaven-warlord",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "skaven-warlord-weapon",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "skaven-warlord-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "skaven-warlord-shield",
+          "optionId": "shield"
+        }
+      ],
+      "traitIds": [
+        "tow/common/dragon-slaying-sword",
+        "tow/skaven-magic-items/skavenbrew"
+      ]
+    },
+    {
+      "id": "imported-u2",
+      "unitEntryId": "tow/skaven/grey-seer",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "grey-seer-default-equipment",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "grey-seer-default-equipment",
+          "optionId": "warpstone-tokens-d3"
+        },
+        {
+          "groupId": "grey-seer-wizard-level",
+          "optionId": "level-4-wizard"
+        },
+        {
+          "groupId": "grey-seer-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "grey-seer-mount",
+          "optionId": "screaming-bell"
+        },
+        {
+          "groupId": "grey-seer-lore",
+          "optionId": "lore-of-battle-magic"
+        }
+      ],
+      "traitIds": [
+        "tow/common/lore-familiar",
+        "tow/skaven-magic-items/warpstone-tokens",
+        "tow/skaven-magic-items/warpstone-tokens",
+        "tow/skaven-magic-items/shadow-magnet"
+      ]
+    },
+    {
+      "id": "imported-u3",
+      "unitEntryId": "tow/skaven/skaven-chieftain",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "skaven-chieftain-weapon",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "skaven-chieftain-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "skaven-chieftain-shield",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "skaven-chieftain-bsb",
+          "optionId": "battle-standard-bearer"
+        }
+      ],
+      "traitIds": ["tow/skaven-magic-items/storm-banner"]
+    },
+    {
+      "id": "imported-u4",
+      "unitEntryId": "tow/skaven/stormvermin",
+      "quantity": 40,
+      "selectedOptions": [
+        {
+          "groupId": "stormvermin-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "stormvermin-default-equipment",
+          "optionId": "halberds"
+        },
+        {
+          "groupId": "stormvermin-default-armour",
+          "optionId": "heavy-armour"
+        },
+        {
+          "groupId": "stormvermin-shields",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "stormvermin-command",
+          "optionId": "fangleader"
+        },
+        {
+          "groupId": "stormvermin-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "stormvermin-command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "stormvermin-weapon-team",
+          "optionId": "ratling-gun"
+        }
+      ],
+      "traitIds": ["tow/skaven-magic-items/grand-banner-of-superiority"]
+    },
+    {
+      "id": "imported-u5",
+      "unitEntryId": "tow/skaven/clanrats",
+      "quantity": 20,
+      "selectedOptions": [
+        {
+          "groupId": "clanrats-equipment",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "clanrats-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "clanrats-equipment",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "clanrats-command",
+          "optionId": "clawleader"
+        },
+        {
+          "groupId": "clanrats-weapon-team",
+          "optionId": "ratling-gun"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u6",
+      "unitEntryId": "tow/skaven/gutter-runners",
+      "quantity": 11,
+      "selectedOptions": [
+        {
+          "groupId": "gutter-runners-default-equipment",
+          "optionId": "two-hand-weapons"
+        },
+        {
+          "groupId": "gutter-runners-weapons",
+          "optionId": "throwing-weapon"
+        },
+        {
+          "groupId": "gutter-runners-special-rules",
+          "optionId": "poisoned-attacks"
+        },
+        {
+          "groupId": "gutter-runners-command",
+          "optionId": "assassin"
+        }
+      ],
+      "traitIds": ["tow/common/obsidian-lodestone"]
+    },
+    {
+      "id": "imported-u7",
+      "unitEntryId": "tow/skaven/gutter-runners",
+      "quantity": 11,
+      "selectedOptions": [
+        {
+          "groupId": "gutter-runners-default-equipment",
+          "optionId": "two-hand-weapons"
+        },
+        {
+          "groupId": "gutter-runners-weapons",
+          "optionId": "throwing-weapon"
+        },
+        {
+          "groupId": "gutter-runners-special-rules",
+          "optionId": "poisoned-attacks"
+        },
+        {
+          "groupId": "gutter-runners-command",
+          "optionId": "assassin"
+        }
+      ],
+      "traitIds": ["tow/common/obsidian-lodestone"]
+    },
+    {
+      "id": "imported-u8",
+      "unitEntryId": "tow/skaven/hell-pit-abomination",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "hell-pit-abomination-default-equipment",
+          "optionId": "warpstone-claws"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "imported-u9",
+      "unitEntryId": "tow/skaven/hell-pit-abomination",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "hell-pit-abomination-default-equipment",
+          "optionId": "warpstone-claws"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "id": "0ac23a17-375e-43ca-b264-0b516248df0a",
+  "builderEditedAt": "2026-11-30T13:12:06.744Z"
+}

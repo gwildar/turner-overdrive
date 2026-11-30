@@ -30,6 +30,8 @@ const loadBB = (name) =>
     ),
   );
 const LISTS = {
+  "tomb-kings": 2000,
+  skaven: 2400,
   // a unit's Chaotic Traits cost per model
   "warriors-of-chaos": 2200,
   "beastmen-minotaurs": 2600,
@@ -45,7 +47,7 @@ beforeEach(() => {
   saveCharacterAssignments({});
 });
 
-describe("Battle Builder lists: Empire, Grand Cathay and Dwarfs", () => {
+describe("Battle Builder lists from many armies", () => {
   it.each(Object.entries(LISTS))("%s imports at %i points", (name, pts) => {
     const army = loadBB(name);
     expect(army.units.reduce((s, u) => s + u.points, 0)).toBe(pts);
@@ -88,6 +90,8 @@ describe("Battle Builder lists: Empire, Grand Cathay and Dwarfs", () => {
     "beastmen-minotaurs",
     "beastmen-a",
     "beastmen-b",
+    "chaos-dwarfs",
+    "chaos-dwarfs-garrison",
   ])(
     "%s: every step shows its rules and items as chips, with no errors",
     (name) => {
@@ -177,4 +181,11 @@ describe("Dwarfs from Battle Builder", () => {
     toggle.click();
     expect(getApp().textContent).toContain("until the unit moves");
   });
+});
+
+it("a Renegade unit keeps the options its template moves into a new group", () => {
+  // the Bull Centaurs' great weapons and shields (3 × (4 + 3) points)
+  const army = loadBB("chaos-dwarfs-garrison");
+  const bulls = army.units.find((u) => /bull centaur/i.test(u.name));
+  expect(bulls.points).toBe(195);
 });

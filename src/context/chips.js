@@ -22,6 +22,7 @@ import { findRule } from "../data/special-rules.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import { isMachineWeaponRule } from "../helpers.js";
 import { findMagicItem } from "../data/magic-items.js";
+import { roleIcons } from "../utils/roles.js";
 
 /** Rules whose text shows under the chips too: easy to forget, costly */
 const MUST_NOT_MISS = new Set(["impetuous", "terror", "frenzy", "stupidity"]);
@@ -342,7 +343,7 @@ export function renderUnitsPanel(army, info, title = "Units") {
       .map(
         (u) => `
       <div class="p-2 rounded bg-wh-card text-sm">
-        <span class="text-wh-text font-semibold">${unitLabel(u)}</span>
+        <span class="text-wh-text font-semibold">${unitLabel(u)}${roleIcons(u)}</span>
         ${unitChips(info, u.id)}
       </div>`,
       )

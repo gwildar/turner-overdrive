@@ -27,6 +27,7 @@ import { formatSlug } from "../helpers.js";
 import { navigate } from "../navigate.js";
 import { validateArmy } from "../army-validation.js";
 import { getApp, renderScreen } from "./_app.js";
+import { roleTags } from "../utils/roles.js";
 
 let currentWarnings = [];
 
@@ -347,9 +348,7 @@ function renderUnitList(army) {
             <div>
               <span class="text-wh-text">${unitLabel(u)}</span>
               ${u.mount ? `<span class="text-wh-muted ml-1">(${u.mount.name})</span>` : ""}
-              ${u.isGeneral ? '<span class="text-wh-phase-combat ml-1 text-xs">GENERAL</span>' : ""}
-              ${u.isBSB ? '<span class="text-wh-phase-combat ml-1 text-xs">BSB</span>' : ""}
-              ${u.isCaster ? '<span class="text-wh-purple ml-1 text-xs">WIZARD</span>' : ""}
+              ${roleTags(u)}
               ${magicWeapons.length > 0 ? `<span class="text-wh-accent ml-1 text-xs">${magicWeapons.join(", ")}</span>` : ""}
               ${banners.length > 0 ? `<span class="text-wh-muted ml-1 text-xs">${banners.map((b) => `${b.name} (${b.points || 0}pts)`).join(", ")}</span>` : ""}
             </div>

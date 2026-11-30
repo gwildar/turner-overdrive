@@ -302,3 +302,20 @@ it("Kingdom of Bretonnia: small words stay lower-case", async () => {
   expect(formatSlug("kingdom-of-bretonnia")).toBe("Kingdom of Bretonnia");
   expect(formatSlug("the-empire-of-man")).toBe("The Empire of Man");
 });
+
+it("Rally Leadership: the General's and BSB's aids by each Ld, not a text box", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnian-exiles");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "rally"));
+  renderGameScreen(army);
+  const text = getApp().textContent;
+  expect(text).not.toContain("Units within 12");
+  const icons = getApp().querySelectorAll(
+    '[data-info="aid:inspiring-presence"], [data-info="aid:hold-your-ground"]',
+  );
+  expect(icons.length).toBeGreaterThan(0);
+  // the General is marked in the list
+  expect(getApp().querySelector('[title="General"]')).toBeTruthy();
+});

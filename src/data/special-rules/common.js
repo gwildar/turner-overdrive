@@ -375,6 +375,8 @@ const RULES = [
   {
     id: "terror",
     displayName: "Terror",
+    description:
+      "Also causes Fear. When it declares a charge, the target takes a Leadership test; if failed, it must Flee (a unit that can't Flee doesn't test). If the winning side of a combat includes a Terror-causing unit, each losing unit has -1 Leadership on its Break test. Immune to Terror.",
     phases: [
       {
         subPhaseId: "declare-charges",

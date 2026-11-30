@@ -297,7 +297,7 @@ export function chipsHtml(chips) {
   return `
     <div class="flex flex-wrap gap-1 mt-1" data-chips>${chips.map(renderChip).join("")}</div>
     ${chips
-      .filter((c) => c.inline)
+      .filter((c) => c.inline && c.text)
       .map(
         (c) =>
           `<p class="text-[11px] ${c.key.startsWith("rule:terror:") ? "text-wh-red" : "text-wh-phase-combat"} leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
@@ -347,7 +347,7 @@ export function unitChips(info, hostId, { skip = () => false } = {}) {
   covered.add(hostId);
   const chips = remainingChips(info, hostId).filter((c) => !skip(c));
   if (chips.length === 0) return "";
-  const inline = chips.filter((c) => c.inline);
+  const inline = chips.filter((c) => c.inline && c.text);
   return `
     <div class="flex flex-wrap gap-1 mt-1" data-chips>${chips.map(renderChip).join("")}</div>
     ${inline

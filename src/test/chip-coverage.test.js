@@ -529,3 +529,19 @@ it("breath weapons can't Stand & Shoot", async () => {
     /Breath/,
   );
 });
+
+it("Terror's reminder has its text on your opponent's charge table too", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("dark-elves");
+  startGame(army);
+  saveIsOpponentTurn(true);
+  savePhaseIndex(PHASES.findIndex((p) => p.id === "movement"));
+  renderOpponentTurnScreen(army);
+  const lines = [...getApp().querySelectorAll("main p")]
+    .map((p) => p.textContent.trim())
+    .filter((t) => t.startsWith("Terror:"));
+  expect(lines.length).toBeGreaterThan(0);
+  for (const t of lines)
+    expect(t.length).toBeGreaterThan("Terror:".length + 10);
+});

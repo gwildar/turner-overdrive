@@ -545,3 +545,28 @@ it("Terror's reminder has its text on your opponent's charge table too", () => {
   // on their turn, the Fear it causes is what matters
   for (const t of lines) expect(t).toMatch(/Causes Fear/);
 });
+
+it("breath weapons: the Breath Weapon chip, and their notes in full", async () => {
+  const { RANGED_WEAPONS } = await import("../data/weapons.js");
+  for (const [key, w] of Object.entries(RANGED_WEAPONS))
+    for (const r of w.rules || [])
+      expect(r === "Breath Weapon" || !/^Breath Weapon\./.test(r), key).toBe(
+        true,
+      );
+  expect(RANGED_WEAPONS["briny breath"].rules).toEqual([
+    "Breath Weapon",
+    "An enemy unit with one or more unsaved wounds from it has -1 Initiative until your next Start of Turn.",
+  ]);
+  // on a shooting card, Breath Weapon is a chip
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("dark-elves");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "shoot"));
+  renderGameScreen(army);
+  const chips = [...getApp().querySelectorAll("main [data-info]")].map((b) =>
+    b.textContent.trim(),
+  );
+  expect(chips).toContain("Breath Weapon");
+  expect(getApp().textContent).toContain("-1 Weapon Skill");
+});

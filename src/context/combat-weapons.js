@@ -14,6 +14,7 @@ import {
   ruleIcon,
 } from "./chips.js";
 import { armyLosses } from "./casualties.js";
+import { hasRule } from "../helpers.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import {
   HAND_WEAPON,
@@ -870,9 +871,10 @@ function renderCombatCard(r) {
  * Ground for this render: chips on their cards, icons by every card's Ld.
  * Gone while the General or BSB is dead or fleeing.
  * @type {{ general: { ld: number | null, name: string, range: number, chip: import("./chips.js").Chip, id: string } | null,
- *   bsb: { name: string, range: number, chip: import("./chips.js").Chip, id: string } | null }}
+ *   bsb: { name: string, range: number, chip: import("./chips.js").Chip, id: string } | null,
+ *   levies: Set<string> }}
  */
-let aids = { general: null, bsb: null };
+let aids = { general: null, bsb: null, levies: new Set() };
 
 /** The General's and BSB's ids (alive or not), for their tags and edges */
 /** @type {{ general: string, bsb: string, wizards: Set<string> }} */
@@ -946,6 +948,10 @@ function computeAids(army) {
   );
   const ld = parseInt(generalLd ?? "") || null;
   return {
+    // Levies can use neither the General's Ld nor the Battle Standard
+    levies: new Set(
+      army.units.filter((u) => hasRule(u, "levies")).map((u) => u.id),
+    ),
     general:
       general && !down.has(general.id)
         ? {
@@ -990,6 +996,9 @@ function computeAids(army) {
  * @param {import("../types").CombatCard} card
  */
 function aidIcons(card) {
+  // a card (unitId) or a Rally row (id)
+  const id = card.unitId ?? /** @type {any} */ (card).id;
+  if (aids.levies?.has(id)) return "";
   const own = Math.max(
     parseInt(String(card.ld ?? "")) || 0,
     parseInt(String(card.ldWithRanks ?? "")) || 0,

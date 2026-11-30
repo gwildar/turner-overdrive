@@ -518,3 +518,14 @@ it("a rule's chip keeps its parameter: Hatred (High Elves)", () => {
   expect(chips).toContain("Hatred (High Elves)");
   expect(chips).not.toContain("Hatred");
 });
+
+it("breath weapons can't Stand & Shoot", async () => {
+  const { renderShootingContext } = await import("../context/shooting.js");
+  const army = loadArmy("dark-elves");
+  // the Black Dragon's breath is a shooting weapon on your turn…
+  expect(renderShootingContext(army)).toMatch(/Breath/);
+  // …but not a charge reaction
+  expect(renderShootingContext(army, { chargeReaction: true })).not.toMatch(
+    /Breath/,
+  );
+});

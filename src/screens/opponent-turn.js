@@ -123,10 +123,9 @@ function renderOpponentPhaseContext(army, phase) {
   html += magic;
 
   if (phase.id === "movement") {
-    // folded away: its units get their chips below, not hidden in here
-    setStepInfo(null);
-    html += renderChargeContext(army, { folded: true });
+    // the same Max Declarable Charge panel as on your turn, folded away
     setStepInfo(info);
+    html += renderChargeContext(army, { folded: true });
     // charge reactions: Stand & Shoot or Fire & Flee
     html += renderShootingContext(army, { chargeReaction: true });
   }

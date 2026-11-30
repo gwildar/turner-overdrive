@@ -268,6 +268,10 @@ const isCumbersome = (weapon) =>
  * @param {{ chargeReaction?: boolean }} [opts]
  * @returns {string}
  */
+/** A breath weapon (Flaming Breath…): never a Stand & Shoot weapon */
+const isBreath = (/** @type {any} */ w) =>
+  (w?.rules || []).some((r) => /^breath weapon/i.test(r));
+
 export function renderShootingContext(army, { chargeReaction = false } = {}) {
   const rows = shootingRows(army);
   const { weaponRows, otherRows } = rows;
@@ -275,7 +279,11 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
   if (chargeReaction) {
     const usable = new Map();
     for (const [name, g] of groups) {
-      const weapons = g.weapons.filter((r) => !isCumbersome(r.weapon));
+      // not Cumbersome weapons, nor breath weapons (Breath Weapon: they
+      // can't Stand & Shoot)
+      const weapons = g.weapons.filter(
+        (r) => !isCumbersome(r.weapon) && !isBreath(r.weapon),
+      );
       if (weapons.length) usable.set(name, { ...g, weapons });
     }
     groups = usable;

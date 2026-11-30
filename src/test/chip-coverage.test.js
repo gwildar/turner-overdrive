@@ -199,3 +199,30 @@ it("a destroyed unit fades, not the character with it", async () => {
   expect(faded(ch.name)).toBe(false);
   expect(unitFaded()).toBe(true);
 });
+
+it("a destroyed unit's characters go on alone, and rejoin if the losses are undone", async () => {
+  const { saveUnitStatus } = await import("../state.js");
+  const { joinedCharacters } = await import("../utils/characters.js");
+  localStorage.clear();
+  const army = loadArmy("bretonnian-exiles");
+  const host = army.units.find((u) => /knights? of the realm/i.test(u.name));
+  const ch = army.units.find((u) => /paladin/i.test(u.name));
+  saveCharacterAssignments({ [ch.id]: host.id });
+  startGame(army);
+  expect(joinedCharacters(army).isJoined(ch.id)).toBe(true);
+  saveUnitStatus(host.id, "destroyed", true);
+  expect(joinedCharacters(army).isJoined(ch.id)).toBe(false);
+  expect(joinedCharacters(army, { keepDestroyed: true }).isJoined(ch.id)).toBe(
+    true,
+  );
+  // its own combat card
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(army);
+  const cards = [...getApp().querySelectorAll("main .bg-wh-card")].filter(
+    (el) => el.querySelector(".font-semibold")?.textContent.startsWith(ch.name),
+  );
+  expect(cards.length).toBeGreaterThan(0);
+  // a mistake: undone, it's back with its unit
+  saveUnitStatus(host.id, "destroyed", false);
+  expect(joinedCharacters(army).isJoined(ch.id)).toBe(true);
+});

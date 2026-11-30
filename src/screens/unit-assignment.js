@@ -292,7 +292,9 @@ function renderUnitCard(unit, assignedChars, addCharacter) {
  */
 export function renderUnitAssignmentScreen(army) {
   renderScreen(() => {
-    const { isJoined, joinedTo } = joinedCharacters(army);
+    const { isJoined, joinedTo } = joinedCharacters(army, {
+      keepDestroyed: true,
+    });
 
     const characters = army.units.filter(isCharacter);
     const regularUnits = army.units.filter((u) => !isCharacter(u));

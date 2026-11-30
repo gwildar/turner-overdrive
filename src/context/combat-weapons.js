@@ -107,7 +107,7 @@ function weaponRulesLine(rules) {
     return `<span class="text-wh-muted text-[9px]">${rules}</span>`;
   // split on commas outside brackets ("Multiple Wounds (D3, …)" stays whole)
   const parts = rules
-    .split(/,\s*(?![^()]*\))/)
+    .split(/[,.]\s+(?![^()]*\))/)
     .map((p) => p.trim().replace(/\.$/, ""))
     .filter(Boolean);
   const chips = [];
@@ -928,12 +928,19 @@ let roles = { general: "", bsb: "", wizards: new Set() };
  */
 function roleTagsFor(id) {
   if (!id) return "";
-  return roleTags({
-    isGeneral: id === roles.general,
-    isBSB: id === roles.bsb,
-    isCaster: roles.wizards.has(id),
-  });
+  const unit = cardUnits.get(id);
+  return (
+    roleTags({
+      isGeneral: id === roles.general,
+      isBSB: id === roles.bsb,
+      isCaster: roles.wizards.has(id),
+    }) + (unit ? vowIcon(unit) : "")
+  );
 }
+
+/** The army's units by id, for the cards being drawn (their vows) */
+/** @type {Map<string, import("../types").Unit>} */
+let cardUnits = new Map();
 
 /**
  * What the General or BSB gives, under their stats (taps open the rule);
@@ -1127,6 +1134,7 @@ function aidIcons(card) {
 export function renderCombatWeaponsContext(army) {
   aids = computeAids(army);
   trollUnits = trollUnitIds(army);
+  cardUnits = new Map(army.units.map((u) => [u.id, u]));
   roles = {
     general: army.units.find((u) => u.isGeneral)?.id ?? "",
     bsb: army.units.find((u) => u.isBSB)?.id ?? "",

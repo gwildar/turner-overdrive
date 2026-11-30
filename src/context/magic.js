@@ -22,6 +22,7 @@ import { getCasters } from "../army.js";
 import { roleIcons } from "../utils/roles.js";
 import { spellCastControl } from "./effects.js";
 import { spellDuration } from "../data/buffs.js";
+import { wizardryLine } from "../utils/wizardry.js";
 
 /**
  * A rule that grants a spell to choose or roll for (Jade Sentinel…), at
@@ -50,7 +51,10 @@ export function renderMagicPanel(army, stepId, types) {
     .filter(
       ({ unit, spells, extras }) =>
         spells.length > 0 ||
-        (grantsSpell(unit) && extras.some((e) => findRule(e.name))),
+        (grantsSpell(unit) && extras.some((e) => findRule(e.name))) ||
+        // Conjuration: every Wizard, who may dispel their Remains in Play
+        // spells even with nothing to cast
+        (stepId === "conjuration" && unit.isCaster && unit.wizardLevel),
     );
 
   // rules that affect Wizards around them (Witch Bane…)
@@ -77,7 +81,15 @@ export function renderMagicPanel(army, stepId, types) {
           .map(
             ({ unit, spells, extras }) => `
           <div class="p-2 rounded bg-wh-card space-y-0.5">
-            <div class="font-semibold text-wh-text text-sm">${unit.name}</div>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-2">
+              <span class="font-semibold text-wh-text text-sm">${unit.name}</span>
+              ${wizardryLine(unit, { both: stepId === "conjuration" })}
+            </div>
+            ${
+              spells.length === 0
+                ? `<p class="text-[11px] text-wh-muted">${castableSpells(unit, ["enchantment", "hex", "magic-missile", "magical-vortex", "conveyance", "assailment"]).length ? "No Enchantment or Hex spells to cast now." : `No spells chosen. <a href="/spell-selection" class="text-wh-accent hover:underline">Choose spells</a>`}</p>`
+                : ""
+            }
             ${renderSpellLines(spells, extras, {
               // an enchantment that lasts: record it, on whom
               control: (s) => {
@@ -159,6 +171,7 @@ export function renderOpponentMagicPanel(army, info, { showMR = true } = {}) {
                 ${showMR && unit.magicResistance ? `<span class="text-purple-400 font-mono text-xs" title="Magic Resistance">\u2728MR:${unit.magicResistance}</span>` : ""}
               </span>
             </div>
+            ${wizardryLine(unit, { dispel: true }) ? `<div>${wizardryLine(unit, { dispel: true })}</div>` : ""}
             ${chipsHtml(chips)}
           </div>`,
           )

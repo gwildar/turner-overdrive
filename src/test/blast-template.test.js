@@ -204,7 +204,7 @@ describe("template shortcuts for spells and bound spells", async () => {
     );
     expect(html).toContain("Shade");
     expect(html).toContain("Doombolt");
-    expect(html).toContain("PL2");
+    expect(html).toContain("+2 to cast (Power Level)");
     expect(html).toContain('data-blast-template="3"');
   });
 });

@@ -69,7 +69,7 @@ describe("Magic panel on your casting steps", () => {
     const html = text(
       renderMagicPanel({ units: [cygor] }, "shoot", ["magic-missile"]),
     );
-    expect(html).toMatch(/Storm Call.*Bound · PL1/);
+    expect(html).toMatch(/Storm Call.*Bound · \+1 to cast/);
     expect(html).toContain("7+");
   });
 

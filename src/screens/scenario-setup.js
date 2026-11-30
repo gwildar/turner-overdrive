@@ -34,6 +34,12 @@ const CONDITIONS = [
 // Rules options for the game, saved with the scenario options.
 const GAME_OPTIONS = [
   {
+    id: "channelling",
+    name: "Channelling the Winds of Magic",
+    description:
+      "Each Wizard has a pool of Channelling dice (Level 1: D3, Level 2: D3+1, Level 3: 2D3, Level 4: 2D3+1), rolled before spells are generated, to spend on extra Casting and Dispel dice, re-rolls and range. Uses the Disastrous Miscast table.",
+  },
+  {
     id: "disastrousMiscasts",
     name: "Disastrous Miscasts",
     description:
@@ -177,7 +183,11 @@ export function renderScenarioSetupScreen(army) {
           count: currentCount,
         },
         specialFeatures: isChecked("toggle-specialFeatures"),
-        disastrousMiscasts: isChecked("toggle-disastrousMiscasts"),
+        // Channelling needs the Disastrous Miscast table
+        disastrousMiscasts:
+          isChecked("toggle-disastrousMiscasts") ||
+          isChecked("toggle-channelling"),
+        channelling: isChecked("toggle-channelling"),
       };
       saveScenarioOptions(newOpts);
       navigate("/deployment");

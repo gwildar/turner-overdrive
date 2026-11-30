@@ -225,3 +225,84 @@ describe("the gaps", () => {
     expect(trollLd.length).toBeGreaterThan(0);
   });
 });
+
+describe("Level of Wizardry", () => {
+  it("each Wizard's level, casting bonus and (with Channelling) dice", async () => {
+    const { wizardryLine } = await import("../utils/wizardry.js");
+    const { saveScenarioOptions, getScenarioOptions } =
+      await import("../state.js");
+    expect(wizardryLine({ wizardLevel: 3 })).toContain("Level 3");
+    expect(wizardryLine({ wizardLevel: 3 })).toContain("+2 to cast");
+    expect(wizardryLine({ wizardLevel: 1 })).toContain("+1 to cast");
+    expect(wizardryLine({ wizardLevel: 4 }, { dispel: true })).toContain(
+      "+2 to dispel",
+    );
+    expect(wizardryLine({ wizardLevel: 2 }, { dispel: true })).toContain(
+      "18″ range",
+    );
+    saveScenarioOptions({ ...getScenarioOptions(), channelling: true });
+    // the dice only where they're rolled (Select Spells), not in play
+    expect(wizardryLine({ wizardLevel: 3 })).not.toContain("Channelling");
+    expect(wizardryLine({ wizardLevel: 3 }, { channelling: true })).toContain(
+      "Channelling 2D3",
+    );
+    expect(wizardryLine({ wizardLevel: 2 }, { channelling: true })).toContain(
+      "Channelling D3+1",
+    );
+    expect(wizardryLine({ wizardLevel: null })).toBe("");
+    // your Conjuration: cast, and dispel their Remains in Play spells
+    expect(wizardryLine({ wizardLevel: 3 }, { both: true })).toContain(
+      "+2 to cast and dispel \u00B7 24\u2033 dispel range",
+    );
+  });
+
+  it("only models with a Level of Wizardry are marked as Wizards", async () => {
+    const { roleIcons } = await import("../utils/roles.js");
+    const lm = loadArmy("lizardmen");
+    const bastiladon = lm.units.find((u) => u.name === "Bastiladon");
+    expect(bastiladon.isCaster).toBe(true);
+    expect(roleIcons(bastiladon)).not.toContain("Wizard");
+    expect(
+      roleIcons(lm.units.find((u) => u.name === "Skink Priest")),
+    ).toContain("Wizard");
+  });
+
+  it("items that add to the Dispel range: always, or near a woodland", async () => {
+    const { dispelRangeOf } = await import("../utils/wizardry.js");
+    expect(
+      dispelRangeOf({
+        wizardLevel: 2,
+        magicItems: [
+          {
+            name: "Prayer Icon of Quenelles",
+            effect:
+              '+3" to Dispel range. +1 to Dispel rolls when attempting to dispel Hex spells.',
+          },
+        ],
+      }),
+    ).toEqual({ range: 21, note: "" });
+    expect(
+      dispelRangeOf({
+        wizardLevel: 3,
+        magicItems: [
+          {
+            name: "Oaken Stave",
+            effect:
+              'When within 3" of a woodland, Dispel range increases by 3" and when making a Dispel roll, roll an extra D6 and discard the lowest.',
+          },
+        ],
+      }),
+    ).toEqual({ range: 24, note: "27\u2033 near a woodland" });
+  });
+
+  it("reads the level from a list's options or its rules", () => {
+    const de = loadArmy("dark-elves");
+    expect(
+      de.units.find((u) => u.name === "Supreme Sorceress").wizardLevel,
+    ).toBe(3);
+    const lm = loadArmy("lizardmen");
+    expect(
+      lm.units.find((u) => u.name === "Slann Mage-Priest").wizardLevel,
+    ).toBe(4);
+  });
+});

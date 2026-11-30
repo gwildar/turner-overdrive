@@ -42,89 +42,47 @@ export function renderScoreTable({
     : slOpts.enabled
       ? `Strategic Locations (${slOpts.count})`
       : "Strategic Objectives";
-
   const turnsInOrder =
     firstTurn === "opponent" ? ["opponent", "you"] : ["you", "opponent"];
 
-  let totalYou = 0;
-  let totalOpponent = 0;
+  // every turn played, in order: round 1's first turn, its second, …
+  const turns = Array.from({ length: round }, (_, i) => i + 1).flatMap((r) =>
+    turnsInOrder.map((turn) => ({
+      r,
+      turn,
+      s: scores[r]?.[turn] || { you: 0, opponent: 0 },
+    })),
+  );
+  const totalYou = turns.reduce((sum, { s }) => sum + s.you, 0);
+  const totalOpponent = turns.reduce((sum, { s }) => sum + s.opponent, 0);
 
-  const deploymentRow =
-    deploymentTime !== null
-      ? `<tr>
-          <td class="px-3 py-2 text-wh-muted font-mono">0</td>
-          <td class="px-3 py-2 text-wh-muted italic text-xs">Deployment</td>
-          ${noObjectives ? "" : `<td class="px-3 py-2 text-wh-text">—</td><td class="px-3 py-2 text-wh-text">—</td>`}
-          <td class="px-3 py-2 font-mono text-xs">${formatDuration(deploymentTime)}</td>
-        </tr>`
-      : "";
-
-  const rounds = [];
-  for (let i = 1; i <= round; i++) rounds.push(i);
-
-  const tableRows = rounds
-    .map((r) =>
-      turnsInOrder
-        .map((turn) => {
-          const s = (scores[r] && scores[r][turn]) || { you: 0, opponent: 0 };
-          totalYou += s.you;
-          totalOpponent += s.opponent;
-          const isCurrent = turnKey !== null && r === round && turn === turnKey;
-          const isFuture =
-            turnKey !== null &&
-            r === round &&
-            turnsInOrder.indexOf(turn) > turnsInOrder.indexOf(turnKey);
-          const turnMs = Object.values(
-            (timings[r] && timings[r][turn]) || {},
-          ).reduce((a, b) => a + b, 0);
-          const timeCell = turnMs > 0 ? formatDuration(turnMs) : "—";
-          const scoreCells = renderScoreCells({
-            r,
-            turn,
-            s,
-            isCurrent,
-            isFuture,
-            scoreOptions,
-            noObjectives,
-          });
-          return `<tr class="${isCurrent ? "bg-wh-accent/5" : ""}">
+  const turnRow = ({ r, turn, s }) => {
+    const isCurrent = turnKey !== null && r === round && turn === turnKey;
+    const isFuture =
+      turnKey !== null &&
+      r === round &&
+      turnsInOrder.indexOf(turn) > turnsInOrder.indexOf(turnKey);
+    const turnMs = Object.values(timings[r]?.[turn] || {}).reduce(
+      (a, b) => a + b,
+      0,
+    );
+    return `<tr class="${isCurrent ? "bg-wh-accent/5" : ""}">
             <td class="px-3 py-2 text-wh-muted font-mono">${turn === turnsInOrder[0] ? r : ""}</td>
             <td class="px-3 py-2 text-wh-muted italic text-xs capitalize">${turn === "you" ? "Yours" : "Opponent's"}</td>
-            ${scoreCells}
-            <td class="px-3 py-2 font-mono text-xs">${timeCell}</td>
+            ${renderScoreCells({ r, turn, s, isCurrent, isFuture, scoreOptions, noObjectives })}
+            <td class="px-3 py-2 font-mono text-xs">${turnMs > 0 ? formatDuration(turnMs) : "—"}</td>
           </tr>`;
-        })
-        .join(""),
-    )
-    .join("");
+  };
 
   const html = `
     <div class="overflow-hidden border border-wh-border rounded-lg">
       <table class="w-full text-sm text-left">
-        <thead class="bg-wh-card text-wh-muted uppercase tracking-wider border-b border-wh-border">
-          <tr>
-            <th class="px-3 py-2 font-semibold">Rd</th>
-            <th class="px-3 py-2 font-semibold">Turn</th>
-            ${noObjectives ? "" : `<th class="px-3 py-2 font-semibold text-wh-accent">You</th><th class="px-3 py-2 font-semibold text-wh-red">Opp</th>`}
-            <th class="px-3 py-2 font-semibold">Time</th>
-          </tr>
-        </thead>
+        ${tableHead(noObjectives)}
         <tbody class="divide-y divide-wh-border">
-          ${deploymentRow}
-          ${tableRows}
+          ${deploymentRow(deploymentTime, noObjectives)}
+          ${turns.map(turnRow).join("")}
         </tbody>
-        ${
-          noObjectives
-            ? ""
-            : `<tfoot class="bg-wh-card border-t border-wh-border font-bold">
-          <tr>
-            <td class="px-3 py-2 text-wh-muted" colspan="2">Total</td>
-            <td class="px-3 py-2 text-wh-accent">${totalYou}</td>
-            <td class="px-3 py-2 text-wh-red">${totalOpponent}</td>
-            <td class="px-3 py-2"></td>
-          </tr>
-        </tfoot>`
-        }
+        ${noObjectives ? "" : totalsFoot(totalYou, totalOpponent)}
       </table>
     </div>
   `;
@@ -137,4 +95,46 @@ export function renderScoreTable({
     scoreLabel,
     scoreOptions,
   };
+}
+
+/** @param {boolean} noObjectives - only times: no You / Opp columns */
+function tableHead(noObjectives) {
+  return `<thead class="bg-wh-card text-wh-muted uppercase tracking-wider border-b border-wh-border">
+          <tr>
+            <th class="px-3 py-2 font-semibold">Rd</th>
+            <th class="px-3 py-2 font-semibold">Turn</th>
+            ${noObjectives ? "" : `<th class="px-3 py-2 font-semibold text-wh-accent">You</th><th class="px-3 py-2 font-semibold text-wh-red">Opp</th>`}
+            <th class="px-3 py-2 font-semibold">Time</th>
+          </tr>
+        </thead>`;
+}
+
+/**
+ * Round 0: how long deployment took, if it was timed
+ * @param {number | null} deploymentTime - ms
+ * @param {boolean} noObjectives
+ */
+function deploymentRow(deploymentTime, noObjectives) {
+  if (deploymentTime === null) return "";
+  return `<tr>
+          <td class="px-3 py-2 text-wh-muted font-mono">0</td>
+          <td class="px-3 py-2 text-wh-muted italic text-xs">Deployment</td>
+          ${noObjectives ? "" : `<td class="px-3 py-2 text-wh-text">—</td><td class="px-3 py-2 text-wh-text">—</td>`}
+          <td class="px-3 py-2 font-mono text-xs">${formatDuration(deploymentTime)}</td>
+        </tr>`;
+}
+
+/**
+ * @param {number} totalYou
+ * @param {number} totalOpponent
+ */
+function totalsFoot(totalYou, totalOpponent) {
+  return `<tfoot class="bg-wh-card border-t border-wh-border font-bold">
+          <tr>
+            <td class="px-3 py-2 text-wh-muted" colspan="2">Total</td>
+            <td class="px-3 py-2 text-wh-accent">${totalYou}</td>
+            <td class="px-3 py-2 text-wh-red">${totalOpponent}</td>
+            <td class="px-3 py-2"></td>
+          </tr>
+        </tfoot>`;
 }

@@ -8,32 +8,70 @@ import { formatSlug } from "../helpers.js";
 import { wizardryLine } from "../utils/wizardry.js";
 
 /**
+ * A caster's Level of Wizardry line (casting bonus, Channelling), if any
+ * @param {import("../types").Unit} caster
+ */
+function wizardryBlock(caster) {
+  const line = wizardryLine(caster, { channelling: true });
+  return line ? `<div class="-mt-1 mb-2">${line}</div>` : "";
+}
+
+/** A badge by a caster's name: Lore Familiar, Arcane Familiar */
+const badgeHtml = (badge) =>
+  badge
+    ? `<span class="text-xs bg-wh-purple/20 text-wh-purple px-1.5 py-0.5 rounded">${badge}</span>`
+    : "";
+
+/**
  * @param {import("../types").Army} army
  * @param {import("../types").Unit[]} casters
  * @returns {string}
  */
 export function renderSpellSelection(army, casters) {
   const selections = getSpellSelections();
-
   return `
     <div class="bg-wh-surface rounded-lg border border-wh-border p-4">
       <h3 class="text-sm font-bold text-wh-purple mb-3">Wizards</h3>
 
-      ${casters
-        .map((caster) => {
-          const allBound =
-            caster.lores.length > 0 &&
-            caster.lores.every((l) => LORES[l]?.bound);
-          if (allBound) {
-            const boundSpells = caster.lores.flatMap(
-              (l) => LORES[l]?.spells || [],
-            );
-            return `
+      ${casters.map((caster) => renderCaster(caster, selections[caster.id] || {})).join("")}
+    </div>
+  `;
+}
+
+/**
+ * A caster's section: bound spells only (nothing to choose); every lore's
+ * spells (an Arcane Familiar, or a Lore Familiar with two lores); or its
+ * core lore's
+ * @param {import("../types").Unit} caster
+ * @param {Record<string, boolean>} unitSelections
+ */
+function renderCaster(caster, unitSelections) {
+  if (caster.lores.length > 0 && caster.lores.every((l) => LORES[l]?.bound))
+    return renderBoundCaster(caster);
+  const { canChoose, multiLore } = caster.spellSelectionMode ?? {};
+  if (multiLore)
+    return renderAllLoresCasterSection(
+      caster,
+      unitSelections,
+      "Arcane Familiar",
+    );
+  if (canChoose && caster.lores.length === 2)
+    return renderAllLoresCasterSection(caster, unitSelections, "Lore Familiar");
+  return renderCoreLoreCaster(caster, unitSelections);
+}
+
+/**
+ * A caster with only bound spells: always available, nothing to choose
+ * @param {import("../types").Unit} caster
+ */
+function renderBoundCaster(caster) {
+  const boundSpells = caster.lores.flatMap((l) => LORES[l]?.spells || []);
+  return `
               <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
                 <div class="mb-2">
                   <span class="font-semibold text-wh-text">${caster.name}</span>
                 </div>
-${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizardryLine(caster, { channelling: true })}</div>` : ""}
+${wizardryBlock(caster)}
                 <p class="text-xs text-wh-muted mb-2">Bound Spells — always available, no selection required.</p>
                 <div class="space-y-1">
                   ${boundSpells
@@ -49,65 +87,53 @@ ${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizar
                 </div>
               </div>
             `;
-          }
+}
 
-          const unitSelections = selections[caster.id] || {};
-          const { canChoose, multiLore, maxSpells } =
-            caster.spellSelectionMode ?? {};
-
-          if (multiLore) {
-            return renderAllLoresCasterSection(
-              caster,
-              unitSelections,
-              "Arcane Familiar",
-            );
-          }
-          if (canChoose && caster.lores.length === 2) {
-            return renderAllLoresCasterSection(
-              caster,
-              unitSelections,
-              "Lore Familiar",
-            );
-          }
-
-          const coreLoreKey =
-            caster.activeLore ||
-            (caster.lores.length > 0 ? caster.lores[0] : null);
-
-          return `
-          <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
-            <div class="flex items-center gap-2 mb-2">
-              <span class="font-semibold text-wh-text">${caster.name}</span>
-              ${canChoose ? '<span class="text-xs bg-wh-purple/20 text-wh-purple px-1.5 py-0.5 rounded">Lore Familiar</span>' : ""}
-            </div>
-${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizardryLine(caster, { channelling: true })}</div>` : ""}
-
-            <!-- Core lore selector -->
-            ${
-              caster.lores.length > 1
-                ? `
+/**
+ * A caster choosing from one core lore (a select when it has several),
+ * with its faction lores' signature spells
+ * @param {import("../types").Unit} caster
+ * @param {Record<string, boolean>} unitSelections
+ */
+function renderCoreLoreCaster(caster, unitSelections) {
+  const { canChoose, maxSpells } = caster.spellSelectionMode ?? {};
+  const coreLoreKey =
+    caster.activeLore || (caster.lores.length > 0 ? caster.lores[0] : null);
+  const loreChoice =
+    caster.lores.length > 1
+      ? `
               <div class="mb-3">
                 <label class="text-xs text-wh-muted">Core Lore:</label>
                 <select class="lore-select bg-wh-card border border-wh-border rounded px-2 py-1 text-sm text-wh-text ml-1"
                   data-unit-id="${caster.id}">
                   ${caster.lores
-                    .map((l) => {
-                      const lore = LORES[l];
-                      return `<option value="${l}" ${l === coreLoreKey ? "selected" : ""}>
-                      ${lore ? lore.name : formatSlug(l)}
-                    </option>`;
-                    })
+                    .map(
+                      (
+                        l,
+                      ) => `<option value="${l}" ${l === coreLoreKey ? "selected" : ""}>
+                      ${LORES[l] ? LORES[l].name : formatSlug(l)}
+                    </option>`,
+                    )
                     .join("")}
                 </select>
               </div>
             `
-                : `
+      : `
               <div class="mb-3">
                 <span class="text-xs text-wh-muted">Core Lore:</span>
                 <span class="text-sm text-wh-text ml-1">${coreLoreKey && LORES[coreLoreKey] ? LORES[coreLoreKey].name : "None"}</span>
               </div>
-            `
-            }
+            `;
+  return `
+          <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="font-semibold text-wh-text">${caster.name}</span>
+              ${canChoose ? badgeHtml("Lore Familiar") : ""}
+            </div>
+${wizardryBlock(caster)}
+
+            <!-- Core lore selector -->
+            ${loreChoice}
 
             ${maxSpells === 1 ? '<p class="text-xs text-wh-muted mb-2">Cursed Coven: choose 1 spell from the selected lore.</p>' : ""}
             <div class="spell-list" data-unit-id="${caster.id}" data-lore="${coreLoreKey || ""}">
@@ -115,37 +141,28 @@ ${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizar
             </div>
           </div>
         `;
-        })
-        .join("")}
-    </div>
-  `;
 }
 
 function renderAllLoresCasterSection(caster, unitSelections, badge) {
   const renderableLores = caster.lores.filter(
     (loreKey) => !LORES[loreKey]?.bound,
   );
+  const head = (indent) => `
+${indent}<div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
+${indent}  <div class="flex items-center gap-2 mb-2">
+${indent}    <span class="font-semibold text-wh-text">${caster.name}</span>
+${indent}    ${badgeHtml(badge)}
+${indent}  </div>
+${wizardryBlock(caster)}`;
 
   if (renderableLores.length === 0) {
-    return `
-      <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
-        <div class="flex items-center gap-2 mb-2">
-          <span class="font-semibold text-wh-text">${caster.name}</span>
-          <span class="text-xs bg-wh-purple/20 text-wh-purple px-1.5 py-0.5 rounded">${badge}</span>
-        </div>
-${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizardryLine(caster, { channelling: true })}</div>` : ""}
+    return `${head("      ")}
         <p class="text-xs text-wh-muted">No spells available.</p>
       </div>
     `;
   }
 
-  return `
-    <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
-      <div class="flex items-center gap-2 mb-2">
-        <span class="font-semibold text-wh-text">${caster.name}</span>
-        <span class="text-xs bg-wh-purple/20 text-wh-purple px-1.5 py-0.5 rounded">${badge}</span>
-      </div>
-${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizardryLine(caster, { channelling: true })}</div>` : ""}
+  return `${head("    ")}
       <p class="text-xs text-wh-muted mb-3">Select spells from all available lores.</p>
       ${renderableLores
         .map((loreKey) => {
@@ -175,6 +192,33 @@ ${wizardryLine(caster, { channelling: true }) ? `<div class="-mt-1 mb-2">${wizar
   `;
 }
 
+/**
+ * A signature spell's checkbox, with the lore it's from
+ * @param {{ loreKey: string, loreName: string, loreClass: string, spell: any }} sig
+ *   loreClass: the core lore's name muted, a faction lore's purple
+ * @param {string} unitId
+ * @param {Record<string, boolean>} unitSelections
+ */
+function signatureCheckbox(
+  { loreKey, loreName, loreClass, spell },
+  unitId,
+  unitSelections,
+) {
+  const spellKey = `${loreKey}:${spell.num}:${spell.name}`;
+  return `
+            <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer">
+              <input type="checkbox" class="spell-checkbox accent-wh-purple"
+                data-unit-id="${unitId}" data-spell-key="${spellKey}"
+                ${unitSelections[spellKey] ? "checked" : ""} />
+              <span class="font-mono text-xs text-wh-muted w-4">S</span>
+              <span class="text-wh-text flex-1">${spell.name}</span>
+              <span class="text-xs ${loreClass}">${loreName}</span>
+              <span class="spell-type-${spell.type} text-xs">${getSpellTypeLabel(spell.type)}</span>
+              <span class="text-wh-accent font-mono text-xs">${spell.cv}</span>
+            </label>
+          `;
+}
+
 function renderCasterSpells(
   coreLoreKey,
   caster,
@@ -184,9 +228,6 @@ function renderCasterSpells(
   const coreLore = LORES[coreLoreKey];
   if (!coreLore)
     return `<p class="text-sm text-wh-muted">Unknown lore: ${coreLoreKey}</p>`;
-
-  const coreSignatures = coreLore.spells.filter((s) => s.num === "S");
-  const numberedSpells = coreLore.spells.filter((s) => s.num !== "S");
 
   // canChoose (Lore Familiar) and maxSpells === 1 (Cursed Coven) both render all
   // spells as a flat checkbox list rather than the standard signature/numbered split.
@@ -201,65 +242,37 @@ function renderCasterSpells(
     `;
   }
 
-  const factionSignatures = [];
-  for (const fKey of factionLoreKeys) {
-    const fLore = LORES[fKey];
-    if (!fLore) continue;
-    for (const s of fLore.spells) {
-      if (s.num === "S") {
-        factionSignatures.push({
+  // the core lore's signature spells, then its faction lores'
+  const signatures = [
+    ...coreLore.spells
+      .filter((s) => s.num === "S")
+      .map((spell) => ({
+        loreKey: coreLoreKey,
+        loreName: coreLore.name,
+        loreClass: "text-wh-muted",
+        spell,
+      })),
+    ...factionLoreKeys.flatMap((fKey) =>
+      (LORES[fKey]?.spells ?? [])
+        .filter((s) => s.num === "S")
+        .map((spell) => ({
           loreKey: fKey,
-          loreName: fLore.name,
-          spell: s,
-        });
-      }
-    }
-  }
+          loreName: LORES[fKey].name,
+          loreClass: "text-wh-purple",
+          spell,
+        })),
+    ),
+  ];
+  const numberedSpells = coreLore.spells.filter((s) => s.num !== "S");
 
-  let html = "";
-
-  html += `
+  let html = `
     <div class="mb-3">
       <div class="text-xs text-wh-muted mb-1">Signature Spells:</div>
       <div class="space-y-1">
-        ${coreSignatures
-          .map((spell) => {
-            const spellKey = `${coreLoreKey}:${spell.num}:${spell.name}`;
-            return `
-            <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer">
-              <input type="checkbox" class="spell-checkbox accent-wh-purple"
-                data-unit-id="${caster.id}" data-spell-key="${spellKey}"
-                ${unitSelections[spellKey] ? "checked" : ""} />
-              <span class="font-mono text-xs text-wh-muted w-4">S</span>
-              <span class="text-wh-text flex-1">${spell.name}</span>
-              <span class="text-xs text-wh-muted">${coreLore.name}</span>
-              <span class="spell-type-${spell.type} text-xs">${getSpellTypeLabel(spell.type)}</span>
-              <span class="text-wh-accent font-mono text-xs">${spell.cv}</span>
-            </label>
-          `;
-          })
-          .join("")}
-        ${factionSignatures
-          .map(({ loreKey, loreName, spell }) => {
-            const spellKey = `${loreKey}:${spell.num}:${spell.name}`;
-            return `
-            <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer">
-              <input type="checkbox" class="spell-checkbox accent-wh-purple"
-                data-unit-id="${caster.id}" data-spell-key="${spellKey}"
-                ${unitSelections[spellKey] ? "checked" : ""} />
-              <span class="font-mono text-xs text-wh-muted w-4">S</span>
-              <span class="text-wh-text flex-1">${spell.name}</span>
-              <span class="text-xs text-wh-purple">${loreName}</span>
-              <span class="spell-type-${spell.type} text-xs">${getSpellTypeLabel(spell.type)}</span>
-              <span class="text-wh-accent font-mono text-xs">${spell.cv}</span>
-            </label>
-          `;
-          })
-          .join("")}
+        ${signatures.map((sig) => signatureCheckbox(sig, caster.id, unitSelections)).join("")}
       </div>
     </div>
   `;
-
   if (numberedSpells.length > 0) {
     html += `
       <div>
@@ -270,7 +283,6 @@ function renderCasterSpells(
       </div>
     `;
   }
-
   return html;
 }
 

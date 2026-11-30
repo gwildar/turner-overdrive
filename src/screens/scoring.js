@@ -12,25 +12,74 @@ import {
 import { renderScoreTable } from "./scoring-table.js";
 import { panel } from "../context/panel.js";
 
+/** A score <select>'s options, with the current value chosen */
+const scoreOptionsHtml = (options, current) =>
+  options
+    .map(
+      (v) =>
+        `<option value="${v}" ${current === v ? "selected" : ""}>${v}</option>`,
+    )
+    .join("");
+
 /**
+ * A past turn's score cells (you, opponent) in the table: the current
+ * turn's as plain numbers (it's chosen above), later turns' as —, earlier
+ * turns' as selects to correct them
+ */
+function historyScoreCells({
+  r,
+  turn,
+  s,
+  isCurrent,
+  isFuture,
+  scoreOptions,
+  noObjectives,
+}) {
+  if (noObjectives) return "";
+  const cell = (player) => {
+    const val = s[player];
+    if (isCurrent)
+      return `<td class="px-3 py-2 text-wh-text font-bold">${val}</td>`;
+    if (isFuture) return `<td class="px-3 py-2 text-wh-muted">—</td>`;
+    return `<td class="px-3 py-2"><select data-hist-round="${r}" data-hist-turn="${turn}" data-hist-player="${player}" class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-sm outline-none focus:border-wh-accent transition-colors">${scoreOptionsHtml(scoreOptions, val)}</select></td>`;
+  };
+  return `${cell("you")}${cell("opponent")}`;
+}
+
+/**
+ * This turn's scores, to choose
+ * @param {number[]} scoreOptions
+ * @param {{ you: number, opponent: number }} current
+ */
+function currentScoreSelects(scoreOptions, current) {
+  const select = (id, label, value) => `
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-wh-muted mb-1">${label}</label>
+          <select id="${id}" class="w-full bg-wh-card border border-wh-border text-wh-text rounded p-2 outline-none focus:border-wh-accent transition-colors">
+            ${scoreOptionsHtml(scoreOptions, value)}
+          </select>
+        </div>`;
+  return `<div class="grid grid-cols-2 gap-4 mb-6">${select("score-you", "Your Score", current.you)}${select("score-opponent", "Opponent Score", current.opponent)}
+      </div>`;
+}
+
+/** Orion's Wild Hunt: the bonus for its nominated model */
+const WORTHY_OF_KURNOUS = `
+      <div class="mt-4 bg-wh-surface border border-wh-purple/30 rounded-lg p-3">
+        <div class="text-xs font-semibold text-wh-purple mb-1">Worthy of Kurnous</div>
+        <div class="text-xs text-wh-muted">+100 VP if the nominated model is slain, flees, or is fleeing at game end</div>
+      </div>`;
+
+/**
+ * The Scoring panel: this turn's scores, the table of every turn so far,
+ * and End Game
  * @param {import("../types").Army | null} [army]
  * @returns {string}
  */
 export function renderScoringUI(army = null) {
   const scores = getScores();
   const round = getRound();
-  const isOpponentTurn = getIsOpponentTurn();
-  const turnKey = isOpponentTurn ? "opponent" : "you";
-  const firstTurn = getFirstTurn();
-  const timings = getTimings();
-  const deploymentTime = getDeploymentTime();
-  const scenarioOpts = getScenarioOptions();
-
-  const currentTurnScores = (scores[round] && scores[round][turnKey]) || {
-    you: 0,
-    opponent: 0,
-  };
-
+  const turnKey = getIsOpponentTurn() ? "opponent" : "you";
   const {
     html: tableHtml,
     noObjectives,
@@ -39,31 +88,14 @@ export function renderScoringUI(army = null) {
   } = renderScoreTable({
     scores,
     round,
-    firstTurn,
+    firstTurn: getFirstTurn(),
     turnKey,
-    timings,
-    deploymentTime,
-    scenarioOpts,
-    renderScoreCells({
-      r,
-      turn,
-      s,
-      isCurrent,
-      isFuture,
-      scoreOptions: opts,
-      noObjectives: noObj,
-    }) {
-      if (noObj) return "";
-      const scoreSelect = (player) => {
-        const val = s[player];
-        if (isCurrent)
-          return `<td class="px-3 py-2 text-wh-text font-bold">${val}</td>`;
-        if (isFuture) return `<td class="px-3 py-2 text-wh-muted">—</td>`;
-        return `<td class="px-3 py-2"><select data-hist-round="${r}" data-hist-turn="${turn}" data-hist-player="${player}" class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-sm outline-none focus:border-wh-accent transition-colors">${opts.map((v) => `<option value="${v}" ${val === v ? "selected" : ""}>${v}</option>`).join("")}</select></td>`;
-      };
-      return `${scoreSelect("you")}${scoreSelect("opponent")}`;
-    },
+    timings: getTimings(),
+    deploymentTime: getDeploymentTime(),
+    scenarioOpts: getScenarioOptions(),
+    renderScoreCells: historyScoreCells,
   });
+  const current = scores[round]?.[turnKey] || { you: 0, opponent: 0 };
 
   return `
     ${panel(
@@ -71,36 +103,11 @@ export function renderScoringUI(army = null) {
       scoreLabel,
       `
 
-      ${
-        noObjectives
-          ? ""
-          : `<div class="grid grid-cols-2 gap-4 mb-6">
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-wh-muted mb-1">Your Score</label>
-          <select id="score-you" class="w-full bg-wh-card border border-wh-border text-wh-text rounded p-2 outline-none focus:border-wh-accent transition-colors">
-            ${scoreOptions.map((v) => `<option value="${v}" ${currentTurnScores.you === v ? "selected" : ""}>${v}</option>`).join("")}
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-wh-muted mb-1">Opponent Score</label>
-          <select id="score-opponent" class="w-full bg-wh-card border border-wh-border text-wh-text rounded p-2 outline-none focus:border-wh-accent transition-colors">
-            ${scoreOptions.map((v) => `<option value="${v}" ${currentTurnScores.opponent === v ? "selected" : ""}>${v}</option>`).join("")}
-          </select>
-        </div>
-      </div>`
-      }
+      ${noObjectives ? "" : currentScoreSelects(scoreOptions, current)}
 
       ${tableHtml}
 
-      ${
-        army?.composition === "orions-wild-hunt"
-          ? `
-      <div class="mt-4 bg-wh-surface border border-wh-purple/30 rounded-lg p-3">
-        <div class="text-xs font-semibold text-wh-purple mb-1">Worthy of Kurnous</div>
-        <div class="text-xs text-wh-muted">+100 VP if the nominated model is slain, flees, or is fleeing at game end</div>
-      </div>`
-          : ""
-      }
+      ${army?.composition === "orions-wild-hunt" ? WORTHY_OF_KURNOUS : ""}
 
       <div class="mt-4 flex justify-end">
         <button id="end-game-btn"

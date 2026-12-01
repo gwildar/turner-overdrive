@@ -11,7 +11,40 @@ import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
 import { isMachineWeaponRule } from "../helpers.js";
 import { findMount, isBigMount, longestKeyIn, mountedTW } from "./resolve.js";
 
-export const HAND_WEAPON = { name: "Hand Weapon", s: "S", ap: "—", rules: [] };
+export const HAND_WEAPON = {
+  name: "Hand Weapon",
+  s: "S",
+  ap: "—",
+  rules: [],
+  magicalAttacks: false,
+  poisonedAttacks: false,
+  rulesText: "",
+};
+
+/**
+ * A weapon with what its rules mean for the card, read once from their
+ * text: Magical and Poisoned Attacks (shown as tags), and the rest of its
+ * rules as a line (an Extra Attacks rule its A already shows left out)
+ * @template {{ rules?: string[], attacks?: any }} W
+ * @param {W} w
+ * @returns {W & { magicalAttacks: boolean, poisonedAttacks: boolean, rulesText: string }}
+ */
+export function withRuleFlags(w) {
+  const rules = w.rules ?? [];
+  const magical = (r) => /^Magical Attacks/i.test(r);
+  const poisoned = (r) => /^Poisoned Attacks/i.test(r);
+  const extra = (r) => Boolean(w.attacks) && /^Extra Attacks\s*\(/i.test(r);
+  return {
+    ...w,
+    magicalAttacks: rules.some(magical),
+    poisonedAttacks: rules.some((r) =>
+      r.toLowerCase().includes("poisoned attacks"),
+    ),
+    rulesText: rules
+      .filter((r) => !magical(r) && !poisoned(r) && !extra(r))
+      .join(", "),
+  };
+}
 
 /** @param {import("../types").Unit} unit */
 function findVirtueAttacks(unit) {
@@ -107,7 +140,7 @@ function unmatchedWeapons(keys, matched) {
  * @returns {boolean}
  */
 export function isWeaponMagical(w) {
-  return w.rules?.some((r) => /^Magical Attacks/i.test(r)) || false;
+  return Boolean(/** @type {any} */ (w).magicalAttacks);
 }
 
 /** A profile line for a mount: T "-" or "(+N)", Ld "-" */
@@ -132,13 +165,13 @@ function getChampionWeapons(unit) {
   );
   if (!item) return null;
   return [
-    {
+    withRuleFlags({
       name: item.name,
       s: item.s || "S",
       ap: item.ap || "—",
       rules: item.effect ? [item.effect] : [],
       attacks: item.attacks || null,
-    },
+    }),
   ];
 }
 
@@ -450,6 +483,9 @@ export function fightersOf(unit) {
       weapons: mountWeapons,
       armourBane: mountStats.armourBane,
     });
+
+  // what each weapon's rules mean for the card, read once
+  for (const f of fighters) f.weapons = f.weapons.map(withRuleFlags);
 
   return {
     fighters,

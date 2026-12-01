@@ -6,6 +6,7 @@ import {
   findMagicWeapon,
   isWeaponMagical,
   MAGIC_TAGS,
+  withRuleFlags,
 } from "../parsers/profiles.js";
 
 /**
@@ -143,8 +144,7 @@ export function buildMountWeaponTags(w) {
  * @returns {import("../types").WeaponTags}
  */
 export function weaponPoisonTags(w) {
-  if (!w.rules?.some((r) => r.toLowerCase().includes("poisoned attacks")))
-    return { inline: "", sub: "" };
+  if (!w.poisonedAttacks) return { inline: "", sub: "" };
   return {
     inline:
       '<span class="text-wh-phase-combat font-mono ml-1">\u2620\uFE0F</span>',
@@ -374,7 +374,7 @@ function detachmentProfiles(unit) {
       ws: dStats?.WS || "?",
       s: dStats?.S || "?",
       a: dStats?.A || "?",
-      weapons: d.weapons || [],
+      weapons: (d.weapons || []).map(withRuleFlags),
     };
   });
 }

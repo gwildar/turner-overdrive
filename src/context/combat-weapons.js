@@ -54,31 +54,6 @@ function mergeStrength(baseS, weaponS) {
   return weaponS;
 }
 
-// Rules already represented visually (tags, stats) — stripped from the rules text line
-const REDUNDANT_RULE_PATTERNS = [
-  { pattern: /^Extra Attacks\s*\(/i, condition: (w) => w.attacks },
-  { pattern: /^Magical Attacks/i },
-  { pattern: /^Poisoned Attacks/i },
-];
-
-/**
- * A weapon's rules as a line of text, without those its tags already show
- * @param {import("../types").CombatWeapon | import("../types").ResolvedWeapon} w
- * @returns {string}
- */
-function stripRedundantRules(w) {
-  if (!w.rules?.length) return "";
-  return w.rules
-    .filter(
-      (r) =>
-        !REDUNDANT_RULE_PATTERNS.some(
-          ({ pattern, condition }) =>
-            (!condition || condition(w)) && pattern.test(r),
-        ),
-    )
-    .join(", ");
-}
-
 /**
  * A plain descriptor for one weapon row — no HTML yet
  * @param {{ i?: any, ws?: any, s?: any }} f - the fighter's I, WS and S
@@ -115,7 +90,7 @@ function buildWeaponRow(
     label: label || null,
     name: weapon.name,
     ap: applyApMod(weapon.ap, apMod),
-    rules: stripRedundantRules(weapon),
+    rules: weapon.rulesText,
     tags,
   };
 }
@@ -183,7 +158,7 @@ function mountRows(m, rider, apMod, woundsLeft = null) {
     name: m.name || "Mount",
     s: "",
     ap: "—",
-    rules: m.armourBane ? [`Armour Bane (${m.armourBane})`] : [],
+    rulesText: m.armourBane ? `Armour Bane (${m.armourBane})` : "",
   };
   return [buildWeaponRow(f, m.a, weapon, null, null, apMod, woundsLeft)];
 }

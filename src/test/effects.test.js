@@ -1,3 +1,4 @@
+import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   isActive,
@@ -183,6 +184,7 @@ describe("the gaps", () => {
         displayName: "Blessings of Khaine",
       },
     ];
+    addCombatProfile(army.units[0]); // re-worked out, as when the army is read
     startGame(army);
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
     renderGameScreen(army);
@@ -202,6 +204,7 @@ describe("the gaps", () => {
       ...(bsb.specialRules ?? []),
       { id: "wight banner", displayName: "Wight Banner" },
     ];
+    addCombatProfile(bsb); // re-worked out, as when the army is read
     startGame(army);
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
     renderGameScreen(army);

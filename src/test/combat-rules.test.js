@@ -1,3 +1,4 @@
+import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
 import {
@@ -349,6 +350,7 @@ describe("a joined character's item that poisons the whole unit", () => {
         grantsRules: ["poisoned attacks"],
       },
     ];
+    addCombatProfile(baron); // re-worked out, as when the army is read
     saveCharacterAssignments({ [baron.id]: knights.id });
     const card = buildCombatEntries(army).find(
       (e) => e.unitName === "Knight of the Realm",

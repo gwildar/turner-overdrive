@@ -35,7 +35,7 @@ import {
 } from "../data/army-compositions.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { getSupplementVersion } from "../state.js";
-import { fightersOf } from "./profiles.js";
+import { combatKitOf, fightersOf } from "./profiles.js";
 
 const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => i.name.toLowerCase()));
 
@@ -502,6 +502,22 @@ function unitFromList(u, ruleset = CORE_RULESET) {
 }
 
 /**
+ * Work out what a unit's combat card shows that never changes in a game:
+ * who fights and with what, its fighting body, what it carries into
+ * combat. Done once when the army is read; a unit changed afterwards (only
+ * tests do that) needs it again.
+ * @param {import("../types").Unit} unit
+ */
+export function addCombatProfile(unit) {
+  const profile = fightersOf(unit);
+  if (profile) {
+    unit.fighters = profile.fighters;
+    unit.combatBody = profile.body;
+  }
+  unit.combatKit = combatKitOf(unit);
+}
+
+/**
  * An army list, with the rules data applied: the Army every screen reads
  * @param {import("../types").ListArmy} list
  * @returns {import("../types").Army}
@@ -540,13 +556,7 @@ export function armyFromList(list) {
 
   // who fights and with what, worked out once (after the composition's
   // rules, which can change them)
-  for (const unit of units) {
-    const profile = fightersOf(unit);
-    if (profile) {
-      unit.fighters = profile.fighters;
-      unit.combatBody = profile.body;
-    }
-  }
+  units.forEach(addCombatProfile);
 
   const phaseConfig = ARMY_PHASE_CONFIG[list.army] || {};
   return {

@@ -1,3 +1,4 @@
+import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
 import {
@@ -176,6 +177,7 @@ describe("buildCombatLeadershipData — Large Target mounts extend command range
     const army = loadArmy("dark-elves");
     const general = army.units.find((u) => u.isGeneral);
     general.mount = null;
+    addCombatProfile(general); // re-worked out, as when the army is read
     expect(buildCombatLeadershipData(army).generalRange).toBe(12);
   });
 });
@@ -201,6 +203,7 @@ describe("buildCombatEntries — combat rules granted by the mount", () => {
   it("marks Strike First from a mount as the mount's", () => {
     const army = loadArmy("bretonnia");
     army.units.find((u) => u.name === "Baron").mount.rules.push("Strike First");
+    addCombatProfile(army.units.find((u) => u.name === "Baron")); // re-worked out, as when the army is read
     expect(entryFor(army, "Baron").combatRules).toContain(
       "Strike First (mount)",
     );
@@ -214,6 +217,7 @@ describe("buildCombatEntries — combat rules granted by the mount", () => {
       displayName: "First Charge",
       phases: [],
     });
+    addCombatProfile(baron); // re-worked out, as when the army is read
     const rules = entryFor(army, "Baron").combatRules;
     expect(rules.filter((r) => r === "First Charge")).toHaveLength(1);
   });

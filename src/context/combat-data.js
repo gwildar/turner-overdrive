@@ -1,5 +1,5 @@
 import { isCharacter, joinedCharacters } from "../utils/characters.js";
-import { hasRule, isMachineWeaponRule } from "../helpers.js";
+import { hasRule } from "../helpers.js";
 import { isBigMount, mountedTW } from "../parsers/resolve.js";
 import {
   HAND_WEAPON,
@@ -10,7 +10,15 @@ import {
   extraAttackBonus,
   mountCrewProfiles,
   fightersOf,
+  combatKitOf,
 } from "../parsers/profiles.js";
+
+/**
+ * What a unit carries into combat: worked out when the army was read (an
+ * army saved by an older version of the app, or made in a test, has none)
+ * @param {import("../types").Unit} unit
+ */
+const kitOf = (unit) => unit.combatKit ?? combatKitOf(unit);
 
 export { HAND_WEAPON };
 import { formationOf } from "./formation.js";
@@ -24,15 +32,6 @@ import {
   wardWithBlessing,
 } from "./blessing.js";
 import { getBlessingLost } from "../state.js";
-
-/** @param {import("../types").Unit} unit */
-function detectSingleUseItems(unit) {
-  return (unit.magicItems || []).filter(
-    (item) =>
-      (item.type === "armour" || item.type === "talisman") &&
-      item.effect?.toLowerCase().includes("single use"),
-  );
-}
 
 /** @param {import("../types").Unit} unit */
 function hasRiderMagicalAttacks(unit) {
@@ -174,169 +173,6 @@ export function mergeTagParts(t1, t2) {
     inline: t1.inline + t2.inline,
     sub: [t1.sub, t2.sub].filter(Boolean).join(""),
   };
-}
-
-const COMBAT_VOWS = ["the grail vow", "the questing vow"];
-
-/** @param {import("../types").Unit} unit */
-function buildItemNames(unit) {
-  const names = (unit.magicItems || []).map((item) => item.name);
-  for (const rule of unit.specialRules || []) {
-    const lower = rule.displayName?.toLowerCase();
-    if (
-      lower &&
-      COMBAT_VOWS.includes(lower) &&
-      !names.some((n) => n.toLowerCase() === lower)
-    ) {
-      names.push(rule.displayName);
-    }
-  }
-  return names;
-}
-
-/** @param {import("../types").Unit} u */
-function buildFilteredItems(u) {
-  const suItems = detectSingleUseItems(u);
-  const suNames = new Set(suItems.map((i) => i.name.toLowerCase()));
-  const bannerNames = [];
-  const bannerLabels = {};
-  const itemNames = buildItemNames(u).filter((n) => {
-    if (suNames.has(n.toLowerCase())) return false;
-    const item = (u.magicItems || []).find((i) => i.name === n);
-    if (!item) return true; // vow entries — always show
-    if (item.type === "banner" || item.type === "standard") {
-      bannerNames.push(n);
-      if (item.label) bannerLabels[n] = item.label;
-      return false;
-    }
-    if (
-      item.mr &&
-      !item.ward &&
-      !item.regen &&
-      !item.armourBase &&
-      !item.armourMod
-    )
-      return false;
-    if (
-      item.type === "weapon" &&
-      item.phases &&
-      !item.phases.includes("combat")
-    )
-      return false;
-    // arcane items and bound-spell items are listed with the spells (or,
-    // like the Lore Familiar, only matter when choosing spells)
-    if (item.type === "arcane-item" || item.boundSpell) return false;
-    return true;
-  });
-  return { itemNames, bannerNames, bannerLabels, singleUseItems: suItems };
-}
-
-const COMBAT_RELEVANT_RULES = [
-  "Untutored Arcanist",
-  "armour bane",
-  "beguiling aura",
-  "killing blow",
-  "flaming attacks",
-  "immune to psychology",
-  "stubborn",
-  "unbreakable",
-  "frenzy",
-  "hatred",
-  "eternal hatred",
-  "counter charge",
-  "furious charge",
-  "first charge",
-  "finest warhorses",
-  "lance formation",
-  "peasantry",
-  "strike first",
-  "strike last",
-  "cleaving blow",
-  "multiple wounds",
-  "shield of the lady",
-  "aura of the lady",
-  "living saints",
-  "murderous",
-  "elven reflexes",
-  "mighty constitution",
-  "valour of ages",
-  "arcane backlash",
-  "unstable",
-  "aspect of the hound",
-  "aspect of the bear",
-  "aspect of the boar",
-  "aspect of the cat",
-  "dance of death",
-  "dark venom",
-  "manbane",
-  "rune of khaine",
-  "stony stare",
-  "wilful beast",
-  "witchbrew",
-  "sea dragon cloak",
-  "abyssal howl",
-  "monster handlers",
-];
-
-// Rules that apply only to the controlling model (rider/handler), not beasts or mounts
-const RIDER_ONLY_RULES = new Set(["strike first", "elven reflexes"]);
-// Troop types where rider and mount are distinct models (Elven Reflexes applies to rider only)
-const CAVALRY_TROOP_TYPES = new Set(["LC", "HC", "MCa"]);
-
-const MOUNT_CHARGE_RULES = ["Counter Charge", "Furious Charge", "First Charge"];
-
-/**
- * @param {import("../types").Unit} unit
- * @returns {string[]}
- */
-function extractCombatRules(unit) {
-  const hasMount = !!unit.mount;
-  const isCavalryMount = hasMount && !isBigMount(unit.mount);
-  // Regular cavalry units store their type in stats.troopType with no explicit mount object
-  const hasCavalryTroopType = (unit.stats?.[0]?.troopType ?? []).some((t) =>
-    CAVALRY_TROOP_TYPES.has(t),
-  );
-  const isRiderContext = isCavalryMount || hasCavalryTroopType;
-  const hasDetachments = (unit.detachments?.length ?? 0) > 0;
-  const results = [];
-  for (const rule of unit.specialRules || []) {
-    // a war machine's crew fight with their own weapons, not the cannon's
-    if (isMachineWeaponRule(unit, rule.displayName || "")) continue;
-    const lower = (rule.displayName || "")
-      .toLowerCase()
-      .replace(/\s*\([^)]*\)/g, "")
-      .replace(/\s*\{[^}]*\}/g, "")
-      .trim();
-    if (COMBAT_RELEVANT_RULES.some((cr) => lower.includes(cr))) {
-      let displayName = rule.displayName.replace(/\s*\{[^}]*\}/g, "").trim();
-      if (lower === "elven reflexes") {
-        if (isRiderContext) displayName += " (rider)";
-        else if (hasDetachments) displayName += " (handler)";
-      } else if (RIDER_ONLY_RULES.has(lower)) {
-        if (hasMount) displayName += " (rider)";
-        else if (hasDetachments) displayName += " (handler)";
-      }
-      results.push(displayName);
-    }
-  }
-  // Charge rules the mount brings (e.g. a Bretonnian Warhorse's Counter Charge
-  // and First Charge). Strike First is labelled because it only affects the mount.
-  const mountRules = unit.mount?.rules ?? [];
-  for (const name of MOUNT_CHARGE_RULES) {
-    if (
-      mountRules.includes(name) &&
-      !results.some((r) => r.toLowerCase().includes(name.toLowerCase()))
-    ) {
-      results.push(name);
-    }
-  }
-  if (mountRules.includes("Strike First")) {
-    results.push("Strike First (mount)");
-  }
-  // every war machine: its crew flee and leave it if it Breaks
-  if (unit.stats?.[0]?.troopType?.includes("WM"))
-    results.push("We're Not Paid to Fight");
-  return results;
 }
 
 /**
@@ -584,7 +420,7 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
   const isRiddenMonster = isBigMount(mount);
   const mountFights = mount?.a && mount.a !== "-";
   const tw = mountedTW(parseInt(stats?.T) || 0, parseInt(stats?.W) || 0, mount);
-  const { itemNames, singleUseItems } = buildFilteredItems(char);
+  const { itemNames, singleUseItems, combatRules } = kitOf(char);
   return {
     name: char.name,
     points: char.points,
@@ -611,7 +447,7 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     crew: isRiddenMonster && mount.crew ? mountCrewProfiles(mount) : [],
     impactHits: isRiddenMonster ? (mount.impactHits ?? null) : null,
     tags: buildRiderTags(char, grantedRules),
-    combatRules: extractCombatRules(char),
+    combatRules,
     itemNames,
     singleUseItems,
     spells: combatSpellsOf(char),
@@ -634,7 +470,7 @@ function cardBasics(unit, joined, army) {
     unit,
     ...joined,
   ]);
-  const items = buildFilteredItems(unit);
+  const items = kitOf(unit);
   const joinedBanners = joinedCharacterBanners(joined);
   const formation = formationOf(unit, joined);
   const ld = unitLdLabel(unit);
@@ -666,7 +502,7 @@ function cardBasics(unit, joined, army) {
       itemNames: items.itemNames,
       bannerNames: [...items.bannerNames, ...joinedBanners.names],
       bannerLabels: { ...items.bannerLabels, ...joinedBanners.labels },
-      combatRules: extractCombatRules(unit),
+      combatRules: items.combatRules,
       spells: combatSpellsOf(unit),
       castingExtras: castingExtrasOf(unit, "choose-fight"),
       apMod,

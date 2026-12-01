@@ -81,11 +81,22 @@ const UNIT_NAMES = {
   "tow/dark-elves/dark-elf-crossbowmen": "Repeater Crossbowmen",
 };
 
-/** The app's lore key for a lore option ("lore-of-the-wilds" → "the-wilds") */
+/**
+ * The app's lore key for a lore option, by its name with or without "Lore
+ * of" ("Lore of the Wilds" → "the-wilds", "Lore of Daemonology" →
+ * "daemonology")
+ */
 function loreKey(id, name) {
   if (LORES[id]) return id;
   const n = name.toLowerCase();
-  return LORE_NAME_TO_KEY[n] ?? LORE_NAME_TO_KEY[`lore of ${n}`] ?? id;
+  const bare = n.replace(/^lore of /, "");
+  return (
+    LORE_NAME_TO_KEY[n] ??
+    LORE_NAME_TO_KEY[`lore of ${n}`] ??
+    LORE_NAME_TO_KEY[bare] ??
+    LORE_NAME_TO_KEY[`lore of ${bare}`] ??
+    id
+  );
 }
 
 /**

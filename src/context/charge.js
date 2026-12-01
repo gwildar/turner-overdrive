@@ -194,7 +194,7 @@ export function fearImmunity(u) {
 }
 
 /** The Fear test before a charge (tow.whfb.app/special-rules/fear) */
-const FEAR_TEST_NOTE = `<p class="text-xs text-wh-muted mb-2">Charging an enemy that causes Fear and has a higher Unit Strength takes a Leadership test first: if it fails, the charge fails. Units marked <span class="text-wh-phase-movement">No Fear test</span> don't take it.</p>`;
+const FEAR_TEST_NOTE = `<p class="text-xs text-wh-muted mb-2">Charging an enemy that causes Fear and has a higher Unit Strength takes a Leadership test first: if it fails, the charge fails. Units marked <span class="text-orange-400/70">No Fear test</span> don't take it.</p>`;
 
 /**
  * One unit's line: its name and changes, then its fly and ground charge
@@ -228,7 +228,7 @@ function renderChargeRow(
                 </div>
               </div>
               ${getStepInfo() ? chargeChips(u, chargeMods) : ""}
-              ${immune ? `<div class="text-[11px] text-wh-phase-movement mt-0.5">No Fear test (${immune})</div>` : ""}
+              ${immune ? `<div class="text-[11px] text-orange-400/70 mt-0.5">No Fear test (${immune})</div>` : ""}
               ${unitEffectLines(army, u.id, movesUnit)}
               ${
                 joined.length > 0

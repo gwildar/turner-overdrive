@@ -333,6 +333,8 @@ export interface CompositionRule {
   troopTypes?: ("cavalry" | "chariot")[];
   /** A mount's name, or part of it ("war boar") */
   withMount?: string;
+  /** Units with a shooting weapon whose name matches (a regex: "handgun|pistol") */
+  withShooting?: string;
   /** Rule ids taken away from those units instead (Solitary Fighters) */
   removes?: string[];
 }

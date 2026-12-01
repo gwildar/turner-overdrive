@@ -202,3 +202,85 @@ describe("army rules from tow.whfb.app's army pages", () => {
     ]);
   });
 });
+
+describe("Army of Infamy rules the lists don't carry", () => {
+  beforeEach(() => localStorage.clear());
+  /** a list mixing armies (Hordes of Chaos, Jade Fleet's mercenaries) */
+  const mixed = (faction, template, entries) =>
+    parseArmyList(
+      bbToList(
+        {
+          factionId: `tow/${faction}`,
+          forceTemplateId: `tow/${faction}/${template}`,
+          units: entries.map(([unitEntryId, opts = {}]) => ({
+            unitEntryId,
+            quantity: 10,
+            selectedOptions: Object.entries(opts).map(
+              ([groupId, optionId]) => ({
+                groupId,
+                optionId,
+              }),
+            ),
+          })),
+        },
+        catalog,
+      ),
+    );
+
+  it("Barrow Kingdoms: every Royal Herald has Honour Thy King (Vassals of the Great Land)", () => {
+    const a = army("tomb-kings-of-khemri", "barrow-kingdoms", ["royal-herald"]);
+    expect(hasRule(a.units[0], "honour thy king")).toBe(true);
+  });
+
+  it("Errantry Crusade: Earn Your Spurs on Knights Errant", () => {
+    const a = army("kingdom-of-bretonnia", "errantry-crusades", [
+      "knights-errant",
+    ]);
+    expect(hasRule(a.units[0], "earn your spurs")).toBe(true);
+  });
+
+  it("Royal Clans: Ancestral Fury on every unit", () => {
+    const a = army("dwarfen-mountain-holds", "royal-clan", ["dwarf-warriors"]);
+    expect(hasRule(a.units[0], "ancestral fury")).toBe(true);
+  });
+
+  it("Troll Horde: Enhanced Regeneration on units with Regeneration", () => {
+    const a = army("orc-and-goblin-tribes", "troll-horde", [
+      "stone-troll-mobs",
+    ]);
+    expect(hasRule(a.units[0], "enhanced regeneration")).toBe(true);
+  });
+
+  it("Warriors of Wind & Field: Discipline of the Dragon on Sky Lanterns", () => {
+    const a = army("grand-cathay", "warriors-of-wind-and-field", [
+      "sky-lantern",
+    ]);
+    expect(hasRule(a.units[0], "discipline of the dragon")).toBe(true);
+  });
+
+  it("Hordes of Chaos: For the Dark Gods! and An Unholy Union", () => {
+    const a = mixed("hordes-of-chaos", "hordes-of-chaos", [
+      ["tow/warriors-of-chaos/chaos-warriors"],
+    ]);
+    expect(hasRule(a.units[0], "for the dark gods!")).toBe(true);
+    expect(hasRule(a.units[0], "an unholy union")).toBe(true);
+  });
+
+  it("Jade Fleet: Cathayan Black Powder on units with handguns, not crossbows", () => {
+    const a = mixed("grand-cathay", "jade-fleet", [
+      [
+        "tow/empire-of-man/state-missile-troops",
+        { "state-missile-troops-weapons": "handguns" },
+      ],
+      // a real list always has the default kit chosen
+      [
+        "tow/empire-of-man/state-missile-troops",
+        { "state-missile-troops-default-equipment": "hand-weapons-crossbows" },
+      ],
+    ]);
+    const [guns, bows] = a.units;
+    expect(bows.shootingWeapons.map((w) => w.name)).toEqual(["Crossbow"]);
+    expect(hasRule(guns, "cathayan black powder")).toBe(true);
+    expect(hasRule(bows, "cathayan black powder")).toBe(false);
+  });
+});

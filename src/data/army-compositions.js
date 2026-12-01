@@ -77,6 +77,7 @@ export const ARMY_COMPOSITIONS = {
           "mounted-yeomen",
         ],
       },
+      { rule: "Earn Your Spurs", unitIds: ["knights-errant"] },
     ],
   },
   "orions-wild-hunt": {
@@ -151,6 +152,7 @@ export const ARMY_COMPOSITIONS = {
         rule: "Oi! Dis Way!",
         unitIds: ["common-troll-mob", "river-troll-mob", "stone-troll-mob"],
       },
+      { rule: "Enhanced Regeneration", withRule: "regeneration" },
     ],
   },
   "nomadic-waaagh": {
@@ -211,7 +213,7 @@ export const ARMY_COMPOSITIONS = {
         ],
       },
     ],
-    rules: [],
+    rules: [{ rule: "Ancestral Fury", all: true }],
   },
   "slayer-host": {
     name: "Slayer Host",
@@ -242,6 +244,39 @@ export const ARMY_COMPOSITIONS = {
           'Miners arriving as Reserves may be placed within 6" of a Mine marker (not within 6" of an enemy unit)',
           "That turn they can't charge and count as having moved for shooting",
         ],
+      },
+    ],
+    rules: [],
+  },
+  "barrow-kingdoms": {
+    name: "Barrow Kingdoms",
+    // Vassals of the Great Land: every Royal Herald, General or not
+    rules: [{ rule: "Honour Thy King", unitIds: ["royal-herald"] }],
+  },
+  "hordes-of-chaos": {
+    name: "Hordes of Chaos",
+    rules: [
+      { rule: "For the Dark Gods!", all: true },
+      { rule: "An Unholy Union", all: true },
+    ],
+  },
+  "warriors-of-wind-and-field": {
+    name: "Warriors of Wind & Field",
+    rules: [{ rule: "Discipline of the Dragon", unitIds: ["sky-lantern"] }],
+  },
+  "jade-fleet": {
+    name: "Jade Fleet",
+    rules: [{ rule: "Cathayan Black Powder", withShooting: "handgun|pistol" }],
+  },
+  "sea-guard-garrison": {
+    name: "Sea Guard Garrison",
+    deploymentCards: [
+      {
+        title: "From the Mists — After Deployment",
+        colour: "wh-green",
+        description:
+          "Before Scouts deploy or Vanguard moves are made, you may remove one of your deployed units and redeploy it anywhere in your deployment zone.",
+        items: [],
       },
     ],
     rules: [],

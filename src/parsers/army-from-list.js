@@ -147,9 +147,16 @@ function shootingWeaponsOf({
   // Rules can grant shooting attacks (breath weapons), but their bracketed
   // qualifiers name units: "Poisoned Attacks (Doomfire Warlocks and Master
   // only)" doesn't arm anyone with Doomfire
-  const rulesForWeapons = rulesText.replace(/\([^)]*\)/g, "");
+  // A rule arms the unit only when the rule is the weapon ("Fiery
+  // Breath"): a rule that merely mentions one ("Mercenary Handgun Drill")
+  // doesn't
+  const rulesForWeapons = rulesText
+    .replace(/\([^)]*\)/g, "")
+    .split(",")
+    .map((r) => r.trim())
+    .filter((r) => r && getWeapon(ruleset.rangedWeapons, r.toLowerCase()));
   const kitShooting = resolveShootingWeapons(
-    [...equipment, rulesForWeapons],
+    [...equipment, ...rulesForWeapons],
     ruleset,
   );
   const weapons =
@@ -530,6 +537,13 @@ function compositionRuleApplies(bonus, unit) {
   if (
     bonus.withMount &&
     unit.mount?.name?.toLowerCase().includes(bonus.withMount.toLowerCase())
+  )
+    return true;
+  if (
+    bonus.withShooting &&
+    (unit.shootingWeapons ?? []).some((w) =>
+      new RegExp(bonus.withShooting, "i").test(w.name),
+    )
   )
     return true;
   if (bonus.troopTypes) {

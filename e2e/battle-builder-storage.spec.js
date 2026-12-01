@@ -14,14 +14,16 @@ test("a stored Battle Builder list is converted again on start-up", async ({
   // an out-of-date converted copy, as from before a catalog fix
   await page.evaluate(() => {
     const copy = JSON.parse(localStorage["tow-army-source-converted"]);
-    copy.special[0].points = 999;
+    copy.units.find((u) => u.name === "War Hydra").points = 999;
     localStorage["tow-army-source-converted"] = JSON.stringify(copy);
   });
   await page.reload();
   await expect(page.locator("body")).toContainText(/\b2400\s*pts/);
   const hydra = await page.evaluate(
     () =>
-      JSON.parse(localStorage["tow-army-source-converted"]).special[0].points,
+      JSON.parse(localStorage["tow-army-source-converted"]).units.find(
+        (u) => u.name === "War Hydra",
+      ).points,
   );
   expect(hydra).toBe(165);
 });

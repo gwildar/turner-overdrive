@@ -107,8 +107,8 @@ function buildWeaponRow(
  */
 function budgetRows(weapons, totalA, mainA, row) {
   const reserved = weapons.filter((w) => w.reservedAttacks);
-  // a weapon the model may use for one of its attacks (Goring Horns): its
-  // own row, the rest keep the full Attacks
+  // a weapon the model may use for one of its attacks (Goring Horns):
+  // both ways of using them, in step, "3/4" and "1/0"
   const optional = weapons.filter((w) => w.optionalAttacks);
   const remaining = weapons.filter(
     (w) => !w.reservedAttacks && !w.optionalAttacks,
@@ -122,10 +122,14 @@ function budgetRows(weapons, totalA, mainA, row) {
     remaining.filter((w) => !w.bonusAttacks).length,
     reserved.length,
   );
+  const optionalA = optional.reduce((sum, w) => sum + w.optionalAttacks, 0);
+  const n = parseInt(String(a));
+  const mainShown =
+    optional.length && String(n) === String(a) ? `${n - optionalA}/${n}` : a;
   return [
-    ...remaining.map((w) => row(w, a)),
+    ...remaining.map((w) => row(w, mainShown)),
     ...reserved.map((w) => row(w, w.reservedAttacks)),
-    ...optional.map((w) => row(w, w.optionalAttacks)),
+    ...optional.map((w) => row(w, `${w.optionalAttacks}/0`)),
   ];
 }
 
@@ -274,13 +278,13 @@ function collectWeaponRows(r) {
     for (const w of ch.weapons) rows.push(row(ch, ch.a, w, ch.name, tags));
   }
 
-  // Rank and file (or rider): a reserved weapon shows the rest as
-  // "free/total"
+  // Rank and file (or rider): a reserved weapon leaves the rest, as on
+  // mounts (a slash means "either/or": an optional weapon's)
   rows.push(
     ...budgetRows(
       rider.weapons,
       rider.a,
-      (freeA, _n, reserved) => (reserved ? `${freeA}/${rider.a}` : rider.a),
+      (freeA, _n, reserved) => (reserved ? freeA : rider.a),
       (w, a) =>
         row(
           rider,

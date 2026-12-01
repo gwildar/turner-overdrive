@@ -117,9 +117,9 @@ describe("weapons that take one of a monster's attacks", () => {
     expect(rows.some((r) => /^I3 A1 .*Venomous Tail/.test(r))).toBe(true);
   });
 
-  it("a Bale Taurus may use its Goring Horns for one: Hooves A4, Horns A1", () => {
+  it("a Bale Taurus may use its Goring Horns for one: Hooves A3/4, Horns A1/0", () => {
     const rows = rowsOf("chaos-dwarfs.bb.json", "Bale Taurus");
-    expect(rows.some((r) => /^I3 A4 .*Trampling Hooves/.test(r))).toBe(true);
-    expect(rows.some((r) => /^I3 A1 .*Goring Horns/.test(r))).toBe(true);
+    expect(rows.some((r) => /^I3 A3\/4 .*Trampling Hooves/.test(r))).toBe(true);
+    expect(rows.some((r) => /^I3 A1\/0 .*Goring Horns/.test(r))).toBe(true);
   });
 });

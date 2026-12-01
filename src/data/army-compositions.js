@@ -42,6 +42,10 @@ export const ARMY_COMPOSITIONS = {
         rule: "Sepulchral Animus",
         unitIds: ["mortuary-priest", "high-priest"],
       },
+      {
+        rule: "Harmonious Incantations",
+        unitIds: ["mortuary-priest", "high-priest"],
+      },
     ],
   },
   "questing-host": {
@@ -89,7 +93,7 @@ export const ARMY_COMPOSITIONS = {
         ],
       },
     ],
-    rules: [],
+    rules: [{ rule: "Worthy of Kurnous", all: true }],
   },
   "wolves-of-the-sea": {
     name: "Wolves of the Sea",
@@ -105,6 +109,138 @@ export const ARMY_COMPOSITIONS = {
           "If both fall simultaneously, revert to a standard roll-off",
           "If declined, Wolves of the Sea automatically takes the first turn",
           "Bretonnian opponent: accepting triggers Blessings of the Lady; declining causes units with Grail Vow to lose it",
+        ],
+      },
+    ],
+    rules: [{ rule: "Favour of the Gods", all: true }],
+  },
+  // ── Armies of Infamy (tow.whfb.app/warhammer-armies) ────────────────
+  "minotaur-blood-herd": {
+    name: "Minotaur Blood Herd",
+    rules: [
+      // Bloodshed & Butchery
+      {
+        rule: "Impetuous",
+        unitIds: ["doombull", "gorebull", "minotaur-herd", "gor-herd"],
+      },
+      { rule: "Champions of Slaughter", general: true },
+    ],
+  },
+  "wild-herd": {
+    name: "Wild Herd",
+    rules: [
+      { rule: "Dark Coven", unitIds: ["bray-shaman", "great-bray-shaman"] },
+    ],
+  },
+  "host-of-talsyn": {
+    name: "Host of Talsyn",
+    rules: [
+      // Ancient Enemies
+      { rule: "Hatred (Beastmen Brayherds)", all: true },
+      { rule: "Protectors of the Ancient Wood", all: true },
+    ],
+  },
+  "heralds-of-darkness": {
+    name: "Heralds of Darkness",
+    rules: [{ rule: "Steeds of Darkness", troopTypes: ["cavalry", "chariot"] }],
+  },
+  "troll-horde": {
+    name: "Troll Horde",
+    rules: [
+      {
+        rule: "Oi! Dis Way!",
+        unitIds: ["common-troll-mob", "river-troll-mob", "stone-troll-mob"],
+      },
+    ],
+  },
+  "nomadic-waaagh": {
+    name: "Nomadic Waaagh!",
+    rules: [
+      // Hit 'em Fast and Hit 'em 'Ard!: Orcs on War Boars
+      { rule: "Hit 'em Fast and Hit 'em 'Ard!", withMount: "war boar" },
+      { rule: "Hit 'em Fast and Hit 'em 'Ard!", unitIds: ["orc-boar-boy-mob"] },
+      { rule: "Impact Hits (1)", withMount: "war boar" },
+      { rule: "Impact Hits (1)", unitIds: ["orc-boar-boy-mob"] },
+      // Solitary Fighters
+      {
+        removes: ["da boyz", "quell impetuosity"],
+        unitIds: ["black-orc-bigboss", "black-orc-warboss"],
+      },
+    ],
+  },
+  "city-state-of-nuln": {
+    name: "City-state of Nuln",
+    deploymentCards: [
+      {
+        title: "Entrenched Position — During Deployment",
+        colour: "wh-green",
+        description:
+          "Entrench one war machine (not a character) for each Empire Engineer in your army.",
+        items: [
+          "An Entrenched war machine is behind partial cover and defending a low linear obstacle",
+          "It stops being Entrenched if it moves for any reason, including a Vanguard move",
+        ],
+      },
+    ],
+    rules: [
+      {
+        rule: "Handgun Drill",
+        unitIds: ["state-missile-troops", "nuln-state-missile-troops"],
+      },
+    ],
+  },
+  "nehekharan-royal-hosts": {
+    name: "Nehekharan Royal Host",
+    rules: [{ rule: "Grind Them Down!", general: true }],
+  },
+  "bretonnian-exiles": {
+    name: "Bretonnian Exiles",
+    rules: [{ rule: "Reclaimed Glory", withRule: "blessings of the lady" }],
+  },
+  "royal-clan": {
+    name: "Royal Clans",
+    deploymentCards: [
+      {
+        title: "Striking a Grudge — Before the First Turn",
+        colour: "wh-red",
+        description:
+          "After deployment, nominate a single enemy character: their name goes in the Book of Grudges.",
+        items: [
+          "All friendly models gain Hatred (the nominated character)",
+          "+75 VP if the nominated character is slain, has fled the battlefield or is fleeing when the game ends",
+        ],
+      },
+    ],
+    rules: [],
+  },
+  "slayer-host": {
+    name: "Slayer Host",
+    deploymentCards: [
+      {
+        title: '"Look Snorri, Trolls!" — After Deployment',
+        colour: "wh-red",
+        description:
+          "Before Scouts deploy or Vanguard moves are made, every unit of Slayers and Brotherhood of Grimnir may make a move.",
+        items: [
+          'Each unit moves D3+1" (rolled separately), as basic movement',
+          "It may manoeuvre normally but cannot march",
+        ],
+      },
+    ],
+    rules: [],
+  },
+  "expeditionary-force": {
+    name: "Expeditionary Force",
+    deploymentCards: [
+      {
+        title: "Subterranean Ambush — After Deployment",
+        colour: "wh-green",
+        description:
+          "If your army includes Miners: after both sides deploy, place two 32mm Mine markers, plus one for each further unit of Miners.",
+        items: [
+          'Not in the enemy deployment zone, within 12" of another Mine marker, within 6" of an enemy unit, or within 3" of a special feature or objective',
+          'Miners arriving as Reserves may be placed within 6" of a Mine marker (not within 6" of an enemy unit)',
+          "That turn they can't charge and count as having moved for shooting",
         ],
       },
     ],

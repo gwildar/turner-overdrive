@@ -1,0 +1,120 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import catalog from "../data/battle-builder-catalog.json";
+import { bbToList } from "../parsers/from-battle-builder.js";
+import { parseArmyList } from "../army.js";
+import { hasRule } from "../helpers.js";
+
+/**
+ * A Battle Builder list for an Army of Infamy
+ * @param {string} faction - e.g. "beastmen-brayherds"
+ * @param {string} template - the composition, e.g. "minotaur-blood-herd"
+ * @param {(string | [string, Record<string, string>])[]} units - entry slugs,
+ *   or [slug, { groupId: optionId }]
+ */
+const army = (faction, template, units) =>
+  parseArmyList(
+    bbToList(
+      {
+        factionId: `tow/${faction}`,
+        forceTemplateId: `tow/${faction}/${template}`,
+        units: units.map((u) => {
+          const [slug, opts = {}] = Array.isArray(u) ? u : [u];
+          return {
+            unitEntryId: `tow/${faction}/${slug}`,
+            quantity: 10,
+            selectedOptions: Object.entries(opts).map(
+              ([groupId, optionId]) => ({
+                groupId,
+                optionId,
+              }),
+            ),
+          };
+        }),
+      },
+      catalog,
+    ),
+  );
+const named = (a, re) => a.units.find((u) => re.test(u.name));
+
+describe("Army of Infamy rules (tow.whfb.app/warhammer-armies)", () => {
+  beforeEach(() => localStorage.clear());
+
+  it("Minotaur Blood Herd: Impetuous on Gor Herds; the General's Champions of Slaughter", () => {
+    const a = army("beastmen-brayherds", "minotaur-blood-herd", [
+      ["doombull", { "doombull-general": "general" }],
+      "gor-herds",
+    ]);
+    expect(hasRule(named(a, /Gor/), "impetuous")).toBe(true);
+    expect(hasRule(named(a, /Doombull/), "champions of slaughter")).toBe(true);
+  });
+
+  it("Wild Herd: Dark Coven on Bray-Shamans, with their spells", () => {
+    const a = army("beastmen-brayherds", "wild-herd", ["bray-shaman"]);
+    expect(hasRule(a.units[0], "dark coven")).toBe(true);
+  });
+
+  it("Host of Talsyn: every unit has Hatred (Beastmen Brayherds) and Protectors of the Ancient Wood", () => {
+    const a = army("wood-elf-realms", "host-of-talsyn", ["glade-guard"]);
+    const rules = a.units[0].specialRules.map((r) => r.displayName);
+    expect(rules).toContain("Hatred (Beastmen Brayherds)");
+    expect(rules).toContain("Protectors of the Ancient Wood");
+  });
+
+  it("Heralds of Darkness: Steeds of Darkness on cavalry and mounted characters, not infantry", () => {
+    const a = army("warriors-of-chaos", "heralds-of-darkness", [
+      "chaos-knights",
+      "chaos-warriors",
+      ["chaos-lord", { "chaos-lord-mount": "chaos-steed" }],
+    ]);
+    expect(hasRule(named(a, /Knight/), "steeds of darkness")).toBe(true);
+    expect(hasRule(named(a, /Lord/), "steeds of darkness")).toBe(true);
+    expect(hasRule(named(a, /Chaos Warrior/), "steeds of darkness")).toBe(
+      false,
+    );
+  });
+
+  it("Troll Horde: Oi! Dis Way! on Troll Mobs", () => {
+    const a = army("orc-and-goblin-tribes", "troll-horde", [
+      "stone-troll-mobs",
+    ]);
+    expect(hasRule(a.units[0], "oi! dis way!")).toBe(true);
+  });
+
+  it("Nomadic Waaagh!: Impact Hits (1) for Orcs on War Boars; Black Orcs lose Da Boyz", () => {
+    const a = army("orc-and-goblin-tribes", "nomadic-waaagh", [
+      ["orc-bigboss", { "orc-bigboss-mounts": "war-boar" }],
+      "orc-boar-boy-mobs",
+      "black-orc-warboss",
+    ]);
+    const boss = named(a, /Orc Bigboss|Orc Boss/);
+    expect(boss.impactHits).toBe("1");
+    expect(hasRule(boss, "hit 'em fast and hit 'em 'ard!")).toBe(true);
+    expect(named(a, /Boar Boy/).impactHits).toBeTruthy();
+    const blackOrc = named(a, /Black Orc/);
+    expect(hasRule(blackOrc, "da boyz")).toBe(false);
+    expect(hasRule(blackOrc, "quell impetuosity")).toBe(false);
+  });
+
+  it("City-state of Nuln: Handgun Drill on State Missile Troops", () => {
+    const a = army("empire-of-man", "city-state-of-nuln", [
+      "nuln-state-missile-troops",
+    ]);
+    expect(hasRule(a.units[0], "handgun drill")).toBe(true);
+  });
+
+  it("Nehekharan Royal Host: the General's Grind Them Down!", () => {
+    const a = army("tomb-kings-of-khemri", "nehekharan-royal-hosts", [
+      ["tomb-king", { "tomb-king-general": "general" }],
+      "skeleton-chariots",
+    ]);
+    expect(hasRule(named(a, /Tomb King/), "grind them down!")).toBe(true);
+    expect(hasRule(named(a, /Chariot/), "grind them down!")).toBe(false);
+  });
+
+  it("Mortuary Cult: Harmonious Incantations on Liche Priests", () => {
+    const a = army("tomb-kings-of-khemri", "mortuary-cults", [
+      "mortuary-priest",
+    ]);
+    expect(hasRule(a.units[0], "harmonious incantations")).toBe(true);
+  });
+});

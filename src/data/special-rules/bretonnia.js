@@ -284,6 +284,13 @@ const RULES = [
     description:
       "The Crusader's Vow is a Chivalrous Vow. A model with this Chivalrous Vow has the Veteran special rule. In addition, a model with this Chivalrous Vow does not have to make a Panic test when a friendly unit with the Peasantry special rule is destroyed whilst within 6\" of it, or when it is fled through by a friendly unit with the Peasantry special rule. A unit with this Chivalrous Vow cannot be joined by a character with the Peasantry special rule. A character with this Chivalrous Vow cannot join a unit with the Peasantry special rule.",
   },
+  {
+    id: "reclaimed glory",
+    displayName: "Reclaimed Glory",
+    description:
+      "Bretonnian Exiles: the army can't pray for the Blessings of the Lady. A unit with Blessings of the Lady gains its benefits when it makes an overrun, or contacts a fleeing enemy with a charge or pursuit; a character who kills an enemy character in a challenge gains them for itself and its unit. Once lost, they can't be regained this way.",
+    phases: ["choose-fight"],
+  },
 ];
 
 export default RULES;

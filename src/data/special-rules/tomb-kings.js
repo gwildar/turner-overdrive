@@ -326,6 +326,21 @@ const RULES = [
     description:
       'Until your next Start of Turn sub-phase, any enemy unit that was within 2D6" of the central hole of the blast template after scattering suffers a -1 modifier to its Leadership characteristic (to a minimum of 2).',
   },
+  {
+    id: "grind them down!",
+    displayName: "Grind Them Down!",
+    description:
+      "Nehekharan Royal Host: friendly chariots within this General's Command range may re-roll the dice when rolling for the number of Impact Hits they cause.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "harmonious incantations",
+    displayName: "Harmonious Incantations",
+    description:
+      "Mortuary Cult: when this Liche Priest uses Arise! within the Command range of another friendly Liche Priest, the unit recovers 1 more lost Wound.",
+    phases: ["command"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

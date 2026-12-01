@@ -212,6 +212,20 @@ const RULES = [
     description:
       "Units of Chaos Marauders and Marauder Horsemen within a Wolves of the Sea army may have the Ambushers special rule for +1 point per model. Aspiring Champions whose troop type is 'infantry' or 'cavalry' within a Wolves of the Sea army may have the Ambushers special rule for +10 points per model.",
   },
+  {
+    id: "steeds of darkness",
+    displayName: "Steeds of Darkness",
+    description:
+      "Heralds of Darkness: when this unit makes a Charge, Flee or Pursuit roll, it may re-roll any dice that roll a natural 1, before discarding any dice it must discard.",
+    phases: ["declare-charges", "compulsory-moves", "choose-fight"],
+  },
+  {
+    id: "favour of the gods",
+    displayName: "Favour of the Gods",
+    description:
+      "Wolves of the Sea: a character who kills their opponent in a challenge must immediately roll on the Gaze of the Gods table. A unit that claims an enemy standard as a trophy of war may immediately roll on it too (for the unit).",
+    phases: ["choose-fight"],
+  },
 ];
 
 export default RULES;

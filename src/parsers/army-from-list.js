@@ -37,6 +37,7 @@ import {
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { getSupplementVersion } from "../state.js";
 import { combatKitOf, fightersOf } from "./profiles.js";
+import { displayUnitName } from "../utils/unit-name.js";
 
 const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => i.name.toLowerCase()));
 
@@ -359,6 +360,16 @@ function displayNameOf(unit, stats) {
     // of Khorne are Bloodletters on Juggernauts
     if (unit.name && !sharesAWord(name, unit.name))
       name = formatUnitName(unit.name);
+    // a variant's profile (resolveStats): the list's name says more,
+    // "Empire Knights of Morr" (a Knightly Order's) for "Empire Knight"
+    else if (
+      /** @type {any} */ (stats).variant &&
+      unit.name &&
+      displayUnitName(formatUnitName(unit.name), 1)
+        .toLowerCase()
+        .startsWith(`${name.toLowerCase()} of `)
+    )
+      name = displayUnitName(formatUnitName(unit.name), 1);
   }
   return (name || unit.name || "Unit").replace(/\{[^}]*\}/g, "").trim();
 }

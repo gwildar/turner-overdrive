@@ -332,6 +332,16 @@ export function resolveStats(id, name, ruleset = CORE_RULESET) {
         ruleset.fallbackUnits?.[key + "-renegade"]);
     if (entry) return resolveUnitEntry(entry);
   }
+  // a variant the list gives its own id: the unit it's a version of, by
+  // the longest known start of its id ("empire-knights-morr", Empire
+  // Knights of a Knightly Order → "empire-knights")
+  const parts = baseId.split("-");
+  for (let n = parts.length - 1; n >= 2; n--) {
+    const key = parts.slice(0, n).join("-");
+    const entry = ruleset.units[key] ?? UNIT_STATS[key];
+    // marked, so the unit keeps the list's fuller name
+    if (entry) return Object.assign(resolveUnitEntry(entry), { variant: true });
+  }
   return [];
 }
 

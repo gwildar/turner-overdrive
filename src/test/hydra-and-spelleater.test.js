@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "fs";
 import { parseArmyList } from "../army.js";
-import { battleBuilderToOwb } from "../parsers/from-battle-builder.js";
+import { bbToList } from "../parsers/from-battle-builder.js";
 import {
   resolveMagicItems,
   resolveMagicShootingWeapons,
@@ -22,7 +22,7 @@ describe("War Hydra's Fiery Breath: S = remaining Wounds", () => {
         "utf8",
       ),
     );
-    const army = parseArmyList(battleBuilderToOwb(json, catalog));
+    const army = parseArmyList(bbToList(json, catalog));
     const hydra = army.units.find((u) => /Hydra/.test(u.name));
     expect(hydra.shootingWeapons.map((w) => w.s)).toEqual(["W"]);
     expect(text(renderShootingContext(army))).toContain("S = Wounds left");

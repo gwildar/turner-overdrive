@@ -5,7 +5,7 @@
  * option's cost, a composition's own rules. armyFromList does the rest.
  */
 
-import { armyFromList } from "./army-from-list.js";
+import { armyFromList, wizardLevelIn } from "./army-from-list.js";
 
 /** Returns name_en values for all active items in an array (safe if arr is not an array). */
 /**
@@ -17,24 +17,16 @@ import { armyFromList } from "./army-from-list.js";
  * @returns {number | null}
  */
 function levelOfWizardry(options, rulesText) {
-  const levelIn = (/** @type {string} */ s) =>
-    /level\s*(\d)\b[^,]*wizard|wizard level\s*(\d)/i.exec(s ?? "");
   /** @param {any[]} opts */
   const fromOptions = (opts) => {
     for (const o of opts || []) {
       if (!o?.active) continue;
-      const m = levelIn(o.name_en);
-      if (m) return Number(m[1] ?? m[2]);
-      const nested = fromOptions(o.options);
-      if (nested) return nested;
+      const level = wizardLevelIn(o.name_en) ?? fromOptions(o.options);
+      if (level) return level;
     }
     return null;
   };
-  const fromRules = levelIn(rulesText);
-  return (
-    fromOptions(options) ??
-    (fromRules ? Number(fromRules[1] ?? fromRules[2]) : null)
-  );
+  return fromOptions(options) ?? wizardLevelIn(rulesText);
 }
 
 function collectActive(arr) {

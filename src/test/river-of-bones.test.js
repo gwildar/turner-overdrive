@@ -6,7 +6,7 @@ import {
   resolveWeapons,
 } from "../parsers/resolve.js";
 import { parseArmyList } from "../army.js";
-import { battleBuilderToOwb } from "../parsers/from-battle-builder.js";
+import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
 
 const RELICS = [
@@ -99,7 +99,7 @@ describe("River of Bones: army special rules", () => {
 
 describe("River of Bones from a Battle Builder list", () => {
   const army = parseArmyList(
-    battleBuilderToOwb(
+    bbToList(
       {
         factionId: "tow/wood-elf-realms",
         forceTemplateId: "tow/wood-elf-realms/grand-army",

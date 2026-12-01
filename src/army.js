@@ -1,8 +1,9 @@
 import { checkOwbList, fromOwb } from "./parsers/from-owb.js";
 import {
   isBattleBuilderList,
-  battleBuilderToOwb,
+  bbToList,
 } from "./parsers/from-battle-builder.js";
+import { armyFromList } from "./parsers/army-from-list.js";
 import {
   getArmy,
   getArmySource,
@@ -16,9 +17,10 @@ import {
 import { SUPPLEMENT_VERSIONS } from "./data/supplements/index.js";
 
 /**
- * Parse an Old World Builder (.owb.json) export into the canonical army.
- * OWB files have "army" and direct category arrays (characters, core, special, etc.)
- * @param {any} json - an Old World Builder export
+ * An army list to the Army every screen reads: the app's own list format
+ * (a converted Battle Builder list), or an Old World Builder (.owb.json)
+ * export, which has "army" and category arrays (characters, core, …)
+ * @param {any} json
  * @returns {import("./types").Army}
  */
 export function parseArmyList(json) {
@@ -29,13 +31,16 @@ export function parseArmyList(json) {
     );
   }
 
+  if (json?.format === "list") return armyFromList(json);
+
   if (isBattleBuilderList(json)) {
     throw new Error(
       "Battle Builder lists must be converted first (convertArmyFile).",
     );
   }
 
-  // Detect OWB format
+  // Old World Builder (also a Battle Builder list converted by an older
+  // version of the app, still stored beside its file)
   if (
     json?.army !== undefined ||
     json?.characters !== undefined ||
@@ -51,9 +56,9 @@ export function parseArmyList(json) {
 }
 
 /**
- * An uploaded army file in the shape parseArmyList reads: Old World Builder
- * exports as they are; Battle Builder (.bb.json) exports converted with its
- * catalog (loaded only for those).
+ * An uploaded army file in a form parseArmyList reads: Old World Builder
+ * exports as they are; Battle Builder (.bb.json) exports converted to the
+ * app's list format with its catalog (loaded only for those).
  * @param {any} json
  * @returns {Promise<any>}
  */
@@ -61,7 +66,7 @@ export async function convertArmyFile(json) {
   if (!isBattleBuilderList(json)) return json;
   const { default: catalog } =
     await import("./data/battle-builder-catalog.json");
-  return battleBuilderToOwb(json, catalog);
+  return bbToList(json, catalog);
 }
 
 /**
@@ -107,9 +112,11 @@ function storedListToParse(source) {
 export function importArmy(json, original = json) {
   // A Battle Builder list names its Renegade rules version: use it, when
   // the app has that version, before parsing
-  const versions = SUPPLEMENT_VERSIONS[json?.armyComposition] ?? [];
+  const composition =
+    json?.format === "list" ? json.composition : json?.armyComposition;
+  const versions = SUPPLEMENT_VERSIONS[composition] ?? [];
   if (versions.some((v) => v.id === json?.supplementVersion))
-    saveSupplementVersion(json.armyComposition, json.supplementVersion);
+    saveSupplementVersion(composition, json.supplementVersion);
   const army = parseArmyList(json);
   clearArmy();
   saveArmySource(original);

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { parseArmyList } from "../army.js";
-import { battleBuilderToOwb } from "../parsers/from-battle-builder.js";
+import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { randomMovement } from "../helpers.js";
 import { isDiceMovement } from "../parsers/resolve.js";
@@ -9,7 +9,7 @@ import { renderChargeContext } from "../context/charge.js";
 import { renderMovementStatsContext } from "../context/movement.js";
 
 const army = (factionId, units) =>
-  parseArmyList(battleBuilderToOwb({ factionId, units }, catalog));
+  parseArmyList(bbToList({ factionId, units }, catalog));
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
 const greenskins = army("tow/orc-and-goblin-tribes", [

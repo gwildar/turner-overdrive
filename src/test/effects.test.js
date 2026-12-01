@@ -336,15 +336,14 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
   const { saveSupplementVersion } = await import("../state.js");
   const fs = await import("node:fs");
   const catalog = (await import("../data/battle-builder-catalog.json")).default;
-  const { battleBuilderToOwb } =
-    await import("../parsers/from-battle-builder.js");
+  const { bbToList } = await import("../parsers/from-battle-builder.js");
   const { parseArmyList } = await import("../army.js");
   const { stepInfo } = await import("../context/chips.js");
   for (const v of [null, "v1.5.2.2"]) {
     localStorage.clear();
     if (v) saveSupplementVersion("de-renegade", v);
     const army = parseArmyList(
-      battleBuilderToOwb(
+      bbToList(
         JSON.parse(
           fs.readFileSync(
             "src/test/fixtures/dark-elves-monster-mash.bb.json",
@@ -365,12 +364,11 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
 it("a War Hydra's Wounds can be set higher on the Command step only", async () => {
   const fs = await import("node:fs");
   const catalog = (await import("../data/battle-builder-catalog.json")).default;
-  const { battleBuilderToOwb } =
-    await import("../parsers/from-battle-builder.js");
+  const { bbToList } = await import("../parsers/from-battle-builder.js");
   const { parseArmyList } = await import("../army.js");
   const { getCasualties, saveCasualties } = await import("../state.js");
   const army = parseArmyList(
-    battleBuilderToOwb(
+    bbToList(
       JSON.parse(
         fs.readFileSync(
           "src/test/fixtures/dark-elves-monster-mash.bb.json",

@@ -4,7 +4,7 @@ import path from "node:path";
 import { convertArmyFile, importArmy, parseArmyList } from "../army.js";
 import {
   isBattleBuilderList,
-  battleBuilderToOwb,
+  bbToList,
 } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
 import {
@@ -32,7 +32,7 @@ describe("Battle Builder (.bb.json) import", () => {
   });
 
   it("keeps a full command group, even a musician listed with a shield", () => {
-    const army = parseArmyList(battleBuilderToOwb(BRET, catalog));
+    const army = parseArmyList(bbToList(BRET, catalog));
     const yeomen = army.units.find((u) => u.name === "les Cavaliers Pleutres");
     expect(yeomen.hasChampion).toBe(true);
     expect(yeomen.hasStandard).toBe(true);
@@ -96,7 +96,7 @@ describe("Battle Builder (.bb.json) import", () => {
   });
 
   it("maps units Battle Builder names differently", () => {
-    const owb = battleBuilderToOwb(
+    const owb = bbToList(
       {
         factionId: "tow/beastmen-brayherds",
         forceTemplateId: "tow/beastmen-brayherds/wild-herd",
@@ -109,7 +109,7 @@ describe("Battle Builder (.bb.json) import", () => {
   });
 
   it("imports the VC Renegade Vampire Lord with the list's rules version", () => {
-    const owb = battleBuilderToOwb(
+    const owb = bbToList(
       {
         factionId: "tow/vampire-counts",
         forceTemplateId: "tow/vampire-counts/vc-renegade-v2",
@@ -117,7 +117,7 @@ describe("Battle Builder (.bb.json) import", () => {
       },
       catalog,
     );
-    expect(owb.armyComposition).toBe("vc-renegade");
+    expect(owb.composition).toBe("vc-renegade");
     expect(owb.supplementVersion).toBe("v1.5.3.1");
     const [unit] = importArmy(owb).units;
     expect(getSupplementVersion("vc-renegade")).toBe("v1.5.3.1");
@@ -133,7 +133,7 @@ describe("Battle Builder (.bb.json) import", () => {
   });
 
   it("imports Gargantuan Treemen with their default weapons and lore", () => {
-    const owb = battleBuilderToOwb(
+    const owb = bbToList(
       {
         factionId: "tow/wood-elf-realms",
         forceTemplateId: "tow/wood-elf-realms/grand-army",
@@ -178,32 +178,32 @@ describe("Battle Builder (.bb.json) import", () => {
   it("uses legacy costs under the v1 template", async () => {
     const v1 = { ...DE, forceTemplateId: "tow/dark-elves/de-renegade-v1" };
     const owb = await convertArmyFile(v1);
-    const hydra = owb.special.find((u) => u.name_en === "War Hydra");
+    const hydra = owb.units.find((u) => u.name === "War Hydra");
     expect(hydra.points).not.toBe(165);
   });
 
   it("applies the template's magic item costs", () => {
     const tpl = catalog.forceTemplates["tow/dark-elves/de-renegade"];
     const [id, cost] = Object.entries(tpl.t)[0];
-    const owb = battleBuilderToOwb(
-      {
-        factionId: "tow/dark-elves",
-        forceTemplateId: "tow/dark-elves/de-renegade",
-        units: [
-          {
-            unitEntryId: "tow/dark-elves/supreme-sorceress",
-            traitIds: [id],
-          },
-        ],
-      },
-      catalog,
-    );
-    expect(owb.characters[0].items[0].selected[0].points).toBe(cost);
+    const sorceress = (traitIds) =>
+      bbToList(
+        {
+          factionId: "tow/dark-elves",
+          forceTemplateId: "tow/dark-elves/de-renegade",
+          units: [
+            { unitEntryId: "tow/dark-elves/supreme-sorceress", traitIds },
+          ],
+        },
+        catalog,
+      ).units[0];
+    const withItem = sorceress([id]);
+    expect(withItem.items.map((i) => i.name)).toEqual([catalog.traits[id].n]);
+    expect(withItem.points - sorceress([]).points).toBe(cost);
   });
 
   it("names units the catalog doesn't have", () => {
     expect(() =>
-      battleBuilderToOwb(
+      bbToList(
         { factionId: "tow/x", units: [{ unitEntryId: "tow/x/nope" }] },
         catalog,
       ),
@@ -221,7 +221,7 @@ describe("a stored Battle Builder list after an app update", () => {
     importArmy(await convertArmyFile(DE), DE);
     // the copy saved at import is out of date (as after a catalog fix)
     const stale = await convertArmyFile(DE);
-    stale.special[0].points = 999;
+    stale.units.find((u) => u.name === "War Hydra").points = 999;
     saveArmySourceConverted(stale);
 
     const army = await freshArmyModule();
@@ -233,7 +233,7 @@ describe("a stored Battle Builder list after an app update", () => {
     importArmy(await convertArmyFile(DE), DE);
     // tell that copy apart: one War Hydra at 999 instead of 165
     const atImport = await convertArmyFile(DE);
-    atImport.special[0].points = 999;
+    atImport.units.find((u) => u.name === "War Hydra").points = 999;
     saveArmySourceConverted(atImport);
     vi.doMock("../data/battle-builder-catalog.json", () => {
       throw new Error("offline");
@@ -241,6 +241,28 @@ describe("a stored Battle Builder list after an app update", () => {
     const army = await freshArmyModule();
     await army.prepareStoredArmy();
     expect(total(army.loadStoredArmy())).toBe(2400 - 165 + 999);
+    vi.doUnmock("../data/battle-builder-catalog.json");
+  });
+
+  it("still loads a copy an older version stored in Old World Builder's layout", async () => {
+    importArmy(await convertArmyFile(DE), DE);
+    // before the app's own list format, the copy beside the file was shaped
+    // like an Old World Builder export
+    saveArmySourceConverted({
+      name: "Old copy",
+      army: "dark-elves",
+      armyComposition: "de-renegade",
+      points: 2400,
+      special: [{ id: "war-hydra.bb0", name_en: "War Hydra", points: 165 }],
+    });
+    vi.doMock("../data/battle-builder-catalog.json", () => {
+      throw new Error("offline");
+    });
+    const army = await freshArmyModule();
+    await army.prepareStoredArmy();
+    const loaded = army.loadStoredArmy();
+    expect(loaded.name).toBe("Old copy");
+    expect(loaded.units.map((u) => u.name)).toEqual(["War Hydra"]);
     vi.doUnmock("../data/battle-builder-catalog.json");
   });
 });

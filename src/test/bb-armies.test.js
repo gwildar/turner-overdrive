@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import catalog from "../data/battle-builder-catalog.json";
-import { battleBuilderToOwb } from "../parsers/from-battle-builder.js";
+import { bbToList } from "../parsers/from-battle-builder.js";
 import { parseArmyList } from "../army.js";
 import { renderGameScreen } from "../screens/game.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
@@ -26,7 +26,7 @@ const dir = path.join(
 /** A Battle Builder list, converted and parsed as the app does */
 const loadBB = (name) =>
   parseArmyList(
-    battleBuilderToOwb(
+    bbToList(
       JSON.parse(fs.readFileSync(path.join(dir, `${name}.bb.json`), "utf8")),
       catalog,
     ),

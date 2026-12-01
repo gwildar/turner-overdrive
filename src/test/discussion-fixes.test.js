@@ -34,3 +34,36 @@ describe("Compulsory Moves (discussion #20)", () => {
     expect(step.pinnedRule).not.toMatch(/^Fleeing units move/);
   });
 });
+
+describe("Fear test before charging (discussion #19)", () => {
+  const load = (f) =>
+    parseArmyList(
+      JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8")),
+    );
+
+  it("knows who is immune: causes Fear or Terror, or Immune to Psychology", async () => {
+    const { fearImmunity } = await import("../context/charge.js");
+    const trolls = load("trolls.owb.json");
+    const by = (name) => trolls.units.find((u) => u.name === name);
+    expect(fearImmunity(by("Stone Troll"))).toBe("causes Fear");
+    expect(fearImmunity(by("Kevin (Giant)"))).toBe("Immune to Psychology");
+    expect(fearImmunity(by("Berk's Boyz (Orc Mob)"))).toBeNull();
+    const de = load("dark-elves.owb.json");
+    expect(
+      fearImmunity(de.units.find((u) => u.name === "Dark Elf Dreadlord")),
+    ).toBe("causes Terror");
+  });
+
+  it("your charge panel explains the test and marks the immune", async () => {
+    const { renderChargeContext } = await import("../context/charge.js");
+    const d = document.createElement("div");
+    d.innerHTML = renderChargeContext(load("trolls.owb.json"));
+    expect(d.textContent).toMatch(/takes a Leadership test first/);
+    expect(d.textContent).toMatch(/No Fear test \(causes Fear\)/);
+    // their charges (folded): your units' Fear tests don't apply
+    d.innerHTML = renderChargeContext(load("trolls.owb.json"), {
+      folded: true,
+    });
+    expect(d.textContent).not.toMatch(/No Fear test/);
+  });
+});

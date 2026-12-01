@@ -10,6 +10,8 @@
 import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
 import { isMachineWeaponRule } from "../helpers.js";
 import { findMount, isBigMount, longestKeyIn, mountedTW } from "./resolve.js";
+import { TROOP_TYPE_HITS } from "../data/troop-types.js";
+import { troopTypeOf } from "../utils/ranks.js";
 
 export const HAND_WEAPON = {
   name: "Hand Weapon",
@@ -511,6 +513,10 @@ export function fightersOf(unit) {
         mount?.impactHits ||
         embedded?.mountData?.impactHits ||
         (unit.impactHits ?? null),
+      // its troop type's effect on them (a behemoth's Thunderstomp, a heavy
+      // chariot's Scythed Wheels); a rider takes its mount's
+      troopHits:
+        TROOP_TYPE_HITS[mount?.troopType ?? troopTypeOf(unit) ?? ""] ?? null,
     },
   };
 }

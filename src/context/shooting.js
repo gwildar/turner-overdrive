@@ -196,11 +196,11 @@ function weaponRulesHtml(rules, shared = new Set()) {
       return m && plainChip(m[1], "") ? [m[1], m[2]] : [rule];
     });
   if (own.length === 0) return "";
-  return `<div class="flex flex-wrap items-center gap-1 mt-0.5 text-xs text-wh-muted">${own
+  return `<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5 text-xs text-wh-muted">${own
     .map((rule) => {
       const chip = plainChip(rule, "");
       return chip
-        ? renderChip({ ...chip, name: rule })
+        ? renderChip({ ...chip, name: rule }, { faint: true })
         : `<span>${rule}</span>`;
     })
     .join("")}</div>`;

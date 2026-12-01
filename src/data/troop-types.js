@@ -13,3 +13,14 @@ export const TROOP_TYPE_JOINING_RULES = {
   MCa: "clumsy",
   LCh: "churning wheels",
 };
+
+/**
+ * What a troop type does to its Impact Hits and Stomp Attacks (rulebook,
+ * Troop Types in Detail): a behemoth's stomps (Thunderstomp) and a heavy
+ * chariot's impact hits (Scythed Wheels) are AP -2
+ * @type {Record<string, { rule: string, impactAp?: string, stompAp?: string, note?: string }>}
+ */
+export const TROOP_TYPE_HITS = {
+  Be: { rule: "Thunderstomp", stompAp: "-2", note: "not vs monsters" },
+  HCh: { rule: "Scythed Wheels", impactAp: "-2" },
+};

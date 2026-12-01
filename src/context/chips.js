@@ -26,9 +26,10 @@ import { roleIcons } from "../utils/roles.js";
 
 /** Rules whose chips stand out: Terror in red, Swiftstride in green */
 const RULE_TINTS = {
-  terror: "border-wh-red/50 text-wh-red bg-wh-red/10",
-  swiftstride:
-    "border-wh-phase-movement/50 text-wh-phase-movement bg-wh-phase-movement/10",
+  terror: "text-wh-red/70",
+  // half way to Terror
+  fear: "text-orange-400/70",
+  swiftstride: "text-wh-phase-movement/70",
 };
 
 /** Rules whose text shows under the chips too: easy to forget, costly */
@@ -215,16 +216,21 @@ export function registerChip(chip) {
  * One chip, registered for the modal
  * @param {Chip} chip
  */
-export function renderChip(chip) {
+export function renderChip(chip, { faint = false } = {}) {
   registerChip(chip);
   const ruleId = chip.kind === "rule" ? chip.key.split(":")[1] : "";
+  // quiet: a word with a dotted underline; colour only where it matters
+  // (Terror, Swiftstride, magic items); a weapon's rules fainter still
   const look =
     chip.kind === "item"
-      ? "border-blue-400/40 text-blue-300 bg-blue-400/10"
-      : (RULE_TINTS[ruleId] ??
-        "border-wh-accent/40 text-wh-accent bg-wh-accent/10");
-  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] leading-tight ${look} hover:brightness-125">${chip.name}</button>`;
+      ? "text-blue-300"
+      : (RULE_TINTS[ruleId] ?? (faint ? "text-wh-muted/75" : "text-wh-muted"));
+  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${look}">${chip.name}</button>`;
 }
+
+/** A tappable rule or item, drawn as a quiet underlined word */
+export const CHIP_CLASS =
+  "inline-flex items-center text-[11px] leading-tight underline decoration-dotted underline-offset-3 hover:text-wh-text";
 
 /** The step being rendered (your turn, a chip step), for its panels */
 /** @type {Map<string, Chip[]> | null} */
@@ -295,12 +301,12 @@ export function plainChip(name, owner, label = owner) {
 export function chipsHtml(chips) {
   if (chips.length === 0) return "";
   return `
-    <div class="flex flex-wrap gap-1 mt-1" data-chips>${chips.map(renderChip).join("")}</div>
+    <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1" data-chips>${chips.map((c) => renderChip(c)).join("")}</div>
     ${chips
       .filter((c) => c.inline && c.text)
       .map(
         (c) =>
-          `<p class="text-[11px] ${c.key.startsWith("rule:terror:") ? "text-wh-red" : "text-wh-phase-combat"} leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
+          `<p class="text-[11px] ${c.key.startsWith("rule:terror:") ? "text-wh-red/70" : "text-wh-phase-combat/80"} leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
       )
       .join("")}`;
 }
@@ -349,11 +355,11 @@ export function unitChips(info, hostId, { skip = () => false } = {}) {
   if (chips.length === 0) return "";
   const inline = chips.filter((c) => c.inline && c.text);
   return `
-    <div class="flex flex-wrap gap-1 mt-1" data-chips>${chips.map(renderChip).join("")}</div>
+    <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1" data-chips>${chips.map((c) => renderChip(c)).join("")}</div>
     ${inline
       .map(
         (c) =>
-          `<p class="text-[11px] ${c.key.startsWith("rule:terror:") ? "text-wh-red" : "text-wh-phase-combat"} leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
+          `<p class="text-[11px] ${c.key.startsWith("rule:terror:") ? "text-wh-red/70" : "text-wh-phase-combat/80"} leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
       )
       .join("")}`;
 }
@@ -433,7 +439,8 @@ function tableHtml(rows) {
 }
 
 /** @param {string} s */
-const escapeAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+export const escapeAttr = (s) =>
+  s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 /**
  * The modal: a sheet from the bottom of the screen with a chip's rule or

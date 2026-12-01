@@ -198,7 +198,7 @@ describe("Death Hag on Cauldron of Blood", () => {
   });
 
   it("Witch Elf Crew shown in combat entry crew", () => {
-    const crew = combatEntry.crew;
+    const crew = combatEntry.fighters.filter((f) => f.role === "crew");
     const witchElves = crew.find((c) => c.name === "Witch Elf Crew (x2)");
     expect(witchElves).toBeDefined();
     expect(witchElves.a).toBe("1");
@@ -206,7 +206,7 @@ describe("Death Hag on Cauldron of Blood", () => {
   });
 
   it("Witch Elf Crew has Additional Hand Weapon in combat entry (two hand weapons = extra attack)", () => {
-    const crew = combatEntry.crew;
+    const crew = combatEntry.fighters.filter((f) => f.role === "crew");
     const witchElves = crew.find((c) => c.name === "Witch Elf Crew (x2)");
     const weaponNames = witchElves.weapons.map((w) => w.name);
     expect(weaponNames).toContain("Additional Hand Weapon");
@@ -316,7 +316,7 @@ describe("High Beastmaster on Scourgerunner Chariot", () => {
   });
 
   it("Scourgerunner Chariot has Beastmaster Crew in crew", () => {
-    const crew = combatEntry.crew;
+    const crew = combatEntry.fighters.filter((f) => f.role === "crew");
     const beastmasterCrew = crew.find(
       (c) => c.name === "Beastmaster Crew (x2)",
     );
@@ -325,7 +325,7 @@ describe("High Beastmaster on Scourgerunner Chariot", () => {
   });
 
   it("Scourgerunner Chariot has Dark Steed crew attacks", () => {
-    const crew = combatEntry.crew;
+    const crew = combatEntry.fighters.filter((f) => f.role === "crew");
     const darkSteed = crew.find((c) => c.name === "Dark Steed (x2)");
     expect(darkSteed).toBeDefined();
     expect(darkSteed.a).toBe("1");
@@ -333,7 +333,7 @@ describe("High Beastmaster on Scourgerunner Chariot", () => {
   });
 
   it("Beastmaster Crew has Cavalry Spear weapon", () => {
-    const crew = combatEntry.crew;
+    const crew = combatEntry.fighters.filter((f) => f.role === "crew");
     const beastmasterCrew = crew.find(
       (c) => c.name === "Beastmaster Crew (x2)",
     );

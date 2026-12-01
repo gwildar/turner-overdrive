@@ -27,12 +27,12 @@ describe("buildCombatEntries", () => {
     const rows = buildCombatEntries(army);
     const entry = rows[0];
     expect(entry).toHaveProperty("unitName");
-    expect(Array.isArray(entry.riderWeapons)).toBe(true);
-    expect(Array.isArray(entry.mountWeapons)).toBe(true);
+    const rider = entry.fighters.find((f) => f.role === "rider");
+    expect(Array.isArray(rider.weapons)).toBe(true);
     expect(Array.isArray(entry.combatRules)).toBe(true);
     expect(entry).toHaveProperty("iNum");
-    expect(entry).toHaveProperty("riderI");
-    expect(entry).toHaveProperty("riderA");
+    expect(rider).toHaveProperty("i");
+    expect(rider).toHaveProperty("a");
   });
 
   it("identical units get a card each: each records its own losses", () => {

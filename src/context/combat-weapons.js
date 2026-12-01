@@ -140,49 +140,39 @@ const splitA = (freeA, remaining) => (remaining === 1 ? freeA : "?");
 
 /**
  * A mount's weapon rows (a unit's or a joined character's)
- * @param {{ mountWeapons?: any[], mountA?: any, mountI?: any, mountWS?: any, mountS?: any, mountName?: string }} m
+ * @param {{ name?: string | null, i?: any, ws?: any, s?: any, a?: any, weapons?: any[], armourBane?: any }} m
  * @param {any} riderI - the mount's I and WS when it has none of its own
  * @param {any} riderWS
  * @param {number} apMod
- * @param {{ armourBane?: any, woundsLeft?: number | null }} [opts]
+ * @param {number | null} [woundsLeft]
  */
-function mountRows(m, riderI, riderWS, apMod, { armourBane, woundsLeft } = {}) {
-  const i = m.mountI || riderI;
-  const ws = m.mountWS || riderWS;
-  if (m.mountWeapons?.length > 0)
-    return budgetRows(m.mountWeapons, m.mountA, splitA, (w, a) =>
+function mountRows(m, riderI, riderWS, apMod, woundsLeft = null) {
+  const i = m.i || riderI;
+  const ws = m.ws || riderWS;
+  if (m.weapons?.length > 0)
+    return budgetRows(m.weapons, m.a, splitA, (w, a) =>
       buildWeaponRow(
         i,
         ws,
-        m.mountS,
+        m.s,
         a,
         w,
-        m.mountName,
+        m.name,
         buildMountWeaponTags(w),
         apMod,
         woundsLeft,
       ),
     );
-  if (!m.mountA) return [];
+  if (!m.a) return [];
   // Attacks but no weapon list: a row for the mount itself
   const weapon = {
-    name: m.mountName || "Mount",
+    name: m.name || "Mount",
     s: "",
     ap: "—",
-    rules: armourBane ? [`Armour Bane (${armourBane})`] : [],
+    rules: m.armourBane ? [`Armour Bane (${m.armourBane})`] : [],
   };
   return [
-    buildWeaponRow(
-      i,
-      ws,
-      m.mountS,
-      m.mountA,
-      weapon,
-      null,
-      null,
-      apMod,
-      woundsLeft,
-    ),
+    buildWeaponRow(i, ws, m.s, m.a, weapon, null, null, apMod, woundsLeft),
   ];
 }
 
@@ -281,34 +271,38 @@ function collectWeaponRows(r) {
   const row = (i, ws, s, a, w, label, tags) =>
     buildWeaponRow(i, ws, s, a, w, label, tags, apMod, woundsLeft);
 
+  const fighters = r.fighters;
+  const rider = fighters.find((f) => f.role === "rider");
+
   // Champions
-  for (const ch of r.champions || []) {
+  for (const ch of fighters.filter((f) => f.role === "champion")) {
     const tags = ch.tags !== null ? ch.tags : r.riderTags;
     for (const w of ch.weapons)
       rows.push(row(ch.i, ch.ws, ch.s, ch.a, w, ch.name, tags));
   }
 
-  // Rider weapons: a reserved weapon shows the rest as "free/total"
+  // Rank and file (or rider): a reserved weapon shows the rest as
+  // "free/total"
   rows.push(
     ...budgetRows(
-      r.riderWeapons,
-      r.riderA,
-      (freeA, _n, reserved) => (reserved ? `${freeA}/${r.riderA}` : r.riderA),
+      rider.weapons,
+      rider.a,
+      (freeA, _n, reserved) => (reserved ? `${freeA}/${rider.a}` : rider.a),
       (w, a) =>
         row(
-          r.riderI,
-          r.riderWS,
-          r.riderS,
+          rider.i,
+          rider.ws,
+          rider.s,
           a,
           w,
-          r.riderName,
+          rider.name,
           mergeTagParts(r.riderTags, weaponPoisonTags(w)),
         ),
     ),
   );
 
   // Crew
-  for (const c of r.crew) {
+  for (const c of fighters.filter((f) => f.role === "crew")) {
     const weapons = c.weapons.length > 0 ? c.weapons : [HAND_WEAPON];
     rows.push(
       ...budgetRows(
@@ -328,12 +322,9 @@ function collectWeaponRows(r) {
       rows.push(row(d.i, d.ws, d.s, d.a, w, d.name, null));
   }
 
-  rows.push(
-    ...mountRows(r, r.riderI, r.riderWS, apMod, {
-      armourBane: r.mountArmourBane,
-      woundsLeft,
-    }),
-  );
+  const mount = fighters.find((f) => f.role === "mount");
+  if (mount)
+    rows.push(...mountRows(mount, rider.i, rider.ws, apMod, woundsLeft));
   return rows;
 }
 
@@ -350,7 +341,21 @@ function collectCharWeaponRows(ch, apMod = 0) {
     rows.push(buildWeaponRow(ch.i, ch.ws, ch.s, ch.a, w, null, ch.tags, apMod));
   }
 
-  rows.push(...mountRows(ch, ch.i, ch.ws, apMod));
+  rows.push(
+    ...mountRows(
+      {
+        name: ch.mountName,
+        i: ch.mountI,
+        ws: ch.mountWS,
+        s: ch.mountS,
+        a: ch.mountA,
+        weapons: ch.mountWeapons,
+      },
+      ch.i,
+      ch.ws,
+      apMod,
+    ),
+  );
 
   // Crew (ridden monsters/chariots with crew profiles)
   for (const c of ch.crew || []) {

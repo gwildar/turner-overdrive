@@ -30,14 +30,16 @@ export function setupAutoUpdate() {
       applyIfSafe();
     },
     onRegisteredSW(_url, registration) {
-      if (registration)
-        setInterval(
-          () =>
-            // offline, or iOS suspending the app (e.g. the share sheet):
-            // try again next time
-            registration.update().catch(() => {}),
-          CHECK_EVERY_MS,
-        );
+      if (!registration) return;
+      // offline, or iOS suspending the app (e.g. the share sheet): try again
+      // next time
+      const check = () => registration.update().catch(() => {});
+      setInterval(check, CHECK_EVERY_MS);
+      // a home-screen app on iOS is resumed, not relaunched, so it rarely
+      // loads afresh: check whenever it comes back to the front
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") check();
+      });
     },
   });
 

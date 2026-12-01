@@ -36,6 +36,7 @@ jobs:
           mkdir site
           sed "s|__TARGET__|${TARGET}|g" .github/pages-redirect/index.html > site/index.html
           cp site/index.html site/404.html
+          cp .github/pages-redirect/sw.js site/sw.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -244,3 +244,23 @@ describe("a stored Battle Builder list after an app update", () => {
     vi.doUnmock("../data/battle-builder-catalog.json");
   });
 });
+
+describe("Battle Builder lores", () => {
+  it("every Wizard's lores are ones the app knows ('Lore of Daemonology' is Daemonology)", async () => {
+    const { LORES } = await import("../data/spells.js");
+    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".bb.json"))) {
+      const army = parseArmyList(bbToList(load(f), catalog));
+      for (const u of army.units.filter((u) => u.lores?.length)) {
+        for (const lore of u.lores)
+          expect(LORES[lore], `${f}: ${u.name} ${lore}`).toBeDefined();
+        expect(LORES[u.activeLore], `${f}: ${u.name}`).toBeDefined();
+      }
+    }
+  });
+
+  it("a Chaos Dwarf Sorcerer's Lore of Daemonology", () => {
+    const army = parseArmyList(bbToList(load("chaos-dwarfs.bb.json"), catalog));
+    const lores = army.units.flatMap((u) => u.lores ?? []);
+    expect(lores).toContain("daemonology");
+  });
+});

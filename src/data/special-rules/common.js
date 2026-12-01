@@ -137,6 +137,7 @@ const RULES = [
   {
     id: "fly",
     displayName: "Fly",
+    joining: "both",
     phases: [
       {
         subPhaseId: "remaining-moves",
@@ -164,6 +165,7 @@ const RULES = [
   {
     id: "lumbering",
     displayName: "Lumbering",
+    joining: "none",
     description:
       "After moving, unless it charged, marched or fled, a Lumbering model may pivot about its centre to change its facing by up to 90°.",
     phases: ["remaining-moves"],
@@ -421,6 +423,7 @@ const RULES = [
   {
     id: "unbreakable",
     displayName: "Unbreakable",
+    joining: "both",
     description:
       "Never takes Break tests. Automatically Gives Ground when losing combat. Non-Unbreakable characters cannot join.",
     phases: ["break-test"],
@@ -535,6 +538,7 @@ const RULES = [
   {
     id: "ethereal",
     displayName: "Ethereal",
+    joining: "both",
     passive: true,
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     description:
@@ -558,6 +562,7 @@ const RULES = [
   {
     id: "warp-spawned",
     displayName: "Warp-spawned",
+    joining: "both",
     passive: true,
     phases: [],
     description:
@@ -646,8 +651,27 @@ const RULES = [
       "Cannot benefit from Inspiring Presence or Hold your Ground. Cannot be joined by characters from a different army list.",
   },
   {
+    id: "clumsy",
+    displayName: "Clumsy",
+    joining: "unit",
+    passive: true,
+    phases: [],
+    description:
+      "Monstrous infantry and cavalry: a unit with this rule can only be joined by a character that also has it.",
+  },
+  {
+    id: "churning wheels",
+    displayName: "Churning Wheels",
+    joining: "unit",
+    passive: true,
+    phases: [],
+    description:
+      "Light chariots: a unit with this rule can only be joined by a character that also has it.",
+  },
+  {
     id: "loner",
     displayName: "Loner",
+    joining: "both",
     passive: true,
     phases: [],
     description:

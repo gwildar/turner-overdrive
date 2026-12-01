@@ -1,4 +1,8 @@
-import { isCharacter, joinedCharacters } from "../utils/characters.js";
+import {
+  isCharacter,
+  joinedCharacters,
+  joinBlockers,
+} from "../utils/characters.js";
 import {
   getCharacterAssignments,
   saveCharacterAssignments,
@@ -56,11 +60,14 @@ function renderCharCard(char) {
  *   unit a character has joined
  */
 function renderAddCharacter(unit, characters, unitOf) {
-  const alone = characters.filter((c) => !unitOf(c.id));
-  const elsewhere = characters.filter(
-    (c) => unitOf(c.id) && unitOf(c.id).id !== unit.id,
-  );
-  if (alone.length + elsewhere.length === 0) return "";
+  const others = characters.filter((c) => unitOf(c.id)?.id !== unit.id);
+  // who may not join this unit, and why (Loner, Fly, Lumbering…)
+  const why = new Map(others.map((c) => [c.id, joinBlockers(c, unit)]));
+  const may = others.filter((c) => why.get(c.id).length === 0);
+  const mayNot = others.filter((c) => why.get(c.id).length > 0);
+  const alone = may.filter((c) => !unitOf(c.id));
+  const elsewhere = may.filter((c) => unitOf(c.id));
+  if (others.length === 0) return "";
   const option = (c, where = "") =>
     `<option value="${c.id}">${c.name}${c.isGeneral ? " (General)" : ""}${c.isBSB ? " (BSB)" : ""}${where}</option>`;
   return `
@@ -73,6 +80,16 @@ function renderAddCharacter(unit, characters, unitOf) {
         elsewhere.length
           ? `<optgroup label="Move from another unit">${elsewhere
               .map((c) => option(c, ` \u2014 with ${unitOf(c.id).name}`))
+              .join("")}</optgroup>`
+          : ""
+      }
+      ${
+        mayNot.length
+          ? `<optgroup label="Can't join this unit">${mayNot
+              .map(
+                (c) =>
+                  `<option value="${c.id}" disabled>${c.name} \u2014 ${why.get(c.id).join(", ")}</option>`,
+              )
               .join("")}</optgroup>`
           : ""
       }

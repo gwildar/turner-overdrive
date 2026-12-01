@@ -501,6 +501,8 @@ export interface Unit {
   fighters?: Fighter[];
   /** Its fighting body: Toughness and Wounds as its mount or crew makes them */
   combatBody?: CombatBody;
+  /** What it carries into combat: rules and items shown on its card */
+  combatKit?: CombatKit;
   unitStrength: number;
 }
 
@@ -640,6 +642,16 @@ export type Fighter =
       weapons: (CombatWeapon | ResolvedWeapon)[];
       armourBane: number | null;
     };
+
+/** What a unit carries into combat, shown on its card */
+export interface CombatKit {
+  combatRules: string[];
+  /** Items listed by name (not banners, single-use items or those shown elsewhere) */
+  itemNames: string[];
+  bannerNames: string[];
+  bannerLabels: Record<string, string>;
+  singleUseItems: ResolvedMagicItem[];
+}
 
 /** A unit's fighting body, as its mount or crew makes it */
 export interface CombatBody {

@@ -1,3 +1,4 @@
+import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect } from "vitest";
 import { renderGameScreen } from "../screens/game.js";
 import { stepInfo, opponentPhaseInfo } from "../context/chips.js";
@@ -352,6 +353,7 @@ it("Levies get no 👑 or 🚩", () => {
     ...(yeomen.specialRules ?? []),
     { id: "levies", displayName: "Levies" },
   ];
+  addCombatProfile(yeomen); // re-worked out, as when the army is read
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
@@ -484,6 +486,7 @@ it("Mercenary Commander as General: Mercenaries get the 👑", () => {
     ...(general.specialRules ?? []),
     { id: "mercenary commander", displayName: "Mercenary Commander" },
   ];
+  addCombatProfile(general); // re-worked out, as when the army is read
   // a Mercenary unit whose own Ld is lower than the General's
   const pebble = army.units.find((u) => /Pebble/.test(u.name));
   for (const p of pebble.stats) if (p.Ld && p.Ld !== "-") p.Ld = "5";

@@ -1,3 +1,4 @@
+import { addCombatProfile } from "../../parsers/army-from-list.js";
 import { saveUnitStatus } from "../../state.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderGameScreen } from "../../screens/game.js";
@@ -1683,6 +1684,7 @@ describe("Terror priority banner at Declare Charges", () => {
       );
       if (u.mount?.rules)
         u.mount.rules = u.mount.rules.filter((r) => r !== "Terror");
+      addCombatProfile(u); // re-worked out, as when the army is read
     }
     return army;
   }
@@ -1690,6 +1692,7 @@ describe("Terror priority banner at Declare Charges", () => {
   it("shows the Terror reminder when a unit causes Terror via its special rules", () => {
     const army = stripTerror(loadArmy("bretonnian-exiles"));
     army.units[0].specialRules.push({ id: "terror", displayName: "Terror" });
+    addCombatProfile(army.units[0]); // re-worked out, as when the army is read
     saveArmy(army);
     startGame(army);
     savePhaseIndex(declareIdx);

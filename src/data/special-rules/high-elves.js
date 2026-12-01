@@ -73,7 +73,7 @@ const RULES = [
     phases: [],
     description:
       "Re-roll any rolls of 1 on Dangerous Terrain tests. Wizards may wear armour without penalty.",
-    aliases: ["Ithilmar Barding"],
+    aliases: ["Ithilmar Barding", "Ithilmar Armour/Ithilmar Barding"],
   },
   {
     id: "ithilmar barding",

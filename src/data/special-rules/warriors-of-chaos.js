@@ -226,6 +226,50 @@ const RULES = [
       "Wolves of the Sea: a character who kills their opponent in a challenge must immediately roll on the Gaze of the Gods table. A unit that claims an enemy standard as a trophy of war may immediately roll on it too (for the unit).",
     phases: ["choose-fight"],
   },
+  {
+    id: "hellcannon misfire table",
+    displayName: "Hellcannon Misfire Table",
+    description:
+      'D6: 1 Free at Last! Every unit within 3D6" suffers D6 Strength 5 hits, AP -1; then the Hellcannon is removed. 2-4 Chomp! Remove one Chaos Dwarf Handler. 5-6 Blooood! It moves 3D6" as a Random Movement compulsory move.',
+    phases: ["shoot"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "praising the gods",
+    displayName: "Praising the Gods",
+    description:
+      "Once per game, in the Command sub-phase of its turn, a Chaotic Cult unit may take a Leadership test: if passed, its Cult models gain their Cult's benefit until its next Start of Turn sub-phase.",
+    phases: ["command"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "spawn of khorne",
+    displayName: "Spawn of Khorne",
+    grantsRules: ["killing blow"],
+    description: "Spawn of Khorne have Killing Blow.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "spawn of nurgle",
+    displayName: "Spawn of Nurgle",
+    grantsRules: ["poisoned attacks"],
+    description: "Spawn of Nurgle have Poisoned Attacks.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "spawn of slaanesh",
+    displayName: "Spawn of Slaanesh",
+    grantsRules: ["strike first"],
+    description: "Spawn of Slaanesh have Strike First.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "spawn of tzeentch",
+    displayName: "Spawn of Tzeentch",
+    grantsRules: ["flaming attacks", "magical attacks"],
+    description: "Spawn of Tzeentch have Flaming Attacks and Magical Attacks.",
+    phases: ["choose-fight"],
+  },
 ];
 
 export default RULES;

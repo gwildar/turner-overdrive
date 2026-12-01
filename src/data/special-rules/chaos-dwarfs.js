@@ -116,6 +116,14 @@ const RULES = [
     description:
       "This model has the Steam Carriage upgrade. It can be moved by a friendly Iron Daemon's Carriage Hauler special rule when it meets that rule's positioning requirements.",
   },
+  {
+    id: "cannonade",
+    displayName: "Cannonade",
+    description:
+      "Steam cannonade: roll two Artillery dice for the number of shots before rolling To Hit (crew's BS). One Misfire: all its shots this turn have a further -1 To Hit (no Misfire table). Two Misfires: no shots, and it loses a Wound.",
+    phases: ["shoot"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

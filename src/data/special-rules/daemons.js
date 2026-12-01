@@ -136,6 +136,12 @@ const RULES = [
     phases: ["choose-fight"],
     yourTurnOnly: true,
   },
+  {
+    id: "plague proboscis",
+    displayName: "Plague Proboscis",
+    description: "+1 Initiative for the Rot Flies (not their riders).",
+    phases: ["choose-fight"],
+  },
 ];
 
 export default RULES;

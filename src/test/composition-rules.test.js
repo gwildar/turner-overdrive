@@ -167,3 +167,38 @@ describe("Army of Infamy rules on existing panels", () => {
     expect(renderScoringUI(clan)).toContain("Striking a Grudge");
   });
 });
+
+describe("army rules from tow.whfb.app's army pages", () => {
+  it("each opens its rule", async () => {
+    const { findRule } = await import("../data/special-rules.js");
+    for (const name of [
+      "Future Sight",
+      "Cannonade",
+      "Plague Proboscis",
+      "The Grudgestone",
+      "Helblaster",
+      "Helstorm",
+      "Arcane Configuration",
+      "Slithering Serpents",
+      "Solar Radiance",
+      "Spawn of Sotek",
+      "Big Stabbas",
+      "Avalanche of Flesh",
+      "Feed",
+      "Lightning Strike",
+      "The Hierophant",
+      "Resurrecting the Fallen",
+      "Screaming Skulls",
+      "Hellcannon Misfire Table",
+      "Praising the Gods",
+      "Spawn of Khorne",
+      "Woodland Ambush",
+      "Ithilmar Armour/Ithilmar Barding",
+    ])
+      expect(findRule(name), name).toBeTruthy();
+    expect(findRule("future sight").ward).toBe("4+");
+    expect(findRule("spawn of nurgle").grantsRules).toEqual([
+      "poisoned attacks",
+    ]);
+  });
+});

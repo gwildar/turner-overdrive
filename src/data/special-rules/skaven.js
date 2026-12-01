@@ -52,6 +52,28 @@ const RULES = [
     description:
       "Skaven Weapons Teams may ignore the minimum model requirement to form a Detachment. They may only form as many Weapon Team detachments as is noted on their Regimental unit's description.",
   },
+  {
+    id: "avalanche of flesh",
+    displayName: "Avalanche of Flesh",
+    description:
+      "Place a small (3\") blast template centred on the target unit: each model under it (friend or foe, not this model) risks a hit at this model's Strength, AP -2.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "feed",
+    displayName: "Feed",
+    description:
+      "Nominate one enemy model in base contact with the Hell Pit Abomination: if hit, it suffers D3 wounds with no armour save (Ward and Regeneration as normal).",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "lightning strike",
+    displayName: "Lightning Strike",
+    description:
+      "Draw a line 8D6\" long from the model's base: every model under it (friend or foe) suffers a hit whose Strength is an Artillery dice roll. On a Misfire, roll a D6: 1 Meltdown (destroyed, doesn't shoot); 2-4 Energy Overload (shoots at Strength 6 in a random direction); 5-6 Fzzzt (doesn't shoot).",
+    phases: ["shoot"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

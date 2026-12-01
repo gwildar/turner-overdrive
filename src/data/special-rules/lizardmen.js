@@ -114,6 +114,38 @@ const RULES = [
     description:
       "A Bastiladon equipped with a Solar Engine gains the following special rules: Solar Radiance & Beam of Chotec",
   },
+  {
+    id: "arcane configuration",
+    displayName: "Arcane Configuration",
+    magic: "aura",
+    description:
+      'If your army has two or more Engines of the Gods, friendly Wizards within 6" of an Engine of the Gods add +1 to their Casting rolls.',
+    phases: ["conjuration", "shoot", "remaining-moves", "choose-fight"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "slithering serpents",
+    displayName: "Slithering Serpents",
+    description:
+      'During the Command sub-phase of its turn, every enemy unit within D6" of this model suffers 2D6 Strength 2 hits, AP -.',
+    phases: ["command"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "solar radiance",
+    displayName: "Solar Radiance",
+    description:
+      'Friendly Cold Blooded units within 6" of one or more Solar Engines have +1 Initiative.',
+    phases: ["choose-fight"],
+  },
+  {
+    id: "spawn of sotek",
+    displayName: "Spawn of Sotek",
+    description:
+      'During the Command sub-phase of its turn, roll a D6: on a 4+, a single Jungle Swarm within 6" of this model regains D3 lost Wounds.',
+    phases: ["command"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

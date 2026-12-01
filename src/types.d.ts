@@ -92,6 +92,31 @@ export interface RulePhase {
   table?: Record<string, string>[];
 }
 
+/**
+ * An army rule on joining. Each list names rule ids, magic items (an Elven
+ * Honour), "general" or a unit ("slayers").
+ */
+export interface JoinRules {
+  /** A character with it only joins units that are one of these (Zealot) */
+  joinsOnly?: string[];
+  /** A character with it can't join units that are one of these (a vow: peasants) */
+  joinsNot?: string[];
+  /** A unit with it only takes characters that are one of these (Sons of Caledor) */
+  joinedOnlyBy?: string[];
+  /** A unit with it doesn't take characters that are one of these */
+  joinedNotBy?: string[];
+  /** A character with it may join these whatever their rules (Ungrim and Slayers) */
+  mayJoin?: string[];
+  /** A unit with it takes these characters and no others, whatever their rules (Fanatical Zeal) */
+  admits?: string[];
+  /** Rules a model with it no longer has (the Grail Vow replaces the Knight's Vow) */
+  replaces?: string[];
+  /** A character in a group only joins units of the same one, or none */
+  group?: "mark" | "alignment";
+  /** In its group but goes with any (Mark of Chaos Undivided) */
+  wildcard?: boolean;
+}
+
 export interface SpecialRule {
   /**
    * About spells, dispelling or miscasts: shown in the Magic panel. true: a
@@ -141,6 +166,8 @@ export interface SpecialRule {
    * Lumbering)
    */
   joining?: "both" | "unit" | "character" | "none";
+  /** Army rules on who may join whom: see JoinRules */
+  joinRules?: JoinRules;
 }
 
 // ─── Magic items (src/data/magic-items/, supplements) ───────────────────────
@@ -167,6 +194,8 @@ export interface WeaponProfile {
 
 export interface MagicItem {
   name: string;
+  /** Who its bearer may join (the Virtue of Empathy: peasants) */
+  joinRules?: JoinRules;
   /** Other names lists use for it ("Blessings of the Oak") */
   aliases?: string[];
   type: MagicItemType;

@@ -28,6 +28,7 @@ const RULES = [
   {
     id: "thralls of chaos",
     displayName: "Thralls of Chaos",
+    joinRules: { joinsOnly: ["dark pawns"] },
     description:
       "Cannot be your General and can only join a unit with the Dark Pawns rule.",
     passive: true,

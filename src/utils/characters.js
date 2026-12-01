@@ -57,13 +57,15 @@ export function joinedCharacters(army, { keepDestroyed = false } = {}) {
 const modelTroopType = (u) => u.mount?.troopType ?? troopTypeOf(u);
 
 /**
- * The rules a model has that limit joining: its own, and its troop type's
- * (Lumbering, Clumsy, Churning Wheels)
+ * A model's rules with their data: its own and its mount's, without any
+ * another of them replaces (a Grail Vow replaces the Knight's Vow, a Mark
+ * of Nurgle the Mark of Chaos Undivided), and its troop type's (Lumbering,
+ * Clumsy, Churning Wheels)
  * @param {import("../types").Unit} u
  * @returns {import("../types").SpecialRule[]}
  */
-function joiningRulesOf(u) {
-  const own = [
+function rulesOf(u) {
+  const all = [
     ...(u.specialRules ?? []).map(
       (r) =>
         findRule(r.id ?? "") ??
@@ -71,25 +73,65 @@ function joiningRulesOf(u) {
         r,
     ),
     ...(u.mount?.rules ?? []).map((name) => findRule(normaliseRuleName(name))),
-  ];
-  const troop = findRule(TROOP_TYPE_JOINING_RULES[modelTroopType(u)] ?? "");
-  const rules = [...own, troop].filter((r) => r?.joining);
-  return [...new Map(rules.map((r) => [r.id, r])).values()];
+    findRule(TROOP_TYPE_JOINING_RULES[modelTroopType(u)] ?? ""),
+  ].filter(Boolean);
+  const replaced = new Set(all.flatMap((r) => r.joinRules?.replaces ?? []));
+  const kept = all.filter((r) => !replaced.has(r.id));
+  return [...new Map(kept.map((r) => [r.id ?? r.displayName, r])).values()];
 }
 
 /**
- * Why a character can't join a unit (rulebook, Characters & Units and the
- * rules each names): rule names, none if it may. A rule both have is no
- * bar (Loner with Loner); one only the other side has may be (Fly).
+ * Whether a model is what a joining rule names: a rule it has, a magic
+ * item it carries (an Elven Honour), "general", or its unit ("slayers")
+ * @param {import("../types").Unit} u
+ * @param {import("../types").SpecialRule[]} rules - rulesOf(u)
+ * @param {string} token
+ */
+function isNamed(u, rules, token) {
+  const key = u.id.split(".")[0];
+  return (
+    rules.some((r) => r.id === token) ||
+    (u.magicItems ?? []).some((i) => i.name.toLowerCase() === token) ||
+    (token === "general" && Boolean(u.isGeneral)) ||
+    key === token ||
+    key === `${token}s` ||
+    key.replace(/s$/, "") === token
+  );
+}
+
+/**
+ * Why a character can't join a unit (the rulebook's Characters & Units,
+ * and the rules each names): rule names, none if it may.
+ * - rulebook pairs (rule.joining): Loner with Loner, Fly with Fly…; a
+ *   Clumsy unit only takes Clumsy characters; Lumbering never
+ * - army rules (rule.joinRules): vows and peasants, Elven Honours, Marks
+ *   of Chaos, Daemonic Alignment, Zealots…
+ * - Skirmishers: only a character of the same troop type
  * @param {import("../types").Unit} char
  * @param {import("../types").Unit} unit
  * @returns {string[]}
  */
 export function joinBlockers(char, unit) {
-  const charRules = joiningRulesOf(char);
-  const unitRules = joiningRulesOf(unit);
+  const charRules = rulesOf(char);
+  const unitRules = rulesOf(unit);
   const has = (rules, id) => rules.some((r) => r.id === id);
+  const charIs = (t) => isNamed(char, charRules, t);
+  const unitIs = (t) => isNamed(unit, unitRules, t);
+  // a rule or item that lets this character join it anyway (Ungrim with
+  // Slayers, a Virtue of Empathy with peasants)
+  const charJoin = [...charRules, ...(char.magicItems ?? [])].filter(
+    (r) => r.joinRules,
+  );
+  if (charJoin.some((r) => r.joinRules.mayJoin?.some(unitIs))) return [];
+  // a unit that takes only these characters, whatever else (Flagellants
+  // and Sigmar's priests)
+  const admits = unitRules.find((r) => r.joinRules?.admits);
+  if (admits)
+    return admits.joinRules.admits.some(charIs) ? [] : [admits.displayName];
+
+  const name = (r) => r.displayName ?? r.name;
   const reasons = [
+    // rulebook pairs
     ...charRules
       .filter(
         (r) =>
@@ -97,7 +139,7 @@ export function joinBlockers(char, unit) {
           ((r.joining === "both" || r.joining === "character") &&
             !has(unitRules, r.id)),
       )
-      .map((r) => r.displayName),
+      .map(name),
     ...unitRules
       .filter(
         (r) =>
@@ -105,8 +147,40 @@ export function joinBlockers(char, unit) {
           ((r.joining === "both" || r.joining === "unit") &&
             !has(charRules, r.id)),
       )
-      .map((r) => r.displayName),
+      .map(name),
+    // army rules: what the character may join, and what the unit takes
+    ...charJoin
+      .filter(
+        ({ joinRules: j }) =>
+          (j.joinsOnly && !j.joinsOnly.some(unitIs)) ||
+          j.joinsNot?.some(unitIs),
+      )
+      .map(name),
+    ...unitRules
+      .filter(
+        ({ joinRules: j }) =>
+          j &&
+          ((j.joinedOnlyBy && !j.joinedOnlyBy.some(charIs)) ||
+            j.joinedNotBy?.some(charIs)),
+      )
+      .map(name),
   ];
+  // Marks of Chaos, Daemonic Alignment: a character with one only joins a
+  // unit with the same or none (Undivided goes with any)
+  for (const group of ["mark", "alignment"]) {
+    const own = (rules) =>
+      rules.filter(
+        (r) => r.joinRules?.group === group && !r.joinRules.wildcard,
+      );
+    const charOwn = own(charRules);
+    const unitOwn = own(unitRules);
+    if (
+      charOwn.length &&
+      unitOwn.length &&
+      !charOwn.some((r) => has(unitOwn, r.id))
+    )
+      reasons.push(name(charOwn[0]));
+  }
   // Skirmishers: only a character of the same troop type (rulebook p.185)
   const skirmishOnly =
     hasRule(unit, "skirmishers") &&

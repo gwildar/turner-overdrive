@@ -3,6 +3,7 @@ const RULES = [
   {
     id: "mark of chaos undivided",
     displayName: "Mark of Chaos Undivided",
+    joinRules: { group: "mark", wildcard: true },
 
     description: "Re-roll any failed Fear, Panic, or Terror tests.",
     // Fear and Terror when charged or fighting; Panic when shot at
@@ -15,6 +16,7 @@ const RULES = [
   {
     id: "mark of khorne",
     displayName: "Mark of Khorne",
+    joinRules: { group: "mark", replaces: ["mark of chaos undivided"] },
     passive: true,
     description: "Grants the Frenzy special rule.",
     phases: [],
@@ -22,6 +24,7 @@ const RULES = [
   {
     id: "mark of nurgle",
     displayName: "Mark of Nurgle",
+    joinRules: { group: "mark", replaces: ["mark of chaos undivided"] },
     description:
       "Enemy models directing attacks against this model must re-roll To Hit rolls of a natural 6.",
     phases: ["choose-fight"],
@@ -29,6 +32,7 @@ const RULES = [
   {
     id: "mark of slaanesh",
     displayName: "Mark of Slaanesh",
+    joinRules: { group: "mark", replaces: ["mark of chaos undivided"] },
     phases: [
       {
         subPhaseId: "choose-fight",
@@ -40,6 +44,7 @@ const RULES = [
   {
     id: "mark of tzeentch",
     displayName: "Mark of Tzeentch",
+    joinRules: { group: "mark", replaces: ["mark of chaos undivided"] },
     description:
       "Grants Flaming Attacks and Magic Resistance (-1). If a Wizard with this mark has joined an same-mark unit with Unit Strength 10+, gains +1 to Casting rolls.",
     phases: ["conjuration"],

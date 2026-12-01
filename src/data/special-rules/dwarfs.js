@@ -232,6 +232,7 @@ const RULES = [
   {
     id: "king of the slayer hold",
     displayName: "King of the Slayer Hold",
+    joinRules: { mayJoin: ["slayers", "hammerers"] },
     description:
       "Ungrim may join Hammerers or Slayers. Hammerers he joins gain Immune to Psychology and Unbreakable. As General of a Royal Clan army: Daemon and Dragon Slayers as Characters, 0-1 Slayers per 1,000 pts as Core, 0-4 Doomseekers per 1,000 pts as Special.",
     passive: true,

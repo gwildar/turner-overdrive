@@ -62,6 +62,11 @@ const RULES = [
   {
     id: "the grail vow",
     displayName: "The Grail Vow",
+    joinRules: {
+      joinsNot: ["peasantry"],
+      joinedOnlyBy: ["the grail vow", "shield of the lady"],
+      replaces: ["the knights vow", "the questing vow"],
+    },
     description:
       "Immune to Psychology, Magical Attacks, Stubborn. Cannot refuse challenges.",
     phases: ["choose-fight"],
@@ -70,6 +75,11 @@ const RULES = [
   {
     id: "the questing vow",
     displayName: "The Questing Vow",
+    joinRules: {
+      joinsNot: ["peasantry"],
+      joinedNotBy: ["the knights vow", "peasantry"],
+      replaces: ["the knights vow"],
+    },
     description: "Stubborn. Re-roll failed Fear, Panic, and Terror tests.",
     phases: ["break-test"],
   },
@@ -173,6 +183,7 @@ const RULES = [
   {
     id: "the knights vow",
     displayName: "The Knight's Vow",
+    joinRules: { joinsNot: ["peasantry"], joinedNotBy: ["peasantry"] },
     aliases: ["the knight's vow"],
     description:
       'No Panic test when a friendly Peasantry unit is destroyed within 6", or flees through this unit. Cannot be joined by (or join) Peasantry characters/units.',
@@ -282,6 +293,7 @@ const RULES = [
   {
     id: "the crusader's vow",
     displayName: "The Crusader's Vow",
+    joinRules: { joinsNot: ["peasantry"], joinedNotBy: ["peasantry"] },
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description:
       "The Crusader's Vow is a Chivalrous Vow. A model with this Chivalrous Vow has the Veteran special rule. In addition, a model with this Chivalrous Vow does not have to make a Panic test when a friendly unit with the Peasantry special rule is destroyed whilst within 6\" of it, or when it is fled through by a friendly unit with the Peasantry special rule. A unit with this Chivalrous Vow cannot be joined by a character with the Peasantry special rule. A character with this Chivalrous Vow cannot join a unit with the Peasantry special rule.",

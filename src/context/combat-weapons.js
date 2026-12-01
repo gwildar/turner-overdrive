@@ -350,6 +350,7 @@ function collectCharWeaponRows(ch, apMod = 0) {
         s: ch.mountS,
         a: ch.mountA,
         weapons: ch.mountWeapons,
+        armourBane: ch.mountArmourBane,
       },
       ch.i,
       ch.ws,

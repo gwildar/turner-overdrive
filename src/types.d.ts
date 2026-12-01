@@ -744,14 +744,9 @@ export interface JoinedCharacterProfile {
   ward: string | null;
   regen: string | null;
   weapons: (CombatWeapon | ResolvedWeapon)[];
-  mountWeapons: (CombatWeapon | ResolvedWeapon)[];
-  mountA: string | number | null;
-  mountS: string | number | null;
-  mountI: string | number | null;
-  mountWS: string | number | null;
-  mountName: string | null;
-  mountArmourBane?: number | null;
-  crew: CrewProfile[];
+  /** Their mount's fighter (a Griffon, Ariandir's steed); null if none */
+  mount: Extract<Fighter, { role: "mount" }> | null;
+  crew: Fighter[];
   impactHits: string | null;
   tags: WeaponTags;
   combatRules: string[];

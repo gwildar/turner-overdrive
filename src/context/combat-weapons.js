@@ -28,7 +28,6 @@ import {
 } from "./combat-data.js";
 import { roleTags, roleIcons } from "../utils/roles.js";
 import { activeEffects, effectLines } from "./effects.js";
-import { joinedCharacters } from "../utils/characters.js";
 import { wizardryLine } from "../utils/wizardry.js";
 
 /**
@@ -82,13 +81,17 @@ function stripRedundantRules(w) {
 
 /**
  * A plain descriptor for one weapon row — no HTML yet
+ * @param {{ i?: any, ws?: any, s?: any }} f - the fighter's I, WS and S
+ * @param {any} attacks
+ * @param {any} weapon
+ * @param {string | null | undefined} label
+ * @param {any} tags
+ * @param {number} [apMod]
  * @param {number | null} [woundsLeft] - the model's Wounds left: a War
  *   Hydra's Serrated Maws attack once per Wound
  */
 function buildWeaponRow(
-  i,
-  ws,
-  s,
+  f,
   attacks,
   weapon,
   label,
@@ -97,10 +100,10 @@ function buildWeaponRow(
   woundsLeft = null,
 ) {
   return {
-    i,
+    i: f.i,
     // a weapon that hits automatically needs no WS
-    ws: weapon.autoHit ? null : ws,
-    displayS: mergeStrength(s, weapon.s),
+    ws: weapon.autoHit ? null : f.ws,
+    displayS: mergeStrength(f.s, weapon.s),
     displayA:
       weapon.attacksFrom === "wounds" && woundsLeft != null
         ? `${woundsLeft}`
@@ -147,23 +150,25 @@ function budgetRows(weapons, totalA, mainA, row) {
 /** Several unreserved weapons: the split between them is the player's */
 const splitA = (freeA, remaining) => (remaining === 1 ? freeA : "?");
 
+/** A fighter's weapons, or a hand weapon if it lists none */
+const weaponsOrHand = (weapons) =>
+  weapons?.length > 0 ? weapons : [HAND_WEAPON];
+
 /**
  * A mount's weapon rows (a unit's or a joined character's)
- * @param {{ name?: string | null, i?: any, ws?: any, s?: any, a?: any, weapons?: any[], armourBane?: any }} m
- * @param {any} riderI - the mount's I and WS when it has none of its own
- * @param {any} riderWS
+ * @param {Extract<import("../types").Fighter, { role: "mount" }> | null | undefined} m
+ * @param {{ i?: any, ws?: any }} rider - the mount's I and WS when it has
+ *   none of its own
  * @param {number} apMod
  * @param {number | null} [woundsLeft]
  */
-function mountRows(m, riderI, riderWS, apMod, woundsLeft = null) {
-  const i = m.i || riderI;
-  const ws = m.ws || riderWS;
+function mountRows(m, rider, apMod, woundsLeft = null) {
+  if (!m) return [];
+  const f = { i: m.i || rider.i, ws: m.ws || rider.ws, s: m.s };
   if (m.weapons?.length > 0)
     return budgetRows(m.weapons, m.a, splitA, (w, a) =>
       buildWeaponRow(
-        i,
-        ws,
-        m.s,
+        f,
         a,
         w,
         m.name,
@@ -180,9 +185,7 @@ function mountRows(m, riderI, riderWS, apMod, woundsLeft = null) {
     ap: "—",
     rules: m.armourBane ? [`Armour Bane (${m.armourBane})`] : [],
   };
-  return [
-    buildWeaponRow(i, ws, m.s, m.a, weapon, null, null, apMod, woundsLeft),
-  ];
+  return [buildWeaponRow(f, m.a, weapon, null, null, apMod, woundsLeft)];
 }
 
 /**
@@ -277,17 +280,16 @@ function collectWeaponRows(r) {
       : parseInt(String(r.w)) || null;
   const rows = [];
   const apMod = r.apMod || 0;
-  const row = (i, ws, s, a, w, label, tags) =>
-    buildWeaponRow(i, ws, s, a, w, label, tags, apMod, woundsLeft);
+  const row = (f, a, w, label, tags) =>
+    buildWeaponRow(f, a, w, label, tags, apMod, woundsLeft);
 
   const fighters = r.fighters;
   const rider = fighters.find((f) => f.role === "rider");
 
   // Champions
   for (const ch of fighters.filter((f) => f.role === "champion")) {
-    const tags = ch.tags !== null ? ch.tags : r.riderTags;
-    for (const w of ch.weapons)
-      rows.push(row(ch.i, ch.ws, ch.s, ch.a, w, ch.name, tags));
+    const tags = ch.tags ?? r.riderTags;
+    for (const w of ch.weapons) rows.push(row(ch, ch.a, w, ch.name, tags));
   }
 
   // Rank and file (or rider): a reserved weapon shows the rest as
@@ -299,9 +301,7 @@ function collectWeaponRows(r) {
       (freeA, _n, reserved) => (reserved ? `${freeA}/${rider.a}` : rider.a),
       (w, a) =>
         row(
-          rider.i,
-          rider.ws,
-          rider.s,
+          rider,
           a,
           w,
           rider.name,
@@ -312,28 +312,30 @@ function collectWeaponRows(r) {
 
   // Crew
   for (const c of fighters.filter((f) => f.role === "crew")) {
-    const weapons = c.weapons.length > 0 ? c.weapons : [HAND_WEAPON];
     rows.push(
       ...budgetRows(
-        weapons,
+        weaponsOrHand(c.weapons),
         c.a,
         (freeA, remaining, reserved) =>
           reserved ? splitA(freeA, remaining) : c.a,
-        (w, a) => row(c.i, c.ws, c.s, a, w, c.name, weaponPoisonTags(w)),
+        (w, a) => row(c, a, w, c.name, weaponPoisonTags(w)),
       ),
     );
   }
 
   // Detachments
-  for (const d of r.detachments || []) {
-    const weapons = d.weapons.length > 0 ? d.weapons : [HAND_WEAPON];
-    for (const w of weapons)
-      rows.push(row(d.i, d.ws, d.s, d.a, w, d.name, null));
-  }
+  for (const d of r.detachments || [])
+    for (const w of weaponsOrHand(d.weapons))
+      rows.push(row(d, d.a, w, d.name, null));
 
-  const mount = fighters.find((f) => f.role === "mount");
-  if (mount)
-    rows.push(...mountRows(mount, rider.i, rider.ws, apMod, woundsLeft));
+  rows.push(
+    ...mountRows(
+      fighters.find((f) => f.role === "mount"),
+      rider,
+      apMod,
+      woundsLeft,
+    ),
+  );
   return rows;
 }
 
@@ -343,39 +345,17 @@ function collectWeaponRows(r) {
  * @param {number} [apMod]
  */
 function collectCharWeaponRows(ch, apMod = 0) {
-  const rows = [];
-
-  // Rider weapons — use ch.a for all (no reserved split for character profiles)
-  for (const w of ch.weapons) {
-    rows.push(buildWeaponRow(ch.i, ch.ws, ch.s, ch.a, w, null, ch.tags, apMod));
-  }
-
-  rows.push(
-    ...mountRows(
-      {
-        name: ch.mountName,
-        i: ch.mountI,
-        ws: ch.mountWS,
-        s: ch.mountS,
-        a: ch.mountA,
-        weapons: ch.mountWeapons,
-        armourBane: ch.mountArmourBane,
-      },
-      ch.i,
-      ch.ws,
-      apMod,
+  return [
+    // their weapons all use their Attacks (no reserved split)
+    ...ch.weapons.map((w) => buildWeaponRow(ch, ch.a, w, null, ch.tags, apMod)),
+    ...mountRows(ch.mount, ch, apMod),
+    // crew (ridden monsters, chariots)
+    ...ch.crew.flatMap((c) =>
+      weaponsOrHand(c.weapons).map((w) =>
+        buildWeaponRow(c, c.a, w, c.name, null, apMod),
+      ),
     ),
-  );
-
-  // Crew (ridden monsters/chariots with crew profiles)
-  for (const c of ch.crew || []) {
-    const weapons = c.weapons?.length > 0 ? c.weapons : [HAND_WEAPON];
-    for (const w of weapons) {
-      rows.push(buildWeaponRow(c.i, c.ws, c.s, c.a, w, c.name, null, apMod));
-    }
-  }
-
-  return rows;
+  ];
 }
 
 /**
@@ -461,27 +441,13 @@ function leadershipPill(ld, withRanks = null, title = "Leadership") {
 /**
  * T, W and defences; on unit cards, combat result and Leadership pills on
  * the right
- * @param {any} t
- * @param {any} w
- * @param {string | null} ld
- * @param {any} as_ - as_ avoids shadowing the reserved word 'as'
- * @param {any} mr
- * @param {any} ward
- * @param {any} regen
+ * @param {{ t: any, ld?: string | null, as?: any, mr?: any, ward?: any, regen?: any }} p
+ * @param {any} w - Wounds, as shown
  * @param {import("../types").CombatCard | null} [card] - a unit's card
  * @param {{ line?: boolean }} [opts] - line: the rule under it
  */
-function statRow(
-  t,
-  w,
-  ld,
-  as_,
-  mr,
-  ward,
-  regen,
-  card = null,
-  { line = true } = {},
-) {
+function statRow(p, w, card = null, { line = true } = {}) {
+  const { t, ld, as: as_, mr, ward, regen } = p;
   const ldTitle = card?.ldWithRanks
     ? "Leadership (Warband: + Rank Bonus; not for Restraint or an Impetuous charge test)"
     : "Leadership";
@@ -542,25 +508,25 @@ function renderRanksRow(card) {
  * @param {import("../types").CombatCard} r
  * @returns {string}
  */
-function renderUnitWeapons(r) {
-  const rows = collectWeaponRows(r);
-  const stomp =
-    r.stomp || r.impactHits
-      ? `<div class="text-xs text-wh-phase-combat mt-0.5">${r.impactHits ? `\u{1F4A5} Impact ${r.impactHits}` : ""}${r.stomp && r.impactHits ? " | " : ""}${r.stomp ? `\u{1F9B6} Stomp ${r.stomp}` : ""}</div>`
-      : "";
-  return renderWeaponTable(rows) + stomp;
+/**
+ * "💥 Impact D3 | 🦶 Stomp 1" under the weapons
+ * @param {any} impactHits
+ * @param {any} [stomp]
+ */
+function impactStompLine(impactHits, stomp = null) {
+  if (!stomp && !impactHits) return "";
+  return `<div class="text-xs text-wh-phase-combat mt-0.5">${impactHits ? `\u{1F4A5} Impact ${impactHits}` : ""}${stomp && impactHits ? " | " : ""}${stomp ? `\u{1F9B6} Stomp ${stomp}` : ""}</div>`;
 }
 
 /**
+ * Combat rules as text (a chip step shows chips instead)
  * @param {string[]} rules
  * @returns {string}
  */
-function renderCombatRulesHtml(rules, chips = null) {
-  if (chips) return chips;
-  return rules.length > 0
+const rulesText = (rules) =>
+  rules.length > 0
     ? `<div class="text-xs text-wh-accent mt-0.5">${rules.join(", ")}</div>`
     : "";
-}
 
 /**
  * On a chip step (your Choose & Fight): a model's rules and items as chips,
@@ -576,7 +542,7 @@ function cardChips(
   owner,
   ruleNames,
   itemNames,
-  ownLines = [],
+  ownLines,
   label = owner,
 ) {
   const info = getStepInfo();
@@ -715,23 +681,22 @@ function renderJoinedCharacter(ch, apMod, hostId) {
         <div class="text-sm font-semibold text-wh-text">${ch.name}${roleTagsFor(ch.id)}</div>
         <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
       </div>
-      ${statRow(ch.t, woundsLabel(ch.w, ch.casualties), ch.ld, ch.as, ch.mr, ch.ward, ch.regen)}
+      ${statRow(ch, woundsLabel(ch.w, ch.casualties))}
       ${aidLines(ch.id)}
       ${effectLines(effectsFor([ch.id]))}
       ${renderBlessing(ch.blessing, ch.id)}
       ${ch.casualties && ch.id ? renderCasualtyControls(ch.id, ch.casualties, { character: true }) : ""}
       ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
-      ${ch.impactHits ? `<div class="text-xs text-wh-phase-combat mt-0.5">💥 Impact ${ch.impactHits}</div>` : ""}
-      ${renderCombatRulesHtml(
-        ch.combatRules,
+      ${impactStompLine(ch.impactHits)}
+      ${
         cardChips(
           hostId,
           ch.name,
           ch.combatRules,
           ch.itemNames || [],
           (ch.singleUseItems || []).map((i) => i.name),
-        ),
-      )}
+        ) ?? rulesText(ch.combatRules)
+      }
       ${renderSpells(ch.spells, ch.castingExtras, ch.id)}
       ${renderSingleUseItems(ch.singleUseItems)}
       ${itemsLine(ch.itemNames)}
@@ -748,7 +713,7 @@ function renderJoinedCharacter(ch, apMod, hostId) {
 function renderCombatCard(r) {
   const joined = r.assignedCharProfiles || [];
   const defences = `
-    ${statRow(r.t, woundsLabel(r.w, r.casualties), r.ld, r.as, r.mr, r.ward, r.regen, r)}
+    ${statRow(r, woundsLabel(r.w, r.casualties), r)}
     ${aidLines(r.unitId)}
     ${effectLines(effectsFor([r.unitId]))}
     ${renderBlessing(r.blessing, r.unitId)}
@@ -756,9 +721,8 @@ function renderCombatCard(r) {
     ${renderRanksRow(r)}
     ${renderBanners(r)}`;
   const weapons = `
-    ${renderUnitWeapons(r)}
-    ${renderCombatRulesHtml(
-      r.combatRules,
+    ${renderWeaponTable(collectWeaponRows(r))}${impactStompLine(r.impactHits, r.stomp)}
+    ${
       cardChips(
         r.unitId,
         r.unitName,
@@ -770,8 +734,8 @@ function renderCombatCard(r) {
           strength: r.strength,
           customName: r.customName,
         }),
-      ),
-    )}
+      ) ?? rulesText(r.combatRules)
+    }
     ${renderSpells(r.spells, r.castingExtras, r.unitId)}`;
   // a unit with no models left fades; its joined characters fight on
   const fade = r.casualties?.destroyed ? "opacity-60" : "";
@@ -825,7 +789,6 @@ let trollUnits = new Set();
 const trollUnitIds = (army) =>
   new Set(army.units.filter((u) => /troll/i.test(u.name)).map((u) => u.id));
 
-/** Characters whose Ld Troll units may use: [rule id, rule name] */
 /** Orc and Goblin Shamans, whose Ld a Troll Horde's Trolls may use */
 const SHAMANS = new Set([
   "orc-weirdboy",
@@ -846,6 +809,7 @@ const worstAmongEquals = (army, general) =>
   army.composition === "slayer-host" &&
   /^(daemon|dragon)-slayer\b/.test(general.id);
 
+/** Characters whose Ld Troll units may use: [rule id, rule name] */
 const TROLL_LD_RULES = [
   ["motherly love", "Motherly Love"],
   ["da troll calla", "Da Troll Calla"],
@@ -868,8 +832,10 @@ function vowIcon(unit) {
   return `<span class="ml-1 text-wh-accent">${ruleIcon(name, HELM, `${name}: peasants within 6" may use this model's Ld`, plainLabel(unit))}</span>`;
 }
 
-/** The General's and BSB's ids (alive or not), for their tags and edges */
-/** @type {{ general: string, bsb: string, wizards: Set<string> }} */
+/**
+ * The General's and BSB's ids (alive or not), for their tags and edges
+ * @type {{ general: string, bsb: string, wizards: Set<string> }}
+ */
 let roles = { general: "", bsb: "", wizards: new Set() };
 
 /**
@@ -888,18 +854,24 @@ function roleTagsFor(id) {
   );
 }
 
-/** The army's units by id, for the cards being drawn (their vows) */
-/** @type {Map<string, import("../types").Unit>} */
+/**
+ * The army's units by id, for the cards being drawn (their vows)
+ * @type {Map<string, import("../types").Unit>}
+ */
 let cardUnits = new Map();
 
-/** The effects in play, read once per render */
-/** @type {import("./effects.js").ActiveEffect[]} */
+/**
+ * The effects in play, read once per render
+ * @type {import("./effects.js").ActiveEffect[]}
+ */
 let effectsNow = [];
 /** @param {string[]} ids */
 const effectsFor = (ids) => effectsNow.filter((e) => ids.includes(e.unitId));
 
-/** A name's role tags and vow helm */
-/** @param {import("../types").Unit | undefined} unit */
+/**
+ * A name's role tags and vow helm
+ * @param {import("../types").Unit | undefined} unit
+ */
 const nameIcons = (unit) => (unit ? roleIcons(unit) + vowIcon(unit) : "");
 
 /**
@@ -965,6 +937,8 @@ function roleEdge(id) {
  */
 function computeAids(army, lead = buildCombatLeadershipData(army)) {
   const { general, generalLd, generalRange, bsb, bsbRange, rows } = lead;
+  // a Wight Lord's Wight Banner replaces Hold Your Ground
+  const wightBanner = bsb && hasRule(bsb, "wight banner");
   const down = new Set(
     armyLosses(army)
       .rows.filter(({ c }) => c.destroyed || c.fleeing)
@@ -1052,12 +1026,9 @@ function computeAids(army, lead = buildCombatLeadershipData(army)) {
             range: bsbRange,
             chip: {
               key: "aid:hold-your-ground",
-              // a Wight Lord's Wight Banner replaces Hold Your Ground
-              name: hasRule(bsb, "wight banner")
-                ? "Wight Banner"
-                : "Hold Your Ground",
+              name: wightBanner ? "Wight Banner" : "Hold Your Ground",
               kind: /** @type {const} */ ("rule"),
-              text: hasRule(bsb, "wight banner")
+              text: wightBanner
                 ? `${findRule("wight banner")?.description ?? ""} (${bsb.name}, within ${bsbRange}".)`
                 : `Unless the Battle Standard Bearer (${bsb.name}) is fleeing, friendly units within ${bsbRange}" of them may re-roll the 2D6 for a Break test (the second roll stands), and re-roll any failed Panic or Rally test.`,
               table: null,
@@ -1078,7 +1049,7 @@ function aidIcons(card) {
   // a card (unitId) or a Rally row (id)
   const id = card.unitId ?? /** @type {any} */ (card).id;
   // Levies: neither the General's Ld nor the Battle Standard (a vow's, yes)
-  const levies = aids.levies?.has(id);
+  const levies = aids.levies.has(id);
   const own = Math.max(
     parseInt(String(card.ld ?? "")) || 0,
     parseInt(String(card.ldWithRanks ?? "")) || 0,
@@ -1143,19 +1114,17 @@ export function renderCombatWeaponsContext(army) {
 /**
  * @param {import("../types").Army} army
  * @param {string} [title]
- * @param {{ unitList?: boolean, rally?: boolean }} [opts] - unitList false: only the
- *   General/BSB ranges (each combat card already shows its Ld)
- *   rally: a Rally list (a musician adds +1)
+ * @param {{ rally?: boolean }} [opts] - rally: a Rally list (a musician
+ *   adds +1)
  */
 export function renderCombatLeadershipContext(
   army,
   title = "Break Test",
-  { unitList = true, rally = false } = {},
+  { rally = false } = {},
 ) {
   const lead = buildCombatLeadershipData(army);
-  const { rows, general } = lead;
+  const { rows } = lead;
   if (rows.length === 0) return "";
-  if (!unitList && !general) return "";
   // the General's and BSB's aids by each Ld, as on the combat cards
   prepareRender(army, lead);
 
@@ -1164,7 +1133,7 @@ export function renderCombatLeadershipContext(
     title,
     `
       <div class="space-y-1">
-        ${(unitList ? rows : [])
+        ${rows
           .map(
             (r) => `
           <div class="p-2 rounded bg-wh-card">
@@ -1195,7 +1164,6 @@ export function renderDefensiveStatsContext(
   // the Ld aids by each row (👑, 🚩, a vow's helm, 🧌), as on the cards
   prepareRender(army);
   const unitOf = (id) => cardUnits.get(id);
-  const { joinedTo } = joinedCharacters(army);
 
   // shot at: a war machine loses the machine's Wounds, not the crew's
   const machineWounds = (w, c) =>
@@ -1223,7 +1191,7 @@ export function renderDefensiveStatsContext(
               ${r.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}
               <span class="ml-auto flex items-center gap-2">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}${aidIcons(/** @type {any} */ (r))}</span>
             </div>
-            ${r.id ? effectLines(effectsFor([r.id, ...joinedTo(r.id).map((c) => c.id)])) : ""}
+            ${r.id ? effectLines(effectsFor([r.id, ...(r.chars ?? []).map((c) => c.id)])) : ""}
             ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
             ${r.casualties && r.id ? renderCasualtyControls(r.id, r.casualties, { context: "shooting" }) : ""}
             </div>
@@ -1233,7 +1201,7 @@ export function renderDefensiveStatsContext(
               <div class="text-sm mt-3">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-wh-muted font-semibold">${c.name}${c.mount ? ` (${c.mount})` : ""}${nameIcons(unitOf(c.id))}</span>
-                  ${statRow(c.t, machineWounds(c.w, c.casualties), c.ld ?? null, c.as, c.mr, c.ward, c.regen, null, { line: false })}
+                  ${statRow(c, machineWounds(c.w, c.casualties), null, { line: false })}
                 </div>
                 ${c.casualties && c.id ? renderCasualtyControls(c.id, c.casualties, { character: true, context: "shooting" }) : ""}
               </div>`,

@@ -429,16 +429,8 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     weapons: rider?.weapons.length ? rider.weapons : [HAND_WEAPON],
     // their mount, whether ridden (a Griffon) or in their own profile
     // (Ariandir, the Shadow Steed)
-    mountWeapons: mount?.weapons ?? [],
-    mountA: mount?.a ?? null,
-    mountS: mount?.s ?? null,
-    mountI: mount?.i ?? null,
-    mountWS: mount?.ws ?? null,
-    mountName: mount?.name ?? null,
-    mountArmourBane: mount?.armourBane ?? null,
-    crew: fighters
-      .filter((f) => f.role === "crew")
-      .map(({ role, ...c }) => (void role, c)),
+    mount: mount ?? null,
+    crew: fighters.filter((f) => f.role === "crew"),
     impactHits: mountRidden ? (char.mount.impactHits ?? null) : null,
     tags: buildRiderTags(char, grantedRules),
     combatRules,

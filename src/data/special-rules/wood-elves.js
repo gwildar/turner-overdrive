@@ -272,6 +272,20 @@ const RULES = [
     description:
       "Hounds of Orion can only be wounded by magical attacks. In addition, whilst one or more Hounds of Orion remains, Orion himself cannot be targeted by enemy shooting.",
   },
+  {
+    id: "protectors of the ancient wood",
+    displayName: "Protectors of the Ancient Wood",
+    description:
+      "Host of Talsyn: while it controls a special feature, this unit may re-roll rolls To Hit and To Wound of a natural 1 in the Combat phase.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "worthy of kurnous",
+    displayName: "Worthy of Kurnous",
+    description:
+      "Orion's Wild Hunt: re-roll rolls To Hit of a natural 1, in the Shooting and Combat phases, against the enemy character or monster nominated before the first turn. +100 VP if it is slain, has fled the battlefield or is fleeing when the game ends.",
+    phases: ["shoot", "choose-fight"],
+  },
 ];
 
 export default RULES;

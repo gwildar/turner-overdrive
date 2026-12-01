@@ -25,6 +25,7 @@ import {
   computePoisonedAttacks,
   computeStomp,
   computeImpactHits,
+  mountKind,
   computeUnitStrength,
   armourBaseOf,
   clampSave,
@@ -501,6 +502,46 @@ function unitFromList(u, ruleset = CORE_RULESET) {
   return { ...unit, unitStrength: computeUnitStrength(unit) };
 }
 
+/** Troop types that are cavalry or chariots (Steeds of Darkness) */
+const TROOP_GROUPS = {
+  cavalry: new Set(["LC", "HC", "MCa", "WB"]),
+  chariot: new Set(["LCh", "HCh"]),
+};
+
+/**
+ * Whether a composition's rule goes to this unit: one of its unit ids,
+ * units with a rule, the General, every unit, units of a troop type (or
+ * riding one), or units riding a mount
+ * @param {import("../types").CompositionRule} bonus
+ * @param {import("../types").Unit} unit
+ */
+function compositionRuleApplies(bonus, unit) {
+  if (bonus.all) return true;
+  if (bonus.general && unit.isGeneral) return true;
+  // its unit key: Battle Builder's is often plural ("gor-herds")
+  const key = unit.id.split(".")[0];
+  if (
+    (bonus.unitIds ?? []).some(
+      (id) => key === id || key === `${id}s` || key.replace(/s$/, "") === id,
+    )
+  )
+    return true;
+  if (bonus.withRule && hasRule(unit, bonus.withRule)) return true;
+  if (
+    bonus.withMount &&
+    unit.mount?.name?.toLowerCase().includes(bonus.withMount.toLowerCase())
+  )
+    return true;
+  if (bonus.troopTypes) {
+    const types = bonus.troopTypes.flatMap((t) => [...TROOP_GROUPS[t]]);
+    const own = unit.stats?.[0]?.troopType ?? [];
+    if (own.some((t) => types.includes(t))) return true;
+    const kind = mountKind(unit.mount);
+    if (bonus.troopTypes.some((t) => t === kind)) return true;
+  }
+  return false;
+}
+
 /**
  * Work out what a unit's combat card shows that never changes in a game:
  * who fights and with what, its fighting body, what it carries into
@@ -529,28 +570,28 @@ export function armyFromList(list) {
   const units = list.units.map((u) => unitFromList(u, ruleset));
 
   // Apply Army of Infamy composition bonuses if applicable
-  if (composition && ARMY_COMPOSITIONS[composition]) {
-    const bonusRules = ARMY_COMPOSITIONS[composition].rules || [];
-    for (const bonus of bonusRules) {
-      for (const unit of units) {
-        const byId = (bonus.unitIds ?? []).some((unitId) =>
-          unit.id.startsWith(unitId + "."),
-        );
-        const byRule = bonus.withRule && hasRule(unit, bonus.withRule);
-        if (!byId && !byRule) continue;
-        if (unit.specialRules.some((r) => r.displayName === bonus.rule))
-          continue;
-        // the rule itself, so its ward and the like apply (a name the rules
-        // data doesn't know stays a bare name, shown as written)
-        const [resolved] = resolveSpecialRules(bonus.rule, ruleset);
-        unit.specialRules.push(
-          resolved?.id
-            ? resolved
-            : { id: null, displayName: bonus.rule, phases: [] },
-        );
-        // e.g. Warriors of Faith: a 5+ Ward save
-        unit.ward = computeWard(unit.magicItems, unit.specialRules);
+  for (const bonus of ARMY_COMPOSITIONS[composition]?.rules ?? []) {
+    for (const unit of units) {
+      if (!compositionRuleApplies(bonus, unit)) continue;
+      // a rule the composition takes away (Solitary Fighters: a Black Orc
+      // Boss loses Da Boyz)
+      if (bonus.removes) {
+        const gone = new Set(bonus.removes);
+        unit.specialRules = unit.specialRules.filter((r) => !gone.has(r.id));
+        continue;
       }
+      if (unit.specialRules.some((r) => r.displayName === bonus.rule)) continue;
+      // the rule itself, so its ward and the like apply (a name the rules
+      // data doesn't know stays a bare name, shown as written)
+      const [resolved] = resolveSpecialRules(bonus.rule, ruleset);
+      unit.specialRules.push(
+        resolved?.id
+          ? resolved
+          : { id: null, displayName: bonus.rule, phases: [] },
+      );
+      // e.g. Warriors of Faith: a 5+ Ward save; Hit 'em Fast: Impact Hits
+      unit.ward = computeWard(unit.magicItems, unit.specialRules);
+      unit.impactHits ??= computeImpactHits(unit.mount, unit.specialRules);
     }
   }
 

@@ -256,6 +256,20 @@ const RULES = [
     description:
       "Warpaint gives its wearer a 6+ Ward save against any wounds suffered. However, a model with this special rule can never wear armour of any sort (though they may carry a shield).",
   },
+  {
+    id: "oi! dis way!",
+    displayName: "Oi! Dis Way!",
+    description:
+      "Troll Horde: while within the Command range of a friendly Orc Shaman, Goblin Shaman or Troll Hag that is not fleeing, this Troll Mob may use that character's Leadership instead of its own.",
+    phases: ["rally", "choose-fight"],
+  },
+  {
+    id: "hit 'em fast and hit 'em 'ard!",
+    displayName: "Hit 'em Fast and Hit 'em 'Ard!",
+    description:
+      "Nomadic Waaagh!: Impact Hits (1), made with the War Boar's Strength and AP -1.",
+    phases: ["choose-fight"],
+  },
 ];
 
 export default RULES;

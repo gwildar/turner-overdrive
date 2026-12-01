@@ -279,6 +279,14 @@ const RULES = [
     description:
       "Through careful and selective breeding, the menageries and zoos of the Empire have been able to produce young Griffons with not one, but two heads. An Imperial Griffon with Two Heads gains a +1 modifier to its Attacks characteristic.",
   },
+  {
+    id: "handgun drill",
+    displayName: "Handgun Drill",
+    description:
+      "City-state of Nuln: once per game, this detachment of State Missile Troops may fire with one additional rank.",
+    phases: ["shoot"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

@@ -290,6 +290,21 @@ const RULES = [
     description:
       "When Kralmaw is deployed, place a Leering Spirit marker anywhere on the battlefield that is not within 8\" of an enemy unit. Once placed, a Leering Spirit marker does not move but has a 360° line of sight. The marker cannot be charged, targeted or attacked in any way. However, if Kralmaw is removed from play as a casualty, the Leering Spirit marker is also removed from play. During the Shooting phase of each of Kralmaw's turns, the Leering Spirit marker may cast the Devolve spell from the Lore of Beasts as a Bound Spell with a Power Level of 3. Note that the Leering Spirit marker is ignored for the purposes of movement, combat and line of sight, as if it was not there. Should the presence of it interfere with the position of units, simply make note of its position and move it aside, replacing it when convenient to do so.",
   },
+  {
+    id: "champions of slaughter",
+    displayName: "Champions of Slaughter",
+    description:
+      "Minotaur Blood Herd: if this General becomes Frenzied through Blood Rage, friendly units within their Command range also become Frenzied.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "dark coven",
+    displayName: "Dark Coven",
+    magic: true,
+    description:
+      "Wild Herd: when this Bray-Shaman makes a Casting or Dispel roll, it may add +1 if one or more friendly Wizards (not fleeing, not under Stupidity) are within its Command range. On a natural double 1, roll on the Miscast table and apply the result to this Bray-Shaman and to every friendly Wizard within its Command range.",
+    phases: ["conjuration", "shoot", "remaining-moves", "choose-fight"],
+  },
 ];
 
 export default RULES;

@@ -162,6 +162,15 @@ function mountKindOf(troopType, rules) {
 }
 
 /**
+ * What a mount is: "cavalry", "chariot", "howdah" or "monster"; null on foot
+ * @param {import("../types").Mount | null | undefined} mount
+ */
+export function mountKind(mount) {
+  if (!mount) return null;
+  return mount.kind ?? mountKindOf(mount.troopType, mount.rules);
+}
+
+/**
  * The rider's Toughness and Wounds once mounted.
  * @param {number} riderT
  * @param {number} riderW

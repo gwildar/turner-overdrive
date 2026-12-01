@@ -318,13 +318,29 @@ export interface DeploymentCard {
   items: string[];
 }
 
+/**
+ * A rule an Army of Infamy gives to units: those whose id starts with one
+ * of unitIds, that have withRule, the General, every unit, units of a troop
+ * type (or riding one), or units riding a mount
+ */
+export interface CompositionRule {
+  /** The rule's name, as a list would write it ("Impact Hits (1)") */
+  rule?: string;
+  unitIds?: string[];
+  withRule?: string;
+  general?: boolean;
+  all?: boolean;
+  troopTypes?: ("cavalry" | "chariot")[];
+  /** A mount's name, or part of it ("war boar") */
+  withMount?: string;
+  /** Rule ids taken away from those units instead (Solitary Fighters) */
+  removes?: string[];
+}
+
 export interface ArmyComposition {
   name: string;
-  /**
-   * Bonus rules added to units: those whose id starts with one of unitIds,
-   * and/or those that have the rule withRule (e.g. "the questing vow").
-   */
-  rules: { rule: string; unitIds?: string[]; withRule?: string }[];
+  /** Rules the composition gives (or takes away from) some of its units */
+  rules: CompositionRule[];
   deploymentCards?: DeploymentCard[];
   /** Lore keys swapped for this composition (the v1.5 lores for Renegade armies). */
   loreRemaps?: Record<string, string>;

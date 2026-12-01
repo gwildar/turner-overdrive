@@ -5,27 +5,16 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Army of Infamy rules`,
-    text: `The composition rules that matter in play are on your units and steps: the Minotaur Blood Herd's Impetuous and Champions of Slaughter, the Host of Talsyn's Hatred, Steeds of Darkness, Hit 'em Fast for Orcs on War Boars, Handgun Drill, Grind Them Down! and more, with deployment cards for Striking a Grudge, Subterranean Ambush, "Look Snorri, Trolls!" and Entrenched Position.`,
+    title: `More Army of Infamy rules`,
+    text: `Every Royal Herald of the Barrow Kingdoms has Honour Thy King, plus Earn Your Spurs, Ancestral Fury, Enhanced Regeneration, For the Dark Gods!, An Unholy Union, Discipline of the Dragon and Cathayan Black Powder on their units, and a From the Mists deployment card for a Sea Guard Garrison.`,
   },
   {
-    title: `Leadership in a Troll Horde or Slayer Host`,
-    text: `A Troll Horde's Trolls may use an Orc or Goblin Shaman's Ld (🧌), and a Slayer General of a Slayer Host gives no Inspiring Presence. Striking a Grudge's 75 VP is on the score screen.`,
-  },
-  {
-    title: `More army rules`,
-    text: `About 25 rules from the army pages now open: the Helblaster, Helstorm and Cannonade, The Hierophant, Resurrecting the Fallen, The Grudgestone, Kralmaw's 4+ Ward, the Chaos Spawn marks and others.`,
-  },
-  {
-    title: `Fear tests and Troll Vomit`,
-    text: `Your Declare Charges step says which units take a Fear test before charging and which don't. Troll Vomit is one bonus attack that hits automatically.`,
+    title: `War Hydra heads`,
+    text: `On Command, a War Hydra shows a pip per Wound: tap a lost one to regrow its heads.`,
   },
 ];
 
 /** Fixes in this release */
 export const WHATS_NEW_FIXES = [
-  `Goad Beast and the Horn of Isha are used on the Command step, not Start of Turn.`,
-  `Honour Thy King offers all three bonuses, including Hasty Advance.`,
-  `A unit still fleeing in Compulsory Moves continues along its path, straight ahead.`,
-  `Composition rules reach Battle Builder units named in the plural (Gor Herds).`,
+  `A rule that only mentions a weapon no longer arms a unit: crossbowmen in a Jade Fleet don't get Handguns.`,
 ];

@@ -251,21 +251,22 @@ export function bindLossFolds() {
 }
 
 /**
- * A model that regrows Wounds (a War Hydra's If One Head Is Severed…): its
- * Wounds now, which can only be set higher, up to its starting Wounds
+ * A model that regrows Wounds (a War Hydra's If One Head Is Severed…): a pip
+ * per Wound, filled for those left; tapping a lost one regrows up to it
  * @param {import("../types").Unit} unit
  * @returns {string}
  */
 export function renderRegrowWounds(unit) {
   const { max, lost } = casualtiesOf(unit);
   const left = max - lost;
-  const options = Array.from({ length: max - left + 1 }, (_, i) => left + i)
-    .map(
-      (w) =>
-        `<option value="${w}"${w === left ? " selected" : ""}>${w}</option>`,
-    )
-    .join("");
-  return `<label class="flex items-center gap-2 mt-1 text-xs text-wh-muted">Wounds
-    <select data-regrow-unit="${unit.id}" data-max="${max}" class="bg-wh-surface border border-wh-border rounded px-1 py-0.5 text-wh-text font-mono"${left === max || left === 0 ? " disabled" : ""}>${options}</select>
-    <span>/ ${max}</span></label>`;
+  const pips = Array.from({ length: max }, (_, i) => {
+    const w = i + 1;
+    if (w <= left)
+      return `<span class="p-1" aria-hidden="true"><span class="block w-3.5 h-3.5 rounded-full bg-wh-accent"></span></span>`;
+    return `<button type="button" data-regrow-unit="${unit.id}" data-max="${max}" data-wounds="${w}"${left === 0 ? " disabled" : ""}
+      class="group p-1 cursor-pointer disabled:cursor-default" aria-label="Regrow to ${w} Wounds" title="Regrow to ${w} Wounds"><span class="block w-3.5 h-3.5 rounded-full border-2 border-wh-muted group-enabled:group-hover:border-wh-accent transition-colors"></span></button>`;
+  }).join("");
+  return `<div class="flex items-center gap-1 mt-1 text-xs text-wh-muted">Heads
+    <span class="flex items-center ml-1" role="group" aria-label="Wounds left">${pips}</span>
+    <span class="font-mono">${left}/${max}</span></div>`;
 }

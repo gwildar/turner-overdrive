@@ -386,20 +386,19 @@ it("a War Hydra's Wounds can be set higher on the Command step only", async () =
   saveCasualties(hydra.id, 2);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
   renderGameScreen(army);
-  // no Wounds-lost steppers on Command; one Wounds dropdown, 3 to 5
+  // no Wounds-lost steppers on Command; a pip per lost Wound, to regrow
   expect(
     getApp().querySelector(`[data-casualty-unit="${hydra.id}"]`),
   ).toBeNull();
-  const selects = getApp().querySelectorAll(
-    `select[data-regrow-unit="${hydra.id}"]`,
+  const pips = /** @type {NodeListOf<HTMLButtonElement>} */ (
+    getApp().querySelectorAll(`button[data-regrow-unit="${hydra.id}"]`)
   );
-  expect(selects).toHaveLength(1);
-  expect([...selects[0].options].map((o) => o.value)).toEqual(["3", "4", "5"]);
-  selects[0].value = "4";
-  selects[0].dispatchEvent(new Event("change"));
+  expect([...pips].map((b) => b.dataset.wounds)).toEqual(["4", "5"]);
+  expect(getApp().textContent).toContain("3/5");
+  pips[0].click();
   expect(getCasualties()[hydra.id]).toBe(1);
   // not on other steps
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "shoot"));
   renderGameScreen(army);
-  expect(getApp().querySelector("select[data-regrow-unit]")).toBeNull();
+  expect(getApp().querySelector("[data-regrow-unit]")).toBeNull();
 });

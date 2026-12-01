@@ -142,6 +142,7 @@ const RULES = [
   {
     id: "zealot",
     displayName: "Zealot",
+    joinRules: { joinsOnly: ["fanatical zeal"] },
     description: "Can only join a unit with the Fanatical Zeal rule.",
     passive: true,
     phases: [],
@@ -149,6 +150,7 @@ const RULES = [
   {
     id: "fanatical zeal",
     displayName: "Fanatical Zeal",
+    joinRules: { admits: ["lector-of-sigmar", "priest-of-sigmar"] },
     description:
       "Can only be joined by a Lector or Priest of Sigmar, who becomes Unbreakable while with the unit.",
     passive: true,
@@ -172,6 +174,7 @@ const RULES = [
   {
     id: "grand master of the knights panther",
     displayName: "Grand Master of the Knights Panther",
+    joinRules: { joinsOnly: ["order of the knights panther"] },
     description:
       "Knights Panther: may re-roll one natural 1 on a Charge roll (before discarding dice). May only join a Knights Panther unit.",
     phases: ["declare-charges"],

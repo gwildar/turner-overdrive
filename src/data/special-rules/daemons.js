@@ -26,6 +26,7 @@ const RULES = [
   {
     id: "daemon of khorne",
     displayName: "Daemon of Khorne",
+    joinRules: { group: "alignment" },
     aliases: ["daemons of khorne"],
     description:
       "Hatred (Daemons of Slaanesh). During a turn in which it charged, gains +1 Strength (not its mount).",
@@ -34,6 +35,7 @@ const RULES = [
   {
     id: "daemon of nurgle",
     displayName: "Daemon of Nurgle",
+    joinRules: { group: "alignment" },
     aliases: ["daemons of nurgle"],
     description:
       "Hatred (Daemons of Tzeentch). Enemy models directing attacks against this model must re-roll To Hit rolls of a natural 6.",
@@ -42,6 +44,7 @@ const RULES = [
   {
     id: "daemon of slaanesh",
     displayName: "Daemon of Slaanesh",
+    joinRules: { group: "alignment" },
     aliases: ["daemons of slaanesh"],
     phases: [
       {
@@ -59,6 +62,7 @@ const RULES = [
   {
     id: "daemon of tzeentch",
     displayName: "Daemon of Tzeentch",
+    joinRules: { group: "alignment" },
     aliases: ["daemons of tzeentch"],
     description:
       "Hatred (Daemons of Nurgle). If a Wizard with this rule, gains +1 to Casting rolls.",

@@ -76,3 +76,88 @@ describe("which units a character may join (rulebook, Characters & Units)", () =
     expect(joinBlockers(hero(), model("RI", ["Peasantry"]))).toEqual([]);
   });
 });
+
+describe("army rules on joining", () => {
+  const item = (name, joinRules) => ({ name, type: "virtue", joinRules });
+
+  it("a vow keeps a knight out of peasants, unless a Virtue of Empathy", () => {
+    const knight = hero(["The Knight's Vow"]);
+    const peasants = model("RI", ["Peasantry"]);
+    expect(joinBlockers(knight, peasants)).toEqual(["The Knight's Vow"]);
+    const empathy = {
+      ...knight,
+      magicItems: [item("Virtue of Empathy", { mayJoin: ["peasantry"] })],
+    };
+    expect(joinBlockers(empathy, peasants)).toEqual([]);
+  });
+
+  it("a Grail Vow replaces the Knight's Vow (lists name both)", () => {
+    const paladin = hero(["The Knight's Vow", "The Grail Vow"]);
+    expect(joinBlockers(paladin, model("HC", ["The Grail Vow"]))).toEqual([]);
+    // Grail Knights only take Grail knights and Handmaidens
+    expect(
+      joinBlockers(hero(["The Knight's Vow"]), model("HC", ["The Grail Vow"])),
+    ).toEqual(["The Grail Vow"]);
+    expect(
+      joinBlockers(
+        hero(["Shield of the Lady"]),
+        model("HC", ["The Grail Vow"]),
+      ),
+    ).toEqual([]);
+  });
+
+  it("Marks of Chaos: the same Mark, Undivided or none", () => {
+    const nurgle = hero(["Mark of Chaos Undivided", "Mark of Nurgle"]);
+    expect(
+      joinBlockers(
+        nurgle,
+        model("HI", ["Mark of Chaos Undivided", "Mark of Nurgle"]),
+      ),
+    ).toEqual([]);
+    expect(
+      joinBlockers(nurgle, model("HI", ["Mark of Chaos Undivided"])),
+    ).toEqual([]);
+    expect(joinBlockers(nurgle, model("HI"))).toEqual([]);
+    expect(joinBlockers(nurgle, model("HI", ["Mark of Khorne"]))).toEqual([
+      "Mark of Nurgle",
+    ]);
+    expect(
+      joinBlockers(
+        hero(["Mark of Chaos Undivided"]),
+        model("HI", ["Mark of Khorne"]),
+      ),
+    ).toEqual([]);
+  });
+
+  it("Elven Honours: Sons of Caledor take the General or Blood of Caledor", () => {
+    const dragonPrinces = model("HC", ["Sons of Caledor"]);
+    expect(joinBlockers(hero(), dragonPrinces)).toEqual(["Sons of Caledor"]);
+    expect(joinBlockers({ ...hero(), isGeneral: true }, dragonPrinces)).toEqual(
+      [],
+    );
+    const caledor = {
+      ...hero(),
+      magicItems: [{ name: "Blood of Caledor", type: "enchanted-item" }],
+    };
+    expect(joinBlockers(caledor, dragonPrinces)).toEqual([]);
+  });
+
+  it("Flagellants take only Sigmar's priests, Unbreakable or not", () => {
+    const flagellants = model("RI", ["Fanatical Zeal", "Unbreakable"]);
+    expect(
+      joinBlockers({ ...hero(), id: "priest-of-sigmar.1" }, flagellants),
+    ).toEqual([]);
+    expect(joinBlockers(hero(), flagellants)).toEqual(["Fanatical Zeal"]);
+    expect(joinBlockers(hero(["Zealot"]), model("RI"))).toEqual(["Zealot"]);
+  });
+
+  it("Ungrim joins Slayers without Loner", () => {
+    const ungrim = {
+      ...hero(["King of the Slayer Hold"]),
+      id: "ungrim-ironfist.1",
+    };
+    expect(
+      joinBlockers(ungrim, { ...model("RI", ["Loner"]), id: "slayers.1" }),
+    ).toEqual([]);
+  });
+});

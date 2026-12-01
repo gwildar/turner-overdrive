@@ -183,6 +183,7 @@ const RULES = [
   {
     id: "sons of caledor",
     displayName: "Sons of Caledor",
+    joinRules: { joinedOnlyBy: ["general", "blood of caledor"] },
     passive: true,
     phases: [],
     description:
@@ -191,6 +192,7 @@ const RULES = [
   {
     id: "chracian warriors",
     displayName: "Chracian Warriors",
+    joinRules: { joinedOnlyBy: ["general", "chracian hunter"] },
     passive: true,
     phases: [],
     description:
@@ -199,6 +201,7 @@ const RULES = [
   {
     id: "warriors of nagarythe",
     displayName: "Warriors of Nagarythe",
+    joinRules: { joinedOnlyBy: ["shadow stalker"] },
     passive: true,
     phases: [],
     description:
@@ -207,6 +210,9 @@ const RULES = [
   {
     id: "warriors of the white tower",
     displayName: "Warriors of the White Tower",
+    joinRules: {
+      joinedOnlyBy: ["high-elf-mage", "warden of saphery", "loremaster"],
+    },
     passive: true,
     phases: [],
     description:

@@ -490,6 +490,7 @@ const ITEMS = [
   {
     name: "Virtue of Empathy",
     type: "virtue",
+    joinRules: { mayJoin: ["peasantry"] },
     points: 5,
     effect:
       "Duke, Baron or Paladin only. Can join units with the Peasantry special rule.",

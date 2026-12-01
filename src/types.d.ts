@@ -231,6 +231,11 @@ export interface CombatWeapon {
   /** Hits automatically: no roll To Hit, so no WS */
   autoHit?: boolean;
   range?: string;
+  /** Read from its rules at import (withRuleFlags): shown as tags */
+  magicalAttacks?: boolean;
+  poisonedAttacks?: boolean;
+  /** Its rules as a line, without those its tags or A already show */
+  rulesText?: string;
 }
 
 export interface RangedWeapon {
@@ -413,6 +418,11 @@ export interface ResolvedWeapon {
   /** Hits automatically: no roll To Hit, so no WS */
   autoHit?: boolean;
   profiles?: WeaponProfile[] | null;
+  /** Read from its rules at import (withRuleFlags): shown as tags */
+  magicalAttacks?: boolean;
+  poisonedAttacks?: boolean;
+  /** Its rules as a line, without those its tags or A already show */
+  rulesText?: string;
 }
 
 /** A shooting weapon resolved for a unit. */

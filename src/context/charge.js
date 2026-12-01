@@ -179,6 +179,24 @@ function chargeRowOf(u, joined) {
 }
 
 /**
+ * Why a unit doesn't take a Fear test before charging a Fear-causing
+ * enemy, or null if it does: models that cause Fear (or Terror, which
+ * causes Fear) are immune to it, and a unit that is Immune to Psychology
+ * passes it. A joined character's Fear doesn't make their unit immune.
+ * @param {import("../types").Unit} u
+ * @returns {string | null}
+ */
+export function fearImmunity(u) {
+  if (hasRule(u, "immune to psychology")) return "Immune to Psychology";
+  if (hasRule(u, "terror")) return "causes Terror";
+  if (hasRule(u, "fear")) return "causes Fear";
+  return null;
+}
+
+/** The Fear test before a charge (tow.whfb.app/special-rules/fear) */
+const FEAR_TEST_NOTE = `<p class="text-xs text-wh-muted mb-2">Charging an enemy that causes Fear and has a higher Unit Strength takes a Leadership test first: if it fails, the charge fails. Units marked <span class="text-wh-phase-movement">No Fear test</span> don't take it.</p>`;
+
+/**
  * One unit's line: its name and changes, then its fly and ground charge
  * @param {ReturnType<typeof chargeRowOf>} row
  * @param {import("../types").Army} army
@@ -186,7 +204,9 @@ function chargeRowOf(u, joined) {
 function renderChargeRow(
   { u, groundCharge, flyCharge, chargeMods, joined },
   army,
+  { fearNotes = false } = {},
 ) {
+  const immune = fearNotes ? fearImmunity(u) : null;
   const fly =
     flyCharge != null
       ? `<span class="text-blue-400 text-xs mr-1">Fly</span><span class="text-blue-400 font-mono text-xs">${flyCharge}"</span>${groundCharge != null ? '<span class="text-wh-muted text-xs mx-1">/</span>' : ""}`
@@ -208,6 +228,7 @@ function renderChargeRow(
                 </div>
               </div>
               ${getStepInfo() ? chargeChips(u, chargeMods) : ""}
+              ${immune ? `<div class="text-[11px] text-wh-phase-movement mt-0.5">No Fear test (${immune})</div>` : ""}
               ${unitEffectLines(army, u.id, movesUnit)}
               ${
                 joined.length > 0
@@ -246,8 +267,9 @@ export function renderChargeContext(army, { folded = false } = {}) {
     "phase",
     "Max Declarable Charge",
     `
+      ${folded ? "" : FEAR_TEST_NOTE}
       <div class="space-y-1">
-        ${rows.map((row) => renderChargeRow(row, army)).join("")}
+        ${rows.map((row) => renderChargeRow(row, army, { fearNotes: !folded })).join("")}
       </div>
   `,
   );

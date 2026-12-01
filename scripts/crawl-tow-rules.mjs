@@ -5,6 +5,7 @@
 //   node scripts/crawl-tow-rules.mjs [--output ~/path/to/output]
 //   node scripts/crawl-tow-rules.mjs --subpages-only   # skip top-level re-fetch
 //   node scripts/crawl-tow-rules.mjs --units-only      # only phase 3 (linked unit pages)
+//   node scripts/crawl-tow-rules.mjs --armies-only     # only phase 4 (army pages)
 //
 // Output (default: ~/tow-rules/):
 //   index.json                      — route index
@@ -12,6 +13,8 @@
 //   raw/{type}/{entry}.json         — sub-page props
 //   raw/unit/{slug}.json            — units the army pages only link to
 //                                     (mounts, some named characters)
+//   raw/army/{slug}.json            — each army's page: its rules, units
+//                                     and army list (/army/{slug})
 //   pages/{type}.md                 — consolidated Markdown per type
 //   meta.json                       — buildId + fetch timestamps
 //
@@ -48,7 +51,8 @@ function parseArgs(argv) {
       : path.join(os.homedir(), "tow-rules");
   const subpagesOnly = argv.includes("--subpages-only");
   const unitsOnly = argv.includes("--units-only");
-  return { outputDir, subpagesOnly, unitsOnly };
+  const armiesOnly = argv.includes("--armies-only");
+  return { outputDir, subpagesOnly, unitsOnly, armiesOnly };
 }
 
 // ---------------------------------------------------------------------------
@@ -149,8 +153,23 @@ function extractNextData(html) {
   return JSON.parse(match[1]);
 }
 
+/**
+ * Sections the homepage only links into, never to their own page: the
+ * army lists, compositions and their rules (/warhammer-armies/…)
+ */
+const EXTRA_ROUTES = ["warhammer-armies"];
+
+/** The army pages the homepage links: /army/{slug} */
+function extractArmySlugs(html) {
+  return [
+    ...new Set(
+      [...html.matchAll(/href="\/army\/([a-z0-9-]+)"/g)].map((m) => m[1]),
+    ),
+  ].sort();
+}
+
 function extractTopLevelRoutes(html) {
-  const routes = new Set();
+  const routes = new Set(EXTRA_ROUTES);
   const re = /href="(\/[a-z][a-z0-9-]*)"/g;
   let m;
   while ((m = re.exec(html)) !== null) {
@@ -408,8 +427,37 @@ async function fetchLinkedUnits(rawDir, buildId) {
   return failed;
 }
 
+/**
+ * Phase 4: each army's page (/army/{slug}): its special rules, its units'
+ * full profiles and its army list. The slugs come from the homepage.
+ * @returns {Promise<number>} pages that failed
+ */
+async function fetchArmyPages(rawDir, buildId) {
+  const homeHtml = await getWithRetry(`${BASE_URL}/`);
+  const slugs = extractArmySlugs(homeHtml);
+  const armyDir = path.join(rawDir, "army");
+  fs.mkdirSync(armyDir, { recursive: true });
+  console.log(`\nPhase 4: ${slugs.length} army pages`);
+  let failed = 0;
+  for (const slug of slugs) {
+    const url = `${BASE_URL}/_next/data/${buildId}/army/${slug}.json`;
+    try {
+      const body = await getWithRetry(url);
+      fs.writeFileSync(
+        path.join(armyDir, slugFilename(slug)),
+        JSON.stringify(JSON.parse(body), null, 2),
+      );
+    } catch (err) {
+      console.log(`    FAILED /army/${slug}: ${err.message}`);
+      failed++;
+    }
+    await sleep(DELAY_MS);
+  }
+  return failed;
+}
+
 async function main() {
-  const { outputDir, subpagesOnly, unitsOnly } = parseArgs(
+  const { outputDir, subpagesOnly, unitsOnly, armiesOnly } = parseArgs(
     process.argv.slice(2),
   );
   const rawDir = path.join(outputDir, "raw");
@@ -421,6 +469,13 @@ async function main() {
     const meta = readMeta(outputDir);
     if (!meta) throw new Error("No meta.json found — run a full crawl first");
     await fetchLinkedUnits(rawDir, meta.buildId);
+    return;
+  }
+
+  if (armiesOnly) {
+    const meta = readMeta(outputDir);
+    if (!meta) throw new Error("No meta.json found — run a full crawl first");
+    await fetchArmyPages(rawDir, meta.buildId);
     return;
   }
 
@@ -561,15 +616,40 @@ async function main() {
           console.log(`    ... ${i + 1}/${entries.length}`);
         }
       } catch (err) {
-        console.log(`    FAILED /${typeSlug}/${entrySlug}: ${err.message}`);
-        failedSub++;
-        entryPages.push({ slug: entrySlug, pageProps: null });
-        if (++consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
-          throw new Error(
-            `${consecutiveFailures} failures in a row — the site may have redeployed ` +
-              `(buildId ${buildId} no longer valid). Re-run without --subpages-only.`,
-            { cause: err },
+        // some sections list entries with no page of their own (errata):
+        // their text is in the section's index, so keep that
+        const listed = entries[i].fields?.body ? entries[i] : null;
+        console.log(
+          `    ${listed ? "no page" : "FAILED"} /${typeSlug}/${entrySlug}: ${err.message}${listed ? " (text kept from the index)" : ""}`,
+        );
+        if (listed) {
+          // saved like a fetched page, marked as taken from the index
+          const pageProps = { entry: listed };
+          fs.writeFileSync(
+            subRawPath,
+            JSON.stringify({ pageProps, fromIndex: true }, null, 2),
           );
+          entryPages.push({ slug: entrySlug, pageProps });
+        } else {
+          failedSub++;
+          entryPages.push({ slug: entrySlug, pageProps: null });
+        }
+        if (++consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
+          // a run of failures may mean the site redeployed mid-crawl, or
+          // only that these pages are gone: check the buildId
+          const now = extractNextData(
+            await getWithRetry(`${BASE_URL}/`),
+          ).buildId;
+          if (now !== buildId)
+            throw new Error(
+              `${consecutiveFailures} failures in a row and the site redeployed ` +
+                `(buildId ${buildId} → ${now}). Re-run without --subpages-only.`,
+              { cause: err },
+            );
+          console.log(
+            `    ${consecutiveFailures} failures in a row; the site hasn't redeployed, carrying on`,
+          );
+          consecutiveFailures = 0;
         }
       }
 
@@ -589,6 +669,8 @@ async function main() {
     console.log(`    → pages/${typeSlug}.md (${entries.length} entries)`);
   }
 
+  // army pages before the linked units: their unit lists are scanned too
+  const failedArmies = await fetchArmyPages(rawDir, buildId);
   const failedUnits = await fetchLinkedUnits(rawDir, buildId);
 
   fs.writeFileSync(
@@ -598,7 +680,7 @@ async function main() {
   writeMeta(outputDir, {
     ...meta,
     completedAt: new Date().toISOString(),
-    failedSubPages: failedSub + failedUnits,
+    failedSubPages: failedSub + failedUnits + failedArmies,
   });
 
   console.log(

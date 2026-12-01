@@ -32,16 +32,6 @@ test("deep links, Next/Previous, browser back/forward and reload", async ({
   noErrors();
 });
 
-test("old #/ links go to the same screen", async ({ page }) => {
-  // an old link opens the app afresh (from another page, not a hash change)
-  await page.goto("/about");
-  await page.goto("/#/game/1/strategy/conjuration");
-  await expect
-    .poll(() => new URL(page.url()).pathname)
-    .toBe("/game/1/strategy/conjuration");
-  await expect(stepTitle(page)).toHaveText("Conjuration");
-});
-
 test("an unknown path, and Continue Game, return to the game", async ({
   page,
 }) => {

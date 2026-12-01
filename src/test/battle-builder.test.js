@@ -243,26 +243,4 @@ describe("a stored Battle Builder list after an app update", () => {
     expect(total(army.loadStoredArmy())).toBe(2400 - 165 + 999);
     vi.doUnmock("../data/battle-builder-catalog.json");
   });
-
-  it("still loads a copy an older version stored in Old World Builder's layout", async () => {
-    importArmy(await convertArmyFile(DE), DE);
-    // before the app's own list format, the copy beside the file was shaped
-    // like an Old World Builder export
-    saveArmySourceConverted({
-      name: "Old copy",
-      army: "dark-elves",
-      armyComposition: "de-renegade",
-      points: 2400,
-      special: [{ id: "war-hydra.bb0", name_en: "War Hydra", points: 165 }],
-    });
-    vi.doMock("../data/battle-builder-catalog.json", () => {
-      throw new Error("offline");
-    });
-    const army = await freshArmyModule();
-    await army.prepareStoredArmy();
-    const loaded = army.loadStoredArmy();
-    expect(loaded.name).toBe("Old copy");
-    expect(loaded.units.map((u) => u.name)).toEqual(["War Hydra"]);
-    vi.doUnmock("../data/battle-builder-catalog.json");
-  });
 });

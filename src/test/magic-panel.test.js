@@ -5,6 +5,7 @@ import { renderMagicItemsContext } from "../context/items.js";
 import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
 import { resolveSpecialRules, resolveMagicItems } from "../parsers/resolve.js";
 import { saveSpellSelections, saveCharacterAssignments } from "../state.js";
+import { withCombatProfiles } from "./helpers.js";
 
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
@@ -104,14 +105,14 @@ describe("Magic panel on your casting steps", () => {
 
   it("combat cards list a caster's casting rules under its spells", () => {
     saveSpellSelections({ "w.1": { "battle-magic:S:Hammerhand": true } });
-    const army = {
+    const army = withCombatProfiles({
       units: [
         wizard({
           lores: ["battle-magic"],
           stats: [{ Name: "Sorceress", T: "3", W: "2" }],
         }),
       ],
-    };
+    });
     const html = text(renderCombatWeaponsContext(/** @type {any} */ (army)));
     expect(html).toMatch(/Hammerhand.*Hekarti's Blessing/);
   });

@@ -4,10 +4,9 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderGameScreen } from "../../screens/game.js";
 import * as Nav from "../../navigate.js";
 import { getKnownSpells } from "../../context/caster.js";
-import { loadArmy, startGame, getApp } from "../helpers.js";
+import { loadArmy, startGame, getApp, withCombatProfiles } from "../helpers.js";
 import {
   savePhaseIndex,
-  saveArmy,
   saveCharacterAssignments,
   saveTimings,
   saveDeploymentTime,
@@ -849,7 +848,7 @@ describe("Banner of Har Ganeth AP modifier", () => {
 
 describe("Combat screen with assigned characters", () => {
   function buildMinimalArmy() {
-    return {
+    return withCombatProfiles({
       name: "Test",
       armySlug: "test",
       faction: "Test",
@@ -972,12 +971,11 @@ describe("Combat screen with assigned characters", () => {
           crew: [],
         },
       ],
-    };
+    });
   }
 
   beforeEach(() => {
     const army = buildMinimalArmy();
-    saveArmy(army);
     saveCharacterAssignments({ "char.001": "knights.002" });
     startGame(army);
     savePhaseIndex(9); // choose-fight (combat phase)
@@ -1031,7 +1029,7 @@ describe("Combat screen with assigned characters", () => {
 
 describe("Errantry Banner conditional strength display", () => {
   function buildErrantryArmy() {
-    return {
+    return withCombatProfiles({
       name: "Test",
       armySlug: "test",
       faction: "Test",
@@ -1101,12 +1099,11 @@ describe("Errantry Banner conditional strength display", () => {
           crew: [],
         },
       ],
-    };
+    });
   }
 
   beforeEach(() => {
     const army = buildErrantryArmy();
-    saveArmy(army);
     saveCharacterAssignments({});
     startGame(army);
     savePhaseIndex(9); // choose-fight (combat phase)
@@ -1199,7 +1196,7 @@ describe("Combat phase — character assignment", () => {
 
 describe("Charge ranges with assigned characters", () => {
   function buildChargeArmy() {
-    return {
+    return withCombatProfiles({
       name: "Test",
       armySlug: "test",
       faction: "Test",
@@ -1303,13 +1300,12 @@ describe("Charge ranges with assigned characters", () => {
           crew: [],
         },
       ],
-    };
+    });
   }
 
   beforeEach(() => {
     saveCharacterAssignments({});
     const army = buildChargeArmy();
-    saveArmy(army);
     startGame(army);
     savePhaseIndex(4); // declare-charges
   });
@@ -1432,7 +1428,7 @@ describe("Lothern Skycutter (Pooch Express) combat stats", () => {
 
 describe("Combat card special rules per section", () => {
   function buildRulesArmy() {
-    return {
+    return withCombatProfiles({
       name: "Test",
       armySlug: "test",
       faction: "Test",
@@ -1536,13 +1532,12 @@ describe("Combat card special rules per section", () => {
           crew: [],
         },
       ],
-    };
+    });
   }
 
   beforeEach(() => {
     saveCharacterAssignments({});
     const army = buildRulesArmy();
-    saveArmy(army);
     startGame(army);
     savePhaseIndex(9); // choose-fight (combat phase)
   });
@@ -1693,7 +1688,6 @@ describe("Terror priority banner at Declare Charges", () => {
     const army = stripTerror(loadArmy("bretonnian-exiles"));
     army.units[0].specialRules.push({ id: "terror", displayName: "Terror" });
     addCombatProfile(army.units[0]); // re-worked out, as when the army is read
-    saveArmy(army);
     startGame(army);
     savePhaseIndex(declareIdx);
     renderGameScreen(army);
@@ -1734,7 +1728,6 @@ describe("Terror priority banner at Declare Charges", () => {
 
   it("hides the Terror reminder when nothing in the army causes Terror", () => {
     const army = stripTerror(loadArmy("dark-elves"));
-    saveArmy(army);
     startGame(army);
     savePhaseIndex(declareIdx);
     renderGameScreen(army);

@@ -7,6 +7,7 @@ import {
   saveIsOpponentTurn,
 } from "../state.js";
 import { getCasters } from "../army.js";
+import { addCombatProfile } from "../parsers/army-from-list.js";
 
 import darkElvesJson from "./fixtures/dark-elves.owb.json";
 import lizardmenJson from "./fixtures/lizardmen.owb.json";
@@ -55,6 +56,18 @@ export function loadArmy(fixture) {
   }
   saveSpellSelections(selections);
 
+  return army;
+}
+
+/**
+ * An army built (or changed) by hand in a test, with the combat profiles
+ * the parser would have given its units
+ * @template {{ units: any[] }} T
+ * @param {T} army
+ * @returns {T}
+ */
+export function withCombatProfiles(army) {
+  army.units.forEach(addCombatProfile);
   return army;
 }
 

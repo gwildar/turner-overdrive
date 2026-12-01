@@ -1,6 +1,6 @@
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { loadArmy } from "./helpers.js";
+import { loadArmy, withCombatProfiles } from "./helpers.js";
 import {
   renderCombatWeaponsContext,
   renderCombatLeadershipContext,
@@ -54,7 +54,7 @@ describe("Elven Reflexes labelling", () => {
   });
 
   it("Spellsinger on Warhawk (character on cavalry mount) shows 'Elven Reflexes (rider)'", () => {
-    const spellsingerArmy = {
+    const spellsingerArmy = withCombatProfiles({
       units: [
         {
           id: "spellsinger.t",
@@ -75,7 +75,7 @@ describe("Elven Reflexes labelling", () => {
           hasMusician: false,
         },
       ],
-    };
+    });
     const html = renderCombatWeaponsContext(spellsingerArmy);
     expect(html).toContain("Elven Reflexes (rider)");
   });
@@ -269,7 +269,7 @@ describe("renderCombatLeadershipContext — character assignment grouping", () =
 });
 
 describe("war machine toughness in combat", () => {
-  const warmachineArmy = {
+  const warmachineArmy = withCombatProfiles({
     units: [
       {
         id: "bolt-thrower.test",
@@ -314,7 +314,7 @@ describe("war machine toughness in combat", () => {
         hasMusician: false,
       },
     ],
-  };
+  });
 
   it("uses crew toughness (T4) not machine toughness (T6) in combat", () => {
     const html = renderCombatWeaponsContext(warmachineArmy);

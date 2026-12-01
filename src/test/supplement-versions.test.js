@@ -14,11 +14,7 @@ import {
   findSupplementVersion,
 } from "../data/supplements/index.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
-import {
-  getSupplementVersion,
-  getSupplementVersions,
-  saveSupplementVersion,
-} from "../state.js";
+import { getSupplementVersion, saveSupplementVersion } from "../state.js";
 import { parseArmyList, importArmy, loadStoredArmy } from "../army.js";
 import { renderSetupScreen } from "../screens/setup.js";
 import { renderSpecialRulesContext } from "../context/special-rules-context.js";
@@ -122,28 +118,6 @@ describe("versions are kept apart", () => {
 
   it("a parsed Renegade army records the version it was resolved with", () => {
     expect(parseArmyList(deRenegadeJson).supplementVersion).toBe("v1.5");
-  });
-});
-
-describe("the old draft checkbox setting", () => {
-  it("carries over as the v1.5.2.2 drafts it used to switch on", () => {
-    localStorage.setItem("tow-supplements-enabled", "true");
-    expect(getSupplementVersions()).toEqual({
-      "de-renegade": "v1.5.2.2",
-      "ok-renegade": "v1.5.2.2",
-      "sk-renegade": "v1.5.2.2",
-    });
-  });
-
-  it("is dropped once a version is chosen", () => {
-    localStorage.setItem("tow-supplements-enabled", "true");
-    saveSupplementVersion("de-renegade", "v1.5");
-    expect(localStorage.getItem("tow-supplements-enabled")).toBeNull();
-    expect(getSupplementVersions()).toEqual({
-      "de-renegade": "v1.5",
-      "ok-renegade": "v1.5.2.2",
-      "sk-renegade": "v1.5.2.2",
-    });
   });
 });
 

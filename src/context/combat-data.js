@@ -6,16 +6,13 @@ import {
   findMagicWeapon,
   isWeaponMagical,
   MAGIC_TAGS,
-  fightersOf,
-  combatKitOf,
 } from "../parsers/profiles.js";
 
 /**
- * What a unit carries into combat: worked out when the army was read (an
- * army saved by an older version of the app, or made in a test, has none)
+ * What a unit carries into combat, worked out when the army was read
  * @param {import("../types").Unit} unit
  */
-const kitOf = (unit) => unit.combatKit ?? combatKitOf(unit);
+const kitOf = (unit) => unit.combatKit;
 
 export { HAND_WEAPON };
 import { formationOf } from "./formation.js";
@@ -406,11 +403,9 @@ function joinedCharacterBanners(chars) {
  * @returns {import("../types").JoinedCharacterProfile}
  */
 function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
-  // their fighters, as on their own card (worked out when the army was
-  // read, or now for an army without them)
-  const { fighters, body } = char.fighters
-    ? { fighters: char.fighters, body: char.combatBody }
-    : (fightersOf(char) ?? { fighters: [], body: null });
+  // their fighters, as on their own card (worked out when the army was read)
+  const fighters = char.fighters ?? [];
+  const body = char.combatBody ?? null;
   const rider = fighters.find((f) => f.role === "rider");
   const mount = fighters.find((f) => f.role === "mount");
   const mountRidden = isBigMount(char.mount ?? null);
@@ -555,11 +550,8 @@ function unitWithoutStatsCard(unit, { card, grantedRules }) {
  * @returns {import("../types").CombatCard}
  */
 function unitCard(unit, { card, grantedRules }) {
-  // worked out when the army was read (an army saved by an older version
-  // of the app, or made in a test, has none yet)
-  const { fighters, body } = unit.fighters
-    ? { fighters: unit.fighters, body: unit.combatBody }
-    : fightersOf(unit);
+  // worked out when the army was read
+  const { fighters, combatBody: body } = unit;
   const crewLost = card.casualties?.crew?.lost;
   return {
     ...card,

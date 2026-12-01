@@ -5,33 +5,17 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Level of Wizardry`,
-    text: `Each Wizard's casting bonus and Dispel range (with items like the Prayer Icon of Quenelles), on every magic step. Turn on Channelling in the game options to see each Wizard's Channelling dice when choosing spells.`,
+    title: `Characters' own mounts fight alongside them`,
+    text: `A named character whose mount is part of their profile (Lady Élisse on Ariandir, the Green Knight on the Shadow Steed, a Shugengan on a Great Spirit Longma) keeps the mount's attacks when they join a unit, and a ridden Pegasus keeps its Armour Bane.`,
   },
   {
-    title: `Breath weapons in full`,
-    text: `Every breath weapon has its Breath Weapon chip and its whole note: Briny Breath's -1 Initiative, Noxious Breath's -1 Weapon Skill and no armour saves, and the rest. No BS shown, as they hit automatically.`,
-  },
-  {
-    title: `War Hydras and Merwyrms`,
-    text: `A War Hydra's Serrated Maws attack once per Wound it has left, and on the Command step you can set its Wounds back up as its heads regrow. A Merwyrm fights with its Lashing Talons and Serpentine Tail.`,
-  },
-  {
-    title: `Your opponent's turn, like yours`,
-    text: `Their charges get the same Max Declarable Charge panel as yours (folded away), with Terror showing the Fear it causes; their Strategy Magic panel matches Movement's.`,
-  },
-  {
-    title: `More armies, checked`,
-    text: `Lists from Battle Builder and Old World Rankings for most armies now test the app, with 44 more rules given their text and Renegade draft versions taking rules away as well as adding them.`,
+    title: `Battle Builder lists, read directly`,
+    text: `Battle Builder files are read straight into the app's own list format, and a file that isn't an army list now says what's wrong with it.`,
   },
 ];
 
 /** Fixes in this release */
 export const WHATS_NEW_FIXES = [
-  `Breath weapons can't Stand & Shoot.`,
-  `Hatred shows who it's against: Hatred (High Elves).`,
-  `A lord with only a lance also has a hand weapon after the charge.`,
-  `Goad Beast only targets monsters.`,
-  `A War Hydra's regrowing heads show once.`,
-  `Battle Builder points for per-model upgrades and Renegade templates.`,
+  `Goad Beast only targets monstrous creatures and behemoths.`,
+  `No weapon row for a mount that doesn't fight (a Cauldron of Blood, Mortis Engine or Screaming Bell).`,
 ];

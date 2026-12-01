@@ -1099,6 +1099,19 @@ const RULES = [
       "Only a charging model that moved 3\" or more and is in base contact. Resolved against the charged unit when the combat is chosen, before challenges. They hit automatically, at the model's unmodified Strength.",
   },
   {
+    id: "thunderstomp",
+    displayName: "Thunderstomp",
+    phases: ["choose-fight"],
+    description:
+      "Behemoths: Stomp Attacks have AP -2. Not against another monster (monstrous creature or behemoth), too big to be stomped on effectively.",
+  },
+  {
+    id: "scythed wheels",
+    displayName: "Scythed Wheels",
+    phases: ["choose-fight"],
+    description: "Heavy chariots: Impact Hits have AP -2.",
+  },
+  {
     id: "stomp attacks",
     displayName: "Stomp Attacks",
     phases: ["choose-fight"],

@@ -502,6 +502,7 @@ export interface Mount {
   mDice: string | null;
   stomp: string | null;
   impactHits: string | null;
+  troopHits?: CombatBody["troopHits"];
   /** Toughness/Wounds the mount adds to its rider ("(+1)" → 1). */
   tBonus: number;
   wBonus: number;
@@ -572,6 +573,7 @@ export interface Unit {
   poisonedAttacks: boolean;
   stomp: string | null;
   impactHits: string | null;
+  troopHits?: CombatBody["troopHits"];
   detachments: Detachment[];
   isGeneral: boolean;
   isBSB: boolean;
@@ -754,6 +756,13 @@ export interface CombatBody {
   iNum: number;
   stomp: string | null;
   impactHits: string | null;
+  /** Its troop type's rule for them: Thunderstomp, Scythed Wheels */
+  troopHits: {
+    rule: string;
+    impactAp?: string;
+    stompAp?: string;
+    note?: string;
+  } | null;
 }
 
 /** Someone fighting alongside a unit's models: chariot crew, a beast. */
@@ -811,6 +820,7 @@ export interface JoinedCharacterProfile {
   mount: Extract<Fighter, { role: "mount" }> | null;
   crew: Fighter[];
   impactHits: string | null;
+  troopHits?: CombatBody["troopHits"];
   tags: WeaponTags;
   combatRules: string[];
   itemNames: string[];
@@ -868,6 +878,7 @@ export interface CombatCard {
   fighters: Fighter[];
   stomp: string | null;
   impactHits: string | null;
+  troopHits?: CombatBody["troopHits"];
   riderTags: WeaponTags;
   combatRules: string[];
   itemNames: string[];

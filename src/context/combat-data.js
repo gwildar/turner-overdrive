@@ -434,6 +434,7 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     mount: mount ?? null,
     crew: fighters.filter((f) => f.role === "crew"),
     impactHits: mountRidden ? (char.mount.impactHits ?? null) : null,
+    troopHits: body?.troopHits ?? null,
     tags: buildRiderTags(char, grantedRules),
     combatRules,
     itemNames,

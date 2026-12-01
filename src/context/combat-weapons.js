@@ -12,8 +12,9 @@ import {
   renderChip,
   registerChip,
   ruleIcon,
+  escapeAttr,
 } from "./chips.js";
-import { hasRule } from "../helpers.js";
+import { hasRule, normaliseRuleName } from "../helpers.js";
 import { findRule } from "../data/special-rules.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import {
@@ -192,10 +193,10 @@ function weaponRulesLine(rules) {
   const notes = [];
   for (const part of parts) {
     const chip = plainChip(part, "");
-    if (chip) chips.push(renderChip({ ...chip, name: part }));
+    if (chip) chips.push(renderChip({ ...chip, name: part }, { faint: true }));
     else notes.push(part);
   }
-  return `<span class="inline-flex flex-wrap items-center gap-1 mt-0.5">${chips.join("")}${
+  return `<span class="inline-flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5">${chips.join("")}${
     notes.length
       ? `<span class="text-wh-muted text-[10px]">${notes.join(", ")}</span>`
       : ""
@@ -496,9 +497,74 @@ function renderRanksRow(card) {
  * @param {any} impactHits
  * @param {any} [stomp]
  */
-function impactStompLine(impactHits, stomp = null) {
+function impactStompLine(
+  impactHits,
+  stomp = null,
+  troopHits = null,
+  { hostId = "", owner = "" } = {},
+) {
   if (!stomp && !impactHits) return "";
-  return `<div class="text-xs text-wh-phase-combat mt-0.5">${impactHits ? `\u{1F4A5} Impact ${impactHits}` : ""}${stomp && impactHits ? " | " : ""}${stomp ? `\u{1F9B6} Stomp ${stomp}` : ""}</div>`;
+  const ruleLink = (rule, label) => ruleLinkFor(rule, label, hostId, owner);
+  // each opens its rule; its troop type's AP after it (Thunderstomp)
+  const part = (icon, label, rule, value, ap) =>
+    `${ruleLink(rule, `${icon} ${label} ${value}`)}${
+      ap
+        ? ` ${ruleLink(troopHits.rule, `AP${ap}${troopHits.note ? ` (${troopHits.note})` : ""}`)}`
+        : ""
+    }`;
+  return `<div class="text-xs text-wh-phase-combat mt-0.5">${[
+    impactHits
+      ? part(
+          "\u{1F4A5}",
+          "Impact",
+          "Impact Hits",
+          impactHits,
+          troopHits?.impactAp,
+        )
+      : "",
+    stomp
+      ? part("\u{1F9B6}", "Stomp", "Stomp Attacks", stomp, troopHits?.stompAp)
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" | ")}</div>`;
+}
+
+/**
+ * The rules the Impact and Stomp line shows, so their chips aren't repeated
+ * @param {any} impactHits
+ * @param {any} stomp
+ * @param {any} troopHits
+ */
+const hitLines = (impactHits, stomp, troopHits) => [
+  ...(impactHits ? ["Impact Hits"] : []),
+  ...(stomp ? ["Stomp Attacks"] : []),
+  ...((impactHits && troopHits?.impactAp) || (stomp && troopHits?.stompAp)
+    ? [troopHits.rule]
+    : []),
+];
+
+/**
+ * A word that opens a rule (dotted underline): on a chip step the unit's
+ * own chip for it ("Stomp Attacks (D3+1)"), else the rule; plain text if
+ * the app has no text for it
+ * @param {string} rule
+ * @param {string} label
+ * @param {string} hostId - the card's unit
+ * @param {string} owner - whose rule
+ */
+function ruleLinkFor(rule, label, hostId, owner) {
+  const base = (n) => normaliseRuleName(n).toLowerCase();
+  const chip =
+    // theirs, or their mount's (a Screaming Bell's Impact Hits)
+    (getStepInfo()?.get(hostId) ?? []).find(
+      (c) =>
+        base(c.name) === base(rule) &&
+        (c.units.includes(owner) || c.units.length > 0),
+    ) ?? plainChip(rule, "");
+  if (!chip) return label;
+  registerChip(chip);
+  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="underline decoration-dotted underline-offset-3 hover:brightness-125">${label}</button>`;
 }
 
 /**
@@ -538,10 +604,13 @@ function cardChips(
   const shown = new Set(named.map((c) => c.key));
   // and the rest: its banners and magic weapons (shown in their own blocks,
   // their effects here), other rules at this step
-  const others = mine.filter(
-    (c) => !shown.has(c.key) && !ownLines.includes(c.name),
+  // not those with a line of their own (single use, Impact and Stomp)
+  const base = (n) => normaliseRuleName(n).toLowerCase();
+  const elsewhere = new Set(ownLines.map(base));
+  const others = mine.filter((c) => !shown.has(c.key));
+  return chipsHtml(
+    [...named, ...others].filter((c) => !elsewhere.has(base(c.name))),
   );
-  return chipsHtml([...named, ...others]);
 }
 
 /**
@@ -670,15 +739,12 @@ function renderJoinedCharacter(ch, apMod, hostId) {
       ${renderBlessing(ch.blessing, ch.id)}
       ${ch.casualties && ch.id ? renderCasualtyControls(ch.id, ch.casualties, { character: true }) : ""}
       ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
-      ${impactStompLine(ch.impactHits)}
+      ${impactStompLine(ch.impactHits, null, ch.troopHits, { hostId, owner: ch.name })}
       ${
-        cardChips(
-          hostId,
-          ch.name,
-          ch.combatRules,
-          ch.itemNames || [],
-          (ch.singleUseItems || []).map((i) => i.name),
-        ) ?? rulesText(ch.combatRules)
+        cardChips(hostId, ch.name, ch.combatRules, ch.itemNames || [], [
+          ...(ch.singleUseItems || []).map((i) => i.name),
+          ...hitLines(ch.impactHits, null, ch.troopHits),
+        ]) ?? rulesText(ch.combatRules)
       }
       ${renderSpells(ch.spells, ch.castingExtras, ch.id)}
       ${renderSingleUseItems(ch.singleUseItems)}
@@ -704,14 +770,17 @@ function renderCombatCard(r) {
     ${renderRanksRow(r)}
     ${renderBanners(r)}`;
   const weapons = `
-    ${renderWeaponTable(collectWeaponRows(r))}${impactStompLine(r.impactHits, r.stomp)}
+    ${renderWeaponTable(collectWeaponRows(r))}${impactStompLine(r.impactHits, r.stomp, r.troopHits, { hostId: r.unitId, owner: r.unitName })}
     ${
       cardChips(
         r.unitId,
         r.unitName,
         r.combatRules,
         r.itemNames,
-        (r.singleUseItems || []).map((i) => i.name),
+        [
+          ...(r.singleUseItems || []).map((i) => i.name),
+          ...hitLines(r.impactHits, r.stomp, r.troopHits),
+        ],
         plainLabel({
           name: r.unitName,
           strength: r.strength,

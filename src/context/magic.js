@@ -23,6 +23,7 @@ import { roleIcons } from "../utils/roles.js";
 import { spellCastControl } from "./effects.js";
 import { spellDuration } from "../data/buffs.js";
 import { wizardryLine } from "../utils/wizardry.js";
+import { defenceBadges } from "../utils/defence.js";
 
 /**
  * A rule that grants a spell to choose or roll for (Jade Sentinel…), at
@@ -194,7 +195,7 @@ export function renderOpponentMagicPanel(army, info, { showMR = true } = {}) {
             <div class="flex justify-between items-center gap-2">
               <span class="text-wh-text font-semibold">${unitLabel(unit)}${roleIcons(unit)}</span>
               <span class="flex items-center gap-2 shrink-0">
-                ${showMR && unit.magicResistance ? `<span class="text-purple-400 font-mono text-xs" title="Magic Resistance">\u2728MR:${unit.magicResistance}</span>` : ""}
+                ${showMR ? defenceBadges({ mr: unit.magicResistance }) : ""}
               </span>
             </div>
             ${wizardryLine(unit, { dispel: true }) ? `<div>${wizardryLine(unit, { dispel: true })}</div>` : ""}

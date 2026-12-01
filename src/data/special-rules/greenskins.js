@@ -110,6 +110,7 @@ const RULES = [
   {
     id: "da troll calla",
     displayName: "Da Troll Calla",
+    lendsLdTo: "troll",
     description:
       "Unless he is fleeing, friendly Troll Mobs within Ogdruz's Command range may use his Leadership characteristic instead of their own.",
     phases: ["command", "rally", "choose-fight"],
@@ -133,6 +134,7 @@ const RULES = [
   {
     id: "motherly love",
     displayName: "Motherly Love",
+    lendsLdTo: "troll",
     passive: true,
     phases: ["command", "rally", "choose-fight"],
     description:
@@ -259,6 +261,15 @@ const RULES = [
   {
     id: "oi! dis way!",
     displayName: "Oi! Dis Way!",
+    // Orc and Goblin Shamans
+    ldFromUnits: [
+      "orc-weirdboy",
+      "orc-weirdnob",
+      "goblin-oddgit",
+      "goblin-oddnob",
+      "night-goblin-oddgit",
+      "night-goblin-oddnob",
+    ],
     description:
       "Troll Horde: while within the Command range of a friendly Orc Shaman, Goblin Shaman or Troll Hag that is not fleeing, this Troll Mob may use that character's Leadership instead of its own.",
     phases: ["rally", "choose-fight"],

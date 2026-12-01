@@ -121,6 +121,18 @@ export interface SpecialRule {
   grantsRules?: string[];
   /** Extra attacks shown beside the profile's, e.g. "+D3" (Rune of Khaine) */
   extraAttacks?: string;
+  /** Units whose name has this may use the bearer's Ld (Motherly Love: "troll") */
+  lendsLdTo?: string;
+  /** The army's units with this rule may also use these units' Ld (Oi! Dis Way!: Shamans) */
+  ldFromUnits?: string[];
+  /** A unit with this rule may use the Ld of a model with one of these (Peasantry: the vows) */
+  ldFromRules?: string[];
+  /** Neither the General's Ld nor the Battle Standard (Levies, Mercenaries) */
+  noGeneralAid?: boolean;
+  /** A General with this rule aids units with that rule after all (Mercenary Commander) */
+  generalAidFor?: string;
+  /** The Battle Standard's aid is this rule instead of Hold Your Ground (Wight Banner) */
+  replacesHoldYourGround?: boolean;
 }
 
 // ─── Magic items (src/data/magic-items/, supplements) ───────────────────────
@@ -839,6 +851,30 @@ export interface LeadershipRow {
 }
 
 /** What buildCombatLeadershipData returns. */
+/** Whose Leadership units may use besides their own (buildLeadershipAids) */
+export interface LeadershipAids {
+  general: {
+    id: string;
+    name: string;
+    ld: number | null;
+    range: number;
+    chip: any;
+  } | null;
+  bsb: { id: string; name: string; range: number; chip: any } | null;
+  /** Units that can use neither the General's Ld nor the Battle Standard */
+  levies: Set<string>;
+  /** Vow-bearers, the best Ld of those not fleeing, and the peasants who may use it */
+  vow: { ids: Set<string>; ld: number | null; peasants: Set<string> };
+  /** The best Ld Troll units may use, whose, by which rule, and those units */
+  troll: {
+    id: string;
+    name: string;
+    ld: number;
+    rule: string;
+    units: Set<string>;
+  } | null;
+}
+
 export interface LeadershipData {
   rows: LeadershipRow[];
   general: Unit | null;

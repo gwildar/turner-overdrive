@@ -287,6 +287,22 @@ const RULES = [
     phases: ["shoot"],
     yourTurnOnly: true,
   },
+  {
+    id: "helblaster",
+    displayName: "Helblaster",
+    description:
+      "Roll three Artillery dice for the number of shots before rolling To Hit (crew's BS). One Misfire: all shots this turn have a further -1 To Hit. Two Misfires: no shots; roll on the Misfire table. Three Misfires: it fires 30 shots at a further -1 To Hit, then is destroyed.",
+    phases: ["shoot"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "helstorm",
+    displayName: "Helstorm",
+    description:
+      "No line of sight needed: choose an enemy unit within range and place D3 blast templates over it. Each scatters: roll an Artillery and a Scatter dice; a Hit! moves it the Artillery roll less the crew's BS (min 0) the small arrow's way, an arrow the full roll. Each Misfire: no rocket, roll on the Misfire table once all shots are resolved. Models under a template risk being hit.",
+    phases: ["shoot"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

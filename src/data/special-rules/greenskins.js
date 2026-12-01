@@ -270,6 +270,14 @@ const RULES = [
       "Nomadic Waaagh!: Impact Hits (1), made with the War Boar's Strength and AP -1.",
     phases: ["choose-fight"],
   },
+  {
+    id: "big stabbas",
+    displayName: "Big Stabbas",
+    grantsRules: ["impact hits (d3)"],
+    description:
+      "The unit has Impact Hits (D3), for the unit as a whole, not each model.",
+    phases: ["choose-fight"],
+  },
 ];
 
 export default RULES;

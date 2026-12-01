@@ -305,6 +305,14 @@ const RULES = [
       "Wild Herd: when this Bray-Shaman makes a Casting or Dispel roll, it may add +1 if one or more friendly Wizards (not fleeing, not under Stupidity) are within its Command range. On a natural double 1, roll on the Miscast table and apply the result to this Bray-Shaman and to every friendly Wizard within its Command range.",
     phases: ["conjuration", "shoot", "remaining-moves", "choose-fight"],
   },
+  {
+    id: "future sight",
+    displayName: "Future Sight",
+    ward: "4+",
+    description: "Kralmaw has a 4+ Ward save against any wounds suffered.",
+    phases: ["shoot", "choose-fight"],
+    passive: true,
+  },
 ];
 
 export default RULES;

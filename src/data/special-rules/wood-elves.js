@@ -286,6 +286,13 @@ const RULES = [
       "Orion's Wild Hunt: re-roll rolls To Hit of a natural 1, in the Shooting and Combat phases, against the enemy character or monster nominated before the first turn. +100 VP if it is slain, has fled the battlefield or is fleeing when the game ends.",
     phases: ["shoot", "choose-fight"],
   },
+  {
+    id: "woodland ambush",
+    displayName: "Woodland Ambush",
+    description:
+      'Once terrain is placed, the Wood Elf player may place one additional wood, 3" to 9" across, anywhere outside the opponent\'s deployment zone and not within 12" of the centre of the battlefield.',
+    phases: ["deployment"],
+  },
 ];
 
 export default RULES;

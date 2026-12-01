@@ -341,6 +341,30 @@ const RULES = [
     phases: ["command"],
     yourTurnOnly: true,
   },
+  {
+    id: "the hierophant",
+    displayName: "The Hierophant",
+    description:
+      "The army's Hierophant is its Liche Priest with the highest Level of Wizardry (tell your opponent before deploying). If the Hierophant is slain, Nehekharan Undead units lose Regeneration; at the end of that phase, and in each of your Start of Turn sub-phases after, each must take a Leadership test and loses a Wound for each point it fails by.",
+    phases: ["start-of-turn"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "resurrecting the fallen",
+    displayName: "Resurrecting the Fallen",
+    description:
+      "Recovered Wounds go, in order: to joined characters (not those removed); to models with more than one Wound (each healed fully before the next); then the champion, standard bearer and musician return; then rank and file. A unit removed from play can't be healed, nor taken beyond its starting size. Returning models fill the front rank to a Rank Bonus, then the rear.",
+    phases: ["command"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "screaming skulls",
+    displayName: "Screaming Skulls",
+    description:
+      "A unit with one or more unsaved wounds from this weapon takes a Panic test as if it had taken heavy casualties.",
+    phases: ["shoot"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

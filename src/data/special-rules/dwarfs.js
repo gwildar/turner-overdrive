@@ -354,6 +354,14 @@ const RULES = [
       "Slayer Host: Ungrim Ironfist, if taken, must be the General; otherwise a Daemon Slayer or Dragon Slayer is (despite Loner), and a Slayer General does not have Inspiring Presence.",
     phases: ["choose-fight", "rally"],
   },
+  {
+    id: "the grudgestone",
+    displayName: "The Grudgestone",
+    description:
+      "During any Start of Turn sub-phase, Thorgrim may set the Grudgestone. Once set, Thorgrim and any unit he has joined are Unbreakable and automatically pass Panic tests, but cannot Flee as a charge reaction or move other than to Give Ground, follow up or reform.",
+    phases: ["start-of-turn"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

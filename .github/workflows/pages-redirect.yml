@@ -10,7 +10,7 @@ on:
       target:
         description: "Where the app lives now (no trailing slash)"
         required: true
-        default: "https://turner-overdrive.gwilymjohnston.workers.dev"
+        default: "https://turner-overdrive.fun"
 
 permissions:
   contents: read

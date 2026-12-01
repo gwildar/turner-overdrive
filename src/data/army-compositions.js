@@ -227,7 +227,7 @@ export const ARMY_COMPOSITIONS = {
         ],
       },
     ],
-    rules: [],
+    rules: [{ rule: "Worst Among Equals", general: true }],
   },
   "expeditionary-force": {
     name: "Expeditionary Force",

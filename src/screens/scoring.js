@@ -63,12 +63,24 @@ function currentScoreSelects(scoreOptions, current) {
       </div>`;
 }
 
-/** Orion's Wild Hunt: the bonus for its nominated model */
-const WORTHY_OF_KURNOUS = `
+/** A bonus for a nominated enemy (Orion's Wild Hunt, Royal Clans) */
+const vpNote = (title, text) => `
       <div class="mt-4 bg-wh-surface border border-wh-purple/30 rounded-lg p-3">
-        <div class="text-xs font-semibold text-wh-purple mb-1">Worthy of Kurnous</div>
-        <div class="text-xs text-wh-muted">+100 VP if the nominated model is slain, flees, or is fleeing at game end</div>
+        <div class="text-xs font-semibold text-wh-purple mb-1">${title}</div>
+        <div class="text-xs text-wh-muted">${text}</div>
       </div>`;
+
+/** The Victory Points an Army of Infamy's nominated enemy is worth */
+const COMPOSITION_VP = {
+  "orions-wild-hunt": vpNote(
+    "Worthy of Kurnous",
+    "+100 VP if the nominated model is slain, flees, or is fleeing at game end",
+  ),
+  "royal-clan": vpNote(
+    "Striking a Grudge",
+    "+75 VP if the nominated character is slain, has fled the battlefield or is fleeing at game end",
+  ),
+};
 
 /**
  * The Scoring panel: this turn's scores, the table of every turn so far,
@@ -107,7 +119,7 @@ export function renderScoringUI(army = null) {
 
       ${tableHtml}
 
-      ${army?.composition === "orions-wild-hunt" ? WORTHY_OF_KURNOUS : ""}
+      ${COMPOSITION_VP[army?.composition] ?? ""}
 
       <div class="mt-4 flex justify-end">
         <button id="end-game-btn"

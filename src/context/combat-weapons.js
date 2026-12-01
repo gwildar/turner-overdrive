@@ -826,6 +826,26 @@ const trollUnitIds = (army) =>
   new Set(army.units.filter((u) => /troll/i.test(u.name)).map((u) => u.id));
 
 /** Characters whose Ld Troll units may use: [rule id, rule name] */
+/** Orc and Goblin Shamans, whose Ld a Troll Horde's Trolls may use */
+const SHAMANS = new Set([
+  "orc-weirdboy",
+  "orc-weirdnob",
+  "goblin-oddgit",
+  "goblin-oddnob",
+  "night-goblin-oddgit",
+  "night-goblin-oddnob",
+]);
+
+/**
+ * Worst Among Equals: a Slayer Host's Daemon Slayer or Dragon Slayer
+ * General doesn't have Inspiring Presence
+ * @param {import("../types").Army} army
+ * @param {import("../types").Unit} general
+ */
+const worstAmongEquals = (army, general) =>
+  army.composition === "slayer-host" &&
+  /^(daemon|dragon)-slayer\b/.test(general.id);
+
 const TROLL_LD_RULES = [
   ["motherly love", "Motherly Love"],
   ["da troll calla", "Da Troll Calla"],
@@ -984,14 +1004,20 @@ function computeAids(army, lead = buildCombatLeadershipData(army)) {
     // Troll units may use the Ld of a Troll Hag (Motherly Love) or Ogdruz
     // (Da Troll Calla) within Command range
     troll: (() => {
+      // Troll Horde (Oi! Dis Way!): Orc and Goblin Shamans too
+      const oiDisWay = army.units.some((u) => hasRule(u, "oi! dis way!"));
+      const isShaman = (u) => SHAMANS.has(u.id.split(".")[0]);
       const sources = army.units.filter(
-        (u) => !down.has(u.id) && TROLL_LD_RULES.some(([id]) => hasRule(u, id)),
+        (u) =>
+          !down.has(u.id) &&
+          (TROLL_LD_RULES.some(([id]) => hasRule(u, id)) ||
+            (oiDisWay && isShaman(u))),
       );
       if (!sources.length) return null;
       const best = sources.reduce((a, b) =>
         (ldOf.get(b.id) ?? 0) > (ldOf.get(a.id) ?? 0) ? b : a,
       );
-      const [, ruleName] =
+      const [, ruleName = "Oi! Dis Way!"] =
         TROLL_LD_RULES.find(([id]) => hasRule(best, id)) ?? [];
       return {
         id: best.id,
@@ -1001,7 +1027,7 @@ function computeAids(army, lead = buildCombatLeadershipData(army)) {
       };
     })(),
     general:
-      general && !down.has(general.id)
+      general && !down.has(general.id) && !worstAmongEquals(army, general)
         ? {
             id: general.id,
             name: general.name,

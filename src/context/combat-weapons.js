@@ -13,7 +13,6 @@ import {
   registerChip,
   ruleIcon,
 } from "./chips.js";
-import { armyLosses } from "./casualties.js";
 import { hasRule } from "../helpers.js";
 import { findRule } from "../data/special-rules.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
@@ -25,6 +24,7 @@ import {
   buildCombatEntries,
   buildCombatLeadershipData,
   buildDefensiveStatsEntries,
+  buildLeadershipAids,
 } from "./combat-data.js";
 import { roleTags, roleIcons } from "../utils/roles.js";
 import { activeEffects, effectLines } from "./effects.js";
@@ -767,56 +767,20 @@ function renderCombatCard(r) {
 }
 
 /**
- * The General's Inspiring Presence and the Battle Standard's Hold Your
- * Ground for this render: chips on their cards, icons by every card's Ld.
- * Gone while the General or BSB is dead or fleeing.
- * @type {{ general: { ld: number | null, name: string, range: number, chip: import("./chips.js").Chip, id: string } | null,
- *   bsb: { name: string, range: number, chip: import("./chips.js").Chip, id: string } | null,
- *   levies: Set<string>,
- *   vow: { ids: Set<string>, ld: number | null, peasants: Set<string> },
- *   troll?: { id: string, name: string, ld: number, rule: string } | null }}
+ * Whose Ld units may use besides their own, for this render: chips on the
+ * General's and BSB's cards, icons by every card's Ld
+ * @type {import("../types").LeadershipAids}
  */
 let aids = {
   general: null,
   bsb: null,
   levies: new Set(),
   vow: { ids: new Set(), ld: null, peasants: new Set() },
+  troll: null,
 };
 
-/** Troll units (by name), which may use a Troll Hag's or Ogdruz's Ld */
-let trollUnits = new Set();
-/** @param {import("../types").Army} army */
-const trollUnitIds = (army) =>
-  new Set(army.units.filter((u) => /troll/i.test(u.name)).map((u) => u.id));
-
-/** Orc and Goblin Shamans, whose Ld a Troll Horde's Trolls may use */
-const SHAMANS = new Set([
-  "orc-weirdboy",
-  "orc-weirdnob",
-  "goblin-oddgit",
-  "goblin-oddnob",
-  "night-goblin-oddgit",
-  "night-goblin-oddnob",
-]);
-
-/**
- * Worst Among Equals: a Slayer Host's Daemon Slayer or Dragon Slayer
- * General doesn't have Inspiring Presence
- * @param {import("../types").Army} army
- * @param {import("../types").Unit} general
- */
-const worstAmongEquals = (army, general) =>
-  army.composition === "slayer-host" &&
-  /^(daemon|dragon)-slayer\b/.test(general.id);
-
-/** Characters whose Ld Troll units may use: [rule id, rule name] */
-const TROLL_LD_RULES = [
-  ["motherly love", "Motherly Love"],
-  ["da troll calla", "Da Troll Calla"],
-];
-
 /** The vows whose bearer's Ld peasants may use (Peasantry) */
-const VOWS = ["the knights vow", "the questing vow", "the grail vow"];
+const vows = () => findRule("peasantry")?.ldFromRules ?? [];
 
 /** A knight's great helm, for the vows (no emoji fits) */
 const HELM = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" class="inline-block align-[-2px]"><path fill="currentColor" d="M3 6.5C3 3.5 5.2 1.5 8 1.5s5 2 5 5V14a.5.5 0 0 1-.5.5h-9A.5.5 0 0 1 3 14V6.5Zm1.5 1.5v1.2h7V8h-7Zm3 2.4V13h1v-2.6h-1Z"/></svg>`;
@@ -827,7 +791,9 @@ const HELM = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"
  */
 function vowIcon(unit) {
   if (!aids.vow.ids.has(unit.id)) return "";
-  const name = findRule(VOWS.find((v) => hasRule(unit, v)) ?? "")?.displayName;
+  const name = findRule(
+    vows().find((v) => hasRule(unit, v)) ?? "",
+  )?.displayName;
   if (!name) return "";
   return `<span class="ml-1 text-wh-accent">${ruleIcon(name, HELM, `${name}: peasants within 6" may use this model's Ld`, plainLabel(unit))}</span>`;
 }
@@ -881,8 +847,7 @@ const nameIcons = (unit) => (unit ? roleIcons(unit) + vowIcon(unit) : "");
  * @param {ReturnType<typeof buildCombatLeadershipData>} [lead]
  */
 function prepareRender(army, lead) {
-  aids = computeAids(army, lead);
-  trollUnits = trollUnitIds(army);
+  aids = buildLeadershipAids(army, lead);
   cardUnits = new Map(army.units.map((u) => [u.id, u]));
   effectsNow = activeEffects();
 }
@@ -932,115 +897,6 @@ function roleEdge(id) {
 }
 
 /**
- * @param {import("../types").Army} army
- * @param {ReturnType<typeof buildCombatLeadershipData>} [lead] - already built
- */
-function computeAids(army, lead = buildCombatLeadershipData(army)) {
-  const { general, generalLd, generalRange, bsb, bsbRange, rows } = lead;
-  // a Wight Lord's Wight Banner replaces Hold Your Ground
-  const wightBanner = bsb && hasRule(bsb, "wight banner");
-  const down = new Set(
-    armyLosses(army)
-      .rows.filter(({ c }) => c.destroyed || c.fleeing)
-      .map(({ unit }) => unit.id),
-  );
-  const ld = parseInt(generalLd ?? "") || null;
-  // Peasantry: the best Ld of a model with a Knight's, Questing or Grail
-  // Vow that isn't fleeing (within 6" of the peasants)
-  const vowed = army.units.filter((u) => VOWS.some((v) => hasRule(u, v)));
-  const ldOf = new Map(rows.map((r) => [r.id, parseInt(r.ld) || 0]));
-  const vowLd = Math.max(
-    0,
-    ...vowed.filter((u) => !down.has(u.id)).map((u) => ldOf.get(u.id) ?? 0),
-  );
-  return {
-    vow: {
-      ids: new Set(vowed.map((u) => u.id)),
-      ld: vowLd || null,
-      peasants: new Set(
-        army.units.filter((u) => hasRule(u, "peasantry")).map((u) => u.id),
-      ),
-    },
-    // Levies and Mercenaries can use neither the General's Ld nor the
-    // Battle Standard
-    levies: new Set(
-      army.units
-        .filter(
-          (u) =>
-            hasRule(u, "levies") ||
-            // Hans von Löwenhacke as General: Mercenaries may use his
-            // Inspiring Presence (Mercenary Commander)
-            (hasRule(u, "mercenaries") &&
-              !(general && hasRule(general, "mercenary commander"))),
-        )
-        .map((u) => u.id),
-    ),
-    // Troll units may use the Ld of a Troll Hag (Motherly Love) or Ogdruz
-    // (Da Troll Calla) within Command range
-    troll: (() => {
-      // Troll Horde (Oi! Dis Way!): Orc and Goblin Shamans too
-      const oiDisWay = army.units.some((u) => hasRule(u, "oi! dis way!"));
-      const isShaman = (u) => SHAMANS.has(u.id.split(".")[0]);
-      const sources = army.units.filter(
-        (u) =>
-          !down.has(u.id) &&
-          (TROLL_LD_RULES.some(([id]) => hasRule(u, id)) ||
-            (oiDisWay && isShaman(u))),
-      );
-      if (!sources.length) return null;
-      const best = sources.reduce((a, b) =>
-        (ldOf.get(b.id) ?? 0) > (ldOf.get(a.id) ?? 0) ? b : a,
-      );
-      const [, ruleName = "Oi! Dis Way!"] =
-        TROLL_LD_RULES.find(([id]) => hasRule(best, id)) ?? [];
-      return {
-        id: best.id,
-        name: best.name,
-        ld: ldOf.get(best.id) ?? 0,
-        rule: ruleName,
-      };
-    })(),
-    general:
-      general && !down.has(general.id) && !worstAmongEquals(army, general)
-        ? {
-            id: general.id,
-            name: general.name,
-            ld,
-            range: generalRange,
-            chip: {
-              key: "aid:inspiring-presence",
-              name: "Inspiring Presence",
-              kind: /** @type {const} */ ("rule"),
-              text: `Unless the General (${general.name}) is fleeing, friendly units within ${generalRange}" of them may use their Leadership${ld ? ` (${ld})` : ""} instead of their own (so rally your General first!).`,
-              table: null,
-              units: [general.name],
-              inline: false,
-            },
-          }
-        : null,
-    bsb:
-      bsb && !down.has(bsb.id)
-        ? {
-            id: bsb.id,
-            name: bsb.name,
-            range: bsbRange,
-            chip: {
-              key: "aid:hold-your-ground",
-              name: wightBanner ? "Wight Banner" : "Hold Your Ground",
-              kind: /** @type {const} */ ("rule"),
-              text: wightBanner
-                ? `${findRule("wight banner")?.description ?? ""} (${bsb.name}, within ${bsbRange}".)`
-                : `Unless the Battle Standard Bearer (${bsb.name}) is fleeing, friendly units within ${bsbRange}" of them may re-roll the 2D6 for a Break test (the second roll stands), and re-roll any failed Panic or Rally test.`,
-              table: null,
-              units: [bsb.name],
-              inline: false,
-            },
-          }
-        : null,
-  };
-}
-
-/**
  * 👑 and 🚩 by a card's Ld: the General's Ld if it's better than the
  * unit's own, and the Battle Standard's re-roll; each opens its rule
  * @param {import("../types").CombatCard} card
@@ -1061,7 +917,7 @@ function aidIcons(card) {
   const { general, bsb, vow, troll } = aids;
   return [
     // a Troll Hag's or Ogdruz's Ld, for Troll units, when it's better
-    troll && troll.id !== id && trollUnits.has(id) && troll.ld > own
+    troll && troll.id !== id && troll.units.has(id) && troll.ld > own
       ? `<span class="font-mono text-xs text-wh-text">${ruleIcon(troll.rule, `\u{1F9CC}${troll.ld}`, `${troll.rule}: Ld ${troll.ld} within Command range of ${troll.name}`)}</span>`
       : "",
     // Peasantry: a vow-bearer's Ld within 6", when it's better

@@ -43,6 +43,7 @@ const RULES = [
   {
     id: "wight banner",
     displayName: "Wight Banner",
+    replacesHoldYourGround: true,
     description:
       'Replaces "Hold Your Ground" when this model is your Battle Standard Bearer: friendly units within its Command range may re-roll failed Leadership tests, and reduce Wounds lost to Unstable by D3 (not cumulative with Indomitable — use the higher).',
     phases: ["choose-fight"],

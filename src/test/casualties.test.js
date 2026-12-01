@@ -196,7 +196,7 @@ describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", 
     const b = army.units.find((u) => u.name === "Bombard");
     saveCasualties(crewKey(b.id), 1);
     const card = buildCombatEntries(army).find((c) => c.unitName === "Bombard");
-    expect(card.crew[0].a).toBe("2");
+    expect(card.fighters.filter((f) => f.role === "crew")[0].a).toBe("2");
   });
 
   it("the controls have a Machine and a Crew stepper", () => {

@@ -619,7 +619,8 @@ export interface ConditionalStrengthMod {
 export type Fighter =
   | {
       role: "rider";
-      /** Named on the card only beside its champions */
+      /** Named on the card only beside its champions; with any extra
+       * attacks in `a`, e.g. "2+1" */
       name: string | null;
       i: string;
       ws: string;
@@ -737,11 +738,6 @@ export interface CombatCard {
   merged?: boolean;
   /** The mount's name, when it fights or changes T/W. */
   mount: string | null;
-  riderI: string;
-  riderWS: string;
-  riderS: string;
-  /** With any extra attacks, e.g. "2+1". */
-  riderA: string;
   t: string;
   w: string;
   ld: string;
@@ -766,14 +762,11 @@ export interface CombatCard {
   regen: string | null;
   /** Highest Initiative on the card, for ordering. */
   iNum: number;
-  riderWeapons: (CombatWeapon | ResolvedWeapon)[];
-  mountWeapons: (CombatWeapon | ResolvedWeapon)[];
-  mountA: string | number | null;
-  mountS: string | number | null;
-  mountI: string | number | null;
-  mountWS: string | number | null;
-  mountName: string | null;
-  mountArmourBane?: number | null;
+  /**
+   * Who fights, in card order: champions, rank and file (or rider), crew,
+   * mount; crew Attacks less the Wounds they've lost
+   */
+  fighters: Fighter[];
   stomp: string | null;
   impactHits: string | null;
   riderTags: WeaponTags;
@@ -788,10 +781,6 @@ export interface CombatCard {
   assignedCharProfiles: JoinedCharacterProfile[];
   /** The unit's and its joined characters'. */
   unitStrength: number;
-  crew: CrewProfile[];
-  champions?: ChampionProfile[];
-  /** Label for the rank and file when champions are shown separately. */
-  riderName?: string | null;
   detachments: DetachmentProfile[];
 }
 

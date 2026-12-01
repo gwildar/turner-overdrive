@@ -692,90 +692,54 @@ function unitWithoutStatsCard(unit, { card, grantedRules }) {
   return {
     ...card,
     mount: null,
-    riderI: "?",
-    riderWS: "?",
-    riderS: "?",
-    riderA: "?",
     t: "?",
     w: "?",
     iNum: 0,
-    riderWeapons: [HAND_WEAPON],
-    mountWeapons: [],
-    mountA: null,
-    mountS: null,
-    mountI: null,
-    mountWS: null,
-    mountName: null,
+    fighters: [
+      {
+        role: "rider",
+        name: null,
+        i: "?",
+        ws: "?",
+        s: "?",
+        a: "?",
+        weapons: [HAND_WEAPON],
+      },
+    ],
     stomp: unit.stomp ?? null,
     impactHits: unit.impactHits ?? null,
     riderTags: buildRiderTags(unit, grantedRules),
-    crew: [],
   };
 }
 
 /**
- * A fighter as a card lists it (the card's lists say what role it has)
- * @param {import("../types").Fighter} fighter
- */
-function withoutRole(fighter) {
-  const { role, ...rest } = fighter;
-  void role;
-  return /** @type {any} */ (rest);
-}
-
-/**
- * A unit's combat card: its own models (rider), mount, crew and champions,
- * with Toughness/Wounds as the mount or crew makes them.
+ * A unit's combat card: its fighters (rank and file or rider, champions,
+ * crew, mount) and fighting body, with what the game changes on top.
  * @param {import("../types").Unit} unit
- * @param {import("../types").UnitProfile} stats
  * @param {ReturnType<typeof cardBasics>} basics
  * @returns {import("../types").CombatCard}
  */
-function unitCard(unit, stats, { card, grantedRules }) {
+function unitCard(unit, { card, grantedRules }) {
   // worked out when the army was read (an army saved by an older version
   // of the app, or made in a test, has none yet)
   const { fighters, body } = unit.fighters
     ? { fighters: unit.fighters, body: unit.combatBody }
     : fightersOf(unit);
-  const rider = fighters.find((f) => f.role === "rider");
-  const mount = fighters.find((f) => f.role === "mount");
+  const crewLost = card.casualties?.crew?.lost;
   return {
     ...card,
-    mount: body.mount,
-    riderI: rider.i,
-    riderWS: rider.ws,
-    riderS: rider.s,
-    riderA: rider.a,
-    t: body.t,
-    w: body.w,
-    iNum: body.iNum,
-    riderWeapons: rider.weapons,
-    mountWeapons: mount?.weapons ?? [],
-    mountA: mount?.a ?? null,
-    mountS: mount?.s ?? null,
-    mountI: mount?.i ?? null,
-    mountWS: mount?.ws ?? null,
-    mountName: mount?.name ?? null,
-    mountArmourBane: mount?.armourBane ?? null,
-    stomp: body.stomp,
-    impactHits: body.impactHits,
+    ...body,
+    // a war machine's crew: -1 Attack for each Wound they've lost
+    fighters: crewLost
+      ? fighters.map((f) =>
+          f.role === "crew" && /^\d+$/.test(String(f.a))
+            ? { ...f, a: String(Math.max(0, Number(f.a) - crewLost)) }
+            : f,
+        )
+      : fighters,
     // rules items give the whole unit, including a joined character's
     // (Amulet of the Serpent: "the bearer and any unit they join")
     riderTags: buildRiderTags(unit, grantedRules),
-    // a war machine's crew: -1 Attack for each Wound they've lost
-    crew: fighters
-      .filter((f) => f.role === "crew")
-      .map(withoutRole)
-      .map((c) =>
-        card.casualties?.crew?.lost && /^\d+$/.test(String(c.a))
-          ? {
-              ...c,
-              a: String(Math.max(0, Number(c.a) - card.casualties.crew.lost)),
-            }
-          : c,
-      ),
-    champions: fighters.filter((f) => f.role === "champion").map(withoutRole),
-    riderName: rider.name,
   };
 }
 
@@ -795,9 +759,7 @@ export function buildCombatEntries(army) {
     const basics = cardBasics(unit, joinedTo(unit.id), army);
     const stats = unit.stats?.[0];
     entries.push(
-      stats
-        ? unitCard(unit, stats, basics)
-        : unitWithoutStatsCard(unit, basics),
+      stats ? unitCard(unit, basics) : unitWithoutStatsCard(unit, basics),
     );
   }
 

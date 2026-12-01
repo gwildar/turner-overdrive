@@ -35,7 +35,7 @@ describe("Skink Priest on Ancient Stegadon (Howdah chariot split profile)", () =
   });
 
   it("Ancient Stegadon mount has Skink Crew in crew profiles", () => {
-    const crew = combatEntry.crew;
+    const crew = combatEntry.fighters.filter((f) => f.role === "crew");
     expect(crew).toBeDefined();
     const skinkCrew = crew.find((c) => c.name === "Skink Crew (x5)");
     expect(skinkCrew).toBeDefined();

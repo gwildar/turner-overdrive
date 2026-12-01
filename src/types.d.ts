@@ -264,7 +264,7 @@ export interface CombatWeapon {
   /** "wounds": as many attacks as the model has Wounds left (Serrated Maws). */
   attacksFrom?: "wounds";
   /** Attacks on top of the model's own, made with this weapon (Troll Vomit: 1) */
-  bonusAttacks?: number;
+  bonusAttacks?: number | string;
   /** Hits automatically: no roll To Hit, so no WS */
   autoHit?: boolean;
   range?: string;
@@ -273,6 +273,8 @@ export interface CombatWeapon {
   poisonedAttacks?: boolean;
   /** Its rules as a line, without those its tags or A already show */
   rulesText?: string;
+  /** Attacks the model may make with it instead (Goring Horns: one); the rest keep the full count */
+  optionalAttacks?: number;
 }
 
 export interface RangedWeapon {
@@ -451,7 +453,7 @@ export interface ResolvedWeapon {
   /** "wounds": as many attacks as the model has Wounds left (Serrated Maws). */
   attacksFrom?: "wounds";
   /** Attacks on top of the model's own, made with this weapon (Troll Vomit: 1) */
-  bonusAttacks?: number;
+  bonusAttacks?: number | string;
   /** Hits automatically: no roll To Hit, so no WS */
   autoHit?: boolean;
   profiles?: WeaponProfile[] | null;
@@ -460,6 +462,8 @@ export interface ResolvedWeapon {
   poisonedAttacks?: boolean;
   /** Its rules as a line, without those its tags or A already show */
   rulesText?: string;
+  /** Attacks the model may make with it instead (Goring Horns: one); the rest keep the full count */
+  optionalAttacks?: number;
 }
 
 /** A shooting weapon resolved for a unit. */

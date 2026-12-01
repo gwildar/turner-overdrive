@@ -107,7 +107,12 @@ function buildWeaponRow(
  */
 function budgetRows(weapons, totalA, mainA, row) {
   const reserved = weapons.filter((w) => w.reservedAttacks);
-  const remaining = weapons.filter((w) => !w.reservedAttacks);
+  // a weapon the model may use for one of its attacks (Goring Horns): its
+  // own row, the rest keep the full Attacks
+  const optional = weapons.filter((w) => w.optionalAttacks);
+  const remaining = weapons.filter(
+    (w) => !w.reservedAttacks && !w.optionalAttacks,
+  );
   const used = reserved.reduce((sum, w) => sum + w.reservedAttacks, 0);
   const freeA = Math.max((parseInt(String(totalA)) || 0) - used, 0);
   // a bonus attack (Troll Vomit) is on top of the model's own: it doesn't
@@ -120,6 +125,7 @@ function budgetRows(weapons, totalA, mainA, row) {
   return [
     ...remaining.map((w) => row(w, a)),
     ...reserved.map((w) => row(w, w.reservedAttacks)),
+    ...optional.map((w) => row(w, w.optionalAttacks)),
   ];
 }
 

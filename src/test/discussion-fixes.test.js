@@ -3,6 +3,8 @@ import fs from "node:fs";
 import { parseArmyList } from "../army.js";
 import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
 import { getAllSubPhases } from "../phases.js";
+import catalog from "../data/battle-builder-catalog.json";
+import { bbToList } from "../parsers/from-battle-builder.js";
 
 describe("Troll Vomit (discussion #22)", () => {
   it("is one bonus attack that hits automatically, beside the Troll's own", () => {
@@ -88,5 +90,36 @@ describe("Honour Thy King's bonuses", () => {
       "Finest Warriors",
       "Swiftest Swords",
     ]);
+  });
+});
+
+describe("weapons that take one of a monster's attacks", () => {
+  const rowsOf = (file, name) => {
+    const army = parseArmyList(
+      bbToList(
+        JSON.parse(fs.readFileSync(`src/test/fixtures/${file}`, "utf8")),
+        catalog,
+      ),
+    );
+    const d = document.createElement("div");
+    d.innerHTML = renderCombatWeaponsContext(army);
+    const card = [...d.querySelectorAll(".bg-wh-card")].find((c) =>
+      c.textContent.includes(name),
+    );
+    return [...card.querySelectorAll("tbody")].map((t) =>
+      t.textContent.replace(/\s+/g, " ").trim(),
+    );
+  };
+
+  it("a Wyvern's Venomous Tail must take one: Claws A2, Tail A1", () => {
+    const rows = rowsOf("chaos-dwarfs.bb.json", "Wyvern");
+    expect(rows.some((r) => /^I3 A2 .*Wicked Claws/.test(r))).toBe(true);
+    expect(rows.some((r) => /^I3 A1 .*Venomous Tail/.test(r))).toBe(true);
+  });
+
+  it("a Bale Taurus may use its Goring Horns for one: Hooves A4, Horns A1", () => {
+    const rows = rowsOf("chaos-dwarfs.bb.json", "Bale Taurus");
+    expect(rows.some((r) => /^I3 A4 .*Trampling Hooves/.test(r))).toBe(true);
+    expect(rows.some((r) => /^I3 A1 .*Goring Horns/.test(r))).toBe(true);
   });
 });

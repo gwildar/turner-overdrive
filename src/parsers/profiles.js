@@ -81,6 +81,8 @@ export function matchRiderWeapons(unit) {
           rules: weapon.rules || [],
           attacks: weapon.attacks || null,
           reservedAttacks: weapon.reservedAttacks || null,
+          ...(weapon.bonusAttacks ? { bonusAttacks: weapon.bonusAttacks } : {}),
+          ...(weapon.autoHit ? { autoHit: true } : {}),
         });
       }
     }

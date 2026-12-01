@@ -1777,6 +1777,10 @@ export const COMBAT_WEAPONS = {
     name: "Troll Vomit",
     s: "3",
     ap: "-2",
+    // one extra attack each turn, on top of the Troll's own, which hits
+    // automatically
+    bonusAttacks: 1,
+    autoHit: true,
     rules: [
       "One bonus attack per turn. Hits automatically. Must be made last",
       "after all other attacks including Stomp Attacks.",

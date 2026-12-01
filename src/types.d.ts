@@ -212,6 +212,10 @@ export interface CombatWeapon {
   reservedAttacks?: number;
   /** "wounds": as many attacks as the model has Wounds left (Serrated Maws). */
   attacksFrom?: "wounds";
+  /** Attacks on top of the model's own, made with this weapon (Troll Vomit: 1) */
+  bonusAttacks?: number;
+  /** Hits automatically: no roll To Hit, so no WS */
+  autoHit?: boolean;
   range?: string;
 }
 
@@ -372,6 +376,10 @@ export interface ResolvedWeapon {
   reservedAttacks: number | null;
   /** "wounds": as many attacks as the model has Wounds left (Serrated Maws). */
   attacksFrom?: "wounds";
+  /** Attacks on top of the model's own, made with this weapon (Troll Vomit: 1) */
+  bonusAttacks?: number;
+  /** Hits automatically: no roll To Hit, so no WS */
+  autoHit?: boolean;
   profiles?: WeaponProfile[] | null;
 }
 

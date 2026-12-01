@@ -98,14 +98,17 @@ function buildWeaponRow(
 ) {
   return {
     i,
-    ws,
+    // a weapon that hits automatically needs no WS
+    ws: weapon.autoHit ? null : ws,
     displayS: mergeStrength(s, weapon.s),
     displayA:
       weapon.attacksFrom === "wounds" && woundsLeft != null
         ? `${woundsLeft}`
-        : weapon.attacks
-          ? `${attacks}${weapon.attacks}`
-          : `${attacks}`,
+        : weapon.bonusAttacks
+          ? `${weapon.bonusAttacks}`
+          : weapon.attacks
+            ? `${attacks}${weapon.attacks}`
+            : `${attacks}`,
     label: label || null,
     name: weapon.name,
     ap: applyApMod(weapon.ap, apMod),
@@ -128,7 +131,13 @@ function budgetRows(weapons, totalA, mainA, row) {
   const remaining = weapons.filter((w) => !w.reservedAttacks);
   const used = reserved.reduce((sum, w) => sum + w.reservedAttacks, 0);
   const freeA = Math.max((parseInt(String(totalA)) || 0) - used, 0);
-  const a = mainA(freeA, remaining.length, reserved.length);
+  // a bonus attack (Troll Vomit) is on top of the model's own: it doesn't
+  // share them
+  const a = mainA(
+    freeA,
+    remaining.filter((w) => !w.bonusAttacks).length,
+    reserved.length,
+  );
   return [
     ...remaining.map((w) => row(w, a)),
     ...reserved.map((w) => row(w, w.reservedAttacks)),
@@ -218,7 +227,7 @@ function renderWeaponRow(row) {
       <tr class="align-baseline ${subParts.length === 0 ? "border-b border-wh-border/80" : ""}">
         <td class="w-8 pl-1 pr-1 text-wh-phase-combat font-mono whitespace-nowrap">I${row.i}</td>
         <td class="w-12 pl-1 pr-1 text-wh-phase-combat font-mono whitespace-nowrap">A${row.displayA}</td>
-        <td class="w-10 pl-1 pr-1 text-wh-muted font-mono whitespace-nowrap">WS${row.ws}</td>
+        <td class="w-10 pl-1 pr-1 text-wh-muted font-mono whitespace-nowrap">${row.ws === null ? "Auto" : `WS${row.ws}`}</td>
         <td class="w-8 pl-1 pr-1 text-wh-muted font-mono whitespace-nowrap">S${row.displayS}</td>
         <td class="w-10 pl-1 pr-2 font-mono text-wh-muted whitespace-nowrap">${row.ap !== "—" ? `AP${row.ap}` : "-"}</td>
         <td class="pl-1">

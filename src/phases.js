@@ -71,7 +71,7 @@ export const PHASES = [
         id: "compulsory-moves",
         name: "Compulsory Moves",
         pinnedRule:
-          'Fleeing units move 2D6" directly away from the nearest enemy.',
+          "A unit that failed to rally keeps fleeing: it moves its flee distance straight ahead, the way it is facing, continuing along its previous path (not away from the nearest enemy).",
         rules: [
           "Units that must move (e.g. fleeing units) do so now.",
           "No player discretion \u2014 these movements are mandatory.",

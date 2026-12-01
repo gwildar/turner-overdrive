@@ -29,6 +29,7 @@ import {
 import { roleTags, roleIcons } from "../utils/roles.js";
 import { activeEffects, effectLines } from "./effects.js";
 import { wizardryLine } from "../utils/wizardry.js";
+import { defenceBadges } from "../utils/defence.js";
 
 /**
  * @param {string} ap
@@ -430,10 +431,7 @@ function statRow(p, w, card = null, { line = true } = {}) {
   return `<div class="flex items-center gap-2 flex-wrap mt-0.5 ${line ? "pb-1 border-b border-wh-border" : ""}">
       <span class="text-wh-text font-mono text-sm">T:${t}</span>
       <span class="text-wh-text font-mono text-sm">W:${w}</span>
-      ${as_ ? `<span class="text-blue-400 font-mono text-xs">\u{1F6E1}️AS:${as_}</span>` : ""}
-      ${mr ? `<span class="text-wh-phase-combat font-mono text-xs">✨MR:${mr}</span>` : ""}
-      ${ward ? `<span class="text-purple-400 font-mono text-xs">\u{1F52E}Ward:${ward}</span>` : ""}
-      ${regen ? `<span class="text-green-400 font-mono text-xs">\u{1F49A}Regen:${regen}</span>` : ""}
+      ${defenceBadges({ as: as_, ward, regen, mr })}
       <span class="ml-auto flex items-center gap-2">${card ? combatResultBadges(card) : ""}${ldPill}${card ? aidIcons(card) : ""}</span>
     </div>`;
 }
@@ -1015,10 +1013,7 @@ export function renderDefensiveStatsContext(
               <span class="text-wh-text font-semibold">${unitLabel(r)}${nameIcons(unitOf(r.id))}</span>
               <span class="text-wh-muted font-mono text-xs">T:${r.t}</span>
               <span class="text-wh-muted font-mono text-xs">W:${machineWounds(r.w, r.casualties)}</span>
-              ${r.as ? `<span class="text-blue-400 font-mono text-xs">\u{1F6E1}\uFE0FAS:${r.as}</span>` : ""}
-              ${r.ward ? `<span class="text-purple-400 font-mono text-xs">\u{1F52E}Ward:${r.ward}</span>` : ""}
-              ${r.regen ? `<span class="text-green-400 font-mono text-xs">\u{1F49A}Regen:${r.regen}</span>` : ""}
-              ${r.mr ? `<span class="text-purple-400 font-mono text-xs">\u2728MR:${r.mr}</span>` : ""}
+              ${defenceBadges(r)}
               ${r.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}
               <span class="ml-auto flex items-center gap-2">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}${aidIcons(/** @type {any} */ (r))}</span>
             </div>

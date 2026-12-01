@@ -79,3 +79,14 @@ describe("rules used in the Command sub-phase are on the Command step", () => {
     }
   });
 });
+
+describe("Honour Thy King's bonuses", () => {
+  it("are the three the rule gives (tow.whfb.app/special-rules/honour-thy-king)", async () => {
+    const { COMMAND_BUFFS } = await import("../data/buffs.js");
+    expect(COMMAND_BUFFS["honour thy king"].choices.map(([n]) => n)).toEqual([
+      "Hasty Advance",
+      "Finest Warriors",
+      "Swiftest Swords",
+    ]);
+  });
+});

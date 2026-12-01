@@ -252,3 +252,18 @@ describe("a mount that doesn't fight", () => {
     expect(hag.fighters.some((f) => f.role === "crew")).toBe(true);
   });
 });
+
+describe("a joined character's own mount", () => {
+  it("fights alongside them, as on their own card (Lady Élisse on Ariandir)", () => {
+    const army = loadArmy("bretonnia");
+    const lady = army.units.find((u) => /Élisse/.test(u.name));
+    const host = army.units.find((u) => u.category !== "characters");
+    saveCharacterAssignments({ [lady.id]: host.id });
+    const card = buildCombatEntries(army).find((e) => e.unitId === host.id);
+    const profile = card.assignedCharProfiles.find((c) => c.id === lady.id);
+    expect(profile.mountName).toBe("Ariandir");
+    expect(profile.mountA).toBe(2);
+    expect(profile.mountArmourBane).toBe(2);
+    saveCharacterAssignments({});
+  });
+});

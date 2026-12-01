@@ -722,6 +722,7 @@ export interface JoinedCharacterProfile {
   mountI: string | number | null;
   mountWS: string | number | null;
   mountName: string | null;
+  mountArmourBane?: number | null;
   crew: CrewProfile[];
   impactHits: string | null;
   tags: WeaponTags;

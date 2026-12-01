@@ -4,11 +4,7 @@ import { isBigMount, mountedTW } from "../parsers/resolve.js";
 import {
   HAND_WEAPON,
   findMagicWeapon,
-  matchRiderWeapons,
-  matchMountWeapons,
   isWeaponMagical,
-  extraAttackBonus,
-  mountCrewProfiles,
   fightersOf,
   combatKitOf,
 } from "../parsers/profiles.js";
@@ -414,22 +410,24 @@ function joinedCharacterBanners(chars) {
  * @returns {import("../types").JoinedCharacterProfile}
  */
 function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
-  const stats = char.stats?.[0];
-  const { weapons, matched } = matchRiderWeapons(char);
-  const mount = char.mount ?? null;
-  const isRiddenMonster = isBigMount(mount);
-  const mountFights = mount?.a && mount.a !== "-";
-  const tw = mountedTW(parseInt(stats?.T) || 0, parseInt(stats?.W) || 0, mount);
+  // their fighters, as on their own card (worked out when the army was
+  // read, or now for an army without them)
+  const { fighters, body } = char.fighters
+    ? { fighters: char.fighters, body: char.combatBody }
+    : (fightersOf(char) ?? { fighters: [], body: null });
+  const rider = fighters.find((f) => f.role === "rider");
+  const mount = fighters.find((f) => f.role === "mount");
+  const mountRidden = isBigMount(char.mount ?? null);
   const { itemNames, singleUseItems, combatRules } = kitOf(char);
   return {
     name: char.name,
     points: char.points,
-    i: stats?.I || "?",
-    ws: stats?.WS || "?",
-    s: stats?.S || "?",
-    a: stats?.A ? `${stats.A}${extraAttackBonus(char) ?? ""}` : "?",
-    t: isRiddenMonster ? `${tw.t}` : stats?.T || "?",
-    w: isRiddenMonster ? `${tw.w}` : stats?.W || "?",
+    i: rider?.i ?? "?",
+    ws: rider?.ws ?? "?",
+    s: rider?.s ?? "?",
+    a: rider?.a ?? "?",
+    t: body?.t ?? "?",
+    w: body?.w ?? "?",
     ld: unitLdLabel(char),
     as: char.armourSave ?? null,
     mr: char.magicResistance ? parseInt(char.magicResistance) : null,
@@ -437,15 +435,20 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     id: char.id,
     blessing: blessingOf(army, char),
     regen: char.regen ?? null,
-    weapons: weapons.length > 0 ? weapons : [HAND_WEAPON],
-    mountWeapons: matchMountWeapons(char, matched),
-    mountA: mountFights ? mount.a : null,
-    mountS: mountFights ? mount.s : null,
-    mountI: mountFights ? mount.i : null,
-    mountWS: mountFights ? mount.ws : null,
-    mountName: mountFights ? mount.name : null,
-    crew: isRiddenMonster && mount.crew ? mountCrewProfiles(mount) : [],
-    impactHits: isRiddenMonster ? (mount.impactHits ?? null) : null,
+    weapons: rider?.weapons.length ? rider.weapons : [HAND_WEAPON],
+    // their mount, whether ridden (a Griffon) or in their own profile
+    // (Ariandir, the Shadow Steed)
+    mountWeapons: mount?.weapons ?? [],
+    mountA: mount?.a ?? null,
+    mountS: mount?.s ?? null,
+    mountI: mount?.i ?? null,
+    mountWS: mount?.ws ?? null,
+    mountName: mount?.name ?? null,
+    mountArmourBane: mount?.armourBane ?? null,
+    crew: fighters
+      .filter((f) => f.role === "crew")
+      .map(({ role, ...c }) => (void role, c)),
+    impactHits: mountRidden ? (char.mount.impactHits ?? null) : null,
     tags: buildRiderTags(char, grantedRules),
     combatRules,
     itemNames,

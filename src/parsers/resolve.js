@@ -523,6 +523,9 @@ export function resolveWeapons(
           reservedAttacks: weapon.reservedAttacks || null,
           ...(weapon.attacksFrom ? { attacksFrom: weapon.attacksFrom } : {}),
           ...(weapon.bonusAttacks ? { bonusAttacks: weapon.bonusAttacks } : {}),
+          ...(weapon.optionalAttacks
+            ? { optionalAttacks: weapon.optionalAttacks }
+            : {}),
           ...(weapon.autoHit ? { autoHit: true } : {}),
         });
       }

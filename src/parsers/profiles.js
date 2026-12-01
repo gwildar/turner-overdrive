@@ -25,7 +25,7 @@ export const HAND_WEAPON = {
  * A weapon with what its rules mean for the card, read once from their
  * text: Magical and Poisoned Attacks (shown as tags), and the rest of its
  * rules as a line (an Extra Attacks rule its A already shows left out)
- * @template {{ rules?: string[], attacks?: any }} W
+ * @template {{ rules?: string[], attacks?: any, bonusAttacks?: any }} W
  * @param {W} w
  * @returns {W & { magicalAttacks: boolean, poisonedAttacks: boolean, rulesText: string }}
  */
@@ -33,7 +33,9 @@ export function withRuleFlags(w) {
   const rules = w.rules ?? [];
   const magical = (r) => /^Magical Attacks/i.test(r);
   const poisoned = (r) => /^Poisoned Attacks/i.test(r);
-  const extra = (r) => Boolean(w.attacks) && /^Extra Attacks\s*\(/i.test(r);
+  // shown by its A (a weapon's own extra, or bonus attacks)
+  const extra = (r) =>
+    Boolean(w.attacks || w.bonusAttacks) && /^Extra Attacks\s*\(/i.test(r);
   return {
     ...w,
     magicalAttacks: rules.some(magical),
@@ -112,6 +114,9 @@ function matchRiderWeapons(unit) {
           rules: weapon.rules || [],
           attacks: weapon.attacks || null,
           reservedAttacks: weapon.reservedAttacks || null,
+          ...(weapon.optionalAttacks
+            ? { optionalAttacks: weapon.optionalAttacks }
+            : {}),
           ...(weapon.bonusAttacks ? { bonusAttacks: weapon.bonusAttacks } : {}),
           ...(weapon.autoHit ? { autoHit: true } : {}),
         });

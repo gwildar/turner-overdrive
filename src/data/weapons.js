@@ -1490,6 +1490,7 @@ export const COMBAT_WEAPONS = {
       "Poisoned Attacks",
       "Strike First. One attack per turn with this weapon.",
     ],
+    optionalAttacks: 1,
   },
   "rancid maw": {
     name: "Rancid Maw",
@@ -1499,6 +1500,7 @@ export const COMBAT_WEAPONS = {
       "Armour Bane (1)",
       "Multiple Wounds (2). One attack per turn with this weapon.",
     ],
+    reservedAttacks: 1,
   },
   "spectral scythe": {
     name: "Spectral Scythe",
@@ -1597,6 +1599,7 @@ export const COMBAT_WEAPONS = {
     s: "S",
     ap: "—",
     rules: ["Killing Blow. Must make one attack per turn with this weapon."],
+    reservedAttacks: 1,
   },
   "giant's club": {
     name: "Giant's Club",
@@ -1680,13 +1683,14 @@ export const COMBAT_WEAPONS = {
     s: "S",
     ap: "-1",
     rules: ["Extra Attacks (+D3)"],
+    bonusAttacks: "D3",
   },
   "envenomed sting": {
     name: "Envenomed Sting",
     s: "S",
     ap: "—",
     rules: ["Poisoned Attacks", "Strike First"],
-    reservedAttacks: 1,
+    optionalAttacks: 1,
   },
   "fiery roar": {
     name: "Fiery Roar",
@@ -1902,6 +1906,7 @@ export const COMBAT_WEAPONS = {
       "Extra Attacks (+D3)",
       "In combat, a Chimera with a fiend tail may make an additional D3 attacks each turn, each of which must be made with this weapon.",
     ],
+    bonusAttacks: "D3",
   },
   fireglaive: {
     name: "Fireglaive",
@@ -1930,6 +1935,7 @@ export const COMBAT_WEAPONS = {
       "Strike Last",
       "In combat, this model may choose to make one of its attacks each turn with this weapon. For each Wound an enemy unit loses as a result of an attack made with this weapon, this model immediately recovers a single lost Wound.",
     ],
+    optionalAttacks: 1,
   },
   "goring horns": {
     name: "Goring Horns",
@@ -1940,6 +1946,7 @@ export const COMBAT_WEAPONS = {
       "Strike First",
       "In combat, this model may make one of its attacks each turn with this weapon.",
     ],
+    optionalAttacks: 1,
   },
   "great axe": {
     name: "Great Axe",
@@ -2124,6 +2131,7 @@ export const COMBAT_WEAPONS = {
       "Armour Bane (1)",
       "In combat, a Rot Fly makes one of its attacks each turn with this weapon.",
     ],
+    reservedAttacks: 1,
   },
   "venom surge": {
     name: "Venom Surge",
@@ -2135,6 +2143,7 @@ export const COMBAT_WEAPONS = {
       "Strike First",
       "In combat, this model may choose to make one of its attacks each turn with this weapon.",
     ],
+    optionalAttacks: 1,
   },
   "venomous tail": {
     name: "Venomous Tail",
@@ -2145,6 +2154,7 @@ export const COMBAT_WEAPONS = {
       "Strike First",
       "In combat, this model must make one of its attacks each turn with this weapon.",
     ],
+    reservedAttacks: 1,
   },
   "venomous talons": {
     name: "Venomous Talons",

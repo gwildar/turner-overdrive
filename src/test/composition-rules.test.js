@@ -3,6 +3,13 @@ import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import { parseArmyList } from "../army.js";
 import { hasRule } from "../helpers.js";
+import fs from "node:fs";
+import { getAllSubPhases, PHASES } from "../phases.js";
+import { savePhaseIndex, saveIsOpponentTurn } from "../state.js";
+import { renderGameScreen } from "../screens/game.js";
+import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
+import { renderDeploymentScreen } from "../screens/deployment.js";
+import { startGame, getApp } from "./helpers.js";
 
 /**
  * A Battle Builder list for an Army of Infamy
@@ -282,5 +289,40 @@ describe("Army of Infamy rules the lists don't carry", () => {
     expect(bows.shootingWeapons.map((w) => w.name)).toEqual(["Crossbow"]);
     expect(hasRule(guns, "cathayan black powder")).toBe(true);
     expect(hasRule(bows, "cathayan black powder")).toBe(false);
+  });
+});
+
+describe("a City-state of Nuln list from Old World Builder", () => {
+  const nuln = () =>
+    parseArmyList(
+      JSON.parse(
+        fs.readFileSync(
+          "src/test/fixtures/city-state-of-nuln.owb.json",
+          "utf8",
+        ),
+      ),
+    );
+
+  it("carries Nuln State Troops on the Veteran State Troops", () => {
+    const army = nuln();
+    expect(army.composition).toBe("city-state-of-nuln");
+    const veterans = army.units.find((u) => /veteran state/i.test(u.name));
+    expect(hasRule(veterans, "nuln state troops")).toBe(true);
+  });
+
+  it("shows Entrenched Position on deployment and renders every step", () => {
+    const army = nuln();
+    renderDeploymentScreen(army);
+    expect(getApp().textContent).toContain("Entrenched Position");
+    startGame(army);
+    getAllSubPhases().forEach((_, i) => {
+      savePhaseIndex(i);
+      renderGameScreen(army);
+    });
+    PHASES.forEach((_, i) => {
+      savePhaseIndex(i);
+      saveIsOpponentTurn(true);
+      renderOpponentTurnScreen(army);
+    });
   });
 });

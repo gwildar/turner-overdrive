@@ -310,6 +310,13 @@ describe("a City-state of Nuln list from Old World Builder", () => {
     expect(hasRule(veterans, "nuln state troops")).toBe(true);
   });
 
+  it("finds the profile of Empire Knights of a Knightly Order (empire-knights-morr)", () => {
+    const knights = nuln().units.find((u) => /morr/i.test(u.name));
+    expect(knights.name).toBe("Empire Knight of Morr");
+    expect(knights.stats[0]).toMatchObject({ T: "3", WS: "4", I: "3" });
+    expect(knights.fighters.find((f) => f.role === "rider").ws).toBe("4");
+  });
+
   it("shows Entrenched Position on deployment and renders every step", () => {
     const army = nuln();
     renderDeploymentScreen(army);

@@ -23,6 +23,7 @@ const RULES = [
   {
     id: "tree spirit",
     displayName: "Tree Spirit",
+    joining: "both",
     description:
       "Characters with this rule can only join units with it, and those units can only be joined by (or use the Leadership of) such characters — but may use the Leadership of a non-fleeing friendly Tree Spirit character within Command range.",
     passive: true,

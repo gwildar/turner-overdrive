@@ -80,6 +80,7 @@ const RULES = [
   {
     id: "largely insignificant",
     displayName: "Largely Insignificant",
+    joining: "unit",
     passive: true,
     phases: [],
     description:

@@ -85,6 +85,7 @@ const RULES = [
   {
     id: "peasantry",
     displayName: "Peasantry",
+    joining: "character",
     ldFromRules: ["the knights vow", "the questing vow", "the grail vow"],
     description:
       "Within 6\" of a non-fleeing Knight's/Questing/Grail Vow model, may use that model's Ld. Standard cannot be taken as a trophy.",

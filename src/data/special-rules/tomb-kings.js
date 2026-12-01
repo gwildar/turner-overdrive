@@ -155,6 +155,7 @@ const RULES = [
   {
     id: "nehekharan undead",
     displayName: "Nehekharan Undead",
+    joining: "both",
     phases: [
       {
         subPhaseId: "remaining-moves",

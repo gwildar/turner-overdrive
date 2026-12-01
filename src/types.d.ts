@@ -133,6 +133,14 @@ export interface SpecialRule {
   generalAidFor?: string;
   /** The Battle Standard's aid is this rule instead of Hold Your Ground (Wight Banner) */
   replacesHoldYourGround?: boolean;
+  /**
+   * Who may join whom: "both" (a character with it only joins units with
+   * it, and vice versa: Loner, Fly), "unit" (a unit with it is only joined
+   * by characters with it: Clumsy), "character" (a character with it only
+   * joins units with it: Peasantry), "none" (never joins or is joined:
+   * Lumbering)
+   */
+  joining?: "both" | "unit" | "character" | "none";
 }
 
 // ─── Magic items (src/data/magic-items/, supplements) ───────────────────────

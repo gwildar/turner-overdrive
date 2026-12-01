@@ -15,7 +15,7 @@ import {
 import { showErrorOverlay, isAppError } from "./error-overlay.js";
 import { installInfoModal } from "./context/chips.js";
 import { PHASES, subPhaseToIndex } from "./phases.js";
-import { router, navigate, redirectLegacyHashRoute } from "./navigate.js";
+import { router, navigate } from "./navigate.js";
 import { loadStoredArmy, prepareStoredArmy } from "./army.js";
 import { installToolLaunchers } from "./tools/launchers.js";
 
@@ -108,7 +108,6 @@ window.addEventListener("unhandledrejection", (e) => {
 // before the first screen reads it
 prepareStoredArmy().then(() => {
   try {
-    redirectLegacyHashRoute();
     router.resolve();
   } catch (err) {
     showErrorOverlay(err);

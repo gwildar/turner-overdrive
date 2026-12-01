@@ -1,5 +1,4 @@
 const KEYS = {
-  army: "tow-army",
   armySource: "tow-army-source",
   // A Battle Builder list converted at import: used if the catalog can't
   // be loaded to convert the stored original afresh (see army.js)
@@ -39,9 +38,6 @@ const KEYS = {
   supplementVersions: "tow-supplement-versions",
   // Blast template tool: formation, base and template last used
   templateTool: "tow-template-tool",
-  // Before per-army versions: one checkbox for the v1.5.2.2 drafts. Read
-  // only to carry an old choice over (see getSupplementVersions).
-  supplementsEnabled: "tow-supplements-enabled",
 };
 
 const DEFAULT_SCENARIO = {
@@ -62,7 +58,7 @@ const DEFAULT_SCENARIO = {
  * from their original file on every load, so parser and data changes
  * don't need it.
  */
-export const STORAGE_VERSION = "9";
+export const STORAGE_VERSION = "10";
 
 /**
  * @returns {string | null}
@@ -104,8 +100,7 @@ function save(key, value) {
 // Army
 // The imported file is stored as-is and re-parsed on every load (see
 // loadStoredArmy in army.js), so data and settings changes apply without a
-// re-import. getArmy/saveArmy hold a parsed army: older versions of the app
-// stored that instead, and it's still read as a fallback.
+// re-import.
 /**
  * @returns {any} the uploaded list file
  */
@@ -134,23 +129,7 @@ export function saveArmySourceConverted(json) {
   save(KEYS.armySourceConverted, json);
 }
 
-/**
- * @returns {import("./types").Army | null}
- */
-export function getArmy() {
-  const army = load(KEYS.army, null);
-  return army ? applyActiveLores(army) : null;
-}
-
-/**
- * @param {import("./types").Army} army
- */
-export function saveArmy(army) {
-  save(KEYS.army, army);
-}
-
 export function clearArmy() {
-  localStorage.removeItem(KEYS.army);
   localStorage.removeItem(KEYS.armySource);
   localStorage.removeItem(KEYS.armySourceConverted);
   localStorage.removeItem(KEYS.spellSelections);
@@ -595,11 +574,10 @@ export function saveDisrupted(unitId, disrupted) {
   save(KEYS.disrupted, { phase: currentCombatPhase(), unitIds: [...ids] });
 }
 
-// Clear all app state
+// Clear all app state, including keys earlier versions used
 export function clearAll() {
-  for (const key of Object.values(KEYS)) {
-    localStorage.removeItem(key);
-  }
+  for (const key of Object.keys(localStorage))
+    if (key.startsWith("tow-")) localStorage.removeItem(key);
 }
 
 /** @type {import("./types").TemplateToolSettings} */
@@ -627,19 +605,9 @@ export function saveTemplateToolSettings(settings) {
 // { "de-renegade": "v1.5.2.2", ... }. A composition with no entry uses its
 // default version (see SUPPLEMENT_VERSIONS in data/supplements/index.js).
 
-/** The compositions the old "Use v1.5.2.2 draft rules" checkbox switched. */
-const LEGACY_DRAFT_COMPOSITIONS = ["de-renegade", "ok-renegade", "sk-renegade"];
-
 /** @returns {Record<string, string>} */
 export function getSupplementVersions() {
-  const stored = load(KEYS.supplementVersions, null);
-  if (stored) return stored;
-  if (load(KEYS.supplementsEnabled, false)) {
-    return Object.fromEntries(
-      LEGACY_DRAFT_COMPOSITIONS.map((c) => [c, "v1.5.2.2"]),
-    );
-  }
-  return {};
+  return load(KEYS.supplementVersions, {});
 }
 
 /**
@@ -659,7 +627,6 @@ export function saveSupplementVersion(composition, versionId) {
     ...getSupplementVersions(),
     [composition]: versionId,
   });
-  localStorage.removeItem(KEYS.supplementsEnabled);
 }
 
 // ─── Abilities and spells in effect ─────────────────────────────────────────

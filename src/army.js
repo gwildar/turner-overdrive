@@ -5,7 +5,6 @@ import {
 } from "./parsers/from-battle-builder.js";
 import { armyFromList } from "./parsers/army-from-list.js";
 import {
-  getArmy,
   getArmySource,
   saveArmySource,
   getArmySourceConverted,
@@ -129,8 +128,7 @@ export function importArmy(json, original = json) {
 
 /**
  * Load the stored army by re-parsing the imported file, so the current data
- * and settings always apply. Falls back to a parsed army saved by an older
- * version of the app.
+ * and settings always apply.
  *
  * If the stored file no longer parses (e.g. a format the app has dropped),
  * the army is cleared and the setup screen asks the user to re-upload,
@@ -138,7 +136,7 @@ export function importArmy(json, original = json) {
  */
 export function loadStoredArmy() {
   const source = getArmySource();
-  if (!source) return getArmy();
+  if (!source) return null;
   const list = storedListToParse(source);
   if (!list) return null; // a Battle Builder list not converted yet
   try {

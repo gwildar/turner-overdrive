@@ -102,13 +102,3 @@ export function onNavigate(listener) {
   navigationListeners.add(listener);
   window.addEventListener("popstate", () => listener());
 }
-
-/**
- * Links and bookmarks from when the app used hash routing ("/#/game/1/...")
- * are rewritten to the equivalent path before the router starts.
- */
-export function redirectLegacyHashRoute() {
-  const { hash } = window.location;
-  if (hash.startsWith("#/"))
-    window.history.replaceState(null, "", hash.slice(1));
-}

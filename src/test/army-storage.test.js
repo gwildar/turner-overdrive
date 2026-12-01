@@ -3,8 +3,6 @@ import { importArmy, loadStoredArmy, parseArmyList } from "../army.js";
 import {
   getArmySource,
   saveArmySource,
-  getArmy,
-  saveArmy,
   clearArmy,
   saveActiveLore,
   saveSupplementVersion,
@@ -53,24 +51,11 @@ describe("army storage — raw file is stored and re-parsed on load", () => {
     expect(loaded.activeLore).toBe(other);
   });
 
-  it("falls back to a parsed army saved by an older version", () => {
-    const legacy = parseArmyList(lizardmenJson);
-    saveArmy(legacy);
-    expect(loadStoredArmy()).toEqual(legacy);
-  });
-
   it("returns null once the army is cleared", () => {
     importArmy(lizardmenJson);
     clearArmy();
     expect(getArmySource()).toBeNull();
     expect(loadStoredArmy()).toBeNull();
-  });
-
-  it("does not keep an older parsed army alongside a new import", () => {
-    saveArmy(parseArmyList(deRenegadeDraftJson));
-    importArmy(lizardmenJson);
-    expect(getArmy()).toBeNull();
-    expect(loadStoredArmy().name).toBe(parseArmyList(lizardmenJson).name);
   });
 
   it("keeps the current army if a new file fails to parse", () => {

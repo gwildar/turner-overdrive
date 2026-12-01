@@ -118,3 +118,52 @@ describe("Army of Infamy rules (tow.whfb.app/warhammer-armies)", () => {
     expect(hasRule(a.units[0], "harmonious incantations")).toBe(true);
   });
 });
+
+describe("Army of Infamy rules on existing panels", () => {
+  beforeEach(() => localStorage.clear());
+
+  it("Troll Horde: a Troll Mob may use an Orc Shaman's Ld (Oi! Dis Way!)", async () => {
+    const { renderCombatWeaponsContext } =
+      await import("../context/combat-weapons.js");
+    const a = army("orc-and-goblin-tribes", "troll-horde", [
+      "orc-weirdnob",
+      "stone-troll-mobs",
+    ]);
+    expect(renderCombatWeaponsContext(a)).toContain("Oi! Dis Way!: Ld");
+    // not outside a Troll Horde
+    const grand = army("orc-and-goblin-tribes", "grand-army", [
+      "orc-weirdnob",
+      "stone-troll-mobs",
+    ]);
+    expect(renderCombatWeaponsContext(grand)).not.toContain("Oi! Dis Way!");
+  });
+
+  it("Slayer Host: a Daemon Slayer General has no Inspiring Presence (Worst Among Equals)", async () => {
+    const { renderCombatWeaponsContext } =
+      await import("../context/combat-weapons.js");
+    const slayers = army("dwarfen-mountain-holds", "slayer-host", [
+      ["daemon-slayer", { "daemon-slayer-command": "general" }],
+      "slayers",
+    ]);
+    expect(renderCombatWeaponsContext(slayers)).not.toContain(
+      "aid:inspiring-presence",
+    );
+    expect(hasRule(named(slayers, /Daemon Slayer/), "worst among equals")).toBe(
+      true,
+    );
+    // a Thane General of a Royal Clan still has it
+    const clan = army("dwarfen-mountain-holds", "royal-clan", [
+      ["thane", { "thane-command": "general" }],
+      "slayers",
+    ]);
+    expect(renderCombatWeaponsContext(clan)).toContain(
+      "aid:inspiring-presence",
+    );
+  });
+
+  it("Royal Clans: Striking a Grudge's 75 VP on the score screen", async () => {
+    const { renderScoringUI } = await import("../screens/scoring.js");
+    const clan = army("dwarfen-mountain-holds", "royal-clan", ["slayers"]);
+    expect(renderScoringUI(clan)).toContain("Striking a Grudge");
+  });
+});

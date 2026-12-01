@@ -108,7 +108,7 @@ const RULES = [
     displayName: "Goad Beast",
     description:
       "During Command sub-phase, one friendly monster within Command range (including own mount) gains +D3 Attacks (max 10) until end of turn.",
-    phases: ["start-of-turn"],
+    phases: ["command"],
     yourTurnOnly: true,
   },
   {

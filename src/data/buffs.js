@@ -66,9 +66,12 @@ export const COMMAND_BUFFS = {
     target: "self",
     until: "next-start",
     choices: [
-      ["Finest Warriors", "Re-roll To Hit rolls of a natural 1"],
-      ["Swiftest Swords", "+D3 Initiative"],
-      ["Another bonus", "See the rule"],
+      ["Hasty Advance", "+1 Movement (max 10)"],
+      [
+        "Finest Warriors",
+        "Re-roll To Hit rolls of a natural 1 in the Combat phase of your turn",
+      ],
+      ["Swiftest Swords", "+D3 Initiative (max 10)"],
     ],
   },
   "prayers of sigmar": {

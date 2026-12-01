@@ -497,6 +497,10 @@ export interface Unit {
   activeLore: string | null;
   /** Faction lores whose signature spells are also available. */
   factionLores: string[];
+  /** Who fights and with what (parsers/profiles.js), from when the army was read */
+  fighters?: Fighter[];
+  /** Its fighting body: Toughness and Wounds as its mount or crew makes them */
+  combatBody?: CombatBody;
   unitStrength: number;
 }
 
@@ -606,6 +610,46 @@ export interface ConditionalStrengthMod {
   condition: string;
   /** The item it comes from. */
   source: string;
+}
+
+/**
+ * One fighting profile of a unit: its rank and file (or rider), a champion,
+ * a crew member (or a crewed unit's beast), or its mount
+ */
+export type Fighter =
+  | {
+      role: "rider";
+      /** Named on the card only beside its champions */
+      name: string | null;
+      i: string;
+      ws: string;
+      s: string;
+      a: string;
+      weapons: (CombatWeapon | ResolvedWeapon)[];
+    }
+  | ({ role: "champion" } & ChampionProfile)
+  | ({ role: "crew" } & CrewProfile)
+  | {
+      role: "mount";
+      name: string | null;
+      i: any;
+      ws: any;
+      s: any;
+      a: any;
+      weapons: (CombatWeapon | ResolvedWeapon)[];
+      armourBane: number | null;
+    };
+
+/** A unit's fighting body, as its mount or crew makes it */
+export interface CombatBody {
+  /** The mount shown beside its name (a ridden monster or a mount that fights) */
+  mount: string | null;
+  t: string;
+  w: string;
+  /** Its fastest Initiative, rider or mount (cards are sorted by it) */
+  iNum: number;
+  stomp: string | null;
+  impactHits: string | null;
 }
 
 /** Someone fighting alongside a unit's models: chariot crew, a beast. */

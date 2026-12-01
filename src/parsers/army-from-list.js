@@ -35,6 +35,7 @@ import {
 } from "../data/army-compositions.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { getSupplementVersion } from "../state.js";
+import { fightersOf } from "./profiles.js";
 
 const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => i.name.toLowerCase()));
 
@@ -534,6 +535,16 @@ export function armyFromList(list) {
         // e.g. Warriors of Faith: a 5+ Ward save
         unit.ward = computeWard(unit.magicItems, unit.specialRules);
       }
+    }
+  }
+
+  // who fights and with what, worked out once (after the composition's
+  // rules, which can change them)
+  for (const unit of units) {
+    const profile = fightersOf(unit);
+    if (profile) {
+      unit.fighters = profile.fighters;
+      unit.combatBody = profile.body;
     }
   }
 

@@ -240,3 +240,15 @@ describe("buildCombatEntries — sorting by Initiative", () => {
     expect(iNums).toEqual([...iNums].sort((a, b) => b - a));
   });
 });
+
+describe("a mount that doesn't fight", () => {
+  it("a Cauldron of Blood (A -) has no weapon row of its own", () => {
+    const army = loadArmy("de-renegade-draft");
+    const hag = buildCombatEntries(army).find((e) =>
+      /Death Hag/.test(e.unitName),
+    );
+    expect(hag.fighters.some((f) => f.role === "mount")).toBe(false);
+    // its crew still fight
+    expect(hag.fighters.some((f) => f.role === "crew")).toBe(true);
+  });
+});

@@ -513,15 +513,8 @@ export function fightersOf(unit) {
       ...c,
     })),
   ];
-  const mountFields = [
-    mountStats.a,
-    mountStats.s,
-    mountStats.i,
-    mountStats.ws,
-    mountStats.name,
-    mountStats.armourBane,
-  ];
-  if (mountWeapons.length || mountFields.some((v) => v != null))
+  // a mount that doesn't fight (a Cauldron of Blood's A "-") has no row
+  if (mountWeapons.length || (mountStats.a != null && mountStats.a !== "-"))
     fighters.push({
       role: "mount",
       name: mountStats.name,

@@ -9,11 +9,10 @@
 
 import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
 import { isMachineWeaponRule } from "../helpers.js";
-import { findMount, isBigMount, mountedTW } from "./resolve.js";
+import { findMount, isBigMount, longestKeyIn, mountedTW } from "./resolve.js";
 
 export const HAND_WEAPON = { name: "Hand Weapon", s: "S", ap: "—", rules: [] };
 
-/** @param {import("../types").Unit} unit */
 /** @param {import("../types").Unit} unit */
 function findVirtueAttacks(unit) {
   for (const item of unit.magicItems || []) {
@@ -52,7 +51,7 @@ export function findMagicWeapon(unit) {
 }
 
 /** @param {import("../types").Unit} unit */
-export function matchRiderWeapons(unit) {
+function matchRiderWeapons(unit) {
   const weapons = [];
   const matched = new Set();
 
@@ -63,9 +62,8 @@ export function matchRiderWeapons(unit) {
       for (const p of magicWeapon.profiles) matched.add(p.name);
       return { weapons: magicWeapon.profiles, matched };
     }
-    weapons.push(magicWeapon);
     matched.add(magicWeapon.name);
-    return { weapons, matched };
+    return { weapons: [magicWeapon], matched };
   }
 
   // In canonical schema, weapons are already resolved
@@ -86,32 +84,22 @@ export function matchRiderWeapons(unit) {
         });
       }
     }
-    return { weapons, matched };
   }
-
   return { weapons, matched };
 }
 
 /**
- * @param {import("../types").Unit} unit
- * @param {Set<string>} alreadyMatched
+ * The weapons named by these keys that aren't already matched (marking
+ * them matched)
+ * @param {string[]} keys
+ * @param {Set<string>} matched
  */
-export function matchMountWeapons(unit, alreadyMatched) {
-  const weapons = [];
-  if (!unit.mount) return weapons;
-
-  const mount = unit.mount;
-  if (!mount?.weapons) return weapons;
-
-  for (const wKey of mount.weapons) {
-    const weapon = getWeapon(COMBAT_WEAPONS, wKey);
-    if (weapon && !alreadyMatched.has(weapon.name)) {
-      alreadyMatched.add(weapon.name);
-      weapons.push(weapon);
-    }
-  }
-
-  return weapons;
+function unmatchedWeapons(keys, matched) {
+  return weaponsFromKeys(keys).filter((w) => {
+    if (matched.has(w.name)) return false;
+    matched.add(w.name);
+    return true;
+  });
 }
 
 /**
@@ -122,68 +110,48 @@ export function isWeaponMagical(w) {
   return w.rules?.some((r) => /^Magical Attacks/i.test(r)) || false;
 }
 
-/** @param {import("../types").Unit} unit */
+/** A profile line for a mount: T "-" or "(+N)", Ld "-" */
+const isMountLine = (s) =>
+  s.Ld === "-" && (s.T === "-" || s.T?.startsWith("(+"));
+
+/**
+ * Champions: lines after the first that aren't a mount's (T is a real
+ * number, not "-" or "(+N)")
+ * @param {import("../types").Unit} unit
+ */
 function findChampions(unit) {
-  if (!unit.stats || unit.stats.length < 2) return [];
-  // Champion is a non-mount stat line (T is a real number, not "-" or "(+N)")
-  const champions = [];
-  for (let idx = 1; idx < unit.stats.length; idx++) {
-    const s = unit.stats[idx];
-    if (s.Ld !== "-" && s.T !== "-" && !s.T?.startsWith("(+")) {
-      champions.push(s);
-    }
-  }
-  return champions;
+  return (unit.stats ?? [])
+    .slice(1)
+    .filter((s) => s.Ld !== "-" && s.T !== "-" && !s.T?.startsWith("(+"));
 }
 
 /** @param {import("../types").Unit} unit */
 function getChampionWeapons(unit) {
-  for (const item of unit.magicItems || []) {
-    if (!item.championOnly) continue;
-    if (item.type === "weapon") {
-      return [
-        {
-          name: item.name,
-          s: item.s || "S",
-          ap: item.ap || "—",
-          rules: item.effect ? [item.effect] : [],
-          attacks: item.attacks || null,
-        },
-      ];
-    }
-  }
-  return null;
+  const item = (unit.magicItems || []).find(
+    (i) => i.championOnly && i.type === "weapon",
+  );
+  if (!item) return null;
+  return [
+    {
+      name: item.name,
+      s: item.s || "S",
+      ap: item.ap || "—",
+      rules: item.effect ? [item.effect] : [],
+      attacks: item.attacks || null,
+    },
+  ];
 }
 
 /**
+ * Crew weapons from their equipment: one per equipment string, the longest
+ * weapon name it contains ("two hand weapons", not "hand weapon")
  * @param {string[]} equipmentStrings
  */
-/** @type {string[] | null} */
-let weaponKeysLongestFirst = null;
-
 function resolveCrewWeapons(equipmentStrings) {
-  const weapons = [];
   const seen = new Set();
-  // Keys longest-first so more specific keys (e.g. "two hand weapons") win over
-  // shorter substrings (e.g. "hand weapon") when both match the same equipment
-  // string (sorted once: the weapons don't change)
-  const sortedKeys = (weaponKeysLongestFirst ??= Object.keys(
-    COMBAT_WEAPONS,
-  ).sort((a, b) => b.length - a.length));
-  for (const equipStr of equipmentStrings) {
-    const lower = equipStr.toLowerCase();
-    for (const key of sortedKeys) {
-      if (lower.includes(key)) {
-        const weapon = COMBAT_WEAPONS[key];
-        if (!seen.has(weapon.name)) {
-          seen.add(weapon.name);
-          weapons.push(weapon);
-        }
-        break; // longest match wins per equipment string
-      }
-    }
-  }
-  return weapons;
+  return equipmentStrings
+    .map((e) => COMBAT_WEAPONS[longestKeyIn(e.toLowerCase(), COMBAT_WEAPONS)])
+    .filter((w) => w && !seen.has(w.name) && seen.add(w.name));
 }
 
 /** @param {import("../types").Unit} unit */
@@ -196,69 +164,46 @@ function findCrewProfiles(unit) {
   return [];
 }
 
-/** @param {import("../types").Unit} unit */
+/**
+ * A mount line in the unit's profiles (after the first), with its mount data
+ * @param {import("../types").Unit} unit
+ */
 function findEmbeddedMount(unit) {
-  if (!unit.stats || unit.stats.length < 2) return null;
-  // Look for a mount profile: T is "-" or "(+N)", Ld is "-", not the first line
-  for (let idx = 1; idx < unit.stats.length; idx++) {
-    const s = unit.stats[idx];
-    if (s.Ld === "-" && (s.T === "-" || s.T?.startsWith("(+"))) {
-      // Try to match name against known mounts, stripping "(xN)" suffixes
-      const cleanName = s.Name.replace(/\s*\(x?\d+\)$/i, "").trim();
-      const mount = findMount(cleanName) || findMount(s.Name);
-      return { statLine: s, mountData: mount };
-    }
-  }
-  return null;
+  const s = (unit.stats ?? []).slice(1).find(isMountLine);
+  return s ? { statLine: s, mountData: findMount(s.Name) } : null;
 }
 
-// Rules that grant a variable bonus attacks count to show alongside base attacks.
-// Format: { ruleId -> attackBonus } where attackBonus is the string to append (e.g. "+D3").
-const EXTRA_ATTACK_RULES = { "rune of khaine": "+D3" };
-
-/** @param {import("../types").Unit} unit */
-export function extraAttackBonus(unit) {
-  for (const rule of unit.specialRules || []) {
-    const id = rule.id?.toLowerCase();
-    if (id && EXTRA_ATTACK_RULES[id]) return EXTRA_ATTACK_RULES[id];
-  }
-  return null;
-}
+/** Extra attacks a rule gives, shown beside the profile's ("+D3") */
+const extraAttackBonus = (unit) =>
+  (unit.specialRules || []).find((r) => r.extraAttacks)?.extraAttacks ?? null;
 
 /**
- * The crew a ridden monster carries (e.g. a Cauldron of Blood's crew)
- * @param {import("../types").Mount} mount
- * @returns {import("../types").CrewProfile[]}
+ * A mount's combat profile from a profile line and its mount data
+ * @param {import("../types").UnitProfile} line
+ * @param {import("../types").Mount | null} mountData
  */
-export function mountCrewProfiles(mount) {
-  return mount.crew.map((c) => ({
-    name: c.name,
-    i: c.i,
-    ws: c.ws,
-    s: c.s,
-    a: c.a,
-    weapons: resolveCrewWeapons(c.equipment || []),
-  }));
-}
+const mountFromLine = (line, mountData) => ({
+  i: parseInt(line.I) || null,
+  ws: parseInt(line.WS) || null,
+  a: parseInt(line.A) || line.A,
+  s: parseInt(line.S) || line.S,
+  name: line.Name,
+  stomp: mountData?.stomp || null,
+  armourBane: mountData?.armourBane || null,
+});
 
 /**
  * The mount's combat profile, from wherever this unit keeps it: a ridden
  * monster or howdah mount (the mount data), a chariot-like crewed unit
  * whose first line is the beast or vehicle, or a mount line embedded in
- * the unit's profiles (Knights Errant's warhorses). All null if none.
+ * the unit's profiles that fights (Knights Errant's warhorses). All null
+ * if none.
  * @param {import("../types").UnitProfile} stats
  * @param {import("../types").Mount | null} mount
  * @param {boolean} isRiddenMonster
- * @param {any} embedded
- * @param {boolean} hasEmbeddedMount
+ * @param {any} fightingMount - the embedded mount line, if it fights
  */
-function mountProfile(
-  stats,
-  mount,
-  isRiddenMonster,
-  embedded,
-  hasEmbeddedMount,
-) {
+function mountProfile(stats, mount, isRiddenMonster, fightingMount) {
   if (isRiddenMonster || mount?.a) {
     // ridden monsters, and mounts that don't change T/W (e.g. howdahs)
     return {
@@ -279,31 +224,10 @@ function mountProfile(
     !stats.equipment
   ) {
     // crewed unit without its own weapons: stats[0] is the mount/vehicle itself
-    const crewedMount = findMount(
-      stats.Name.replace(/\s*\(x?\d+\)$/i, "").trim(),
-    );
-    return {
-      i: parseInt(stats.I) || null,
-      ws: parseInt(stats.WS) || null,
-      a: parseInt(stats.A) || stats.A,
-      s: parseInt(stats.S) || stats.S,
-      name: stats.Name,
-      stomp: crewedMount?.stomp || null,
-      armourBane: crewedMount?.armourBane || null,
-    };
+    return mountFromLine(stats, findMount(stats.Name));
   }
-  if (hasEmbeddedMount) {
-    const es = embedded.statLine;
-    return {
-      i: parseInt(es.I) || null,
-      ws: parseInt(es.WS) || null,
-      a: parseInt(es.A) || es.A,
-      s: parseInt(es.S) || es.S,
-      name: es.Name,
-      stomp: embedded.mountData?.stomp || null,
-      armourBane: embedded.mountData?.armourBane || null,
-    };
-  }
+  if (fightingMount)
+    return mountFromLine(fightingMount.statLine, fightingMount.mountData);
   return {
     i: null,
     ws: null,
@@ -361,12 +285,22 @@ function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
           ? weaponsFromKeys(c.weapons)
           : resolveCrewWeapons(c.equipment || []),
     })),
-    ...(isRiddenMonster && mount.crew ? mountCrewProfiles(mount) : []),
+    // the crew a ridden monster carries (a Cauldron of Blood's)
+    ...(isRiddenMonster && mount.crew
+      ? mount.crew.map((c) => ({
+          name: c.name,
+          i: c.i,
+          ws: c.ws,
+          s: c.s,
+          a: c.a,
+          weapons: resolveCrewWeapons(c.equipment || []),
+        }))
+      : []),
   ];
 }
 
-/** Magic weapon markers for a champion's own weapons */
-const MAGIC_TAGS = {
+/** Magic weapon markers for a weapon with Magical Attacks */
+export const MAGIC_TAGS = {
   inline: '<span class="text-wh-phase-combat font-mono ml-1">\u2728</span>',
   sub: '<div class="text-xs mt-0.5"><span class="text-violet-400">Magical Attacks</span></div>',
 };
@@ -380,22 +314,21 @@ const MAGIC_TAGS = {
  * @returns {import("../types").ChampionProfile[]}
  */
 function championProfiles(unit, champions, rankAndFile) {
-  return champions.map((champion) => {
-    const ownWeapons = getChampionWeapons(unit);
-    return {
-      name: champion.Name,
-      i: champion.I || rankAndFile.i,
-      ws: champion.WS || rankAndFile.ws,
-      s: champion.S || rankAndFile.s,
-      a: champion.A || "?",
-      weapons: ownWeapons || rankAndFile.weapons,
-      tags: ownWeapons
-        ? ownWeapons.some((w) => isWeaponMagical(w))
-          ? MAGIC_TAGS
-          : { inline: "", sub: "" }
-        : null,
-    };
-  });
+  const ownWeapons = getChampionWeapons(unit);
+  let tags = null;
+  if (ownWeapons)
+    tags = ownWeapons.some(isWeaponMagical)
+      ? MAGIC_TAGS
+      : { inline: "", sub: "" };
+  return champions.map((champion) => ({
+    name: champion.Name,
+    i: champion.I || rankAndFile.i,
+    ws: champion.WS || rankAndFile.ws,
+    s: champion.S || rankAndFile.s,
+    a: champion.A || "?",
+    weapons: ownWeapons || rankAndFile.weapons,
+    tags,
+  }));
 }
 
 /**
@@ -410,14 +343,9 @@ function championProfiles(unit, champions, rankAndFile) {
  */
 function riderAndMountWeapons(unit, stats, crew, embedded) {
   const { weapons, matched } = matchRiderWeapons(unit);
-  const mountWeapons = matchMountWeapons(unit, matched);
-  if (embedded && mountWeapons.length === 0 && embedded.mountData?.weapons) {
-    for (const weapon of weaponsFromKeys(embedded.mountData.weapons)) {
-      if (matched.has(weapon.name)) continue;
-      matched.add(weapon.name);
-      mountWeapons.push(weapon);
-    }
-  }
+  let mountWeapons = unmatchedWeapons(unit.mount?.weapons ?? [], matched);
+  if (embedded && mountWeapons.length === 0 && embedded.mountData?.weapons)
+    mountWeapons = unmatchedWeapons(embedded.mountData.weapons, matched);
   return { riderWeapons: riderWeaponsOf(stats, weapons, crew), mountWeapons };
 }
 
@@ -461,7 +389,8 @@ export function fightersOf(unit) {
   // Knights); not for crewed units, whose beasts are crew
   const embedded =
     !isRiddenMonster && !stats.crewed ? findEmbeddedMount(unit) : null;
-  const hasEmbeddedMount = embedded?.statLine.A && embedded.statLine.A !== "-";
+  const fightingMount =
+    embedded?.statLine.A && embedded.statLine.A !== "-" ? embedded : null;
   // units with detachments (Beast Pack) list their animals there instead
   const champions =
     unit.category !== "characters" && !unit.detachments?.length
@@ -472,7 +401,7 @@ export function fightersOf(unit) {
     unit,
     stats,
     crew,
-    hasEmbeddedMount ? embedded : null,
+    fightingMount,
   );
   const rider = {
     i: stats.I || "?",
@@ -480,13 +409,7 @@ export function fightersOf(unit) {
     s: stats.S || "?",
     weapons: riderWeapons,
   };
-  const mountStats = mountProfile(
-    stats,
-    mount,
-    isRiddenMonster,
-    embedded,
-    hasEmbeddedMount,
-  );
+  const mountStats = mountProfile(stats, mount, isRiddenMonster, fightingMount);
   const tw = mountedTW(parseInt(stats.T) || 0, parseInt(stats.W) || 0, mount);
   // a war machine (not a chariot) has the crew's Toughness
   const crewToughness =
@@ -695,11 +618,10 @@ function extractCombatRules(unit) {
       .trim();
     if (COMBAT_RELEVANT_RULES.some((cr) => lower.includes(cr))) {
       let displayName = rule.displayName.replace(/\s*\{[^}]*\}/g, "").trim();
-      if (lower === "elven reflexes") {
-        if (isRiderContext) displayName += " (rider)";
-        else if (hasDetachments) displayName += " (handler)";
-      } else if (RIDER_ONLY_RULES.has(lower)) {
-        if (hasMount) displayName += " (rider)";
+      if (RIDER_ONLY_RULES.has(lower)) {
+        // Elven Reflexes is also the rider's on cavalry with no mount object
+        const ridden = lower === "elven reflexes" ? isRiderContext : hasMount;
+        if (ridden) displayName += " (rider)";
         else if (hasDetachments) displayName += " (handler)";
       }
       results.push(displayName);

@@ -5,6 +5,7 @@ import {
   HAND_WEAPON,
   findMagicWeapon,
   isWeaponMagical,
+  MAGIC_TAGS,
   fightersOf,
   combatKitOf,
 } from "../parsers/profiles.js";
@@ -135,12 +136,7 @@ function buildRiderTags(unit, externalGrantedRules = null) {
  * @returns {import("../types").WeaponTags}
  */
 export function buildMountWeaponTags(w) {
-  if (isWeaponMagical(w))
-    return {
-      inline: '<span class="text-wh-phase-combat font-mono ml-1">\u2728</span>',
-      sub: '<div class="text-xs mt-0.5"><span class="text-violet-400">Magical Attacks</span></div>',
-    };
-  return { inline: "", sub: "" };
+  return isWeaponMagical(w) ? MAGIC_TAGS : { inline: "", sub: "" };
 }
 
 /**

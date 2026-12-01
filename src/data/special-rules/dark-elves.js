@@ -144,6 +144,7 @@ const RULES = [
     description:
       "Extra Attacks (+D3). Roll during the Choose & Fight Combat sub-phase.",
     phases: ["choose-fight"],
+    extraAttacks: "+D3",
   },
   {
     id: "sea dragon cloak",

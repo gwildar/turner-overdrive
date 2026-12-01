@@ -119,6 +119,8 @@ export interface SpecialRule {
   armourMod?: number;
   /** Rule ids this rule also grants (e.g. The Exile's Vow → Stubborn, Veteran). */
   grantsRules?: string[];
+  /** Extra attacks shown beside the profile's, e.g. "+D3" (Rune of Khaine) */
+  extraAttacks?: string;
 }
 
 // ─── Magic items (src/data/magic-items/, supplements) ───────────────────────

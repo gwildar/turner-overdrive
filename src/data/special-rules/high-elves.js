@@ -63,7 +63,8 @@ const RULES = [
     displayName: "Horn of Isha",
     description:
       "Single use. During the Command sub-phase, take a Leadership test. If passed, the character and their unit gain +1 To Hit and +1 To Wound until the next Start of Turn.",
-    phases: ["start-of-turn"],
+    phases: ["command"],
+    yourTurnOnly: true,
   },
   {
     id: "ithilmar armour",

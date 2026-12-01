@@ -72,8 +72,9 @@ describe("War Hydra draft rules", () => {
     expect(html).toContain("If One Head is Severed");
   });
 
-  it("hasStartOfTurnRules returns true for the draft army (Hydra rule)", () => {
-    expect(hasStartOfTurnRules(army, 1)).toBe(true);
+  it("the Hydra's regrowing heads, and Goad Beast, are used on Command, not Start of Turn", () => {
+    // nothing in this army acts at the Start of Turn
+    expect(hasStartOfTurnRules(army, 1)).toBe(false);
   });
 
   it("War Hydra stomp is D3+1 (renegade override, not legacy D3)", () => {

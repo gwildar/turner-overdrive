@@ -67,3 +67,15 @@ describe("Fear test before charging (discussion #19)", () => {
     expect(d.textContent).not.toMatch(/No Fear test/);
   });
 });
+
+describe("rules used in the Command sub-phase are on the Command step", () => {
+  it("Goad Beast and the Horn of Isha", async () => {
+    const { findRule } = await import("../data/special-rules.js");
+    for (const id of ["goad beast", "horn of isha"]) {
+      const ids = findRule(id).phases.map((p) =>
+        typeof p === "string" ? p : p.subPhaseId,
+      );
+      expect(ids, id).toEqual(["command"]);
+    }
+  });
+});

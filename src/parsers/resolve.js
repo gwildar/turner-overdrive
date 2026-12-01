@@ -353,7 +353,11 @@ export function findMount(name, ruleset = CORE_RULESET) {
   if (!name) return null;
   if (typeof name === "object") return name;
 
-  const lower = name.toLowerCase();
+  // a model count isn't part of the name: "Skink Crew (x5)"
+  const lower = name
+    .replace(/\s*\(x?\d+\)$/i, "")
+    .trim()
+    .toLowerCase();
   const normalised = lower.replace(/[{}]/g, "");
   const key = MOUNT_KEY_OVERRIDES[lower] ?? normalised.replace(/\s+/g, "-");
   // "Flamespyre Phoenix {mount}" → the Flamespyre Phoenix entry, whose
@@ -540,7 +544,7 @@ export function resolveWeapons(
  * @param {string} text - lower-case
  * @param {Record<string, any>} table
  */
-function longestKeyIn(text, table) {
+export function longestKeyIn(text, table) {
   let best = "";
   for (const key of Object.keys(table))
     if (key.length > best.length && text.includes(key)) best = key;

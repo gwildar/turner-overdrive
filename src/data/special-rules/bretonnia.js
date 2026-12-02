@@ -176,6 +176,7 @@ const RULES = [
   {
     id: "lance formation",
     displayName: "Lance Formation",
+    formation: "lance",
     description:
       "A unit in Lance formation with Unit Strength 5+ claims +1 combat result.",
     phases: ["combat-result"],

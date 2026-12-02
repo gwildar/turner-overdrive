@@ -1,3 +1,4 @@
+import { FORMATION_RULES } from "../utils/formations.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect } from "vitest";
 import { renderGameScreen } from "../screens/game.js";
@@ -50,7 +51,11 @@ it("every rule and item of your opponent's phase is a chip on the page", () => {
       const { keys, names } = pageChips();
       for (const [, chips] of opponentPhaseInfo(army, phase))
         for (const c of chips)
-          if (!keys.has(c.key) && !names.some((n) => n.includes(c.name)))
+          if (
+            !FORMATION_RULES.includes(c.name.replace(/ \(.*\)$/, "")) &&
+            !keys.has(c.key) &&
+            !names.some((n) => n.includes(c.name))
+          )
             missing.push(`${fx} ${phase.id}: ${c.name}`);
     });
     // no old panels on your opponent's turn
@@ -83,7 +88,11 @@ it("every rule and item of a chip step is a chip on the page", () => {
       const info = stepInfo(army, step, all[idx].phase.id);
       for (const [, chips] of info)
         for (const c of chips)
-          if (!keys.has(c.key) && ![...names].some((n) => n.includes(c.name)))
+          if (
+            !FORMATION_RULES.includes(c.name.replace(/ \(.*\)$/, "")) &&
+            !keys.has(c.key) &&
+            ![...names].some((n) => n.includes(c.name))
+          )
             missing.push(`${fx} ${step}: ${c.name}`);
     }
   }

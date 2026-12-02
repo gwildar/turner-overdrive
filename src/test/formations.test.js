@@ -1,0 +1,84 @@
+import { describe, it, expect, beforeEach } from "vitest";
+import {
+  formationsOf,
+  formationNow,
+  characterFormation,
+} from "../utils/formations.js";
+import { formationOf } from "../context/formation.js";
+import { staticCombatResult } from "../context/combat-data.js";
+import { saveFormationMode } from "../state.js";
+
+const rule = (name) => ({ id: name.toLowerCase(), displayName: name });
+const unit = (rules, over = {}) => ({
+  id: "u.1",
+  name: "Road Wardens",
+  category: "rare",
+  strength: 10,
+  unitStrength: 10,
+  stats: [{ troopType: ["LC"] }],
+  specialRules: rules.map(rule),
+  ...over,
+});
+
+beforeEach(() => localStorage.clear());
+
+describe("a unit's formation (rulebook, Formation Types)", () => {
+  it("may be any its rules allow, starting in the first (Lance, Close, Open, Skirmish)", () => {
+    const wardens = unit(["Skirmishers", "Open Order"]);
+    expect(formationsOf(wardens)).toEqual(["open-order", "skirmish"]);
+    expect(formationNow(wardens)).toBe("open-order");
+    expect(formationNow(unit(["Close Order", "Lance Formation"]))).toBe(
+      "lance",
+    );
+  });
+
+  it("Skirmishers claim no Rank Bonus; Open Order does", () => {
+    const wardens = unit(["Skirmishers", "Open Order"]);
+    expect(formationOf(wardens)?.formation).toBe("open-order");
+    saveFormationMode("u.1", "skirmish");
+    expect(formationOf(wardens)).toBeNull();
+  });
+
+  it("Close Order's +1 combat result only in Close Order", () => {
+    const both = unit(["Close Order", "Open Order"]);
+    expect(staticCombatResult(both).bonuses).toContain("Close Order +1");
+    saveFormationMode("u.1", "open-order");
+    expect(staticCombatResult(both).bonuses).not.toContain("Close Order +1");
+  });
+
+  it("a choice it can't make is ignored", () => {
+    saveFormationMode("u.1", "skirmish");
+    expect(formationNow(unit(["Close Order"]))).toBe("close-order");
+  });
+});
+
+describe("a character's formation (p.205)", () => {
+  const hero = (mount = null) => ({
+    id: "c.1",
+    name: "Captain",
+    category: "characters",
+    stats: [{ troopType: ["RI", "Ch"] }],
+    specialRules: [],
+    mount,
+  });
+  it("alone, on foot or a horse: a Skirmisher", () => {
+    expect(characterFormation(hero())).toBe("skirmish");
+    expect(
+      characterFormation(
+        hero({ name: "Warhorse", troopType: "HC", rules: ["Close Order"] }),
+      ),
+    ).toBe("skirmish");
+  });
+  it("on a ridden monster or chariot: its mount's", () => {
+    expect(
+      characterFormation(
+        hero({
+          name: "Griffon",
+          troopType: "MCr",
+          kind: "monster",
+          rules: ["Close Order", "Fly (10)"],
+        }),
+      ),
+    ).toBe("close-order");
+  });
+});

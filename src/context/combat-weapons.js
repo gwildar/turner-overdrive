@@ -31,6 +31,11 @@ import { roleTags, roleIcons } from "../utils/roles.js";
 import { activeEffects, effectLines } from "./effects.js";
 import { wizardryLine } from "../utils/wizardry.js";
 import { defenceBadges } from "../utils/defence.js";
+import {
+  FORMATION_NAMES,
+  FORMATION_RULE,
+  FORMATION_RULES,
+} from "../utils/formations.js";
 
 /**
  * @param {string} ap
@@ -454,7 +459,15 @@ function statRow(p, w, card = null, { line = true } = {}) {
  */
 function renderRanksRow(card) {
   const f = card.formation;
-  if (!f) return "";
+  const control = formationControl(card);
+  if (!f) {
+    // no ranks to count (Skirmishers, a character on its own): just what it's in
+    if (!control) return "";
+    return `
+    <div class="flex items-center gap-2 flex-wrap mt-1 text-xs text-wh-muted">
+      ${control}${card.formationNow === "skirmish" ? `<span class="font-mono">no Rank Bonus</span>` : ""}
+    </div>`;
+  }
   const rankText = f.disrupted
     ? `Disrupted: no Rank Bonus`
     : f.mode === "lance"
@@ -483,9 +496,32 @@ function renderRanksRow(card) {
       : "";
   return `
     <div class="flex items-center gap-2 flex-wrap mt-1 text-xs text-wh-muted">
-      <span class="font-mono">${rankText}</span>
+      ${control}<span class="font-mono">${rankText}</span>
       <span class="ml-auto flex gap-1">${toggles}</span>
     </div>${warning}`;
+}
+
+/**
+ * The formation a card's unit is in: a switch of those it may adopt (Open
+ * Order | Skirmish), or a label when it has one (a character's)
+ * @param {import("../types").CombatCard} card
+ */
+function formationControl(card) {
+  const now = card.formationNow;
+  if (!now) return "";
+  const options = card.formationOptions ?? [];
+  // one formation: a label that opens its rule (Close Order)
+  if (options.length < 2) {
+    const rule = FORMATION_RULE[now];
+    return `<span class="inline-flex items-center h-6 px-2 rounded border border-wh-border text-[11px] text-wh-accent">${ruleLinkFor(rule, FORMATION_NAMES[now], card.unitId ?? "", card.unitName ?? "")}</span>`;
+  }
+  return `<span class="inline-flex rounded border border-wh-border overflow-hidden" role="group" aria-label="Formation">${options
+    .map(
+      (o) =>
+        `<button type="button" data-formation-mode="${o}" data-unit="${card.unitId}" aria-pressed="${o === now}"
+          class="h-6 px-2 text-[11px] border-r border-wh-border last:border-r-0 ${o === now ? "bg-wh-accent/15 text-wh-accent" : "text-wh-muted hover:text-wh-text"}">${FORMATION_NAMES[o]}</button>`,
+    )
+    .join("")}</span>`;
 }
 
 /**
@@ -744,6 +780,8 @@ function renderJoinedCharacter(ch, apMod, hostId) {
         cardChips(hostId, ch.name, ch.combatRules, ch.itemNames || [], [
           ...(ch.singleUseItems || []).map((i) => i.name),
           ...hitLines(ch.impactHits, null, ch.troopHits),
+          // a joined character is in its unit's formation
+          ...FORMATION_RULES,
         ]) ?? rulesText(ch.combatRules)
       }
       ${renderSpells(ch.spells, ch.castingExtras, ch.id)}
@@ -780,6 +818,8 @@ function renderCombatCard(r) {
         [
           ...(r.singleUseItems || []).map((i) => i.name),
           ...hitLines(r.impactHits, r.stomp, r.troopHits),
+          // shown by the formation switch
+          ...(r.formationNow ? FORMATION_RULES : []),
         ],
         plainLabel({
           name: r.unitName,

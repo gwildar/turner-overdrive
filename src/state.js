@@ -58,7 +58,7 @@ const DEFAULT_SCENARIO = {
  * from their original file on every load, so parser and data changes
  * don't need it.
  */
-export const STORAGE_VERSION = "10";
+export const STORAGE_VERSION = "11";
 
 /**
  * @returns {string | null}
@@ -509,14 +509,14 @@ export function saveFormationWidth(unitId, width) {
   save(KEYS.formations, { ...getFormations(), [unitId]: width });
 }
 
-/** @returns {Record<string, "lance" | "ranks">} by unit id */
+/** @returns {Record<string, string>} the formation chosen, by unit id ("close-order", "skirmish"…) */
 export function getFormationModes() {
   return load(KEYS.formationModes, {});
 }
 
 /**
  * @param {string} unitId
- * @param {"lance" | "ranks"} mode
+ * @param {string} mode - a formation ("lance", "close-order"…)
  */
 export function saveFormationMode(unitId, mode) {
   save(KEYS.formationModes, { ...getFormationModes(), [unitId]: mode });

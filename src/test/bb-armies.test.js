@@ -1,3 +1,4 @@
+import { FORMATION_RULES } from "../utils/formations.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -118,7 +119,11 @@ describe("Battle Builder lists from many armies", () => {
         );
         for (const [, chips] of stepInfo(army, subPhase.id, phase.id))
           for (const c of chips)
-            if (!keys.has(c.key) && !names.some((n) => n.includes(c.name)))
+            if (
+              !FORMATION_RULES.includes(c.name.replace(/ \(.*\)$/, "")) &&
+              !keys.has(c.key) &&
+              !names.some((n) => n.includes(c.name))
+            )
               missing.push(`${subPhase.id}: ${c.name}`);
       }
       saveIsOpponentTurn(true);
@@ -135,7 +140,11 @@ describe("Battle Builder lists from many armies", () => {
         );
         for (const [, chips] of opponentPhaseInfo(army, phase))
           for (const c of chips)
-            if (!keys.has(c.key) && !names.some((n) => n.includes(c.name)))
+            if (
+              !FORMATION_RULES.includes(c.name.replace(/ \(.*\)$/, "")) &&
+              !keys.has(c.key) &&
+              !names.some((n) => n.includes(c.name))
+            )
               missing.push(`opponent ${phase.id}: ${c.name}`);
       });
       expect(missing).toEqual([]);

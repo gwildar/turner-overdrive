@@ -509,6 +509,7 @@ const RULES = [
   {
     id: "close order",
     displayName: "Close Order",
+    formation: "close-order",
     passive: true,
     phases: [
       {
@@ -523,6 +524,7 @@ const RULES = [
   {
     id: "open order",
     displayName: "Open Order",
+    formation: "open-order",
     passive: true,
     phases: [],
     description: "Unit may adopt Open Order formation.",
@@ -530,6 +532,7 @@ const RULES = [
   {
     id: "skirmishers",
     displayName: "Skirmishers",
+    formation: "skirmish",
     passive: true,
     phases: [],
     description:

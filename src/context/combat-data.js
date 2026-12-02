@@ -29,6 +29,11 @@ import {
 import { getBlessingLost } from "../state.js";
 import { armyLosses } from "./casualties.js";
 import { findRule } from "../data/special-rules.js";
+import {
+  formationNow,
+  formationsOf,
+  characterFormation,
+} from "../utils/formations.js";
 
 /** @param {import("../types").Unit} unit */
 function hasRiderMagicalAttacks(unit) {
@@ -336,7 +341,11 @@ export function staticCombatResult(
 ) {
   const bonuses = [];
   let total = 0;
-  if (hasRule(unit, "close order") && unitStrength >= 10) {
+  // in Close Order (a Lance too), not Open Order or Skirmishing
+  const closeOrder =
+    hasRule(unit, "close order") &&
+    !["open-order", "skirmish"].includes(formationNow(unit) ?? "");
+  if (closeOrder && unitStrength >= 10) {
     bonuses.push("Close Order +1");
     total += 1;
   }
@@ -473,6 +482,12 @@ function cardBasics(unit, joined, army) {
     grantedRules, // rules items give the whole unit (Poisoned Attacks)
     card: {
       unitId: unit.id,
+      // its formation, and the others it may adopt (a character on its own:
+      // a Skirmisher, or its mount's)
+      formationNow: isCharacter(unit)
+        ? characterFormation(unit)
+        : formationNow(unit),
+      formationOptions: formationsOf(unit),
       casualties,
       unitName: unit.name,
       customName: unit.customName,

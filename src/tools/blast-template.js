@@ -93,6 +93,12 @@ export function templateCoverage({ files, ranks, base, diameter, offset }) {
  * @param {{ x: number, y: number }} offset - mm
  */
 export function describeOffset({ x, y }) {
+  /**
+   * One axis in words: "1½" left"; null if under half an inch
+   * @param {number} mm
+   * @param {string} neg - the word for a negative offset
+   * @param {string} pos - the word for a positive offset
+   */
   const part = (mm, neg, pos) => {
     const halfInches = Math.round(Math.abs(mm) / (MM_PER_INCH / 2));
     if (halfInches === 0) return null;
@@ -109,7 +115,7 @@ export function describeOffset({ x, y }) {
 /**
  * The blast size a weapon names ('Bombardment (3" blast)', "…a 5" blast
  * template…"), or null.
- * @param {object} weapon
+ * @param {unknown} weapon
  * @returns {3 | 5 | null}
  */
 export function weaponBlastSize(weapon) {
@@ -119,7 +125,10 @@ export function weaponBlastSize(weapon) {
   return null;
 }
 
-/** Whether a weapon uses a blast template at all */
+/**
+ * Whether a weapon uses a blast template at all
+ * @param {unknown} weapon
+ */
 export function usesBlastTemplate(weapon) {
   return /bombardment|blast template|" blast/i.test(
     JSON.stringify(weapon ?? {}),

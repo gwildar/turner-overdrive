@@ -54,6 +54,10 @@ export default defineConfig({
   ],
   build: {
     chunkSizeWarningLimit: 600,
+    // DevTools and error stacks show the original files (the repo is
+    // public anyway). Not precached: the service worker only stores *.js
+    // etc., and the browser fetches a map only when DevTools is open.
+    sourcemap: true,
   },
   test: {
     environment: "jsdom",

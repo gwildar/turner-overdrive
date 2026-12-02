@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 import { parseArmyList } from "../army.js";
@@ -19,7 +20,8 @@ describe("rules an item says its holder gains", () => {
   });
 
   it("Antlers of the Great Hunt: Move Through Cover at Remaining Moves", () => {
-    const list = structuredClone(exiles);
+    // an item added by hand: the list as untyped JSON
+    const list = /** @type {any} */ (structuredClone(exiles));
     list.characters[0].items[0].selected.push({
       name_en: "Antlers of the Great Hunt",
       type: "enchanted-item",
@@ -29,7 +31,6 @@ describe("rules an item says its holder gains", () => {
     startGame(army);
     const html = renderSpecialRulesContext(army, {
       id: "remaining-moves",
-      label: "Remaining Moves",
     });
     expect(html).toContain("Move Through Cover");
     expect(html).toContain("Baron");
@@ -38,6 +39,6 @@ describe("rules an item says its holder gains", () => {
 
 describe("Feigned Flight", () => {
   it("is a charge reaction: not on your Declare Charges step", () => {
-    expect(findRule("feigned flight").opponentOnly).toBe(true);
+    expect(defined(findRule("feigned flight")).opponentOnly).toBe(true);
   });
 });

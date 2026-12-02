@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
 import { lookOutSir } from "../utils/look-out-sir.js";
@@ -85,21 +86,21 @@ describe("Look Out, Sir! on the Your Units panel", () => {
     army = loadArmy("ogre-kingdoms");
     tyrant = army.units.find((u) => u.name === "Tyrant");
     ironguts = army.units.find((u) => u.name === "Irongut");
-    saveCharacterAssignments({ [tyrant.id]: ironguts.id });
+    saveCharacterAssignments({ [defined(tyrant).id]: defined(ironguts).id });
   });
 
   const tyrantRow = () =>
-    buildDefensiveStatsEntries(army)
-      .find((r) => r.id === ironguts.id)
-      .chars.find((c) => c.id === tyrant.id);
+    defined(
+      buildDefensiveStatsEntries(army).find((r) => r.id === ironguts.id),
+    ).chars?.find((c) => c.id === tyrant.id);
 
   it("counts the unit's models left (champion included)", () => {
     expect(ironguts.strength).toBe(10);
-    expect(tyrantRow().lookOutSir.can).toBe(true);
+    expect(defined(defined(tyrantRow()).lookOutSir).can).toBe(true);
     saveCasualties(ironguts.id, 5);
-    expect(tyrantRow().lookOutSir.can).toBe(true);
+    expect(defined(defined(tyrantRow()).lookOutSir).can).toBe(true);
     saveCasualties(ironguts.id, 6);
-    expect(tyrantRow().lookOutSir).toMatchObject({
+    expect(defined(tyrantRow()).lookOutSir).toMatchObject({
       can: false,
       reason: "4 rank and file left, needs 5",
     });

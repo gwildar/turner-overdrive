@@ -1,3 +1,4 @@
+import { find } from "../../dom.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import * as Nav from "../../navigate.js";
 import { renderGameScreen } from "../../screens/game.js";
@@ -25,7 +26,7 @@ describe("turn boundaries", () => {
   afterEach(() => navigate.mockRestore());
 
   const lastYour = getAllSubPhases().length - 1;
-  const click = (id) => getApp().querySelector(`#${id}`).click();
+  const click = (id) => find(getApp(), `#${id}`).click();
   const yourTurnAt = (idx) => {
     saveIsOpponentTurn(false);
     savePhaseIndex(idx);
@@ -37,48 +38,53 @@ describe("turn boundaries", () => {
     renderOpponentTurnScreen(army);
   };
 
-  it.each([
-    ["you", "/opponent/2/strategy"],
-    ["opponent", "/opponent/3/strategy"],
-  ])("end of your turn, %s first", (first, path) => {
+  it.each(
+    /** @type {[import("../../types").FirstTurn, string][]} */ ([
+      ["you", "/opponent/2/strategy"],
+      ["opponent", "/opponent/3/strategy"],
+    ]),
+  )("end of your turn, %s first", (first, path) => {
     saveFirstTurn(first);
     yourTurnAt(lastYour);
     click("next-btn");
     expect(navigate).toHaveBeenCalledWith(path);
   });
 
-  it.each([
-    ["you", 3],
-    ["opponent", 2],
-  ])("end of their turn, %s first: round %i", (first, round) => {
+  it.each(
+    /** @type {[import("../../types").FirstTurn, number][]} */ ([
+      ["you", 3],
+      ["opponent", 2],
+    ]),
+  )("end of their turn, %s first: round %i", (first, round) => {
     saveFirstTurn(first);
     theirTurnAt(PHASES.length - 1);
     click("next-btn");
     expect(navigate.mock.calls[0][0]).toMatch(new RegExp(`^/game/${round}/`));
   });
 
-  it.each([
-    ["you", "/opponent/1/scoring"],
-    ["opponent", "/opponent/2/scoring"],
-  ])("back from the start of your turn, %s first", (first, path) => {
+  it.each(
+    /** @type {[import("../../types").FirstTurn, string][]} */ ([
+      ["you", "/opponent/1/scoring"],
+      ["opponent", "/opponent/2/scoring"],
+    ]),
+  )("back from the start of your turn, %s first", (first, path) => {
     saveFirstTurn(first);
     yourTurnAt(0);
     click("prev-btn");
     expect(navigate).toHaveBeenCalledWith(path);
   });
 
-  it.each([
-    ["you", 2],
-    ["opponent", 1],
-  ])(
-    "back from the start of their turn, %s first: round %i",
-    (first, round) => {
-      saveFirstTurn(first);
-      theirTurnAt(0);
-      click("prev-btn");
-      expect(navigate.mock.calls[0][0]).toMatch(new RegExp(`^/game/${round}/`));
-    },
-  );
+  it.each(
+    /** @type {[import("../../types").FirstTurn, number][]} */ ([
+      ["you", 2],
+      ["opponent", 1],
+    ]),
+  )("back from the start of their turn, %s first: round %i", (first, round) => {
+    saveFirstTurn(first);
+    theirTurnAt(0);
+    click("prev-btn");
+    expect(navigate.mock.calls[0][0]).toMatch(new RegExp(`^/game/${round}/`));
+  });
 
   it("within a turn the round stays", () => {
     saveFirstTurn("you");

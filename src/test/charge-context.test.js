@@ -1,3 +1,4 @@
+import { defined, findAll } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { renderChargeContext } from "../context/charge.js";
 import { resolveSpecialRules } from "../parsers/resolve.js";
@@ -5,8 +6,8 @@ import { resolveSpecialRules } from "../parsers/resolve.js";
 function chargeRow(army, namePattern) {
   const div = document.createElement("div");
   div.innerHTML = renderChargeContext(army);
-  const row = [...div.querySelectorAll(".bg-wh-card")].find((r) =>
-    namePattern.test(r.textContent),
+  const row = defined(
+    findAll(div, ".bg-wh-card").find((r) => namePattern.test(r.textContent)),
   );
   return row?.textContent.replace(/\s+/g, " ").trim();
 }
@@ -29,7 +30,7 @@ describe("charge context — Swiftstride from both rider rules and mount", () =>
   };
 
   it("applies Swiftstride once (M9 + 6 + 3 = 18)", () => {
-    const row = chargeRow(army, /Test Rider/);
+    const row = defined(chargeRow(army, /Test Rider/));
     expect(row.match(/Swift/g)).toHaveLength(1);
     expect(row).toContain('18"');
   });

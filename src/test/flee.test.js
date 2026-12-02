@@ -1,18 +1,20 @@
+import { testArmy, testUnit } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { fleeRoll, renderFleeContext } from "../context/flee.js";
 import { saveCharacterAssignments } from "../state.js";
 import { loadArmy } from "./helpers.js";
 
 const rule = (id) => ({ id, displayName: id });
-const unit = (rules, over = {}) => ({
-  id: "u.1",
-  name: "Test",
-  category: "core",
-  strength: 10,
-  specialRules: rules.map(rule),
-  magicItems: [],
-  ...over,
-});
+const unit = (rules, over = {}) =>
+  testUnit({
+    id: "u.1",
+    name: "Test",
+    category: "core",
+    strength: 10,
+    specialRules: rules.map(rule),
+    magicItems: [],
+    ...over,
+  });
 
 describe("fleeRoll: how a Flee roll differs from 2D6", () => {
   it("plain 2D6: not listed", () => {
@@ -54,6 +56,6 @@ describe("Flee Rolls panel", () => {
   });
 
   it("nothing when every unit flees 2D6", () => {
-    expect(renderFleeContext({ units: [unit([])] })).toBe("");
+    expect(renderFleeContext(testArmy({ units: [unit([])] }))).toBe("");
   });
 });

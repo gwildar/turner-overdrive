@@ -1,9 +1,10 @@
+import { testArmy, partial } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { renderShootingContext } from "../context/shooting.js";
 import { RANGED_WEAPONS } from "../data/weapons.js";
 
 function armyWith(weaponKey, S = "3") {
-  return {
+  return testArmy({
     units: [
       {
         id: "u1",
@@ -16,7 +17,7 @@ function armyWith(weaponKey, S = "3") {
         magicItems: [],
       },
     ],
-  };
+  });
 }
 
 describe("shooting context strength", () => {
@@ -27,14 +28,21 @@ describe("shooting context strength", () => {
   });
 
   it("uses the model's Strength for an 'S' weapon", () => {
-    const weapon = { name: "Test Sling", range: '18"', s: "S", ap: "—" };
+    /** @type {import("../types").ResolvedShootingWeapon} */
+    const weapon = partial({
+      name: "Test Sling",
+      range: '18"',
+      s: "S",
+      ap: "—",
+    });
     const army = armyWith("throwing axe", "4");
     army.units[0].shootingWeapons = [weapon];
     expect(renderShootingContext(army)).toContain("S4");
   });
 
   it("shows a fixed Strength as-is", () => {
-    const fixed = { name: "Test Bow", range: '24"', s: "3", ap: "—" };
+    /** @type {import("../types").ResolvedShootingWeapon} */
+    const fixed = partial({ name: "Test Bow", range: '24"', s: "3", ap: "—" });
     const army = armyWith("throwing axe", "5");
     army.units[0].shootingWeapons = [fixed];
     const html = renderShootingContext(army);

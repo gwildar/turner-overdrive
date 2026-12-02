@@ -1,3 +1,5 @@
+import { testArmy, defined } from "../typed.js";
+import { find } from "../../dom.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderDeploymentScreen } from "../../screens/deployment.js";
 import { getApp, loadArmy } from "../helpers.js";
@@ -17,12 +19,12 @@ describe("Deployment screen", () => {
 
   it("renders Deployment heading", () => {
     renderDeploymentScreen(army);
-    expect(getApp().querySelector("h2").textContent).toContain("Deployment");
+    expect(find(getApp(), "h2").textContent).toContain("Deployment");
   });
 
   it("shows setup phase header with Deploy active and army name", () => {
     renderDeploymentScreen(army);
-    const header = getApp().querySelector("header");
+    const header = find(getApp(), "header");
     expect(header.textContent).toContain(army.name);
     expect(header.textContent).toContain("Deploy");
     expect(header.textContent).toContain("Formations");
@@ -50,7 +52,7 @@ describe("Deployment screen", () => {
   });
 
   it("shows unit card with Scouts rule when unit has Scouts", () => {
-    const armyWithScouts = {
+    const armyWithScouts = testArmy({
       name: "Test Army",
       units: [
         {
@@ -61,7 +63,7 @@ describe("Deployment screen", () => {
           magicItems: [],
         },
       ],
-    };
+    });
     renderDeploymentScreen(armyWithScouts);
     expect(getApp().textContent).toContain("Deployment Rules");
     expect(getApp().textContent).toContain("Shadow Warriors");
@@ -69,7 +71,7 @@ describe("Deployment screen", () => {
   });
 
   it("shows unit card with Vanguard rule when unit has Vanguard", () => {
-    const armyWithVanguard = {
+    const armyWithVanguard = testArmy({
       name: "Test Army",
       units: [
         {
@@ -80,7 +82,7 @@ describe("Deployment screen", () => {
           magicItems: [],
         },
       ],
-    };
+    });
     renderDeploymentScreen(armyWithVanguard);
     expect(getApp().textContent).toContain("Deployment Rules");
     expect(getApp().textContent).toContain("Outriders");
@@ -88,7 +90,7 @@ describe("Deployment screen", () => {
   });
 
   it("shows unit card with Ambushers rule when unit has Ambush alias", () => {
-    const armyWithAmbush = {
+    const armyWithAmbush = testArmy({
       name: "Test Army",
       units: [
         {
@@ -99,7 +101,7 @@ describe("Deployment screen", () => {
           magicItems: [],
         },
       ],
-    };
+    });
     renderDeploymentScreen(armyWithAmbush);
     expect(getApp().textContent).toContain("Deployment Rules");
     expect(getApp().textContent).toContain("Night Goblins");
@@ -107,7 +109,7 @@ describe("Deployment screen", () => {
   });
 
   it("does not show units without deployment rules", () => {
-    const mixedArmy = {
+    const mixedArmy = testArmy({
       name: "Test Army",
       units: [
         {
@@ -125,14 +127,14 @@ describe("Deployment screen", () => {
           magicItems: [],
         },
       ],
-    };
+    });
     renderDeploymentScreen(mixedArmy);
     expect(getApp().textContent).toContain("Shadow Warriors");
     expect(getApp().textContent).not.toContain("Spearmen");
   });
 
   it("shows unit card with Ambushers rule when unit has Ambushers", () => {
-    const armyWithAmbushers = {
+    const armyWithAmbushers = testArmy({
       name: "Test Army",
       units: [
         {
@@ -143,7 +145,7 @@ describe("Deployment screen", () => {
           magicItems: [],
         },
       ],
-    };
+    });
     renderDeploymentScreen(armyWithAmbushers);
     expect(getApp().textContent).toContain("Deployment Rules");
     expect(getApp().textContent).toContain("Forest Goblins");
@@ -151,7 +153,7 @@ describe("Deployment screen", () => {
   });
 
   it("shows unit card when rule has parenthetical suffix like 'Scouts (Cavalry)'", () => {
-    const armyWithParenRule = {
+    const armyWithParenRule = testArmy({
       name: "Test Army",
       units: [
         {
@@ -162,7 +164,7 @@ describe("Deployment screen", () => {
           magicItems: [],
         },
       ],
-    };
+    });
     renderDeploymentScreen(armyWithParenRule);
     expect(getApp().textContent).toContain("Deployment Rules");
     expect(getApp().textContent).toContain("Light Cavalry");
@@ -172,7 +174,7 @@ describe("Deployment screen", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     localStorage.setItem("tow-start-time", String(Date.now() - 60000));
     renderDeploymentScreen(army);
-    getApp().querySelector("#next-btn").click();
+    find(getApp(), "#next-btn").click();
     expect(getDeploymentTime()).not.toBeNull();
     expect(getDeploymentTime()).toBeGreaterThan(0);
   });
@@ -192,7 +194,7 @@ describe("Deployment Screen — navigation", () => {
   it("prev-btn navigates back to scenario setup", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderDeploymentScreen(army);
-    getApp().querySelector("#prev-btn").click();
+    find(getApp(), "#prev-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/scenario-setup");
   });
 
@@ -200,26 +202,27 @@ describe("Deployment Screen — navigation", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     localStorage.setItem("tow-start-time", String(Date.now() - 1000));
     renderDeploymentScreen(army);
-    getApp().querySelector("#next-btn").click();
+    find(getApp(), "#next-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/first-turn");
   });
 });
 
 describe("Deployment screen — rule descriptions", () => {
-  const armyWithRule = (displayName) => ({
-    name: "Test Army",
-    units: [
-      {
-        id: "u1",
-        name: "Test Unit",
-        category: "core",
-        specialRules: resolveSpecialRules(displayName),
-        magicItems: [],
-      },
-    ],
-  });
+  const armyWithRule = (displayName) =>
+    testArmy({
+      name: "Test Army",
+      units: [
+        {
+          id: "u1",
+          name: "Test Unit",
+          category: "core",
+          specialRules: resolveSpecialRules(displayName),
+          magicItems: [],
+        },
+      ],
+    });
   const descriptionOf = (id) =>
-    SPECIAL_RULES.find((r) => r.id === id).description;
+    defined(SPECIAL_RULES.find((r) => r.id === id)).description;
 
   it.each([
     ["Scouts", "scouts"],

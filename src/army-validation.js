@@ -29,7 +29,7 @@ function checkShieldInMultipleArrays(rawJson) {
   /** @type {ImportWarning[]} */
   const warnings = [];
   for (const unit of getRawUnits(rawJson)) {
-    /** @param {OwbOption[] | undefined} arr */
+    /** @param {OwbOption[] | null | undefined} arr */
     const hasShieldInArray = (arr) =>
       (arr || []).some(
         (e) => e.active === true && e.name_en?.toLowerCase().includes("shield"),

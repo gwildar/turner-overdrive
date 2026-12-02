@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
@@ -203,8 +204,8 @@ describe("army rules from tow.whfb.app's army pages", () => {
       "Ithilmar Armour/Ithilmar Barding",
     ])
       expect(findRule(name), name).toBeTruthy();
-    expect(findRule("future sight").ward).toBe("4+");
-    expect(findRule("spawn of nurgle").grantsRules).toEqual([
+    expect(defined(findRule("future sight")).ward).toBe("4+");
+    expect(defined(findRule("spawn of nurgle")).grantsRules).toEqual([
       "poisoned attacks",
     ]);
   });
@@ -306,15 +307,19 @@ describe("a City-state of Nuln list from Old World Builder", () => {
   it("carries Nuln State Troops on the Veteran State Troops", () => {
     const army = nuln();
     expect(army.composition).toBe("city-state-of-nuln");
-    const veterans = army.units.find((u) => /veteran state/i.test(u.name));
+    const veterans = defined(
+      army.units.find((u) => /veteran state/i.test(u.name)),
+    );
     expect(hasRule(veterans, "nuln state troops")).toBe(true);
   });
 
   it("finds the profile of Empire Knights of a Knightly Order (empire-knights-morr)", () => {
-    const knights = nuln().units.find((u) => /morr/i.test(u.name));
+    const knights = defined(nuln().units.find((u) => /morr/i.test(u.name)));
     expect(knights.name).toBe("Empire Knight of Morr");
     expect(knights.stats[0]).toMatchObject({ T: "3", WS: "4", I: "3" });
-    expect(knights.fighters.find((f) => f.role === "rider").ws).toBe("4");
+    expect(
+      defined(defined(knights.fighters).find((f) => f.role === "rider")).ws,
+    ).toBe("4");
   });
 
   it("shows Entrenched Position on deployment and renders every step", () => {

@@ -1,10 +1,11 @@
+import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { PHASES } from "../phases.js";
 import { opponentPhaseInfo } from "../context/chips.js";
 import { renderOpponentMagicPanel } from "../context/magic.js";
 import { loadArmy } from "./helpers.js";
 
-const phase = (id) => PHASES.find((p) => p.id === id);
+const phase = (id) => defined(PHASES.find((p) => p.id === id));
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 /** The Magic panel on your opponent's turn, as the screen draws it */
 const magicPanel = (army, id) =>

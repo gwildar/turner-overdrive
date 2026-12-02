@@ -1,9 +1,12 @@
+import { partial } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { computePoisonedAttacks } from "../parsers/resolve.js";
 
 const poisoned = (qualifier) =>
   computePoisonedAttacks([
-    { displayName: `Poisoned Attacks${qualifier ? ` (${qualifier})` : ""}` },
+    partial({
+      displayName: `Poisoned Attacks${qualifier ? ` (${qualifier})` : ""}`,
+    }),
   ]);
 
 describe("computePoisonedAttacks", () => {
@@ -26,6 +29,8 @@ describe("computePoisonedAttacks", () => {
   );
 
   it("is false without the rule", () => {
-    expect(computePoisonedAttacks([{ displayName: "Hatred" }])).toBe(false);
+    expect(computePoisonedAttacks([partial({ displayName: "Hatred" })])).toBe(
+      false,
+    );
   });
 });

@@ -1,3 +1,5 @@
+import { defined, testUnit, findAll, partial } from "./typed.js";
+import { byId, find } from "../dom.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import {
@@ -27,7 +29,8 @@ const at = (round, opponent) => {
 beforeEach(() => localStorage.clear());
 
 describe("how long an effect lasts", () => {
-  const e = (until) => ({ until, round: 2 });
+  /** @param {import("../state.js").ActiveEffect["until"]} until */
+  const e = (until) => partial({ until, round: 2 });
   it("until the end of the turn: your turn only", () => {
     saveFirstTurn("you");
     at(2, false);
@@ -67,7 +70,7 @@ it("a spell's duration comes from its text", () => {
 
 it("a self-only enchantment is cast with one tap; others pick a unit", () => {
   const army = loadArmy("bretonnian-exiles");
-  const wizard = army.units.find((u) => u.isCaster);
+  const wizard = defined(army.units.find((u) => u.isCaster));
   expect(
     spellCastControl(
       army,
@@ -102,8 +105,10 @@ it("Eternal Taskmaster: recorded on Command, shown on its combat card, ended wit
   saveFirstTurn("you");
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
   renderGameScreen(army);
-  const toggle = [...getApp().querySelectorAll("[data-effect-toggle]")].find(
-    (b) => b.dataset.effectToggle.includes("Eternal Taskmaster"),
+  const toggle = defined(
+    findAll(getApp(), "[data-effect-toggle]").find((b) =>
+      defined(b.dataset.effectToggle).includes("Eternal Taskmaster"),
+    ),
   );
   expect(toggle).toBeTruthy();
   toggle.click();
@@ -113,7 +118,7 @@ it("Eternal Taskmaster: recorded on Command, shown on its combat card, ended wit
   renderGameScreen(army);
   expect(getApp().textContent).toContain("Eternal Taskmaster:");
   expect(getApp().textContent).toContain("Hatred");
-  getApp().querySelector("[data-effect-end]").click();
+  find(getApp(), "[data-effect-end]").click();
   expect(activeEffects()).toEqual([]);
 });
 
@@ -145,8 +150,10 @@ it("Stupidity failed on Start of Turn shows on the unit's Movement row", () => {
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "start-of-turn"));
   renderGameScreen(army);
   expect(getApp().textContent).toContain("Start of Turn Rolls");
-  const toggle = [...getApp().querySelectorAll("[data-effect-toggle]")].find(
-    (b) => b.dataset.effectToggle.includes("Stupidity"),
+  const toggle = defined(
+    findAll(getApp(), "[data-effect-toggle]").find((b) =>
+      defined(b.dataset.effectToggle).includes("Stupidity"),
+    ),
   );
   expect(toggle.textContent).toContain("Failed?");
   toggle.click();
@@ -159,7 +166,7 @@ it("Stupidity failed on Start of Turn shows on the unit's Movement row", () => {
 describe("the gaps", () => {
   it("an item used on the Command step that lasts is a Command ability", async () => {
     const { itemBuffs } = await import("../data/buffs.js");
-    const unit = {
+    const unit = testUnit({
       magicItems: [
         {
           name: "Test Charm",
@@ -167,7 +174,7 @@ describe("the gaps", () => {
             "Single use. During the Command sub-phase, make a Leadership test. If passed, until your next Start of Turn sub-phase, this character and their unit gains +D3 WS (max 10).",
         },
       ],
-    };
+    });
     const [[name, buff]] = itemBuffs(unit);
     expect(name).toBe("Test Charm");
     expect(buff.test).toBe("used");
@@ -179,18 +186,20 @@ describe("the gaps", () => {
     const army = loadArmy("dark-elves");
     army.units[0].specialRules = [
       ...(army.units[0].specialRules ?? []),
-      {
+      partial({
         id: "blessings of khaine-renegade",
         displayName: "Blessings of Khaine",
-      },
+      }),
     ];
     addCombatProfile(army.units[0]); // re-worked out, as when the army is read
     startGame(army);
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
     renderGameScreen(army);
-    const sel = [
-      ...getApp().querySelectorAll("select[data-effect-choice]"),
-    ].find((el) => el.textContent.includes("Bloodshield of Khaine"));
+    const sel = defined(
+      findAll(getApp(), "select[data-effect-choice]").find((el) =>
+        el.textContent.includes("Bloodshield of Khaine"),
+      ),
+    );
     expect(sel).toBeTruthy();
   });
 
@@ -199,21 +208,19 @@ describe("the gaps", () => {
     installInfoModal();
     saveCharacterAssignments({});
     const army = loadArmy("bretonnia");
-    const bsb = army.units.find((u) => u.isBSB);
+    const bsb = defined(army.units.find((u) => u.isBSB));
     bsb.specialRules = [
       ...(bsb.specialRules ?? []),
-      { id: "wight banner", displayName: "Wight Banner" },
+      partial({ id: "wight banner", displayName: "Wight Banner" }),
     ];
     addCombatProfile(bsb); // re-worked out, as when the army is read
     startGame(army);
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
     renderGameScreen(army);
-    const flag = getApp().querySelector('[data-info="aid:hold-your-ground"]');
+    const flag = find(getApp(), '[data-info="aid:hold-your-ground"]');
     flag.click();
-    expect(document.getElementById("info-sheet").textContent).toContain(
-      "Wight Banner",
-    );
-    document.getElementById("info-sheet").remove();
+    expect(byId("info-sheet").textContent).toContain("Wight Banner");
+    byId("info-sheet").remove();
   });
 
   it("Troll units show 🧌 with the Troll Hag's Ld when it's better", () => {
@@ -222,7 +229,7 @@ describe("the gaps", () => {
     startGame(army);
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "rally"));
     renderGameScreen(army);
-    const trollLd = [...getApp().querySelectorAll("[data-info]")].filter((b) =>
+    const trollLd = findAll(getApp(), "[data-info]").filter((b) =>
       /\u{1F9CC}/u.test(b.textContent),
     );
     expect(trollLd.length).toBeGreaterThan(0);
@@ -262,11 +269,11 @@ describe("Level of Wizardry", () => {
   it("only models with a Level of Wizardry are marked as Wizards", async () => {
     const { roleIcons } = await import("../utils/roles.js");
     const lm = loadArmy("lizardmen");
-    const bastiladon = lm.units.find((u) => u.name === "Bastiladon");
+    const bastiladon = defined(lm.units.find((u) => u.name === "Bastiladon"));
     expect(bastiladon.isCaster).toBe(true);
     expect(roleIcons(bastiladon)).not.toContain("Wizard");
     expect(
-      roleIcons(lm.units.find((u) => u.name === "Skink Priest")),
+      roleIcons(defined(lm.units.find((u) => u.name === "Skink Priest"))),
     ).toContain("Wizard");
   });
 
@@ -301,11 +308,11 @@ describe("Level of Wizardry", () => {
   it("reads the level from a list's options or its rules", () => {
     const de = loadArmy("dark-elves");
     expect(
-      de.units.find((u) => u.name === "Supreme Sorceress").wizardLevel,
+      defined(de.units.find((u) => u.name === "Supreme Sorceress")).wizardLevel,
     ).toBe(3);
     const lm = loadArmy("lizardmen");
     expect(
-      lm.units.find((u) => u.name === "Slann Mage-Priest").wizardLevel,
+      defined(lm.units.find((u) => u.name === "Slann Mage-Priest")).wizardLevel,
     ).toBe(4);
   });
 });
@@ -316,8 +323,12 @@ it("Goad Beast only goes on monstrous creatures and behemoths (or a model riding
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
   renderGameScreen(army);
-  const sel = [...getApp().querySelectorAll("select[data-effect-target]")].find(
-    (el) => el.dataset.effectTarget.includes("Goad Beast"),
+  const sel = /** @type {HTMLSelectElement} */ (
+    defined(
+      findAll(getApp(), "select[data-effect-target]").find((el) =>
+        defined(el.dataset.effectTarget).includes("Goad Beast"),
+      ),
+    )
   );
   expect(sel).toBeTruthy();
   const offered = new Set([...sel.options].map((o) => o.value).filter(Boolean));
@@ -356,7 +367,7 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
         catalog,
       ),
     );
-    const hydra = army.units.find((u) => /hydra/i.test(u.name));
+    const hydra = defined(army.units.find((u) => /hydra/i.test(u.name)));
     const chips = (stepInfo(army, "command", "strategy").get(hydra.id) ?? [])
       .map((c) => c.name)
       .filter((n) => /one head is severed/i.test(n));
@@ -382,7 +393,7 @@ it("a War Hydra's Wounds can be set higher on the Command step only", async () =
     ),
   );
   startGame(army);
-  const hydra = army.units.find((u) => /hydra/i.test(u.name));
+  const hydra = defined(army.units.find((u) => /hydra/i.test(u.name)));
   saveCasualties(hydra.id, 2);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
   renderGameScreen(army);

@@ -21,7 +21,8 @@
     "noUnusedParameters": true,
     "allowUnreachableCode": false
   },
-  // All app code. Tests are not checked yet.
+  // All app code. Tests are checked by tsconfig.tests.json, scripts/ by
+  // tsconfig.scripts.json.
   "include": [
     "src/types.d.ts",
     "src/*.js",

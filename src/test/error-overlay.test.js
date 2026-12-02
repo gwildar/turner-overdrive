@@ -1,3 +1,5 @@
+import { defined } from "./typed.js";
+import { find } from "../dom.js";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { showErrorOverlay, isAppError } from "../error-overlay.js";
 import * as state from "../state.js";
@@ -19,17 +21,19 @@ describe("showErrorOverlay", () => {
 
   it("shows the error message", () => {
     showErrorOverlay(new Error("something went wrong"));
-    expect(getOverlay().textContent).toContain("something went wrong");
+    expect(defined(getOverlay()).textContent).toContain("something went wrong");
   });
 
   it("has a restart button", () => {
     showErrorOverlay(new Error("any error"));
-    expect(getOverlay().querySelector("[data-action='restart']")).toBeTruthy();
+    expect(
+      defined(getOverlay()).querySelector("[data-action='restart']"),
+    ).toBeTruthy();
   });
 
   it("calls clearAll when restart is clicked", () => {
     showErrorOverlay(new Error("any error"));
-    getOverlay().querySelector("[data-action='restart']").click();
+    find(defined(getOverlay()), "[data-action='restart']").click();
     expect(state.clearAll).toHaveBeenCalled();
   });
 

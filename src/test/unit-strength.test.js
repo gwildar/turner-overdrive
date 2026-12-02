@@ -1,3 +1,4 @@
+import { defined, testUnit } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { computeUnitStrength } from "../parsers/resolve.js";
 import { loadArmy } from "./helpers.js";
@@ -10,10 +11,16 @@ import { renderArmySummary } from "../screens/setup.js";
 const combatBonusText = (army) =>
   army.units.map((u) => staticCombatResult(u).bonuses.join(", ")).join("; ");
 
+/**
+ * @param {import("../types").TroopType[]} troopTypes
+ * @param {number} strength
+ * @param {object | null} [mount]
+ * @param {number | null} [w]
+ */
 function makeUnit(troopTypes, strength, mount = null, w = null) {
   const statBlock = troopTypes.length > 0 ? [{ troopType: troopTypes }] : [];
   if (statBlock.length > 0 && w !== null) statBlock[0].W = String(w);
-  return { strength, stats: statBlock, mount };
+  return testUnit({ strength, stats: statBlock, mount });
 }
 
 describe("computeUnitStrength", () => {
@@ -92,7 +99,7 @@ describe("computeUnitStrength", () => {
     expect(computeUnitStrength(makeUnit(["RI", "Ch"], 1, mount))).toBe(3);
   });
   it("unit with no stats defaults to 1 per model", () => {
-    const unit = { strength: 5, stats: [], mount: null };
+    const unit = testUnit({ strength: 5, stats: [], mount: null });
     expect(computeUnitStrength(unit)).toBe(5);
   });
 });
@@ -100,14 +107,18 @@ describe("computeUnitStrength", () => {
 describe("cavalry unit strength from wood-elves fixture", () => {
   it("Glade Riders (8 LC) have unitStrength 16", () => {
     const army = loadArmy("wood-elves");
-    const riders = army.units.find((u) => u.id.startsWith("glade-riders"));
+    const riders = defined(
+      army.units.find((u) => u.id.startsWith("glade-riders")),
+    );
     expect(riders).toBeDefined();
     expect(riders.unitStrength).toBe(16);
   });
   it("Spellsinger on Warhawk (MCa mount, wBonus 0) has unitStrength 3", () => {
     const army = loadArmy("wood-elves");
-    const spellsinger = army.units.find(
-      (u) => u.name === "Spellsinger" && u.mount?.name === "Warhawk",
+    const spellsinger = defined(
+      army.units.find(
+        (u) => u.name === "Spellsinger" && u.mount?.name === "Warhawk",
+      ),
     );
     expect(spellsinger).toBeDefined();
     expect(spellsinger.unitStrength).toBe(3);
@@ -117,10 +128,12 @@ describe("cavalry unit strength from wood-elves fixture", () => {
 describe("ridden monster unit strength from wood-elves fixture", () => {
   it("Glade Lord on Forest Dragon has unitStrength 9 (W3 + wBonus6)", () => {
     const army = loadArmy("wood-elves");
-    const gladeLord = army.units.find(
-      (u) =>
-        u.name === "Glade Lord" &&
-        u.mount?.name?.toLowerCase().includes("forest dragon"),
+    const gladeLord = defined(
+      army.units.find(
+        (u) =>
+          u.name === "Glade Lord" &&
+          u.mount?.name?.toLowerCase().includes("forest dragon"),
+      ),
     );
     expect(gladeLord).toBeDefined();
     expect(gladeLord.unitStrength).toBe(9);
@@ -137,8 +150,8 @@ describe("unit.unitStrength on canonical units from loadArmy", () => {
   });
   it("Skeleton Warriors (RI) have unitStrength equal to their model count", () => {
     const army = loadArmy("mc-skeleton-horde");
-    const skeletons = army.units.find((u) =>
-      u.id.startsWith("skeleton-warriors"),
+    const skeletons = defined(
+      army.units.find((u) => u.id.startsWith("skeleton-warriors")),
     );
     expect(skeletons).toBeDefined();
     expect(skeletons.unitStrength).toBe(skeletons.strength);
@@ -158,8 +171,8 @@ describe("combat panel displays unit strength", () => {
 
   it("Skeleton Warriors unit strength matches their model count", () => {
     const army = loadArmy("mc-skeleton-horde");
-    const skeletons = army.units.find((u) =>
-      u.id.startsWith("skeleton-warriors"),
+    const skeletons = defined(
+      army.units.find((u) => u.id.startsWith("skeleton-warriors")),
     );
     const html = renderCombatWeaponsContext(army);
     expect(html).toContain(`US:${skeletons.unitStrength}`);
@@ -338,8 +351,8 @@ describe("Troll Horde army points", () => {
 
   it("Stone Troll Mob with 8 great weapons adds 32 pts to unit cost", () => {
     const army = loadArmy("trolls");
-    const bigMob = army.units.find(
-      (u) => u.name === "Stone Troll" && u.strength === 8,
+    const bigMob = defined(
+      army.units.find((u) => u.name === "Stone Troll" && u.strength === 8),
     );
     expect(bigMob).toBeTruthy();
     // 8 trolls at 45pts each = 360, plus 8 great weapons at 4pts each = 32

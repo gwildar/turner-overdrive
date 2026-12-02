@@ -1,3 +1,4 @@
+import { find } from "../../dom.js";
 import { WHATS_NEW, WHATS_NEW_FIXES } from "../../data/whats-new.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
@@ -15,9 +16,7 @@ describe("Setup Screen", () => {
   describe("without army", () => {
     it("the title has no version number (it's on the About page)", () => {
       renderSetupScreen();
-      expect(getApp().querySelector("h1").textContent.trim()).toBe(
-        "Turner Overdrive",
-      );
+      expect(find(getApp(), "h1").textContent.trim()).toBe("Turner Overdrive");
     });
 
     it("labels What's New with the current major.minor version", () => {
@@ -28,7 +27,7 @@ describe("Setup Screen", () => {
 
     it("shows this release's notes from data/whats-new.js", () => {
       renderSetupScreen();
-      const notes = getApp().querySelector("details").textContent;
+      const notes = find(getApp(), "details").textContent;
       for (const { title } of WHATS_NEW) expect(notes).toContain(title);
       if (WHATS_NEW_FIXES.length) expect(notes).toContain("Fixes");
     });
@@ -93,7 +92,7 @@ describe("Setup Screen", () => {
     it("shows Start Game button", () => {
       renderSetupScreen();
       expect(getApp().querySelector("#start-game-btn")).toBeTruthy();
-      expect(getApp().querySelector("#start-game-btn").textContent.trim()).toBe(
+      expect(find(getApp(), "#start-game-btn").textContent.trim()).toBe(
         "Start Game",
       );
     });
@@ -125,7 +124,7 @@ describe("Setup Screen", () => {
       getApp().innerHTML = renderArmySummary(army, [
         { unitName: "Dreadlord", message: "test warning" },
       ]);
-      const panel = getApp().querySelector("#validation-warnings");
+      const panel = find(getApp(), "#validation-warnings");
       expect(panel).toBeTruthy();
       expect(panel.textContent).toContain("Dreadlord");
       expect(panel.textContent).toContain("test warning");
@@ -191,7 +190,7 @@ describe("Setup Screen", () => {
     it("navigates to spell selection on new game for army with casters", () => {
       vi.spyOn(Nav, "navigate").mockImplementation(() => {});
       renderSetupScreen();
-      getApp().querySelector("#start-game-btn").click();
+      find(getApp(), "#start-game-btn").click();
       // bretonnia has casters — goes to spell selection first
       expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
     });
@@ -200,7 +199,7 @@ describe("Setup Screen", () => {
       loadArmy("dark-elves"); // ensure we have casters in localStorage
       vi.spyOn(Nav, "navigate").mockImplementation(() => {});
       renderSetupScreen(); // uses army already in localStorage from loadArmy
-      getApp().querySelector("#start-game-btn").click();
+      find(getApp(), "#start-game-btn").click();
       expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
     });
   });
@@ -225,7 +224,7 @@ describe("Setup Screen", () => {
     it("hides warning panel after dismiss is clicked", () => {
       setCurrentWarnings([{ unitName: "Dreadlord", message: "test warning" }]);
       renderSetupScreen();
-      getApp().querySelector("#dismiss-warnings-btn").click();
+      find(getApp(), "#dismiss-warnings-btn").click();
       expect(getApp().querySelector("#validation-warnings")).toBeFalsy();
     });
 
@@ -261,14 +260,14 @@ describe("Spell Selection Screen — navigation", () => {
   it("has a prev-btn that navigates back to setup screen", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderSpellSelectionScreen(army);
-    getApp().querySelector("#prev-btn").click();
+    find(getApp(), "#prev-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/");
   });
 
   it("has a next-btn that navigates to unit assignment", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderSpellSelectionScreen(army);
-    getApp().querySelector("#next-btn").click();
+    find(getApp(), "#next-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/unit-assignment");
   });
 });

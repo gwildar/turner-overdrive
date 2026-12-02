@@ -1,0 +1,7 @@
+{
+  // The tests: type checked, but untyped values are allowed (a test's
+  // callbacks and fixtures). The app's code (tsconfig.json) may not have any.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noImplicitAny": false },
+  "include": ["src/types.d.ts", "src/test/**/*.js", "src/test/**/*.d.ts"]
+}

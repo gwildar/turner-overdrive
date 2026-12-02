@@ -1,3 +1,4 @@
+import { defined, findAll } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { parseArmyList } from "../army.js";
@@ -13,10 +14,10 @@ describe("Troll Vomit (discussion #22)", () => {
     );
     const d = document.createElement("div");
     d.innerHTML = renderCombatWeaponsContext(army);
-    const card = [...d.querySelectorAll(".bg-wh-card")].find((c) =>
-      /Stone Troll/.test(c.textContent),
+    const card = defined(
+      findAll(d, ".bg-wh-card").find((c) => /Stone Troll/.test(c.textContent)),
     );
-    const rows = [...card.querySelectorAll("tbody")].map((t) =>
+    const rows = findAll(card, "tbody").map((t) =>
       t.textContent.replace(/\s+/g, " ").trim(),
     );
     expect(rows.some((r) => /^I\d A3 WS3 .*Hand Weapon/.test(r))).toBe(true);
@@ -28,8 +29,8 @@ describe("Troll Vomit (discussion #22)", () => {
 
 describe("Compulsory Moves (discussion #20)", () => {
   it("a unit still fleeing continues along its path, straight ahead", () => {
-    const step = getAllSubPhases().find(
-      (s) => s.subPhase.id === "compulsory-moves",
+    const step = defined(
+      getAllSubPhases().find((s) => s.subPhase.id === "compulsory-moves"),
     ).subPhase;
     expect(step.pinnedRule).toMatch(/straight ahead/);
     expect(step.pinnedRule).toMatch(/previous path/);
@@ -46,13 +47,15 @@ describe("Fear test before charging (discussion #19)", () => {
   it("knows who is immune: causes Fear or Terror, or Immune to Psychology", async () => {
     const { fearImmunity } = await import("../context/charge.js");
     const trolls = load("trolls.owb.json");
-    const by = (name) => trolls.units.find((u) => u.name === name);
+    const by = (name) => defined(trolls.units.find((u) => u.name === name));
     expect(fearImmunity(by("Stone Troll"))).toBe("causes Fear");
     expect(fearImmunity(by("Kevin (Giant)"))).toBe("Immune to Psychology");
     expect(fearImmunity(by("Berk's Boyz (Orc Mob)"))).toBeNull();
     const de = load("dark-elves.owb.json");
     expect(
-      fearImmunity(de.units.find((u) => u.name === "Dark Elf Dreadlord")),
+      fearImmunity(
+        defined(de.units.find((u) => u.name === "Dark Elf Dreadlord")),
+      ),
     ).toBe("causes Terror");
   });
 
@@ -74,7 +77,7 @@ describe("rules used in the Command sub-phase are on the Command step", () => {
   it("Goad Beast and the Horn of Isha", async () => {
     const { findRule } = await import("../data/special-rules.js");
     for (const id of ["goad beast", "horn of isha"]) {
-      const ids = findRule(id).phases.map((p) =>
+      const ids = defined(findRule(id)).phases.map((p) =>
         typeof p === "string" ? p : p.subPhaseId,
       );
       expect(ids, id).toEqual(["command"]);
@@ -85,11 +88,9 @@ describe("rules used in the Command sub-phase are on the Command step", () => {
 describe("Honour Thy King's bonuses", () => {
   it("are the three the rule gives (tow.whfb.app/special-rules/honour-thy-king)", async () => {
     const { COMMAND_BUFFS } = await import("../data/buffs.js");
-    expect(COMMAND_BUFFS["honour thy king"].choices.map(([n]) => n)).toEqual([
-      "Hasty Advance",
-      "Finest Warriors",
-      "Swiftest Swords",
-    ]);
+    expect(
+      defined(COMMAND_BUFFS["honour thy king"].choices).map(([n]) => n),
+    ).toEqual(["Hasty Advance", "Finest Warriors", "Swiftest Swords"]);
   });
 });
 
@@ -103,10 +104,10 @@ describe("weapons that take one of a monster's attacks", () => {
     );
     const d = document.createElement("div");
     d.innerHTML = renderCombatWeaponsContext(army);
-    const card = [...d.querySelectorAll(".bg-wh-card")].find((c) =>
-      c.textContent.includes(name),
+    const card = defined(
+      findAll(d, ".bg-wh-card").find((c) => c.textContent.includes(name)),
     );
-    return [...card.querySelectorAll("tbody")].map((t) =>
+    return findAll(card, "tbody").map((t) =>
       t.textContent.replace(/\s+/g, " ").trim(),
     );
   };

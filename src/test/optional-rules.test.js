@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy, startGame } from "./helpers.js";
 import { saveCharacterAssignments, saveRound } from "../state.js";
@@ -31,7 +32,6 @@ describe("optional rules parsed from unit options", () => {
     saveRound(2);
     const html = renderSpecialRulesContext(army, {
       id: "start-of-turn",
-      label: "Start of Turn",
     });
     expect(html).toContain("Ambushers");
     expect(html).toContain("Tomb Scorpion");
@@ -41,13 +41,11 @@ describe("optional rules parsed from unit options", () => {
     startGame(army);
     const html = renderSpecialRulesContext(army, {
       id: "command",
-      label: "Command",
     });
     expect(html).toContain("The Terrors Below");
     expect(html).toContain("Tomb Scorpion");
     const compulsory = renderSpecialRulesContext(army, {
       id: "compulsory-moves",
-      label: "Compulsory Moves",
     });
     expect(compulsory).not.toContain("The Terrors Below");
   });
@@ -113,8 +111,8 @@ describe("Bretonnian Exiles: The Exile's Vow", () => {
 describe("optional rules: Shield option does not pollute special rules display", () => {
   it("Skeleton Warriors shield option still grants armour save bonus without appearing as displayed rule", () => {
     const army = loadArmy("mc-skeleton-horde");
-    const skeletons = army.units.find((u) =>
-      u.id.startsWith("skeleton-warriors"),
+    const skeletons = defined(
+      army.units.find((u) => u.id.startsWith("skeleton-warriors")),
     );
     expect(skeletons).toBeDefined();
     // Shield option should contribute to armour save (via equipment)

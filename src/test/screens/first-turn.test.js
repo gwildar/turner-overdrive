@@ -1,3 +1,5 @@
+import { testArmy } from "../typed.js";
+import { find } from "../../dom.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderFirstTurnScreen } from "../../screens/first-turn.js";
 import { loadArmy, getApp } from "../helpers.js";
@@ -26,12 +28,10 @@ describe("First Turn Screen", () => {
     renderFirstTurnScreen(army);
     expect(getApp().querySelector("#first-you-btn")).toBeTruthy();
     expect(getApp().querySelector("#first-opponent-btn")).toBeTruthy();
-    expect(getApp().querySelector("#first-you-btn").textContent.trim()).toBe(
-      "You",
+    expect(find(getApp(), "#first-you-btn").textContent.trim()).toBe("You");
+    expect(find(getApp(), "#first-opponent-btn").textContent.trim()).toBe(
+      "Opponent",
     );
-    expect(
-      getApp().querySelector("#first-opponent-btn").textContent.trim(),
-    ).toBe("Opponent");
   });
 
   it("shows Round 1", () => {
@@ -43,7 +43,7 @@ describe("First Turn Screen", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderFirstTurnScreen(army);
     expect(getApp().querySelector("#prev-btn")).toBeTruthy();
-    getApp().querySelector("#prev-btn").click();
+    find(getApp(), "#prev-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/deployment");
   });
 });
@@ -53,12 +53,12 @@ describe("First Turn Screen — starting sub-phase", () => {
 
   // No units → no Start of Turn content and no Command content, so both
   // of the first two Strategy sub-phases are hidden.
-  const emptyArmy = { name: "Empty", units: [], skipPhases: [] };
+  const emptyArmy = testArmy({ name: "Empty", units: [], skipPhases: [] });
 
   it("skips straight to the first visible sub-phase when Start of Turn and Command are hidden", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderFirstTurnScreen(emptyArmy);
-    getApp().querySelector("#first-you-btn").click();
+    find(getApp(), "#first-you-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/game/1/strategy/conjuration");
   });
 
@@ -66,7 +66,7 @@ describe("First Turn Screen — starting sub-phase", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     const army = loadArmy("dark-elves");
     renderFirstTurnScreen(army);
-    getApp().querySelector("#first-you-btn").click();
+    find(getApp(), "#first-you-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/game/1/strategy/start-of-turn");
   });
 });

@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { saveSpellSelections } from "../state.js";
 import { renderMagicPanel } from "../context/magic.js";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
@@ -48,7 +49,7 @@ describe("War Hydra draft rules", () => {
   });
 
   it("War Hydra has 'if one head is severed' special rule", () => {
-    const hydra = army.units.find((u) => u.id.startsWith("war-hydra"));
+    const hydra = defined(army.units.find((u) => u.id.startsWith("war-hydra")));
     expect(hydra).toBeDefined();
     const ruleIds = hydra.specialRules.map((r) => r.id);
     expect(ruleIds).toContain("if one head is severed");
@@ -59,7 +60,6 @@ describe("War Hydra draft rules", () => {
     saveRound(1);
     const html = renderSpecialRulesContext(army, {
       id: "command",
-      label: "Command",
     });
     expect(html).toContain("If One Head is Severed");
   });
@@ -70,7 +70,7 @@ describe("War Hydra draft rules", () => {
   });
 
   it("War Hydra stomp is D3+1 (renegade override, not legacy D3)", () => {
-    const hydra = army.units.find((u) => u.id.startsWith("war-hydra"));
+    const hydra = defined(army.units.find((u) => u.id.startsWith("war-hydra")));
     expect(hydra.stomp).toBe("D3+1");
   });
 });
@@ -87,7 +87,6 @@ describe("Immune to Psychology phase display", () => {
   it("shows Immune to Psychology in combat-result context", () => {
     const html = renderSpecialRulesContext(army, {
       id: "combat-result",
-      label: "Combat Result",
     });
     expect(html).toContain("Immune to Psychology");
   });
@@ -95,7 +94,6 @@ describe("Immune to Psychology phase display", () => {
   it("shows Immune to Psychology in break-test context", () => {
     const html = renderSpecialRulesContext(army, {
       id: "break-test",
-      label: "Break Test",
     });
     expect(html).toContain("Immune to Psychology");
   });
@@ -129,7 +127,6 @@ describe("Black Dragon Terror injection", () => {
     saveRound(1);
     const html = renderSpecialRulesContext(army, {
       id: "declare-charges",
-      label: "Declare Charges",
     });
     expect(html).toContain("Terror");
   });
@@ -147,7 +144,6 @@ describe("Behemoth troop type rule injection", () => {
   it("War Hydra shows Lumbering in remaining-moves context", () => {
     const html = renderSpecialRulesContext(army, {
       id: "remaining-moves",
-      label: "Remaining Moves",
     });
     expect(html).toContain("Lumbering");
   });
@@ -192,7 +188,9 @@ describe("Death Hag on Cauldron of Blood", () => {
 
   it("Witch Elf Crew shown in combat entry crew", () => {
     const crew = combatEntry.fighters.filter((f) => f.role === "crew");
-    const witchElves = crew.find((c) => c.name === "Witch Elf Crew (x2)");
+    const witchElves = defined(
+      crew.find((c) => c.name === "Witch Elf Crew (x2)"),
+    );
     expect(witchElves).toBeDefined();
     expect(witchElves.a).toBe("1");
     expect(witchElves.i).toBe("5");
@@ -200,7 +198,9 @@ describe("Death Hag on Cauldron of Blood", () => {
 
   it("Witch Elf Crew has Additional Hand Weapon in combat entry (two hand weapons = extra attack)", () => {
     const crew = combatEntry.fighters.filter((f) => f.role === "crew");
-    const witchElves = crew.find((c) => c.name === "Witch Elf Crew (x2)");
+    const witchElves = defined(
+      crew.find((c) => c.name === "Witch Elf Crew (x2)"),
+    );
     const weaponNames = witchElves.weapons.map((w) => w.name);
     expect(weaponNames).toContain("Additional Hand Weapon");
   });
@@ -236,8 +236,12 @@ describe("Death Hag assigned to Witch Elves", () => {
     army = loadArmy("de-renegade-draft");
     startGame(army);
     saveRound(1);
-    const deathHag = army.units.find((u) => u.id.startsWith("death-hag"));
-    const witchElves = army.units.find((u) => u.id.startsWith("witch-elves"));
+    const deathHag = defined(
+      army.units.find((u) => u.id.startsWith("death-hag")),
+    );
+    const witchElves = defined(
+      army.units.find((u) => u.id.startsWith("witch-elves")),
+    );
     saveCharacterAssignments({ [deathHag.id]: witchElves.id });
     witchElvesEntry = buildCombatEntries(army).find(
       (e) => e.unitName === witchElves.name,
@@ -363,7 +367,9 @@ describe("Murderous rule version for de-renegade", () => {
   it("units with Murderous {renegade} resolve to v1.5 rule (first round only), not draft (all rounds)", () => {
     // OWB exports "Murderous {renegade}" for DE renegade units.
     // Should resolve to murderous-v1.5, NOT murderous-renegade (draft).
-    const witchElves = army.units.find((u) => u.id.startsWith("witch-elves"));
+    const witchElves = defined(
+      army.units.find((u) => u.id.startsWith("witch-elves")),
+    );
     expect(witchElves).toBeDefined();
     const murderous = witchElves.specialRules.find(
       (r) => r.displayName === "Murderous",
@@ -512,21 +518,21 @@ describe("supplement version integration — from-owb parse pipeline", () => {
   it("v1.5: War Hydra uses core stats (AS 5, not renegade AS 4)", () => {
     saveSupplementVersion("de-renegade", "v1.5");
     const army = loadArmy("de-renegade-draft");
-    const hydra = army.units.find((u) => u.id.startsWith("war-hydra"));
+    const hydra = defined(army.units.find((u) => u.id.startsWith("war-hydra")));
     expect(hydra.stats[0].AS).toBe("5");
   });
 
   it("v1.5.2.2 draft: War Hydra uses renegade variant (AS 4)", () => {
     saveSupplementVersion("de-renegade", "v1.5.2.2");
     const army = loadArmy("de-renegade-draft");
-    const hydra = army.units.find((u) => u.id.startsWith("war-hydra"));
+    const hydra = defined(army.units.find((u) => u.id.startsWith("war-hydra")));
     expect(hydra.stats[0].AS).toBe("4");
   });
 
   it("v1.5: War Hydra does not have 'if one head is severed' rule", () => {
     saveSupplementVersion("de-renegade", "v1.5");
     const army = loadArmy("de-renegade-draft");
-    const hydra = army.units.find((u) => u.id.startsWith("war-hydra"));
+    const hydra = defined(army.units.find((u) => u.id.startsWith("war-hydra")));
     const ruleIds = hydra.specialRules.map((r) => r.id);
     expect(ruleIds).not.toContain("if one head is severed");
   });
@@ -534,7 +540,7 @@ describe("supplement version integration — from-owb parse pipeline", () => {
   it("v1.5.2.2 draft: War Hydra has 'if one head is severed' rule", () => {
     saveSupplementVersion("de-renegade", "v1.5.2.2");
     const army = loadArmy("de-renegade-draft");
-    const hydra = army.units.find((u) => u.id.startsWith("war-hydra"));
+    const hydra = defined(army.units.find((u) => u.id.startsWith("war-hydra")));
     const ruleIds = hydra.specialRules.map((r) => r.id);
     expect(ruleIds).toContain("if one head is severed");
   });
@@ -542,7 +548,7 @@ describe("supplement version integration — from-owb parse pipeline", () => {
   it("v1.5: Witch Elves Murderous is still v1.5 (stable alias)", () => {
     saveSupplementVersion("de-renegade", "v1.5");
     const army = loadArmy("de-renegade-draft");
-    const we = army.units.find((u) => u.id.startsWith("witch-elves"));
+    const we = defined(army.units.find((u) => u.id.startsWith("witch-elves")));
     const murderous = we.specialRules.find(
       (r) => r.displayName === "Murderous",
     );
@@ -552,7 +558,7 @@ describe("supplement version integration — from-owb parse pipeline", () => {
   it("v1.5: War Hydra stomp is D3 (core, not renegade D3+1)", () => {
     saveSupplementVersion("de-renegade", "v1.5");
     const army = loadArmy("de-renegade-draft");
-    const hydra = army.units.find((u) => u.id.startsWith("war-hydra"));
+    const hydra = defined(army.units.find((u) => u.id.startsWith("war-hydra")));
     expect(hydra.stomp).toBe("D3");
   });
 
@@ -562,7 +568,7 @@ describe("supplement version integration — from-owb parse pipeline", () => {
     startGame(army);
     saveRound(1);
     // Hekarti's Blessing is listed with the Sorceress's spells
-    const sorceress = army.units.find((u) => u.isCaster);
+    const sorceress = defined(army.units.find((u) => u.isCaster));
     saveSpellSelections({
       [sorceress.id]: { "dark-magic:1:Word of Pain": true },
     });
@@ -577,7 +583,7 @@ describe("supplement version integration — from-owb parse pipeline", () => {
     startGame(army);
     saveRound(1);
     // Hekarti's Blessing is listed with the Sorceress's spells
-    const sorceress = army.units.find((u) => u.isCaster);
+    const sorceress = defined(army.units.find((u) => u.isCaster));
     saveSpellSelections({
       [sorceress.id]: { "dark-magic:1:Word of Pain": true },
     });

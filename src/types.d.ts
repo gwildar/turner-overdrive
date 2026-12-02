@@ -444,7 +444,7 @@ export interface Supplement {
 /** An option, piece of kit or mount in an Old World Builder list: on if active */
 export interface OwbOption {
   name_en?: string;
-  active?: boolean;
+  active?: boolean | null;
   points?: number;
   /** Its points are for each model */
   perModel?: boolean;
@@ -492,7 +492,8 @@ export interface OwbUnit {
   points?: number;
   strength?: number;
   equipment?: OwbOption[];
-  armor?: OwbOption[];
+  /** null in some lists (Old World Builder) */
+  armor?: OwbOption[] | null;
   options?: OwbOption[];
   mounts?: OwbOption[];
   command?: OwbCommand[];
@@ -504,7 +505,17 @@ export interface OwbUnit {
   /** A composition's own rules for the unit, by composition id */
   armyComposition?:
     | string
-    | Record<string, { specialRules?: { name_en?: string } }>;
+    | Record<
+        string,
+        | {
+            specialRules?: { name_en?: string };
+            /** The unit's category in that composition ("core", "special"…) */
+            category?: string;
+            notes?: { name_en?: string };
+          }
+        // not every unit is in every composition
+        | undefined
+      >;
 }
 
 /** An Old World Builder list, as the app reads it before parsing */

@@ -1,3 +1,4 @@
+import { testArmy } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { findRule } from "../data/special-rules.js";
 import { renderSpecialRulesContext } from "../context/special-rules-context.js";
@@ -14,7 +15,7 @@ import { resolveSpecialRules, computeWard } from "../parsers/resolve.js";
 import { loadArmy } from "./helpers.js";
 
 function makeVeteranArmy() {
-  return {
+  return testArmy({
     units: [
       {
         name: "Dark Elf Warriors",
@@ -23,7 +24,7 @@ function makeVeteranArmy() {
         shootingWeapons: [],
       },
     ],
-  };
+  });
 }
 
 describe("weapon rules appear in special rules section — bretonnian-exiles", () => {
@@ -42,7 +43,7 @@ describe("weapon rules appear in special rules section — bretonnian-exiles", (
 
 describe("Cumbersome — appears in special rules at shoot sub-phase", () => {
   it("appears in special rules for the shoot sub-phase", () => {
-    const army = {
+    const army = testArmy({
       units: [
         {
           name: "Test Unit",
@@ -51,7 +52,7 @@ describe("Cumbersome — appears in special rules at shoot sub-phase", () => {
           shootingWeapons: [],
         },
       ],
-    };
+    });
     const html = renderSpecialRulesContext(army, { id: "shoot" });
     expect(html).toContain("Cumbersome");
   });
@@ -76,7 +77,9 @@ describe("Gaze of the Gods rule data", () => {
 
   beforeEach(() => {
     rule = findRule("gaze of the gods");
-    phase = rule?.phases?.find((p) => p.subPhaseId === "command");
+    phase = rule?.phases?.find(
+      (p) => typeof p === "object" && p.subPhaseId === "command",
+    );
   });
 
   it("exists in SPECIAL_RULES", () => {
@@ -107,9 +110,12 @@ describe("Gaze of the Gods rule data", () => {
 
 describe("rule reminders added from the tow.whfb.app crawl", () => {
   // Rules as the parser produces them from an OWB rules string.
-  const armyWithRule = (owbText) => ({
-    units: [{ name: "Test Unit", specialRules: resolveSpecialRules(owbText) }],
-  });
+  const armyWithRule = (owbText) =>
+    testArmy({
+      units: [
+        { name: "Test Unit", specialRules: resolveSpecialRules(owbText) },
+      ],
+    });
   const shows = (owbText, step) =>
     renderSpecialRulesContext(armyWithRule(owbText), { id: step });
 
@@ -137,9 +143,12 @@ describe("rule reminders added from the tow.whfb.app crawl", () => {
 });
 
 describe("Shooting: firing rules on your turn, defensive rules on your opponent's", () => {
-  const armyWithRule = (owbText) => ({
-    units: [{ name: "Test Unit", specialRules: resolveSpecialRules(owbText) }],
-  });
+  const armyWithRule = (owbText) =>
+    testArmy({
+      units: [
+        { name: "Test Unit", specialRules: resolveSpecialRules(owbText) },
+      ],
+    });
   const shooting = PHASES.find((p) => p.id === "shooting");
   const yourShoot = (owbText) =>
     renderSpecialRulesContext(armyWithRule(owbText), { id: "shoot" });
@@ -178,9 +187,12 @@ describe("Shooting: firing rules on your turn, defensive rules on your opponent'
 });
 
 describe("rules units use that had no app entry (tow.whfb.app crawl)", () => {
-  const armyWithRule = (owbText) => ({
-    units: [{ name: "Test Unit", specialRules: resolveSpecialRules(owbText) }],
-  });
+  const armyWithRule = (owbText) =>
+    testArmy({
+      units: [
+        { name: "Test Unit", specialRules: resolveSpecialRules(owbText) },
+      ],
+    });
   const shows = (owbText, step) =>
     renderSpecialRulesContext(armyWithRule(owbText), { id: step });
 

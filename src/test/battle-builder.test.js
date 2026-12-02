@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -33,7 +34,9 @@ describe("Battle Builder (.bb.json) import", () => {
 
   it("keeps a full command group, even a musician listed with a shield", () => {
     const army = parseArmyList(bbToList(BRET, catalog));
-    const yeomen = army.units.find((u) => u.name === "les Cavaliers Pleutres");
+    const yeomen = defined(
+      army.units.find((u) => u.name === "les Cavaliers Pleutres"),
+    );
     expect(yeomen.hasChampion).toBe(true);
     expect(yeomen.hasStandard).toBe(true);
     expect(yeomen.hasMusician).toBe(true);
@@ -53,7 +56,9 @@ describe("Battle Builder (.bb.json) import", () => {
   it("adds up points from base costs, options and items", async () => {
     expect(total(parseArmyList(await convertArmyFile(BRET)))).toBe(1996);
     const de = parseArmyList(await convertArmyFile(DE));
-    const dreadlord = de.units.find((u) => u.name === "Dark Elf Dreadlord");
+    const dreadlord = defined(
+      de.units.find((u) => u.name === "Dark Elf Dreadlord"),
+    );
     // 130 + lance 4 + full plate 6 + Black Dragon 280 + two 40-pt items
     expect(dreadlord.points).toBe(500);
   });
@@ -68,18 +73,20 @@ describe("Battle Builder (.bb.json) import", () => {
 
   it("keeps custom names, mounts, items, weapons and lores", async () => {
     const bret = parseArmyList(await convertArmyFile(BRET));
-    const wizard = bret.units.find((u) => u.activeLore);
+    const wizard = defined(bret.units.find((u) => u.activeLore));
     expect(wizard.activeLore).toBe("dark-magic");
     expect(wizard.mount?.name).toBe("Warhorse");
     expect(wizard.magicItems.map((i) => i.name)).toContain("Ring of Doom");
 
     const de = parseArmyList(await convertArmyFile(DE));
-    const dreadlord = de.units.find((u) => u.name === "Dark Elf Dreadlord");
+    const dreadlord = defined(
+      de.units.find((u) => u.name === "Dark Elf Dreadlord"),
+    );
     expect(dreadlord.mount?.name).toBe("Black Dragon");
     expect(dreadlord.weapons.map((w) => w.name)).toEqual(
       expect.arrayContaining(["Hand Weapon", "Lance"]),
     );
-    const crossbows = de.units.find((u) => /Crossbow/.test(u.name));
+    const crossbows = defined(de.units.find((u) => /Crossbow/.test(u.name)));
     expect(crossbows.shootingWeapons.map((w) => w.name)).toEqual([
       "Repeater Crossbow",
     ]);
@@ -167,8 +174,8 @@ describe("Battle Builder (.bb.json) import", () => {
   it("uses the force template's Renegade costs and rules", async () => {
     const army = importArmy(await convertArmyFile(DE));
     expect(total(army)).toBe(2400);
-    const hydra = army.units.find((u) => u.name === "War Hydra");
-    const kharibdyss = army.units.find((u) => u.name === "Kharibdyss");
+    const hydra = defined(army.units.find((u) => u.name === "War Hydra"));
+    const kharibdyss = defined(army.units.find((u) => u.name === "Kharibdyss"));
     expect(hydra.points).toBe(165);
     expect(kharibdyss.points).toBe(145);
     expect(hydra.armourSave).toBe("4+");
@@ -178,7 +185,7 @@ describe("Battle Builder (.bb.json) import", () => {
   it("uses legacy costs under the v1 template", async () => {
     const v1 = { ...DE, forceTemplateId: "tow/dark-elves/de-renegade-v1" };
     const owb = await convertArmyFile(v1);
-    const hydra = owb.units.find((u) => u.name === "War Hydra");
+    const hydra = defined(owb.units.find((u) => u.name === "War Hydra"));
     expect(hydra.points).not.toBe(165);
   });
 
@@ -253,7 +260,7 @@ describe("Battle Builder lores", () => {
       for (const u of army.units.filter((u) => u.lores?.length)) {
         for (const lore of u.lores)
           expect(LORES[lore], `${f}: ${u.name} ${lore}`).toBeDefined();
-        expect(LORES[u.activeLore], `${f}: ${u.name}`).toBeDefined();
+        expect(LORES[u.activeLore ?? ""], `${f}: ${u.name}`).toBeDefined();
       }
     }
   });

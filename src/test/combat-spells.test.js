@@ -1,3 +1,4 @@
+import { defined, testUnit } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { combatSpellsOf } from "../context/combat-spells.js";
 import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
@@ -14,10 +15,10 @@ beforeEach(() => {
 
 describe("assailment spells on the combat cards", () => {
   it("a bound spell from an item: Ring of Fury's Hammerhand, Power Level 1", () => {
-    const hero = {
+    const hero = testUnit({
       name: "Noble",
       magicItems: resolveMagicItems(["Ring of Fury"]),
-    };
+    });
     expect(combatSpellsOf(hero)).toEqual([
       {
         name: "Hammerhand",
@@ -32,10 +33,10 @@ describe("assailment spells on the combat cards", () => {
   });
 
   it("an item's own bound spell (Hand of Dust)", () => {
-    const necro = {
+    const necro = testUnit({
       name: "Necromancer",
       magicItems: resolveMagicItems(["Hand of Dust"]),
-    };
+    });
     expect(combatSpellsOf(necro)[0]).toMatchObject({
       name: "Hand of Dust",
       cv: "9+",
@@ -44,18 +45,18 @@ describe("assailment spells on the combat cards", () => {
   });
 
   it("only assailment spells: no magic missiles or hexes", () => {
-    const hero = {
+    const hero = testUnit({
       name: "Hero",
       magicItems: resolveMagicItems(["Ruby Ring of Ruin"]),
-    };
+    });
     expect(combatSpellsOf(hero)).toEqual([]);
   });
 
   it("a Wizard's chosen assailment spell, under the Wizard on its card", () => {
     const army = loadArmy("bretonnia");
-    const damsel = army.units.find((u) => u.name === "Damsel");
+    const damsel = defined(army.units.find((u) => u.name === "Damsel"));
     saveSpellSelections({ [damsel.id]: { "battle-magic:S:Hammerhand": true } });
-    const html = renderCombatWeaponsContext(army, { miscast: true });
+    const html = renderCombatWeaponsContext(army);
     const card = text(html.split("Damsel")[1] ?? "");
     expect(card).toContain("Hammerhand");
     // the Miscast table is there, folded away
@@ -63,9 +64,7 @@ describe("assailment spells on the combat cards", () => {
   });
 
   it("no spells: no Miscast table", () => {
-    const html = renderCombatWeaponsContext(loadArmy("bretonnian-exiles"), {
-      miscast: true,
-    });
+    const html = renderCombatWeaponsContext(loadArmy("bretonnian-exiles"));
     expect(html).not.toContain("data-combat-spells");
     expect(html).not.toContain("Miscast");
   });

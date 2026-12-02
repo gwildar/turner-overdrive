@@ -1,3 +1,5 @@
+import { testArmy } from "../typed.js";
+import { find } from "../../dom.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import * as Nav from "../../navigate.js";
 import { renderOpponentTurnScreen } from "../../screens/opponent-turn.js";
@@ -48,9 +50,7 @@ describe("Opponent Turn Screen", () => {
   it("shows End Turn on last phase", () => {
     savePhaseIndex(4); // Scoring phase (last)
     renderOpponentTurnScreen(army);
-    expect(getApp().querySelector("#next-btn").textContent).toContain(
-      "End Turn",
-    );
+    expect(find(getApp(), "#next-btn").textContent).toContain("End Turn");
   });
 
   it("shows New Game button", () => {
@@ -89,12 +89,12 @@ describe("Opponent Turn Screen — ending the turn", () => {
 
   it("moves to your first visible sub-phase, skipping hidden Start of Turn and Command", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
-    const emptyArmy = { name: "Empty", units: [], skipPhases: [] };
+    const emptyArmy = testArmy({ name: "Empty", units: [], skipPhases: [] });
     startGame(emptyArmy, "opponent");
     saveIsOpponentTurn(true);
     savePhaseIndex(4); // Scoring (last opponent phase)
     renderOpponentTurnScreen(emptyArmy);
-    getApp().querySelector("#next-btn").click();
+    find(getApp(), "#next-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/game/1/strategy/conjuration");
   });
 });

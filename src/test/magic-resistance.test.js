@@ -1,3 +1,4 @@
+import { partial } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { computeMR, resolveMagicItems } from "../parsers/resolve.js";
 
@@ -23,9 +24,12 @@ describe("Magic Resistance", () => {
     expect(
       computeMR(items("Spelleater Axe", "Obsidian Lodestone"), [], null),
     ).toBe("-2");
-    const rules = [{ displayName: "Magic Resistance (-3)" }];
+    /** @type {import("../types").ResolvedRule[]} */
+    const rules = partial([{ displayName: "Magic Resistance (-3)" }]);
     expect(computeMR(items("Spelleater Axe"), rules, null)).toBe("-3");
-    expect(computeMR([], [], { rules: ["Magic Resistance (-1)"] })).toBe("-1");
+    expect(
+      computeMR([], [], partial({ rules: ["Magic Resistance (-1)"] })),
+    ).toBe("-1");
     expect(computeMR([], [], null)).toBeNull();
   });
 });

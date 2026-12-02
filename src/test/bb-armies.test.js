@@ -1,3 +1,4 @@
+import { defined, findAll } from "./typed.js";
 import { FORMATION_RULES } from "../utils/formations.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
@@ -62,7 +63,7 @@ describe("Battle Builder lists from many armies", () => {
 
   it("a Hatred list stays one rule; a Wizard's level and lore aren't rules", () => {
     const army = loadBB("empire-grand-army");
-    const gm = army.units.find((u) => u.name === "Grand Master");
+    const gm = defined(army.units.find((u) => u.name === "Grand Master"));
     const names = gm.specialRules.map((r) => r.displayName);
     expect(names).toContain("Hatred (enemy Wizards, Orcs & Goblins)");
     expect(names.some((n) => /^Orcs & Goblins\)/.test(n))).toBe(false);
@@ -84,8 +85,10 @@ describe("Battle Builder lists from many armies", () => {
       "Veteran Outriders",
     ])
       expect(findRule(n.replace(/[“”]/g, "")), n).toBeTruthy();
-    const general = loadBB("empire-nuln").units.find(
-      (u) => u.name === "General of the Empire",
+    const general = defined(
+      loadBB("empire-nuln").units.find(
+        (u) => u.name === "General of the Empire",
+      ),
     );
     expect(general.specialRules.map((r) => r.id)).toContain("hold the line!");
   });
@@ -110,11 +113,9 @@ describe("Battle Builder lists from many armies", () => {
         savePhaseIndex(i);
         renderGameScreen(army);
         const keys = new Set(
-          [...getApp().querySelectorAll("[data-info]")].map(
-            (b) => b.dataset.info,
-          ),
+          findAll(getApp(), "[data-info]").map((b) => b.dataset.info),
         );
-        const names = [...getApp().querySelectorAll("[data-info]")].map((b) =>
+        const names = findAll(getApp(), "[data-info]").map((b) =>
           b.textContent.trim(),
         );
         for (const [, chips] of stepInfo(army, subPhase.id, phase.id))
@@ -131,11 +132,9 @@ describe("Battle Builder lists from many armies", () => {
         savePhaseIndex(i);
         renderOpponentTurnScreen(army);
         const keys = new Set(
-          [...getApp().querySelectorAll("[data-info]")].map(
-            (b) => b.dataset.info,
-          ),
+          findAll(getApp(), "[data-info]").map((b) => b.dataset.info),
         );
-        const names = [...getApp().querySelectorAll("[data-info]")].map((b) =>
+        const names = findAll(getApp(), "[data-info]").map((b) =>
           b.textContent.trim(),
         );
         for (const [, chips] of opponentPhaseInfo(army, phase))
@@ -163,12 +162,12 @@ describe("Dwarfs from Battle Builder", () => {
       savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
       renderGameScreen(army);
     }
-    const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
-      el.textContent.includes(unitName),
+    const card = defined(
+      findAll(getApp(), "main .bg-wh-card").find((el) =>
+        el.textContent.includes(unitName),
+      ),
     );
-    return [...card.querySelectorAll("[data-info]")].map((b) =>
-      b.textContent.trim(),
-    );
+    return findAll(card, "[data-info]").map((b) => b.textContent.trim());
   };
 
   it("Deathblow is on a Doomseeker's card in both turns' combat", () => {
@@ -189,8 +188,10 @@ describe("Dwarfs from Battle Builder", () => {
     startGame(army);
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
     renderGameScreen(army);
-    const toggle = [...getApp().querySelectorAll("[data-effect-toggle]")].find(
-      (b) => b.dataset.effectToggle.includes("Dig In"),
+    const toggle = defined(
+      findAll(getApp(), "[data-effect-toggle]").find((b) =>
+        defined(b.dataset.effectToggle).includes("Dig In"),
+      ),
     );
     expect(toggle).toBeTruthy();
     toggle.click();
@@ -201,7 +202,7 @@ describe("Dwarfs from Battle Builder", () => {
 it("a Renegade unit keeps the options its template moves into a new group", () => {
   // the Bull Centaurs' great weapons and shields (3 × (4 + 3) points)
   const army = loadBB("chaos-dwarfs-garrison");
-  const bulls = army.units.find((u) => /bull centaur/i.test(u.name));
+  const bulls = defined(army.units.find((u) => /bull centaur/i.test(u.name)));
   expect(bulls.points).toBe(195);
 });
 
@@ -213,24 +214,25 @@ it("a unit named after its rider keeps its own name: Bloodcrushers of Khorne", (
 
 it("a Renegade unit has a profile under the default v1.5 too (the Despot)", () => {
   localStorage.clear();
-  const despot = loadBB("chaos-dwarfs-garrison").units.find((u) =>
-    /despot/i.test(u.name),
+  const despot = defined(
+    loadBB("chaos-dwarfs-garrison").units.find((u) => /despot/i.test(u.name)),
   );
   expect(despot.stats.length).toBeGreaterThan(0);
 });
 
 describe("monsters' attacks", () => {
+  /** @param {import("../types").Army} army @param {string} name */
   const card = (army, name) => {
     const d = document.createElement("div");
     d.innerHTML = renderCombatWeaponsContext(army);
-    return [...d.querySelectorAll(".bg-wh-card")]
-      .find((c) => c.textContent.includes(name))
-      .textContent.replace(/\s+/g, " ");
+    return defined(
+      findAll(d, ".bg-wh-card").find((c) => c.textContent?.includes(name)),
+    ).textContent?.replace(/\s+/g, " ");
   };
 
   it("a War Hydra: 2 Wicked Claws; Serrated Maws, one per Wound left", () => {
     const army = loadBB("dark-elves-monster-mash");
-    const hydra = army.units.find((u) => /hydra/i.test(u.name));
+    const hydra = defined(army.units.find((u) => /hydra/i.test(u.name)));
     expect(card(army, "War Hydra")).toMatch(/A2 WS4 S5 AP-2 Wicked Claws/);
     expect(card(army, "War Hydra")).toMatch(/A5 WS4 S5 - Serrated Maws/);
     saveCasualties(hydra.id, 2);

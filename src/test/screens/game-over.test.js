@@ -1,3 +1,4 @@
+import { find } from "../../dom.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderGameOverScreen } from "../../screens/game-over.js";
 import { loadArmy, startGame, getApp } from "../helpers.js";
@@ -70,7 +71,7 @@ describe("Game Over Screen", () => {
   it("footer Back navigates to game screen when not opponent turn", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderGameOverScreen(army);
-    getApp().querySelector("#back-btn-footer").click();
+    find(getApp(), "#back-btn-footer").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/game/1/strategy/start-of-turn");
   });
 
@@ -78,14 +79,14 @@ describe("Game Over Screen", () => {
     saveIsOpponentTurn(true);
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderGameOverScreen(army);
-    getApp().querySelector("#back-btn-footer").click();
+    find(getApp(), "#back-btn-footer").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/opponent/1/strategy");
   });
 
   it("New Game resets state and navigates to setup", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderGameOverScreen(army);
-    getApp().querySelector("#new-game-btn").click();
+    find(getApp(), "#new-game-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/");
     expect(getRound()).toBe(1);
     expect(getFirstTurn()).toBeNull();

@@ -36,5 +36,6 @@ export const WHATS_NEW_FIXES = [
   `An update waiting when you leave a game applies straight away; before, it could wait for the next launch.`,
   `Ethereal and Frenzy have icons (👻 💢) and colours too.`,
   `On an iPad or iPhone home-screen app, the header runs up behind the status bar instead of fading under it.`,
+  `The header's text sits below the iPad's status bar blur, so Round and Setup stay sharp.`,
   `The Rules Summary matches the rules: Panic tests (more than 25% lost in a phase; falls back or flees by models left), shooting To Hit modifiers, Overkill in challenges only, flank and rear bonuses, Falls Back in Good Order, Reserve Move and more.`,
 ];

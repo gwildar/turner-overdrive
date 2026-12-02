@@ -55,9 +55,9 @@ pack every year, so next year's pack should be mostly a data change.
 
 ## Goals
 
-- **Set-up right.** On the Scenario Setup screen, an optional "Square Based
-  Seasonal Battles" choice, then a scenario (1–6) and a layout (A–C). The
-  scenario:
+- **Set-up right.** On the Scenario Setup screen, an optional Square Based
+  pack (any year's, the newest first and chosen by default), then a
+  scenario (1–6) and a layout (A–C). The scenario:
   - ticks its required secondaries and locks them on (Strategic Locations
     with its count), offers the ones it allows, and hides the rest;
   - shows the layout's map, tap to open full-screen and zoom;
@@ -150,9 +150,8 @@ bigger). The format is one setting in the crop script.
 
 - **Data:** `src/data/scenario-packs/square-based-2025.js` (the pack's id,
   name, year, link, scenarios, secret objectives) and an index listing the
-  packs, one marked current. Scenario Setup offers the current pack only.
-  A saved game keeps the pack id it was started with, and old packs stay
-  in the index (not offered) so it still resolves.
+  packs, newest first. Scenario Setup offers every pack, older ones too.
+  A saved game keeps the pack id it was started with.
 - **Images:** `public/scenarios/square-based-2025/s2-b.webp` and the like,
   plus the Strategic Locations diagrams; cached for offline use by the
   service worker like the rest of the app. The crop script lives in

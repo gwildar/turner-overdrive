@@ -29,7 +29,7 @@ describe("Deployment screen", () => {
     expect(header.textContent).toContain("Deploy");
     expect(header.textContent).toContain("Formations");
     expect(header.textContent).toContain("First Turn");
-    expect(header.querySelector("#setup-army-btn")).toBeTruthy();
+    expect(header.querySelector("#setup-army-btn")).toBeNull();
   });
 
   it("shows Next button and Back button", () => {

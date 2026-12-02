@@ -1,5 +1,4 @@
 import { confirmNewGame } from "./game-header.js";
-import { navigate } from "../navigate.js";
 
 const SETUP_PHASES = [
   { id: "spells", label: "Select Spells", bg: "bg-wh-setup-spells" },
@@ -20,14 +19,11 @@ export function renderSetupHeader(army, currentPhaseId) {
     <header class="bg-wh-surface border-b border-wh-border p-3">
       <div class="flex justify-between items-center mb-2">
         <div class="flex items-center gap-2">
-          <button id="setup-army-btn" class="text-wh-muted hover:text-wh-accent text-sm transition-colors" aria-label="Home: your army and the start screen">
-            &#8962; Home
-          </button>
+          <span class="font-mono font-black text-wh-accent">Setup</span>
           <span class="text-wh-muted text-sm hidden sm:inline">|</span>
           <span class="text-sm text-wh-accent hidden sm:inline">${army.name}</span>
         </div>
         <div class="flex items-center gap-3">
-          <span class="font-mono font-black text-wh-accent">Setup</span>
           <button id="setup-new-game-btn"
             class="text-xs text-wh-muted hover:text-wh-red border border-wh-border px-2 py-1 rounded transition-colors">
             New Game
@@ -54,10 +50,8 @@ export function renderSetupHeader(army, currentPhaseId) {
   `;
 }
 
+/** No Home button: the first screen's Back goes to the start screen */
 export function bindSetupHeaderEvents() {
-  document.getElementById("setup-army-btn")?.addEventListener("click", () => {
-    navigate("/");
-  });
   document
     .getElementById("setup-new-game-btn")
     ?.addEventListener("click", confirmNewGame);

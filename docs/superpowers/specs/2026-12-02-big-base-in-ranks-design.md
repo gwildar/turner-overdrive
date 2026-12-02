@@ -4,13 +4,16 @@ Cauldron of Blood, Screaming Bell, Plague Furnace. Approved 2026-12-02.
 
 ## Why
 
-These heavy chariots may join infantry (Will of the Gods, Pushed Into
-Battle) and are "placed in the centre of the front rank". Their base (60–75
-× 100 mm) fills a 3 × 4 block of 25 mm places, which changes the unit's
-ranks. The rules don't say whether the block counts toward ranks
-(tow.whfb.app: Rank Bonus needs "sufficient models" in a rank; only the
-fighting rank is assumed complete). We count it: otherwise such a unit would
-need to be 8+ wide for even +1, which isn't how it's played.
+These heavy chariots may join infantry of Unit Strength 10+ (Will of the
+Gods, Pushed Into Battle) and are "placed in the centre of the front rank".
+Their base (60–75 × 100 mm) fills a 3 × 4 block of 25 mm places, which
+pushes the rank and file outwards and backwards.
+
+**Revised 2026-12-02:** the block's places do _not_ count toward ranks. The
+official FAQ (v1.5.3, "If a unit contains models of two different troop
+types…") says the majority's troop type decides the Rank Bonus, and a heavy
+chariot has no models per rank. So a rank counts only with enough rank and
+file of its own, and the bonus is +1 for each such rank behind the first.
 
 A 60 mm wide base is 2.4 places of 25 mm; rank and file can't stand in the
 leftover 10 mm, so it takes 3 files, the same as a 75 mm base.
@@ -19,9 +22,12 @@ leftover 10 mm, so it takes 3 files, the same as a 75 mm base.
 
 - A joined Cauldron, Bell or Furnace fills 3 places in each of the unit's
   first 4 ranks. Rank and file fill the remaining places, front to back.
-- The block's places count as models for each rank and the Rank Bonus, on
-  the Formations screen and on the in-game combat cards (same maths,
-  `formationOf`).
+- The block's places don't count as models: a rank counts with enough rank
+  and file of its own, on the Formations screen and on the in-game combat
+  cards (same maths, `formationOf`). The summary says when the ranks beside
+  the block fall short.
+- A big base only joins a unit of Unit Strength 10+ (checked when joining;
+  nothing makes it leave if casualties take the unit below 10).
 - The Formations screen draws the block as one 3 × 4 tile in the centre of
   the front rank, among the dots; characters on foot in the front rank sit
   beside it.

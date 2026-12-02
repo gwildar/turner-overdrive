@@ -141,6 +141,10 @@ export function joinBlockers(char, unit) {
   );
   // one that lets this character join it anyway (Ungrim with Slayers, a
   // Virtue of Empathy with peasants)
+  // a big base (Will of the Gods, Pushed Into Battle) only joins a unit of
+  // Unit Strength 10+
+  if (char.mount?.footprint && (unit.unitStrength ?? 0) < 10)
+    return ["Unit Strength under 10"];
   if (charJoin.some(({ j }) => j.mayJoin?.some(unitIs))) return [];
   // a mount that may join these though Lumbering (Pushed Into Battle: the
   // Screaming Bell with Clanrats or Stormvermin)

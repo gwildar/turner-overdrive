@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-02-big-base-in-ranks-design.md`
 
+> **Revised after Task 4 (FAQ v1.5.3):** the block's places don't count toward ranks. `blockRanks` counts a rank by its own rank and file, and the bonus is +1 for each such rank behind the first. Big bases only join units of Unit Strength 10+. The tests in `big-base-ranks.test.js` hold the revised values; the values in Task 3 below are the originals.
+
 ## Global Constraints
 
 - The footprint is exactly `{ files: 3, ranks: 4 }` for all three mounts.

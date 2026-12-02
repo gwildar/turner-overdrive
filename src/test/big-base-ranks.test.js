@@ -56,6 +56,7 @@ describe("Pushed Into Battle: who the Bell and Furnace join", () => {
     testUnit({
       id,
       name: id,
+      unitStrength: 20,
       stats: [{ troopType: ["RI"] }],
       specialRules: resolveSpecialRules("Close Order", draft),
       mount,
@@ -83,6 +84,15 @@ describe("Pushed Into Battle: who the Bell and Furnace join", () => {
     expect(joinBlockers(priest, clanrats)).not.toEqual([]);
   });
 
+  it("only a unit of Unit Strength 10+", () => {
+    const seer = model(
+      "grey-seer.1",
+      findMount("Screaming Bell {renegade}", draft),
+    );
+    const few = testUnit({ ...clanrats, unitStrength: 9 });
+    expect(joinBlockers(seer, few)).toEqual(["Unit Strength under 10"]);
+  });
+
   it("the v1.5 Bell still joins nothing", () => {
     const seer = model("grey-seer.1", findMount("Screaming Bell", v15));
     expect(joinBlockers(seer, clanrats)).not.toEqual([]);
@@ -100,25 +110,31 @@ describe("blockRanks", () => {
     });
   });
 
-  it("15 models 5 wide with a block: 5·5·5·5·5·2, +2", () => {
+  it("15 models 5 wide: the block's ranks hold 2 each and don't count; +1 from the 5th", () => {
     expect(blockRanks(15, 5, RI, F)).toEqual({
       sizes: [5, 5, 5, 5, 5, 2],
       ranks: 6,
-      counting: 5,
-      bonus: 2,
+      counting: 1,
+      bonus: 1,
     });
   });
 
-  it("10 models 5 wide: the block's ranks are full, +2", () => {
+  it("10 models 5 wide: no rank has 5 Witch Elves, no bonus", () => {
     const r = blockRanks(10, 5, RI, F);
     expect(r.sizes).toEqual([5, 5, 5, 5, 2]);
-    expect(r.bonus).toBe(2);
+    expect(r.bonus).toBe(0);
   });
 
   it("the block's ranks are there even when the models run out", () => {
     const r = blockRanks(4, 5, RI, F);
     expect(r.sizes).toEqual([5, 5, 3, 3]);
-    expect(r.bonus).toBe(1);
+    expect(r.bonus).toBe(0);
+  });
+
+  it("8 wide: 5 models beside the block in each of its ranks, full bonus", () => {
+    const r = blockRanks(32, 8, RI, F);
+    expect(r.sizes).toEqual([8, 8, 8, 8, 8, 4]);
+    expect(r.bonus).toBe(2);
   });
 
   it("under 5 wide no rank counts", () => {
@@ -151,6 +167,14 @@ describe("formationOf with a big base", () => {
     expect(f.rankSizes).toEqual(
       blockRanks(witchElves.strength, f.width, f, f.block).sizes,
     );
+  });
+
+  it("the block's places don't count: 24 Witch Elves 6 wide claim +2", () => {
+    const { hag, witchElves } = pieces();
+    saveFormationWidth(witchElves.id, 6);
+    // 3 beside the Cauldron in each of its 4 ranks, then 6, 6: two ranks
+    expect(witchElves.strength).toBe(24);
+    expect(formationOf(witchElves, [hag], { atStart: true })?.bonus).toBe(2);
   });
 
   it("is never narrower than the block", () => {

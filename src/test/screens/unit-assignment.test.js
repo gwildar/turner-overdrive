@@ -284,6 +284,22 @@ describe("Formations: a Cauldron of Blood in the Witch Elves' ranks", () => {
     );
   });
 
+  it("only ranks with 5 Witch Elves of their own are marked +1", () => {
+    saveFormationWidth(witchElves.id, 6);
+    renderUnitAssignmentScreen(army);
+    const grid = defined(find(card(), "[data-formation-block]").parentElement);
+    const labels = [...grid.children].map((el) => el.textContent);
+    expect(labels.filter((t) => t === "+1")).toHaveLength(2);
+  });
+
+  it("says the ranks beside the Cauldron don't count", () => {
+    saveFormationWidth(witchElves.id, 6);
+    renderUnitAssignmentScreen(army);
+    const summary = find(card(), "[data-formation-summary]").textContent;
+    expect(summary).toContain("ranks beside the Cauldron of Blood don't count");
+    expect(summary).not.toContain("rear rank doesn't count");
+  });
+
   it("can't be narrower than the Cauldron", () => {
     saveFormationWidth(witchElves.id, 3);
     renderUnitAssignmentScreen(army);

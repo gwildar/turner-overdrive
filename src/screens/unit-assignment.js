@@ -198,15 +198,17 @@ function renderBlockDots(f, block) {
     c < start ? start - c : c - (start + block.files) + 1;
   let bonusSoFar = 0;
   const cells = f.rankSizes.flatMap((places, r) => {
-    const counts = places >= f.perRank && f.width >= f.perRank;
+    const inBlock = r < block.ranks;
+    // only the rank and file count: the base's places aren't theirs
+    const models = places - (inBlock ? block.files : 0);
+    const counts = models >= f.perRank && f.width >= f.perRank;
     const adds = counts && r > 0 && bonusSoFar < f.max;
     if (adds) bonusSoFar++;
     const label = adds ? "+1" : r === 0 ? "front" : counts ? "" : "–";
-    const inBlock = r < block.ranks;
     const free = columns.filter(
       (c) => !inBlock || c < start || c >= start + block.files,
     );
-    const filled = free.slice(0, places - (inBlock ? block.files : 0));
+    const filled = free.slice(0, models);
     const chars = new Set(
       r === 0
         ? [...filled]
@@ -280,13 +282,17 @@ function renderFormation(unit, f) {
     </div>`;
   }
 
+  // a big base: the ranks beside it short of perRank rank and file
+  const besideShort = f.block != null && f.width - f.block.files < f.perRank;
   const rearShort = f.ranks > f.countingRanks && f.width >= f.perRank;
   const note =
     f.width < f.perRank
       ? ` · under ${f.perRank} wide, no ranks count`
-      : rearShort
-        ? " · rear rank doesn't count"
-        : "";
+      : besideShort && f.block
+        ? ` · ranks beside the ${f.block.name} don't count`
+        : rearShort
+          ? " · rear rank doesn't count"
+          : "";
   // suggestions only when there's a Rank Bonus to be had
   const deepest = f.perRank;
   const canClaim = blockRanks(f.models, deepest, f, f.block).bonus > 0;

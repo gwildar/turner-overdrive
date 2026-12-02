@@ -161,3 +161,12 @@ describe("army rules on joining", () => {
     ).toEqual([]);
   });
 });
+
+describe("units no character can join", () => {
+  it("a Lumbering unit (a War Hydra) can't be joined at all; others can", async () => {
+    const { canBeJoined } = await import("../utils/characters.js");
+    expect(canBeJoined(model("MCr"))).toBe(false);
+    expect(canBeJoined(model("HCh"))).toBe(false);
+    expect(canBeJoined(model("RI", ["Loner"]))).toBe(true);
+  });
+});

@@ -81,6 +81,15 @@ function rulesOf(u) {
 }
 
 /**
+ * Whether any character could ever join this unit: not a Lumbering one
+ * (a War Hydra, a monster, a heavy chariot)
+ * @param {import("../types").Unit} unit
+ */
+export function canBeJoined(unit) {
+  return !rulesOf(unit).some((r) => r.joining === "none");
+}
+
+/**
  * Whether a model is what a joining rule names: a rule it has, a magic
  * item it carries (an Elven Honour), "general", or its unit ("slayers")
  * @param {import("../types").Unit} u

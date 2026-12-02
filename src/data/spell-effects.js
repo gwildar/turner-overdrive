@@ -4,7 +4,7 @@
  * Keyed by spell name, as in LORES (src/data/spells.js).
  * @type {Record<string, string>}
  */
-export const SPELL_EFFECTS = {
+const SPELL_EFFECTS = {
   "'Ere We Go!":
     "This turn: friendly units in the caster's Command range +3\" max charge range, may add +D3 to Charge rolls.",
   "'Neath The Shaden Wodespan":

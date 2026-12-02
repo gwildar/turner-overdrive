@@ -2332,20 +2332,6 @@ export const MISFIRE_TABLES = {
   },
 };
 
-/**
- * Match a unit's equipment strings against known ranged weapons.
- * Returns the matched weapon key (normalised name from RANGED_WEAPONS) or null.
- */
-export function matchWeapon(equipmentStr) {
-  const lower = equipmentStr.toLowerCase();
-  for (const [key, weapon] of Object.entries(RANGED_WEAPONS)) {
-    if (lower.includes(key)) {
-      return weapon.name;
-    }
-  }
-  return null;
-}
-
 export function getWeapon(dict, key) {
   return dict[key] ?? dict[key.replace(/s$/, "")];
 }

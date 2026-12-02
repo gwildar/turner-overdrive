@@ -52,39 +52,6 @@ export const CORE_RULES = [
 
 export const SPECIAL_RULES = [...CORE_RULES, ...SUPPLEMENT_RULES];
 
-/**
- * Lore Familiar (Arcane Item, 30 pts)
- *
- * "The owner of a Lore Familiar does not randomly generate their spells.
- *  Instead, they may choose which spells they know from their chosen lore
- *  (including that lore's signature spell)."
- *
- * This affects army list building / spell selection — not a specific game phase.
- * Included here for reference when building spell-selection UI.
- */
-export const LORE_FAMILIAR = {
-  name: "Lore Familiar",
-  type: "Arcane Item",
-  points: 30,
-  description:
-    "The Wizard does not randomly generate spells. Instead, they choose which spells they know from their chosen lore (including the signature spell).",
-};
-
-/**
- * Arcane Familiar (Arcane Item, 15 pts)
- *
- * The bearer gains access to spells from two Lores of Magic.
- * Roll for each Lore separately; re-roll duplicates.
- * May discard one randomly generated spell and replace with that Lore's signature spell.
- */
-export const ARCANE_FAMILIAR = {
-  name: "Arcane Familiar",
-  type: "Arcane Item",
-  points: 15,
-  description:
-    "Bearer has access to two Lores of Magic. Roll for each separately, re-roll duplicates. May swap one random spell for that Lore's signature spell.",
-};
-
 // ─── Helpers ────────────────────────────────────────────────────────
 
 /**

@@ -150,7 +150,7 @@ export function clearArmy() {
 /**
  * @returns {Record<string, string>}
  */
-export function getActiveLores() {
+function getActiveLores() {
   return load(KEYS.activeLores, {});
 }
 
@@ -275,7 +275,7 @@ export function getScores() {
 /**
  * @param {import("./types").Scores} scores
  */
-export function saveScores(scores) {
+function saveScores(scores) {
   save(KEYS.scores, scores);
 }
 
@@ -319,7 +319,7 @@ export function saveTimings(timings) {
  * @param {number} phaseIdx
  * @param {number} duration
  */
-export function recordTiming(round, isOpponentTurn, phaseIdx, duration) {
+function recordTiming(round, isOpponentTurn, phaseIdx, duration) {
   const turnKey = isOpponentTurn ? "opponent" : "you";
   const timings = getTimings();
   if (!timings[round]) {
@@ -345,7 +345,7 @@ export function getStartTime() {
 /**
  * @param {number | null} time
  */
-export function saveStartTime(time) {
+function saveStartTime(time) {
   save(KEYS.startTime, time);
 }
 
@@ -606,7 +606,7 @@ export function saveTemplateToolSettings(settings) {
 // default version (see SUPPLEMENT_VERSIONS in data/supplements/index.js).
 
 /** @returns {Record<string, string>} */
-export function getSupplementVersions() {
+function getSupplementVersions() {
   return load(KEYS.supplementVersions, {});
 }
 

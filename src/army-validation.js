@@ -1,4 +1,4 @@
-export function getRawUnits(rawJson) {
+function getRawUnits(rawJson) {
   if (rawJson.game !== "the-old-world") return [];
   return [
     ...(rawJson.characters || []),

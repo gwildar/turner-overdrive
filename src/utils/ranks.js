@@ -12,7 +12,7 @@ import { isCharacter } from "./characters.js";
 import { formationNow, formationsOf } from "./formations.js";
 
 /** Models a rank needs to count, and the maximum Rank Bonus, by troop type */
-export const TROOP_RANKS = {
+const TROOP_RANKS = {
   RI: { perRank: 5, max: 2 }, // Regular Infantry
   HI: { perRank: 4, max: 2 }, // Heavy Infantry
   MI: { perRank: 3, max: 2 }, // Monstrous Infantry
@@ -163,15 +163,4 @@ export function widestAtBestBonus(models, rules) {
   for (let w = rules.perRank; w <= models; w++)
     if (rankBonus(models, w, rules).bonus === best) widest = w;
   return widest;
-}
-
-/**
- * How many casualties the block can take before its Rank Bonus drops, or
- * null when it has none to lose
- * @param {number} models
- * @param {number} width
- * @param {{ perRank: number, max: number }} rules
- */
-export function casualtiesBeforeBonusDrops(models, width, rules) {
-  return casualtiesBefore(models, (n) => rankBonus(n, width, rules).bonus);
 }

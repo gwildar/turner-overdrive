@@ -6,10 +6,7 @@ import {
   getScenarioOptions,
   saveScenarioOptions,
 } from "../../state.js";
-import {
-  renderMiscastPanel,
-  renderMiscastTable,
-} from "../../context/miscast.js";
+import { renderMiscastTable } from "../../context/miscast.js";
 import * as Nav from "../../navigate.js";
 
 describe("Scenario Setup Screen", () => {
@@ -94,14 +91,13 @@ describe("Scenario Setup Screen — Disastrous Miscasts", () => {
   });
 
   it("switches both miscast tables to the Disastrous Miscast table", () => {
-    expect(renderMiscastPanel()).toContain("Dimensional Cascade");
+    expect(renderMiscastTable()).toContain("Dimensional Cascade");
     expect(renderMiscastTable()).not.toContain("A Tear in Reality");
 
     saveScenarioOptions({ ...getScenarioOptions(), disastrousMiscasts: true });
-    expect(renderMiscastPanel()).toContain("Disastrous Miscast Table");
-    expect(renderMiscastPanel()).toContain("A Tear in Reality");
+    expect(renderMiscastTable()).toContain("A Tear in Reality");
     expect(renderMiscastTable()).toContain("The Price of Power");
-    expect(renderMiscastPanel()).not.toContain("Dimensional Cascade");
+    expect(renderMiscastTable()).not.toContain("Dimensional Cascade");
   });
 
   it("options saved before the setting existed default to the standard table", () => {
@@ -110,6 +106,6 @@ describe("Scenario Setup Screen — Disastrous Miscasts", () => {
       JSON.stringify({ domination: true, specialFeatures: false }),
     );
     expect(getScenarioOptions().disastrousMiscasts).toBe(false);
-    expect(renderMiscastPanel()).toContain("Dimensional Cascade");
+    expect(renderMiscastTable()).toContain("Dimensional Cascade");
   });
 });

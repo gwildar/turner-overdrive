@@ -35,7 +35,7 @@ const toggle = (attr, label, pressed, tone = "red") =>
  * What a unit's losses give away now, or how far it is from half
  * @param {import("../types").Casualties} c
  */
-export function vpLine(c) {
+function vpLine(c) {
   const why = {
     destroyed: "destroyed",
     fleeing: "½ if still fleeing at the end",

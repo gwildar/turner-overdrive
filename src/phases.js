@@ -211,8 +211,3 @@ export function subPhaseIdsFor(subPhaseId) {
     ...(step?.subPhase.merges || []),
   ]);
 }
-
-/** Every sub-phase id rules and items may name, merged ones included */
-export const ALL_SUB_PHASE_IDS = PHASES.flatMap((p) =>
-  p.subPhases.flatMap((s) => [s.id, ...(s.merges || [])]),
-);

@@ -89,7 +89,7 @@ export function addEffect(e) {
 }
 
 /** @param {string} id */
-export function endEffect(id) {
+function endEffect(id) {
   saveActiveEffects(activeEffects().filter((x) => x.id !== id));
 }
 
@@ -98,7 +98,7 @@ export function endEffect(id) {
  * @param {string[]} unitIds
  * @param {(e: ActiveEffect) => boolean} [only]
  */
-export function effectsOn(unitIds, only = () => true) {
+function effectsOn(unitIds, only = () => true) {
   return activeEffects().filter((e) => unitIds.includes(e.unitId) && only(e));
 }
 

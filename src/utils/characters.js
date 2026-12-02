@@ -6,7 +6,7 @@ import { hasRule, normaliseRuleName } from "../helpers.js";
 import { troopTypeOf } from "./ranks.js";
 
 /** Army list categories that hold characters */
-export const CHARACTER_CATEGORIES = new Set(["characters", "lords", "heroes"]);
+const CHARACTER_CATEGORIES = new Set(["characters", "lords", "heroes"]);
 
 /** @param {import("../types").Unit} unit */
 export function isCharacter(unit) {

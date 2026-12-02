@@ -4,7 +4,7 @@ import {
   rankRules,
   lanceRanks,
   widestAtBestBonus,
-  casualtiesBeforeBonusDrops,
+  casualtiesBefore,
   joinsRanks,
 } from "../utils/ranks.js";
 import { formationOf } from "../context/formation.js";
@@ -67,9 +67,11 @@ describe("width suggestions", () => {
 
   it("casualties before the bonus drops", () => {
     // 5 wide, +3 needs 4 ranks: 20 models, so 13 can go
-    expect(casualtiesBeforeBonusDrops(33, 5, RI_HORDE)).toBe(13);
-    expect(casualtiesBeforeBonusDrops(10, 5, RI)).toBe(0);
-    expect(casualtiesBeforeBonusDrops(4, 5, RI)).toBeNull();
+    const before = (models, width, rules) =>
+      casualtiesBefore(models, (n) => rankBonus(n, width, rules).bonus);
+    expect(before(33, 5, RI_HORDE)).toBe(13);
+    expect(before(10, 5, RI)).toBe(0);
+    expect(before(4, 5, RI)).toBeNull();
   });
 });
 

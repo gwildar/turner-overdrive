@@ -1,9 +1,14 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { findRule } from "../data/special-rules.js";
-import {
-  renderSpecialRulesContext,
-  renderSpecialRulesForPhase,
-} from "../context/special-rules-context.js";
+import { renderSpecialRulesContext } from "../context/special-rules-context.js";
+import { opponentPhaseInfo } from "../context/chips.js";
+
+/** The rules your opponent's turn shows for a phase, as chip names */
+const opponentRules = (army, phase) =>
+  [...opponentPhaseInfo(army, phase).values()]
+    .flat()
+    .map((c) => c.name)
+    .join(", ");
 import { PHASES } from "../phases.js";
 import { resolveSpecialRules, computeWard } from "../parsers/resolve.js";
 import { loadArmy } from "./helpers.js";
@@ -60,7 +65,7 @@ describe("Veteran rule — shoot phase visibility", () => {
 
   it("does appear on opponent's shooting phase", () => {
     const shootingPhase = PHASES.find((p) => p.id === "shooting");
-    const html = renderSpecialRulesForPhase(makeVeteranArmy(), shootingPhase);
+    const html = opponentRules(makeVeteranArmy(), shootingPhase);
     expect(html).toContain("Veteran");
   });
 });
@@ -139,7 +144,7 @@ describe("Shooting: firing rules on your turn, defensive rules on your opponent'
   const yourShoot = (owbText) =>
     renderSpecialRulesContext(armyWithRule(owbText), { id: "shoot" });
   const opponentShooting = (owbText) =>
-    renderSpecialRulesForPhase(armyWithRule(owbText), shooting);
+    opponentRules(armyWithRule(owbText), shooting);
 
   it.each(["Quick Shot", "Volley Fire", "Multiple Shots"])(
     "%s: your Shoot step only",

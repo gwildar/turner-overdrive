@@ -3,6 +3,7 @@ import { saveSpellSelections } from "../state.js";
 import { renderMagicPanel } from "../context/magic.js";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { loadArmy, startGame } from "./helpers.js";
+import { joinBlockers } from "../utils/characters.js";
 import {
   resolveSpecialRules,
   resolveStats,
@@ -471,9 +472,10 @@ describe("resolveMagicItems draft awareness", () => {
 });
 
 describe("resolveSpecialRules draft awareness", () => {
-  it("with v1.5, 'altar of khaine' resolves to bare entry (not draft rule)", () => {
+  it("with v1.5, 'altar of khaine' resolves to the v1.5 rule (not the draft's)", () => {
     const rules = resolveSpecialRules("Altar of Khaine", DE_V15);
-    expect(rules[0].id).toBeNull();
+    expect(rules[0].id).toBe("altar of khaine");
+    expect(rules[0].description).toContain("Renegade Legacy Pack v1.5");
   });
 
   it("with the v1.5.2.2 draft, 'altar of khaine' resolves to the de-renegade rule", () => {
@@ -615,5 +617,41 @@ describe("supplement version integration — from-owb parse pipeline", () => {
       c.factionLores.includes("naggaroth-renegade"),
     );
     expect(hasRenegade).toBe(true);
+  });
+});
+
+describe("Death Hag on a Cauldron of Blood joins Witch Elves", () => {
+  afterEach(() => saveSupplementVersion("de-renegade", "v1.5"));
+
+  /** The draft list's Death Hag on her Cauldron, and units to join */
+  const pieces = () => {
+    const army = loadArmy("de-renegade-draft");
+    /** @param {string} key */
+    const unit = (key) =>
+      defined(army.units.find((u) => u.id.startsWith(`${key}.`)));
+    const witchElves = unit("witch-elves");
+    return {
+      hag: unit("death-hag"),
+      witchElves,
+      // the list has none: Witch Elves under another name
+      executioners: { ...witchElves, id: "har-ganeth-executioners.x" },
+      darkRiders: unit("dark-riders"),
+    };
+  };
+
+  it("v1.5.2.2: Witch Elves only (not Executioners: she gives them her Blessings)", () => {
+    saveSupplementVersion("de-renegade", "v1.5.2.2");
+    const { hag, witchElves, executioners, darkRiders } = pieces();
+    expect(joinBlockers(hag, witchElves)).toEqual([]);
+    expect(joinBlockers(hag, executioners)).not.toEqual([]);
+    expect(joinBlockers(hag, darkRiders)).not.toEqual([]);
+  });
+
+  it("v1.5: Witch Elves only", () => {
+    saveSupplementVersion("de-renegade", "v1.5");
+    const { hag, witchElves, executioners, darkRiders } = pieces();
+    expect(joinBlockers(hag, witchElves)).toEqual([]);
+    expect(joinBlockers(hag, executioners)).not.toEqual([]);
+    expect(joinBlockers(hag, darkRiders)).not.toEqual([]);
   });
 });

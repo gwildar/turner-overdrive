@@ -1346,6 +1346,7 @@ const UNITS = {
     shared: {
       crewed: true,
       rules: [
+        "Altar of Khaine",
         "Blessings of Khaine",
         "Close Order",
         "Dragged Along",

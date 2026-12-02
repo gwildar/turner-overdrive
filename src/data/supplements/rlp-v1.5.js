@@ -781,6 +781,17 @@ const SUPPLEMENT = {
     },
 
     // ── Dark Elves ───────────────────────────────────────────────────
+    // The Death Hag on her Cauldron of Blood is a heavy chariot, Lumbering,
+    // but may join Witch Elves (as in the v1.5.2.2 draft)
+    {
+      id: "altar of khaine",
+      displayName: "Altar of Khaine",
+      joinRules: { mayJoin: ["witch-elves"] },
+      passive: true,
+      description:
+        "A Death Hag on a Cauldron of Blood may join a unit of Witch Elves. (Renegade Legacy Pack v1.5)",
+      phases: [],
+    },
     // Note: OWB exports "Murderous {renegade}" — this resolves via the draft
     // supplement's murderous-renegade alias. v1.5 scope: first round only;
     // draft scope: all rounds. Both apply to non-magical weapons only.

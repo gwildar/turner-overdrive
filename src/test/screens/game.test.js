@@ -1935,3 +1935,15 @@ describe("weapons from unit names and rule qualifiers", () => {
     );
   });
 });
+
+describe("Combat phase with a Death Hag", () => {
+  it("shows the gift taken (Rune of Khaine), not the Gifts of Khaine choice", () => {
+    const army = loadArmy("de-renegade-draft");
+    startGame(army);
+    savePhaseIndex(9); // choose-fight
+    renderGameScreen(army);
+    const text = getApp().textContent;
+    expect(text).not.toMatch(/Gifts of Khaine/);
+    expect(text).toMatch(/Rune of Khaine/);
+  });
+});

@@ -717,10 +717,22 @@ export function resolveSpecialRules(rulesString, ruleset = CORE_RULESET) {
     // Look up in rule index. Check annotated form first (so variant-specific
     // aliases like "Murderous {renegade}" resolve before falling back to the standard
     // "Murderous" entry), then clean form.
+    // and an ellipsis however it's spaced ("If One Head is Severed …
+    // Another Takes Its Place")
+    const ellipses = (/** @type {string} */ n) => {
+      const bare = n.replace(/\s*(?:\u2026|\.\.\.)\s*/g, "\u2026");
+      return bare === n
+        ? []
+        : [
+            bare,
+            bare.replace(/\u2026/g, "... "),
+            bare.replace(/\u2026/g, "..."),
+          ];
+    };
     const found =
-      index.get(part.toLowerCase()) ||
-      (cleanPart !== part ? index.get(cleanPart.toLowerCase()) : null) ||
-      null;
+      [part, cleanPart, ...ellipses(cleanPart)]
+        .map((n) => index.get(n.toLowerCase()))
+        .find(Boolean) ?? null;
 
     if (found) {
       rules.push(found);

@@ -107,3 +107,26 @@ it("a slain character in a unit fades; the unit doesn't", () => {
   expect(master.className).toContain("opacity-60");
   expect(elves.className).not.toContain("opacity-60");
 });
+
+describe("Stomp links", () => {
+  beforeEach(() => fight("tsn-june"));
+
+  it("each Stomp opens its own value, not another unit's", () => {
+    const stomps = findAll(getApp(), "main [data-info]").filter((b) =>
+      b.textContent.includes("Stomp "),
+    );
+    const values = new Set(
+      stomps.map((b) => b.textContent.trim().split("Stomp ")[1]),
+    );
+    expect(values.size).toBeGreaterThan(1); // D3 and D3+1
+    for (const b of stomps) {
+      const value = b.textContent.trim().split("Stomp ")[1];
+      b.click();
+      const title = defined(
+        byId("info-sheet").querySelector("h2, h3, .font-bold"),
+      ).textContent;
+      const shown = title.match(/\(([^)]*)\)/)?.[1];
+      if (shown) expect(shown).toBe(value);
+    }
+  });
+});

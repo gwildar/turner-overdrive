@@ -1,4 +1,4 @@
-import { blastTemplateButton } from "../tools/launchers.js";
+import { blastTemplateButton, armyListButton } from "../tools/launchers.js";
 import { PHASES } from "../phases.js";
 import { PHASE_BG } from "../helpers.js";
 import { resetGame, saveFirstTurn } from "../state.js";
@@ -46,6 +46,7 @@ export function renderGameHeader({
         </div>
         <div class="flex items-center gap-3">
           <span class="font-mono ${isOpponentTurn ? "" : "font-black "}text-wh-accent">Round ${round}</span>
+          ${armyListButton()}
           ${blastTemplateButton({ label: "&#9678;", className: "text-base leading-none text-wh-muted hover:text-wh-accent border border-wh-border px-2 py-1 rounded transition-colors" })}
           ${isOpponentTurn ? `<span class="text-xs text-wh-red font-semibold border border-wh-red px-2 py-0.5 rounded">Opp</span>` : ""}
           <button id="new-game-btn"

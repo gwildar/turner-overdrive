@@ -14,14 +14,32 @@ export function blastTemplateButton({ size = null, label, className } = {}) {
     title="Blast template${size ? ` (${size}")` : ""}" aria-label="Open the blast template tool${size ? ` (${size}")` : ""}">${text}</button>`;
 }
 
+/**
+ * A button that opens the army list: every unit's profile, kit and rules
+ * @param {{ className?: string }} [opts]
+ */
+export function armyListButton({ className } = {}) {
+  return `<button type="button" data-army-list
+    class="${className ?? "text-base leading-none text-wh-muted hover:text-wh-accent border border-wh-border px-2 py-1 rounded transition-colors"}"
+    title="Army list" aria-label="Open the army list">&#128220;</button>`;
+}
+
 let installed = false;
 
-/** Opens tools from any [data-blast-template] button, on any screen */
+/** Opens tools from any [data-blast-template] or [data-army-list] button */
 export function installToolLaunchers() {
   if (installed) return;
   installed = true;
   document.addEventListener("click", async (e) => {
     const target = /** @type {HTMLElement} */ (e.target);
+    const list = /** @type {HTMLElement | null} */ (
+      target.closest?.("[data-army-list]")
+    );
+    if (list) {
+      const { openArmyList } = await import("./army-list-sheet.js");
+      openArmyList({ opener: list });
+      return;
+    }
     const btn = /** @type {HTMLElement | null} */ (
       target.closest?.("[data-blast-template]")
     );

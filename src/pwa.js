@@ -10,6 +10,17 @@
 import { registerSW } from "virtual:pwa-register";
 import { onNavigate } from "./navigate.js";
 
+/**
+ * How long the new version gets to take over before the page reloads
+ * anyway. Chrome can stall the switch when a request (the start screen's
+ * icon) reaches the old service worker just as it stops; a reload finishes
+ * it.
+ */
+export const RELOAD_FALLBACK_MS = 3000;
+
+/** The page, for the fallback reload (a seam for tests) */
+export const page = { reload: () => window.location.reload() };
+
 /** How often an open app checks for a new version */
 const CHECK_EVERY_MS = 60 * 60 * 1000;
 
@@ -43,9 +54,14 @@ export function setupAutoUpdate() {
     },
   });
 
+  let applying = false;
   function applyIfSafe() {
-    // activate the new version and reload
-    if (updateReady && !isMidGamePath(window.location.pathname)) updateSW(true);
+    if (applying || !updateReady || isMidGamePath(window.location.pathname))
+      return;
+    applying = true;
+    // activate the new version: it reloads the page when it takes over
+    updateSW(true);
+    setTimeout(() => page.reload(), RELOAD_FALLBACK_MS);
   }
 
   onNavigate(applyIfSafe);

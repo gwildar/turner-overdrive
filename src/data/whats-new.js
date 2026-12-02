@@ -28,4 +28,6 @@ export const WHATS_NEW_FIXES = [
   `A crew's weapons show their Poisoned Attacks, even when the character riding carries a magic weapon.`,
   `A slain character fades on its unit's combat card.`,
   `The start screen's title sits on the left.`,
+  `In a game the header shows the round on the left; New Game is the way out (Home is on the setup screens), and the start screen says Continue Game while one is in progress.`,
+  `With a Cauldron, Bell or Furnace in a unit, the Formations hint says what +1 takes: 10 models 8 wide, 5 beside it in a rank. A unit can be one rank of every model and the block.`,
 ];

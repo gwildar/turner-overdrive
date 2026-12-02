@@ -5,13 +5,10 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Army list`,
-    text: `A 📜 button beside the blast template opens your whole army from any step: each unit's kit, magic items, special rules and profile, with a search box. Tap a rule or item to read it, for an opponent's question in any phase.`,
+    title: `Look Out, Sir!`,
+    text: `In your opponent's Shooting and Strategy phases, each character joined to a unit shows 🙋LOS:2+ while the unit has 5 or more rank and file of its troop type (champions count). Record casualties and it greys out with the reason. Protect Da Boss and Look-out Gnoblar need only 2; Look-out Gnoblar and Champions of Chrace add a re-roll.`,
   },
 ];
 
 /** Fixes in this release */
-export const WHATS_NEW_FIXES = [
-  `Monsters, behemoths and heavy chariots have no "+ Add character" list: no character can join them.`,
-  `iPhones no longer zoom in on two quick taps or when a box or list is tapped (pinch to zoom still works).`,
-];
+export const WHATS_NEW_FIXES = [];

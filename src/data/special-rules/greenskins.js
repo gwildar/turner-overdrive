@@ -146,6 +146,7 @@ const RULES = [
     description:
       "A character joined to this unit improves their armour save by 1 (max 1+). The character may use Look Out, Sir! with only 2 rank-and-file models present (instead of 5).",
     phases: ["choose-fight"],
+    lookOutSir: { minRankAndFile: 2 },
   },
   {
     id: "slimy shanks",

@@ -18,6 +18,7 @@ const kitOf = (unit) => unit.combatKit;
 export { HAND_WEAPON };
 import { formationOf } from "./formation.js";
 import { casualtiesOf } from "./casualties.js";
+import { lookOutSir } from "../utils/look-out-sir.js";
 import { combatSpellsOf, castingExtrasOf } from "./combat-spells.js";
 import {
   hasPrayed,
@@ -667,6 +668,14 @@ export function buildDefensiveStatsEntries(army) {
         casualties: casualtiesOf(c, {
           unitFleeing: Boolean(casualties.fleeing),
         }),
+        // champions count as rank and file; a single model's Wounds don't
+        lookOutSir: casualties.destroyed
+          ? null
+          : lookOutSir(
+              c,
+              u,
+              casualties.kind === "models" ? casualties.left : 1,
+            ),
       })),
     });
   }

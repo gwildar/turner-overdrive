@@ -11,7 +11,7 @@ import {
   saveFormationMode,
 } from "../state.js";
 import { formationOf } from "../context/formation.js";
-import { troopTypeOf, rankBonus } from "../utils/ranks.js";
+import { troopTypeOf, blockRanks } from "../utils/ranks.js";
 import {
   FORMATION_NAMES,
   formationNow,
@@ -150,6 +150,7 @@ const STEP_BTN =
  * @param {import("../types").Formation} f
  */
 function renderFormationDots(f) {
+  if (f.block) return renderBlockDots(f, f.block);
   const lance = f.mode === "lance";
   let bonusSoFar = 0;
   const rows = f.rankSizes.map((inRank, r) => {
@@ -180,6 +181,55 @@ function renderFormationDots(f) {
       ${row}`;
   });
   return `<div class="grid gap-x-2 gap-y-[2px] items-center overflow-x-auto ${lance ? "max-w-48" : ""}" style="grid-template-columns: auto 1fr" aria-hidden="true">${rows.join("")}</div>`;
+}
+
+/**
+ * The ranks with a big base in the middle (a Cauldron of Blood, a
+ * Screaming Bell): one grid, the base a single tile across the places it
+ * fills, rank and file in the rest, characters in the front rank beside it
+ * @param {import("../types").Formation} f
+ * @param {NonNullable<import("../types").Formation["block"]>} block
+ */
+function renderBlockDots(f, block) {
+  const start = Math.floor((f.width - block.files) / 2);
+  const columns = Array.from({ length: f.width }, (_, c) => c);
+  /** how far a column is from the base: characters stand next to it */
+  const fromBlock = (/** @type {number} */ c) =>
+    c < start ? start - c : c - (start + block.files) + 1;
+  let bonusSoFar = 0;
+  const cells = f.rankSizes.flatMap((places, r) => {
+    const counts = places >= f.perRank && f.width >= f.perRank;
+    const adds = counts && r > 0 && bonusSoFar < f.max;
+    if (adds) bonusSoFar++;
+    const label = adds ? "+1" : r === 0 ? "front" : counts ? "" : "–";
+    const inBlock = r < block.ranks;
+    const free = columns.filter(
+      (c) => !inBlock || c < start || c >= start + block.files,
+    );
+    const filled = free.slice(0, places - (inBlock ? block.files : 0));
+    const chars = new Set(
+      r === 0
+        ? [...filled]
+            .sort((a, b) => fromBlock(a) - fromBlock(b) || a - b)
+            .slice(0, f.charactersInRanks)
+        : [],
+    );
+    return [
+      `<span class="text-[9px] font-mono text-right leading-[0.5rem] mr-1.5 ${counts ? "text-wh-muted" : "text-wh-muted/50"}" style="grid-row: ${r + 1}; grid-column: 1">${label}</span>`,
+      ...filled.map((c) => {
+        const look = chars.has(c)
+          ? "bg-wh-text rounded-full"
+          : r === 0
+            ? "bg-wh-accent rounded-[2px]"
+            : counts
+              ? "bg-wh-accent-dim rounded-[2px]"
+              : "border border-wh-border rounded-[2px]";
+        return `<span class="w-2 h-2 ${look}" style="grid-row: ${r + 1}; grid-column: ${c + 2}"></span>`;
+      }),
+    ];
+  });
+  const tile = `<span data-formation-block title="${block.name}: ${block.files} × ${block.ranks} places" class="bg-wh-accent/30 border border-wh-accent rounded-[2px]" style="grid-row: 1 / span ${block.ranks}; grid-column: ${start + 2} / span ${block.files}"></span>`;
+  return `<div class="grid gap-[2px] items-center justify-start overflow-x-auto" style="grid-template-columns: auto repeat(${f.width}, 0.5rem); grid-auto-rows: 0.5rem" aria-hidden="true">${tile}${cells.join("")}</div>`;
 }
 
 /**
@@ -239,7 +289,7 @@ function renderFormation(unit, f) {
         : "";
   // suggestions only when there's a Rank Bonus to be had
   const deepest = f.perRank;
-  const canClaim = rankBonus(f.models, deepest, f).bonus > 0;
+  const canClaim = blockRanks(f.models, deepest, f, f.block).bonus > 0;
   const suggestions = !canClaim
     ? []
     : [
@@ -262,7 +312,7 @@ function renderFormation(unit, f) {
         <button type="button" class="${STEP_BTN}" data-width-unit="${unit.id}" data-delta="1" aria-label="Wider">+</button>
       </div>
       ${renderFormationDots(f)}
-      <div class="text-xs font-mono text-wh-muted" data-formation-summary>${f.width} wide × ${f.ranks} rank${f.ranks === 1 ? "" : "s"}${note} · <span class="text-wh-phase-combat font-semibold">Rank Bonus +${f.bonus}</span> (max +${f.max})</div>
+      <div class="text-xs font-mono text-wh-muted" data-formation-summary>${f.width} wide × ${f.ranks} rank${f.ranks === 1 ? "" : "s"}${note} · <span class="text-wh-phase-combat font-semibold">Rank Bonus +${f.bonus}</span> (max +${f.max})${f.block ? ` · ${f.block.name} fills ${f.block.files * f.block.ranks} places` : ""}</div>
       <div class="flex gap-1.5 flex-wrap">
         ${suggestions
           .map(
@@ -417,10 +467,14 @@ function bindFormationsScreen(army) {
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
       const unit = army.units.find((u) => u.id === btn.dataset.widthUnit);
-      const f = unit && formationOf(unit, [], { atStart: true });
+      // with its characters: a big base sets the narrowest it can be
+      const joined = unit
+        ? joinedCharacters(army, { keepDestroyed: true }).joinedTo(unit.id)
+        : [];
+      const f = unit && formationOf(unit, joined, { atStart: true });
       if (!f) return;
       const width = f.width + Number(btn.dataset.delta);
-      if (width < 1 || width > f.startModels) return; // one rank at most
+      if (width < (f.block?.files ?? 1) || width > f.startModels) return; // one rank at most
       saveFormationWidth(unit.id, width);
       renderUnitAssignmentScreen(army);
     });

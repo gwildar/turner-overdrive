@@ -57,7 +57,7 @@ export const SPECIAL_RULES = [...CORE_RULES, ...SUPPLEMENT_RULES];
 /**
  * Look up a specific rule by name (case-insensitive).
  * @param {string} name
- * @returns {object|undefined}
+ * @returns {import("../types").SpecialRule | undefined}
  */
 export function findRule(name) {
   if (!name) return undefined;
@@ -65,7 +65,8 @@ export function findRule(name) {
 }
 
 /** A rule name as a lookup key: lower case, apostrophes ignored ("The
- * Exile's Vow", "the exile’s vow" and "the exiles vow" are one) */
+ * Exile's Vow", "the exile’s vow" and "the exiles vow" are one)
+ * @param {string} name */
 const ruleKey = (name) =>
   String(name)
     .toLowerCase()
@@ -77,12 +78,16 @@ const ruleKey = (name) =>
     .replace(/^\*+|\*+$/g, "")
     .trim();
 
-/** @type {Map<string, object> | null} */
+/** @type {Map<string, import("../types").SpecialRule> | null} */
 let index = null;
 /** Every rule by its id, display name and aliases (first one wins) */
 function ruleIndex() {
   if (index) return index;
   index = new Map();
+  /**
+   * @param {string | undefined} key
+   * @param {import("../types").SpecialRule} rule
+   */
   const add = (key, rule) => {
     if (key && !index.has(ruleKey(key))) index.set(ruleKey(key), rule);
   };

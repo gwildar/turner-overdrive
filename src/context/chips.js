@@ -23,6 +23,7 @@ import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import { isMachineWeaponRule } from "../helpers.js";
 import { findMagicItem } from "../data/magic-items.js";
 import { roleIcons } from "../utils/roles.js";
+import { dataOf } from "../dom.js";
 
 /** Rules whose chips stand out: Terror in red, Swiftstride in green */
 /** @type {Record<string, string>} */
@@ -459,7 +460,9 @@ export function installInfoModal() {
   document.addEventListener("click", (e) => {
     const chip = /** @type {HTMLElement} */ (e.target).closest?.("[data-info]");
     if (!chip) return;
-    const entry = registry.get(/** @type {HTMLElement} */ (chip).dataset.info);
+    const entry = registry.get(
+      dataOf(/** @type {HTMLElement} */ (chip), "info"),
+    );
     if (entry) openSheet(entry);
   });
   document.addEventListener("keydown", (e) => {

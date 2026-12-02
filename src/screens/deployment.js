@@ -8,6 +8,7 @@ import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
+import { byId } from "../dom.js";
 
 const DEPLOYMENT_RULE_IDS = [
   "scouts",
@@ -196,11 +197,11 @@ export function renderDeploymentScreen(army) {
       </div>
     `;
 
-    document.getElementById("prev-btn").addEventListener("click", () => {
+    byId("prev-btn").addEventListener("click", () => {
       navigate("/scenario-setup");
     });
 
-    document.getElementById("next-btn").addEventListener("click", () => {
+    byId("next-btn").addEventListener("click", () => {
       saveDeploymentTime(Date.now() - getStartTime());
       resetStartTime(); // seeds the timer for the game screen
       navigate("/first-turn");

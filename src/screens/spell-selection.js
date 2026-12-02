@@ -6,6 +6,7 @@ import {
 } from "../state.js";
 import { formatSlug } from "../helpers.js";
 import { wizardryLine } from "../utils/wizardry.js";
+import { dataOf } from "../dom.js";
 
 /**
  * A caster's Level of Wizardry line (casting bonus, Channelling), if any
@@ -340,7 +341,7 @@ export function bindSpellSelectors(army) {
     document.querySelectorAll(".lore-select")
   ).forEach((select) => {
     select.addEventListener("change", () => {
-      const unitId = select.dataset.unitId;
+      const unitId = dataOf(select, "unitId");
       const loreKey = select.value;
 
       const caster = army.units.find((u) => u.id === unitId);
@@ -354,7 +355,7 @@ export function bindSpellSelectors(army) {
       const container = /** @type {HTMLElement | null} */ (
         document.querySelector(`.spell-list[data-unit-id="${unitId}"]`)
       );
-      if (container) {
+      if (container && caster) {
         container.dataset.lore = loreKey;
         container.innerHTML = renderCasterSpells(
           loreKey,
@@ -375,8 +376,8 @@ function bindSpellCheckboxes() {
     document.querySelectorAll(".spell-checkbox:not([disabled])")
   ).forEach((cb) => {
     cb.addEventListener("change", () => {
-      const unitId = cb.dataset.unitId;
-      const spellKey = cb.dataset.spellKey;
+      const unitId = dataOf(cb, "unitId");
+      const spellKey = dataOf(cb, "spellKey");
       const selections = getSpellSelections();
       if (!selections[unitId]) selections[unitId] = {};
       selections[unitId][spellKey] = cb.checked;

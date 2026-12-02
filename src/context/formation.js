@@ -28,6 +28,7 @@ import {
 import { bindLossFolds } from "./losses.js";
 import { formationNow } from "../utils/formations.js";
 import { bindEffectControls } from "./effects.js";
+import { dataOf } from "../dom.js";
 
 /**
  * @param {import("../types").Unit} unit
@@ -105,7 +106,7 @@ export function bindFormationControls(army, rerender) {
     document.querySelectorAll("[data-formation-mode]")
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
-      saveFormationMode(btn.dataset.unit, btn.dataset.formationMode);
+      saveFormationMode(dataOf(btn, "unit"), dataOf(btn, "formationMode"));
       rerender(army);
     });
   });
@@ -133,7 +134,7 @@ export function bindFormationControls(army, rerender) {
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
       saveCasualties(
-        btn.dataset.regrowUnit,
+        dataOf(btn, "regrowUnit"),
         Number(btn.dataset.max) - Number(btn.dataset.wounds),
       );
       rerender(army);
@@ -148,7 +149,7 @@ export function bindFormationControls(army, rerender) {
         btn.dataset.status
       );
       saveUnitStatus(
-        btn.dataset.statusUnit,
+        dataOf(btn, "statusUnit"),
         flag,
         btn.getAttribute("aria-pressed") !== "true",
       );
@@ -175,7 +176,7 @@ export function bindFormationControls(army, rerender) {
       const blunted = btn.getAttribute("aria-pressed") === "true";
       // reforms into Close Order, one model per complete rank of the Lance
       saveBlunted(
-        btn.dataset.bluntedUnit,
+        dataOf(btn, "bluntedUnit"),
         blunted ? null : Number(btn.dataset.reformWidth),
       );
       rerender(army);
@@ -186,7 +187,7 @@ export function bindFormationControls(army, rerender) {
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
       saveDisrupted(
-        btn.dataset.disruptedUnit,
+        dataOf(btn, "disruptedUnit"),
         btn.getAttribute("aria-pressed") !== "true",
       );
       rerender(army);

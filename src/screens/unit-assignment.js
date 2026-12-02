@@ -25,6 +25,7 @@ import { getCasters } from "../army.js";
 import { getApp, renderScreen } from "./_app.js";
 import { roleTags } from "../utils/roles.js";
 import { navFooter } from "./nav-footer.js";
+import { byId, dataOf } from "../dom.js";
 
 /**
  * @param {import("../types").Unit} unit
@@ -372,7 +373,7 @@ export function renderUnitAssignmentScreen(army) {
     bindFormationsScreen(army);
     bindSetupHeaderEvents();
 
-    document.getElementById("prev-btn").addEventListener("click", () => {
+    byId("prev-btn").addEventListener("click", () => {
       if (getCasters(army).length > 0) {
         navigate("/spell-selection");
       } else {
@@ -380,7 +381,7 @@ export function renderUnitAssignmentScreen(army) {
       }
     });
 
-    document.getElementById("next-btn").addEventListener("click", () => {
+    byId("next-btn").addEventListener("click", () => {
       navigate("/scenario-setup");
     });
   });
@@ -422,7 +423,7 @@ function bindFormationsScreen(army) {
     document.querySelectorAll("[data-formation-mode]")
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
-      saveFormationMode(btn.dataset.unit, btn.dataset.formationMode);
+      saveFormationMode(dataOf(btn, "unit"), dataOf(btn, "formationMode"));
       renderUnitAssignmentScreen(army);
     });
   });
@@ -431,7 +432,7 @@ function bindFormationsScreen(army) {
     document.querySelectorAll("[data-set-width]")
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
-      saveFormationWidth(btn.dataset.unit, Number(btn.dataset.setWidth));
+      saveFormationWidth(dataOf(btn, "unit"), Number(dataOf(btn, "setWidth")));
       renderUnitAssignmentScreen(army);
     });
   });
@@ -441,7 +442,7 @@ function bindFormationsScreen(army) {
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
       const assignments = getCharacterAssignments();
-      delete assignments[btn.dataset.charId];
+      delete assignments[dataOf(btn, "charId")];
       saveCharacterAssignments(assignments);
       renderUnitAssignmentScreen(army);
     });

@@ -11,6 +11,7 @@ import {
 } from "../state.js";
 import { renderScoreTable } from "./scoring-table.js";
 import { panel } from "../context/panel.js";
+import { dataOf } from "../dom.js";
 
 /**
  * A score <select>'s options, with the current value chosen
@@ -177,7 +178,7 @@ export function bindScoringEvents(army, renderCallback) {
     document.querySelectorAll("select[data-hist-round]")
   ).forEach((el) => {
     el.addEventListener("change", () => {
-      const r = parseInt(el.dataset.histRound, 10);
+      const r = parseInt(dataOf(el, "histRound"), 10);
       const isOpp = el.dataset.histTurn === "opponent";
       const player = /** @type {"you" | "opponent"} */ (el.dataset.histPlayer);
       updateScore(r, isOpp, player, parseInt(el.value, 10));

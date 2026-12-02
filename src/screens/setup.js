@@ -26,6 +26,7 @@ import { navigate } from "../navigate.js";
 import { validateArmy } from "../army-validation.js";
 import { getApp, renderScreen } from "./_app.js";
 import { roleTags } from "../utils/roles.js";
+import { byId, dataOf } from "../dom.js";
 
 /** @type {import("../types").ArmyWarning[]} */
 let currentWarnings = [];
@@ -79,7 +80,7 @@ export function renderSetupScreen() {
     )) {
       select.addEventListener("change", (e) => {
         const el = /** @type {HTMLSelectElement} */ (e.target);
-        saveSupplementVersion(el.dataset.supplementComposition, el.value);
+        saveSupplementVersion(dataOf(el, "supplementComposition"), el.value);
         renderSetupScreen();
       });
     }
@@ -320,12 +321,10 @@ function renderUnitList(army) {
 }
 
 function bindUpload() {
-  const dropZone = document.getElementById("drop-zone");
-  const fileInput = /** @type {HTMLInputElement} */ (
-    document.getElementById("file-input")
-  );
-  const browseBtn = document.getElementById("browse-btn");
-  const errorEl = document.getElementById("upload-error");
+  const dropZone = byId("drop-zone");
+  const fileInput = /** @type {HTMLInputElement} */ (byId("file-input"));
+  const browseBtn = byId("browse-btn");
+  const errorEl = byId("upload-error");
 
   browseBtn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -343,12 +342,12 @@ function bindUpload() {
   dropZone.addEventListener("drop", (e) => {
     e.preventDefault();
     dropZone.classList.remove("border-wh-accent", "bg-wh-card");
-    const file = e.dataTransfer.files[0];
+    const file = e.dataTransfer?.files[0];
     if (file) handleFile(file, errorEl);
   });
 
   fileInput.addEventListener("change", () => {
-    const file = fileInput.files[0];
+    const file = fileInput.files?.[0];
     if (file) handleFile(file, errorEl);
   });
 }

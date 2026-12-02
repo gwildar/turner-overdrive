@@ -1,4 +1,5 @@
 import { clearAll } from "./state.js";
+import { find } from "./dom.js";
 
 /**
  * Whether an uncaught error came from the app's own code, so is worth the
@@ -45,14 +46,12 @@ export function showErrorOverlay(err) {
     </div>
   `;
 
-  overlay.querySelector("#error-message").textContent = message;
+  find(overlay, "#error-message").textContent = message;
 
-  overlay
-    .querySelector("[data-action='restart']")
-    .addEventListener("click", () => {
-      clearAll();
-      location.assign(import.meta.env.BASE_URL || "/");
-    });
+  find(overlay, "[data-action='restart']").addEventListener("click", () => {
+    clearAll();
+    location.assign(import.meta.env.BASE_URL || "/");
+  });
 
   document.body.appendChild(overlay);
 }

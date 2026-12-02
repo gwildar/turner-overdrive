@@ -3,6 +3,7 @@ import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
+import { byId, dataOf } from "../dom.js";
 
 const CONDITIONS = [
   {
@@ -141,11 +142,11 @@ export function renderScenarioSetupScreen(army) {
       document.querySelectorAll(".count-btn")
     ).forEach((btn) => {
       btn.addEventListener("click", () => {
-        currentCount = parseInt(btn.dataset.count, 10);
+        currentCount = parseInt(dataOf(btn, "count"), 10);
         /** @type {NodeListOf<HTMLElement>} */ (
           document.querySelectorAll(".count-btn")
         ).forEach((b) => {
-          const active = parseInt(b.dataset.count, 10) === currentCount;
+          const active = parseInt(dataOf(b, "count"), 10) === currentCount;
           b.className = b.className
             .replace(
               /bg-wh-purple text-white border-wh-purple|bg-wh-surface text-wh-muted border-wh-border hover:border-wh-purple hover:text-wh-purple/g,
@@ -168,11 +169,11 @@ export function renderScenarioSetupScreen(army) {
         if (picker) picker.classList.toggle("hidden", !toggle.checked);
       });
 
-    document.getElementById("prev-btn").addEventListener("click", () => {
+    byId("prev-btn").addEventListener("click", () => {
       navigate("/unit-assignment");
     });
 
-    document.getElementById("next-btn").addEventListener("click", () => {
+    byId("next-btn").addEventListener("click", () => {
       const newOpts = {
         domination: isChecked("toggle-domination"),
         baggageTrains: isChecked("toggle-baggageTrains"),

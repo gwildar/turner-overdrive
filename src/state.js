@@ -454,11 +454,21 @@ export function saveUnitStatus(unitId, flag, on) {
 // ─── Blessings of the Lady ──────────────────────────────────────────────────
 
 /**
+ * The Blessing of the Lady as saved: whether the army prayed, and the
+ * units that gained or lost it
+ * @typedef {{ prayed?: boolean, gained?: string[], lost?: string[] }} SavedBlessing
+ */
+
+/** @returns {SavedBlessing | null} */
+const loadBlessing = () =>
+  load(KEYS.blessing, /** @type {SavedBlessing | null} */ (null));
+
+/**
  * Whether the army knelt and prayed this game, or null if not chosen yet
  * @returns {boolean | null}
  */
 export function getPrayed() {
-  return load(KEYS.blessing, null)?.prayed ?? null;
+  return loadBlessing()?.prayed ?? null;
 }
 
 /** @param {boolean} prayed */
@@ -468,7 +478,7 @@ export function savePrayed(prayed) {
 
 /** @returns {Set<string>} Exiles units that have gained the Blessing (Reclaimed Glory) */
 export function getBlessingGained() {
-  return new Set(load(KEYS.blessing, null)?.gained ?? []);
+  return new Set(loadBlessing()?.gained ?? []);
 }
 
 /** @param {string} unitId */
@@ -480,7 +490,7 @@ export function saveBlessingGained(unitId) {
 
 /** @returns {Set<string>} units that have lost the Blessing this game */
 export function getBlessingLost() {
-  return new Set(load(KEYS.blessing, null)?.lost ?? []);
+  return new Set(loadBlessing()?.lost ?? []);
 }
 
 /**
@@ -559,7 +569,10 @@ function currentCombatPhase() {
 
 /** @returns {Set<string>} ids of units Disrupted in this combat phase */
 export function getDisruptedUnits() {
-  const saved = load(KEYS.disrupted, null);
+  const saved = load(
+    KEYS.disrupted,
+    /** @type {{ phase: string, unitIds: string[] } | null} */ (null),
+  );
   return new Set(saved?.phase === currentCombatPhase() ? saved.unitIds : []);
 }
 

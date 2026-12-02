@@ -889,9 +889,10 @@ export function computeArmourSave(
 /**
  * Extract a number from a rule string like "Magic Resistance (-1)"
  * @param {string | null} str
+ * @returns {number | null}
  */
 const extractNumber = (str) => {
-  if (str === null) return;
+  if (str === null) return null;
   const match = str.match(/\(([-+]?\d+(?:\.\d+)?)\)/);
   return match ? parseInt(match[1], 10) : null;
 };

@@ -6,6 +6,7 @@ import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
+import { byId } from "../dom.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -58,7 +59,7 @@ export function renderFirstTurnScreen(army) {
       renderFirstTurnScreen(army);
     });
 
-    document.getElementById("first-you-btn").addEventListener("click", () => {
+    byId("first-you-btn").addEventListener("click", () => {
       if (praying) return;
       if (prayable) savePrayed(false);
       saveFirstTurn("you");
@@ -66,17 +67,15 @@ export function renderFirstTurnScreen(army) {
       navigate(`/game/1/${phase.id}/${subPhase.id}`);
     });
 
-    document
-      .getElementById("first-opponent-btn")
-      .addEventListener("click", () => {
-        if (prayable) savePrayed(praying);
-        saveFirstTurn("opponent");
-        navigate(`/opponent/1/${PHASES[0].id}`);
-      });
+    byId("first-opponent-btn").addEventListener("click", () => {
+      if (prayable) savePrayed(praying);
+      saveFirstTurn("opponent");
+      navigate(`/opponent/1/${PHASES[0].id}`);
+    });
 
     bindSetupHeaderEvents();
 
-    document.getElementById("prev-btn").addEventListener("click", () => {
+    byId("prev-btn").addEventListener("click", () => {
       navigate("/deployment");
     });
   });

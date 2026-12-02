@@ -145,7 +145,7 @@ function unitCard(u) {
         <span class="shrink-0 font-mono text-[11px] text-wh-muted">${u.points} pts</span>
       </div>
       ${kitLine(u)}
-      ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5"><span class="text-[11px] text-wh-accent-dim">Special rules</span>${rules.join("")}</div>` : ""}
+      ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5"><span class="text-[11px] text-wh-accent-dim">${u.mount ? `${name} rules` : "Special rules"}</span>${rules.join("")}</div>` : ""}
       ${mountRules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5" data-mount-rules><span class="text-[11px] text-wh-accent-dim">${u.mount?.name} rules</span>${mountRules.join("")}</div>` : ""}
       ${profileTable(profileLines(u))}
     </article>`;

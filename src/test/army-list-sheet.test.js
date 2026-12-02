@@ -14,5 +14,7 @@ describe("army list sheet", () => {
     const mountRules = hag?.querySelector("[data-mount-rules]");
     expect(mountRules?.textContent).toContain("Cauldron of Blood");
     expect(mountRules?.textContent).toMatch(/Impact Hits/);
+    // the rider's own row names the rider, so each set is clearly whose
+    expect(hag?.textContent).toContain("Death Hag rules");
   });
 });

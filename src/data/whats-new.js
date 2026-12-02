@@ -13,4 +13,5 @@ export const WHATS_NEW = [
 /** Fixes in this release */
 export const WHATS_NEW_FIXES = [
   `Monsters, behemoths and heavy chariots have no "+ Add character" list: no character can join them.`,
+  `iPhones no longer zoom in on two quick taps or when a box or list is tapped (pinch to zoom still works).`,
 ];

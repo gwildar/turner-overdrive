@@ -38,7 +38,7 @@ npm run typecheck
 npm run typecheck:strict
 ```
 
-The app is plain JavaScript. `src/types.d.ts` describes the data and army shapes, and `tsc` checks the JSDoc-annotated files listed in `tsconfig.json` (all app code under `src/`; tests are not checked). Nothing is compiled. `noImplicitAny` is on its way in: `typecheck:strict` counts untyped values per file against `scripts/strict-types-baseline.json`, so new code must be typed and a file can only get better. After typing a file, lock the improvement in with `npm run typecheck:strict -- --update`. A pre-commit hook (`.githooks/pre-commit`, installed by `npm install`) runs the same checks as CI before each commit — prettier, lint, type check and tests (about 10 seconds); skip it once with `git commit --no-verify`.
+The app is plain JavaScript. `src/types.d.ts` describes the data and army shapes, and `tsc` checks the JSDoc-annotated files listed in `tsconfig.json` (all app code under `src/`; tests are not checked). Nothing is compiled. `noImplicitAny` is on its way in: `typecheck:strict` counts untyped values per file of `src/` against `scripts/strict-types-baseline.json` (`scripts/` itself, developer tools, isn't counted), so new code must be typed and a file can only get better. After typing a file, lock the improvement in with `npm run typecheck:strict -- --update`. A pre-commit hook (`.githooks/pre-commit`, installed by `npm install`) runs the same checks as CI before each commit — prettier, lint, type check and tests (about 10 seconds); skip it once with `git commit --no-verify`.
 
 ## Rules data
 

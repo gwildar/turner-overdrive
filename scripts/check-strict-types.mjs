@@ -1,14 +1,17 @@
 // check-strict-types.mjs — a ratchet towards `noImplicitAny`.
 //
-// Runs tsc with --noImplicitAny and counts its errors per file. Each file
-// may have at most the count in strict-types-baseline.json; a file not
-// listed must have none. So new code is typed, and files with untyped
-// values can only get better. When a file improves, lower its count:
+// Runs tsc with --noImplicitAny and counts its errors per file of the app
+// (src/). Each file may have at most the count in strict-types-baseline.json;
+// a file not listed must have none. So new code is typed, and files with
+// untyped values can only get better. When a file improves, lower its count:
 //
 //   npm run typecheck:strict -- --update
 //
-// Once the baseline is empty, turn noImplicitAny on in tsconfig.json and
-// delete this script.
+// scripts/ isn't counted: developer tools, run by hand, never shipped. They
+// still get the ordinary type check.
+//
+// Once the baseline is empty, turn noImplicitAny on for src/ only (scripts/
+// would need it off, e.g. a tsconfig of their own) and delete this script.
 
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -38,7 +41,8 @@ function errorsByFile(output) {
   const byFile = new Map();
   for (const line of output.split("\n")) {
     const m = line.match(/^(.+?)\(\d+,\d+\): error TS\d+/);
-    if (!m) continue;
+    // the app's code only
+    if (!m || !m[1].startsWith("src/")) continue;
     if (!byFile.has(m[1])) byFile.set(m[1], []);
     byFile.get(m[1]).push(line);
   }

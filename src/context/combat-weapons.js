@@ -1100,6 +1100,25 @@ export function renderCombatLeadershipContext(
 }
 
 /**
+ * Look Out, Sir! on a joined character's line: 2+ (⟳ a re-roll), or
+ * greyed out with why not
+ * @param {import("../types").LookOutSir | null | undefined} los
+ * @returns {string}
+ */
+export function lookOutSirBadge(los) {
+  if (!los) return "";
+  if (!los.can)
+    return `<span class="text-wh-muted opacity-60 font-mono text-xs line-through" title="Look Out, Sir!: ${los.reason}" data-look-out-sir="no">\u{1F64B}LOS</span><span class="text-wh-muted text-xs">${los.reason}</span>`;
+  const reroll = los.reroll
+    ? los.reroll === "once-per-turn"
+      ? " \u27F3 once per turn"
+      : " \u27F3"
+    : "";
+  const title = `Look Out, Sir!: a hit from their shooting or magic goes to the unit on a 2+${los.reroll ? ` (re-roll a failure${los.reroll === "once-per-turn" ? ", once per turn" : ""})` : ""}. Needs ${los.need}+ rank and file.`;
+  return `<span class="text-amber-400 font-mono text-xs" title="${title}" data-look-out-sir="yes">\u{1F64B}LOS:2+${reroll}</span>`;
+}
+
+/**
  * @param {import("../types").Army} army
  * @returns {string}
  */
@@ -1147,6 +1166,7 @@ export function renderDefensiveStatsContext(
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-wh-muted font-semibold">${c.name}${c.mount ? ` (${c.mount})` : ""}${nameIcons(unitOf(c.id))}</span>
                   ${statRow(c, machineWounds(c.w, c.casualties), null, { line: false })}
+                  ${c.casualties?.destroyed ? "" : lookOutSirBadge(c.lookOutSir)}
                 </div>
                 ${c.casualties && c.id ? renderCasualtyControls(c.id, c.casualties, { character: true, context: "shooting" }) : ""}
               </div>`,

@@ -27,6 +27,7 @@ const RULES = [
     description:
       'Any model in a Lion Guard unit can accept challenges like a character. Once per turn, a character joined to a Lion Guard unit may re-roll a failed "Look Out, Sir!" roll.',
     phases: ["choose-fight"],
+    lookOutSir: { reroll: { oncePerTurn: true } },
   },
   {
     id: "deflect shots",

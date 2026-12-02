@@ -76,6 +76,7 @@ const RULES = [
     description:
       'Champion/character may make "Look Out, Sir!" with 2+ rank-and-file (instead of 5). With 5+, may re-roll the roll.',
     phases: [{ subPhaseId: "shoot", opponentOnly: true }],
+    lookOutSir: { minRankAndFile: 2, reroll: { minRankAndFile: 5 } },
   },
   {
     id: "largely insignificant",

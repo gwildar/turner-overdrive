@@ -170,6 +170,26 @@ export interface SpecialRule {
   joinRules?: JoinRules;
   /** The formation this rule lets a unit adopt (Close Order: "close-order") */
   formation?: "close-order" | "open-order" | "skirmish" | "lance";
+  /** Changes Look Out, Sir! for a character joined to the unit (or with the rule) */
+  lookOutSir?: LookOutSirMod;
+}
+
+/** A rule's change to Look Out, Sir! (Look-out Gnoblar, Protect Da Boss) */
+export interface LookOutSirMod {
+  /** Rank and file models needed, instead of 5 */
+  minRankAndFile?: number;
+  /** A failed roll may be re-rolled: once per turn, or with this many rank and file */
+  reroll?: { oncePerTurn?: boolean; minRankAndFile?: number };
+}
+
+/** Whether a joined character may use Look Out, Sir! now */
+export interface LookOutSir {
+  can: boolean;
+  /** Rank and file models needed */
+  need: number;
+  /** Why it can't, when it can't */
+  reason: string | null;
+  reroll: "once-per-turn" | "always" | null;
 }
 
 // ─── Magic items (src/data/magic-items/, supplements) ───────────────────────
@@ -1117,6 +1137,8 @@ export interface DefensiveRow extends DefensiveStats {
     name: string;
     id?: string;
     casualties?: Casualties;
+    /** Look Out, Sir! against their shooting and magic; null once the unit is gone */
+    lookOutSir?: LookOutSir | null;
   })[];
 }
 

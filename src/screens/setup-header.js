@@ -20,8 +20,8 @@ export function renderSetupHeader(army, currentPhaseId) {
     <header class="bg-wh-surface border-b border-wh-border p-3">
       <div class="flex justify-between items-center mb-2">
         <div class="flex items-center gap-2">
-          <button id="setup-army-btn" class="text-wh-muted hover:text-wh-accent text-sm transition-colors">
-            &#9776; Army
+          <button id="setup-army-btn" class="text-wh-muted hover:text-wh-accent text-sm transition-colors" aria-label="Home: your army and the start screen">
+            &#8962; Home
           </button>
           <span class="text-wh-muted text-sm hidden sm:inline">|</span>
           <span class="text-sm text-wh-accent hidden sm:inline">${army.name}</span>

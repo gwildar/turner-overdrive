@@ -11,6 +11,7 @@ import { loadArmy, getApp } from "../helpers.js";
 import * as Nav from "../../navigate.js";
 import { displayUnitName } from "../../utils/unit-name.js";
 import { version } from "../../../package.json";
+import { saveFirstTurn } from "../../state.js";
 
 describe("Setup Screen", () => {
   describe("without army", () => {
@@ -102,6 +103,15 @@ describe("Setup Screen", () => {
       expect(find(getApp(), "#start-game-btn").textContent.trim()).toBe(
         "Start Game",
       );
+    });
+
+    it("says Continue Game while a game is in progress", () => {
+      saveFirstTurn("you");
+      renderSetupScreen();
+      expect(find(getApp(), "#start-game-btn").textContent.trim()).toBe(
+        "Continue Game",
+      );
+      saveFirstTurn(null);
     });
 
     it("shows Replace button", () => {

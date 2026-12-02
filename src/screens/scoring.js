@@ -141,7 +141,7 @@ export function renderScoringUI(army = null) {
 
       ${tableHtml}
 
-      ${COMPOSITION_VP[army?.composition] ?? ""}
+      ${(army?.composition && COMPOSITION_VP[army.composition]) || ""}
 
       <div class="mt-4 flex justify-end">
         <button id="end-game-btn"

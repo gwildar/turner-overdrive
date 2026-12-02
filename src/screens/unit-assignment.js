@@ -72,10 +72,16 @@ function renderAddCharacter(unit, characters, unitOf) {
   const others = characters.filter((c) => unitOf(c.id)?.id !== unit.id);
   // who may not join this unit, and why (Loner, Fly, Lumbering…)
   const why = new Map(others.map((c) => [c.id, joinBlockers(c, unit)]));
-  const may = others.filter((c) => why.get(c.id).length === 0);
-  const mayNot = others.filter((c) => why.get(c.id).length > 0);
+  /** @param {string} id */
+  const blockers = (id) => why.get(id) ?? [];
+  const may = others.filter((c) => blockers(c.id).length === 0);
+  const mayNot = others.filter((c) => blockers(c.id).length > 0);
   const alone = may.filter((c) => !unitOf(c.id));
-  const elsewhere = may.filter((c) => unitOf(c.id));
+  // each with the unit they're with now
+  const elsewhere = may.flatMap((c) => {
+    const host = unitOf(c.id);
+    return host ? [{ c, host }] : [];
+  });
   if (others.length === 0) return "";
   /** @param {import("../types").Unit} c @param {string} [where] */
   const option = (c, where = "") =>
@@ -89,7 +95,7 @@ function renderAddCharacter(unit, characters, unitOf) {
       ${
         elsewhere.length
           ? `<optgroup label="Move from another unit">${elsewhere
-              .map((c) => option(c, ` \u2014 with ${unitOf(c.id).name}`))
+              .map(({ c, host }) => option(c, ` \u2014 with ${host.name}`))
               .join("")}</optgroup>`
           : ""
       }
@@ -98,7 +104,7 @@ function renderAddCharacter(unit, characters, unitOf) {
           ? `<optgroup label="Can't join this unit">${mayNot
               .map(
                 (c) =>
-                  `<option value="${c.id}" disabled>${c.name} \u2014 ${why.get(c.id).join(", ")}</option>`,
+                  `<option value="${c.id}" disabled>${c.name} \u2014 ${blockers(c.id).join(", ")}</option>`,
               )
               .join("")}</optgroup>`
           : ""
@@ -274,7 +280,8 @@ function renderFormation(unit, f) {
  * @param {import("../types").Unit} unit
  */
 function renderRankChips(unit) {
-  const type = TROOP_TYPE_NAMES[troopTypeOf(unit)];
+  const troopType = troopTypeOf(unit);
+  const type = troopType ? TROOP_TYPE_NAMES[troopType] : null;
   return [
     type
       ? `<span class="${CHIP} border-wh-border text-wh-muted">${type}</span>`
@@ -399,7 +406,7 @@ function bindFormationsScreen(army) {
       if (!select.value) return;
       saveCharacterAssignments({
         ...getCharacterAssignments(),
-        [select.value]: select.dataset.addCharTo,
+        [select.value]: dataOf(select, "addCharTo"),
       });
       renderUnitAssignmentScreen(army);
     });

@@ -20,7 +20,7 @@ import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
-import { isMachineWeaponRule } from "../helpers.js";
+import { isMachineWeaponRule, present } from "../helpers.js";
 import { findMagicItem } from "../data/magic-items.js";
 import { roleIcons } from "../utils/roles.js";
 import { dataOf } from "../dom.js";
@@ -102,7 +102,7 @@ export function opponentPhaseInfo(army, phase) {
  * A rule as the unit has it, with its parameter: "Hatred (High Elves)",
  * "Armour Bane (1)"; the rule's own name if the unit's has none
  * @param {import("../types").Unit} unit
- * @param {import("../types").SpecialRule} rule
+ * @param {import("../types").ResolvedRule} rule
  */
 function nameOnUnit(unit, rule) {
   const base = (/** @type {string} */ n) =>
@@ -126,7 +126,7 @@ function nameOnUnit(unit, rule) {
  * Rule entries and items as chips, by the unit they show on (a joined
  * character's on its unit)
  * @param {import("../types").Army} army
- * @param {{ unit: import("../types").Unit, rule: import("../types").SpecialRule, phase: import("../types").RulePhase }[]} rules
+ * @param {{ unit: import("../types").Unit, rule: import("../types").ResolvedRule, phase: import("../types").RulePhase }[]} rules
  * @param {(item: any) => boolean} itemShown
  * @returns {Map<string, Chip[]>}
  */
@@ -143,8 +143,11 @@ function collectInfo(army, rules, itemShown) {
   /** @param {import("../types").Unit} unit @param {Chip} chip */
   const add = (unit, chip) => {
     const host = hostOf.get(unit.id) ?? unit.id;
-    if (!byHost.has(host)) byHost.set(host, []);
-    const list = byHost.get(host);
+    let list = byHost.get(host);
+    if (!list) {
+      list = [];
+      byHost.set(host, list);
+    }
     const label = plainLabel(unit);
     const same = list.find((c) => c.key === chip.key);
     if (same) {
@@ -179,7 +182,7 @@ function collectInfo(army, rules, itemShown) {
       text: phase.description ?? rule.description ?? "",
       table: phase.table ?? null,
       units: [],
-      inline: MUST_NOT_MISS.has(rule.id),
+      inline: rule.id != null && MUST_NOT_MISS.has(rule.id),
       magic: Boolean(rule.magic),
     });
   for (const unit of army.units)
@@ -374,6 +377,15 @@ export function unitChips(info, hostId, { skip = () => false } = {}) {
 }
 
 /**
+ * A unit's chips on a chip step (nothing on other steps)
+ * @param {string} hostId
+ */
+export function stepUnitChips(hostId) {
+  const info = getStepInfo();
+  return info ? unitChips(info, hostId) : "";
+}
+
+/**
  * Units with rules or items at this step that no panel showed
  * @param {import("../types").Army} army
  * @param {Map<string, Chip[]>} info
@@ -426,7 +438,7 @@ export function chipsForNames(available, names, fallback = () => null) {
       // keep the unit's own parameter: "Hatred (High Elves)", not "Hatred"
       return chip ? { ...chip, name } : fallback(name);
     })
-    .filter(Boolean);
+    .filter(present);
 }
 
 /** @param {Record<string, string>[]} rows */

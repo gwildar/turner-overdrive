@@ -51,9 +51,11 @@ export function renderFleeContext(army) {
   /** @type {Map<string, { roll: NonNullable<ReturnType<typeof fleeRoll>>, names: string[] }>} */
   const groups = new Map();
   for (const { unit, roll } of rows) {
+    if (!roll) continue;
     const key = JSON.stringify(roll);
-    if (!groups.has(key)) groups.set(key, { roll, names: [] });
-    groups.get(key).names.push(unitLabel(unit));
+    let group = groups.get(key);
+    if (!group) groups.set(key, (group = { roll, names: [] }));
+    group.names.push(unitLabel(unit));
   }
 
   return panel(

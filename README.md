@@ -35,7 +35,7 @@ npm run preview
 npm run typecheck
 ```
 
-The app is plain JavaScript. `src/types.d.ts` describes the data and army shapes, and `tsc` checks the JSDoc-annotated files listed in `tsconfig.json` (all app code under `src/`; tests are not checked). Nothing is compiled. The app's code has `noImplicitAny` on, so every value must have a type: add JSDoc (`@param`, `@type`, `@returns`) where `tsc` can't infer one. `scripts/`, developer tools that are never shipped, are checked with the looser `tsconfig.scripts.json`. A pre-commit hook (`.githooks/pre-commit`, installed by `npm install`) runs the same checks as CI before each commit — prettier, lint, type check and tests (about 10 seconds); skip it once with `git commit --no-verify`.
+The app is plain JavaScript. `src/types.d.ts` describes the data and army shapes, and `tsc` checks the JSDoc-annotated files listed in `tsconfig.json` (all app code under `src/`; tests are not checked). Nothing is compiled. The app's code has `noImplicitAny` and `strictNullChecks` on, so every value must have a type (add JSDoc — `@param`, `@type`, `@returns` — where `tsc` can't infer one) and a value that may be `null` or `undefined` must be checked before use. `src/dom.js` has `byId`, `find` and `dataOf` for elements and `data-` attributes the page always has, and `present` in `src/helpers.js` filters out missing values. `scripts/`, developer tools that are never shipped, are checked with the looser `tsconfig.scripts.json`. A pre-commit hook (`.githooks/pre-commit`, installed by `npm install`) runs the same checks as CI before each commit — prettier, lint, type check and tests (about 10 seconds); skip it once with `git commit --no-verify`.
 
 ## Rules data
 

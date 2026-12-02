@@ -130,7 +130,7 @@ export function armyLosses(army) {
   const rows = army.units.map((unit) => ({
     unit,
     c: casualtiesOf(unit, {
-      unitFleeing: Boolean(statuses[hostOf.get(unit.id)]?.fleeing),
+      unitFleeing: Boolean(statuses[hostOf.get(unit.id) ?? ""]?.fleeing),
     }),
   }));
 

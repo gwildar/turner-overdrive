@@ -116,7 +116,7 @@ export function bindFormationControls(army, rerender) {
     document.querySelectorAll("[data-casualty-unit]")
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
-      const id = btn.dataset.casualtyUnit;
+      const id = dataOf(btn, "casualtyUnit");
       // models for a unit, Wounds for a single model
       const max = Number(btn.dataset.max) || 1;
       const lost = getCasualties()[id] ?? 0;
@@ -161,7 +161,7 @@ export function bindFormationControls(army, rerender) {
     document.querySelectorAll("[data-blessing-unit]")
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
-      const id = btn.dataset.blessingUnit;
+      const id = dataOf(btn, "blessingUnit");
       const action = btn.dataset.blessingAction;
       if (action === "gain") saveBlessingGained(id);
       else saveBlessingLost(id, action === "lose");

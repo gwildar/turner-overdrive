@@ -84,6 +84,20 @@ describe("Pushed Into Battle: who the Bell and Furnace join", () => {
     expect(joinBlockers(priest, clanrats)).not.toEqual([]);
   });
 
+  it("a list's Renegade ids (clanrats-renegade) are the same units", () => {
+    const seer = model(
+      "grey-seer.1",
+      findMount("Screaming Bell {renegade}", draft),
+    );
+    const priest = model(
+      "plague-priest.1",
+      findMount("Plague Furnace {renegade}", draft),
+    );
+    expect(joinBlockers(seer, model("clanrats-renegade.1"))).toEqual([]);
+    expect(joinBlockers(seer, model("stormvermin-renegade.1"))).toEqual([]);
+    expect(joinBlockers(priest, model("plague-monks-renegade.1"))).toEqual([]);
+  });
+
   it("only a unit of Unit Strength 10+", () => {
     const seer = model(
       "grey-seer.1",

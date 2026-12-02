@@ -100,7 +100,8 @@ export function canBeJoined(unit) {
  * @param {string} token
  */
 function isNamed(u, rules, token) {
-  const key = u.id.split(".")[0];
+  // a list's Renegade id is the same unit ("clanrats-renegade")
+  const key = u.id.split(".")[0].replace(/-renegade$/, "");
   return (
     rules.some((r) => r.id === token) ||
     (u.magicItems ?? []).some((i) => i.name.toLowerCase() === token) ||

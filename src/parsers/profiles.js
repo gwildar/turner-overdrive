@@ -8,7 +8,7 @@
  */
 
 import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
-import { isMachineWeaponRule } from "../helpers.js";
+import { isMachineWeaponRule, present } from "../helpers.js";
 import { findMount, isBigMount, longestKeyIn, mountedTW } from "./resolve.js";
 import { TROOP_TYPE_HITS } from "../data/troop-types.js";
 import { troopTypeOf } from "../utils/ranks.js";
@@ -79,7 +79,8 @@ export function findMagicWeapon(unit) {
     ) {
       return {
         name: item.name,
-        s: item.s,
+        // (none for a weapon with profiles, which are used instead)
+        s: item.s ?? "S",
         ap: item.ap || "—",
         rules: item.effect ? [item.effect] : [],
         attacks: item.attacks || virtueAttacks || null,
@@ -114,7 +115,8 @@ function matchRiderWeapons(unit) {
         // Convert resolved weapon to format expected by rest of code
         weapons.push({
           name: weapon.name,
-          s: weapon.s || null,
+          // the model's own S (as no S at all is read)
+          s: weapon.s || "S",
           ap: weapon.ap || "—",
           rules: weapon.rules || [],
           attacks: weapon.attacks || null,
@@ -253,7 +255,7 @@ const mountFromLine = (line, mountData) => ({
  * @param {any} fightingMount - the embedded mount line, if it fights
  */
 function mountProfile(stats, mount, isRiddenMonster, fightingMount) {
-  if (isRiddenMonster || mount?.a) {
+  if (mount && (isRiddenMonster || mount.a)) {
     // ridden monsters, and mounts that don't change T/W (e.g. howdahs)
     return {
       i: mount.i,
@@ -293,7 +295,7 @@ function mountProfile(stats, mount, isRiddenMonster, fightingMount) {
  * @param {string[]} keys
  */
 const weaponsFromKeys = (keys) =>
-  keys.map((wKey) => getWeapon(COMBAT_WEAPONS, wKey)).filter(Boolean);
+  keys.map((wKey) => getWeapon(COMBAT_WEAPONS, wKey)).filter(present);
 
 /**
  * Everyone fighting alongside the unit's own models: the beast of a crewed
@@ -332,13 +334,12 @@ function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
       ws: c.WS,
       s: c.S,
       a: c.A,
-      weapons:
-        c.weapons?.length > 0
-          ? weaponsFromKeys(c.weapons)
-          : resolveCrewWeapons(c.equipment || []),
+      weapons: c.weapons?.length
+        ? weaponsFromKeys(c.weapons)
+        : resolveCrewWeapons(c.equipment || []),
     })),
     // the crew a ridden monster carries (a Cauldron of Blood's)
-    ...(isRiddenMonster && mount.crew
+    ...(isRiddenMonster && mount?.crew
       ? mount.crew.map((c) => ({
           name: c.name,
           i: c.i,
@@ -509,7 +510,7 @@ export function fightersOf(unit) {
   return {
     fighters,
     body: {
-      mount: isRiddenMonster || mount?.a ? mount.name : null,
+      mount: mount && (isRiddenMonster || mount.a) ? mount.name : null,
       t: isRiddenMonster
         ? `${tw.t}`
         : crewToughness

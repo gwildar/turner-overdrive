@@ -74,8 +74,9 @@ function mountLine(m) {
  */
 function profileLines(u) {
   const lines = [...(u.stats ?? [])];
-  if (u.mount && !lines.some((l) => l.Name === u.mount.name))
-    lines.push(mountLine(u.mount));
+  const mount = u.mount;
+  if (mount && !lines.some((l) => l.Name === mount.name))
+    lines.push(mountLine(mount));
   for (const d of u.detachments ?? []) lines.push(...(d.stats ?? []));
   return lines;
 }

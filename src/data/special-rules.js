@@ -83,13 +83,15 @@ let index = null;
 /** Every rule by its id, display name and aliases (first one wins) */
 function ruleIndex() {
   if (index) return index;
-  index = new Map();
+  /** @type {Map<string, import("../types").SpecialRule>} */
+  const built = new Map();
+  index = built;
   /**
    * @param {string | undefined} key
    * @param {import("../types").SpecialRule} rule
    */
   const add = (key, rule) => {
-    if (key && !index.has(ruleKey(key))) index.set(ruleKey(key), rule);
+    if (key && !built.has(ruleKey(key))) built.set(ruleKey(key), rule);
   };
   // ids first, so an id always beats another rule's name or alias
   for (const r of SPECIAL_RULES) add(r.id, r);
@@ -97,5 +99,5 @@ function ruleIndex() {
     add(r.displayName, r);
     for (const a of r.aliases ?? []) add(a, r);
   }
-  return index;
+  return built;
 }

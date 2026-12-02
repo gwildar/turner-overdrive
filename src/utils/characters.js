@@ -2,7 +2,7 @@ import { getCharacterAssignments } from "../state.js";
 import { casualtiesOf } from "../context/casualties.js";
 import { findRule } from "../data/special-rules.js";
 import { TROOP_TYPE_JOINING_RULES } from "../data/troop-types.js";
-import { hasRule, normaliseRuleName } from "../helpers.js";
+import { hasRule, normaliseRuleName, present } from "../helpers.js";
 import { troopTypeOf } from "./ranks.js";
 
 /** Army list categories that hold characters */
@@ -65,7 +65,7 @@ const modelTroopType = (u) => u.mount?.troopType ?? troopTypeOf(u);
  * of Nurgle the Mark of Chaos Undivided), and its troop type's (Lumbering,
  * Clumsy, Churning Wheels)
  * @param {import("../types").Unit} u
- * @returns {import("../types").SpecialRule[]}
+ * @returns {import("../types").ResolvedRule[]}
  */
 function rulesOf(u) {
   const all = [
@@ -76,10 +76,10 @@ function rulesOf(u) {
         r,
     ),
     ...(u.mount?.rules ?? []).map((name) => findRule(normaliseRuleName(name))),
-    findRule(TROOP_TYPE_JOINING_RULES[modelTroopType(u)] ?? ""),
-  ].filter(Boolean);
+    findRule(TROOP_TYPE_JOINING_RULES[modelTroopType(u) ?? ""] ?? ""),
+  ].filter(present);
   const replaced = new Set(all.flatMap((r) => r.joinRules?.replaces ?? []));
-  const kept = all.filter((r) => !replaced.has(r.id));
+  const kept = all.filter((r) => !(r.id && replaced.has(r.id)));
   return [...new Map(kept.map((r) => [r.id ?? r.displayName, r])).values()];
 }
 
@@ -96,7 +96,7 @@ export function canBeJoined(unit) {
  * Whether a model is what a joining rule names: a rule it has, a magic
  * item it carries (an Elven Honour), "general", or its unit ("slayers")
  * @param {import("../types").Unit} u
- * @param {import("../types").SpecialRule[]} rules - rulesOf(u)
+ * @param {import("../types").ResolvedRule[]} rules - rulesOf(u)
  * @param {string} token
  */
 function isNamed(u, rules, token) {
@@ -126,27 +126,28 @@ function isNamed(u, rules, token) {
 export function joinBlockers(char, unit) {
   const charRules = rulesOf(char);
   const unitRules = rulesOf(unit);
-  /** @param {import("../types").SpecialRule[]} rules @param {string} id */
+  /** @param {import("../types").ResolvedRule[]} rules @param {string | null} id */
   const has = (rules, id) => rules.some((r) => r.id === id);
   /** @param {string} t */
   const charIs = (t) => isNamed(char, charRules, t);
   /** @param {string} t */
   const unitIs = (t) => isNamed(unit, unitRules, t);
-  // a rule or item that lets this character join it anyway (Ungrim with
-  // Slayers, a Virtue of Empathy with peasants)
-  const charJoin = [...charRules, ...(char.magicItems ?? [])].filter(
-    (r) => r.joinRules,
+  /** a rule's name, or an item's (rules and items both block joining) */
+  const name = (/** @type {{ displayName?: string, name?: string }} */ r) =>
+    r.displayName ?? r.name ?? "";
+  // the character's rules and items with joining rules, each with its name
+  const charJoin = [...charRules, ...(char.magicItems ?? [])].flatMap((r) =>
+    r.joinRules ? [{ name: name(r), j: r.joinRules }] : [],
   );
-  if (charJoin.some((r) => r.joinRules.mayJoin?.some(unitIs))) return [];
+  // one that lets this character join it anyway (Ungrim with Slayers, a
+  // Virtue of Empathy with peasants)
+  if (charJoin.some(({ j }) => j.mayJoin?.some(unitIs))) return [];
   // a unit that takes only these characters, whatever else (Flagellants
   // and Sigmar's priests)
   const admits = unitRules.find((r) => r.joinRules?.admits);
-  if (admits)
-    return admits.joinRules.admits.some(charIs) ? [] : [admits.displayName];
-
-  /** a rule's name, or an item's (rules and items both block joining) */
-  const name = (/** @type {{ displayName?: string, name?: string }} */ r) =>
-    r.displayName ?? r.name;
+  const admitted = admits?.joinRules?.admits;
+  if (admits && admitted)
+    return admitted.some(charIs) ? [] : [admits.displayName];
   const reasons = [
     // rulebook pairs
     ...charRules
@@ -168,11 +169,11 @@ export function joinBlockers(char, unit) {
     // army rules: what the character may join, and what the unit takes
     ...charJoin
       .filter(
-        ({ joinRules: j }) =>
+        ({ j }) =>
           (j.joinsOnly && !j.joinsOnly.some(unitIs)) ||
           j.joinsNot?.some(unitIs),
       )
-      .map(name),
+      .map((r) => r.name),
     ...unitRules
       .filter(
         ({ joinRules: j }) =>
@@ -185,7 +186,7 @@ export function joinBlockers(char, unit) {
   // Marks of Chaos, Daemonic Alignment: a character with one only joins a
   // unit with the same or none (Undivided goes with any)
   for (const group of ["mark", "alignment"]) {
-    /** @param {import("../types").SpecialRule[]} rules */
+    /** @param {import("../types").ResolvedRule[]} rules */
     const own = (rules) =>
       rules.filter(
         (r) => r.joinRules?.group === group && !r.joinRules.wildcard,

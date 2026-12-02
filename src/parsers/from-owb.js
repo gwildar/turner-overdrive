@@ -24,7 +24,7 @@ function levelOfWizardry(options, rulesText) {
     for (const o of opts || []) {
       if (!o?.active) continue;
       /** @type {number | null} */
-      const level = wizardLevelIn(o.name_en) ?? fromOptions(o.options);
+      const level = wizardLevelIn(o.name_en ?? "") ?? fromOptions(o.options);
       if (level) return level;
     }
     return null;
@@ -33,13 +33,16 @@ function levelOfWizardry(options, rulesText) {
 }
 
 /**
- * The names of the active options in a list (none if it isn't a list)
+ * The names of the active options in a list (none if it isn't a list; a
+ * nameless option is left out)
  * @param {import("../types").OwbOption[] | undefined} arr
  * @returns {string[]}
  */
 function collectActive(arr) {
   if (!Array.isArray(arr)) return [];
-  return arr.filter((item) => item.active).map((item) => item.name_en);
+  return arr.flatMap((item) =>
+    item.active && item.name_en ? [item.name_en] : [],
+  );
 }
 
 /**
@@ -204,7 +207,8 @@ function owbUnit(raw, category, composition) {
   const commandGroup = (raw.command ?? []).filter((cmd) => cmd.active);
   return {
     id: raw.id || "unknown",
-    name: raw.name_en,
+    // checkOwbList made sure every unit has one
+    name: raw.name_en ?? "",
     ...(raw.name ? { customName: raw.name } : {}),
     category,
     strength: raw.strength || 1,
@@ -213,18 +217,17 @@ function owbUnit(raw, category, composition) {
     armour: collectActive(raw.armor),
     options,
     rules: listed ? [listed] : [],
+    // (a nameless item is left out)
     items: [
-      ...selectedItems(raw).map((item) => ({
-        name: item.name_en,
-        type: item.type,
-      })),
+      ...selectedItems(raw).flatMap((item) =>
+        item.name_en ? [{ name: item.name_en, type: item.type }] : [],
+      ),
       // a command group's items, carried by that model
       ...commandGroup.flatMap((cmd) =>
         Array.isArray(cmd.magic?.selected)
-          ? cmd.magic.selected.map((mi) => ({
-              name: mi.name_en,
-              holder: cmd.name_en,
-            }))
+          ? cmd.magic.selected.flatMap((mi) =>
+              mi.name_en ? [{ name: mi.name_en, holder: cmd.name_en }] : [],
+            )
           : [],
       ),
     ],
@@ -237,8 +240,8 @@ function owbUnit(raw, category, composition) {
       rulesTextOf(raw, composition, options),
     ),
     detachments: (raw.detachments || []).map((det) => ({
-      id: det.id,
-      name: det.name_en,
+      id: det.id ?? "",
+      name: det.name_en ?? "Detachment",
       strength: det.strength || 1,
       points: det.points || 0,
       equipment: collectActive(det.equipment),
@@ -257,10 +260,10 @@ function owbToList(json) {
   const composition = json.armyComposition || "";
   return {
     format: "list",
-    name: json.name,
-    army: json.army,
+    name: json.name ?? "",
+    army: json.army ?? "",
     composition,
-    points: json.points,
+    points: json.points ?? 0,
     units: OWB_CATEGORIES.flatMap((category) =>
       Array.isArray(json[category])
         ? json[category].map((raw) =>

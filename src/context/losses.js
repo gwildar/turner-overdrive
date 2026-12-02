@@ -50,7 +50,8 @@ function vpLine(c) {
 }
 
 /**
- * The casualty row: models (or Wounds) lost, and Fleeing / Destroyed /
+ * The casualty row: models (or Wounds) left, counting down from the
+ * start, and Fleeing / Destroyed /
  * Standard lost. A joined character: its Wounds and Slain only (it flees
  * with its unit). context: "combat" or "shooting" lets a war machine lose
  * only its crew's or only the machine's Wounds; "any" both.
@@ -65,17 +66,21 @@ export function renderCasualtyControls(
 ) {
   const line = vpLine(c);
   /**
-   * a "lost" stepper for one counter
+   * a stepper counting down from the start: what's left (− loses one, +
+   * takes one back); the deltas are in losses
    * @param {string} label
    * @param {string} key - the unit's id, or its crew's
    * @param {number} lost
    * @param {number} max
    */
-  const stepper = (label, key, lost, max) => `
+  const stepper = (label, key, lost, max) => {
+    const crew = label === "Crew" ? " (crew)" : "";
+    return `
       <span class="inline-flex items-center gap-1 h-6">${label}
-      <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="-1" data-max="${max}" aria-label="One fewer lost${label === "Crew" ? " (crew)" : ""}">\u2212</button>
-      <span class="font-mono text-wh-text w-5 text-center">${lost}</span>
-      <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="1" data-max="${max}" aria-label="One more lost${label === "Crew" ? " (crew)" : ""}">+</button></span>`;
+      <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="1" data-max="${max}" aria-label="One more lost${crew}">\u2212</button>
+      <span class="font-mono text-wh-text w-5 text-center" data-left>${max - lost}</span>
+      <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="-1" data-max="${max}" aria-label="One fewer lost${crew}">+</button></span>`;
+  };
   // a war machine: the machine's Wounds (shooting, magic) and the crew's
   // (combat)
   // only the crew can be hit in combat, only the machine when shot at:
@@ -90,12 +95,7 @@ export function renderCasualtyControls(
       (context === "shooting"
         ? fixed("Crew", c.crew.left, c.crew.max)
         : stepper("Crew", crewKey(unitId), c.crew.lost, c.crew.max))
-    : stepper(
-        c.kind === "models" ? "Lost" : "Wounds lost",
-        unitId,
-        c.lost,
-        c.max,
-      );
+    : stepper(c.kind === "models" ? "Models" : "Wounds", unitId, c.lost, c.max);
   return `
     <div class="flex items-center gap-1.5 flex-wrap mt-1 mb-2 text-xs text-wh-muted" data-casualty-row>
       ${steppers}

@@ -384,6 +384,6 @@ describe("a joined character's item that poisons the whole unit", () => {
         (e) => e.unitName === "Knight of the Realm",
       ),
     );
-    expect(card.riderTags.sub).toContain("Poisoned Attacks");
+    expect(card.riderTags.rules).toContain("Poisoned Attacks");
   });
 });

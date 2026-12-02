@@ -828,12 +828,12 @@ export interface Army {
 // to the renderers. Values come from profiles, so most are strings ("4",
 // "?" when unknown, "-" for none).
 
-/** Small markers next to a weapon line: ✨ magical, ☠️ poisoned, AB(n)… */
+/** A weapon line's markers (AB(n), S+1) and rules (Magical, Poisoned Attacks) */
 export interface WeaponTags {
-  /** Icons shown on the weapon line. */
+  /** Markers shown on the weapon line (AB(1), S+1). */
   inline: string;
-  /** Labels shown underneath. */
-  sub: string;
+  /** Rules shown underneath, each a link with its icon ("Magical Attacks"). */
+  rules: string[];
 }
 
 /** An item's +S that only applies sometimes ("+1 on the charge"). */
@@ -961,6 +961,8 @@ export interface JoinedCharacterProfile {
   impactHits: string | null;
   troopHits?: CombatBody["troopHits"];
   tags: WeaponTags;
+  /** Its crew's: Poisoned Attacks, whatever magic weapon it carries. */
+  crewTags: WeaponTags;
   combatRules: string[];
   itemNames: string[];
   singleUseItems: ResolvedMagicItem[];
@@ -1022,6 +1024,8 @@ export interface CombatCard {
   impactHits: string | null;
   troopHits?: CombatBody["troopHits"];
   riderTags: WeaponTags;
+  /** The crew's: the unit's Poisoned Attacks, whatever its rider carries. */
+  crewTags: WeaponTags;
   combatRules: string[];
   itemNames: string[];
   singleUseItems: ResolvedMagicItem[];

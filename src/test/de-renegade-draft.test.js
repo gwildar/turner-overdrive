@@ -222,8 +222,7 @@ describe("Death Hag on Cauldron of Blood", () => {
     // Unit has Poisoned Attacks special rule but magic weapon replaces mundane — skull should not show
     expect(deathHag.poisonedAttacks).toBe(true);
     const tags = combatEntry.riderTags;
-    expect(tags.inline).not.toContain("☠️");
-    expect(tags.sub).not.toContain("Poisoned Attacks");
+    expect(tags.rules).not.toContain("Poisoned Attacks");
   });
 });
 

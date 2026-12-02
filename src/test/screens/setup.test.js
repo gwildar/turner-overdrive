@@ -19,6 +19,13 @@ describe("Setup Screen", () => {
       expect(find(getApp(), "h1").textContent.trim()).toBe("Turner Overdrive");
     });
 
+    it("the title sits on the left of the header", () => {
+      renderSetupScreen();
+      const h1 = find(getApp(), "h1");
+      expect(h1.previousElementSibling).toBeNull();
+      expect(h1.className).toContain("text-left");
+    });
+
     it("labels What's New with the current major.minor version", () => {
       renderSetupScreen();
       const majorMinor = version.split(".").slice(0, 2).join(".");

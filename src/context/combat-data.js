@@ -98,13 +98,8 @@ function detectItemBonuses(units) {
  */
 function buildRiderTags(unit, externalGrantedRules = null) {
   const inlineParts = [];
-  const subSpans = [];
-  if (hasRiderMagicalAttacks(unit)) {
-    inlineParts.push(
-      '<span class="text-wh-phase-combat font-mono ml-1">\u2728</span>',
-    );
-    subSpans.push('<span class="text-violet-400">Magical Attacks</span>');
-  }
+  const rules = [];
+  if (hasRiderMagicalAttacks(unit)) rules.push("Magical Attacks");
   const {
     armourBane,
     unconditionalStrengthMods,
@@ -117,12 +112,7 @@ function buildRiderTags(unit, externalGrantedRules = null) {
     ((unit.poisonedAttacks ?? false) && magicWeapon === null) ||
     unitGrantedRules.has("poisoned attacks") ||
     (externalGrantedRules?.has("poisoned attacks") ?? false);
-  if (hasPoisoned) {
-    inlineParts.push(
-      '<span class="text-wh-phase-combat font-mono ml-1">\u2620\uFE0F</span>',
-    );
-    subSpans.push('<span class="text-green-400">Poisoned Attacks</span>');
-  }
+  if (hasPoisoned) rules.push("Poisoned Attacks");
   if (armourBane > 0)
     inlineParts.push(
       `<span class="text-wh-phase-combat font-mono ml-1">AB(${armourBane})</span>`,
@@ -131,13 +121,21 @@ function buildRiderTags(unit, externalGrantedRules = null) {
     inlineParts.push(
       `<span class="text-wh-phase-combat font-mono ml-1">S${sm}</span>`,
     );
-  return {
-    inline: inlineParts.join(""),
-    sub:
-      subSpans.length > 0
-        ? `<div class="text-xs mt-0.5">${subSpans.join('<span class="text-wh-muted">, </span>')}</div>`
-        : "",
-  };
+  return { inline: inlineParts.join(""), rules };
+}
+
+/**
+ * A crew's tags: the unit's Poisoned Attacks (a Cauldron's Witch Elves),
+ * whatever magic weapon the character riding it carries
+ * @param {import("../types").Unit} unit
+ * @param {Set<string> | null} [externalGrantedRules]
+ * @returns {import("../types").WeaponTags}
+ */
+function buildCrewTags(unit, externalGrantedRules = null) {
+  const poisoned =
+    (unit.poisonedAttacks ?? false) ||
+    (externalGrantedRules?.has("poisoned attacks") ?? false);
+  return { inline: "", rules: poisoned ? ["Poisoned Attacks"] : [] };
 }
 
 /**
@@ -145,7 +143,7 @@ function buildRiderTags(unit, externalGrantedRules = null) {
  * @returns {import("../types").WeaponTags}
  */
 export function buildMountWeaponTags(w) {
-  return isWeaponMagical(w) ? MAGIC_TAGS : { inline: "", sub: "" };
+  return isWeaponMagical(w) ? MAGIC_TAGS : { inline: "", rules: [] };
 }
 
 /**
@@ -153,12 +151,7 @@ export function buildMountWeaponTags(w) {
  * @returns {import("../types").WeaponTags}
  */
 export function weaponPoisonTags(w) {
-  if (!w.poisonedAttacks) return { inline: "", sub: "" };
-  return {
-    inline:
-      '<span class="text-wh-phase-combat font-mono ml-1">\u2620\uFE0F</span>',
-    sub: '<div class="text-xs mt-0.5"><span class="text-green-400">Poisoned Attacks</span></div>',
-  };
+  return { inline: "", rules: w.poisonedAttacks ? ["Poisoned Attacks"] : [] };
 }
 
 /**
@@ -167,11 +160,9 @@ export function weaponPoisonTags(w) {
  * @returns {import("../types").WeaponTags}
  */
 export function mergeTagParts(t1, t2) {
-  if (!t2.inline && !t2.sub) return t1;
-  if (!t1.inline && !t1.sub) return t2;
   return {
     inline: t1.inline + t2.inline,
-    sub: [t1.sub, t2.sub].filter(Boolean).join(""),
+    rules: [...new Set([...t1.rules, ...t2.rules])],
   };
 }
 
@@ -452,6 +443,7 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     impactHits: mountRidden ? (char.mount?.impactHits ?? null) : null,
     troopHits: body?.troopHits ?? null,
     tags: buildRiderTags(char, grantedRules),
+    crewTags: buildCrewTags(char, grantedRules),
     combatRules,
     itemNames,
     singleUseItems,
@@ -557,6 +549,7 @@ function unitWithoutStatsCard(unit, { card, grantedRules }) {
     stomp: unit.stomp ?? null,
     impactHits: unit.impactHits ?? null,
     riderTags: buildRiderTags(unit, grantedRules),
+    crewTags: buildCrewTags(unit, grantedRules),
   };
 }
 
@@ -587,6 +580,7 @@ function unitCard(unit, basics) {
     // rules items give the whole unit, including a joined character's
     // (Amulet of the Serpent: "the bearer and any unit they join")
     riderTags: buildRiderTags(unit, grantedRules),
+    crewTags: buildCrewTags(unit, grantedRules),
   };
 }
 

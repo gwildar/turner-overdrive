@@ -257,6 +257,29 @@ describe("opponent's Shooting: Your Units records losses", () => {
       await import("../context/combat-weapons.js");
     const html = renderDefensiveStatsContext(loadArmy("bretonnian-exiles"));
     expect(html).toContain("data-casualty-row");
-    expect(text(html)).toMatch(/Bombard.*Machine − 0 \+ Crew 3\/3/);
+    expect(text(html)).toMatch(/Bombard.*Machine − 3 \+ Crew 3\/3/);
+  });
+});
+
+describe("the casualty row counts down", () => {
+  it("shows what's left of the start; − loses one, + takes one back", () => {
+    saveCasualties("u.1", 3);
+    const u = unit();
+    const html = renderCasualtyControls(u.id, casualtiesOf(u));
+    expect(text(html)).toMatch(/Models − 17 \+/);
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    const [minus, plus] = div.querySelectorAll("[data-delta]");
+    expect(minus.textContent).toBe("−");
+    expect(minus.getAttribute("data-delta")).toBe("1");
+    expect(plus.getAttribute("data-delta")).toBe("-1");
+  });
+
+  it("a single model counts its Wounds down", () => {
+    saveCasualties("u.1", 1);
+    const hero = unit({ strength: 1, unitStrength: 1, stats: [{ W: "3" }] });
+    expect(text(renderCasualtyControls(hero.id, casualtiesOf(hero)))).toMatch(
+      /Wounds − 2 \+/,
+    );
   });
 });

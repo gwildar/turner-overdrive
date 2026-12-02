@@ -34,7 +34,7 @@ export const WHATS_NEW_FIXES = [
   `Each Stomp opens its own value (D6, D3+1, D3), not the first one on the screen.`,
   `A War Hydra has If One Head is Severed once, with its text.`,
   `An update waiting when you leave a game applies straight away; before, it could wait for the next launch.`,
-  `Ethereal and Frenzy have icons (👻 💢) and colours too.`,
+  `Ethereal and Frenzy have icons (👻 🤪) and colours too.`,
   `On an iPad or iPhone home-screen app, the header runs up behind the status bar instead of fading under it.`,
   `The header's text sits below the iPad's status bar blur, so Round and Setup stay sharp, even in a home-screen app added before 5.21.3.`,
   `The Rules Summary matches the rules: Panic tests (more than 25% lost in a phase; falls back or flees by models left), shooting To Hit modifiers, Overkill in challenges only, flank and rear bonuses, Falls Back in Good Order, Reserve Move and more.`,

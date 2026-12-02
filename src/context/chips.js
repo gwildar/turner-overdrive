@@ -47,7 +47,7 @@ const RULE_ICONS = {
   fear: "\u{1F628}",
   swiftstride: "\u{1F4A8}",
   ethereal: "\u{1F47B}",
-  frenzy: "\u{1F4A2}",
+  frenzy: "\u{1F92A}",
 };
 
 /** @param {string} key - a chip's key */

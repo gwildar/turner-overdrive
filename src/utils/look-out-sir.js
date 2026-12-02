@@ -11,7 +11,7 @@ import { joinsRanks } from "./ranks.js";
 import { present } from "../helpers.js";
 
 /** Rank and file models a unit needs, without rules that change it */
-export const LOOK_OUT_SIR_MODELS = 5;
+const LOOK_OUT_SIR_MODELS = 5;
 
 /**
  * The Look Out, Sir! data of a unit's rules

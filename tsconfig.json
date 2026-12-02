@@ -16,7 +16,12 @@
     "skipLibCheck": true,
     "strict": false,
     "noImplicitAny": true,
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    // nothing left over: unused variables and parameters (prefix a
+    // parameter with _ to keep it), and code that can't be reached
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": false
   },
   // All app code. Tests are not checked yet.
   "include": [

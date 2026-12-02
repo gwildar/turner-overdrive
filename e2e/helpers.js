@@ -4,7 +4,7 @@ import path from "node:path";
 const FIXTURES = path.resolve("src/test/fixtures");
 
 /** A test army list from src/test/fixtures */
-export const fixture = (name) => path.join(FIXTURES, name);
+const fixture = (name) => path.join(FIXTURES, name);
 
 /**
  * Import an army list on the start screen and wait for its army card.

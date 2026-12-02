@@ -142,14 +142,18 @@ describe("Unit assignment screen", () => {
     expect(titleBlock.textContent).toContain("Rank Bonus");
   });
 
-  it("header shows army name, setup phases, and army button", () => {
+  it("header shows Setup on the left, army name, setup phases, no Home", () => {
     renderUnitAssignmentScreen(army);
     const header = find(getApp(), "header");
     expect(header.textContent).toContain(army.name);
     expect(header.textContent).toContain("Formations");
     expect(header.textContent).toContain("Deploy");
     expect(header.textContent).toContain("First Turn");
-    expect(header.querySelector("#setup-army-btn")).toBeTruthy();
+    expect(header.querySelector("#setup-army-btn")).toBeNull();
+    expect(header.textContent).not.toContain("Home");
+    expect(defined(header.querySelector("div > div")).textContent).toMatch(
+      /^\s*Setup/,
+    );
     expect(header.querySelector("#setup-new-game-btn")).toBeTruthy();
     expect(getApp().querySelector("footer #next-btn")).toBeTruthy();
   });

@@ -316,6 +316,21 @@ function commandFlagsOf(command) {
 }
 
 /**
+ * Give a "Rule (X)" its unit's value, in place
+ * @param {import("../types").ResolvedRule[]} rules
+ * @param {string} name
+ * @param {string | null} value
+ */
+function withValue(rules, name, value) {
+  if (!value) return;
+  rules.forEach((r, i) => {
+    const m = r.displayName?.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    if (m && m[1] === name && m[2] !== String(value))
+      rules[i] = { ...r, displayName: `${name} (${value})` };
+  });
+}
+
+/**
  * The unit's lores: a Cursed Coven's or Vortex of Souls', else its list's;
  * a bound-spell engine's (Engine of the Gods, Solar Engine); each as the
  * chosen rules version names it ("naggaroth" → "naggaroth-renegade")
@@ -487,6 +502,10 @@ function unitFromList(u, ruleset = CORE_RULESET) {
     computeImpactHits(mount, specialRules) ??
     magicItems.find((item) => item.impactHits)?.impactHits ??
     null;
+  // the rule's name says the same value (its sheet's title: "Stomp Attacks
+  // (D3)", not the list's own text when the profile overrides it)
+  withValue(specialRules, "Stomp Attacks", stomp);
+  withValue(specialRules, "Impact Hits", impactHits);
 
   // lores drive spell selection only; whether the unit picks spells is
   // spellSelectionMode

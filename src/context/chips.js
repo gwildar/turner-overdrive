@@ -171,13 +171,15 @@ function collectInfo(army, rules, itemShown) {
     }
     list.push({ ...chip, units: [unit.name], labels: [label] });
   };
-  for (const { unit, rule, phase } of rules)
+  for (const { unit, rule, phase } of rules) {
+    const name = nameOnUnit(unit, rule);
     add(unit, {
-      key: `rule:${rule.id}:${phase.subPhaseId}:${phase.description ?? ""}`.slice(
+      // its value too: "Stomp Attacks (D6)" and "(D3)" are two chips
+      key: `rule:${rule.id}:${phase.subPhaseId}${valueOf(name)}:${phase.description ?? ""}`.slice(
         0,
         200,
       ),
-      name: nameOnUnit(unit, rule),
+      name,
       kind: "rule",
       text: phase.description ?? rule.description ?? "",
       table: phase.table ?? null,
@@ -185,6 +187,7 @@ function collectInfo(army, rules, itemShown) {
       inline: rule.id != null && MUST_NOT_MISS.has(rule.id),
       magic: Boolean(rule.magic),
     });
+  }
   for (const unit of army.units)
     for (const item of unit.magicItems || []) {
       if (!item || !itemShown(item)) continue;
@@ -205,6 +208,13 @@ function collectInfo(army, rules, itemShown) {
     }
   return byHost;
 }
+
+/**
+ * A rule name's value for its chip key, "(D3+1)" of "Stomp Attacks (D3+1)",
+ * so units with different values don't share one sheet
+ * @param {string} name
+ */
+const valueOf = (name) => name.match(/\s*(\([^)]*\))$/)?.[1] ?? "";
 
 /**
  * Register a chip for the modal without drawing it (an icon that opens it)
@@ -282,7 +292,7 @@ export function plainChip(name, owner, label = owner) {
   const rule = findRule(base);
   if (rule)
     return {
-      key: `rule:${rule.id}:plain`,
+      key: `rule:${rule.id}:plain${valueOf(name)}`,
       name,
       kind: "rule",
       text: rule.description ?? "",

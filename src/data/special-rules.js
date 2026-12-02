@@ -71,9 +71,9 @@ const ruleKey = (name) =>
   String(name)
     .toLowerCase()
     .replace(/['\u2019]/g, "")
-    // "…" and "..." are one ("If One Head Is Severed…")
+    // "…", "..." and " … " are one ("If One Head Is Severed…")
     .replace(/\u2026/g, "...")
-    .replace(/\.\.\.\s*/g, "... ")
+    .replace(/\s*\.\.\.\s*/g, "... ")
     // "*Giant Attacks": an army list's footnote mark
     .replace(/^\*+|\*+$/g, "")
     .trim();

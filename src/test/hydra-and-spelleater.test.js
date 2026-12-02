@@ -55,3 +55,41 @@ describe("magic weapons in the Shooting phase", () => {
     expect(text(renderShootingContext(army))).not.toContain("Spelleater Axe");
   });
 });
+
+describe("War Hydra's rules, from a list that spaces its ellipsis", () => {
+  // the list says "If One Head is Severed … Another Takes Its Place"
+  it.each(["v1.5", "v1.5.2.2"])(
+    "%s: If One Head is Severed is one rule, with its text",
+    async (version) => {
+      const { saveSupplementVersion } = await import("../state.js");
+      localStorage.clear();
+      saveSupplementVersion("de-renegade", version);
+      const hydra = defined(
+        loadArmy("tsn-june").units.find((u) => u.name.startsWith("War Hydra")),
+      );
+      const heads = hydra.specialRules.filter((r) =>
+        /if one head/i.test(r.displayName ?? ""),
+      );
+      expect(heads).toHaveLength(1);
+      expect(heads[0].id).toBe("if one head is severed");
+      saveSupplementVersion("de-renegade", "v1.5");
+    },
+  );
+
+  it.each([
+    ["v1.5", "D3"],
+    ["v1.5.2.2", "D3+1"],
+  ])("%s: Stomp Attacks is named with the profile's %s", async (version, d) => {
+    const { saveSupplementVersion } = await import("../state.js");
+    localStorage.clear();
+    saveSupplementVersion("de-renegade", version);
+    const hydra = defined(
+      loadArmy("tsn-june").units.find((u) => u.name.startsWith("War Hydra")),
+    );
+    expect(hydra.stomp).toBe(d);
+    expect(hydra.specialRules.map((r) => r.displayName)).toContain(
+      `Stomp Attacks (${d})`,
+    );
+    saveSupplementVersion("de-renegade", "v1.5");
+  });
+});

@@ -5,8 +5,16 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Look Out, Sir!`,
-    text: `In your opponent's Shooting and Strategy phases, each character joined to a unit shows 🙋LOS:2+ while the unit has 5 or more rank and file of its troop type (champions count). Record casualties and it greys out with the reason. Protect Da Boss and Look-out Gnoblar need only 2; Look-out Gnoblar and Champions of Chrace add a re-roll.`,
+    title: `Big bases in the ranks`,
+    text: `A Cauldron of Blood, Screaming Bell or Plague Furnace that joins a unit fills a 3 × 4 block in the centre of its front ranks. The Formations screen draws it, and ranks beside it only count with enough rank and file of their own. It joins a unit of Unit Strength 10 or more.`,
+  },
+  {
+    title: `Tap for the rules on combat cards`,
+    text: `A magic weapon's name, each banner, and Magical and Poisoned Attacks (now with their ✨ and ☠️ beside them) open their rules, and no longer repeat in the card's special rules.`,
+  },
+  {
+    title: `Losses count down`,
+    text: `The casualty counters show what's left: Models 24, Wounds 3. − loses one, + takes one back.`,
   },
 ];
 
@@ -15,5 +23,9 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `A few rare cases that could show a wrong value or stop a screen drawing: Magic Resistance from a rule with no number, the combat card for a unit with no rider, and the spells of a caster no longer in the army.`,
+  `A Death Hag on a Cauldron of Blood can join Witch Elves (v1.5 and the v1.5.2.2 draft).`,
+  `In the Skaven v1.5.2.2 draft, the Screaming Bell joins Clanrats or Stormvermin and the Plague Furnace joins Plague Monks, whatever id the army list gives them.`,
+  `A crew's weapons show their Poisoned Attacks, even when the character riding carries a magic weapon.`,
+  `A slain character fades on its unit's combat card.`,
+  `The start screen's title sits on the left.`,
 ];

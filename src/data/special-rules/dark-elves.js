@@ -101,7 +101,8 @@ const RULES = [
     passive: true,
     description:
       "Death Hag selects one gift: Cry of War, Rune of Khaine (Extra Attacks +D3), or Witchbrew.",
-    phases: ["choose-fight"],
+    // The list choice, not a rule in play: the gift taken shows on its own
+    phases: [],
   },
   {
     id: "goad beast",

@@ -490,7 +490,7 @@ function lookupItem(name, ruleset) {
  * @param {string[]} equipmentStrings - e.g. ["Hand weapon", "Lance", "Shield"]
  * @param {string[]} magicItemNames - magic item names that may include weapons
  * @param {Ruleset} [ruleset] - the army's rules data (supplement-aware)
- * @returns {object[]} - array of resolved weapon objects
+ * @returns {import("../types").ResolvedWeapon[]} - resolved weapons
  */
 export function resolveWeapons(
   equipmentStrings,
@@ -590,7 +590,7 @@ export function longestKeyIn(text, table) {
  * Resolve shooting weapons from equipment strings
  * @param {string[]} equipmentStrings
  * @param {Ruleset} [ruleset] - the army's rules data (supplement-aware)
- * @returns {object[]} - array of resolved ranged weapon objects
+ * @returns {import("../types").ResolvedShootingWeapon[]} - resolved ranged weapons
  */
 export function resolveShootingWeapons(
   equipmentStrings,

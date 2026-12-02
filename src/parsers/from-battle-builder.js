@@ -13,15 +13,25 @@ import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS } from "../data/weapons.js";
 import { wizardLevelIn } from "./army-from-list.js";
 
+/**
+ * A unit in a .bb.json list: its catalog entry, size, and what was picked
+ * @typedef {{ unitEntryId: string, quantity?: number, customName?: string,
+ *   categoryOverride?: string, traitIds?: string[],
+ *   selectedOptions?: { groupId: string, optionId: string }[] }} BbListUnit
+ */
+
 /** @param {any} json */
 export function isBattleBuilderList(json) {
   return (
     typeof json?.factionId === "string" &&
     Array.isArray(json?.units) &&
-    json.units.every((u) => typeof u?.unitEntryId === "string")
+    json.units.every(
+      (/** @type {any} */ u) => typeof u?.unitEntryId === "string",
+    )
   );
 }
 
+/** @type {string[]} */
 const CATEGORIES = [
   "characters",
   "core",
@@ -34,6 +44,7 @@ const CATEGORIES = [
 /**
  * Battle Builder unit entries whose slug differs from the app's unit key
  * (stats are looked up by the key at the front of a unit's id)
+ * @type {Record<string, string>}
  */
 const UNIT_KEYS = {
   // The VC Renegade draft's Vampire Lord (its Vampire Count)
@@ -76,7 +87,10 @@ const UNIT_KEYS = {
   "tow/chaos-dwarfs/taur-ruk": "bull-centaur-taur'ruk",
 };
 
-/** Units shown by another name ("Dark Elf Crossbowmen" carry repeaters) */
+/**
+ * Units shown by another name ("Dark Elf Crossbowmen" carry repeaters)
+ * @type {Record<string, string>}
+ */
 const UNIT_NAMES = {
   "tow/dark-elves/dark-elf-crossbowmen": "Repeater Crossbowmen",
 };
@@ -85,6 +99,8 @@ const UNIT_NAMES = {
  * The app's lore key for a lore option, by its name with or without "Lore
  * of" ("Lore of the Wilds" → "the-wilds", "Lore of Daemonology" →
  * "daemonology")
+ * @param {string} id - the option's id
+ * @param {string} name - the option's name
  */
 function loreKey(id, name) {
   if (LORES[id]) return id;
@@ -121,6 +137,9 @@ const ARMOUR_RE = /armour|shield|barding|armor/i;
  * A unit entry as the list's force template changes it (Renegade costs,
  * options and rules): the template's changed fields replace the entry's;
  * changed option groups replace whole groups, null removing one.
+ * @param {any} entry - a catalog unit entry
+ * @param {any} override - the template's changes to it
+ * @returns {any}
  */
 function withOverrides(entry, override) {
   if (!entry || !override) return entry;
@@ -137,7 +156,11 @@ function withOverrides(entry, override) {
   return merged;
 }
 
-/** "tow/dark-elves/de-renegade-v1" → "de-renegade"; grand army → the army. */
+/**
+ * "tow/dark-elves/de-renegade-v1" → "de-renegade"; grand army → the army.
+ * @param {string | null | undefined} forceTemplateId
+ * @param {string} army
+ */
 function compositionOf(forceTemplateId, army) {
   const id =
     String(forceTemplateId ?? "")
@@ -149,7 +172,7 @@ function compositionOf(forceTemplateId, army) {
 
 /**
  * One unit of a Battle Builder list as the app's list format
- * @param {any} u - the list's unit: its entry id, options and traits
+ * @param {BbListUnit} u - the list's unit: its entry id, options and traits
  * @param {any} entry - its catalog entry, as the force template changes it
  * @param {number} index - its place in the list (for a unique id)
  * @param {string} army
@@ -196,7 +219,7 @@ function bbUnit(u, entry, index, army, catalog, template) {
     const kind =
       !opt.e?.length || group.l === "mount" || group.l === "command"
         ? group.l
-        : opt.e.every((e) => ARMOUR_RE.test(e))
+        : opt.e.every((/** @type {string} */ e) => ARMOUR_RE.test(e))
           ? "armour"
           : "weapon";
     switch (kind) {
@@ -247,7 +270,8 @@ function bbUnit(u, entry, index, army, catalog, template) {
         level ??= wizardLevelIn(opt.n);
         unit.rules.push(
           ...(opt.r || []).filter(
-            (r) => r.toLowerCase() !== opt.n.toLowerCase(),
+            (/** @type {string} */ r) =>
+              r.toLowerCase() !== opt.n.toLowerCase(),
           ),
         );
         unit.points += cost;
@@ -256,6 +280,7 @@ function bbUnit(u, entry, index, army, catalog, template) {
 
   // Default kit outside the option groups (a Gargantuan Treeman's fists and
   // root eruption), unless an option already gave it
+  /** @param {string} name */
   const has = (name) =>
     [...unit.equipment, ...unit.armour].some((e) =>
       e.toLowerCase().includes(name.toLowerCase()),
@@ -302,16 +327,20 @@ export function bbToList(json, catalog) {
     throw new Error("Not a Battle Builder (.bb.json) army list.");
   const army = json.factionId.split("/").pop();
   const template = catalog.forceTemplates?.[json.forceTemplateId] ?? {};
+  /** @type {string[]} */
   const unknown = [];
+  /** @type {import("../types").ListUnit[]} */
   const units = [];
-  json.units.forEach((u, index) => {
-    const entry = withOverrides(
-      catalog.units[u.unitEntryId],
-      template.u?.[u.unitEntryId],
-    );
-    if (!entry) unknown.push(u.unitEntryId);
-    else units.push(bbUnit(u, entry, index, army, catalog, template));
-  });
+  json.units.forEach(
+    (/** @type {BbListUnit} */ u, /** @type {number} */ index) => {
+      const entry = withOverrides(
+        catalog.units[u.unitEntryId],
+        template.u?.[u.unitEntryId],
+      );
+      if (!entry) unknown.push(u.unitEntryId);
+      else units.push(bbUnit(u, entry, index, army, catalog, template));
+    },
+  );
   if (unknown.length)
     throw new Error(
       `This list has units the importer doesn't know: ${unknown.join(", ")}. The Battle Builder catalog may need updating.`,

@@ -1130,6 +1130,8 @@ export const TEMPLATE_SPELL_NAMES = [
   ),
 ];
 
+/** A lore's name in lower case → its key ("lore of the wilds" → "the-wilds") */
+/** @type {Record<string, string>} */
 export const LORE_NAME_TO_KEY = {};
 for (const [key, lore] of Object.entries(LORES)) {
   const name = lore.name.toLowerCase();
@@ -1138,7 +1140,12 @@ for (const [key, lore] of Object.entries(LORES)) {
   }
 }
 
+/**
+ * A spell type as a label ("magic-missile" → "Magic Missile")
+ * @param {string} type
+ */
 export function getSpellTypeLabel(type) {
+  /** @type {Record<string, string>} */
   const labels = {
     assailment: "Assailment",
     conveyance: "Conveyance",

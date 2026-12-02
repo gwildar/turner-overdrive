@@ -88,6 +88,7 @@ export function isNotARule(name) {
  * @param {string} b
  */
 function sharesAWord(a, b) {
+  /** @param {string} s */
   const words = (s) =>
     new Set(
       String(s)
@@ -106,11 +107,15 @@ function sharesAWord(a, b) {
   return [...words(b)].some((w) => wa.has(w));
 }
 
-/** A list's unit name in title case with small words lower ("Of" → "of") */
+/**
+ * A list's unit name in title case with small words lower ("Of" → "of")
+ * @param {string} name
+ */
 function formatUnitName(name) {
   return String(name).replace(/ (Of|The|And) /g, (m) => m.toLowerCase());
 }
 
+/** @param {string | null | undefined} armySlug */
 function formatFaction(armySlug) {
   if (!armySlug) return "Unknown Faction";
   return formatSlug(armySlug);
@@ -186,9 +191,16 @@ function specialRulesOf({ unit, rulesText, stats, magicItems, ruleset }) {
   let rules = resolveSpecialRules(rulesText, ruleset).filter(
     (r) => r.id || !isNotARule(r.displayName),
   );
+  /**
+   * @param {import("../types").ResolvedRule} a
+   * @param {import("../types").ResolvedRule} b
+   */
   const sameName = (a, b) =>
     a.displayName?.toLowerCase() === b.displayName?.toLowerCase();
-  /** a named rule, unless the unit has it (by id or name) */
+  /**
+   * a named rule, unless the unit has it (by id or name)
+   * @param {string} name
+   */
   const addNamed = (name, { needName = false } = {}) => {
     for (const r of resolveSpecialRules(name, ruleset))
       if (
@@ -201,7 +213,10 @@ function specialRulesOf({ unit, rulesText, stats, magicItems, ruleset }) {
       )
         rules.push(r);
   };
-  /** rules something grants, unless the unit has one with that id */
+  /**
+   * rules something grants, unless the unit has one with that id
+   * @param {string[]} [names]
+   */
   const grant = (names = []) => {
     for (const name of names)
       if (!rules.some((r) => r.id === name))
@@ -218,6 +233,7 @@ function specialRulesOf({ unit, rulesText, stats, magicItems, ruleset }) {
     const coreRules = resolveStats(unit.id, unit.name, CORE_RULESET)?.[0]
       ?.rules;
     if (coreRules) {
+      /** @param {unknown} n */
       const base = (n) => normaliseRuleName(String(n)).toLowerCase();
       const kept = new Set(versionRules.map(base));
       const dropped = new Set(coreRules.map(base).filter((r) => !kept.has(r)));
@@ -308,6 +324,7 @@ function commandFlagsOf(command) {
  * @param {Record<string, string>} loreRemaps
  */
 function loresOf(unit, specialRules, kitText, loreRemaps) {
+  /** @param {string} id */
   const has = (id) => specialRules.some((r) => r.id === id);
   const lores = has("vortex of souls")
     ? ["vortex-of-souls"]
@@ -330,6 +347,7 @@ function loresOf(unit, specialRules, kitText, loreRemaps) {
  * @param {Record<string, string>} loreRemaps
  */
 function factionLoresOf(rulesText, loreRemaps) {
+  /** @type {string[]} */
   const found = [];
   for (const rule of rulesText ? rulesText.split(",") : []) {
     const key =
@@ -624,7 +642,6 @@ export function armyFromList(list) {
   // rules, which can change them)
   units.forEach(addCombatProfile);
 
-  const phaseConfig = ARMY_PHASE_CONFIG[list.army] || {};
   return {
     name: list.name || "Unknown Army",
     armySlug: list.army || "",
@@ -633,6 +650,6 @@ export function armyFromList(list) {
     composition: composition || null,
     supplementVersion: ruleset.version,
     units,
-    skipPhases: phaseConfig.skipPhases || [],
+    skipPhases: ARMY_PHASE_CONFIG[list.army]?.skipPhases ?? [],
   };
 }

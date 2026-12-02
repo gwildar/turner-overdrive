@@ -346,6 +346,7 @@ export const ARMY_COMPOSITIONS = {
 /**
  * Phase skips for armies that are immune to certain game mechanics.
  * Keyed by armySlug (json.army from OWB export).
+ * @type {Record<string, { skipPhases: import("../types").SubPhaseId[] }>}
  */
 export const ARMY_PHASE_CONFIG = {
   "vampire-counts": { skipPhases: ["rally", "break-test"] },

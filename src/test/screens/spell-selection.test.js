@@ -22,28 +22,28 @@ describe("renderSpellSelection — Arcane Familiar (multiLore)", () => {
   };
 
   it("shows Arcane Familiar badge", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).toContain("Arcane Familiar");
   });
 
   it("does not show Lore Familiar badge", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).not.toContain("Lore Familiar");
   });
 
   it("shows spells from all lores", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).toContain("Elementalism");
     expect(html).toContain("Dark Magic");
   });
 
   it("does not show a lore selector dropdown", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).not.toContain('class="lore-select');
   });
 
   it("renders spell checkboxes", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).toContain('class="spell-checkbox');
   });
 });
@@ -59,24 +59,24 @@ describe("renderSpellSelection — Lore Familiar with multiple lores (Ogdruz)", 
   };
 
   it("shows Lore Familiar badge", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).toContain("Lore Familiar");
   });
 
   it("does not show Arcane Familiar badge", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).not.toContain("Arcane Familiar");
   });
 
   it("shows spells from all lores without a selector dropdown", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).toContain("Elementalism");
     expect(html).toContain("Lore of Troll Magic");
     expect(html).not.toContain('class="lore-select');
   });
 
   it("renders spell checkboxes for each lore", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).toContain('class="spell-checkbox');
   });
 });
@@ -92,12 +92,12 @@ describe("renderSpellSelection — Lore Familiar with single lore", () => {
   };
 
   it("shows Lore Familiar badge", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).toContain("Lore Familiar");
   });
 
   it("shows all spells as checkboxes (no signature/numbered split)", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).not.toContain("Signature Spells:");
     expect(html).toContain('class="spell-checkbox');
   });
@@ -114,7 +114,7 @@ describe("renderSpellSelection — multi-lore with no renderable lores", () => {
   };
 
   it("renders the section with a no-spells message", () => {
-    const html = renderSpellSelection({ units: [] }, [caster]);
+    const html = renderSpellSelection([caster]);
     expect(html).toContain("Arcane Familiar");
     expect(html).toContain("No spells available.");
   });
@@ -127,7 +127,7 @@ describe("renderSpellSelection — Lore Familiar with many lore options (Supreme
     const army = loadArmy("dark-elves");
     const casters = getCasters(army);
     const sorceress = casters.find((c) => c.name === "Supreme Sorceress");
-    html = renderSpellSelection(army, [sorceress]);
+    html = renderSpellSelection([sorceress]);
   });
 
   it("shows Lore Familiar badge", () => {
@@ -164,7 +164,6 @@ describe("core lore choice persists", () => {
     const newLore = caster.lores.find((l) => l !== caster.activeLore);
 
     document.getElementById("app").innerHTML = renderSpellSelection(
-      army,
       getCasters(army),
     );
     bindSpellSelectors(army);

@@ -21,7 +21,7 @@ export function renderSpellSelectionScreen(army) {
             <h2 class="text-2xl font-bold text-wh-text">Select Spells</h2>
             <p class="text-sm text-wh-muted mt-1">Choose each Wizard's spells for this game.</p>
           </div>
-          ${renderSpellSelection(army, casters)}
+          ${renderSpellSelection(casters)}
         </main>
         ${navFooter()}
       </div>

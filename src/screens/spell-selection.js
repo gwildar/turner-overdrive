@@ -27,11 +27,10 @@ const badgeHtml = (badge) =>
     : "";
 
 /**
- * @param {import("../types").Army} army
  * @param {import("../types").Unit[]} casters
  * @returns {string}
  */
-export function renderSpellSelection(army, casters) {
+export function renderSpellSelection(casters) {
   const selections = getSpellSelections();
   return `
     <div class="bg-wh-surface rounded-lg border border-wh-border p-4">

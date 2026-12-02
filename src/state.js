@@ -618,7 +618,7 @@ export function saveTemplateToolSettings(settings) {
 // { "de-renegade": "v1.5.2.2", ... }. A composition with no entry uses its
 // default version (see SUPPLEMENT_VERSIONS in data/supplements/index.js).
 
-/** @returns {Record<string, string>} */
+/** @returns {import("./types").SupplementVersions} */
 function getSupplementVersions() {
   return load(KEYS.supplementVersions, {});
 }

@@ -134,7 +134,7 @@ function checkMagicShieldWithMundane(rawJson) {
 }
 
 /** @type {Check} */
-function checkNoStatProfile(rawJson, army) {
+function checkNoStatProfile(_rawJson, army) {
   /** @type {ImportWarning[]} */
   const warnings = [];
   for (const unit of army.units) {
@@ -192,7 +192,7 @@ function checkExilesMissingVow(rawJson) {
 }
 
 /** @type {Check} */
-function checkMountArmourSaveOverride(rawJson, army) {
+function checkMountArmourSaveOverride(_rawJson, army) {
   return army.units.flatMap((u) =>
     u.armourSaveFromMount && u.mount && u.mount.as !== undefined
       ? [

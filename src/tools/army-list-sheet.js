@@ -134,6 +134,10 @@ function unitCard(u) {
   const rules = [
     ...new Set((u.specialRules ?? []).map((r) => r.displayName)),
   ].map((name) => chipOrText(name, u.name));
+  // the mount's own rules, as its profile gives them
+  const mountRules = [...new Set(u.mount?.rules ?? [])].map((name) =>
+    chipOrText(name, u.name),
+  );
   return `
     <article class="rounded-lg bg-wh-card p-3" data-army-list-unit="${escapeAttr(name.toLowerCase())}">
       <div class="flex justify-between items-baseline gap-2">
@@ -142,6 +146,7 @@ function unitCard(u) {
       </div>
       ${kitLine(u)}
       ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5"><span class="text-[11px] text-wh-accent-dim">Special rules</span>${rules.join("")}</div>` : ""}
+      ${mountRules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5" data-mount-rules><span class="text-[11px] text-wh-accent-dim">${u.mount?.name} rules</span>${mountRules.join("")}</div>` : ""}
       ${profileTable(profileLines(u))}
     </article>`;
 }

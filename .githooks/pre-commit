@@ -4,6 +4,8 @@
 # git's core.hooksPath at .githooks). Skip once with `git commit --no-verify`.
 #
 # Note: checks run against the files on disk, so unstaged changes count too.
+# Tests run only for the staged source files (and what imports them); CI
+# runs the whole suite.
 
 run() {
   label="$1"
@@ -19,4 +21,17 @@ run() {
 run "formatting (prettier)" npx prettier --check --log-level warn .
 run "lint (eslint)" npm run --silent lint
 run "type check (tsc)" npm run --silent typecheck
-run "tests (vitest)" npx vitest run --silent
+# Tests: only those touching the staged files (vitest follows the imports);
+# the whole suite when the test setup or config changes. CI runs them all.
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+if echo "$staged" | grep -qE '^(package(-lock)?\.json|vite\.config\.js|src/test/(setup|helpers|typed)\.js)$'; then
+  run "tests (vitest, all)" npx vitest run --silent
+else
+  src=$(echo "$staged" | grep -E '^src/.*\.(js|json)$')
+  if [ -n "$src" ]; then
+    # shellcheck disable=SC2086 # one argument per file
+    run "tests (vitest, related)" npx vitest related --run --silent --passWithNoTests $src
+  else
+    echo "pre-commit: tests (vitest) skipped — no source files staged"
+  fi
+fi

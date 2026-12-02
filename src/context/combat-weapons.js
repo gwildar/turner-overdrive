@@ -217,15 +217,67 @@ function weaponRulesLine(rules) {
   }</span>`;
 }
 
+/** A weapon's attack rules: their icon and colour on the card */
+/** @type {Record<string, { icon: string, look: string }>} */
+const ATTACK_RULES = {
+  "Magical Attacks": { icon: "\u2728", look: "text-violet-400" },
+  "Poisoned Attacks": { icon: "\u2620\uFE0F", look: "text-green-400" },
+};
+
+/**
+ * Magical and Poisoned Attacks under a weapon: each its icon and a link to
+ * the rule
+ * @param {string[]} rules
+ * @param {string} hostId
+ * @param {string} owner
+ */
+function attackRulesLine(rules, hostId, owner) {
+  if (rules.length === 0) return "";
+  return `<div class="text-xs mt-0.5 flex flex-wrap gap-x-3" data-attack-rules>${rules
+    .map((rule) => {
+      const { icon = "", look = "" } = ATTACK_RULES[rule] ?? {};
+      return `<span class="${look}"><span class="font-mono mr-1" aria-hidden="true">${icon}</span>${ruleLinkFor(rule, rule, hostId, owner)}</span>`;
+    })
+    .join("")}</div>`;
+}
+
+/**
+ * What a card shows as links of their own (weapons, their attack rules,
+ * banners): its rules and items leave them out
+ * @param {WeaponRow[]} rows
+ * @param {string[]} [banners]
+ */
+const linkedNames = (rows, banners = []) => [
+  ...rows.flatMap((r) => [r.name, ...(r.tags?.rules ?? [])]),
+  ...banners,
+];
+
+/**
+ * Names without those shown elsewhere on the card
+ * @param {string[]} names
+ * @param {string[]} shown
+ */
+function without(names, shown) {
+  /** @param {string} n */
+  const base = (n) => normaliseRuleName(n).toLowerCase();
+  const out = new Set(shown.map(base));
+  return names.filter((n) => !out.has(base(n)));
+}
+
 // Renders a row descriptor as a <tbody class="text-xs"> containing one or two <tr>s.
 // Each weapon gets its own tbody so querySelectorAll(".text-xs") still finds individual
 // weapon lines (tests depend on this isolation).
-/** @param {WeaponRow} row */
-function renderWeaponRow(row) {
-  const { inline: inlineTags = "", sub = "" } = row.tags ?? {};
-  const subParts = [sub, row.rules ? weaponRulesLine(row.rules) : ""].filter(
-    Boolean,
-  );
+/**
+ * @param {WeaponRow} row
+ * @param {string} hostId - the card's unit
+ * @param {string} owner - whose weapon
+ */
+function renderWeaponRow(row, hostId, owner) {
+  const { inline: inlineTags = "", rules: tagRules = [] } = row.tags ?? {};
+  const subParts = [
+    attackRulesLine(tagRules, hostId, owner),
+    row.rules ? weaponRulesLine(row.rules) : "",
+  ].filter(Boolean);
 
   return `
     <tbody class="text-xs">
@@ -236,7 +288,7 @@ function renderWeaponRow(row) {
         <td class="w-8 pl-1 pr-1 text-wh-muted font-mono whitespace-nowrap">S${row.displayS}</td>
         <td class="w-10 pl-1 pr-2 font-mono text-wh-muted whitespace-nowrap">${row.ap !== "—" ? `AP${row.ap}` : "-"}</td>
         <td class="pl-1">
-          <span class="text-wh-text">${row.name}</span>
+          <span class="text-wh-text">${ruleLinkFor(row.name, row.name, hostId, owner)}</span>
           ${inlineTags}
         </td>
       </tr>
@@ -245,8 +297,12 @@ function renderWeaponRow(row) {
   `;
 }
 
-/** @param {WeaponRow[]} rows */
-function renderWeaponTable(rows) {
+/**
+ * @param {WeaponRow[]} rows
+ * @param {string} hostId - the card's unit
+ * @param {string} owner - whose weapons
+ */
+function renderWeaponTable(rows, hostId, owner) {
   if (rows.length === 0) return "";
   let html = "";
   let currentLabel = undefined;
@@ -257,7 +313,7 @@ function renderWeaponTable(rows) {
         html += `<tbody><tr><td colspan="6" class="pl-1 pt-1.5 text-[11px] text-wh-accent-dim">${row.label}</td></tr></tbody>`;
       }
     }
-    html += renderWeaponRow(row);
+    html += renderWeaponRow(row, hostId, row.label ?? owner);
   }
   return `<table class="w-full mt-1 border-collapse table-fixed">
     <colgroup>
@@ -686,22 +742,28 @@ function cardChips(
  * @returns {string}
  */
 function renderBanners(r) {
+  const owner = plainLabel({
+    name: r.unitName,
+    strength: r.strength,
+    customName: r.customName,
+  });
   return (r.bannerNames || [])
     .map((name) => {
       const label = r.bannerLabels?.[name];
       const modHtml = label
         ? `<span class="text-[10px] text-wh-accent-dim ml-2">${label}</span>`
         : "";
-      return `<div class="text-xs mt-0.5 pl-2 border-l-2 border-wh-accent bg-wh-accent/8"><span class="text-[11px] text-wh-accent-dim mr-1">Banner:</span><span class="text-wh-accent">${name}</span>${modHtml}</div>`;
+      return `<div class="text-xs mt-0.5 pl-2 border-l-2 border-wh-accent bg-wh-accent/8"><span class="text-[11px] text-wh-accent-dim mr-1">Banner:</span><span class="text-wh-accent">${ruleLinkFor(name, name, r.unitId ?? "", owner)}</span>${modHtml}</div>`;
     })
     .join("");
 }
 
 /**
  * @param {import("../types").CombatCard} r
+ * @param {string[]} [linked] - names the card shows as links of their own
  * @returns {string}
  */
-function renderFooter(r) {
+function renderFooter(r, linked = []) {
   const bannerNameSet = new Set(r.bannerNames || []);
   return [
     (r.conditionalStrengthMods || [])
@@ -709,7 +771,7 @@ function renderFooter(r) {
       .map((m) => `<div class="text-[10px] text-wh-muted">* ${m.source}</div>`)
       .join(""),
     // on a chip step the items are chips with the rules
-    itemsLine(r.itemNames),
+    itemsLine(without(r.itemNames ?? [], linked)),
   ].join("");
 }
 
@@ -806,8 +868,10 @@ const itemsLine = (names = []) =>
  * @returns {string}
  */
 function renderJoinedCharacter(ch, apMod, hostId) {
+  const rows = collectCharWeaponRows(ch, apMod);
+  const linked = linkedNames(rows);
   return `
-    <div class="joined-section mt-2 border-t-2 border-wh-text/40 pt-1.5 ${roleEdge(ch.id)}">
+    <div class="joined-section mt-2 border-t-2 border-wh-text/40 pt-1.5 ${roleEdge(ch.id)} ${ch.casualties?.destroyed ? "opacity-60" : ""}">
       <div class="flex justify-between items-center">
         <div class="text-sm font-semibold text-wh-text">${ch.name}${roleTagsFor(ch.id)}</div>
         <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
@@ -817,7 +881,7 @@ function renderJoinedCharacter(ch, apMod, hostId) {
       ${effectLines(effectsFor([ch.id]))}
       ${renderBlessing(ch.blessing, ch.id)}
       ${ch.casualties && ch.id ? renderCasualtyControls(ch.id, ch.casualties, { character: true }) : ""}
-      ${renderWeaponTable(collectCharWeaponRows(ch, apMod))}
+      ${renderWeaponTable(rows, hostId, ch.name)}
       ${impactStompLine(ch.impactHits, null, ch.troopHits, { hostId, owner: ch.name })}
       ${
         cardChips(hostId, ch.name, ch.combatRules, ch.itemNames || [], [
@@ -825,11 +889,13 @@ function renderJoinedCharacter(ch, apMod, hostId) {
           ...hitLines(ch.impactHits, null, ch.troopHits),
           // a joined character is in its unit's formation
           ...FORMATION_RULES,
-        ]) ?? rulesText(ch.combatRules)
+          // links of their own
+          ...linked,
+        ]) ?? rulesText(without(ch.combatRules, linked))
       }
       ${renderSpells(ch.spells, ch.castingExtras, ch.id)}
       ${renderSingleUseItems(ch.singleUseItems)}
-      ${itemsLine(ch.itemNames)}
+      ${itemsLine(without(ch.itemNames ?? [], linked))}
     </div>`;
 }
 
@@ -842,6 +908,13 @@ function renderJoinedCharacter(ch, apMod, hostId) {
  */
 function renderCombatCard(r) {
   const joined = r.assignedCharProfiles || [];
+  const rows = collectWeaponRows(r);
+  const linked = linkedNames(rows, r.bannerNames);
+  const owner = plainLabel({
+    name: r.unitName,
+    strength: r.strength,
+    customName: r.customName,
+  });
   const defences = `
     ${statRow(r, woundsLabel(r.w, r.casualties), r)}
     ${aidLines(r.unitId)}
@@ -851,7 +924,7 @@ function renderCombatCard(r) {
     ${renderRanksRow(r)}
     ${renderBanners(r)}`;
   const weapons = `
-    ${renderWeaponTable(collectWeaponRows(r))}${impactStompLine(r.impactHits, r.stomp, r.troopHits, { hostId: r.unitId, owner: r.unitName })}
+    ${renderWeaponTable(rows, r.unitId ?? "", owner)}${impactStompLine(r.impactHits, r.stomp, r.troopHits, { hostId: r.unitId, owner: r.unitName })}
     ${
       cardChips(
         r.unitId,
@@ -863,13 +936,11 @@ function renderCombatCard(r) {
           ...hitLines(r.impactHits, r.stomp, r.troopHits),
           // shown by the formation switch
           ...(r.formationNow ? FORMATION_RULES : []),
+          // links of their own
+          ...linked,
         ],
-        plainLabel({
-          name: r.unitName,
-          strength: r.strength,
-          customName: r.customName,
-        }),
-      ) ?? rulesText(r.combatRules)
+        owner,
+      ) ?? rulesText(without(r.combatRules, linked))
     }
     ${renderSpells(r.spells, r.castingExtras, r.unitId)}`;
   // a unit with no models left fades; its joined characters fight on
@@ -878,7 +949,7 @@ function renderCombatCard(r) {
     joined.length === 0
       ? `${defences}
          ${renderSingleUseItems(r.singleUseItems)}
-         <div class="mt-1">${weapons}${renderFooter(r)}</div>`
+         <div class="mt-1">${weapons}${renderFooter(r, linked)}</div>`
       : `${renderSingleUseItems(r.singleUseItems)}
          <div class="mt-1">
            <div class="${fade}">
@@ -886,7 +957,7 @@ function renderCombatCard(r) {
              ${weapons}
            </div>
            ${joined.map((ch) => renderJoinedCharacter(ch, r.apMod, r.unitId)).join("")}
-           ${renderFooter(r)}
+           ${renderFooter(r, linked)}
          </div>`;
   return `
     <div class="p-2 rounded bg-wh-card ${joined.length === 0 ? fade : ""} ${roleEdge(r.unitId)}">

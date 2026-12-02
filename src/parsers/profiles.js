@@ -353,10 +353,7 @@ function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
 }
 
 /** Magic weapon markers for a weapon with Magical Attacks */
-export const MAGIC_TAGS = {
-  inline: '<span class="text-wh-phase-combat font-mono ml-1">\u2728</span>',
-  sub: '<div class="text-xs mt-0.5"><span class="text-violet-400">Magical Attacks</span></div>',
-};
+export const MAGIC_TAGS = { inline: "", rules: ["Magical Attacks"] };
 
 /**
  * Champions (Lordling, Herald…): their own stats where they differ from
@@ -372,7 +369,7 @@ function championProfiles(unit, champions, rankAndFile) {
   if (ownWeapons)
     tags = ownWeapons.some(isWeaponMagical)
       ? MAGIC_TAGS
-      : { inline: "", sub: "" };
+      : { inline: "", rules: [] };
   return champions.map((champion) => ({
     name: champion.Name,
     i: champion.I || rankAndFile.i,

@@ -27,6 +27,7 @@ import grandCathayJson from "./fixtures/grand-cathay.owb.json";
 import alienorJson from "./fixtures/alienor-de-parravon.owb.json";
 import santasJollyElvesJson from "./fixtures/santas-jolly-elves.owb.json";
 import deRenegadeDraftJson from "./fixtures/de-renegade-draft.owb.json";
+import tsnJuneJson from "./fixtures/tsn-june.owb.json";
 
 export function loadArmy(fixture) {
   const jsonMap = {
@@ -46,6 +47,7 @@ export function loadArmy(fixture) {
     "alienor-de-parravon": alienorJson,
     "santas-jolly-elves": santasJollyElvesJson,
     "de-renegade-draft": deRenegadeDraftJson,
+    "tsn-june": tsnJuneJson,
   };
   const json = jsonMap[fixture];
   const army = importArmy(json);

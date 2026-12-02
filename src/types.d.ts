@@ -828,12 +828,12 @@ export interface Army {
 // to the renderers. Values come from profiles, so most are strings ("4",
 // "?" when unknown, "-" for none).
 
-/** Small markers next to a weapon line: ✨ magical, ☠️ poisoned, AB(n)… */
+/** A weapon line's markers (AB(n), S+1) and rules (Magical, Poisoned Attacks) */
 export interface WeaponTags {
-  /** Icons shown on the weapon line. */
+  /** Markers shown on the weapon line (AB(1), S+1). */
   inline: string;
-  /** Labels shown underneath. */
-  sub: string;
+  /** Rules shown underneath, each a link with its icon ("Magical Attacks"). */
+  rules: string[];
 }
 
 /** An item's +S that only applies sometimes ("+1 on the charge"). */

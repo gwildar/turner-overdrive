@@ -5,13 +5,13 @@
  */
 import {
   getFormations,
-  getFormationModes,
   getCasualties,
   getDisruptedUnits,
   getBlunted,
   saveCasualties,
   saveDisrupted,
   saveBlunted,
+  saveFormationMode,
   saveBlessingLost,
   saveBlessingGained,
   saveUnitStatus,
@@ -26,6 +26,7 @@ import {
   widestAtBestBonus,
 } from "../utils/ranks.js";
 import { bindLossFolds } from "./losses.js";
+import { formationNow } from "../utils/formations.js";
 import { bindEffectControls } from "./effects.js";
 
 /**
@@ -47,10 +48,9 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
     : Math.min(getCasualties()[unit.id] ?? 0, unit.strength ?? 1);
   const models = startModels - lost;
   const disrupted = !atStart && getDisruptedUnits().has(unit.id);
-  // units that may form a Lance start in one
-  const chosen = rules.canLance
-    ? (getFormationModes()[unit.id] ?? "lance")
-    : "ranks";
+  // the formation chosen: a unit that may form a Lance starts in one
+  const formation = formationNow(unit);
+  const chosen = formation === "lance" ? "lance" : "ranks";
   // a blunted Lance reformed into Close Order: that many wide from then on
   const bluntedWidth =
     !atStart && chosen === "lance" ? (getBlunted()[unit.id] ?? null) : null;
@@ -70,6 +70,7 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
   const lanceBonus = mode === "lance" && models * perModel >= 5 ? 1 : 0;
   return {
     ...rules,
+    formation,
     mode,
     blunted: bluntedWidth != null,
     width,
@@ -98,6 +99,15 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
  */
 export function bindFormationControls(army, rerender) {
   bindLossFolds();
+  // the formation a unit is in (Open Order | Skirmish), from its card
+  /** @type {NodeListOf<HTMLElement>} */ (
+    document.querySelectorAll("[data-formation-mode]")
+  ).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      saveFormationMode(btn.dataset.unit, btn.dataset.formationMode);
+      rerender(army);
+    });
+  });
   // abilities and spells in effect: record, choose, target, end
   bindEffectControls(() => rerender(army));
   /** @type {NodeListOf<HTMLButtonElement>} */ (

@@ -168,6 +168,8 @@ export interface SpecialRule {
   joining?: "both" | "unit" | "character" | "none";
   /** Army rules on who may join whom: see JoinRules */
   joinRules?: JoinRules;
+  /** The formation this rule lets a unit adopt (Close Order: "close-order") */
+  formation?: "close-order" | "open-order" | "skirmish" | "lance";
 }
 
 // ─── Magic items (src/data/magic-items/, supplements) ───────────────────────
@@ -838,6 +840,9 @@ export interface JoinedCharacterProfile {
 
 /** One unit's card on the Combat Units panel (buildCombatEntries). */
 export interface CombatCard {
+  /** The formation it's in, and those it may switch to (utils/formations.js) */
+  formationNow?: string | null;
+  formationOptions?: string[];
   unitName: string;
   customName?: boolean;
   points: number;
@@ -1031,6 +1036,8 @@ export interface BlessingState {
 
 /** A unit's formation and Rank Bonus (src/context/formation.js). */
 export interface Formation {
+  /** The formation it's in ("close-order", "lance"…; utils/formations.js) */
+  formation: string | null;
   /** Models a rank needs to count */
   perRank: number;
   /** Maximum Rank Bonus (troop type, +1 for Horde) */

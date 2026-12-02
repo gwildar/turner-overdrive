@@ -11,6 +11,11 @@ import {
 } from "../state.js";
 import { formationOf } from "../context/formation.js";
 import { troopTypeOf, rankBonus } from "../utils/ranks.js";
+import {
+  FORMATION_NAMES,
+  formationNow,
+  formationsOf,
+} from "../utils/formations.js";
 import { hasRule } from "../helpers.js";
 import { navigate } from "../navigate.js";
 import { displayUnitName } from "../utils/unit-name.js";
@@ -166,18 +171,21 @@ function renderFormationDots(f) {
 }
 
 /**
- * Ranks | Lance, for units with Lance Formation
+ * The formations a unit may adopt (Close Order | Lance, Open Order |
+ * Skirmish), the one it's in picked; nothing if it has only one
  * @param {import("../types").Unit} unit
- * @param {import("../types").Formation} f
  */
-function renderModeSwitch(unit, f) {
-  if (!f.canLance) return "";
-  const option = (mode, label) => {
-    const on = f.mode === mode;
-    return `<button type="button" data-formation-mode="${mode}" data-unit="${unit.id}" aria-pressed="${on}"
-      class="px-3 h-7 text-xs ${on ? "bg-wh-accent text-wh-bg font-semibold" : "text-wh-muted hover:text-wh-text"}">${label}</button>`;
-  };
-  return `<div class="inline-flex rounded border border-wh-border overflow-hidden" role="group" aria-label="Formation">${option("ranks", "Ranks")}${option("lance", "Lance")}</div>`;
+function renderModeSwitch(unit) {
+  const options = formationsOf(unit);
+  if (options.length < 2) return "";
+  const now = formationNow(unit);
+  return `<div class="inline-flex rounded border border-wh-border overflow-hidden" role="group" aria-label="Formation">${options
+    .map((o) => {
+      const on = o === now;
+      return `<button type="button" data-formation-mode="${o}" data-unit="${unit.id}" aria-pressed="${on}"
+      class="px-3 h-7 text-xs ${on ? "bg-wh-accent text-wh-bg font-semibold" : "text-wh-muted hover:text-wh-text"}">${FORMATION_NAMES[o]}</button>`;
+    })
+    .join("")}</div>`;
 }
 
 /**
@@ -203,7 +211,7 @@ function renderFormation(unit, f) {
         : casualties;
     return `
     <div class="mt-2 space-y-1.5">
-      ${renderModeSwitch(unit, f)}
+      ${renderModeSwitch(unit)}
       ${renderFormationDots(f)}
       <div class="text-xs font-mono text-wh-muted" data-formation-summary>Lance ${f.rankSizes.join("·")} · <span class="text-wh-phase-combat font-semibold">Rank Bonus +${f.bonus}</span> (max +${f.max})${f.lanceBonus ? ` · <span class="text-wh-phase-combat font-semibold">Lance +1</span>` : ""}</div>
       <div class="text-[11px] text-wh-muted border-l-2 border-wh-accent-dim pl-2">${hint}</div>
@@ -234,7 +242,7 @@ function renderFormation(unit, f) {
       : casualties;
   return `
     <div class="mt-2 space-y-1.5">
-      ${renderModeSwitch(unit, f)}
+      ${renderModeSwitch(unit)}
       <div class="flex items-center gap-2 text-xs text-wh-muted">
         Models wide
         <button type="button" class="${STEP_BTN}" data-width-unit="${unit.id}" data-delta="-1" aria-label="Narrower">−</button>
@@ -294,7 +302,14 @@ function renderUnitCard(unit, assignedChars, addCharacter) {
         ${assignedChars.map(renderAssignedChar).join("")}
       </div>
       ${addCharacter}
-      ${formation ? renderFormation(unit, formation) : ""}
+      ${
+        formation
+          ? renderFormation(unit, formation)
+          : // no ranks to count (Skirmishers): what it may switch to
+            renderModeSwitch(unit)
+            ? `<div class="mt-2 space-y-1.5">${renderModeSwitch(unit)}<div class="text-xs font-mono text-wh-muted">${FORMATION_NAMES[formationNow(unit) ?? ""] ?? ""} · no Rank Bonus</div></div>`
+            : ""
+      }
     </div>
   `;
 }
@@ -402,10 +417,7 @@ function bindFormationsScreen(army) {
     document.querySelectorAll("[data-formation-mode]")
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
-      saveFormationMode(
-        btn.dataset.unit,
-        btn.dataset.formationMode === "lance" ? "lance" : "ranks",
-      );
+      saveFormationMode(btn.dataset.unit, btn.dataset.formationMode);
       renderUnitAssignmentScreen(army);
     });
   });

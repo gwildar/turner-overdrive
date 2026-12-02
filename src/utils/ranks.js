@@ -9,6 +9,7 @@
  */
 import { hasRule } from "../helpers.js";
 import { isCharacter } from "./characters.js";
+import { formationNow, formationsOf } from "./formations.js";
 
 /** Models a rank needs to count, and the maximum Rank Bonus, by troop type */
 export const TROOP_RANKS = {
@@ -71,7 +72,8 @@ export function joinsRanks(character, unit) {
  */
 export function rankRules(unit) {
   if (isCharacter(unit)) return null;
-  if (hasRule(unit, "skirmishers")) return null;
+  // Skirmishers claim no Rank Bonus (p.185)
+  if (formationNow(unit) === "skirmish") return null;
   const table = TROOP_RANKS[troopTypeOf(unit)];
   if (!table) return null;
   const horde = hasRule(unit, "horde");
@@ -79,7 +81,7 @@ export function rankRules(unit) {
     perRank: table.perRank,
     max: table.max + (horde ? 1 : 0),
     horde,
-    canLance: hasRule(unit, "lance formation"),
+    canLance: formationsOf(unit).includes("lance"),
   };
 }
 

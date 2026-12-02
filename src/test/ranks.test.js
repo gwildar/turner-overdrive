@@ -211,7 +211,7 @@ describe("Lance Formation", () => {
       id: "k.1",
       strength: 10,
       unitStrength: 20,
-      specialRules: [rule("lance formation")],
+      specialRules: [rule("lance formation"), rule("close order")],
       ...over,
     });
 
@@ -251,7 +251,7 @@ describe("Lance Formation", () => {
   });
 
   it("can be set to fight in ranks instead", () => {
-    saveFormationMode("k.1", "ranks");
+    saveFormationMode("k.1", "close-order");
     expect(formationOf(knights())).toMatchObject({
       mode: "ranks",
       width: 4,

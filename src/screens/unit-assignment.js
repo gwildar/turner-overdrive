@@ -76,6 +76,7 @@ function renderAddCharacter(unit, characters, unitOf) {
   const alone = may.filter((c) => !unitOf(c.id));
   const elsewhere = may.filter((c) => unitOf(c.id));
   if (others.length === 0) return "";
+  /** @param {import("../types").Unit} c @param {string} [where] */
   const option = (c, where = "") =>
     `<option value="${c.id}">${c.name}${c.isGeneral ? " (General)" : ""}${c.isBSB ? " (BSB)" : ""}${where}</option>`;
   return `
@@ -119,6 +120,7 @@ function renderAssignedChar(char) {
   `;
 }
 
+/** @type {Record<string, string>} */
 const TROOP_TYPE_NAMES = {
   RI: "Regular Infantry",
   HI: "Heavy Infantry",

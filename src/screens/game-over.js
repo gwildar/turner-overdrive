@@ -101,6 +101,7 @@ export function renderGameOverScreen(army) {
  * @returns {string}
  */
 function renderTotals(you, opponent) {
+  /** @param {string} label @param {number} value @param {string} colour */
   const total = (label, value, colour) => `
     <div class="bg-wh-surface rounded-lg border border-wh-border p-4 text-center">
       <div class="text-xs uppercase tracking-wider text-wh-muted mb-1">${label}</div>

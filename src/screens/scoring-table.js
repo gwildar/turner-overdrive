@@ -1,20 +1,27 @@
 import { formatDuration } from "../helpers.js";
 
 /**
+ * What a row's score cells are drawn from
+ * @typedef {{ r: number, turn: "you" | "opponent",
+ *   s: import("../types").TurnScore, isCurrent: boolean, isFuture: boolean,
+ *   scoreOptions: number[], noObjectives: boolean }} ScoreCellsArgs
+ */
+
+/**
  * Renders the score/time table shared between the scoring panel and game-over screen.
  *
  * @param {object} opts
- * @param {object} opts.scores          - from getScores()
+ * @param {import("../types").Scores} opts.scores - from getScores()
  * @param {number} opts.round           - current round
- * @param {string} opts.firstTurn       - "you" | "opponent"
- * @param {string|null} opts.turnKey    - active turn ("you"|"opponent") for highlighting;
+ * @param {import("../types").FirstTurn} opts.firstTurn - "you" | "opponent"
+ * @param {"you" | "opponent" | null} opts.turnKey - active turn for highlighting;
  *                                        null on game-over (no active turn)
- * @param {object} opts.timings         - from getTimings()
+ * @param {import("../types").Timings} opts.timings - from getTimings()
  * @param {number|null} opts.deploymentTime - ms
- * @param {object} opts.scenarioOpts    - from getScenarioOptions()
- * @param {Function} opts.renderScoreCells
- *   Called per data row. Receives { r, turn, s, isCurrent, isFuture, scoreOptions, noObjectives }.
- *   Returns HTML string for the score columns (empty string when noObjectives).
+ * @param {import("../types").ScenarioOptions} opts.scenarioOpts - from getScenarioOptions()
+ * @param {(cells: ScoreCellsArgs) => string} opts.renderScoreCells
+ *   Called per data row. Returns HTML string for the score columns (empty
+ *   string when noObjectives).
  *
  * @returns {{ html: string, totalYou: number, totalOpponent: number,
  *             noObjectives: boolean, scoreLabel: string, scoreOptions: number[] }}
@@ -42,6 +49,7 @@ export function renderScoreTable({
     : slOpts.enabled
       ? `Strategic Locations (${slOpts.count})`
       : "Strategic Objectives";
+  /** @type {("you" | "opponent")[]} */
   const turnsInOrder =
     firstTurn === "opponent" ? ["opponent", "you"] : ["you", "opponent"];
 
@@ -56,6 +64,10 @@ export function renderScoreTable({
   const totalYou = turns.reduce((sum, { s }) => sum + s.you, 0);
   const totalOpponent = turns.reduce((sum, { s }) => sum + s.opponent, 0);
 
+  /**
+   * @param {{ r: number, turn: "you" | "opponent",
+   *   s: import("../types").TurnScore }} row
+   */
   const turnRow = ({ r, turn, s }) => {
     const isCurrent = turnKey !== null && r === round && turn === turnKey;
     const isFuture =

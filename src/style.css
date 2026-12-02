@@ -38,6 +38,21 @@ h3:not(.text-xs) {
   letter-spacing: 0.02em;
 }
 
+/* Phones: two quick taps (a casualty +, Next) don't zoom; pinch still does */
+html {
+  touch-action: manipulation;
+}
+
+/* iOS zooms into a box or list with text under 16px when it's tapped:
+   16px on touch screens (unlayered, so it wins over Tailwind's sizes) */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 body {
   background-color: var(--color-wh-bg);
   color: var(--color-wh-text);

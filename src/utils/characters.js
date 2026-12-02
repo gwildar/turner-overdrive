@@ -142,6 +142,9 @@ export function joinBlockers(char, unit) {
   // one that lets this character join it anyway (Ungrim with Slayers, a
   // Virtue of Empathy with peasants)
   if (charJoin.some(({ j }) => j.mayJoin?.some(unitIs))) return [];
+  // a mount that may join these though Lumbering (Pushed Into Battle: the
+  // Screaming Bell with Clanrats or Stormvermin)
+  if (char.mount?.mayJoin?.some(unitIs)) return [];
   // a unit that takes only these characters, whatever else (Flagellants
   // and Sigmar's priests)
   const admits = unitRules.find((r) => r.joinRules?.admits);

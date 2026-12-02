@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { findMount, getRuleset } from "../parsers/resolve.js";
+import {
+  findMount,
+  getRuleset,
+  resolveSpecialRules,
+} from "../parsers/resolve.js";
+import { joinBlockers } from "../utils/characters.js";
+import { testUnit } from "./typed.js";
 
 describe("big-base mounts", () => {
   it.each([
@@ -31,5 +37,46 @@ describe("big-base mounts", () => {
     expect(
       findMount("Dark Pegasus", getRuleset("de-renegade", "v1.5"))?.footprint,
     ).toBeNull();
+  });
+});
+
+describe("Pushed Into Battle: who the Bell and Furnace join", () => {
+  const draft = getRuleset("sk-renegade", "v1.5.2.2");
+  const v15 = getRuleset("sk-renegade", "v1.5");
+  /** @param {string} id @param {import("../types").Mount | null} [mount] */
+  const model = (id, mount = null) =>
+    testUnit({
+      id,
+      name: id,
+      stats: [{ troopType: ["RI"] }],
+      specialRules: resolveSpecialRules("Close Order", draft),
+      mount,
+    });
+  const clanrats = model("clanrats.1");
+  const stormvermin = model("stormvermin.1");
+  const monks = model("plague-monks.1");
+
+  it("the draft Bell joins Clanrats and Stormvermin, not Plague Monks", () => {
+    const seer = model(
+      "grey-seer.1",
+      findMount("Screaming Bell {renegade}", draft),
+    );
+    expect(joinBlockers(seer, clanrats)).toEqual([]);
+    expect(joinBlockers(seer, stormvermin)).toEqual([]);
+    expect(joinBlockers(seer, monks)).not.toEqual([]);
+  });
+
+  it("the draft Furnace joins Plague Monks, not Clanrats", () => {
+    const priest = model(
+      "plague-priest.1",
+      findMount("Plague Furnace {renegade}", draft),
+    );
+    expect(joinBlockers(priest, monks)).toEqual([]);
+    expect(joinBlockers(priest, clanrats)).not.toEqual([]);
+  });
+
+  it("the v1.5 Bell still joins nothing", () => {
+    const seer = model("grey-seer.1", findMount("Screaming Bell", v15));
+    expect(joinBlockers(seer, clanrats)).not.toEqual([]);
   });
 });

@@ -1,7 +1,7 @@
 {
   // Type checking only — the app stays plain JavaScript and Vite builds it
-  // as before. Run with `npm run typecheck`. The app's code must be fully
-  // typed (noImplicitAny) and handle null and undefined (strictNullChecks);
+  // as before. Run with `npm run typecheck`. The app's code is checked in
+  // TypeScript's strict mode: fully typed, null and undefined handled;
   // scripts/ has its own, looser config (tsconfig.scripts.json).
   "compilerOptions": {
     "noEmit": true,
@@ -14,9 +14,7 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client", "node", "vite-plugin-pwa/client"],
     "skipLibCheck": true,
-    "strict": false,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
+    "strict": true,
     // nothing left over: unused variables and parameters (prefix a
     // parameter with _ to keep it), and code that can't be reached
     "noUnusedLocals": true,

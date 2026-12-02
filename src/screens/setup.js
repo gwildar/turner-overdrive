@@ -376,7 +376,7 @@ function handleFile(file, errorEl) {
       resetGame();
       renderSetupScreen();
     } catch (err) {
-      errorEl.textContent = `Failed to parse file: ${err.message}`;
+      errorEl.textContent = `Failed to parse file: ${err instanceof Error ? err.message : String(err)}`;
       errorEl.classList.remove("hidden");
     }
   };

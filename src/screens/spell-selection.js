@@ -16,7 +16,10 @@ function wizardryBlock(caster) {
   return line ? `<div class="-mt-1 mb-2">${line}</div>` : "";
 }
 
-/** A badge by a caster's name: Lore Familiar, Arcane Familiar */
+/**
+ * A badge by a caster's name: Lore Familiar, Arcane Familiar
+ * @param {string} badge
+ */
 const badgeHtml = (badge) =>
   badge
     ? `<span class="text-xs bg-wh-purple/20 text-wh-purple px-1.5 py-0.5 rounded">${badge}</span>`
@@ -143,10 +146,17 @@ ${wizardryBlock(caster)}
         `;
 }
 
+/**
+ * A caster choosing from every lore it has
+ * @param {import("../types").Unit} caster
+ * @param {Record<string, boolean>} unitSelections
+ * @param {string} badge - why it may: Arcane Familiar, Lore Familiar
+ */
 function renderAllLoresCasterSection(caster, unitSelections, badge) {
   const renderableLores = caster.lores.filter(
     (loreKey) => !LORES[loreKey]?.bound,
   );
+  /** @param {string} indent */
   const head = (indent) => `
 ${indent}<div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
 ${indent}  <div class="flex items-center gap-2 mb-2">
@@ -194,7 +204,7 @@ ${wizardryBlock(caster)}`;
 
 /**
  * A signature spell's checkbox, with the lore it's from
- * @param {{ loreKey: string, loreName: string, loreClass: string, spell: any }} sig
+ * @param {{ loreKey: string, loreName: string, loreClass: string, spell: import("../types").Spell }} sig
  *   loreClass: the core lore's name muted, a faction lore's purple
  * @param {string} unitId
  * @param {Record<string, boolean>} unitSelections
@@ -219,6 +229,14 @@ function signatureCheckbox(
           `;
 }
 
+/**
+ * A caster's spells from its core lore, with its faction lores' signature
+ * spells; a flat list for a Lore Familiar or the Cursed Coven
+ * @param {string} coreLoreKey
+ * @param {import("../types").Unit} caster
+ * @param {Record<string, boolean>} unitSelections
+ * @param {string[]} factionLoreKeys
+ */
 function renderCasterSpells(
   coreLoreKey,
   caster,
@@ -286,6 +304,14 @@ function renderCasterSpells(
   return html;
 }
 
+/**
+ * A spell's checkbox
+ * @param {string} loreKey
+ * @param {import("../types").Spell} spell
+ * @param {string} unitId
+ * @param {Record<string, boolean>} unitSelections
+ * @param {boolean} disabled
+ */
 function renderSpellCheckbox(loreKey, spell, unitId, unitSelections, disabled) {
   const spellKey = `${loreKey}:${spell.num}:${spell.name}`;
   const isChecked = unitSelections[spellKey];

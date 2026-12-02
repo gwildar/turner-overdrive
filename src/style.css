@@ -256,6 +256,26 @@ header {
 header.p-4 {
   padding-top: calc(env(safe-area-inset-top, 0px) * 2.25 + 1rem);
 }
+/*
+ * An app added to the Home Screen before the black-translucent meta tag keeps
+ * the solid status bar: the page starts below it, the inset is 0, and the
+ * iOS fade still reaches ~2rem onto the page. On iOS (the only browser with
+ * -webkit-touch-callout) in standalone mode, the header always clears it.
+ */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    header {
+      padding-top: calc(
+        max(env(safe-area-inset-top, 0px) * 2.25, 2.25rem) + 0.75rem
+      );
+    }
+    header.p-4 {
+      padding-top: calc(
+        max(env(safe-area-inset-top, 0px) * 2.25, 2.25rem) + 1rem
+      );
+    }
+  }
+}
 footer.sticky {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
 }

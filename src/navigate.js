@@ -18,22 +18,33 @@ const routes = [];
 /** @type {RouteHandler | null} */
 let notFoundHandler = null;
 /** The path last shown: navigating to it again does nothing */
+/** @type {string | null} */
 let shownPath = null;
 
-/** "/game/:round" → a pattern matching "/game/2", capturing "round" */
+/**
+ * "/game/:round" → a pattern matching "/game/2", capturing "round"
+ * @param {string} path
+ */
 function compileRoute(path) {
+  /** @type {string[]} */
   const names = [];
-  const pattern = path.replace(/:(\w+)/g, (_, name) => {
+  const pattern = path.replace(/:(\w+)/g, (_, /** @type {string} */ name) => {
     names.push(name);
     return "([^/]+)";
   });
   return { pattern: new RegExp(`^${pattern}$`), names };
 }
 
-/** A path without a trailing slash ("/about/" → "/about"; "/" stays) */
+/**
+ * A path without a trailing slash ("/about/" → "/about"; "/" stays)
+ * @param {string} path
+ */
 const clean = (path) => path.replace(/\/+$/, "") || "/";
 
-/** Show the screen for a path, unless it's already showing */
+/**
+ * Show the screen for a path, unless it's already showing
+ * @param {string} path
+ */
 function show(path) {
   const target = clean(path);
   if (target === shownPath) return false;

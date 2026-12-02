@@ -175,9 +175,17 @@ export const PHASES = [
   },
 ];
 
+/** @typedef {{ phase: import("./types").Phase, subPhase: import("./types").Step }} PhaseStep */
+
+/** @type {PhaseStep[] | undefined} */
 let _allSubPhases;
+/**
+ * Every step of the turn, in order, with its phase
+ * @returns {PhaseStep[]}
+ */
 export function getAllSubPhases() {
   if (_allSubPhases) return _allSubPhases;
+  /** @type {PhaseStep[]} */
   const result = [];
   for (const phase of PHASES) {
     for (const sub of phase.subPhases) {
@@ -188,12 +196,18 @@ export function getAllSubPhases() {
   return result;
 }
 
+/**
+ * A step's index among every step of the turn (or a step merged into it),
+ * -1 if there's none
+ * @param {string} phaseId
+ * @param {string} subPhaseId
+ */
 export function subPhaseToIndex(phaseId, subPhaseId) {
   return getAllSubPhases().findIndex(
     (s) =>
       s.phase.id === phaseId &&
       (s.subPhase.id === subPhaseId ||
-        (s.subPhase.merges || []).includes(subPhaseId)),
+        /** @type {string[]} */ (s.subPhase.merges || []).includes(subPhaseId)),
   );
 }
 

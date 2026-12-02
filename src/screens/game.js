@@ -160,6 +160,9 @@ export function renderGameScreen(army) {
   });
 }
 
+/** @typedef {(army: import("../types").Army) => string} StepRenderer */
+
+/** @type {Partial<Record<import("../types").SubPhaseId, StepRenderer[]>>} */
 const PHASE_CASTER_RENDERERS = {
   shoot: [
     (a) => renderMagicPanel(a, "shoot", ["magic-missile", "magical-vortex"]),
@@ -169,6 +172,7 @@ const PHASE_CASTER_RENDERERS = {
   ],
 };
 
+/** @type {Partial<Record<import("../types").SubPhaseId, StepRenderer[]>>} */
 const PHASE_RENDERERS = {
   rally: [
     (a) =>

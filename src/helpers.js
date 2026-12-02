@@ -41,6 +41,7 @@ export function baseMovement(unit) {
 }
 
 // Phase colour maps — full class names so Tailwind can detect them at build time
+/** @type {Record<string, string>} */
 export const PHASE_BG = {
   "wh-phase-strategy": "bg-wh-phase-strategy",
   "wh-phase-movement": "bg-wh-phase-movement",
@@ -48,6 +49,7 @@ export const PHASE_BG = {
   "wh-phase-combat": "bg-wh-phase-combat",
   "wh-phase-scoring": "bg-wh-phase-scoring",
 };
+/** @type {Record<string, string>} */
 export const PHASE_TEXT = {
   "wh-phase-strategy": "text-wh-phase-strategy",
   "wh-phase-movement": "text-wh-phase-movement",
@@ -157,6 +159,7 @@ export function formatDuration(ms) {
  */
 export function isMachineWeaponRule(unit, ruleName) {
   if (!unit.stats?.[0]?.troopType?.includes("WM")) return false;
+  /** @param {string} n */
   const base = (n) =>
     String(n)
       .replace(/\s*\(.*\)$/, "")

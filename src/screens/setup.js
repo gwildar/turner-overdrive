@@ -27,6 +27,7 @@ import { validateArmy } from "../army-validation.js";
 import { getApp, renderScreen } from "./_app.js";
 import { roleTags } from "../utils/roles.js";
 
+/** @type {import("../types").ArmyWarning[]} */
 let currentWarnings = [];
 
 /**
@@ -115,6 +116,7 @@ function renderSupplementVersionPicker(army) {
 
 function renderWhatsNew() {
   const majorMinor = version.split(".").slice(0, 2).join(".");
+  /** @param {string} title */
   const heading = (title) =>
     `<p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">${title}</p>`;
   const notes = WHATS_NEW.map(
@@ -188,6 +190,7 @@ function renderUploadSection() {
  * @returns {string}
  */
 function renderWarningPanel(warnings) {
+  /** @type {Record<string, string[]>} */
   const byUnit = {};
   for (const w of warnings) {
     if (!byUnit[w.unitName]) byUnit[w.unitName] = [];

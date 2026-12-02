@@ -125,6 +125,20 @@ function buildRiderTags(unit, externalGrantedRules = null) {
 }
 
 /**
+ * A crew's tags: the unit's Poisoned Attacks (a Cauldron's Witch Elves),
+ * whatever magic weapon the character riding it carries
+ * @param {import("../types").Unit} unit
+ * @param {Set<string> | null} [externalGrantedRules]
+ * @returns {import("../types").WeaponTags}
+ */
+function buildCrewTags(unit, externalGrantedRules = null) {
+  const poisoned =
+    (unit.poisonedAttacks ?? false) ||
+    (externalGrantedRules?.has("poisoned attacks") ?? false);
+  return { inline: "", rules: poisoned ? ["Poisoned Attacks"] : [] };
+}
+
+/**
  * @param {import("../types").CombatWeapon | import("../types").ResolvedWeapon} w
  * @returns {import("../types").WeaponTags}
  */
@@ -429,6 +443,7 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     impactHits: mountRidden ? (char.mount?.impactHits ?? null) : null,
     troopHits: body?.troopHits ?? null,
     tags: buildRiderTags(char, grantedRules),
+    crewTags: buildCrewTags(char, grantedRules),
     combatRules,
     itemNames,
     singleUseItems,
@@ -534,6 +549,7 @@ function unitWithoutStatsCard(unit, { card, grantedRules }) {
     stomp: unit.stomp ?? null,
     impactHits: unit.impactHits ?? null,
     riderTags: buildRiderTags(unit, grantedRules),
+    crewTags: buildCrewTags(unit, grantedRules),
   };
 }
 
@@ -564,6 +580,7 @@ function unitCard(unit, basics) {
     // rules items give the whole unit, including a joined character's
     // (Amulet of the Serpent: "the bearer and any unit they join")
     riderTags: buildRiderTags(unit, grantedRules),
+    crewTags: buildCrewTags(unit, grantedRules),
   };
 }
 

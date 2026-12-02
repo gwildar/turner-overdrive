@@ -78,6 +78,20 @@ describe("combat card links", () => {
     const nameCell = defined(link(master, "Spelleater Axe").closest("td"));
     expect(nameCell.textContent).not.toContain("✨");
   });
+
+  it("a crew's weapons show their Poisoned Attacks; a magic weapon doesn't, and the rules leave it out", () => {
+    const hag = card("Death Hag");
+    const rows = findAll(hag, "tbody.text-xs");
+    const hammer = defined(
+      rows.find((r) => r.textContent.includes("Meteor Hammer")),
+    );
+    const crew = defined(
+      rows.find((r) => r.textContent.includes("Additional Hand Weapon")),
+    );
+    expect(hammer.textContent).not.toContain("Poisoned Attacks");
+    expect(crew.textContent).toContain("Poisoned Attacks");
+    expect(chipNames(hag)).not.toContain("Poisoned Attacks");
+  });
 });
 
 it("a slain character in a unit fades; the unit doesn't", () => {

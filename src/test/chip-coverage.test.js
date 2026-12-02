@@ -28,6 +28,13 @@ const ARMIES = [
   "ogre-kingdoms",
 ];
 
+/**
+ * Combat cards show Poisoned Attacks under each weapon that has it, not
+ * as a chip: a blowpipe's or javelins' isn't for combat at all
+ * @param {string} name
+ */
+const combatWeaponRule = (name) => /^Poisoned Attacks\b/.test(name);
+
 /** what the page shows as chips: their keys, and their names */
 function pageChips() {
   const els = findAll(getApp(), "[data-info]");
@@ -55,6 +62,7 @@ it("every rule and item of your opponent's phase is a chip on the page", () => {
         for (const c of chips)
           if (
             !FORMATION_RULES.includes(c.name.replace(/ \(.*\)$/, "")) &&
+            !(phase.id === "combat" && combatWeaponRule(c.name)) &&
             !keys.has(c.key) &&
             !names.some((n) => n.includes(c.name))
           )
@@ -90,6 +98,7 @@ it("every rule and item of a chip step is a chip on the page", () => {
         for (const c of chips)
           if (
             !FORMATION_RULES.includes(c.name.replace(/ \(.*\)$/, "")) &&
+            !(step === "choose-fight" && combatWeaponRule(c.name)) &&
             !keys.has(c.key) &&
             ![...names].some((n) => n.includes(c.name))
           )

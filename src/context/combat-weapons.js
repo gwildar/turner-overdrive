@@ -243,13 +243,15 @@ function attackRulesLine(rules, hostId, owner) {
 
 /**
  * What a card shows as links of their own (weapons, their attack rules,
- * banners): its rules and items leave them out
+ * banners): its rules and items leave them out. Poisoned Attacks always:
+ * it's under each weapon that has it (a magic weapon doesn't)
  * @param {WeaponRow[]} rows
  * @param {string[]} [banners]
  */
 const linkedNames = (rows, banners = []) => [
   ...rows.flatMap((r) => [r.name, ...(r.tags?.rules ?? [])]),
   ...banners,
+  "Poisoned Attacks",
 ];
 
 /**
@@ -380,7 +382,8 @@ function collectWeaponRows(r) {
         c.a,
         (freeA, remaining, reserved) =>
           reserved ? splitA(freeA, remaining) : c.a,
-        (w, a) => row(c, a, w, c.name, weaponPoisonTags(w)),
+        (w, a) =>
+          row(c, a, w, c.name, mergeTagParts(r.crewTags, weaponPoisonTags(w))),
       ),
     );
   }
@@ -414,7 +417,14 @@ function collectCharWeaponRows(ch, apMod = 0) {
     // crew (ridden monsters, chariots)
     ...ch.crew.flatMap((c) =>
       weaponsOrHand(c.weapons).map((w) =>
-        buildWeaponRow(c, c.a, w, c.name, null, apMod),
+        buildWeaponRow(
+          c,
+          c.a,
+          w,
+          c.name,
+          mergeTagParts(ch.crewTags, weaponPoisonTags(w)),
+          apMod,
+        ),
       ),
     ),
   ];

@@ -961,6 +961,8 @@ export interface JoinedCharacterProfile {
   impactHits: string | null;
   troopHits?: CombatBody["troopHits"];
   tags: WeaponTags;
+  /** Its crew's: Poisoned Attacks, whatever magic weapon it carries. */
+  crewTags: WeaponTags;
   combatRules: string[];
   itemNames: string[];
   singleUseItems: ResolvedMagicItem[];
@@ -1022,6 +1024,8 @@ export interface CombatCard {
   impactHits: string | null;
   troopHits?: CombatBody["troopHits"];
   riderTags: WeaponTags;
+  /** The crew's: the unit's Poisoned Attacks, whatever its rider carries. */
+  crewTags: WeaponTags;
   combatRules: string[];
   itemNames: string[];
   singleUseItems: ResolvedMagicItem[];

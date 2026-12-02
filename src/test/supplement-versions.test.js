@@ -102,12 +102,16 @@ describe("supplement data never leaks into a standard army", () => {
 describe("versions are kept apart", () => {
   it("one army's draft doesn't bring in another army's draft rules", () => {
     const skaven = getRuleset("sk-renegade", "v1.5.2.2");
-    expect(resolveSpecialRules("Altar of Khaine", skaven)[0].id).toBeNull();
+    // the draft's Altar of Khaine (a 5+ Ward); v1.5's has none
+    expect(
+      resolveSpecialRules("Altar of Khaine", skaven)[0].ward,
+    ).toBeUndefined();
   });
 
   it("a Renegade army on v1.5 doesn't use draft rules", () => {
     const v15 = getRuleset("de-renegade", "v1.5");
-    expect(resolveSpecialRules("Altar of Khaine", v15)[0].id).toBeNull();
+    // the draft's Altar of Khaine (a 5+ Ward); v1.5's has none
+    expect(resolveSpecialRules("Altar of Khaine", v15)[0].ward).toBeUndefined();
     expect(findMount("Cauldron of Blood", v15)?.m).toBe(2);
   });
 

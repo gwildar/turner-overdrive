@@ -472,9 +472,10 @@ describe("resolveMagicItems draft awareness", () => {
 });
 
 describe("resolveSpecialRules draft awareness", () => {
-  it("with v1.5, 'altar of khaine' resolves to bare entry (not draft rule)", () => {
+  it("with v1.5, 'altar of khaine' resolves to the v1.5 rule (not the draft's)", () => {
     const rules = resolveSpecialRules("Altar of Khaine", DE_V15);
-    expect(rules[0].id).toBeNull();
+    expect(rules[0].id).toBe("altar of khaine");
+    expect(rules[0].description).toContain("Renegade Legacy Pack v1.5");
   });
 
   it("with the v1.5.2.2 draft, 'altar of khaine' resolves to the de-renegade rule", () => {
@@ -619,7 +620,7 @@ describe("supplement version integration — from-owb parse pipeline", () => {
   });
 });
 
-describe("Death Hag on a Cauldron of Blood joins Witch Elves and Executioners (v1.5.2.2)", () => {
+describe("Death Hag on a Cauldron of Blood joins Witch Elves", () => {
   afterEach(() => saveSupplementVersion("de-renegade", "v1.5"));
 
   /** The draft list's Death Hag on her Cauldron, and units to join */
@@ -638,17 +639,19 @@ describe("Death Hag on a Cauldron of Blood joins Witch Elves and Executioners (v
     };
   };
 
-  it("v1.5.2.2: Witch Elves and Executioners, nothing else", () => {
+  it("v1.5.2.2: Witch Elves only (not Executioners: she gives them her Blessings)", () => {
     saveSupplementVersion("de-renegade", "v1.5.2.2");
     const { hag, witchElves, executioners, darkRiders } = pieces();
     expect(joinBlockers(hag, witchElves)).toEqual([]);
-    expect(joinBlockers(hag, executioners)).toEqual([]);
+    expect(joinBlockers(hag, executioners)).not.toEqual([]);
     expect(joinBlockers(hag, darkRiders)).not.toEqual([]);
   });
 
-  it("v1.5: a Cauldron (a heavy chariot) joins nothing", () => {
+  it("v1.5: Witch Elves only", () => {
     saveSupplementVersion("de-renegade", "v1.5");
-    const { hag, witchElves } = pieces();
-    expect(joinBlockers(hag, witchElves)).not.toEqual([]);
+    const { hag, witchElves, executioners, darkRiders } = pieces();
+    expect(joinBlockers(hag, witchElves)).toEqual([]);
+    expect(joinBlockers(hag, executioners)).not.toEqual([]);
+    expect(joinBlockers(hag, darkRiders)).not.toEqual([]);
   });
 });

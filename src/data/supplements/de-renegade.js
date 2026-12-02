@@ -666,7 +666,7 @@ const SUPPLEMENT = {
       phases: ["choose-fight", "shoot"],
       ward: "5+",
       // a Death Hag on her Cauldron, a heavy chariot, may still join these
-      joinRules: { mayJoin: ["witch-elves", "har-ganeth-executioners"] },
+      joinRules: { mayJoin: ["witch-elves"] },
     },
     {
       id: "blessings of khaine-renegade",

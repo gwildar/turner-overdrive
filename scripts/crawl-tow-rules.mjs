@@ -99,6 +99,11 @@ function slugFilename(slug) {
   return `${slug.slice(0, MAX_SLUG_FILENAME - 13)}-${hash}.json`;
 }
 
+/** A caught value's message (anything can be thrown) */
+function errorMessage(err) {
+  return err instanceof Error ? err.message : String(err);
+}
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -110,12 +115,15 @@ async function getWithRetry(url) {
     try {
       return await get(url);
     } catch (err) {
-      const transient =
-        !err.statusCode || err.statusCode === 429 || err.statusCode >= 500;
+      const status =
+        err instanceof Error && "statusCode" in err
+          ? Number(err.statusCode)
+          : 0;
+      const transient = !status || status === 429 || status >= 500;
       if (!transient || attempt >= MAX_RETRIES) throw err;
       const wait = DELAY_MS * 2 ** (attempt + 1);
       console.log(
-        `    retry ${attempt + 1}/${MAX_RETRIES} in ${wait}ms (${err.message})`,
+        `    retry ${attempt + 1}/${MAX_RETRIES} in ${wait}ms (${errorMessage(err)})`,
       );
       await sleep(wait);
     }
@@ -416,7 +424,7 @@ async function fetchLinkedUnits(rawDir, buildId) {
       );
       saved++;
     } catch (err) {
-      console.log(`    FAILED /unit/${slug}: ${err.message}`);
+      console.log(`    FAILED /unit/${slug}: ${errorMessage(err)}`);
       failed++;
     }
     await sleep(DELAY_MS);
@@ -448,7 +456,7 @@ async function fetchArmyPages(rawDir, buildId) {
         JSON.stringify(JSON.parse(body), null, 2),
       );
     } catch (err) {
-      console.log(`    FAILED /army/${slug}: ${err.message}`);
+      console.log(`    FAILED /army/${slug}: ${errorMessage(err)}`);
       failed++;
     }
     await sleep(DELAY_MS);
@@ -535,7 +543,7 @@ async function main() {
         const title = json.pageProps?.entry?.fields?.name || route;
         console.log(`OK (${title})`);
       } catch (err) {
-        console.log(`FAILED: ${err.message}`);
+        console.log(`FAILED: ${errorMessage(err)}`);
       }
       await sleep(DELAY_MS);
     }
@@ -620,7 +628,7 @@ async function main() {
         // their text is in the section's index, so keep that
         const listed = entries[i].fields?.body ? entries[i] : null;
         console.log(
-          `    ${listed ? "no page" : "FAILED"} /${typeSlug}/${entrySlug}: ${err.message}${listed ? " (text kept from the index)" : ""}`,
+          `    ${listed ? "no page" : "FAILED"} /${typeSlug}/${entrySlug}: ${errorMessage(err)}${listed ? " (text kept from the index)" : ""}`,
         );
         if (listed) {
           // saved like a fetched page, marked as taken from the index

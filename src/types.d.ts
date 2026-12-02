@@ -280,9 +280,9 @@ export interface CombatWeapon {
   s: string;
   ap: string;
   rules: string[];
-  attacks?: string;
+  attacks?: string | null;
   /** Attacks that must be made with this weapon (split from the model's A). */
-  reservedAttacks?: number;
+  reservedAttacks?: number | null;
   /** "wounds": as many attacks as the model has Wounds left (Serrated Maws). */
   attacksFrom?: "wounds";
   /** Attacks on top of the model's own, made with this weapon (Troll Vomit: 1) */

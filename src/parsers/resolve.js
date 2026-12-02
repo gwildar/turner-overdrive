@@ -194,6 +194,7 @@ export function mountedTW(riderT, riderW, mount) {
  * improves the rider's characteristics: the rider and mount are shown as one
  * big model with the mount's attacks and crew.
  * @param {import("../types").Mount | null | undefined} mount
+ * @returns {boolean}
  */
 export function isBigMount(mount) {
   if (!mount) return false;
@@ -229,7 +230,7 @@ const TROOP_STRENGTH_PER_MODEL = {
 function usPerModelFor(troopType, profile) {
   const us = TROOP_STRENGTH_PER_MODEL[troopType] ?? 1;
   if (us !== "W") return us;
-  return parseInt(profile?.W, 10) || 1;
+  return parseInt(profile?.W ?? "", 10) || 1;
 }
 
 const TROOP_TYPE_MARKERS = new Set(["Ch", "NCh"]);
@@ -329,9 +330,9 @@ export function resolveStats(id, name, ruleset = CORE_RULESET) {
   // Army lists sometimes give a Renegade unit its own id
   // ("repeater-crossbowmen-renegade") with no profile of its own: use the
   // version's entry or the plain unit.
-  const plain = keys
-    .filter((k) => k?.endsWith("-renegade"))
-    .map((k) => k.replace(/-renegade$/, ""));
+  const plain = keys.flatMap((k) =>
+    k?.endsWith("-renegade") ? [k.replace(/-renegade$/, "")] : [],
+  );
   // e.g. "war-hydra-special-renegade" / "War Hydra {renegade}" → "war-hydra"
   for (const k of plain) {
     const found = resolveStats(k, undefined, ruleset);
@@ -465,7 +466,7 @@ export function findMount(name, ruleset = CORE_RULESET) {
     armourBane,
     f: profile.Fly ? parseInt(profile.Fly, 10) : null,
     breath: equipment.find((e) => ruleset.rangedWeapons[e]) ?? null,
-    rules: profile.rules,
+    rules: profile.rules ?? [],
   };
 }
 

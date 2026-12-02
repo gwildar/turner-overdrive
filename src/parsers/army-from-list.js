@@ -245,7 +245,8 @@ function specialRulesOf({ unit, rulesText, stats, magicItems, ruleset }) {
 
   // Gifts and the like chosen as items are rules (Rune of Khaine)
   for (const item of unit.items)
-    if (!item.holder && !MAGIC_ITEM_TYPES.has(item.type)) addNamed(item.name);
+    if (!item.holder && !MAGIC_ITEM_TYPES.has(item.type ?? ""))
+      addNamed(item.name);
 
   // Rules items grant (Alter Kindred aspects) or say their holder gains
   // (Antlers of the Great Hunt: Move Through Cover), then rules that grant
@@ -459,7 +460,7 @@ function unitFromList(u, ruleset = CORE_RULESET) {
   });
   const spellSelectionMode = deriveSpellSelectionMode(magicItems, specialRules);
 
-  const mount = resolveMount(u.mount, ruleset);
+  const mount = u.mount ? resolveMount(u.mount, ruleset) : null;
   const shootingWeapons = shootingWeaponsOf({
     equipment,
     rulesText,
@@ -568,10 +569,11 @@ function compositionRuleApplies(bonus, unit) {
     unit.mount?.name?.toLowerCase().includes(bonus.withMount.toLowerCase())
   )
     return true;
+  const shooting = bonus.withShooting;
   if (
-    bonus.withShooting &&
+    shooting &&
     (unit.shootingWeapons ?? []).some((w) =>
-      new RegExp(bonus.withShooting, "i").test(w.name),
+      new RegExp(shooting, "i").test(w.name),
     )
   )
     return true;
@@ -620,17 +622,22 @@ export function armyFromList(list) {
       // Boss loses Da Boyz)
       if (bonus.removes) {
         const gone = new Set(bonus.removes);
-        unit.specialRules = unit.specialRules.filter((r) => !gone.has(r.id));
+        unit.specialRules = unit.specialRules.filter(
+          (r) => !(r.id && gone.has(r.id)),
+        );
         continue;
       }
-      if (unit.specialRules.some((r) => r.displayName === bonus.rule)) continue;
+      // (a bonus that neither gives nor takes away a rule does nothing)
+      const ruleName = bonus.rule;
+      if (!ruleName) continue;
+      if (unit.specialRules.some((r) => r.displayName === ruleName)) continue;
       // the rule itself, so its ward and the like apply (a name the rules
       // data doesn't know stays a bare name, shown as written)
-      const [resolved] = resolveSpecialRules(bonus.rule, ruleset);
+      const [resolved] = resolveSpecialRules(ruleName, ruleset);
       unit.specialRules.push(
         resolved?.id
           ? resolved
-          : { id: null, displayName: bonus.rule, phases: [] },
+          : { id: null, displayName: ruleName, phases: [] },
       );
       // e.g. Warriors of Faith: a 5+ Ward save; Hit 'em Fast: Impact Hits
       unit.ward = computeWard(unit.magicItems, unit.specialRules);

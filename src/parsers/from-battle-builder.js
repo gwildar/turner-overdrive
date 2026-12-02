@@ -187,7 +187,7 @@ function bbUnit(u, entry, index, army, catalog, template) {
     id: `${UNIT_KEYS[u.unitEntryId] ?? u.unitEntryId.split("/").pop()}.bb${index}`,
     name: UNIT_NAMES[u.unitEntryId] ?? entry.n,
     ...(u.customName ? { customName: u.customName } : {}),
-    category: CATEGORIES.includes(u.categoryOverride)
+    category: CATEGORIES.includes(u.categoryOverride ?? "")
       ? u.categoryOverride
       : CATEGORIES.includes(entry.c)
         ? entry.c

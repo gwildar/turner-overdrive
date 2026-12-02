@@ -8,6 +8,7 @@
  */
 import { findRule } from "../data/special-rules.js";
 import { joinsRanks } from "./ranks.js";
+import { present } from "../helpers.js";
 
 /** Rank and file models a unit needs, without rules that change it */
 export const LOOK_OUT_SIR_MODELS = 5;
@@ -20,7 +21,7 @@ export const LOOK_OUT_SIR_MODELS = 5;
 function lookOutSirMods(unit) {
   return (unit.specialRules ?? [])
     .map((r) => r.lookOutSir ?? findRule(r.id ?? r.displayName)?.lookOutSir)
-    .filter(Boolean);
+    .filter(present);
 }
 
 /**

@@ -39,7 +39,7 @@ function checkShieldInMultipleArrays(rawJson) {
     ).length;
     if (count > 1) {
       warnings.push({
-        unitName: unit.name_en,
+        unitName: unit.name_en ?? "",
         message:
           "Shield appears in multiple data fields — check your OWB export.",
       });
@@ -70,7 +70,7 @@ function checkBardingWithoutMount(rawJson) {
     );
     if (!hasActiveMount) {
       warnings.push({
-        unitName: unit.name_en,
+        unitName: unit.name_en ?? "",
         message: "Barding equipped but no mount is active.",
       });
     }
@@ -94,7 +94,7 @@ function checkMagicWeaponWithMundane(rawJson) {
     );
     for (const w of mundaneWeapons) {
       warnings.push({
-        unitName: unit.name_en,
+        unitName: unit.name_en ?? "",
         message: `Magic weapon equipped alongside ${w.name_en} — only the magic weapon is used in combat.`,
       });
     }
@@ -125,7 +125,7 @@ function checkMagicShieldWithMundane(rawJson) {
     );
     if (hasMundaneShield) {
       warnings.push({
-        unitName: unit.name_en,
+        unitName: unit.name_en ?? "",
         message: `Magic shield (${magicShield.name_en}) equipped alongside Shield — only the magic shield applies.`,
       });
     }
@@ -183,7 +183,7 @@ function checkExilesMissingVow(rawJson) {
     const hasActiveVow = vowOptions.some((o) => o.active === true);
     if (!hasActiveVow) {
       warnings.push({
-        unitName: unit.name_en,
+        unitName: unit.name_en ?? "",
         message: "No vow is active — is this correct?",
       });
     }
@@ -193,12 +193,16 @@ function checkExilesMissingVow(rawJson) {
 
 /** @type {Check} */
 function checkMountArmourSaveOverride(rawJson, army) {
-  return army.units
-    .filter((u) => u.armourSaveFromMount && u.mount?.as !== undefined)
-    .map((u) => ({
-      unitName: u.name,
-      message: `Rider has mundane armour/shield equipped but ${u.mount.name} already has a ${u.armourSave} natural save — the mundane armour may be wasted points.`,
-    }));
+  return army.units.flatMap((u) =>
+    u.armourSaveFromMount && u.mount && u.mount.as !== undefined
+      ? [
+          {
+            unitName: u.name,
+            message: `Rider has mundane armour/shield equipped but ${u.mount.name} already has a ${u.armourSave} natural save — the mundane armour may be wasted points.`,
+          },
+        ]
+      : [],
+  );
 }
 
 /** @type {Check[]} */

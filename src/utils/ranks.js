@@ -47,7 +47,7 @@ const CAVALRY = new Set(["LC", "HC", "MCa"]);
  * @param {import("../types").Unit} unit
  */
 function fightsAs(unit) {
-  const type = unit.mount ? unit.mount.troopType : troopTypeOf(unit);
+  const type = (unit.mount ? unit.mount.troopType : troopTypeOf(unit)) ?? "";
   if (INFANTRY.has(type)) return "infantry";
   if (CAVALRY.has(type)) return "cavalry";
   return null;
@@ -75,7 +75,7 @@ export function rankRules(unit) {
   if (isCharacter(unit)) return null;
   // Skirmishers claim no Rank Bonus (p.185)
   if (formationNow(unit) === "skirmish") return null;
-  const table = TROOP_RANKS[troopTypeOf(unit)];
+  const table = TROOP_RANKS[troopTypeOf(unit) ?? ""];
   if (!table) return null;
   const horde = hasRule(unit, "horde");
   return {

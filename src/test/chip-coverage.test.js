@@ -451,7 +451,12 @@ describe("combat cards show the rules that change a combat", () => {
     ["dark-elves", "Doomfire Warlock", "Dark Runes"],
   ])("%s: %s has %s", (fx, unit, rule) => {
     expect(
-      chipsOn(fx)(unit).some((c) => c.startsWith(rule.replace(/ \(.*/, ""))),
+      chipsOn(fx)(unit).some((c) =>
+        // after any icon (💀 Terror)
+        c
+          .replace(/^\p{Extended_Pictographic}\s*/u, "")
+          .startsWith(rule.replace(/ \(.*/, "")),
+      ),
     ).toBe(true);
   });
 
@@ -591,10 +596,26 @@ it("Terror's reminder has its text on your opponent's charge table too", () => {
   renderOpponentTurnScreen(army);
   const lines = findAll(getApp(), "main p")
     .map((p) => p.textContent.trim())
-    .filter((t) => t.startsWith("Terror:"));
+    .filter((t) => t.startsWith("💀 Terror:"));
   expect(lines.length).toBeGreaterThan(0);
   // on their turn, the Fear it causes is what matters
   for (const t of lines) expect(t).toMatch(/Causes Fear/);
+});
+
+it("Terror and Fear don't rely on colour: an icon, and a bar by the text", () => {
+  localStorage.clear();
+  saveCharacterAssignments({});
+  const army = loadArmy("dark-elves");
+  startGame(army);
+  saveIsOpponentTurn(true);
+  savePhaseIndex(PHASES.findIndex((p) => p.id === "movement"));
+  renderOpponentTurnScreen(army);
+  const terror = findAll(getApp(), "[data-info^='rule:terror:']");
+  expect(terror.length).toBeGreaterThan(0);
+  for (const b of terror) expect(b.textContent).toMatch(/^💀 Terror/);
+  const line = find(getApp(), "[data-must-not-miss='terror']");
+  expect(line.className).toContain("border-l-2");
+  expect(line.className).not.toMatch(/text-wh-red/);
 });
 
 it("breath weapons: the Breath Weapon chip, and their notes in full", async () => {

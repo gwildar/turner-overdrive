@@ -28,11 +28,33 @@ import { dataOf } from "../dom.js";
 /** Rules whose chips stand out: Terror in red, Swiftstride in green */
 /** @type {Record<string, string>} */
 const RULE_TINTS = {
-  terror: "text-wh-red/70",
+  terror: "text-wh-red",
   // half way to Terror
-  fear: "text-orange-400/70",
+  fear: "text-orange-400",
   swiftstride: "text-wh-phase-movement/70",
 };
+
+/**
+ * An icon before the name, so they don't stand out by colour alone (red
+ * and orange look alike to many colour-blind players)
+ * @type {Record<string, string>}
+ */
+const RULE_ICONS = { terror: "\u{1F480}", fear: "\u{1F628}" };
+
+/** @param {string} key - a chip's key */
+const ruleIdOf = (key) => (key.startsWith("rule:") ? key.split(":")[1] : "");
+
+/**
+ * A must-not-miss rule's text under the chips: plain, readable text with
+ * its name in bold and a coloured bar (Terror red)
+ * @param {Chip} c
+ */
+function inlineLine(c) {
+  const id = ruleIdOf(c.key);
+  const icon = RULE_ICONS[id] ? `${RULE_ICONS[id]} ` : "";
+  const bar = id === "terror" ? "border-wh-red" : "border-wh-phase-combat";
+  return `<p class="text-[11px] text-wh-text/90 leading-snug mt-1 border-l-2 ${bar} pl-2" data-must-not-miss="${escapeAttr(id)}"><span class="font-semibold">${icon}${c.name}:</span> ${c.text}</p>`;
+}
 
 /** Rules whose text shows under the chips too: easy to forget, costly */
 const MUST_NOT_MISS = new Set(["impetuous", "terror", "frenzy", "stupidity"]);
@@ -230,14 +252,15 @@ export function registerChip(chip) {
  */
 export function renderChip(chip, { faint = false } = {}) {
   registerChip(chip);
-  const ruleId = chip.kind === "rule" ? chip.key.split(":")[1] : "";
+  const ruleId = chip.kind === "rule" ? ruleIdOf(chip.key) : "";
+  const icon = RULE_ICONS[ruleId] ? `${RULE_ICONS[ruleId]} ` : "";
   // quiet: a word with a dotted underline; colour only where it matters
   // (Terror, Swiftstride, magic items); a weapon's rules fainter still
   const look =
     chip.kind === "item"
       ? "text-blue-300"
       : (RULE_TINTS[ruleId] ?? (faint ? "text-wh-muted/75" : "text-wh-muted"));
-  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${look}">${chip.name}</button>`;
+  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${look}">${icon}${chip.name}</button>`;
 }
 
 /** A tappable rule or item, drawn as a quiet underlined word */
@@ -316,10 +339,7 @@ export function chipsHtml(chips) {
     <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1" data-chips>${chips.map((c) => renderChip(c)).join("")}</div>
     ${chips
       .filter((c) => c.inline && c.text)
-      .map(
-        (c) =>
-          `<p class="text-[11px] ${c.key.startsWith("rule:terror:") ? "text-wh-red/70" : "text-wh-phase-combat/80"} leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
-      )
+      .map(inlineLine)
       .join("")}`;
 }
 
@@ -368,12 +388,7 @@ export function unitChips(info, hostId, { skip = () => false } = {}) {
   const inline = chips.filter((c) => c.inline && c.text);
   return `
     <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1" data-chips>${chips.map((c) => renderChip(c)).join("")}</div>
-    ${inline
-      .map(
-        (c) =>
-          `<p class="text-[11px] ${c.key.startsWith("rule:terror:") ? "text-wh-red/70" : "text-wh-phase-combat/80"} leading-snug mt-0.5"><span class="font-semibold">${c.name}:</span> ${c.text}</p>`,
-      )
-      .join("")}`;
+    ${inline.map(inlineLine).join("")}`;
 }
 
 /**

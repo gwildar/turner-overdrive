@@ -2,7 +2,6 @@
   "scripts/build-battle-builder-catalog.mjs": 64,
   "scripts/compare-tow-data.mjs": 71,
   "scripts/crawl-tow-rules.mjs": 42,
-  "src/army-validation.js": 26,
   "src/army.js": 2,
   "src/context/charge.js": 3,
   "src/context/chips.js": 9,

@@ -439,6 +439,49 @@ export interface Supplement {
   combat_weapons?: Record<string, CombatWeapon>;
 }
 
+// ─── Old World Builder export (.owb.json) ──────────────────────────────────
+
+/** An option, piece of kit or mount in an Old World Builder list: on if active */
+export interface OwbOption {
+  name_en?: string;
+  active?: boolean;
+}
+
+/** A magic item chosen in one of a unit's item slots */
+export interface OwbItem {
+  name_en?: string;
+  /** "weapon", "armor", "talisman"… */
+  type?: string;
+}
+
+/** A unit in an Old World Builder list (only the fields the app's checks read) */
+export interface OwbUnit {
+  name_en?: string;
+  equipment?: OwbOption[];
+  armor?: OwbOption[];
+  options?: OwbOption[];
+  mounts?: OwbOption[];
+  items?: { selected?: OwbItem[] }[];
+}
+
+/** An Old World Builder list, as the app reads it before parsing */
+export interface OwbList {
+  game?: string;
+  armyComposition?: string;
+  characters?: OwbUnit[];
+  core?: OwbUnit[];
+  special?: OwbUnit[];
+  rare?: OwbUnit[];
+  mercenaries?: OwbUnit[];
+  allies?: OwbUnit[];
+}
+
+/** A check's warning about an imported list, shown on the setup screen */
+export interface ImportWarning {
+  unitName: string;
+  message: string;
+}
+
 // ─── Parsed army (built by src/parsers/from-owb.js) ─────────────────────────
 
 export type UnitCategory =

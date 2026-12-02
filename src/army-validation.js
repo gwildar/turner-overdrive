@@ -1,3 +1,17 @@
+/**
+ * Checks on an imported list: kit the app can't make sense of, or choices
+ * that look like mistakes. Each returns warnings for the setup screen.
+ * @typedef {import("./types").OwbList} OwbList
+ * @typedef {import("./types").OwbOption} OwbOption
+ * @typedef {import("./types").Army} Army
+ * @typedef {import("./types").ImportWarning} ImportWarning
+ * @typedef {(rawJson: OwbList, army: Army) => ImportWarning[]} Check
+ */
+
+/**
+ * Every unit in the list, all categories
+ * @param {OwbList} rawJson
+ */
 function getRawUnits(rawJson) {
   if (rawJson.game !== "the-old-world") return [];
   return [
@@ -10,9 +24,12 @@ function getRawUnits(rawJson) {
   ];
 }
 
+/** @type {Check} */
 function checkShieldInMultipleArrays(rawJson) {
+  /** @type {ImportWarning[]} */
   const warnings = [];
   for (const unit of getRawUnits(rawJson)) {
+    /** @param {OwbOption[] | undefined} arr */
     const hasShieldInArray = (arr) =>
       (arr || []).some(
         (e) => e.active === true && e.name_en?.toLowerCase().includes("shield"),
@@ -31,7 +48,9 @@ function checkShieldInMultipleArrays(rawJson) {
   return warnings;
 }
 
+/** @type {Check} */
 function checkBardingWithoutMount(rawJson) {
+  /** @type {ImportWarning[]} */
   const warnings = [];
   for (const unit of getRawUnits(rawJson)) {
     const mounts = unit.mounts || [];
@@ -59,7 +78,9 @@ function checkBardingWithoutMount(rawJson) {
   return warnings;
 }
 
+/** @type {Check} */
 function checkMagicWeaponWithMundane(rawJson) {
+  /** @type {ImportWarning[]} */
   const warnings = [];
   for (const unit of getRawUnits(rawJson)) {
     const hasMagicWeapon = (unit.items || []).some((slot) =>
@@ -81,7 +102,9 @@ function checkMagicWeaponWithMundane(rawJson) {
   return warnings;
 }
 
+/** @type {Check} */
 function checkMagicShieldWithMundane(rawJson) {
+  /** @type {ImportWarning[]} */
   const warnings = [];
   for (const unit of getRawUnits(rawJson)) {
     const magicShield = (unit.items || [])
@@ -110,7 +133,9 @@ function checkMagicShieldWithMundane(rawJson) {
   return warnings;
 }
 
+/** @type {Check} */
 function checkNoStatProfile(rawJson, army) {
+  /** @type {ImportWarning[]} */
   const warnings = [];
   for (const unit of army.units) {
     if (!unit.stats?.length) {
@@ -123,6 +148,7 @@ function checkNoStatProfile(rawJson, army) {
   return warnings;
 }
 
+/** @type {Check} */
 function checkPeasantBowmenSkirmishers(rawJson) {
   // one warning per unit name, however many units of it there are
   /** @type {Map<string, number>} */
@@ -144,8 +170,10 @@ function checkPeasantBowmenSkirmishers(rawJson) {
   }));
 }
 
+/** @type {Check} */
 function checkExilesMissingVow(rawJson) {
   if (rawJson.armyComposition !== "bretonnian-exiles") return [];
+  /** @type {ImportWarning[]} */
   const warnings = [];
   for (const unit of getRawUnits(rawJson)) {
     const vowOptions = (unit.options || []).filter((o) =>
@@ -163,6 +191,7 @@ function checkExilesMissingVow(rawJson) {
   return warnings;
 }
 
+/** @type {Check} */
 function checkMountArmourSaveOverride(rawJson, army) {
   return army.units
     .filter((u) => u.armourSaveFromMount && u.mount?.as !== undefined)
@@ -172,6 +201,7 @@ function checkMountArmourSaveOverride(rawJson, army) {
     }));
 }
 
+/** @type {Check[]} */
 const CHECKS = [
   checkShieldInMultipleArrays,
   checkBardingWithoutMount,
@@ -183,6 +213,12 @@ const CHECKS = [
   checkMountArmourSaveOverride,
 ];
 
+/**
+ * Every check's warnings for an imported list
+ * @param {OwbList} rawJson - the list as converted for import
+ * @param {Army} army - the army parsed from it
+ * @returns {ImportWarning[]}
+ */
 export function validateArmy(rawJson, army) {
   return CHECKS.flatMap((check) => check(rawJson, army));
 }

@@ -114,6 +114,42 @@ export function rankSizes(models, width) {
 }
 
 /**
+ * Ranks and Rank Bonus with a big base in the middle (a Cauldron of Blood,
+ * a Screaming Bell): it fills block.files places in each of the first
+ * block.ranks ranks and the rank and file fill the rest, front to back.
+ * Its ranks are there even if the models run out. Its places aren't
+ * models of the unit's troop type (FAQ: the majority's troop type decides
+ * the Rank Bonus), so a rank counts only with enough rank and file of its
+ * own, and the bonus is +1 for each such rank behind the first.
+ * @param {number} models - rank and file (and characters in the ranks)
+ * @param {number} width
+ * @param {{ perRank: number, max: number }} rules
+ * @param {import("../types").Footprint | null} block
+ * @returns {{ sizes: number[], ranks: number, counting: number, bonus: number }}
+ */
+export function blockRanks(models, width, { perRank, max }, block) {
+  /** @type {number[]} places in each rank */
+  const sizes = [];
+  /** @type {number[]} rank and file in each rank */
+  const inRank = [];
+  if (width > 0)
+    for (let r = 0, left = models; left > 0 || r < (block?.ranks ?? 0); r++) {
+      const inBlock = block && r < block.ranks ? block.files : 0;
+      const taken = Math.max(0, Math.min(width - inBlock, left));
+      left -= taken;
+      sizes.push(taken + inBlock);
+      inRank.push(taken);
+    }
+  const counts = inRank.map((n) => width >= perRank && n >= perRank);
+  return {
+    sizes,
+    ranks: sizes.length,
+    counting: counts.filter(Boolean).length,
+    bonus: Math.min(counts.slice(1).filter(Boolean).length, max),
+  };
+}
+
+/**
  * A Lance (Forces of Fantasy p. 110): ranks of 1, 2, 3… models. It claims
  * +1 for each rank with enough models for its troop type (so the front
  * ranks rarely count), up to the troop type's maximum. "complete" ranks
@@ -157,11 +193,12 @@ export function casualtiesBefore(models, bonusAt) {
  * models fighting for the same combat result)
  * @param {number} models
  * @param {{ perRank: number, max: number }} rules
+ * @param {import("../types").Footprint | null} [block] - a big base in it
  */
-export function widestAtBestBonus(models, rules) {
-  const best = rankBonus(models, rules.perRank, rules).bonus;
+export function widestAtBestBonus(models, rules, block = null) {
+  const best = blockRanks(models, rules.perRank, rules, block).bonus;
   let widest = rules.perRank;
   for (let w = rules.perRank; w <= models; w++)
-    if (rankBonus(models, w, rules).bonus === best) widest = w;
+    if (blockRanks(models, w, rules, block).bonus === best) widest = w;
   return widest;
 }

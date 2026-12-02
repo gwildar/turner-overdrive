@@ -2,7 +2,12 @@ import { defined, testArmy, findAll } from "../typed.js";
 import { find } from "../../dom.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderUnitAssignmentScreen } from "../../screens/unit-assignment.js";
-import { saveCharacterAssignments } from "../../state.js";
+import {
+  getFormations,
+  saveCharacterAssignments,
+  saveFormationWidth,
+  saveSupplementVersion,
+} from "../../state.js";
 import { getApp, loadArmy } from "../helpers.js";
 import * as Nav from "../../navigate.js";
 
@@ -243,5 +248,63 @@ describe("Unit Assignment Screen — navigation", () => {
     renderUnitAssignmentScreen(army);
     find(getApp(), "#next-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/scenario-setup");
+  });
+});
+
+describe("Formations: a Cauldron of Blood in the Witch Elves' ranks", () => {
+  /** @type {import("../../types").Army} */
+  let army;
+  /** @type {import("../../types").Unit} */
+  let witchElves;
+
+  beforeEach(() => {
+    localStorage.clear();
+    saveSupplementVersion("de-renegade", "v1.5.2.2");
+    army = loadArmy("de-renegade-draft");
+    const unit = (/** @type {string} */ key) =>
+      defined(army.units.find((u) => u.id.startsWith(`${key}.`)));
+    witchElves = unit("witch-elves");
+    saveCharacterAssignments({ [unit("death-hag").id]: witchElves.id });
+  });
+  afterEach(() => saveSupplementVersion("de-renegade", "v1.5"));
+
+  const card = () => find(getApp(), `[data-unit-id="${witchElves.id}"]`);
+
+  it("draws the Cauldron as one block in the ranks", () => {
+    renderUnitAssignmentScreen(army);
+    const blocks = findAll(card(), "[data-formation-block]");
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0].getAttribute("title")).toContain("Cauldron of Blood");
+  });
+
+  it("says how many places it fills", () => {
+    renderUnitAssignmentScreen(army);
+    expect(find(card(), "[data-formation-summary]").textContent).toContain(
+      "Cauldron of Blood fills 12 places",
+    );
+  });
+
+  it("only ranks with 5 Witch Elves of their own are marked +1", () => {
+    saveFormationWidth(witchElves.id, 6);
+    renderUnitAssignmentScreen(army);
+    const grid = defined(find(card(), "[data-formation-block]").parentElement);
+    const labels = [...grid.children].map((el) => el.textContent);
+    expect(labels.filter((t) => t === "+1")).toHaveLength(2);
+  });
+
+  it("says the ranks beside the Cauldron don't count", () => {
+    saveFormationWidth(witchElves.id, 6);
+    renderUnitAssignmentScreen(army);
+    const summary = find(card(), "[data-formation-summary]").textContent;
+    expect(summary).toContain("ranks beside the Cauldron of Blood don't count");
+    expect(summary).not.toContain("rear rank doesn't count");
+  });
+
+  it("can't be narrower than the Cauldron", () => {
+    saveFormationWidth(witchElves.id, 3);
+    renderUnitAssignmentScreen(army);
+    find(card(), '[data-width-unit][data-delta="-1"]').click();
+    expect(find(card(), "[data-formation-width]").textContent).toBe("3");
+    expect(getFormations()[witchElves.id]).toBe(3);
   });
 });

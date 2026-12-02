@@ -466,6 +466,8 @@ export function findMount(name, ruleset = CORE_RULESET) {
     armourBane,
     f: profile.Fly ? parseInt(profile.Fly, 10) : null,
     breath: equipment.find((e) => ruleset.rangedWeapons[e]) ?? null,
+    footprint: profile.footprint ?? null,
+    mayJoin: profile.joins ?? [],
     rules: profile.rules ?? [],
   };
 }

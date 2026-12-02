@@ -18,8 +18,7 @@ import {
 } from "../state.js";
 import {
   rankRules,
-  rankBonus,
-  rankSizes,
+  blockRanks,
   lanceRanks,
   joinsRanks,
   casualtiesBefore,
@@ -56,17 +55,27 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
   const bluntedWidth =
     !atStart && chosen === "lance" ? (getBlunted()[unit.id] ?? null) : null;
   const mode = chosen === "lance" && bluntedWidth == null ? "lance" : "ranks";
-  const width = bluntedWidth ?? getFormations()[unit.id] ?? rules.perRank;
+  // a big base in the middle (a Cauldron of Blood, a Screaming Bell): in
+  // ranks only, and never wider than the unit
+  const bigBase = joined.find((c) => c.mount?.footprint)?.mount;
+  const block =
+    mode === "ranks" && bigBase?.footprint
+      ? { name: bigBase.name, ...bigBase.footprint }
+      : null;
+  const width = Math.max(
+    bluntedWidth ?? getFormations()[unit.id] ?? rules.perRank,
+    block?.files ?? 1,
+  );
 
   /** @type {(n: number) => number} */
   const bonusAt =
     mode === "lance"
       ? (n) => lanceRanks(n, rules).bonus
-      : (n) => rankBonus(n, width, rules).bonus;
+      : (n) => blockRanks(n, width, rules, block).bonus;
   const shape =
     mode === "lance"
       ? lanceRanks(models, rules)
-      : { ...rankBonus(models, width, rules), sizes: rankSizes(models, width) };
+      : blockRanks(models, width, rules, block);
   // a Lance of Unit Strength 5+ claims +1 combat result
   const perModel = unit.strength ? (unit.unitStrength ?? 0) / unit.strength : 0;
   const lanceBonus = mode === "lance" && models * perModel >= 5 ? 1 : 0;
@@ -90,7 +99,8 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
     bonus: disrupted ? 0 : shape.bonus,
     lanceBonus,
     casualtiesBeforeDrop: casualtiesBefore(models, bonusAt),
-    widestAtBest: widestAtBestBonus(models, rules),
+    widestAtBest: widestAtBestBonus(models, rules, block),
+    block,
   };
 }
 

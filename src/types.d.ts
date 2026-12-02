@@ -1196,8 +1196,10 @@ export interface Formation {
   lost: number;
   charactersInRanks: number;
   ranks: number;
-  /** Models in each rank, front first */
+  /** Places in each rank, front first: models, and a big base's places */
   rankSizes: number[];
+  /** A big base in the middle of the ranks (a Cauldron of Blood), or null */
+  block: { name: string; files: number; ranks: number } | null;
   /** Ranks with enough models to count */
   countingRanks: number;
   /** A Lance's complete ranks: the width it reforms at if blunted */

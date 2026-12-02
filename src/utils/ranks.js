@@ -114,6 +114,37 @@ export function rankSizes(models, width) {
 }
 
 /**
+ * Ranks and Rank Bonus with a big base in the middle (a Cauldron of Blood,
+ * a Screaming Bell): it fills block.files places in each of the first
+ * block.ranks ranks, which count as models; the rank and file fill the
+ * rest, front to back. Its ranks are there even if the models run out.
+ * @param {number} models - rank and file (and characters in the ranks)
+ * @param {number} width
+ * @param {{ perRank: number, max: number }} rules
+ * @param {import("../types").Footprint | null} block
+ * @returns {{ sizes: number[], ranks: number, counting: number, bonus: number }}
+ */
+export function blockRanks(models, width, { perRank, max }, block) {
+  /** @type {number[]} */
+  const sizes = [];
+  if (width > 0)
+    for (let r = 0, left = models; left > 0 || r < (block?.ranks ?? 0); r++) {
+      const inBlock = block && r < block.ranks ? block.files : 0;
+      const taken = Math.max(0, Math.min(width - inBlock, left));
+      left -= taken;
+      sizes.push(taken + inBlock);
+    }
+  const counting =
+    width < perRank ? 0 : sizes.filter((size) => size >= perRank).length;
+  return {
+    sizes,
+    ranks: sizes.length,
+    counting,
+    bonus: Math.max(0, Math.min(counting - 1, max)),
+  };
+}
+
+/**
  * A Lance (Forces of Fantasy p. 110): ranks of 1, 2, 3… models. It claims
  * +1 for each rank with enough models for its troop type (so the front
  * ranks rarely count), up to the troop type's maximum. "complete" ranks
@@ -157,11 +188,12 @@ export function casualtiesBefore(models, bonusAt) {
  * models fighting for the same combat result)
  * @param {number} models
  * @param {{ perRank: number, max: number }} rules
+ * @param {import("../types").Footprint | null} [block] - a big base in it
  */
-export function widestAtBestBonus(models, rules) {
-  const best = rankBonus(models, rules.perRank, rules).bonus;
+export function widestAtBestBonus(models, rules, block = null) {
+  const best = blockRanks(models, rules.perRank, rules, block).bonus;
   let widest = rules.perRank;
   for (let w = rules.perRank; w <= models; w++)
-    if (rankBonus(models, w, rules).bonus === best) widest = w;
+    if (blockRanks(models, w, rules, block).bonus === best) widest = w;
   return widest;
 }

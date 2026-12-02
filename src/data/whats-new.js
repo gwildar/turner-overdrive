@@ -28,6 +28,10 @@ export const WHATS_NEW_FIXES = [
   `A crew's weapons show their Poisoned Attacks, even when the character riding carries a magic weapon.`,
   `A slain character fades on its unit's combat card.`,
   `The start screen's title sits on the left.`,
-  `In a game the header shows the round on the left; New Game is the way out (Home is on the setup screens), and the start screen says Continue Game while one is in progress.`,
+  `The game and setup headers show the round or Setup on the left, with no Home button: New Game is the way out, and the start screen says Continue Game while one is in progress.`,
   `With a Cauldron, Bell or Furnace in a unit, the Formations hint says what +1 takes: 10 models 8 wide, 5 beside it in a rank. A unit can be one rank of every model and the block.`,
+  `Terror, Fear and Swiftstride have icons (💀 😨 💨), and the reminder lines under a unit's rules are easier to read, so they don't rely on colour.`,
+  `Each Stomp opens its own value (D6, D3+1, D3), not the first one on the screen.`,
+  `A War Hydra has If One Head is Severed once, with its text.`,
+  `An update waiting when you leave a game applies straight away; before, it could wait for the next launch.`,
 ];

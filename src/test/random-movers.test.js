@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { parseArmyList } from "../army.js";
 import { bbToList } from "../parsers/from-battle-builder.js";
@@ -38,12 +39,14 @@ describe("random movers", () => {
       { unitEntryId: "tow/warriors-of-chaos/chaos-spawn" },
     ]).units[0];
     expect(randomMovement(spawn)?.dice).toEqual(["2D6+1"]);
-    const hoppers = greenskins.units.find((u) => /Squig Hopper/.test(u.name));
+    const hoppers = defined(
+      greenskins.units.find((u) => /Squig Hopper/.test(u.name)),
+    );
     expect(randomMovement(hoppers)?.dice).toEqual(["3D6"]);
   });
 
   it("knows a character on a Giant Cave Squig moves 3D6", () => {
-    const boss = greenskins.units.find((u) => /Bigboss/.test(u.name));
+    const boss = defined(greenskins.units.find((u) => /Bigboss/.test(u.name)));
     expect(boss.mount?.mDice).toBe("3D6");
     expect(boss.mount?.m).toBe(null);
     expect(randomMovement(boss)?.dice).toEqual(["3D6"]);

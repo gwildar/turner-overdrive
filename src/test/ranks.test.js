@@ -1,3 +1,4 @@
+import { defined, testUnit, partial } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   rankBonus,
@@ -22,15 +23,16 @@ import { loadArmy } from "./helpers.js";
 const RI = { perRank: 5, max: 2 };
 const RI_HORDE = { perRank: 5, max: 3 };
 
-const unit = (troopType, over = {}) => ({
-  id: "u.1",
-  name: "Test",
-  category: "core",
-  strength: 20,
-  specialRules: [],
-  stats: [{ troopType: [troopType] }],
-  ...over,
-});
+const unit = (troopType, over = {}) =>
+  testUnit({
+    id: "u.1",
+    name: "Test",
+    category: "core",
+    strength: 20,
+    specialRules: [],
+    stats: [{ troopType: [troopType] }],
+    ...over,
+  });
 const rule = (id) => ({ id, displayName: id });
 
 describe("rankBonus", () => {
@@ -109,12 +111,12 @@ describe("joinsRanks", () => {
   it("on foot with infantry, mounted with cavalry", () => {
     expect(joinsRanks(onFoot, unit("RI"))).toBe(true);
     expect(joinsRanks(onFoot, unit("HC"))).toBe(false);
-    const onHorse = { ...onFoot, mount: { troopType: "HC" } };
+    const onHorse = testUnit({ ...onFoot, mount: { troopType: "HC" } });
     expect(joinsRanks(onHorse, unit("HC"))).toBe(true);
   });
 
   it("not on a monster", () => {
-    const onDragon = { ...onFoot, mount: { troopType: "MCr" } };
+    const onDragon = testUnit({ ...onFoot, mount: { troopType: "MCr" } });
     expect(joinsRanks(onDragon, unit("RI"))).toBe(false);
   });
 });
@@ -126,7 +128,7 @@ describe("formationOf", () => {
   });
 
   it("starts at the troop type's minimum width", () => {
-    const f = formationOf(unit("RI"));
+    const f = defined(formationOf(unit("RI")));
     expect(f).toMatchObject({ width: 5, models: 20, ranks: 4, bonus: 2 });
   });
 
@@ -134,7 +136,7 @@ describe("formationOf", () => {
     saveFormationWidth("u.1", 10);
     saveCasualties("u.1", 8);
     // 10 + 2: the rear rank is too short to count
-    const f = formationOf(unit("RI"));
+    const f = defined(formationOf(unit("RI")));
     expect(f).toMatchObject({ width: 10, lost: 8, models: 12, bonus: 0 });
     // before the game: as deployed
     expect(formationOf(unit("RI"), [], { atStart: true })).toMatchObject({
@@ -151,7 +153,7 @@ describe("formationOf", () => {
       strength: 1,
       stats: [{ troopType: ["RI", "Ch"] }],
     });
-    const f = formationOf(unit("RI", { strength: 9 }), [hero]);
+    const f = defined(formationOf(unit("RI", { strength: 9 }), [hero]));
     expect(f).toMatchObject({ charactersInRanks: 1, models: 10, bonus: 1 });
   });
 
@@ -162,7 +164,7 @@ describe("formationOf", () => {
       bonus: 0,
     });
     localStorage.setItem("tow-round", "2"); // the next round's combat
-    expect(formationOf(unit("RI")).disrupted).toBe(false);
+    expect(defined(formationOf(unit("RI"))).disrupted).toBe(false);
   });
 
   it("a new game clears casualties and keeps the width", () => {
@@ -176,33 +178,35 @@ describe("formationOf", () => {
 describe("Warband", () => {
   it("Leadership plus the Rank Bonus, up to 10", () => {
     const warband = unit("RI", { specialRules: [rule("warband")] });
-    expect(warbandLd(warband, "6", { bonus: 3 })).toBe("9");
-    expect(warbandLd(warband, "9", { bonus: 3 })).toBe("10");
-    expect(warbandLd(warband, "10", { bonus: 3 })).toBeNull();
-    expect(warbandLd(unit("RI"), "6", { bonus: 3 })).toBeNull();
+    expect(warbandLd(warband, "6", partial({ bonus: 3 }))).toBe("9");
+    expect(warbandLd(warband, "9", partial({ bonus: 3 }))).toBe("10");
+    expect(warbandLd(warband, "10", partial({ bonus: 3 }))).toBeNull();
+    expect(warbandLd(unit("RI"), "6", partial({ bonus: 3 }))).toBeNull();
   });
 
   it("the Yeomen Guard's card: Horde ranks into CR, Warband into Ld", () => {
     localStorage.clear();
     const army = loadArmy("bretonnian-exiles");
-    const card = buildCombatEntries(army).find(
-      (c) => c.unitName === "Yeoman Guard",
+    const card = defined(
+      buildCombatEntries(army).find((c) => c.unitName === "Yeoman Guard"),
     );
     expect(card.formation).toMatchObject({ max: 3, bonus: 3 });
     expect(card.ld).toBe("6");
     expect(card.ldWithRanks).toBe("9");
-    expect(card.combatResult.bonuses).toContain("Close Order +1");
+    expect(defined(card.combatResult).bonuses).toContain("Close Order +1");
   });
 
   it("casualties: models, Unit Strength and Close Order follow them", () => {
     localStorage.clear();
     const army = loadArmy("bretonnian-exiles");
-    const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+    const yeomen = defined(army.units.find((u) => u.name === "Yeoman Guard"));
     saveCasualties(yeomen.id, 25);
-    const card = buildCombatEntries(army).find((c) => c.unitId === yeomen.id);
+    const card = defined(
+      buildCombatEntries(army).find((c) => c.unitId === yeomen.id),
+    );
     expect(card.strength).toBe(8);
     expect(card.unitStrength).toBe(8);
-    expect(card.combatResult.bonuses).not.toContain("Close Order +1");
+    expect(defined(card.combatResult).bonuses).not.toContain("Close Order +1");
   });
 });
 
@@ -240,7 +244,7 @@ describe("Lance Formation", () => {
   });
 
   it("units with Lance Formation start in a Lance, with +1 at Unit Strength 5+", () => {
-    const f = formationOf(knights());
+    const f = defined(formationOf(knights()));
     expect(f).toMatchObject({
       mode: "lance",
       rankSizes: [1, 2, 3, 4],
@@ -249,7 +253,7 @@ describe("Lance Formation", () => {
     });
     // 2 knights: Unit Strength 4, no Lance bonus
     saveCasualties("k.1", 8);
-    expect(formationOf(knights()).lanceBonus).toBe(0);
+    expect(defined(formationOf(knights())).lanceBonus).toBe(0);
   });
 
   it("can be set to fight in ranks instead", () => {
@@ -263,7 +267,7 @@ describe("Lance Formation", () => {
 
   it("blunted: reforms into Close Order, one model per complete rank, for the game", () => {
     saveBlunted("k.1", 4);
-    const f = formationOf(knights());
+    const f = defined(formationOf(knights()));
     expect(f).toMatchObject({
       mode: "ranks",
       blunted: true,
@@ -273,15 +277,17 @@ describe("Lance Formation", () => {
     expect(f.rankSizes).toEqual([4, 4, 2]);
     expect(f.bonus).toBe(1);
     // the Formations screen still shows the Lance as deployed
-    expect(formationOf(knights(), [], { atStart: true }).mode).toBe("lance");
+    expect(defined(formationOf(knights(), [], { atStart: true })).mode).toBe(
+      "lance",
+    );
     resetGame();
-    expect(formationOf(knights()).blunted).toBe(false);
+    expect(defined(formationOf(knights())).blunted).toBe(false);
   });
 
   it("the Grail Knights' card: Lance +1 in the combat result", () => {
     const army = loadArmy("bretonnia");
-    const card = buildCombatEntries(army).find(
-      (c) => c.unitName === "Grail Knight",
+    const card = defined(
+      buildCombatEntries(army).find((c) => c.unitName === "Grail Knight"),
     );
     expect(card.formation).toMatchObject({
       mode: "lance",

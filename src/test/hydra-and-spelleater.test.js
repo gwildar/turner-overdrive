@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "fs";
 import { parseArmyList } from "../army.js";
@@ -23,7 +24,7 @@ describe("War Hydra's Fiery Breath: S = remaining Wounds", () => {
       ),
     );
     const army = parseArmyList(bbToList(json, catalog));
-    const hydra = army.units.find((u) => /Hydra/.test(u.name));
+    const hydra = defined(army.units.find((u) => /Hydra/.test(u.name)));
     expect(hydra.shootingWeapons.map((w) => w.s)).toEqual(["W"]);
     expect(text(renderShootingContext(army))).toContain("S = Wounds left");
   });

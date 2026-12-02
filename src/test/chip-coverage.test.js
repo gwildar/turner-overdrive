@@ -1,3 +1,5 @@
+import { defined, findAll, partial } from "./typed.js";
+import { find, byId } from "../dom.js";
 import { FORMATION_RULES } from "../utils/formations.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect } from "vitest";
@@ -28,7 +30,7 @@ const ARMIES = [
 
 /** what the page shows as chips: their keys, and their names */
 function pageChips() {
-  const els = [...getApp().querySelectorAll("[data-info]")];
+  const els = findAll(getApp(), "[data-info]");
   return {
     keys: new Set(els.map((b) => b.dataset.info)),
     names: els.map((b) =>
@@ -76,12 +78,10 @@ it("every rule and item of a chip step is a chip on the page", () => {
       savePhaseIndex(idx);
       renderGameScreen(army);
       const keys = new Set(
-        [...getApp().querySelectorAll("[data-info]")].map(
-          (b) => b.dataset.info,
-        ),
+        findAll(getApp(), "[data-info]").map((b) => b.dataset.info),
       );
       const names = new Set(
-        [...getApp().querySelectorAll("[data-info]")].map((b) =>
+        findAll(getApp(), "[data-info]").map((b) =>
           b.textContent.trim().replace(/^\S+\s(?=Charmed)/u, ""),
         ),
       );
@@ -108,13 +108,15 @@ it("a chip opens its rule in the sheet; ✕ closes it", async () => {
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "declare-charges"));
   renderGameScreen(army);
-  const chip = [...getApp().querySelectorAll("[data-info]")].find((b) =>
-    b.textContent.includes("Virtue of the Impetuous Knight"),
+  const chip = defined(
+    findAll(getApp(), "[data-info]").find((b) =>
+      b.textContent.includes("Virtue of the Impetuous Knight"),
+    ),
   );
   chip.click();
-  const sheet = document.getElementById("info-sheet");
+  const sheet = byId("info-sheet");
   expect(sheet.textContent).toContain("Gains Impetuous");
-  sheet.querySelector("button[data-close]").click();
+  find(sheet, "button[data-close]").click();
   expect(document.getElementById("info-sheet")).toBeNull();
 });
 
@@ -124,12 +126,16 @@ it("a war machine's cannon rules aren't on its combat card (its crew fight)", as
   saveCharacterAssignments({});
   const army = loadArmy("bretonnian-exiles");
   startGame(army);
-  const card = buildCombatEntries(army).find((c) => c.unitName === "Bombard");
+  const card = defined(
+    buildCombatEntries(army).find((c) => c.unitName === "Bombard"),
+  );
   expect(card.combatRules.join()).not.toMatch(/Multiple Wounds/);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
-  const bombardCard = [...getApp().querySelectorAll("main .bg-wh-card")].find(
-    (el) => el.textContent.includes("Bombard"),
+  const bombardCard = defined(
+    findAll(getApp(), "main .bg-wh-card").find((el) =>
+      el.textContent.includes("Bombard"),
+    ),
   );
   expect(bombardCard.textContent).not.toContain("Multiple Wounds");
   // but its shooting still has it
@@ -146,17 +152,15 @@ it("your opponent's turn: a Magic panel with your Wizards and the Oaken Stave", 
   saveIsOpponentTurn(true);
   savePhaseIndex(0);
   renderOpponentTurnScreen(army);
-  const panels = [...getApp().querySelectorAll("main h3")].map((h) =>
-    h.closest("div"),
-  );
+  const panels = findAll(getApp(), "main h3").map((h) => h.closest("div"));
   const magic = panels.find(
-    (p) => p.querySelector("h3").textContent === "Magic",
+    (p) => find(defined(p), "h3").textContent === "Magic",
   );
-  expect(magic.textContent).toContain("Oaken Stave");
-  expect(magic.textContent).toContain("Wizard");
-  expect(magic.textContent).toContain("Miscast");
-  const units = panels.find(
-    (p) => p.querySelector("h3").textContent === "Your Units",
+  expect(defined(magic).textContent).toContain("Oaken Stave");
+  expect(defined(magic).textContent).toContain("Wizard");
+  expect(defined(magic).textContent).toContain("Miscast");
+  const units = defined(
+    panels.find((p) => find(defined(p), "h3").textContent === "Your Units"),
   );
   expect(units?.textContent ?? "").not.toContain("Oaken Stave");
 });
@@ -165,39 +169,44 @@ it("the opponent's Strategy: Your Units and the Magic panel show stacked MR", ()
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("wood-elves");
-  const unit = army.units.find((u) => u.magicResistance);
+  const unit = defined(army.units.find((u) => u.magicResistance));
   expect(unit).toBeTruthy();
   startGame(army);
   saveIsOpponentTurn(true);
   savePhaseIndex(0);
   renderOpponentTurnScreen(army);
   const panelOf = (title) =>
-    [...getApp().querySelectorAll("main h3")]
+    findAll(getApp(), "main h3")
       .find((h) => h.textContent === title)
       ?.closest("div");
-  expect(panelOf("Your Units").textContent).toContain(
+  expect(defined(panelOf("Your Units")).textContent).toContain(
     `MR:${unit.magicResistance}`,
   );
   // the Magic panel is the same as Movement's
-  expect(panelOf("Magic").textContent).toContain(`MR:${unit.magicResistance}`);
+  expect(defined(panelOf("Magic")).textContent).toContain(
+    `MR:${unit.magicResistance}`,
+  );
 });
 
 it("a destroyed unit fades, not the character with it", async () => {
   const { saveUnitStatus } = await import("../state.js");
   localStorage.clear();
   const army = loadArmy("bretonnian-exiles");
-  const host = army.units.find((u) => /knights? of the realm/i.test(u.name));
-  const ch = army.units.find((u) => /paladin/i.test(u.name));
+  const host = defined(
+    army.units.find((u) => /knights? of the realm/i.test(u.name)),
+  );
+  const ch = defined(army.units.find((u) => /paladin/i.test(u.name)));
   expect(host && ch, army.units.map((u) => u.name).join(", ")).toBeTruthy();
   saveCharacterAssignments({ [ch.id]: host.id });
   startGame(army);
   saveUnitStatus(host.id, "destroyed", true);
   /** the character's name on the page: whether it's faded */
   const faded = (text) => {
-    const els = [...getApp().querySelectorAll("main *")].filter((el) =>
+    const els = findAll(getApp(), "main *").filter((el) =>
       // its own text (a GENERAL / BSB tag may follow it)
       [...el.childNodes].some(
-        (n) => n.nodeType === 3 && n.textContent.trim().startsWith(text),
+        (n) =>
+          n.nodeType === 3 && defined(n.textContent).trim().startsWith(text),
       ),
     );
     expect(els.length).toBeGreaterThan(0);
@@ -222,8 +231,10 @@ it("a destroyed unit's characters go on alone, and rejoin if the losses are undo
   const { joinedCharacters } = await import("../utils/characters.js");
   localStorage.clear();
   const army = loadArmy("bretonnian-exiles");
-  const host = army.units.find((u) => /knights? of the realm/i.test(u.name));
-  const ch = army.units.find((u) => /paladin/i.test(u.name));
+  const host = defined(
+    army.units.find((u) => /knights? of the realm/i.test(u.name)),
+  );
+  const ch = defined(army.units.find((u) => /paladin/i.test(u.name)));
   saveCharacterAssignments({ [ch.id]: host.id });
   startGame(army);
   expect(joinedCharacters(army).isJoined(ch.id)).toBe(true);
@@ -235,8 +246,8 @@ it("a destroyed unit's characters go on alone, and rejoin if the losses are undo
   // its own combat card
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
-  const cards = [...getApp().querySelectorAll("main .bg-wh-card")].filter(
-    (el) => el.querySelector(".font-semibold")?.textContent.startsWith(ch.name),
+  const cards = findAll(getApp(), "main .bg-wh-card").filter((el) =>
+    el.querySelector(".font-semibold")?.textContent.startsWith(ch.name),
   );
   expect(cards.length).toBeGreaterThan(0);
   // a mistake: undone, it's back with its unit
@@ -247,26 +258,31 @@ it("a destroyed unit's characters go on alone, and rejoin if the losses are undo
 it("a unit with both the General and the BSB: their edges, tags and lines", () => {
   localStorage.clear();
   const army = loadArmy("bretonnian-exiles");
-  const host = army.units.find((u) => /knights? of the realm/i.test(u.name));
-  const general = army.units.find((u) => u.isGeneral);
-  const bsb = army.units.find((u) => u.isBSB);
+  const host = defined(
+    army.units.find((u) => /knights? of the realm/i.test(u.name)),
+  );
+  const general = defined(army.units.find((u) => u.isGeneral));
+  const bsb = defined(army.units.find((u) => u.isBSB));
   saveCharacterAssignments({ [general.id]: host.id, [bsb.id]: host.id });
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
-  const card = [...getApp().querySelectorAll("main .bg-wh-card")].find(
-    (el) =>
-      el.textContent.includes("GENERAL") && el.textContent.includes("BSB"),
+  const card = defined(
+    findAll(getApp(), "main .bg-wh-card").find(
+      (el) =>
+        el.textContent.includes("GENERAL") && el.textContent.includes("BSB"),
+    ),
   );
   expect(card).toBeTruthy();
   // the edges are on each character's section, not the unit's card
   expect(card.className).not.toContain("border-l-wh");
-  const sections = [...card.querySelectorAll(".joined-section")];
+  const sections = findAll(card, ".joined-section");
   expect(
-    sections.find((el) => el.textContent.includes("GENERAL")).className,
+    defined(sections.find((el) => el.textContent.includes("GENERAL")))
+      .className,
   ).toContain("border-l-wh-accent");
   expect(
-    sections.find((el) => el.textContent.includes("BSB")).className,
+    defined(sections.find((el) => el.textContent.includes("BSB"))).className,
   ).toContain("border-l-wh-red");
   const text = card.textContent.replace(/\s+/g, " ");
   expect(text).toContain("Inspiring Presence:");
@@ -279,18 +295,20 @@ it("a war machine's combat card has We're Not Paid to Fight", async () => {
   saveCharacterAssignments({});
   const army = loadArmy("bretonnian-exiles");
   startGame(army);
-  const card = buildCombatEntries(army).find((c) => c.unitName === "Bombard");
+  const card = defined(
+    buildCombatEntries(army).find((c) => c.unitName === "Bombard"),
+  );
   expect(card.combatRules).toContain("We're Not Paid to Fight");
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
-  const chip = [...getApp().querySelectorAll("[data-info]")].find(
-    (b) => b.textContent.trim() === "We're Not Paid to Fight",
+  const chip = defined(
+    findAll(getApp(), "[data-info]").find(
+      (b) => b.textContent.trim() === "We're Not Paid to Fight",
+    ),
   );
   expect(chip).toBeTruthy();
   chip.click();
-  expect(document.getElementById("info-sheet").textContent).toContain(
-    "crew abandon it",
-  );
+  expect(byId("info-sheet").textContent).toContain("crew abandon it");
 });
 
 it("the rule sheet lists every unit with the rule, by unit name", () => {
@@ -300,16 +318,18 @@ it("the rule sheet lists every unit with the rule, by unit name", () => {
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "declare-charges"));
   renderGameScreen(army);
-  const chip = [...getApp().querySelectorAll("[data-info]")].find(
-    (b) => b.textContent.trim() === "Swiftstride",
+  const chip = defined(
+    findAll(getApp(), "[data-info]").find(
+      (b) => b.textContent.trim() === "Swiftstride",
+    ),
   );
   chip.click();
-  const sheet = document.getElementById("info-sheet").textContent;
+  const sheet = defined(byId("info-sheet").textContent);
   expect(sheet).toContain("Mounted Yeomen x6");
   expect(sheet).toContain("Paladin");
   expect(sheet).toContain("Pegasus Knights x6");
   expect(sheet).not.toContain("Mounted Yeoman ");
-  document.getElementById("info-sheet").remove();
+  byId("info-sheet").remove();
 });
 
 it("Kingdom of Bretonnia: small words stay lower-case", async () => {
@@ -343,31 +363,33 @@ it("the musician's 🎺 opens Quick Time on Remaining Moves", () => {
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "remaining-moves"));
   renderGameScreen(army);
   expect(getApp().textContent).toContain("Quick Time");
-  const horn = getApp().querySelector('[data-info="rule:quick time:plain"]');
+  const horn = find(getApp(), '[data-info="rule:quick time:plain"]');
   expect(horn).toBeTruthy();
   horn.click();
-  const sheet = document.getElementById("info-sheet").textContent;
+  const sheet = defined(byId("info-sheet").textContent);
   expect(sheet).toContain("within 8");
   expect(sheet).toContain("Yeomen Guard x33");
-  document.getElementById("info-sheet").remove();
+  byId("info-sheet").remove();
 });
 
 it("Levies get no 👑 or 🚩", () => {
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("bretonnian-exiles");
-  const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+  const yeomen = defined(army.units.find((u) => u.name === "Yeoman Guard"));
   // as if they were Levies
   yeomen.specialRules = [
     ...(yeomen.specialRules ?? []),
-    { id: "levies", displayName: "Levies" },
+    partial({ id: "levies", displayName: "Levies" }),
   ];
   addCombatProfile(yeomen); // re-worked out, as when the army is read
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
-  const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
-    el.textContent.includes("Yeomen Guard"),
+  const card = defined(
+    findAll(getApp(), "main .bg-wh-card").find((el) =>
+      el.textContent.includes("Yeomen Guard"),
+    ),
   );
   expect(card.querySelector('[data-info^="aid:"]')).toBeNull();
 });
@@ -379,8 +401,10 @@ it("Peasantry: peasants show a vow-bearer's Ld; Levies show their rule on Rally"
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "rally"));
   renderGameScreen(army);
-  const row = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
-    el.textContent.includes("Peasant Bowmen"),
+  const row = defined(
+    findAll(getApp(), "main .bg-wh-card").find((el) =>
+      el.textContent.includes("Peasant Bowmen"),
+    ),
   );
   const helm = row.querySelector('[data-info="rule:peasantry:plain"]');
   expect(helm?.textContent).toMatch(/\d/);
@@ -401,12 +425,10 @@ describe("combat cards show the rules that change a combat", () => {
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
     renderGameScreen(army);
     return (name) =>
-      [...getApp().querySelectorAll("main .bg-wh-card")]
+      findAll(getApp(), "main .bg-wh-card")
         .filter((el) => el.textContent.includes(name))
         .flatMap((el) =>
-          [...el.querySelectorAll("[data-info]")].map((b) =>
-            b.textContent.trim(),
-          ),
+          findAll(el, "[data-info]").map((b) => b.textContent.trim()),
         );
   };
   it.each([
@@ -431,8 +453,10 @@ describe("combat cards show the rules that change a combat", () => {
     startGame(army);
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
     renderGameScreen(army);
-    const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
-      el.textContent.includes("Pebble"),
+    const card = defined(
+      findAll(getApp(), "main .bg-wh-card").find((el) =>
+        el.textContent.includes("Pebble"),
+      ),
     );
     expect(card.querySelector('[data-info^="aid:"]')).toBeNull();
   });
@@ -453,8 +477,10 @@ it("combat cards: a vow-bearer's helm opens their vow", () => {
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
-  const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
-    el.textContent.includes("Knights of the Realm"),
+  const card = defined(
+    findAll(getApp(), "main .bg-wh-card").find((el) =>
+      el.textContent.includes("Knights of the Realm"),
+    ),
   );
   expect(
     card.querySelector('[data-info^="rule:the knights vow"]'),
@@ -469,9 +495,11 @@ it("the opponent's Strategy: Your Units have T, W, saves, Ld aids and losses", (
   saveIsOpponentTurn(true);
   savePhaseIndex(0);
   renderOpponentTurnScreen(army);
-  const units = [...getApp().querySelectorAll("main h3")]
-    .find((h) => h.textContent === "Your Units")
-    .closest("div");
+  const units = defined(
+    defined(
+      findAll(getApp(), "main h3").find((h) => h.textContent === "Your Units"),
+    ).closest("div"),
+  );
   expect(units.textContent).toContain("T:");
   expect(units.querySelector("[data-casualty-row]")).toBeTruthy();
   // Inspiring Presence, Hold Your Ground and the peasants' vow Ld
@@ -490,27 +518,29 @@ it("Mercenary Commander as General: Mercenaries get the 👑", () => {
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("trolls");
-  const general = army.units.find((u) => u.isGeneral);
+  const general = defined(army.units.find((u) => u.isGeneral));
   general.specialRules = [
     ...(general.specialRules ?? []),
-    { id: "mercenary commander", displayName: "Mercenary Commander" },
+    partial({ id: "mercenary commander", displayName: "Mercenary Commander" }),
   ];
   addCombatProfile(general); // re-worked out, as when the army is read
   // a Mercenary unit whose own Ld is lower than the General's
-  const pebble = army.units.find((u) => /Pebble/.test(u.name));
+  const pebble = defined(army.units.find((u) => /Pebble/.test(u.name)));
   for (const p of pebble.stats) if (p.Ld && p.Ld !== "-") p.Ld = "5";
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
-  const card = [...getApp().querySelectorAll("main .bg-wh-card")].find((el) =>
-    el.textContent.includes("Pebble"),
+  const card = defined(
+    findAll(getApp(), "main .bg-wh-card").find((el) =>
+      el.textContent.includes("Pebble"),
+    ),
   );
   expect(card.querySelector('[data-info^="aid:"]')).toBeTruthy();
 });
 
 it("a lord with only a lance also fights with his hand weapon", () => {
   const army = loadArmy("dark-elves");
-  const dreadlord = army.units.find((u) => /Dreadlord/.test(u.name));
+  const dreadlord = defined(army.units.find((u) => /Dreadlord/.test(u.name)));
   expect(dreadlord.weapons.map((w) => w.name)).toEqual([
     "Hand Weapon",
     "Lance",
@@ -524,7 +554,7 @@ it("a rule's chip keeps its parameter: Hatred (High Elves)", () => {
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
-  const chips = [...getApp().querySelectorAll("main [data-info]")].map((b) =>
+  const chips = findAll(getApp(), "main [data-info]").map((b) =>
     b.textContent.trim(),
   );
   expect(chips).toContain("Hatred (High Elves)");
@@ -550,7 +580,7 @@ it("Terror's reminder has its text on your opponent's charge table too", () => {
   saveIsOpponentTurn(true);
   savePhaseIndex(PHASES.findIndex((p) => p.id === "movement"));
   renderOpponentTurnScreen(army);
-  const lines = [...getApp().querySelectorAll("main p")]
+  const lines = findAll(getApp(), "main p")
     .map((p) => p.textContent.trim())
     .filter((t) => t.startsWith("Terror:"));
   expect(lines.length).toBeGreaterThan(0);
@@ -576,15 +606,15 @@ it("breath weapons: the Breath Weapon chip, and their notes in full", async () =
   startGame(army);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "shoot"));
   renderGameScreen(army);
-  const chips = [...getApp().querySelectorAll("main [data-info]")].map((b) =>
+  const chips = findAll(getApp(), "main [data-info]").map((b) =>
     b.textContent.trim(),
   );
   expect(chips).toContain("Breath Weapon");
   // a breath weapon hits automatically: no BS on its line
-  const line = [...getApp().querySelectorAll("main span")].find(
+  const line = findAll(getApp(), "main span").find(
     (el) => el.textContent.trim() === "Noxious Breath",
   )?.parentElement;
   expect(line, "Noxious Breath line").toBeTruthy();
-  expect(line.textContent).not.toMatch(/BS\d/);
+  expect(defined(line).textContent).not.toMatch(/BS\d/);
   expect(getApp().textContent).toContain("-1 Weapon Skill");
 });

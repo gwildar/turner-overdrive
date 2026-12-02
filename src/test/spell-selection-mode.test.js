@@ -1,3 +1,4 @@
+import { partial } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { deriveSpellSelectionMode } from "../parsers/resolve.js";
 
@@ -12,7 +13,7 @@ describe("deriveSpellSelectionMode", () => {
 
   it("sets canChoose for Lore Familiar", () => {
     const result = deriveSpellSelectionMode(
-      [{ name: "Lore Familiar", type: "arcane-item" }],
+      [partial({ name: "Lore Familiar", type: "arcane-item" })],
       [],
     );
     expect(result).toEqual({
@@ -24,7 +25,7 @@ describe("deriveSpellSelectionMode", () => {
 
   it("sets multiLore for Arcane Familiar", () => {
     const result = deriveSpellSelectionMode(
-      [{ name: "Arcane Familiar", type: "arcane-item" }],
+      [partial({ name: "Arcane Familiar", type: "arcane-item" })],
       [],
     );
     expect(result).toEqual({
@@ -37,7 +38,7 @@ describe("deriveSpellSelectionMode", () => {
   it("sets maxSpells to 1 for Cursed Coven", () => {
     const result = deriveSpellSelectionMode(
       [],
-      [{ id: "cursed coven", displayName: "Cursed Coven" }],
+      [partial({ id: "cursed coven", displayName: "Cursed Coven" })],
     );
     expect(result).toEqual({
       canChoose: false,
@@ -49,8 +50,8 @@ describe("deriveSpellSelectionMode", () => {
   it("combines flags when multiple items are present", () => {
     const result = deriveSpellSelectionMode(
       [
-        { name: "Lore Familiar", type: "arcane-item" },
-        { name: "Arcane Familiar", type: "arcane-item" },
+        partial({ name: "Lore Familiar", type: "arcane-item" }),
+        partial({ name: "Arcane Familiar", type: "arcane-item" }),
       ],
       [],
     );
@@ -61,7 +62,7 @@ describe("deriveSpellSelectionMode", () => {
 
   it("is case-insensitive for item names", () => {
     const result = deriveSpellSelectionMode(
-      [{ name: "arcane familiar", type: "arcane-item" }],
+      [partial({ name: "arcane familiar", type: "arcane-item" })],
       [],
     );
     expect(result.multiLore).toBe(true);

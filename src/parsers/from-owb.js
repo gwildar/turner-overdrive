@@ -35,7 +35,7 @@ function levelOfWizardry(options, rulesText) {
 /**
  * The names of the active options in a list (none if it isn't a list; a
  * nameless option is left out)
- * @param {import("../types").OwbOption[] | undefined} arr
+ * @param {import("../types").OwbOption[] | null | undefined} arr
  * @returns {string[]}
  */
 function collectActive(arr) {
@@ -53,7 +53,7 @@ function calculateUnitPoints(raw) {
   let pts = (raw.points || 0) * (raw.strength || 1);
 
   /**
-   * @param {import("../types").OwbOption[] | undefined} items
+   * @param {import("../types").OwbOption[] | null | undefined} items
    * @param {boolean} [recurse] - count active options' own options too
    */
   const addActivePoints = (items, recurse = false) => {

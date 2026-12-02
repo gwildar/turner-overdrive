@@ -1,3 +1,4 @@
+import { defined, testArmy } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { SUPPLEMENT_ITEMS } from "../data/supplements/index.js";
@@ -59,14 +60,15 @@ describe("magic item data", () => {
 });
 
 describe("magic items appear on the steps where they matter", () => {
-  const armyWith = (name) => ({
-    units: [
-      {
-        name: "Bearer",
-        magicItems: [MAGIC_ITEMS.find((i) => i.name === name)],
-      },
-    ],
-  });
+  const armyWith = (name) =>
+    testArmy({
+      units: [
+        {
+          name: "Bearer",
+          magicItems: [defined(MAGIC_ITEMS.find((i) => i.name === name))],
+        },
+      ],
+    });
 
   // On the opponent's turn items show for the whole phase (step = null);
   // subPhases / opponentOnly only filter your own steps.
@@ -80,7 +82,9 @@ describe("magic items appear on the steps where they matter", () => {
     ).toContain("Spelleater Axe");
   });
 
-  it.each(["strategy", "shooting"])(
+  it.each(
+    /** @type {import("../types").PhaseId[]} */ (["strategy", "shooting"]),
+  )(
     "Spelleater Axe's Magic Resistance shows in the opponent's %s phase",
     (phase) => {
       expect(
@@ -89,7 +93,7 @@ describe("magic items appear on the steps where they matter", () => {
     },
   );
 
-  it.each(["shooting", "combat"])(
+  it.each(/** @type {import("../types").PhaseId[]} */ (["shooting", "combat"]))(
     "Spellshield (ward vs spells) shows in the opponent's %s phase",
     (phase) => {
       expect(
@@ -98,10 +102,12 @@ describe("magic items appear on the steps where they matter", () => {
     },
   );
 
-  it.each([
-    ["shooting", "shoot"],
-    ["combat", "choose-fight"],
-  ])("Spellshield does not show on your own %s / %s step", (phase, step) => {
+  it.each(
+    /** @type {[import("../types").PhaseId, string][]} */ ([
+      ["shooting", "shoot"],
+      ["combat", "choose-fight"],
+    ]),
+  )("Spellshield does not show on your own %s / %s step", (phase, step) => {
     expect(
       renderMagicItemsContext(armyWith("Spellshield"), phase, step),
     ).not.toContain("Spellshield");
@@ -122,10 +128,10 @@ describe("special rule data", () => {
   });
 
   it("From the Ashes shows at Choose & Fight", () => {
-    const rule = CORE_RULES.find((r) => r.id === "from the ashes");
-    const army = {
+    const rule = defined(CORE_RULES.find((r) => r.id === "from the ashes"));
+    const army = testArmy({
       units: [{ name: "Flamespyre Phoenix", specialRules: [rule] }],
-    };
+    });
     expect(renderSpecialRulesContext(army, { id: "choose-fight" })).toContain(
       "From The Ashes",
     );

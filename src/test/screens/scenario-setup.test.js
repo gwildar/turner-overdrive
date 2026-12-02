@@ -1,3 +1,4 @@
+import { find } from "../../dom.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderScenarioSetupScreen } from "../../screens/scenario-setup.js";
 import { getApp, loadArmy } from "../helpers.js";
@@ -18,9 +19,7 @@ describe("Scenario Setup Screen", () => {
 
   it("renders Scenario Setup heading", () => {
     renderScenarioSetupScreen(army);
-    expect(getApp().querySelector("h2").textContent).toContain(
-      "Scenario Setup",
-    );
+    expect(find(getApp(), "h2").textContent).toContain("Scenario Setup");
   });
 
   it("shows next-btn and prev-btn", () => {
@@ -45,14 +44,14 @@ describe("Scenario Setup Screen — navigation", () => {
   it("prev-btn navigates back to unit assignment", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderScenarioSetupScreen(army);
-    getApp().querySelector("#prev-btn").click();
+    find(getApp(), "#prev-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/unit-assignment");
   });
 
   it("next-btn navigates to deployment", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderScenarioSetupScreen(army);
-    getApp().querySelector("#next-btn").click();
+    find(getApp(), "#next-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/deployment");
   });
 });
@@ -86,7 +85,7 @@ describe("Scenario Setup Screen — Disastrous Miscasts", () => {
     /** @type {HTMLInputElement} */ (
       getApp().querySelector("#toggle-disastrousMiscasts")
     ).checked = true;
-    getApp().querySelector("#next-btn").click();
+    find(getApp(), "#next-btn").click();
     expect(getScenarioOptions().disastrousMiscasts).toBe(true);
   });
 

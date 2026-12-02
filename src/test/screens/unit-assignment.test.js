@@ -1,3 +1,5 @@
+import { defined, testArmy, findAll } from "../typed.js";
+import { find } from "../../dom.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderUnitAssignmentScreen } from "../../screens/unit-assignment.js";
 import { saveCharacterAssignments } from "../../state.js";
@@ -28,7 +30,7 @@ describe("Unit assignment screen", () => {
     );
     select.value = char.id;
     select.dispatchEvent(new Event("change"));
-    const card = getApp().querySelector(`[data-unit-id="${unit.id}"]`);
+    const card = find(getApp(), `[data-unit-id="${unit.id}"]`);
     expect(
       card.querySelector(`[data-assigned-char="${char.id}"]`),
     ).toBeTruthy();
@@ -47,18 +49,18 @@ describe("Unit assignment screen", () => {
     const select = /** @type {HTMLSelectElement} */ (
       getApp().querySelector(`[data-add-char-to="${second.id}"]`)
     );
-    expect(select.querySelector("optgroup").textContent).toContain(char.name);
+    expect(find(select, "optgroup").textContent).toContain(char.name);
     select.value = char.id;
     select.dispatchEvent(new Event("change"));
     expect(
-      getApp()
-        .querySelector(`[data-unit-id="${first.id}"]`)
-        .querySelector(`[data-assigned-char="${char.id}"]`),
+      find(getApp(), `[data-unit-id="${first.id}"]`).querySelector(
+        `[data-assigned-char="${char.id}"]`,
+      ),
     ).toBeNull();
     expect(
-      getApp()
-        .querySelector(`[data-unit-id="${second.id}"]`)
-        .querySelector(`[data-assigned-char="${char.id}"]`),
+      find(getApp(), `[data-unit-id="${second.id}"]`).querySelector(
+        `[data-assigned-char="${char.id}"]`,
+      ),
     ).toBeTruthy();
   });
 
@@ -101,7 +103,7 @@ describe("Unit assignment screen", () => {
     );
     if (!charWithItems) return;
     renderUnitAssignmentScreen(army);
-    const card = getApp().querySelector(`[data-char-id="${charWithItems.id}"]`);
+    const card = find(getApp(), `[data-char-id="${charWithItems.id}"]`);
     expect(card.textContent).toContain(charWithItems.magicItems[0].name);
   });
 
@@ -119,9 +121,9 @@ describe("Unit assignment screen", () => {
     );
     saveCharacterAssignments({ [char.id]: unit.id });
     renderUnitAssignmentScreen(army);
-    const solo = getApp().querySelector("#solo-chars");
+    const solo = find(getApp(), "#solo-chars");
     expect(solo.querySelector(`[data-char-id="${char.id}"]`)).toBeNull();
-    const unitZone = getApp().querySelector(`[data-unit-id="${unit.id}"]`);
+    const unitZone = find(getApp(), `[data-unit-id="${unit.id}"]`);
     expect(
       unitZone.querySelector(`[data-assigned-char="${char.id}"]`),
     ).toBeTruthy();
@@ -129,15 +131,15 @@ describe("Unit assignment screen", () => {
 
   it("is titled Formations, and says what it's for", () => {
     renderUnitAssignmentScreen(army);
-    const main = getApp().querySelector("main");
-    expect(main.querySelector("h2").textContent).toContain("Formations");
-    const titleBlock = getApp().querySelector("main > div.mb-4");
+    const main = defined(getApp().querySelector("main"));
+    expect(find(main, "h2").textContent).toContain("Formations");
+    const titleBlock = find(getApp(), "main > div.mb-4");
     expect(titleBlock.textContent).toContain("Rank Bonus");
   });
 
   it("header shows army name, setup phases, and army button", () => {
     renderUnitAssignmentScreen(army);
-    const header = getApp().querySelector("header");
+    const header = find(getApp(), "header");
     expect(header.textContent).toContain(army.name);
     expect(header.textContent).toContain("Formations");
     expect(header.textContent).toContain("Deploy");
@@ -149,14 +151,14 @@ describe("Unit assignment screen", () => {
 
   it("shows GENERAL tag on the general's character card", () => {
     renderUnitAssignmentScreen(army);
-    const cards = [...getApp().querySelectorAll("#solo-chars [data-char-id]")];
+    const cards = findAll(getApp(), "#solo-chars [data-char-id]");
     const generalCard = cards.find((c) => c.textContent.includes("GENERAL"));
     expect(generalCard).toBeTruthy();
   });
 
   it("shows BSB tag on the BSB character card", () => {
     renderUnitAssignmentScreen(army);
-    const cards = [...getApp().querySelectorAll("#solo-chars [data-char-id]")];
+    const cards = findAll(getApp(), "#solo-chars [data-char-id]");
     const bsbCard = cards.find((c) => c.textContent.includes("BSB"));
     expect(bsbCard).toBeTruthy();
   });
@@ -168,9 +170,7 @@ describe("Unit assignment screen", () => {
     );
     saveCharacterAssignments({ [general.id]: unit.id });
     renderUnitAssignmentScreen(army);
-    const assignedRow = getApp().querySelector(
-      `[data-assigned-char="${general.id}"]`,
-    );
+    const assignedRow = find(getApp(), `[data-assigned-char="${general.id}"]`);
     expect(assignedRow.textContent).toContain("GENERAL");
   });
 });
@@ -188,12 +188,12 @@ describe("Unit Assignment Screen — navigation", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     const army = loadArmy("dark-elves"); // dark-elves has casters
     renderUnitAssignmentScreen(army);
-    getApp().querySelector("#prev-btn").click();
+    find(getApp(), "#prev-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
   });
 
   it("prev-btn navigates to setup screen when army has no casters", () => {
-    const noCasterArmy = {
+    const noCasterArmy = testArmy({
       name: "No Caster Army",
       armySlug: "test",
       faction: "Test",
@@ -228,14 +228,12 @@ describe("Unit Assignment Screen — navigation", () => {
           lores: [],
           activeLore: null,
           factionLores: [],
-          champions: [],
-          crew: [],
         },
       ],
-    };
+    });
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderUnitAssignmentScreen(noCasterArmy);
-    getApp().querySelector("#prev-btn").click();
+    find(getApp(), "#prev-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/");
   });
 
@@ -243,7 +241,7 @@ describe("Unit Assignment Screen — navigation", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     const army = loadArmy("dark-elves");
     renderUnitAssignmentScreen(army);
-    getApp().querySelector("#next-btn").click();
+    find(getApp(), "#next-btn").click();
     expect(Nav.navigate).toHaveBeenCalledWith("/scenario-setup");
   });
 });

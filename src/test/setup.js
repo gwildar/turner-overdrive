@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { beforeEach } from "vitest";
 
 // jsdom does not implement HTMLDialogElement.show/showModal/close — polyfill them
@@ -22,7 +23,7 @@ if (!document.getElementById("app")) {
 
 beforeEach(() => {
   // Clear the app div
-  document.getElementById("app").innerHTML = "";
+  defined(document.getElementById("app")).innerHTML = "";
   // Clear localStorage
   localStorage.clear();
 });

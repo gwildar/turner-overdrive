@@ -1,3 +1,4 @@
+import { find } from "../../dom.js";
 import { describe, it, expect } from "vitest";
 import { renderAboutScreen } from "../../screens/about.js";
 import { getApp } from "../helpers.js";
@@ -25,7 +26,7 @@ describe("About Screen", () => {
 
   it("shows the app version", () => {
     renderAboutScreen();
-    expect(getApp().querySelector("#app-version").textContent).toBe(
+    expect(find(getApp(), "#app-version").textContent).toBe(
       `Version ${version}`,
     );
   });

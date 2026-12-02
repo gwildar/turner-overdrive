@@ -1,3 +1,5 @@
+import { partial } from "./typed.js";
+import { byId } from "../dom.js";
 import { importArmy } from "../army.js";
 import {
   saveSpellSelections,
@@ -50,7 +52,8 @@ export function loadArmy(fixture) {
 
   // Initialise empty spell selections
   const casters = getCasters(army);
-  const selections = {};
+  /** @type {import("../types").SpellSelections} */
+  const selections = partial({});
   for (const c of casters) {
     selections[c.id] = {};
   }
@@ -66,11 +69,16 @@ export function loadArmy(fixture) {
  * @param {T} army
  * @returns {T}
  */
+/** @param {import("../types").Army} army */
 export function withCombatProfiles(army) {
   army.units.forEach(addCombatProfile);
   return army;
 }
 
+/**
+ * @param {import("../types").Army} army
+ * @param {import("../types").FirstTurn} [firstTurn]
+ */
 export function startGame(army, firstTurn = "you") {
   saveFirstTurn(firstTurn);
   saveIsOpponentTurn(false);
@@ -80,5 +88,5 @@ export function startGame(army, firstTurn = "you") {
 }
 
 export function getApp() {
-  return document.getElementById("app");
+  return byId("app");
 }

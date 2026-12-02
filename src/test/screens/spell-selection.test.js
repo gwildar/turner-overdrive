@@ -1,3 +1,5 @@
+import { defined, testUnit } from "../typed.js";
+import { byId, find } from "../../dom.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   renderSpellSelection,
@@ -12,14 +14,14 @@ beforeEach(() => {
 });
 
 describe("renderSpellSelection — Arcane Familiar (multiLore)", () => {
-  const caster = {
+  const caster = testUnit({
     id: "wizard.t",
     name: "Battle Wizard",
     lores: ["elementalism", "dark-magic"],
     factionLores: [],
     activeLore: null,
     spellSelectionMode: { canChoose: false, multiLore: true, maxSpells: null },
-  };
+  });
 
   it("shows Arcane Familiar badge", () => {
     const html = renderSpellSelection([caster]);
@@ -49,14 +51,14 @@ describe("renderSpellSelection — Arcane Familiar (multiLore)", () => {
 });
 
 describe("renderSpellSelection — Lore Familiar with multiple lores (Ogdruz)", () => {
-  const caster = {
+  const caster = testUnit({
     id: "ogdruz.t",
     name: "Ogdruz Swampdigga",
     lores: ["elementalism", "troll-magic"],
     factionLores: [],
     activeLore: null,
     spellSelectionMode: { canChoose: true, multiLore: false, maxSpells: null },
-  };
+  });
 
   it("shows Lore Familiar badge", () => {
     const html = renderSpellSelection([caster]);
@@ -82,14 +84,14 @@ describe("renderSpellSelection — Lore Familiar with multiple lores (Ogdruz)", 
 });
 
 describe("renderSpellSelection — Lore Familiar with single lore", () => {
-  const caster = {
+  const caster = testUnit({
     id: "mage.t",
     name: "Battle Mage",
     lores: ["elementalism"],
     factionLores: [],
     activeLore: "elementalism",
     spellSelectionMode: { canChoose: true, multiLore: false, maxSpells: null },
-  };
+  });
 
   it("shows Lore Familiar badge", () => {
     const html = renderSpellSelection([caster]);
@@ -104,14 +106,14 @@ describe("renderSpellSelection — Lore Familiar with single lore", () => {
 });
 
 describe("renderSpellSelection — multi-lore with no renderable lores", () => {
-  const caster = {
+  const caster = testUnit({
     id: "weird.t",
     name: "Weird Wizard",
     lores: [],
     factionLores: [],
     activeLore: null,
     spellSelectionMode: { canChoose: false, multiLore: true, maxSpells: null },
-  };
+  });
 
   it("renders the section with a no-spells message", () => {
     const html = renderSpellSelection([caster]);
@@ -126,7 +128,9 @@ describe("renderSpellSelection — Lore Familiar with many lore options (Supreme
   beforeEach(() => {
     const army = loadArmy("dark-elves");
     const casters = getCasters(army);
-    const sorceress = casters.find((c) => c.name === "Supreme Sorceress");
+    const sorceress = defined(
+      casters.find((c) => c.name === "Supreme Sorceress"),
+    );
     html = renderSpellSelection([sorceress]);
   });
 
@@ -159,21 +163,21 @@ describe("core lore choice persists", () => {
 
   it("keeps the chosen core lore when the army is loaded again", () => {
     const army = loadArmy("lizardmen");
-    const caster = findLoreChoiceCaster(army);
+    const caster = defined(findLoreChoiceCaster(army));
     expect(caster).toBeTruthy();
-    const newLore = caster.lores.find((l) => l !== caster.activeLore);
+    const newLore = defined(caster.lores.find((l) => l !== caster.activeLore));
 
-    document.getElementById("app").innerHTML = renderSpellSelection(
-      getCasters(army),
-    );
+    byId("app").innerHTML = renderSpellSelection(getCasters(army));
     bindSpellSelectors(army);
-    const select = document.querySelector(
-      `.lore-select[data-unit-id="${caster.id}"]`,
+    const select = /** @type {HTMLSelectElement} */ (
+      find(document, `.lore-select[data-unit-id="${caster.id}"]`)
     );
     select.value = newLore;
     select.dispatchEvent(new Event("change"));
 
-    const reloaded = loadStoredArmy().units.find((u) => u.id === caster.id);
+    const reloaded = defined(
+      defined(loadStoredArmy()).units.find((u) => u.id === caster.id),
+    );
     expect(reloaded.activeLore).toBe(newLore);
   });
 });

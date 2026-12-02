@@ -1,3 +1,4 @@
+import { defined, testArmy } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderShootingContext } from "../context/shooting.js";
 import {
@@ -48,7 +49,7 @@ describe("Your opponent's Movement phase", () => {
 
   it("an item that charges and fights: not in their Movement, still in combat", () => {
     const [blade] = resolveMagicItems(["Berserker Blade"]);
-    const army = { units: [{ name: "Hero", magicItems: [blade] }] };
+    const army = testArmy({ units: [{ name: "Hero", magicItems: [blade] }] });
     expect(renderMagicItemsContext(army, "movement", null)).toBe("");
     expect(text(renderMagicItemsContext(army, "combat", null))).toContain(
       "Berserker Blade",
@@ -101,10 +102,12 @@ describe("combat card rules line", () => {
   it("Finest Warhorses, Lance Formation and Peasantry show with Counter Charge", async () => {
     const { buildCombatEntries } = await import("../context/combat-data.js");
     const cards = buildCombatEntries(loadArmy("bretonnia"));
-    const knights = cards.find(
-      (c) =>
-        c.unitName === "Knight of the Realm" &&
-        c.combatRules.includes("Lance Formation"),
+    const knights = defined(
+      cards.find(
+        (c) =>
+          c.unitName === "Knight of the Realm" &&
+          c.combatRules.includes("Lance Formation"),
+      ),
     );
     expect(knights.combatRules).toEqual(
       expect.arrayContaining([
@@ -114,7 +117,7 @@ describe("combat card rules line", () => {
         "Lance Formation",
       ]),
     );
-    const bowmen = cards.find((c) => c.unitName === "Peasant Bowman");
+    const bowmen = defined(cards.find((c) => c.unitName === "Peasant Bowman"));
     expect(bowmen.combatRules).toContain("Peasantry");
   });
 });

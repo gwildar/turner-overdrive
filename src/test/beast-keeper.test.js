@@ -1,3 +1,4 @@
+import { defined, partial, testArmy } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { loadArmy } from "./helpers.js";
 import { renderMovementStatsContext } from "../context/movement.js";
@@ -13,8 +14,8 @@ describe("wood-elves fixture loads", () => {
 describe("Beast Pack points include detachment costs", () => {
   it("Beast Pack with 1 Deepwood Hound costs 19 pts (11 keeper + 8 hound)", () => {
     const army = loadArmy("wood-elves");
-    const pack = army.units.find(
-      (u) => u.id === "wood-elf-beast-pack.jpyafkrs",
+    const pack = defined(
+      army.units.find((u) => u.id === "wood-elf-beast-pack.jpyafkrs"),
     );
     expect(pack).toBeDefined();
     expect(pack.points).toBe(19);
@@ -24,8 +25,8 @@ describe("Beast Pack points include detachment costs", () => {
 describe("Beast Pack canonical unit has parsed detachments", () => {
   it("unit.detachments contains one Deepwood Hound entry", () => {
     const army = loadArmy("wood-elves");
-    const pack = army.units.find(
-      (u) => u.id === "wood-elf-beast-pack.jpyafkrs",
+    const pack = defined(
+      army.units.find((u) => u.id === "wood-elf-beast-pack.jpyafkrs"),
     );
     expect(pack.detachments).toHaveLength(1);
     const hound = pack.detachments[0];
@@ -37,8 +38,8 @@ describe("Beast Pack canonical unit has parsed detachments", () => {
 
   it("detachment has resolved stats from units.js", () => {
     const army = loadArmy("wood-elves");
-    const pack = army.units.find(
-      (u) => u.id === "wood-elf-beast-pack.jpyafkrs",
+    const pack = defined(
+      army.units.find((u) => u.id === "wood-elf-beast-pack.jpyafkrs"),
     );
     const hound = pack.detachments[0];
     expect(hound.stats).toHaveLength(1);
@@ -49,8 +50,8 @@ describe("Beast Pack canonical unit has parsed detachments", () => {
 
   it("detachment has resolved weapons", () => {
     const army = loadArmy("wood-elves");
-    const pack = army.units.find(
-      (u) => u.id === "wood-elf-beast-pack.jpyafkrs",
+    const pack = defined(
+      army.units.find((u) => u.id === "wood-elf-beast-pack.jpyafkrs"),
     );
     const hound = pack.detachments[0];
     expect(hound.weapons.length).toBeGreaterThan(0);
@@ -59,8 +60,8 @@ describe("Beast Pack canonical unit has parsed detachments", () => {
 
   it("detachment has resolved specialRules", () => {
     const army = loadArmy("wood-elves");
-    const pack = army.units.find(
-      (u) => u.id === "wood-elf-beast-pack.jpyafkrs",
+    const pack = defined(
+      army.units.find((u) => u.id === "wood-elf-beast-pack.jpyafkrs"),
     );
     const hound = pack.detachments[0];
     const ruleIds = hound.specialRules.map((r) => r.id);
@@ -69,7 +70,9 @@ describe("Beast Pack canonical unit has parsed detachments", () => {
 
   it("units without detachments have an empty detachments array", () => {
     const army = loadArmy("wood-elves");
-    const gladeLord = army.units.find((u) => u.id.startsWith("glade-lord"));
+    const gladeLord = defined(
+      army.units.find((u) => u.id.startsWith("glade-lord")),
+    );
     expect(gladeLord.detachments).toEqual([]);
   });
 });
@@ -77,8 +80,8 @@ describe("Beast Pack canonical unit has parsed detachments", () => {
 describe("Beast Pack unit strength includes detachments", () => {
   it("Beast Pack (RI, US 1) + 1 Deepwood Hound (WB, US 1) = unitStrength 2", () => {
     const army = loadArmy("wood-elves");
-    const pack = army.units.find(
-      (u) => u.id === "wood-elf-beast-pack.jpyafkrs",
+    const pack = defined(
+      army.units.find((u) => u.id === "wood-elf-beast-pack.jpyafkrs"),
     );
     expect(pack).toBeDefined();
     expect(pack.unitStrength).toBe(2);
@@ -88,7 +91,8 @@ describe("Beast Pack unit strength includes detachments", () => {
 describe("Beast Pack movement uses majority M (Run with the Pack)", () => {
   it("shows beast M when beasts outnumber keepers", () => {
     saveCharacterAssignments({});
-    const packUnit = {
+    /** @type {import("../types").Unit} */
+    const packUnit = partial({
       id: "wood-elf-beast-pack.test",
       name: "Wood Elf Beast Pack",
       category: "rare",
@@ -105,15 +109,16 @@ describe("Beast Pack movement uses majority M (Run with the Pack)", () => {
         },
       ],
       specialRules: [],
-    };
-    const html = renderMovementStatsContext({ units: [packUnit] });
+    });
+    const html = renderMovementStatsContext(testArmy({ units: [packUnit] }));
     expect(html).toContain('9"');
     expect(html).toContain("March 18");
   });
 
   it("keeps keeper M when beasts do not outnumber keepers", () => {
     saveCharacterAssignments({});
-    const packUnit = {
+    /** @type {import("../types").Unit} */
+    const packUnit = partial({
       id: "wood-elf-beast-pack.test2",
       name: "Wood Elf Beast Pack",
       category: "rare",
@@ -130,8 +135,8 @@ describe("Beast Pack movement uses majority M (Run with the Pack)", () => {
         },
       ],
       specialRules: [],
-    };
-    const html = renderMovementStatsContext({ units: [packUnit] });
+    });
+    const html = renderMovementStatsContext(testArmy({ units: [packUnit] }));
     expect(html).toContain('5"');
     expect(html).toContain("March 10");
   });

@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import {
   resolveMagicItems,
@@ -76,15 +77,18 @@ describe("River of Bones: army special rules", () => {
   ])("%s is a known rule", (name) => {
     const [rule] = resolveSpecialRules(name);
     expect(rule?.id).toBeTruthy();
-    expect(rule.description.length).toBeGreaterThan(20);
+    expect(defined(rule.description).length).toBeGreaterThan(20);
   });
 
   it("Honour Thy King offers its three bonuses in the Command step", () => {
     const [rule] = resolveSpecialRules("Honour Thy King");
-    const command = rule.phases.find(
-      (p) => typeof p === "object" && p.subPhaseId === "command",
+    const command = defined(
+      rule.phases.find(
+        /** @returns {p is import("../types").RulePhase} */
+        (p) => typeof p === "object" && p.subPhaseId === "command",
+      ),
     );
-    expect(command.table.map((row) => row.Bonus)).toEqual([
+    expect(defined(command.table).map((row) => row.Bonus)).toEqual([
       "Hasty Advance",
       "Finest Warriors",
       "Swiftest Swords",
@@ -128,14 +132,18 @@ describe("River of Bones from a Battle Builder list", () => {
   );
 
   it("a Kinband upgrade gives its rule", () => {
-    const gladeGuard = army.units.find((u) => /Glade Guard/.test(u.name));
+    const gladeGuard = defined(
+      army.units.find((u) => /Glade Guard/.test(u.name)),
+    );
     expect(gladeGuard.specialRules.map((r) => r.id)).toContain(
       "kinbands of cavaroc",
     );
   });
 
   it("a Blessing and a Relic come through as magic items", () => {
-    const ancient = army.units.find((u) => /Treeman Ancient/.test(u.name));
+    const ancient = defined(
+      army.units.find((u) => /Treeman Ancient/.test(u.name)),
+    );
     expect(ancient.magicItems.map((i) => i.name)).toEqual(
       expect.arrayContaining(["Blessing of the Oak", "The Briar-bow"]),
     );

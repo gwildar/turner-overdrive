@@ -1,20 +1,24 @@
 import { describe, it, expect } from "vitest";
+import { partial } from "./typed.js";
 import { extractFlyMovement, baseMovement } from "../helpers.js";
 
 describe("extractFlyMovement", () => {
   it("returns fly value from Fly (N) special rule", () => {
-    const unit = { specialRules: [{ displayName: "Fly (9)" }] };
-    expect(extractFlyMovement(unit, null)).toBe(9);
+    const unit = partial({ specialRules: [{ displayName: "Fly (9)" }] });
+    expect(extractFlyMovement(unit)).toBe(9);
   });
 
   it("returns null when no fly at all", () => {
-    const unit = { specialRules: [] };
-    expect(extractFlyMovement(unit, null)).toBeNull();
+    const unit = partial({ specialRules: [] });
+    expect(extractFlyMovement(unit)).toBeNull();
   });
 
-  it("prefers Fly (N) special rule over mount.f", () => {
-    const unit = { specialRules: [{ displayName: "Fly (9)" }] };
-    expect(extractFlyMovement(unit, { f: 12 })).toBe(9);
+  it("a mounted model flies at its mount's Fly (N), not its own", () => {
+    const unit = partial({
+      specialRules: [{ displayName: "Fly (9)" }],
+      mount: { rules: ["Fly (10)"] },
+    });
+    expect(extractFlyMovement(unit)).toBe(10);
   });
 });
 

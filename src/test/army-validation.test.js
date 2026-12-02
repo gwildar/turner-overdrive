@@ -1,3 +1,4 @@
+import { owbList, partial, testArmy } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { validateArmy } from "../army-validation.js";
 import { loadArmy } from "./helpers.js";
@@ -39,7 +40,7 @@ describe("checkShieldInMultipleArrays", () => {
       mercenaries: [],
       allies: [],
     };
-    const warnings = validateArmy(rawJson, { units: [] });
+    const warnings = validateArmy(rawJson, testArmy({ units: [] }));
     expect(warnings).toHaveLength(1);
     expect(warnings[0].unitName).toBe("Baron");
     expect(warnings[0].message).toContain(
@@ -64,12 +65,13 @@ describe("checkShieldInMultipleArrays", () => {
       mercenaries: [],
       allies: [],
     };
-    expect(validateArmy(rawJson, { units: [] })).toEqual([]);
+    expect(validateArmy(rawJson, testArmy({ units: [] }))).toEqual([]);
   });
 
   it("does not count inactive equipment entries as a shield array", () => {
     // 'Great weapons (replace shields)' with active: null should not count
-    const rawJson = {
+    /** @type {import("../types").OwbList} */
+    const rawJson = partial({
       game: "the-old-world",
       core: [
         {
@@ -86,8 +88,8 @@ describe("checkShieldInMultipleArrays", () => {
       rare: [],
       mercenaries: [],
       allies: [],
-    };
-    expect(validateArmy(rawJson, { units: [] })).toEqual([]);
+    });
+    expect(validateArmy(rawJson, testArmy({ units: [] }))).toEqual([]);
   });
 });
 
@@ -113,7 +115,7 @@ describe("checkBardingWithoutMount", () => {
       mercenaries: [],
       allies: [],
     };
-    const warnings = validateArmy(rawJson, { units: [] });
+    const warnings = validateArmy(rawJson, testArmy({ units: [] }));
     expect(warnings).toHaveLength(1);
     expect(warnings[0].unitName).toBe("Baron");
     expect(warnings[0].message).toContain(
@@ -142,7 +144,7 @@ describe("checkBardingWithoutMount", () => {
       mercenaries: [],
       allies: [],
     };
-    expect(validateArmy(rawJson, { units: [] })).toEqual([]);
+    expect(validateArmy(rawJson, testArmy({ units: [] }))).toEqual([]);
   });
 
   it("does not warn for fixed cavalry with no mounts[] array", () => {
@@ -164,7 +166,7 @@ describe("checkBardingWithoutMount", () => {
       mercenaries: [],
       allies: [],
     };
-    expect(validateArmy(rawJson, { units: [] })).toEqual([]);
+    expect(validateArmy(rawJson, testArmy({ units: [] }))).toEqual([]);
   });
 });
 
@@ -190,7 +192,7 @@ describe("checkMagicWeaponWithMundane", () => {
       mercenaries: [],
       allies: [],
     };
-    const warnings = validateArmy(rawJson, { units: [] });
+    const warnings = validateArmy(rawJson, testArmy({ units: [] }));
     expect(warnings).toHaveLength(1);
     expect(warnings[0].unitName).toBe("Baron");
     expect(warnings[0].message).toContain("Lance");
@@ -217,7 +219,7 @@ describe("checkMagicWeaponWithMundane", () => {
       mercenaries: [],
       allies: [],
     };
-    expect(validateArmy(rawJson, { units: [] })).toEqual([]);
+    expect(validateArmy(rawJson, testArmy({ units: [] }))).toEqual([]);
   });
 
   it("does not warn when unit has no magic weapon", () => {
@@ -238,7 +240,7 @@ describe("checkMagicWeaponWithMundane", () => {
       mercenaries: [],
       allies: [],
     };
-    expect(validateArmy(rawJson, { units: [] })).toEqual([]);
+    expect(validateArmy(rawJson, testArmy({ units: [] }))).toEqual([]);
   });
 });
 
@@ -263,7 +265,7 @@ describe("checkMagicShieldWithMundane", () => {
       mercenaries: [],
       allies: [],
     };
-    const warnings = validateArmy(rawJson, { units: [] });
+    const warnings = validateArmy(rawJson, testArmy({ units: [] }));
     expect(warnings).toHaveLength(1);
     expect(warnings[0].unitName).toBe("Dark Elf Master");
     expect(warnings[0].message).toContain("Charmed Shield*");
@@ -290,7 +292,7 @@ describe("checkMagicShieldWithMundane", () => {
       mercenaries: [],
       allies: [],
     };
-    expect(validateArmy(rawJson, { units: [] })).toEqual([]);
+    expect(validateArmy(rawJson, testArmy({ units: [] }))).toEqual([]);
   });
 
   it("does not warn when unit has a mundane shield but no magic shield", () => {
@@ -311,7 +313,7 @@ describe("checkMagicShieldWithMundane", () => {
       mercenaries: [],
       allies: [],
     };
-    expect(validateArmy(rawJson, { units: [] })).toEqual([]);
+    expect(validateArmy(rawJson, testArmy({ units: [] }))).toEqual([]);
   });
 });
 
@@ -326,7 +328,7 @@ describe("checkNoStatProfile", () => {
       mercenaries: [],
       allies: [],
     };
-    const army = { units: [{ name: "Mysterious Unit", stats: [] }] };
+    const army = testArmy({ units: [{ name: "Mysterious Unit", stats: [] }] });
     const warnings = validateArmy(rawJson, army);
     expect(warnings).toHaveLength(1);
     expect(warnings[0].unitName).toBe("Mysterious Unit");
@@ -355,7 +357,7 @@ describe("checkNoStatProfile", () => {
 describe("checkExilesMissingVow", () => {
   it("warns for vow-eligible units in an Exiles army with no active vow", () => {
     const army = parseArmyList(bretonnianExilesJson);
-    const warnings = validateArmy(bretonnianExilesJson, army);
+    const warnings = validateArmy(owbList(bretonnianExilesJson), army);
     const vowWarnings = warnings.filter((w) =>
       w.message.includes("No vow is active"),
     );
@@ -367,7 +369,7 @@ describe("checkExilesMissingVow", () => {
 
   it("does not warn for vow-eligible units that have an active vow", () => {
     const army = parseArmyList(bretonnianExilesJson);
-    const warnings = validateArmy(bretonnianExilesJson, army);
+    const warnings = validateArmy(owbList(bretonnianExilesJson), army);
     const vowWarnings = warnings.filter((w) =>
       w.message.includes("No vow is active"),
     );
@@ -377,7 +379,7 @@ describe("checkExilesMissingVow", () => {
 
   it("does not warn for non-vow units in the Exiles army", () => {
     const army = parseArmyList(bretonnianExilesJson);
-    const warnings = validateArmy(bretonnianExilesJson, army);
+    const warnings = validateArmy(owbList(bretonnianExilesJson), army);
     const vowWarnings = warnings.filter((w) =>
       w.message.includes("No vow is active"),
     );
@@ -410,7 +412,7 @@ describe("checkExilesMissingVow", () => {
 describe("checkPeasantBowmenSkirmishers", () => {
   it("warns for Peasant Bowmen without Skirmishers active", () => {
     const army = parseArmyList(bretonniaJson);
-    const warnings = validateArmy(bretonniaJson, army);
+    const warnings = validateArmy(owbList(bretonniaJson), army);
     const skirmWarnings = warnings.filter((w) =>
       w.message.includes("Skirmishers"),
     );
@@ -420,7 +422,7 @@ describe("checkPeasantBowmenSkirmishers", () => {
   });
 
   it("does not warn for Peasant Bowmen with Skirmishers active", () => {
-    const json = {
+    const json = owbList({
       ...bretonniaJson,
       core: bretonniaJson.core.map((u) =>
         u.name_en === "Peasant Bowmen"
@@ -432,7 +434,7 @@ describe("checkPeasantBowmenSkirmishers", () => {
             }
           : u,
       ),
-    };
+    });
     const army = parseArmyList(json);
     const warnings = validateArmy(json, army);
     const skirmWarnings = warnings.filter((w) =>
@@ -464,8 +466,8 @@ describe("checkPeasantBowmenSkirmishers", () => {
 describe("checkPeasantBowmenSkirmishers", () => {
   it("warns once for two Peasant Bowmen units without Skirmishers", () => {
     const army = parseArmyList(bretonnianExilesJson);
-    const warnings = validateArmy(bretonnianExilesJson, army).filter((w) =>
-      w.message.includes("Skirmishers"),
+    const warnings = validateArmy(owbList(bretonnianExilesJson), army).filter(
+      (w) => w.message.includes("Skirmishers"),
     );
     expect(warnings).toHaveLength(1);
     expect(warnings[0].message).toContain("either unit");

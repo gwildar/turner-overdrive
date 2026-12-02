@@ -1,15 +1,20 @@
+import { defined, partial } from "./typed.js";
 // src/test/unit-stats-resolution.test.js
 import { describe, it, expect } from "vitest";
 import { resolveUnitEntry, findMount } from "../parsers/resolve.js";
 
 describe("resolveUnitEntry", () => {
   it("returns array unchanged for non-crewed units", () => {
-    const entry = [{ Name: "Swordsman", A: "1", rules: ["Close Order"] }];
+    /** @type {import("../types").UnitEntry} */
+    const entry = partial([
+      { Name: "Swordsman", A: "1", rules: ["Close Order"] },
+    ]);
     expect(resolveUnitEntry(entry)).toBe(entry);
   });
 
   it("merges shared fields into each profile for crewed units", () => {
-    const entry = {
+    /** @type {import("../types").UnitEntry} */
+    const entry = partial({
       shared: {
         crewed: true,
         rules: ["Close Order", "Impact Hits (D6+1)"],
@@ -21,7 +26,7 @@ describe("resolveUnitEntry", () => {
         { Name: "Chariot", A: "-", equipment: [] },
         { Name: "Crew", A: "1", equipment: ["Hand weapons"] },
       ],
-    };
+    });
     const resolved = resolveUnitEntry(entry);
     expect(resolved).toHaveLength(2);
     expect(resolved[0]).toMatchObject({
@@ -40,7 +45,8 @@ describe("resolveUnitEntry", () => {
   });
 
   it("per-profile equipment overrides shared (spread order)", () => {
-    const entry = {
+    /** @type {import("../types").UnitEntry} */
+    const entry = partial({
       shared: {
         crewed: true,
         rules: ["Skirmishers"],
@@ -52,7 +58,7 @@ describe("resolveUnitEntry", () => {
         { Name: "Cannon", A: "-", equipment: ["Cannon"] },
         { Name: "Crew", A: "3", equipment: ["hand weapons", "light armour"] },
       ],
-    };
+    });
     const resolved = resolveUnitEntry(entry);
     expect(resolved[0].equipment).toEqual(["Cannon"]);
     expect(resolved[1].equipment).toEqual(["hand weapons", "light armour"]);
@@ -67,12 +73,13 @@ describe("findMount", () => {
   });
 
   it("returns object passthrough when given an object", () => {
-    const obj = { name: "existing", m: 5 };
+    /** @type {import("../types").Mount} */
+    const obj = partial({ name: "existing", m: 5 });
     expect(findMount(obj)).toBe(obj);
   });
 
   it("resolves a clean slug — Black Dragon tBonus/wBonus/stomp/swiftstride", () => {
-    const mount = findMount("Black Dragon");
+    const mount = defined(findMount("Black Dragon"));
     expect(mount).not.toBeNull();
     expect(mount.name).toBe("Black Dragon");
     expect(mount.m).toBe(6);
@@ -86,12 +93,12 @@ describe("findMount", () => {
   });
 
   it("returns breath weapon from equipment — Black Dragon", () => {
-    const mount = findMount("Black Dragon");
+    const mount = defined(findMount("Black Dragon"));
     expect(mount.breath).toBe("noxious breath");
   });
 
   it("extracts armourBane from rules — Cold One", () => {
-    const mount = findMount("Cold One");
+    const mount = defined(findMount("Cold One"));
     expect(mount).not.toBeNull();
     expect(mount.m).toBe(7);
     expect(mount.tBonus).toBe(1);
@@ -100,7 +107,7 @@ describe("findMount", () => {
   });
 
   it("uses MOUNT_KEY_OVERRIDES for faction-variant mounts — Griffon", () => {
-    const mount = findMount("Griffon");
+    const mount = defined(findMount("Griffon"));
     expect(mount).not.toBeNull();
     expect(mount.name).toBe("Griffon");
     expect(mount.m).toBe(6);
@@ -110,13 +117,13 @@ describe("findMount", () => {
   });
 
   it("resolves OWB {faction} variant mounts — Warhorse {bretonnia}", () => {
-    const mount = findMount("Warhorse {bretonnia}");
+    const mount = defined(findMount("Warhorse {bretonnia}"));
     expect(mount).not.toBeNull();
     expect(mount.m).toBe(8);
   });
 
   it("resolves Rhinox standalone entry", () => {
-    const mount = findMount("Rhinox");
+    const mount = defined(findMount("Rhinox"));
     expect(mount).not.toBeNull();
     expect(mount.m).toBe(6);
     expect(mount.tBonus).toBe(0);

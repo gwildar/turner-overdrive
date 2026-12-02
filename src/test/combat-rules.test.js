@@ -1,3 +1,4 @@
+import { defined, partial, testArmy } from "./typed.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy, withCombatProfiles } from "./helpers.js";
@@ -18,14 +19,18 @@ beforeEach(() => {
 describe("Cursed Coven — Doomfire Warlocks as casters", () => {
   it("Doomfire Warlocks are detected as casters", () => {
     const army = loadArmy("dark-elves");
-    const warlocks = army.units.find((u) => u.name === "Doomfire Warlock");
+    const warlocks = defined(
+      army.units.find((u) => u.name === "Doomfire Warlock"),
+    );
     expect(warlocks).toBeDefined();
     expect(warlocks.isCaster).toBe(true);
   });
 
   it("Doomfire Warlocks have dark-magic and daemonology lores", () => {
     const army = loadArmy("dark-elves");
-    const warlocks = army.units.find((u) => u.name === "Doomfire Warlock");
+    const warlocks = defined(
+      army.units.find((u) => u.name === "Doomfire Warlock"),
+    );
     expect(warlocks.lores).toContain("dark-magic");
     expect(warlocks.lores).toContain("daemonology");
   });
@@ -33,13 +38,17 @@ describe("Cursed Coven — Doomfire Warlocks as casters", () => {
   it("Doomfire Warlocks appear in getCasters", () => {
     const army = loadArmy("dark-elves");
     const casters = getCasters(army);
-    const warlocks = casters.find((u) => u.name === "Doomfire Warlock");
+    const warlocks = defined(
+      casters.find((u) => u.name === "Doomfire Warlock"),
+    );
     expect(warlocks).toBeDefined();
   });
 
   it("Doomfire Warlocks have maxSpells 1 in spellSelectionMode", () => {
     const army = loadArmy("dark-elves");
-    const warlocks = army.units.find((u) => u.name === "Doomfire Warlock");
+    const warlocks = defined(
+      army.units.find((u) => u.name === "Doomfire Warlock"),
+    );
     expect(warlocks.spellSelectionMode.maxSpells).toBe(1);
   });
 });
@@ -47,35 +56,43 @@ describe("Cursed Coven — Doomfire Warlocks as casters", () => {
 describe("Elven Reflexes labelling", () => {
   it("Glade Riders (regular cavalry) show 'Elven Reflexes (rider)' — applies to rider not mount", () => {
     const army = loadArmy("wood-elves");
-    const gladeRiders = army.units.find((u) => u.id.startsWith("glade-riders"));
+    const gladeRiders = defined(
+      army.units.find((u) => u.id.startsWith("glade-riders")),
+    );
     expect(gladeRiders).toBeDefined();
-    const html = renderCombatWeaponsContext({ units: [gladeRiders] });
+    const html = renderCombatWeaponsContext(testArmy({ units: [gladeRiders] }));
     expect(html).toContain("Elven Reflexes (rider)");
   });
 
   it("Spellsinger on Warhawk (character on cavalry mount) shows 'Elven Reflexes (rider)'", () => {
-    const spellsingerArmy = withCombatProfiles({
-      units: [
-        {
-          id: "spellsinger.t",
-          name: "Spellsinger",
-          category: "heroes",
-          strength: 1,
-          unitStrength: 3,
-          points: 120,
-          stats: [{ troopType: ["RI", "Ch"], Name: "Spellsinger" }],
-          mount: { name: "Warhawk", troopType: "MCa", wBonus: 0 },
-          specialRules: [
-            { id: "elven-reflexes", displayName: "Elven Reflexes", phases: [] },
-          ],
-          weapons: [],
-          magicItems: [],
-          detachments: [],
-          hasStandard: false,
-          hasMusician: false,
-        },
-      ],
-    });
+    const spellsingerArmy = withCombatProfiles(
+      testArmy({
+        units: [
+          {
+            id: "spellsinger.t",
+            name: "Spellsinger",
+            category: "heroes",
+            strength: 1,
+            unitStrength: 3,
+            points: 120,
+            stats: [{ troopType: ["RI", "Ch"], Name: "Spellsinger" }],
+            mount: { name: "Warhawk", troopType: "MCa", wBonus: 0 },
+            specialRules: [
+              {
+                id: "elven-reflexes",
+                displayName: "Elven Reflexes",
+                phases: [],
+              },
+            ],
+            weapons: [],
+            magicItems: [],
+            detachments: [],
+            hasStandard: false,
+            hasMusician: false,
+          },
+        ],
+      }),
+    );
     const html = renderCombatWeaponsContext(spellsingerArmy);
     expect(html).toContain("Elven Reflexes (rider)");
   });
@@ -223,15 +240,17 @@ describe("Additional Hand Weapon — attack bonus display", () => {
 describe("perModel items in slots — points scale with unit size", () => {
   it("7-model Marauder Horsemen with Unnatural Fortitude (2pts/model) total 124pts", () => {
     const army = fromOwb(chaosJson);
-    const unit = army.units.find(
-      (u) => u.id === "marauder-horsemen.hfahidnnqet",
+    const unit = defined(
+      army.units.find((u) => u.id === "marauder-horsemen.hfahidnnqet"),
     );
     expect(unit.points).toBe(124);
   });
 
   it("6-model Marauder Horsemen with Unnatural Fortitude (2pts/model) total 108pts", () => {
     const army = fromOwb(chaosJson);
-    const unit = army.units.find((u) => u.id === "marauder-horsemen.ygvvm");
+    const unit = defined(
+      army.units.find((u) => u.id === "marauder-horsemen.ygvvm"),
+    );
     expect(unit.points).toBe(108);
   });
 });
@@ -239,8 +258,10 @@ describe("perModel items in slots — points scale with unit size", () => {
 describe("renderCombatLeadershipContext — character assignment grouping", () => {
   it("character assigned to unit shows no separate Ld row for the character", () => {
     const army = loadArmy("bretonnian-exiles");
-    const baron = army.units.find((u) => u.name === "Baron");
-    const knights = army.units.find((u) => u.name === "Knight of the Realm");
+    const baron = defined(army.units.find((u) => u.name === "Baron"));
+    const knights = defined(
+      army.units.find((u) => u.name === "Knight of the Realm"),
+    );
     expect(baron).toBeDefined();
     expect(knights).toBeDefined();
     saveCharacterAssignments({ [baron.id]: knights.id });
@@ -251,8 +272,10 @@ describe("renderCombatLeadershipContext — character assignment grouping", () =
 
   it("unit shows Baron's Ld 9 (higher than Knights Ld 8) when assigned", () => {
     const army = loadArmy("bretonnian-exiles");
-    const baron = army.units.find((u) => u.name === "Baron");
-    const knights = army.units.find((u) => u.name === "Knight of the Realm");
+    const baron = defined(army.units.find((u) => u.name === "Baron"));
+    const knights = defined(
+      army.units.find((u) => u.name === "Knight of the Realm"),
+    );
     saveCharacterAssignments({ [baron.id]: knights.id });
     const html = renderCombatLeadershipContext(army);
     expect(html).toContain("Knights of the Realm");
@@ -269,52 +292,54 @@ describe("renderCombatLeadershipContext — character assignment grouping", () =
 });
 
 describe("war machine toughness in combat", () => {
-  const warmachineArmy = withCombatProfiles({
-    units: [
-      {
-        id: "bolt-thrower.test",
-        name: "Bolt Thrower",
-        category: "war-machines",
-        strength: 1,
-        unitStrength: 1,
-        points: 45,
-        stats: [
-          {
-            crewed: true,
-            A: "-",
-            I: "-",
-            M: "-",
-            S: "-",
-            T: "6",
-            W: "3",
-            BS: "-",
-            Ld: "-",
-            WS: "-",
-            Name: "Bolt Thrower",
-          },
-          {
-            A: "3",
-            I: "2",
-            M: "3",
-            S: "3",
-            T: "4",
-            W: "3",
-            BS: "3",
-            Ld: "9",
-            WS: "3",
-            Name: "Dwarf Crew",
-          },
-        ],
-        mount: null,
-        specialRules: [],
-        weapons: [],
-        magicItems: [],
-        detachments: [],
-        hasStandard: false,
-        hasMusician: false,
-      },
-    ],
-  });
+  const warmachineArmy = withCombatProfiles(
+    testArmy({
+      units: [
+        {
+          id: "bolt-thrower.test",
+          name: "Bolt Thrower",
+          category: "special",
+          strength: 1,
+          unitStrength: 1,
+          points: 45,
+          stats: [
+            {
+              crewed: true,
+              A: "-",
+              I: "-",
+              M: "-",
+              S: "-",
+              T: "6",
+              W: "3",
+              BS: "-",
+              Ld: "-",
+              WS: "-",
+              Name: "Bolt Thrower",
+            },
+            {
+              A: "3",
+              I: "2",
+              M: "3",
+              S: "3",
+              T: "4",
+              W: "3",
+              BS: "3",
+              Ld: "9",
+              WS: "3",
+              Name: "Dwarf Crew",
+            },
+          ],
+          mount: null,
+          specialRules: [],
+          weapons: [],
+          magicItems: [],
+          detachments: [],
+          hasStandard: false,
+          hasMusician: false,
+        },
+      ],
+    }),
+  );
 
   it("uses crew toughness (T4) not machine toughness (T6) in combat", () => {
     const html = renderCombatWeaponsContext(warmachineArmy);
@@ -337,23 +362,27 @@ describe("combat screen deduplication — units with different magic items are n
 describe("a joined character's item that poisons the whole unit", () => {
   it("shows Poisoned Attacks on the unit's own weapons too", () => {
     const army = loadArmy("bretonnian-exiles");
-    const baron = army.units.find((u) => u.name === "Baron");
-    const knights = army.units.find((u) => u.name === "Knight of the Realm");
+    const baron = defined(army.units.find((u) => u.name === "Baron"));
+    const knights = defined(
+      army.units.find((u) => u.name === "Knight of the Realm"),
+    );
     baron.magicItems = [
       ...baron.magicItems,
-      {
+      partial({
         name: "Amulet of the Serpent",
         type: "talisman",
         effect:
           "The bearer and any unit they join gain the Poisoned Attacks special rule.",
         phases: ["combat"],
         grantsRules: ["poisoned attacks"],
-      },
+      }),
     ];
     addCombatProfile(baron); // re-worked out, as when the army is read
     saveCharacterAssignments({ [baron.id]: knights.id });
-    const card = buildCombatEntries(army).find(
-      (e) => e.unitName === "Knight of the Realm",
+    const card = defined(
+      buildCombatEntries(army).find(
+        (e) => e.unitName === "Knight of the Realm",
+      ),
     );
     expect(card.riderTags.sub).toContain("Poisoned Attacks");
   });

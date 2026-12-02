@@ -1,14 +1,25 @@
+import { testUnit, partial } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { joinBlockers } from "../utils/characters.js";
 
-/** A minimal model: its troop type, rules and mount */
-const model = (troopType, rules = [], mount = null) => ({
-  id: `${troopType}.1`,
-  name: troopType,
-  stats: [{ troopType: [troopType] }],
-  specialRules: rules.map((r) => ({ id: r.toLowerCase(), displayName: r })),
-  mount,
-});
+/**
+ * A minimal model: its troop type, rules and mount
+ * @param {import("../types").TroopType} troopType
+ * @param {string[]} [rules]
+ * @param {import("./test-types").DeepPartial<import("../types").Mount> | null} [mount]
+ */
+const model = (troopType, rules = [], mount = null) =>
+  testUnit({
+    id: `${troopType}.1`,
+    name: troopType,
+    stats: [{ troopType: [troopType] }],
+    specialRules: rules.map((r) => ({ id: r.toLowerCase(), displayName: r })),
+    mount,
+  });
+/**
+ * @param {string[]} [rules]
+ * @param {import("./test-types").DeepPartial<import("../types").Mount> | null} [mount]
+ */
 const hero = (rules = [], mount = null) => model("RI", rules, mount);
 
 describe("which units a character may join (rulebook, Characters & Units)", () => {
@@ -35,7 +46,10 @@ describe("which units a character may join (rulebook, Characters & Units)", () =
   });
 
   it("Lumbering troop types never join or are joined", () => {
-    const onDragon = hero([], { name: "Dragon", troopType: "Be", rules: [] });
+    const onDragon = hero(
+      [],
+      partial(partial({ name: "Dragon", troopType: "Be", rules: [] })),
+    );
     expect(joinBlockers(onDragon, model("RI"))).toEqual(["Lumbering"]);
     expect(joinBlockers(hero(), model("MCr"))).toEqual(["Lumbering"]);
   });
@@ -50,13 +64,21 @@ describe("which units a character may join (rulebook, Characters & Units)", () =
     const skirmishers = model("LC", ["Skirmishers"]);
     expect(
       joinBlockers(
-        hero([], { name: "Horse", troopType: "LC", rules: [] }),
+        hero(
+          [],
+          partial(partial({ name: "Horse", troopType: "LC", rules: [] })),
+        ),
         skirmishers,
       ),
     ).toEqual([]);
     expect(
       joinBlockers(
-        hero([], { name: "Barded Horse", troopType: "HC", rules: [] }),
+        hero(
+          [],
+          partial(
+            partial({ name: "Barded Horse", troopType: "HC", rules: [] }),
+          ),
+        ),
         skirmishers,
       ),
     ).toEqual(["Skirmishers of another troop type"]);
@@ -78,16 +100,22 @@ describe("which units a character may join (rulebook, Characters & Units)", () =
 });
 
 describe("army rules on joining", () => {
-  const item = (name, joinRules) => ({ name, type: "virtue", joinRules });
+  /**
+   * @param {string} name
+   * @param {import("../types").ResolvedMagicItem["joinRules"]} joinRules
+   * @returns {import("../types").ResolvedMagicItem}
+   */
+  const item = (name, joinRules) =>
+    partial({ name, type: "virtue", joinRules });
 
   it("a vow keeps a knight out of peasants, unless a Virtue of Empathy", () => {
     const knight = hero(["The Knight's Vow"]);
     const peasants = model("RI", ["Peasantry"]);
     expect(joinBlockers(knight, peasants)).toEqual(["The Knight's Vow"]);
-    const empathy = {
+    const empathy = testUnit({
       ...knight,
       magicItems: [item("Virtue of Empathy", { mayJoin: ["peasantry"] })],
-    };
+    });
     expect(joinBlockers(empathy, peasants)).toEqual([]);
   });
 
@@ -132,30 +160,33 @@ describe("army rules on joining", () => {
   it("Elven Honours: Sons of Caledor take the General or Blood of Caledor", () => {
     const dragonPrinces = model("HC", ["Sons of Caledor"]);
     expect(joinBlockers(hero(), dragonPrinces)).toEqual(["Sons of Caledor"]);
-    expect(joinBlockers({ ...hero(), isGeneral: true }, dragonPrinces)).toEqual(
-      [],
-    );
-    const caledor = {
+    expect(
+      joinBlockers(testUnit({ ...hero(), isGeneral: true }), dragonPrinces),
+    ).toEqual([]);
+    const caledor = testUnit({
       ...hero(),
       magicItems: [{ name: "Blood of Caledor", type: "enchanted-item" }],
-    };
+    });
     expect(joinBlockers(caledor, dragonPrinces)).toEqual([]);
   });
 
   it("Flagellants take only Sigmar's priests, Unbreakable or not", () => {
     const flagellants = model("RI", ["Fanatical Zeal", "Unbreakable"]);
     expect(
-      joinBlockers({ ...hero(), id: "priest-of-sigmar.1" }, flagellants),
+      joinBlockers(
+        testUnit({ ...hero(), id: "priest-of-sigmar.1" }),
+        flagellants,
+      ),
     ).toEqual([]);
     expect(joinBlockers(hero(), flagellants)).toEqual(["Fanatical Zeal"]);
     expect(joinBlockers(hero(["Zealot"]), model("RI"))).toEqual(["Zealot"]);
   });
 
   it("Ungrim joins Slayers without Loner", () => {
-    const ungrim = {
+    const ungrim = testUnit({
       ...hero(["King of the Slayer Hold"]),
       id: "ungrim-ironfist.1",
-    };
+    });
     expect(
       joinBlockers(ungrim, { ...model("RI", ["Loner"]), id: "slayers.1" }),
     ).toEqual([]);

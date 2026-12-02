@@ -1,3 +1,5 @@
+import { defined, findAll, partial, testArmy } from "../typed.js";
+import { byId, find } from "../../dom.js";
 import { addCombatProfile } from "../../parsers/army-from-list.js";
 import { saveUnitStatus } from "../../state.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
@@ -57,9 +59,7 @@ describe("Game Screen", () => {
 
   it("disables Previous on first step", () => {
     renderGameScreen(army);
-    expect(getApp().querySelector("#prev-btn").hasAttribute("disabled")).toBe(
-      true,
-    );
+    expect(find(getApp(), "#prev-btn").hasAttribute("disabled")).toBe(true);
   });
 
   it("shows New Game button", () => {
@@ -72,7 +72,7 @@ describe("Game Screen", () => {
     renderGameScreen(army);
     const origConfirm = window.confirm;
     window.confirm = () => true;
-    document.getElementById("new-game-btn").click();
+    byId("new-game-btn").click();
     window.confirm = origConfirm;
     expect(Nav.navigate).toHaveBeenCalledWith("/");
   });
@@ -100,7 +100,7 @@ describe("Game Screen", () => {
     it("shows Repeater Crossbow without also matching Crossbow", () => {
       savePhaseIndex(7);
       renderGameScreen(army);
-      const panel = getApp().querySelector(".border-wh-phase-shooting\\/30");
+      const panel = find(getApp(), ".border-wh-phase-shooting\\/30");
       expect(panel.textContent).toContain("Repeater Crossbow");
       // Weapon name spans must not include a standalone "Crossbow" entry —
       // "repeater crossbows" in equipment must not also match the "crossbow" key.
@@ -128,7 +128,7 @@ describe("Game Screen", () => {
     it("shows Close Order as a chip on the unit's combat card (no Special Rules panel)", () => {
       savePhaseIndex(9); // choose-fight (includes combat result)
       renderGameScreen(army);
-      const chip = [...getApp().querySelectorAll("[data-info]")].find((b) =>
+      const chip = findAll(getApp(), "[data-info]").find((b) =>
         /Close Order/.test(b.textContent),
       );
       expect(chip).toBeTruthy();
@@ -140,9 +140,7 @@ describe("Game Screen", () => {
     it("shows End Turn on last step", () => {
       savePhaseIndex(10); // last step (Scoring)
       renderGameScreen(army);
-      expect(getApp().querySelector("#next-btn").textContent).toContain(
-        "End Turn",
-      );
+      expect(find(getApp(), "#next-btn").textContent).toContain("End Turn");
     });
   });
 });
@@ -284,9 +282,11 @@ describe("Combat phase with Bretonnia charge army", () => {
 
   it("shows The Grail Vow and Magical on ridden monster character card", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const baronCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Baron Guy de Bastille"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const baronCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Baron Guy de Bastille"),
+      ),
     );
     expect(baronCard).toBeTruthy();
     expect(baronCard.textContent).toContain("The Grail Vow");
@@ -295,9 +295,11 @@ describe("Combat phase with Bretonnia charge army", () => {
 
   it("shows The Grail Vow from special rules in footer", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const dukeCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Duke Gerard"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const dukeCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Duke Gerard"),
+      ),
     );
     expect(dukeCard).toBeTruthy();
     expect(dukeCard.textContent).toContain("The Grail Vow");
@@ -315,9 +317,11 @@ describe("Combat phase with Dark Elves", () => {
 
   it("shows champion magic weapon replacing mundane weapon", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightsCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Cold One Knight"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightsCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Cold One Knight"),
+      ),
     );
     expect(knightsCard).toBeTruthy();
     expect(knightsCard.textContent).toContain("Spelleater Axe");
@@ -326,9 +330,11 @@ describe("Combat phase with Dark Elves", () => {
 
   it("shows MR from champion magic items on unit card", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightsCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Cold One Knight"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightsCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Cold One Knight"),
+      ),
     );
     expect(knightsCard).toBeTruthy();
     expect(knightsCard.textContent).toContain("MR:-2");
@@ -336,17 +342,19 @@ describe("Combat phase with Dark Elves", () => {
 
   it("only shows Magical on champion weapon line, not rank-and-file", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightsCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Cold One Knight"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightsCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Cold One Knight"),
+      ),
     );
     expect(knightsCard).toBeTruthy();
-    const weaponLines = [...knightsCard.querySelectorAll(".text-xs")];
-    const champLine = weaponLines.find((el) =>
-      el.textContent.includes("Spelleater Axe"),
+    const weaponLines = findAll(knightsCard, ".text-xs");
+    const champLine = defined(
+      weaponLines.find((el) => el.textContent.includes("Spelleater Axe")),
     );
-    const lanceLine = weaponLines.find((el) =>
-      el.textContent.includes("Lance"),
+    const lanceLine = defined(
+      weaponLines.find((el) => el.textContent.includes("Lance")),
     );
     expect(champLine.textContent).toContain("Magical");
     expect(lanceLine.textContent).not.toContain("Magical");
@@ -354,9 +362,11 @@ describe("Combat phase with Dark Elves", () => {
 
   it("stacks Armoured Hide with armour for Cold One Knights", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightsCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Cold One Knight"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightsCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Cold One Knight"),
+      ),
     );
     expect(knightsCard).toBeTruthy();
     // Full plate (4+) + Armoured Hide 1 (-1) + shield (-1) = 2+
@@ -365,9 +375,11 @@ describe("Combat phase with Dark Elves", () => {
 
   it("includes magic shield in armour save calculation", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const dreadlordCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Dark Elf Dreadlord"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const dreadlordCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Dark Elf Dreadlord"),
+      ),
     );
     expect(dreadlordCard).toBeTruthy();
     // Full plate (4+) + Shield of Ghrond (-1) = 3+
@@ -376,9 +388,11 @@ describe("Combat phase with Dark Elves", () => {
 
   it("does not show Magical Attacks for shooting-only weapons like Sword of Sorrow", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const masterCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Dark Elf Master"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const masterCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Dark Elf Master"),
+      ),
     );
     expect(masterCard).toBeTruthy();
     expect(masterCard.textContent).not.toContain("Magical");
@@ -386,9 +400,11 @@ describe("Combat phase with Dark Elves", () => {
 
   it("shows mount armour save (AS:4+) for Supreme Sorceress on Black Dragon", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const sorceressCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Supreme Sorceress"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const sorceressCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Supreme Sorceress"),
+      ),
     );
     expect(sorceressCard).toBeTruthy();
     // Sorceress has no armour — should inherit Black Dragon's natural AS:4+
@@ -407,9 +423,11 @@ describe("Combat phase with Bretonnian Exiles", () => {
 
   it("shows Frontier Axe on Baron combat card", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const baronCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Baron"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const baronCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Baron"),
+      ),
     );
     expect(baronCard).toBeTruthy();
     expect(baronCard.textContent).toContain("Frontier Axe");
@@ -417,9 +435,11 @@ describe("Combat phase with Bretonnian Exiles", () => {
 
   it("shows +D3 attacks from Virtue of Knightly Temper on Baron combat card", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const baronCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Baron"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const baronCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Baron"),
+      ),
     );
     expect(baronCard).toBeTruthy();
     expect(baronCard.textContent).toContain("+D3");
@@ -427,9 +447,11 @@ describe("Combat phase with Bretonnian Exiles", () => {
 
   it("shows both Dolorous Blade profiles on Green Knight combat card", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Green Knight"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Green Knight"),
+      ),
     );
     expect(knightCard).toBeTruthy();
     expect(knightCard.textContent).toContain("Rapid Strikes");
@@ -438,9 +460,11 @@ describe("Combat phase with Bretonnian Exiles", () => {
 
   it("shows MR on Outcast Wizard combat card", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const wizardCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Outcast Wizard"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const wizardCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Outcast Wizard"),
+      ),
     );
     expect(wizardCard).toBeTruthy();
     expect(wizardCard.textContent).toContain("MR:");
@@ -458,9 +482,11 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
 
   it("Baron on Barded Pegasus gets AS:3+ (heavy armour + shield + barding from mount)", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const baronCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Baron"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const baronCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Baron"),
+      ),
     );
     expect(baronCard).toBeTruthy();
     expect(baronCard.textContent).toContain("AS:3+");
@@ -468,9 +494,11 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
 
   it("Paladin on Barded Pegasus gets AS:3+ (heavy armour + shield + barding from mount)", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const paladinCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Paladin"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const paladinCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Paladin"),
+      ),
     );
     expect(paladinCard).toBeTruthy();
     expect(paladinCard.textContent).toContain("AS:3+");
@@ -478,9 +506,11 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
 
   it("Pegasus Knights get AS:3+ (heavy armour + barding in armour string + shield)", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightsCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Pegasus Knight"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightsCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Pegasus Knight"),
+      ),
     );
     expect(knightsCard).toBeTruthy();
     expect(knightsCard.textContent).toContain("AS:3+");
@@ -488,9 +518,11 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
 
   it("Baron on Barded Pegasus shows W:4 (W3 + wBonus 1)", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const baronCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Baron"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const baronCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Baron"),
+      ),
     );
     expect(baronCard).toBeTruthy();
     expect(baronCard.textContent).toContain("W:4");
@@ -498,9 +530,11 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
 
   it("Paladin on Barded Pegasus shows W:3 (W2 + wBonus 1)", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const paladinCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Paladin"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const paladinCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Paladin"),
+      ),
     );
     expect(paladinCard).toBeTruthy();
     expect(paladinCard.textContent).toContain("W:3");
@@ -549,9 +583,11 @@ describe("Ogre Kingdoms army", () => {
   it("shows Ironguts with AS:5+ from innate heavy armour", () => {
     savePhaseIndex(9); // choose-fight
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const irongutCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Irongut"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const irongutCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Irongut"),
+      ),
     );
     expect(irongutCard).toBeTruthy();
     expect(irongutCard.textContent).toContain("AS:5+");
@@ -560,9 +596,11 @@ describe("Ogre Kingdoms army", () => {
   it("shows Thundertusk Riders with AS:5+ from frozen pelt", () => {
     savePhaseIndex(9);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const ttCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find((el) =>
-      el.textContent.includes("Thundertusk"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const ttCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Thundertusk"),
+      ),
     );
     expect(ttCard).toBeTruthy();
     expect(ttCard.textContent).toContain("AS:5+");
@@ -571,9 +609,11 @@ describe("Ogre Kingdoms army", () => {
   it("shows Cackling Blade extra attacks on Tyrant card", () => {
     savePhaseIndex(9);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const tyrantCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Tyrant"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const tyrantCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Tyrant"),
+      ),
     );
     expect(tyrantCard).toBeTruthy();
     expect(tyrantCard.textContent).toContain("A5+D6");
@@ -591,9 +631,11 @@ describe("Ogre Kingdoms army", () => {
   it("shows Regen on Ironguts from Cannibal Totem", () => {
     savePhaseIndex(9);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const irongutCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes("Irongut"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const irongutCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Irongut"),
+      ),
     );
     expect(irongutCard).toBeTruthy();
     expect(irongutCard.textContent).toContain("Regen:5+");
@@ -602,10 +644,12 @@ describe("Ogre Kingdoms army", () => {
   it("shows Ironblaster Rhinox with Monstrous Tusks exactly once", () => {
     savePhaseIndex(9);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const ironblasterCard = [
-      ...combatPanel.querySelectorAll(".bg-wh-card"),
-    ].find((el) => el.textContent.includes("Ironblaster"));
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const ironblasterCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Ironblaster"),
+      ),
+    );
     expect(ironblasterCard).toBeTruthy();
     const matches = ironblasterCard.textContent.match(/Monstrous Tusks/g);
     expect(matches).toHaveLength(1);
@@ -614,9 +658,11 @@ describe("Ogre Kingdoms army", () => {
   it("shows Thundertusk Great Tusks exactly once", () => {
     savePhaseIndex(9);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const ttCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find((el) =>
-      el.textContent.includes("Thundertusk"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const ttCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Thundertusk"),
+      ),
     );
     expect(ttCard).toBeTruthy();
     const matches = ttCard.textContent.match(/Great Tusks/g);
@@ -626,9 +672,11 @@ describe("Ogre Kingdoms army", () => {
   it("shows Stonehorn Horns of Stone exactly once", () => {
     savePhaseIndex(9);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const shCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find((el) =>
-      el.textContent.includes("Stonehorn"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const shCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Stonehorn"),
+      ),
     );
     expect(shCard).toBeTruthy();
     const matches = shCard.textContent.match(/Horns of Stone/g);
@@ -638,10 +686,12 @@ describe("Ogre Kingdoms army", () => {
   it("shows Ironblaster Leadbelcher crew with Hand Weapon", () => {
     savePhaseIndex(9);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const ironblasterCard = [
-      ...combatPanel.querySelectorAll(".bg-wh-card"),
-    ].find((el) => el.textContent.includes("Ironblaster"));
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const ironblasterCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Ironblaster"),
+      ),
+    );
     expect(ironblasterCard).toBeTruthy();
     expect(ironblasterCard.textContent).toContain("Hand Weapon");
     expect(ironblasterCard.textContent).toContain("Leadbelcher");
@@ -650,14 +700,16 @@ describe("Ogre Kingdoms army", () => {
   it("shows crew Ld for Ironblaster on its combat card", () => {
     savePhaseIndex(9); // choose-fight (includes break test)
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const ironblasterCard = [
-      ...combatPanel.querySelectorAll(".bg-wh-card"),
-    ].find((el) => el.textContent.includes("Ironblaster"));
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const ironblasterCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes("Ironblaster"),
+      ),
+    );
     expect(ironblasterCard).toBeTruthy();
-    expect(
-      ironblasterCard.querySelector('[title="Leadership"]')?.textContent,
-    ).toMatch(/Ld\s*7$/);
+    expect(find(ironblasterCard, '[title="Leadership"]').textContent).toMatch(
+      /Ld\s*7$/,
+    );
   });
 });
 
@@ -667,7 +719,6 @@ describe("Scoring UI", () => {
   beforeEach(() => {
     army = loadArmy("dark-elves");
     startGame(army);
-    saveDeploymentTime(null);
   });
 
   it("shows scoring section with Turn Times title when no objectives", () => {
@@ -713,7 +764,7 @@ describe("Scoring UI", () => {
   it("shows Time column header in scoring table", () => {
     savePhaseIndex(10);
     renderGameScreen(army);
-    const header = getApp().querySelector("thead");
+    const header = find(getApp(), "thead");
     expect(header.textContent).toContain("Time");
   });
 
@@ -732,14 +783,14 @@ describe("Scoring UI", () => {
   });
 
   it("shows turn time in table when timings are set", () => {
-    saveTimings({ 1: { you: { 0: 900000 } } }); // 15 minutes total
+    saveTimings({ 1: { you: { 0: 900000 }, opponent: {} } }); // 15 minutes total
     savePhaseIndex(10);
     renderGameScreen(army);
     expect(getApp().textContent).toContain("15:00");
   });
 
   it("does not show the Turn Timings details section", () => {
-    saveTimings({ 1: { you: { 0: 900000 } } });
+    saveTimings({ 1: { you: { 0: 900000 }, opponent: {} } });
     savePhaseIndex(10);
     renderGameScreen(army);
     expect(getApp().textContent).not.toContain("Turn Timings");
@@ -757,7 +808,7 @@ describe("Movement phase", () => {
   it("shows movement stats table with march values on remaining-moves", () => {
     savePhaseIndex(6); // remaining-moves
     renderGameScreen(army);
-    const panel = getApp().querySelector(".border-wh-phase-movement\\/30");
+    const panel = find(getApp(), ".border-wh-phase-movement\\/30");
     expect(panel).toBeTruthy();
     expect(panel.textContent).toContain("Movement");
     expect(panel.textContent).toContain("March");
@@ -840,7 +891,9 @@ describe("Movement phase with Bretonnia charge army", () => {
 describe("Banner of Har Ganeth AP modifier", () => {
   it("banner apMod field exists on Banner of Har Ganeth", async () => {
     const { MAGIC_ITEMS } = await import("../../data/magic-items.js");
-    const banner = MAGIC_ITEMS.find((i) => i.name === "Banner of Har Ganeth");
+    const banner = defined(
+      MAGIC_ITEMS.find((i) => i.name === "Banner of Har Ganeth"),
+    );
     expect(banner).toBeTruthy();
     expect(banner.apMod).toBe(-1);
   });
@@ -848,130 +901,128 @@ describe("Banner of Har Ganeth AP modifier", () => {
 
 describe("Combat screen with assigned characters", () => {
   function buildMinimalArmy() {
-    return withCombatProfiles({
-      name: "Test",
-      armySlug: "test",
-      faction: "Test",
-      points: 100,
-      composition: null,
-      units: [
-        {
-          id: "char.001",
-          name: "Lord Alaric",
-          category: "characters",
-          strength: 1,
-          points: 200,
-          stats: [
-            {
-              M: "4",
-              WS: "6",
-              BS: "3",
-              S: "4",
-              T: "3",
-              W: "3",
-              I: "5",
-              A: "3",
-              Ld: "9",
-              Name: "Lord Alaric",
-            },
-          ],
-          weapons: [
-            {
-              name: "Hand Weapon",
-              s: "S",
-              ap: "—",
-              rules: [],
-              magical: false,
-              attacks: null,
-              reservedAttacks: null,
-            },
-          ],
-          shootingWeapons: [],
-          magicItems: [
-            {
-              name: "Banner of Har Ganeth",
-              type: "banner",
-              points: 25,
-              effect: "",
-              phases: ["combat"],
-              apMod: -1,
-            },
-          ],
-          specialRules: [],
-          mount: null,
-          armourSave: null,
-          ward: null,
-          regen: null,
-          magicResistance: "-1",
-          poisonedAttacks: false,
-          stomp: null,
-          impactHits: null,
-          isGeneral: false,
-          isBSB: false,
-          hasStandard: false,
-          hasMusician: false,
-          isCaster: false,
-          lores: [],
-          activeLore: null,
-          factionLores: [],
-          champions: [],
-          crew: [],
-        },
-        {
-          id: "knights.002",
-          name: "Knights Errant",
-          category: "core",
-          strength: 5,
-          points: 150,
-          stats: [
-            {
-              M: "8",
-              WS: "3",
-              BS: "3",
-              S: "3",
-              T: "3",
-              W: "1",
-              I: "3",
-              A: "1",
-              Ld: "7",
-              Name: "Knight Errant",
-            },
-          ],
-          weapons: [
-            {
-              name: "Lance",
-              s: "S+2",
-              ap: "-2",
-              rules: ["Armour Bane (1). Charge turn only."],
-              magical: false,
-              attacks: null,
-              reservedAttacks: null,
-            },
-          ],
-          shootingWeapons: [],
-          magicItems: [],
-          specialRules: [],
-          mount: null,
-          armourSave: "2+",
-          ward: null,
-          regen: null,
-          magicResistance: null,
-          poisonedAttacks: false,
-          stomp: null,
-          impactHits: null,
-          isGeneral: false,
-          isBSB: false,
-          hasStandard: false,
-          hasMusician: false,
-          isCaster: false,
-          lores: [],
-          activeLore: null,
-          factionLores: [],
-          champions: [],
-          crew: [],
-        },
-      ],
-    });
+    return withCombatProfiles(
+      testArmy({
+        name: "Test",
+        armySlug: "test",
+        faction: "Test",
+        points: 100,
+        composition: null,
+        units: [
+          {
+            id: "char.001",
+            name: "Lord Alaric",
+            category: "characters",
+            strength: 1,
+            points: 200,
+            stats: [
+              {
+                M: "4",
+                WS: "6",
+                BS: "3",
+                S: "4",
+                T: "3",
+                W: "3",
+                I: "5",
+                A: "3",
+                Ld: "9",
+                Name: "Lord Alaric",
+              },
+            ],
+            weapons: [
+              {
+                name: "Hand Weapon",
+                s: "S",
+                ap: "—",
+                rules: [],
+                magical: false,
+                attacks: null,
+                reservedAttacks: null,
+              },
+            ],
+            shootingWeapons: [],
+            magicItems: [
+              {
+                name: "Banner of Har Ganeth",
+                type: "banner",
+                points: 25,
+                effect: "",
+                phases: ["combat"],
+                apMod: -1,
+              },
+            ],
+            specialRules: [],
+            mount: null,
+            armourSave: null,
+            ward: null,
+            regen: null,
+            magicResistance: "-1",
+            poisonedAttacks: false,
+            stomp: null,
+            impactHits: null,
+            isGeneral: false,
+            isBSB: false,
+            hasStandard: false,
+            hasMusician: false,
+            isCaster: false,
+            lores: [],
+            activeLore: null,
+            factionLores: [],
+          },
+          {
+            id: "knights.002",
+            name: "Knights Errant",
+            category: "core",
+            strength: 5,
+            points: 150,
+            stats: [
+              {
+                M: "8",
+                WS: "3",
+                BS: "3",
+                S: "3",
+                T: "3",
+                W: "1",
+                I: "3",
+                A: "1",
+                Ld: "7",
+                Name: "Knight Errant",
+              },
+            ],
+            weapons: [
+              {
+                name: "Lance",
+                s: "S+2",
+                ap: "-2",
+                rules: ["Armour Bane (1). Charge turn only."],
+                magical: false,
+                attacks: null,
+                reservedAttacks: null,
+              },
+            ],
+            shootingWeapons: [],
+            magicItems: [],
+            specialRules: [],
+            mount: null,
+            armourSave: "2+",
+            ward: null,
+            regen: null,
+            magicResistance: null,
+            poisonedAttacks: false,
+            stomp: null,
+            impactHits: null,
+            isGeneral: false,
+            isBSB: false,
+            hasStandard: false,
+            hasMusician: false,
+            isCaster: false,
+            lores: [],
+            activeLore: null,
+            factionLores: [],
+          },
+        ],
+      }),
+    );
   }
 
   beforeEach(() => {
@@ -982,10 +1033,11 @@ describe("Combat screen with assigned characters", () => {
   });
 
   it("assigned character does not appear as a standalone combat card", () => {
-    const army = buildMinimalArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildMinimalArmy());
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const cards = [...combatPanel.querySelectorAll(".bg-wh-card")];
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const cards = findAll(combatPanel, ".bg-wh-card");
     const charCards = cards.filter(
       (c) =>
         c.textContent.includes("Lord Alaric") &&
@@ -995,31 +1047,40 @@ describe("Combat screen with assigned characters", () => {
   });
 
   it("host unit card contains the assigned character's name", () => {
-    const army = buildMinimalArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildMinimalArmy());
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightsCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (c) => c.textContent.includes("Knights Errant"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightsCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((c) =>
+        c.textContent.includes("Knights Errant"),
+      ),
     );
     expect(knightsCard.textContent).toContain("Lord Alaric");
   });
 
   it("shows character MR inside the host unit card", () => {
-    const army = buildMinimalArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildMinimalArmy());
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightsCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (c) => c.textContent.includes("Knights Errant"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightsCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((c) =>
+        c.textContent.includes("Knights Errant"),
+      ),
     );
     expect(knightsCard.textContent).toContain("MR:-1");
   });
 
   it("shows modified AP on Lance when Banner of Har Ganeth is in unit", () => {
-    const army = buildMinimalArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildMinimalArmy());
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightsCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (c) => c.textContent.includes("Knights Errant"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightsCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((c) =>
+        c.textContent.includes("Knights Errant"),
+      ),
     );
     // Lance base AP is -2; with banner apMod -1 → should display AP-3
     expect(knightsCard.textContent).toContain("AP-3");
@@ -1029,77 +1090,77 @@ describe("Combat screen with assigned characters", () => {
 
 describe("Errantry Banner conditional strength display", () => {
   function buildErrantryArmy() {
-    return withCombatProfiles({
-      name: "Test",
-      armySlug: "test",
-      faction: "Test",
-      points: 100,
-      composition: null,
-      units: [
-        {
-          id: "knights.003",
-          name: "Knights Errant",
-          category: "core",
-          strength: 5,
-          points: 180,
-          stats: [
-            {
-              M: "8",
-              WS: "3",
-              BS: "3",
-              S: "3",
-              T: "3",
-              W: "1",
-              I: "3",
-              A: "1",
-              Ld: "7",
-              Name: "Knight Errant",
-            },
-          ],
-          weapons: [
-            {
-              name: "Lance",
-              s: "S+2",
-              ap: "-2",
-              rules: ["Armour Bane (1). Charge turn only."],
-              magical: false,
-              attacks: null,
-              reservedAttacks: null,
-            },
-          ],
-          shootingWeapons: [],
-          magicItems: [
-            {
-              name: "Errantry Banner",
-              type: "banner",
-              points: 30,
-              effect: "",
-              phases: ["combat"],
-              label: "+1S on charge",
-            },
-          ],
-          specialRules: [],
-          mount: null,
-          armourSave: "2+",
-          ward: null,
-          regen: null,
-          magicResistance: null,
-          poisonedAttacks: false,
-          stomp: null,
-          impactHits: null,
-          isGeneral: false,
-          isBSB: false,
-          hasStandard: false,
-          hasMusician: false,
-          isCaster: false,
-          lores: [],
-          activeLore: null,
-          factionLores: [],
-          champions: [],
-          crew: [],
-        },
-      ],
-    });
+    return withCombatProfiles(
+      testArmy({
+        name: "Test",
+        armySlug: "test",
+        faction: "Test",
+        points: 100,
+        composition: null,
+        units: [
+          {
+            id: "knights.003",
+            name: "Knights Errant",
+            category: "core",
+            strength: 5,
+            points: 180,
+            stats: [
+              {
+                M: "8",
+                WS: "3",
+                BS: "3",
+                S: "3",
+                T: "3",
+                W: "1",
+                I: "3",
+                A: "1",
+                Ld: "7",
+                Name: "Knight Errant",
+              },
+            ],
+            weapons: [
+              {
+                name: "Lance",
+                s: "S+2",
+                ap: "-2",
+                rules: ["Armour Bane (1). Charge turn only."],
+                magical: false,
+                attacks: null,
+                reservedAttacks: null,
+              },
+            ],
+            shootingWeapons: [],
+            magicItems: [
+              {
+                name: "Errantry Banner",
+                type: "banner",
+                points: 30,
+                effect: "",
+                phases: ["combat"],
+                label: "+1S on charge",
+              },
+            ],
+            specialRules: [],
+            mount: null,
+            armourSave: "2+",
+            ward: null,
+            regen: null,
+            magicResistance: null,
+            poisonedAttacks: false,
+            stomp: null,
+            impactHits: null,
+            isGeneral: false,
+            isBSB: false,
+            hasStandard: false,
+            hasMusician: false,
+            isCaster: false,
+            lores: [],
+            activeLore: null,
+            factionLores: [],
+          },
+        ],
+      }),
+    );
   }
 
   beforeEach(() => {
@@ -1110,11 +1171,14 @@ describe("Errantry Banner conditional strength display", () => {
   });
 
   it("shows conditional strength asterisk on Lance weapon line", () => {
-    const army = buildErrantryArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildErrantryArmy());
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const knightsCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (c) => c.textContent.includes("Knights Errant"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const knightsCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((c) =>
+        c.textContent.includes("Knights Errant"),
+      ),
     );
     // Lance with S+2 at unit S3: calculated display is "S5"
     expect(knightsCard.textContent).toContain("S5");
@@ -1145,9 +1209,11 @@ describe("Combat phase — character assignment", () => {
   it("shows character name as a model label inside the host unit card", () => {
     const { char, unit } = assignFirstCharToFirstUnit(army);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const hostCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes(unit.name),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const hostCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes(unit.name),
+      ),
     );
     expect(hostCard).toBeTruthy();
     expect(hostCard.textContent).toContain(char.name);
@@ -1156,9 +1222,11 @@ describe("Combat phase — character assignment", () => {
   it("shows character points inside the host unit card", () => {
     const { char, unit } = assignFirstCharToFirstUnit(army);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const hostCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes(unit.name),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const hostCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes(unit.name),
+      ),
     );
     expect(hostCard.textContent).toContain(`${char.points}pts`);
   });
@@ -1172,9 +1240,11 @@ describe("Combat phase — character assignment", () => {
     const effectiveT = isRiddenMonster ? rawT + mount.tBonus : rawT;
     const effectiveW = isRiddenMonster ? rawW + mount.wBonus : rawW;
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const hostCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (el) => el.textContent.includes(unit.name),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const hostCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((el) =>
+        el.textContent.includes(unit.name),
+      ),
     );
     if (effectiveT) expect(hostCard.textContent).toContain(`T:${effectiveT}`);
     if (effectiveW) expect(hostCard.textContent).toContain(`W:${effectiveW}`);
@@ -1183,8 +1253,8 @@ describe("Combat phase — character assignment", () => {
   it("does not show assigned character as a standalone combat card", () => {
     const { char } = assignFirstCharToFirstUnit(army);
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const cards = [...combatPanel.querySelectorAll(".bg-wh-card")];
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const cards = findAll(combatPanel, ".bg-wh-card");
     const standalone = cards.find(
       (el) =>
         el.querySelector(".text-wh-text.font-semibold")?.textContent.trim() ===
@@ -1196,111 +1266,114 @@ describe("Combat phase — character assignment", () => {
 
 describe("Charge ranges with assigned characters", () => {
   function buildChargeArmy() {
-    return withCombatProfiles({
-      name: "Test",
-      armySlug: "test",
-      faction: "Test",
-      points: 290,
-      composition: null,
-      units: [
-        {
-          id: "paladin-001",
-          name: "Paladin",
-          category: "characters",
-          strength: 1,
-          points: 110,
-          stats: [
-            {
-              M: "7",
-              WS: "5",
-              BS: "3",
-              S: "4",
-              T: "4",
-              W: "2",
-              I: "4",
-              A: "2",
-              Ld: "8",
-              Name: "Paladin",
-            },
-          ],
-          weapons: [],
-          shootingWeapons: [],
-          magicItems: [
-            {
-              name: "Virtue of the Impetuous Knight",
-              type: "virtue",
-              points: 20,
-              effect:
-                'Gains Impetuous. Increases maximum charge range by 3" and may apply +D3 modifier to Charge roll.',
-              phases: [],
-              chargeMod: { range: 3, tag: "Virtue", color: "orange", order: 5 },
-            },
-          ],
-          specialRules: [],
-          mount: null,
-          armourSave: "3+",
-          ward: null,
-          regen: null,
-          magicResistance: null,
-          poisonedAttacks: false,
-          stomp: null,
-          impactHits: null,
-          isGeneral: false,
-          isBSB: false,
-          hasStandard: false,
-          hasMusician: false,
-          isCaster: false,
-          lores: [],
-          activeLore: null,
-          factionLores: [],
-          champions: [],
-          crew: [],
-        },
-        {
-          id: "knights-001",
-          name: "Knights Errant",
-          category: "core",
-          strength: 5,
-          points: 180,
-          stats: [
-            {
-              M: "8",
-              WS: "3",
-              BS: "3",
-              S: "3",
-              T: "3",
-              W: "1",
-              I: "3",
-              A: "1",
-              Ld: "7",
-              Name: "Knight Errant",
-            },
-          ],
-          weapons: [],
-          shootingWeapons: [],
-          magicItems: [],
-          specialRules: [],
-          mount: null,
-          armourSave: "2+",
-          ward: null,
-          regen: null,
-          magicResistance: null,
-          poisonedAttacks: false,
-          stomp: null,
-          impactHits: null,
-          isGeneral: false,
-          isBSB: false,
-          hasStandard: false,
-          hasMusician: false,
-          isCaster: false,
-          lores: [],
-          activeLore: null,
-          factionLores: [],
-          champions: [],
-          crew: [],
-        },
-      ],
-    });
+    return withCombatProfiles(
+      testArmy({
+        name: "Test",
+        armySlug: "test",
+        faction: "Test",
+        points: 290,
+        composition: null,
+        units: [
+          {
+            id: "paladin-001",
+            name: "Paladin",
+            category: "characters",
+            strength: 1,
+            points: 110,
+            stats: [
+              {
+                M: "7",
+                WS: "5",
+                BS: "3",
+                S: "4",
+                T: "4",
+                W: "2",
+                I: "4",
+                A: "2",
+                Ld: "8",
+                Name: "Paladin",
+              },
+            ],
+            weapons: [],
+            shootingWeapons: [],
+            magicItems: [
+              {
+                name: "Virtue of the Impetuous Knight",
+                type: "virtue",
+                points: 20,
+                effect:
+                  'Gains Impetuous. Increases maximum charge range by 3" and may apply +D3 modifier to Charge roll.',
+                phases: [],
+                chargeMod: {
+                  range: 3,
+                  tag: "Virtue",
+                  color: "orange",
+                  order: 5,
+                },
+              },
+            ],
+            specialRules: [],
+            mount: null,
+            armourSave: "3+",
+            ward: null,
+            regen: null,
+            magicResistance: null,
+            poisonedAttacks: false,
+            stomp: null,
+            impactHits: null,
+            isGeneral: false,
+            isBSB: false,
+            hasStandard: false,
+            hasMusician: false,
+            isCaster: false,
+            lores: [],
+            activeLore: null,
+            factionLores: [],
+          },
+          {
+            id: "knights-001",
+            name: "Knights Errant",
+            category: "core",
+            strength: 5,
+            points: 180,
+            stats: [
+              {
+                M: "8",
+                WS: "3",
+                BS: "3",
+                S: "3",
+                T: "3",
+                W: "1",
+                I: "3",
+                A: "1",
+                Ld: "7",
+                Name: "Knight Errant",
+              },
+            ],
+            weapons: [],
+            shootingWeapons: [],
+            magicItems: [],
+            specialRules: [],
+            mount: null,
+            armourSave: "2+",
+            ward: null,
+            regen: null,
+            magicResistance: null,
+            poisonedAttacks: false,
+            stomp: null,
+            impactHits: null,
+            isGeneral: false,
+            isBSB: false,
+            hasStandard: false,
+            hasMusician: false,
+            isCaster: false,
+            lores: [],
+            activeLore: null,
+            factionLores: [],
+          },
+        ],
+      }),
+    );
   }
 
   beforeEach(() => {
@@ -1311,18 +1384,17 @@ describe("Charge ranges with assigned characters", () => {
   });
 
   it("merges virtue charge modifier into host unit card when character is assigned", () => {
-    const army = buildChargeArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildChargeArmy());
     saveCharacterAssignments({ "paladin-001": "knights-001" });
     renderGameScreen(army);
 
-    const chargePanel = getApp().querySelector(
-      ".border-wh-phase-movement\\/30",
-    );
-    const cards = [...chargePanel.querySelectorAll(".bg-wh-card")];
+    const chargePanel = find(getApp(), ".border-wh-phase-movement\\/30");
+    const cards = findAll(chargePanel, ".bg-wh-card");
 
     // Knights Errant host: M8 + 6 + 3 (virtue) = 17"
-    const knightsCard = cards.find((c) =>
-      c.textContent.includes("Knights Errant"),
+    const knightsCard = defined(
+      cards.find((c) => c.textContent.includes("Knights Errant")),
     );
     expect(knightsCard).toBeTruthy();
     expect(knightsCard.textContent).toContain('17"');
@@ -1331,22 +1403,24 @@ describe("Charge ranges with assigned characters", () => {
     // Paladin name shown inside the host card, not as a standalone row
     expect(knightsCard.textContent).toContain("Paladin");
     const paladinCard = cards.find(
-      (c) => c.querySelector(".text-wh-text")?.textContent.trim() === "Paladin",
+      (c) =>
+        c.querySelector(".text-wh-text")?.textContent?.trim() === "Paladin",
     );
     expect(paladinCard).toBeFalsy();
   });
 
   it("unassigned character still shows its own charge card", () => {
-    const army = buildChargeArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildChargeArmy());
     saveCharacterAssignments({});
     renderGameScreen(army);
 
-    const chargePanel = getApp().querySelector(
-      ".border-wh-phase-movement\\/30",
-    );
-    const cards = [...chargePanel.querySelectorAll(".bg-wh-card")];
+    const chargePanel = find(getApp(), ".border-wh-phase-movement\\/30");
+    const cards = findAll(chargePanel, ".bg-wh-card");
 
-    const paladinCard = cards.find((c) => c.textContent.includes("Paladin"));
+    const paladinCard = defined(
+      cards.find((c) => c.textContent.includes("Paladin")),
+    );
     expect(paladinCard).toBeTruthy();
     // Paladin M7 + 6 + 3 (virtue own item) = 16"
     expect(paladinCard.textContent).toContain('16"');
@@ -1365,14 +1439,12 @@ describe("Charge ranges — flying chariots", () => {
     const army = loadArmy("santas-jolly-elves");
     renderGameScreen(army);
 
-    const chargePanel = getApp().querySelector(
-      ".border-wh-phase-movement\\/30",
-    );
+    const chargePanel = find(getApp(), ".border-wh-phase-movement\\/30");
     expect(chargePanel).toBeTruthy();
 
-    const cards = [...chargePanel.querySelectorAll(".bg-wh-card")];
-    const poochCard = cards.find((c) =>
-      c.textContent.includes("Pooch Express"),
+    const cards = findAll(chargePanel, ".bg-wh-card");
+    const poochCard = defined(
+      cards.find((c) => c.textContent.includes("Pooch Express")),
     );
     expect(poochCard).toBeTruthy();
     // Ground: Roc M2 + 6 + Swiftstride 3 = 11"
@@ -1394,10 +1466,10 @@ describe("Lothern Skycutter (Pooch Express) combat stats", () => {
 
   it("shows chariot body toughness T4 not crew toughness", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const cards = [...combatPanel.querySelectorAll(".bg-wh-card")];
-    const poochCard = cards.find((c) =>
-      c.textContent.includes("Pooch Express"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const cards = findAll(combatPanel, ".bg-wh-card");
+    const poochCard = defined(
+      cards.find((c) => c.textContent.includes("Pooch Express")),
     );
     expect(poochCard).toBeTruthy();
     expect(poochCard.textContent).toContain("T:4");
@@ -1405,10 +1477,10 @@ describe("Lothern Skycutter (Pooch Express) combat stats", () => {
 
   it("shows armour save 4+", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const cards = [...combatPanel.querySelectorAll(".bg-wh-card")];
-    const poochCard = cards.find((c) =>
-      c.textContent.includes("Pooch Express"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const cards = findAll(combatPanel, ".bg-wh-card");
+    const poochCard = defined(
+      cards.find((c) => c.textContent.includes("Pooch Express")),
     );
     expect(poochCard).toBeTruthy();
     expect(poochCard.textContent).toContain("4+");
@@ -1416,10 +1488,10 @@ describe("Lothern Skycutter (Pooch Express) combat stats", () => {
 
   it("shows Sea Guard crew with Cavalry Spear", () => {
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const cards = [...combatPanel.querySelectorAll(".bg-wh-card")];
-    const poochCard = cards.find((c) =>
-      c.textContent.includes("Pooch Express"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const cards = findAll(combatPanel, ".bg-wh-card");
+    const poochCard = defined(
+      cards.find((c) => c.textContent.includes("Pooch Express")),
     );
     expect(poochCard).toBeTruthy();
     expect(poochCard.textContent).toContain("Cavalry Spear");
@@ -1428,111 +1500,113 @@ describe("Lothern Skycutter (Pooch Express) combat stats", () => {
 
 describe("Combat card special rules per section", () => {
   function buildRulesArmy() {
-    return withCombatProfiles({
-      name: "Test",
-      armySlug: "test",
-      faction: "Test",
-      points: 290,
-      composition: null,
-      units: [
-        {
-          id: "char-001",
-          name: "Lord",
-          category: "lords",
-          strength: 1,
-          points: 150,
-          stats: [
-            {
-              M: "4",
-              WS: "6",
-              BS: "3",
-              S: "4",
-              T: "4",
-              W: "3",
-              I: "5",
-              A: "4",
-              Ld: "9",
-              Name: "Lord",
-            },
-          ],
-          weapons: [],
-          shootingWeapons: [],
-          magicItems: [],
-          specialRules: [{ id: "killing-blow", displayName: "Killing Blow" }],
-          mount: null,
-          armourSave: "3+",
-          ward: null,
-          regen: null,
-          magicResistance: null,
-          poisonedAttacks: false,
-          stomp: null,
-          impactHits: null,
-          isGeneral: true,
-          isBSB: false,
-          hasStandard: false,
-          hasMusician: false,
-          isCaster: false,
-          lores: [],
-          activeLore: null,
-          factionLores: [],
-          champions: [],
-          crew: [],
-        },
-        {
-          id: "unit-001",
-          name: "Swordsmen",
-          category: "core",
-          strength: 10,
-          points: 140,
-          stats: [
-            {
-              M: "4",
-              WS: "4",
-              BS: "3",
-              S: "3",
-              T: "3",
-              W: "1",
-              I: "4",
-              A: "1",
-              Ld: "7",
-              Name: "Swordsman",
-            },
-          ],
-          weapons: [
-            {
-              name: "Hand Weapon",
-              s: "S",
-              ap: "—",
-              rules: [],
-              magical: false,
-              attacks: null,
-              reservedAttacks: null,
-            },
-          ],
-          shootingWeapons: [],
-          magicItems: [],
-          specialRules: [{ id: "stubborn", displayName: "Stubborn" }],
-          mount: null,
-          armourSave: "5+",
-          ward: null,
-          regen: null,
-          magicResistance: null,
-          poisonedAttacks: false,
-          stomp: null,
-          impactHits: null,
-          isGeneral: false,
-          isBSB: false,
-          hasStandard: false,
-          hasMusician: false,
-          isCaster: false,
-          lores: [],
-          activeLore: null,
-          factionLores: [],
-          champions: [],
-          crew: [],
-        },
-      ],
-    });
+    return withCombatProfiles(
+      testArmy({
+        name: "Test",
+        armySlug: "test",
+        faction: "Test",
+        points: 290,
+        composition: null,
+        units: [
+          {
+            id: "char-001",
+            name: "Lord",
+            category: "lords",
+            strength: 1,
+            points: 150,
+            stats: [
+              {
+                M: "4",
+                WS: "6",
+                BS: "3",
+                S: "4",
+                T: "4",
+                W: "3",
+                I: "5",
+                A: "4",
+                Ld: "9",
+                Name: "Lord",
+              },
+            ],
+            weapons: [],
+            shootingWeapons: [],
+            magicItems: [],
+            specialRules: [
+              partial({ id: "killing-blow", displayName: "Killing Blow" }),
+            ],
+            mount: null,
+            armourSave: "3+",
+            ward: null,
+            regen: null,
+            magicResistance: null,
+            poisonedAttacks: false,
+            stomp: null,
+            impactHits: null,
+            isGeneral: true,
+            isBSB: false,
+            hasStandard: false,
+            hasMusician: false,
+            isCaster: false,
+            lores: [],
+            activeLore: null,
+            factionLores: [],
+          },
+          {
+            id: "unit-001",
+            name: "Swordsmen",
+            category: "core",
+            strength: 10,
+            points: 140,
+            stats: [
+              {
+                M: "4",
+                WS: "4",
+                BS: "3",
+                S: "3",
+                T: "3",
+                W: "1",
+                I: "4",
+                A: "1",
+                Ld: "7",
+                Name: "Swordsman",
+              },
+            ],
+            weapons: [
+              {
+                name: "Hand Weapon",
+                s: "S",
+                ap: "—",
+                rules: [],
+                magical: false,
+                attacks: null,
+                reservedAttacks: null,
+              },
+            ],
+            shootingWeapons: [],
+            magicItems: [],
+            specialRules: [
+              partial({ id: "stubborn", displayName: "Stubborn" }),
+            ],
+            mount: null,
+            armourSave: "5+",
+            ward: null,
+            regen: null,
+            magicResistance: null,
+            poisonedAttacks: false,
+            stomp: null,
+            impactHits: null,
+            isGeneral: false,
+            isBSB: false,
+            hasStandard: false,
+            hasMusician: false,
+            isCaster: false,
+            lores: [],
+            activeLore: null,
+            factionLores: [],
+          },
+        ],
+      }),
+    );
   }
 
   beforeEach(() => {
@@ -1543,33 +1617,42 @@ describe("Combat card special rules per section", () => {
   });
 
   it("shows unit combat rules on the unit card when no characters assigned", () => {
-    const army = buildRulesArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildRulesArmy());
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const swordCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (c) => c.textContent.includes("Swordsmen"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const swordCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((c) =>
+        c.textContent.includes("Swordsmen"),
+      ),
     );
     expect(swordCard.textContent).toContain("Stubborn");
   });
 
   it("shows unit combat rules in the unit section when characters are assigned", () => {
-    const army = buildRulesArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildRulesArmy());
     saveCharacterAssignments({ "char-001": "unit-001" });
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const hostCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (c) => c.textContent.includes("Swordsmen"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const hostCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((c) =>
+        c.textContent.includes("Swordsmen"),
+      ),
     );
     expect(hostCard.textContent).toContain("Stubborn");
   });
 
   it("shows character combat rules in the character section when assigned", () => {
-    const army = buildRulesArmy();
+    /** @type {import("../../types").Army} */
+    const army = partial(buildRulesArmy());
     saveCharacterAssignments({ "char-001": "unit-001" });
     renderGameScreen(army);
-    const combatPanel = getApp().querySelector(".border-wh-phase-combat\\/30");
-    const hostCard = [...combatPanel.querySelectorAll(".bg-wh-card")].find(
-      (c) => c.textContent.includes("Swordsmen"),
+    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const hostCard = defined(
+      findAll(combatPanel, ".bg-wh-card").find((c) =>
+        c.textContent.includes("Swordsmen"),
+      ),
     );
     expect(hostCard.textContent).toContain("Killing Blow");
   });
@@ -1578,9 +1661,11 @@ describe("Combat card special rules per section", () => {
 describe("Errantry Banner parsed from OWB command group", () => {
   it("Errantry Banner on a BSB is not championOnly and shows in combat card", () => {
     const army = loadArmy("forest-goblins");
-    const paladin = army.units.find((u) => u.name === "Paladin");
+    const paladin = defined(army.units.find((u) => u.name === "Paladin"));
     expect(paladin).toBeTruthy();
-    const banner = paladin.magicItems.find((i) => i.name === "Errantry Banner");
+    const banner = defined(
+      paladin.magicItems.find((i) => i.name === "Errantry Banner"),
+    );
     expect(banner).toBeTruthy();
     expect(banner.championOnly).toBeFalsy();
   });
@@ -1603,8 +1688,8 @@ describe("Psychology-immune armies skip phases", () => {
     const rallyIdx = subPhases.findIndex((sp) => sp.subPhase.id === "rally");
     savePhaseIndex(rallyIdx - 1);
     renderGameScreen(vcArmy);
-    getApp().querySelector("#next-btn").click();
-    const navigatedUrl = Nav.navigate.mock.calls[0][0];
+    find(getApp(), "#next-btn").click();
+    const navigatedUrl = vi.mocked(Nav.navigate).mock.calls[0][0];
     const navigatedSubPhaseId = navigatedUrl.split("/").pop();
     const navigatedIdx = subPhases.findIndex(
       (sp) => sp.subPhase.id === navigatedSubPhaseId,
@@ -1618,9 +1703,7 @@ describe("Psychology-immune armies skip phases", () => {
     startGame(vcArmy);
     savePhaseIndex(subPhaseToIndex("combat", "choose-fight"));
     renderGameScreen(vcArmy);
-    const headings = [...getApp().querySelectorAll("h3")].map(
-      (h) => h.textContent,
-    );
+    const headings = findAll(getApp(), "h3").map((h) => h.textContent);
     expect(headings).toContain("Combat Units");
     expect(headings).not.toContain("Break Test");
   });
@@ -1748,14 +1831,12 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     startGame(army);
     savePhaseIndex(subPhaseToIndex("combat", "choose-fight"));
     renderGameScreen(army);
-    const headings = [...getApp().querySelectorAll("h3")].map(
-      (h) => h.textContent,
-    );
+    const headings = findAll(getApp(), "h3").map((h) => h.textContent);
     expect(headings).toContain("Combat Units");
     expect(headings).not.toContain("Break Test");
     expect(headings).not.toContain("Static Combat Bonuses");
     // what they give, on the General's and BSB's cards, with their tags
-    const lines = [...getApp().querySelectorAll("[data-info]")].map((b) =>
+    const lines = findAll(getApp(), "[data-info]").map((b) =>
       b.textContent.replace(/\s+/g, " ").trim(),
     );
     expect(lines.some((t) => t.includes("Inspiring Presence:"))).toBe(true);
@@ -1773,8 +1854,8 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
       ].filter((b) => /\u{1F451}|\u{1F6A9}/u.test(b.textContent));
     expect(icons().length).toBeGreaterThan(0);
     // the General and BSB slain: no icons; undone: back
-    const general = army.units.find((u) => u.isGeneral);
-    const bsb = army.units.find((u) => u.isBSB);
+    const general = defined(army.units.find((u) => u.isGeneral));
+    const bsb = defined(army.units.find((u) => u.isBSB));
     saveUnitStatus(general.id, "destroyed", true);
     saveUnitStatus(bsb.id, "destroyed", true);
     renderGameScreen(army);
@@ -1790,8 +1871,10 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     startGame(army);
     savePhaseIndex(subPhaseToIndex("combat", "choose-fight"));
     renderGameScreen(army);
-    const baron = [...getApp().querySelectorAll(".bg-wh-card")].find((el) =>
-      el.textContent.includes("Baron"),
+    const baron = defined(
+      findAll(getApp(), ".bg-wh-card").find((el) =>
+        el.textContent.includes("Baron"),
+      ),
     );
     const ld = baron.querySelector('[title="Leadership"]');
     expect(ld?.textContent).toMatch(/Ld\s*9/);
@@ -1811,14 +1894,14 @@ describe("blast template tool on the game screens", () => {
     const army = loadArmy("bretonnian-exiles");
     const bombards = army.units.filter((u) => u.name === "Bombard");
     bombards[0].shootingWeapons = [
-      {
+      partial({
         name: "Rock Lobber",
         range: '12"-48"',
         s: "3(6)",
         ap: "-1",
         rules: ['Bombardment (3" blast)'],
         noBS: true,
-      },
+      }),
     ];
     startGame(army);
     savePhaseIndex(subPhaseToIndex("shooting", "shoot"));
@@ -1834,7 +1917,9 @@ describe("blast template tool on the game screens", () => {
 describe("weapons from unit names and rule qualifiers", () => {
   it("Doomfire Warlocks don't get the Hellcannon's Doomfire", () => {
     const army = loadArmy("dark-elves");
-    const warlocks = army.units.find((u) => /Doomfire Warlock/.test(u.name));
+    const warlocks = defined(
+      army.units.find((u) => /Doomfire Warlock/.test(u.name)),
+    );
     expect(warlocks).toBeTruthy();
     expect(warlocks.shootingWeapons.map((w) => w.name)).not.toContain(
       "Doomfire",

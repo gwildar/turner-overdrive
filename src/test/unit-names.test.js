@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { parseArmyList } from "../army.js";
 import { displayUnitName, unitLabel } from "../utils/unit-name.js";
@@ -9,20 +10,24 @@ import mcSkeletonHordeJson from "./fixtures/mc-skeleton-horde.owb.json";
 describe("Unit name resolution", () => {
   it("uses custom name for named characters", () => {
     const army = parseArmyList(bretonniaChargeJson);
-    const baron = army.units.find((u) => u.mount?.name === "Hippogryph");
+    const baron = defined(
+      army.units.find((u) => u.mount?.name === "Hippogryph"),
+    );
     expect(baron.name).toBe("Baron Guy de Bastille");
   });
 
   it("uses singular stat name for units without custom names", () => {
     const army = parseArmyList(darkElvesJson);
-    const medusa = army.units.find((u) => u.id.startsWith("bloodwrack-medusa"));
+    const medusa = defined(
+      army.units.find((u) => u.id.startsWith("bloodwrack-medusa")),
+    );
     expect(medusa).toBeTruthy();
     expect(medusa.name).toBe("Bloodwrack Medusa");
   });
 
   it("strips {renegade} from unit names", () => {
     const army = parseArmyList(lizardmenJson);
-    const slann = army.units.find((u) => u.id.startsWith("slann"));
+    const slann = defined(army.units.find((u) => u.id.startsWith("slann")));
     expect(slann).toBeTruthy();
     expect(slann.name).not.toContain("{");
     expect(slann.name).not.toContain("renegade");
@@ -30,8 +35,8 @@ describe("Unit name resolution", () => {
 
   it("strips {tomb kings} faction tag from unit names", () => {
     const army = parseArmyList(mcSkeletonHordeJson);
-    const skeletons = army.units.find((u) =>
-      u.id.startsWith("skeleton-warriors"),
+    const skeletons = defined(
+      army.units.find((u) => u.id.startsWith("skeleton-warriors")),
     );
     expect(skeletons).toBeTruthy();
     expect(skeletons.name).not.toContain("{");

@@ -1,3 +1,5 @@
+import { defined } from "./typed.js";
+import { byId } from "../dom.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { importArmy, loadStoredArmy, parseArmyList } from "../army.js";
 import {
@@ -33,7 +35,11 @@ describe("army storage — raw file is stored and re-parsed on load", () => {
   it("picks up settings changed after import without re-importing", () => {
     // War Hydra Stomp differs between stable and draft supplement rules.
     const hydraStomp = () =>
-      loadStoredArmy().units.find((u) => u.id.startsWith("war-hydra")).stomp;
+      defined(
+        defined(loadStoredArmy()).units.find((u) =>
+          u.id.startsWith("war-hydra"),
+        ),
+      ).stomp;
 
     importArmy(deRenegadeDraftJson);
     const stable = hydraStomp();
@@ -44,10 +50,12 @@ describe("army storage — raw file is stored and re-parsed on load", () => {
 
   it("re-applies the chosen core lore after re-parsing", () => {
     const army = importArmy(lizardmenJson);
-    const caster = army.units.find((u) => u.lores?.length > 1);
-    const other = caster.lores.find((l) => l !== caster.activeLore);
+    const caster = defined(army.units.find((u) => u.lores?.length > 1));
+    const other = defined(caster.lores.find((l) => l !== caster.activeLore));
     saveActiveLore(caster.id, other);
-    const loaded = loadStoredArmy().units.find((u) => u.id === caster.id);
+    const loaded = defined(
+      defined(loadStoredArmy()).units.find((u) => u.id === caster.id),
+    );
     expect(loaded.activeLore).toBe(other);
   });
 
@@ -70,8 +78,6 @@ describe("army storage — raw file is stored and re-parsed on load", () => {
     expect(getArmySource()).toBeNull();
 
     renderSetupScreen();
-    expect(document.getElementById("app").textContent).toContain(
-      "Please re-upload your army",
-    );
+    expect(byId("app").textContent).toContain("Please re-upload your army");
   });
 });

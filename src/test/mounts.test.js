@@ -1,3 +1,4 @@
+import { testUnit } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -74,11 +75,12 @@ describe("a mounted character's Toughness and Wounds", () => {
   });
 
   it("Unit Strength: chariot mount 5, howdah and monster as combined Wounds", () => {
-    const rider = (mount) => ({
-      strength: 1,
-      stats: [{ W: "3", troopType: ["RI", "Ch"] }],
-      mount: findMount(mount),
-    });
+    const rider = (mount) =>
+      testUnit({
+        strength: 1,
+        stats: [{ W: "3", troopType: ["RI", "Ch"] }],
+        mount: findMount(mount),
+      });
     expect(computeUnitStrength(rider("Chaos Chariot"))).toBe(5);
     expect(computeUnitStrength(rider("Ancient Stegadon"))).toBe(8);
     expect(computeUnitStrength(rider("Terrorgheist {mount}"))).toBe(8);

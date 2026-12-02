@@ -1,3 +1,4 @@
+import { defined, testArmy, testUnit } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { casualtiesOf, armyLosses } from "../context/casualties.js";
 import {
@@ -16,16 +17,17 @@ import { loadArmy } from "./helpers.js";
 
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
-const unit = (over = {}) => ({
-  id: "u.1",
-  name: "Spearmen",
-  category: "core",
-  strength: 20,
-  unitStrength: 20,
-  points: 150,
-  stats: [{ W: "1", T: "3" }],
-  ...over,
-});
+const unit = (over = {}) =>
+  testUnit({
+    id: "u.1",
+    name: "Spearmen",
+    category: "core",
+    strength: 20,
+    unitStrength: 20,
+    points: 150,
+    stats: [{ W: "1", T: "3" }],
+    ...over,
+  });
 
 beforeEach(() => {
   localStorage.clear();
@@ -106,8 +108,10 @@ describe("Victory Points a unit gives away (rulebook p. 286)", () => {
 describe("the army's running totals", () => {
   it("General slain: its points + 100; standard lost: +50", () => {
     const army = loadArmy("bretonnian-exiles");
-    const general = army.units.find((u) => u.isGeneral);
-    const knights = army.units.find((u) => /pegasus knight/i.test(u.name));
+    const general = defined(army.units.find((u) => u.isGeneral));
+    const knights = defined(
+      army.units.find((u) => /pegasus knight/i.test(u.name)),
+    );
     saveUnitStatus(general.id, "destroyed", true);
     saveUnitStatus(knights.id, "standardLost", true);
     const { conceded, bonuses, totalPoints, pointsLeft } = armyLosses(army);
@@ -119,7 +123,7 @@ describe("the army's running totals", () => {
 
   it("Peasantry: a peasant unit's standard isn't a trophy", () => {
     const army = loadArmy("bretonnian-exiles");
-    const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+    const yeomen = defined(army.units.find((u) => u.name === "Yeoman Guard"));
     saveUnitStatus(yeomen.id, "standardLost", true);
     expect(armyLosses(army).bonuses).toEqual([]);
     // and no Standard lost button for it
@@ -129,7 +133,7 @@ describe("the army's running totals", () => {
 
   it("Losses lists damaged units; the rest are folded under Unharmed", () => {
     const army = loadArmy("bretonnian-exiles");
-    const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+    const yeomen = defined(army.units.find((u) => u.name === "Yeoman Guard"));
     saveCasualties(yeomen.id, 5);
     const html = renderLossesPanel(army);
     expect(html.indexOf("Yeomen Guard")).toBeLessThan(html.indexOf("Unharmed"));
@@ -137,9 +141,11 @@ describe("the army's running totals", () => {
 
   it("casualties update the combat card's Unit Strength, for units without ranks too", () => {
     const army = loadArmy("bretonnian-exiles");
-    const yeomen = army.units.find((u) => u.name === "Mounted Yeoman");
+    const yeomen = defined(army.units.find((u) => u.name === "Mounted Yeoman"));
     saveCasualties(yeomen.id, 2);
-    const card = buildCombatEntries(army).find((c) => c.unitId === yeomen.id);
+    const card = defined(
+      buildCombatEntries(army).find((c) => c.unitId === yeomen.id),
+    );
     expect(card.strength).toBe(4);
     expect(card.unitStrength).toBe(8); // 2 per model
     resetGame();
@@ -166,7 +172,10 @@ describe("Current Score", () => {
 
   it("Losses is folded, with a count in its header", () => {
     const army = loadArmy("bretonnian-exiles");
-    saveCasualties(army.units.find((u) => u.name === "Yeoman Guard").id, 25);
+    saveCasualties(
+      defined(army.units.find((u) => u.name === "Yeoman Guard")).id,
+      25,
+    );
     const html = renderLossesPanel(army);
     expect(html).toMatch(/^\s*<details[^>]*data-fold="losses"(?![^>]*open)/);
     expect(text(html)).toMatch(/1 unit hit · 108 VP/);
@@ -175,7 +184,9 @@ describe("Current Score", () => {
 
 describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", () => {
   const bombard = () =>
-    loadArmy("bretonnian-exiles").units.find((u) => u.name === "Bombard");
+    defined(
+      loadArmy("bretonnian-exiles").units.find((u) => u.name === "Bombard"),
+    );
 
   it("two counters; either at zero destroys it", async () => {
     const { crewKey } = await import("../context/casualties.js");
@@ -193,9 +204,11 @@ describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", 
   it("on the combat card: the crew's Wounds, and -1 Attack per Wound lost", async () => {
     const { crewKey } = await import("../context/casualties.js");
     const army = loadArmy("bretonnian-exiles");
-    const b = army.units.find((u) => u.name === "Bombard");
+    const b = defined(army.units.find((u) => u.name === "Bombard"));
     saveCasualties(crewKey(b.id), 1);
-    const card = buildCombatEntries(army).find((c) => c.unitName === "Bombard");
+    const card = defined(
+      buildCombatEntries(army).find((c) => c.unitName === "Bombard"),
+    );
     expect(card.fighters.filter((f) => f.role === "crew")[0].a).toBe("2");
   });
 
@@ -209,8 +222,8 @@ describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", 
 describe("war machines: what can be hit now", () => {
   it("combat cards edit only the crew; their Shooting only the machine", async () => {
     const { renderCasualtyControls } = await import("../context/losses.js");
-    const b = loadArmy("bretonnian-exiles").units.find(
-      (u) => u.name === "Bombard",
+    const b = defined(
+      loadArmy("bretonnian-exiles").units.find((u) => u.name === "Bombard"),
     );
     const c = casualtiesOf(b);
     const combat = renderCasualtyControls(b.id, c, { context: "combat" });
@@ -226,11 +239,11 @@ describe("items against enemy magic", () => {
   it("the Obsidian Lodestone: your opponent's turn, not your Conjuration", async () => {
     const { renderMagicItemsContext } = await import("../context/items.js");
     const { resolveMagicItems } = await import("../parsers/resolve.js");
-    const army = {
+    const army = testArmy({
       units: [
         { name: "Hero", magicItems: resolveMagicItems(["Obsidian Lodestone"]) },
       ],
-    };
+    });
     expect(renderMagicItemsContext(army, "strategy", "conjuration")).toBe("");
     expect(renderMagicItemsContext(army, "strategy", null)).toContain(
       "Obsidian Lodestone",

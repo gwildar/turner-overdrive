@@ -1,3 +1,4 @@
+import { testArmy } from "./typed.js";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { saveRound } from "../state.js";
 
@@ -92,14 +93,14 @@ const { renderSpecialRulesContext } =
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function makeArmy(...rules) {
-  return {
+  return testArmy({
     units: rules.map((rule) => ({
       name: rule.displayName,
       specialRules: [{ displayName: rule.displayName, id: rule.id }],
       weapons: [],
       shootingWeapons: [],
     })),
-  };
+  });
 }
 
 beforeEach(() => saveRound(1));

@@ -1,3 +1,5 @@
+import { defined, testArmy, testUnit } from "./typed.js";
+import { find } from "../dom.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { buildCombatEntries } from "../context/combat-data.js";
 import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
@@ -22,7 +24,7 @@ beforeEach(() => {
 });
 
 const card = (army, name) =>
-  buildCombatEntries(army).find((c) => c.unitName === name);
+  defined(buildCombatEntries(army).find((c) => c.unitName === name));
 
 describe("Blessings of the Lady", () => {
   it("Bretonnia prays by default; the Exiles can't pray", () => {
@@ -50,13 +52,15 @@ describe("Blessings of the Lady", () => {
     const army = loadArmy("bretonnia");
     const id = card(army, "Knight of the Realm").unitId;
     saveBlessingLost(id, true);
-    const knights = buildCombatEntries(army).find((c) => c.unitId === id);
+    const knights = defined(
+      buildCombatEntries(army).find((c) => c.unitId === id),
+    );
     expect(knights.ward).toBeNull();
     expect(knights.blessing).toMatchObject({ has: false, lost: true });
     // a new game: blessed again
     resetGame();
     expect(
-      buildCombatEntries(army).find((c) => c.unitId === id).blessing,
+      defined(buildCombatEntries(army).find((c) => c.unitId === id)).blessing,
     ).toMatchObject({ has: true });
   });
 
@@ -69,7 +73,7 @@ describe("Blessings of the Lady", () => {
   });
 
   it("Warriors of Faith's 5+ needs the Blessing", () => {
-    const questing = {
+    const questing = testUnit({
       id: "q.1",
       name: "Questing Knights",
       specialRules: resolveSpecialRules(
@@ -77,8 +81,8 @@ describe("Blessings of the Lady", () => {
       ),
       magicItems: [],
       ward: "5+",
-    };
-    const army = { composition: "questing-host", units: [questing] };
+    });
+    const army = testArmy({ composition: "questing-host", units: [questing] });
     expect(wardWithBlessing(army, questing)).toBe("5+");
     savePrayed(false);
     expect(wardWithBlessing(army, questing)).toBeNull();
@@ -92,17 +96,17 @@ describe("First Turn screen", () => {
       getApp().querySelector("#pray-toggle")
     );
     expect(toggle.checked).toBe(true);
-    expect(
-      getApp().querySelector("#first-you-btn").hasAttribute("disabled"),
-    ).toBe(true);
+    expect(find(getApp(), "#first-you-btn").hasAttribute("disabled")).toBe(
+      true,
+    );
   });
 
   it("Exiles: no prayer (Reclaimed Glory)", () => {
     renderFirstTurnScreen(loadArmy("bretonnian-exiles"));
     expect(getApp().querySelector("#pray-toggle")).toBeNull();
-    expect(
-      getApp().querySelector("#first-you-btn").hasAttribute("disabled"),
-    ).toBe(false);
+    expect(find(getApp(), "#first-you-btn").hasAttribute("disabled")).toBe(
+      false,
+    );
   });
 
   it("other armies: no prayer", () => {
@@ -132,9 +136,13 @@ describe("Exiles: Reclaimed Glory", () => {
     });
     saveBlessingGained(pegasi().unitId);
     expect(pegasi().ward).toBe(BLESSING_WARD);
-    expect(pegasi().blessing.has).toBe(true);
+    expect(defined(pegasi().blessing).has).toBe(true);
     saveBlessingLost(pegasi().unitId, true);
     expect(pegasi().ward).toBeNull();
-    expect(pegasi().blessing).toEqual({ has: false, lost: true, earned: true });
+    expect(pegasi().blessing).toEqual({
+      has: false,
+      lost: true,
+      earned: true,
+    });
   });
 });

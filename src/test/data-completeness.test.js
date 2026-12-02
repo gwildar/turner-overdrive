@@ -155,7 +155,7 @@ describe("data completeness against Battle Builder's catalog", () => {
         try {
           renderGameScreen(army);
         } catch (e) {
-          errors.push(`${subPhase.id}: ${e.message}`);
+          errors.push(`${subPhase.id}: ${String(e)}`);
         }
       }
       saveIsOpponentTurn(true);
@@ -164,7 +164,7 @@ describe("data completeness against Battle Builder's catalog", () => {
         try {
           renderOpponentTurnScreen(army);
         } catch (e) {
-          errors.push(`opponent ${phase.id}: ${e.message}`);
+          errors.push(`opponent ${phase.id}: ${String(e)}`);
         }
       });
       expect(errors).toEqual([]);

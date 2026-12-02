@@ -1,3 +1,4 @@
+import { defined, testArmy, partial } from "./typed.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
@@ -28,7 +29,7 @@ describe("buildCombatEntries", () => {
     const rows = buildCombatEntries(army);
     const entry = rows[0];
     expect(entry).toHaveProperty("unitName");
-    const rider = entry.fighters.find((f) => f.role === "rider");
+    const rider = defined(entry.fighters.find((f) => f.role === "rider"));
     expect(Array.isArray(rider.weapons)).toBe(true);
     expect(Array.isArray(entry.combatRules)).toBe(true);
     expect(entry).toHaveProperty("iNum");
@@ -79,7 +80,7 @@ describe("buildCombatLeadershipData", () => {
   });
 
   it("returns empty rows for empty army", () => {
-    const { rows } = buildCombatLeadershipData({ units: [] });
+    const { rows } = buildCombatLeadershipData(testArmy({ units: [] }));
     expect(rows).toEqual([]);
   });
 });
@@ -99,7 +100,11 @@ describe("staticCombatResult", () => {
         hasStandard: true,
         hasMusician: true,
       }),
-      [{ magicItems: [{ name: "War Banner", combatResBonus: 1 }] }],
+      [
+        partial({
+          magicItems: [partial({ name: "War Banner", combatResBonus: 1 })],
+        }),
+      ],
     );
     expect(cr).toEqual({
       total: 3,
@@ -109,7 +114,8 @@ describe("staticCombatResult", () => {
   });
 
   it("a unit with the BSB gets Battle Standard +1, on top of its own standard", () => {
-    const bsb = { isBSB: true, hasStandard: true, magicItems: [] };
+    /** @type {import("../types").Unit} */
+    const bsb = partial({ isBSB: true, hasStandard: true, magicItems: [] });
     expect(
       staticCombatResult(unit({ hasStandard: true }), [bsb]),
     ).toMatchObject({
@@ -156,26 +162,30 @@ describe("buildDefensiveStatsEntries", () => {
   });
 
   it("returns empty array for empty army", () => {
-    expect(buildDefensiveStatsEntries({ units: [] })).toEqual([]);
+    expect(buildDefensiveStatsEntries(testArmy({ units: [] }))).toEqual([]);
   });
 });
 
 describe("buildCombatLeadershipData — Large Target mounts extend command range", () => {
   it('a General on a Large Target mount (Dreadlord on Black Dragon) has an 18" Inspiring Presence', () => {
     const army = loadArmy("dark-elves");
-    expect(army.units.find((u) => u.isGeneral).mount.name).toBe("Black Dragon");
+    expect(
+      defined(defined(army.units.find((u) => u.isGeneral)).mount).name,
+    ).toBe("Black Dragon");
     expect(buildCombatLeadershipData(army).generalRange).toBe(18);
   });
 
   it('a BSB on a Large Target mount (Griffon) has an 18" Hold Your Ground', () => {
     const army = loadArmy("santas-jolly-elves");
-    expect(army.units.find((u) => u.isBSB).mount.name).toBe("Griffon");
+    expect(defined(defined(army.units.find((u) => u.isBSB)).mount).name).toBe(
+      "Griffon",
+    );
     expect(buildCombatLeadershipData(army).bsbRange).toBe(18);
   });
 
   it('a General without Large Target keeps 12"', () => {
     const army = loadArmy("dark-elves");
-    const general = army.units.find((u) => u.isGeneral);
+    const general = defined(army.units.find((u) => u.isGeneral));
     general.mount = null;
     addCombatProfile(general); // re-worked out, as when the army is read
     expect(buildCombatLeadershipData(army).generalRange).toBe(12);
@@ -184,12 +194,12 @@ describe("buildCombatLeadershipData — Large Target mounts extend command range
 
 describe("buildCombatEntries — combat rules granted by the mount", () => {
   const entryFor = (army, name) =>
-    buildCombatEntries(army).find((e) => e.unitName === name);
+    defined(buildCombatEntries(army).find((e) => e.unitName === name));
 
   it("a Baron on a Bretonnian Warhorse shows Counter Charge and First Charge", () => {
     const army = loadArmy("bretonnia");
-    const baron = army.units.find((u) => u.name === "Baron");
-    expect(baron.mount.name).toBe("Bretonnian Warhorse");
+    const baron = defined(army.units.find((u) => u.name === "Baron"));
+    expect(defined(baron.mount).name).toBe("Bretonnian Warhorse");
     const rules = entryFor(army, "Baron").combatRules;
     expect(rules).toContain("Counter Charge");
     expect(rules).toContain("First Charge");
@@ -202,8 +212,10 @@ describe("buildCombatEntries — combat rules granted by the mount", () => {
 
   it("marks Strike First from a mount as the mount's", () => {
     const army = loadArmy("bretonnia");
-    army.units.find((u) => u.name === "Baron").mount.rules.push("Strike First");
-    addCombatProfile(army.units.find((u) => u.name === "Baron")); // re-worked out, as when the army is read
+    defined(
+      defined(army.units.find((u) => u.name === "Baron")).mount,
+    ).rules.push("Strike First");
+    addCombatProfile(defined(army.units.find((u) => u.name === "Baron"))); // re-worked out, as when the army is read
     expect(entryFor(army, "Baron").combatRules).toContain(
       "Strike First (mount)",
     );
@@ -211,7 +223,7 @@ describe("buildCombatEntries — combat rules granted by the mount", () => {
 
   it("does not list a mount rule twice when the rider has it too", () => {
     const army = loadArmy("bretonnia");
-    const baron = army.units.find((u) => u.name === "Baron");
+    const baron = defined(army.units.find((u) => u.name === "Baron"));
     baron.specialRules.push({
       id: "first charge",
       displayName: "First Charge",
@@ -226,8 +238,10 @@ describe("buildCombatEntries — combat rules granted by the mount", () => {
 describe("buildCombatEntries — sorting by Initiative", () => {
   it("gives every entry a numeric Initiative, even on a mount with I '-' (Cauldron of Blood)", () => {
     const army = loadArmy("de-renegade-draft");
-    const hag = army.units.find((u) => u.mount?.name === "Cauldron of Blood");
-    expect(hag?.mount.i).toBe("-");
+    const hag = defined(
+      army.units.find((u) => u.mount?.name === "Cauldron of Blood"),
+    );
+    expect(defined(hag?.mount).i).toBe("-");
     for (const e of buildCombatEntries(army)) {
       expect(Number.isFinite(e.iNum)).toBe(true);
     }
@@ -244,8 +258,8 @@ describe("buildCombatEntries — sorting by Initiative", () => {
 describe("a mount that doesn't fight", () => {
   it("a Cauldron of Blood (A -) has no weapon row of its own", () => {
     const army = loadArmy("de-renegade-draft");
-    const hag = buildCombatEntries(army).find((e) =>
-      /Death Hag/.test(e.unitName),
+    const hag = defined(
+      buildCombatEntries(army).find((e) => /Death Hag/.test(e.unitName)),
     );
     expect(hag.fighters.some((f) => f.role === "mount")).toBe(false);
     // its crew still fight
@@ -256,14 +270,18 @@ describe("a mount that doesn't fight", () => {
 describe("a joined character's own mount", () => {
   it("fights alongside them, as on their own card (Lady Élisse on Ariandir)", () => {
     const army = loadArmy("bretonnia");
-    const lady = army.units.find((u) => /Élisse/.test(u.name));
-    const host = army.units.find((u) => u.category !== "characters");
+    const lady = defined(army.units.find((u) => /Élisse/.test(u.name)));
+    const host = defined(army.units.find((u) => u.category !== "characters"));
     saveCharacterAssignments({ [lady.id]: host.id });
-    const card = buildCombatEntries(army).find((e) => e.unitId === host.id);
-    const profile = card.assignedCharProfiles.find((c) => c.id === lady.id);
-    expect(profile.mount.name).toBe("Ariandir");
-    expect(profile.mount.a).toBe(2);
-    expect(profile.mount.armourBane).toBe(2);
+    const card = defined(
+      buildCombatEntries(army).find((e) => e.unitId === host.id),
+    );
+    const profile = defined(
+      card.assignedCharProfiles.find((c) => c.id === lady.id),
+    );
+    expect(defined(profile.mount).name).toBe("Ariandir");
+    expect(defined(profile.mount).a).toBe(2);
+    expect(defined(profile.mount).armourBane).toBe(2);
     saveCharacterAssignments({});
   });
 });

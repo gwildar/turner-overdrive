@@ -1,3 +1,5 @@
+import { defined } from "./typed.js";
+import { find } from "../dom.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   templateCoverage,
@@ -92,14 +94,16 @@ describe("blast template tool", () => {
   });
 
   const tool = () => document.getElementById("blast-tool");
-  const results = () => tool().querySelector("#blast-results").textContent;
+  const results = () => find(defined(tool()), "#blast-results").textContent;
 
   it("opens as a dialog with the unit, template and results", () => {
     openBlastTemplateTool({ size: 5 });
-    expect(tool().getAttribute("role")).toBe("dialog");
-    expect(tool().querySelectorAll("#blast-board rect")).toHaveLength(20);
+    expect(defined(tool()).getAttribute("role")).toBe("dialog");
+    expect(defined(tool()).querySelectorAll("#blast-board rect")).toHaveLength(
+      20,
+    );
     expect(
-      tool().querySelector('[data-size="5"]').getAttribute("aria-pressed"),
+      find(defined(tool()), '[data-size="5"]').getAttribute("aria-pressed"),
     ).toBe("true");
     expect(results()).toContain("Hit automatically");
     expect(results()).toContain("of 20 models");
@@ -107,19 +111,21 @@ describe("blast template tool", () => {
 
   it("changing the formation redraws the unit and is remembered", () => {
     openBlastTemplateTool();
-    tool().querySelector('[data-step="blast-files"][data-delta="1"]').click();
-    expect(tool().querySelectorAll("#blast-board rect")).toHaveLength(24);
+    find(defined(tool()), '[data-step="blast-files"][data-delta="1"]').click();
+    expect(defined(tool()).querySelectorAll("#blast-board rect")).toHaveLength(
+      24,
+    );
     expect(getTemplateToolSettings().files).toBe(6);
   });
 
   it("nudges the template half an inch and shows where it is", () => {
     openBlastTemplateTool();
-    const offset = () => tool().querySelector("#blast-offset").textContent;
+    const offset = () => find(defined(tool()), "#blast-offset").textContent;
     expect(offset()).toBe("Centred");
-    tool().querySelector('[data-nudge="-1,0"]').click();
-    tool().querySelector('[data-nudge="-1,0"]').click();
+    find(defined(tool()), '[data-nudge="-1,0"]').click();
+    find(defined(tool()), '[data-nudge="-1,0"]').click();
     expect(offset()).toBe('1" left');
-    tool().querySelector("[data-centre]").click();
+    find(defined(tool()), "[data-centre]").click();
     expect(offset()).toBe("Centred");
   });
 
@@ -128,7 +134,9 @@ describe("blast template tool", () => {
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     expect(tool()).toBeNull();
     openBlastTemplateTool();
-    /** @type {HTMLElement} */ (tool().querySelector("#blast-close")).click();
+    /** @type {HTMLElement} */ (
+      defined(tool()).querySelector("#blast-close")
+    ).click();
     expect(tool()).toBeNull();
   });
 });

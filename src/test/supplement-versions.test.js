@@ -1,3 +1,5 @@
+import { defined, testArmy, findAll } from "./typed.js";
+import { find } from "../dom.js";
 import { describe, it, expect, afterEach } from "vitest";
 import {
   getRuleset,
@@ -88,9 +90,9 @@ describe("supplement data never leaks into a standard army", () => {
     saveSupplementVersion("de-renegade", "v1.5.2.2");
     const army = parseArmyList(standardDarkElvesJson);
     expect(army.supplementVersion).toBeNull();
-    const hag = army.units.find((u) => u.id.startsWith("death-hag"));
-    expect(hag.mount.m).toBe(2);
-    const hydra = army.units.find((u) => u.id.startsWith("war-hydra"));
+    const hag = defined(army.units.find((u) => u.id.startsWith("death-hag")));
+    expect(defined(hag.mount).m).toBe(2);
+    const hydra = defined(army.units.find((u) => u.id.startsWith("war-hydra")));
     expect(hydra.specialRules.map((r) => r.id)).not.toContain(
       "if one head is severed",
     );
@@ -123,19 +125,21 @@ describe("versions are kept apart", () => {
 
 describe("army card — Renegade rules version picker", () => {
   const picker = () =>
-    getApp().querySelector("select[data-supplement-composition]");
+    /** @type {HTMLSelectElement | null} */ (
+      getApp().querySelector("select[data-supplement-composition]")
+    );
 
   it("shows below the unit strength for a Renegade army, above the units", () => {
     importArmy(deRenegadeJson);
     renderSetupScreen();
-    const select = picker();
+    const select = defined(picker());
     expect(select).not.toBeNull();
     expect(select.dataset.supplementComposition).toBe("de-renegade");
     // In the army card: after the unit strength line, before the unit list
-    const strength = [...getApp().querySelectorAll("p")].find((p) =>
+    const strength = findAll(getApp(), "p").find((p) =>
       p.textContent.includes("Unit Strength"),
     );
-    const firstCategory = getApp().querySelector("h3");
+    const firstCategory = find(getApp(), "h3");
     const after = (a, b) =>
       Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     expect(after(strength, select)).toBe(true);
@@ -152,12 +156,12 @@ describe("army card — Renegade rules version picker", () => {
   it("saves the chosen version and applies it to the army straight away", () => {
     importArmy(deRenegadeJson);
     renderSetupScreen();
-    const select = /** @type {HTMLSelectElement} */ (picker());
+    const select = defined(/** @type {HTMLSelectElement} */ (picker()));
     select.value = "v1.5.2.2";
     select.dispatchEvent(new Event("change"));
     expect(getSupplementVersion("de-renegade")).toBe("v1.5.2.2");
     expect(/** @type {HTMLSelectElement} */ (picker()).value).toBe("v1.5.2.2");
-    expect(loadStoredArmy().supplementVersion).toBe("v1.5.2.2");
+    expect(defined(loadStoredArmy()).supplementVersion).toBe("v1.5.2.2");
   });
 });
 
@@ -172,18 +176,13 @@ describe("every supplement rule can be found by its name", () => {
       ),
     ),
   ];
-  it.each(layers.flatMap((l) => (l.specialRules || []).map((r) => [r.id, r])))(
-    "%s",
-    (id, rule) => {
-      const keys = [rule.id, ...(rule.aliases || [])].map((k) =>
-        k.toLowerCase(),
-      );
-      const name = rule.displayName.toLowerCase();
-      const byName =
-        keys.includes(name) || keys.some((k) => k.startsWith(name + " {"));
-      expect(byName || ID_ONLY.has(id)).toBe(true);
-    },
-  );
+  it.each(layers.flatMap((l) => l.specialRules || []))("$id", (rule) => {
+    const keys = [rule.id, ...(rule.aliases || [])].map((k) => k.toLowerCase());
+    const name = rule.displayName.toLowerCase();
+    const byName =
+      keys.includes(name) || keys.some((k) => k.startsWith(name + " {"));
+    expect(byName || ID_ONLY.has(rule.id)).toBe(true);
+  });
 });
 
 describe("Chaos Dwarfs Renegade: v1.5 vs the v1.5.2.2 draft", () => {
@@ -294,16 +293,17 @@ describe("Vampire Counts Renegade: v1.5 vs the v1.5.3.1 draft", () => {
   });
 
   it("Wailing Dirge (-2) takes the draft's bracketed modifier wording", () => {
-    const army = (rs) => ({
-      composition: "vc-renegade",
-      supplementVersion: rs.version,
-      units: [
-        {
-          name: "T",
-          specialRules: resolveSpecialRules("Wailing Dirge (-2)", rs),
-        },
-      ],
-    });
+    const army = (rs) =>
+      testArmy({
+        composition: "vc-renegade",
+        supplementVersion: rs.version,
+        units: [
+          {
+            name: "T",
+            specialRules: resolveSpecialRules("Wailing Dirge (-2)", rs),
+          },
+        ],
+      });
     expect(renderSpecialRulesContext(army(draft), { id: "shoot" })).toMatch(
       /modifier in brackets/,
     );
@@ -339,11 +339,14 @@ describe("Daemons of Chaos: core fixes and the v1.5.2.1 draft", () => {
   });
 
   it("the draft's Daemonic rolls on the Reign of Chaos each turn", () => {
-    const army = (rs) => ({
-      composition: "doc-renegade",
-      supplementVersion: rs.version,
-      units: [{ name: "D", specialRules: resolveSpecialRules("Daemonic", rs) }],
-    });
+    const army = (rs) =>
+      testArmy({
+        composition: "doc-renegade",
+        supplementVersion: rs.version,
+        units: [
+          { name: "D", specialRules: resolveSpecialRules("Daemonic", rs) },
+        ],
+      });
     expect(
       renderSpecialRulesContext(army(draft), { id: "start-of-turn" }),
     ).toContain("Chaotic Surge");
@@ -363,9 +366,11 @@ describe("Daemons of Chaos: core fixes and the v1.5.2.1 draft", () => {
 describe("a draft version takes rules away as well as adding them", () => {
   afterEach(() => localStorage.clear());
   const medusaRules = () =>
-    parseArmyList(deRenegadeListJson)
-      .units.find((u) => /medusa/i.test(u.name))
-      .specialRules.map((r) => r.displayName);
+    defined(
+      defined(parseArmyList(deRenegadeListJson)).units.find((u) =>
+        /medusa/i.test(u.name),
+      ),
+    ).specialRules.map((r) => r.displayName);
 
   it("v1.5 Bloodwrack Medusa keeps Frenzy", () => {
     expect(medusaRules()).toContain("Frenzy");
@@ -382,8 +387,10 @@ describe("a draft version takes rules away as well as adding them", () => {
 describe("Doomfire Warlocks' Dark Runes by version", () => {
   afterEach(() => localStorage.clear());
   const warlocks = () =>
-    parseArmyList(deRenegadeListJson).units.find((u) =>
-      /doomfire/i.test(u.name),
+    defined(
+      parseArmyList(deRenegadeListJson).units.find((u) =>
+        /doomfire/i.test(u.name),
+      ),
     );
   it("v1.5: 5+ Ward against non-magical attacks", () => {
     expect(warlocks().ward).toBe("5+ (vs non-magical)");

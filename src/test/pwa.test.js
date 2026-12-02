@@ -1,3 +1,4 @@
+import { defined } from "./typed.js";
 import { describe, it, expect, vi } from "vitest";
 
 vi.mock("virtual:pwa-register", () => ({ registerSW: vi.fn() }));
@@ -20,9 +21,11 @@ describe("checking for a new version", () => {
     const { registerSW } = await import("virtual:pwa-register");
     const { setupAutoUpdate } = await import("../pwa.js");
     setupAutoUpdate();
-    const { onRegisteredSW } = vi.mocked(registerSW).mock.calls.at(-1)[0];
+    const { onRegisteredSW } = defined(
+      defined(vi.mocked(registerSW).mock.calls.at(-1))[0],
+    );
     const update = vi.fn().mockResolvedValue(undefined);
-    onRegisteredSW("/sw.js", /** @type {any} */ ({ update }));
+    defined(onRegisteredSW)("/sw.js", /** @type {any} */ ({ update }));
     Object.defineProperty(document, "visibilityState", {
       value: "visible",
       configurable: true,

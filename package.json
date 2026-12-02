@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint",
-    "typecheck": "tsc -p . && tsc -p tsconfig.scripts.json",
+    "typecheck": "tsc -p . && tsc -p tsconfig.tests.json && tsc -p tsconfig.scripts.json",
     "prepare": "git config core.hooksPath .githooks",
     "prettier": "prettier --write .",
     "crawl:rules": "node scripts/crawl-tow-rules.mjs",

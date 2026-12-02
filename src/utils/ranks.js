@@ -175,6 +175,20 @@ export function lanceRanks(models, { perRank, max }) {
 }
 
 /**
+ * The fewest models that claim +1, and how wide they must be: two ranks
+ * of perRank, or with a big base perRank beside it (xx ▮▮▮ xxx)
+ * @param {{ perRank: number, max: number }} rules
+ * @param {import("../types").Footprint | null} [block]
+ * @returns {{ models: number, width: number }}
+ */
+export function firstBonus(rules, block = null) {
+  const width = rules.perRank + (block?.files ?? 0);
+  for (let models = 1; ; models++)
+    if (blockRanks(models, width, rules, block).bonus > 0)
+      return { models, width };
+}
+
+/**
  * Casualties a unit can take before its bonus drops, or null when it has
  * none to lose
  * @param {number} models

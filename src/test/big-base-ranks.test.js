@@ -1,5 +1,10 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { blockRanks, rankBonus } from "../utils/ranks.js";
+import {
+  blockRanks,
+  firstBonus,
+  rankBonus,
+  widestAtBestBonus,
+} from "../utils/ranks.js";
 import { formationOf } from "../context/formation.js";
 import {
   saveCasualties,
@@ -154,6 +159,20 @@ describe("blockRanks", () => {
   it("under 5 wide no rank counts", () => {
     expect(blockRanks(12, 3, RI, F).bonus).toBe(0);
   });
+
+  it("+1 first comes at 10 models 8 wide: xx ▮▮▮ xxx", () => {
+    expect(firstBonus(RI, F)).toEqual({ models: 10, width: 8 });
+    expect(blockRanks(10, 8, RI, F).bonus).toBe(1);
+    expect(blockRanks(9, 8, RI, F).bonus).toBe(0);
+  });
+
+  it("without a block, +1 first comes at two ranks of 5", () => {
+    expect(firstBonus(RI, null)).toEqual({ models: 10, width: 5 });
+  });
+
+  it("the widest at best bonus: 30 models with the block, 15 wide (12 · ▮▮▮)", () => {
+    expect(widestAtBestBonus(30, RI, F)).toBe(15);
+  });
 });
 
 describe("formationOf with a big base", () => {
@@ -204,6 +223,14 @@ describe("formationOf with a big base", () => {
     const f = defined(formationOf(witchElves, [hag]));
     expect(f.models).toBe(witchElves.strength - 2);
     expect(f.block?.files).toBe(3);
+  });
+
+  it("one rank can be as wide as the models and the block together", () => {
+    const { hag, witchElves } = pieces();
+    saveFormationWidth(witchElves.id, witchElves.strength + 3);
+    expect(formationOf(witchElves, [hag], { atStart: true })?.width).toBe(
+      witchElves.strength + 3,
+    );
   });
 
   it("no block without the Cauldron", () => {

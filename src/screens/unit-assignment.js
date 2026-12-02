@@ -11,7 +11,7 @@ import {
   saveFormationMode,
 } from "../state.js";
 import { formationOf } from "../context/formation.js";
-import { troopTypeOf, blockRanks } from "../utils/ranks.js";
+import { troopTypeOf, blockRanks, firstBonus } from "../utils/ranks.js";
 import {
   FORMATION_NAMES,
   formationNow,
@@ -253,6 +253,20 @@ function renderModeSwitch(unit) {
 }
 
 /**
+ * What +1 takes: two ranks of perRank, or with a big base perRank beside
+ * it in a rank (5 beside a Cauldron: xx ▮▮▮ xxx, 8 wide)
+ * @param {import("../types").Formation} f
+ */
+function firstBonusHint(f) {
+  const { models, width } = firstBonus(f, f.block);
+  if (!f.block)
+    return `Needs ${models} models in ranks of ${f.perRank} for +1.`;
+  const left = Math.floor(f.perRank / 2);
+  const row = `${"x".repeat(left)} ${"▮".repeat(f.block.files)} ${"x".repeat(f.perRank - left)}`;
+  return `Needs ${models} models ${width} wide for +1: ${f.perRank} beside the ${f.block.name} in a rank (<span class="font-mono">${row}</span>).`;
+}
+
+/**
  * The formation: Ranks or Lance, the width (in ranks), the block, its Rank
  * Bonus, width suggestions and how many casualties it can take
  * @param {import("../types").Unit} unit
@@ -304,10 +318,7 @@ function renderFormation(unit, f) {
           ? [{ width: f.widestAtBest, label: "widest at best bonus" }]
           : []),
       ];
-  const hint =
-    f.bonus === 0
-      ? `Needs ${f.perRank * 2} models in ranks of ${f.perRank} for +1.`
-      : casualties;
+  const hint = f.bonus === 0 ? firstBonusHint(f) : casualties;
   return `
     <div class="mt-2 space-y-1.5">
       ${renderModeSwitch(unit)}
@@ -480,7 +491,9 @@ function bindFormationsScreen(army) {
       const f = unit && formationOf(unit, joined, { atStart: true });
       if (!f) return;
       const width = f.width + Number(btn.dataset.delta);
-      if (width < (f.block?.files ?? 1) || width > f.startModels) return; // one rank at most
+      // one rank at most: every model, and the block's places
+      const widest = f.startModels + (f.block?.files ?? 0);
+      if (width < (f.block?.files ?? 1) || width > widest) return;
       saveFormationWidth(unit.id, width);
       renderUnitAssignmentScreen(army);
     });

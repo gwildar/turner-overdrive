@@ -300,6 +300,25 @@ describe("Formations: a Cauldron of Blood in the Witch Elves' ranks", () => {
     expect(summary).not.toContain("rear rank doesn't count");
   });
 
+  it("with no bonus, says +1 needs ranks of 8 with the Cauldron in the middle", () => {
+    saveFormationWidth(witchElves.id, 3);
+    renderUnitAssignmentScreen(army);
+    const text = card().textContent ?? "";
+    expect(text).toContain("Needs 10 models 8 wide for +1");
+    expect(text).toContain("5 beside the Cauldron of Blood");
+    expect(text).toContain("xx ▮▮▮ xxx");
+    expect(text).not.toContain("in ranks of 5 for +1");
+  });
+
+  it("can be as wide as the Witch Elves and the Cauldron in one rank", () => {
+    saveFormationWidth(witchElves.id, witchElves.strength + 2);
+    renderUnitAssignmentScreen(army);
+    find(card(), '[data-width-unit][data-delta="1"]').click();
+    expect(getFormations()[witchElves.id]).toBe(witchElves.strength + 3);
+    find(card(), '[data-width-unit][data-delta="1"]').click();
+    expect(getFormations()[witchElves.id]).toBe(witchElves.strength + 3);
+  });
+
   it("can't be narrower than the Cauldron", () => {
     saveFormationWidth(witchElves.id, 3);
     renderUnitAssignmentScreen(army);

@@ -64,16 +64,22 @@ pack every year, so next year's pack should be mostly a data change.
   - shows its set-up steps (deployment, first turn, its special rules).
     The Deployment step shows the map and the scenario's set-up steps again
     (Scenario 3's reserves roll among them).
-- **Scoring.**
-  - King of the Hill: each turn's score records who held the hill (you,
-    your opponent, nobody), 100 VP to the holder.
-  - Secret objective: at the start you pick yours from the pack's list; at
-    the end you record how you did and enter your opponent's reward. Both
-    go into the final totals. Rewards come in three kinds, set in the pack
-    data (builder's call): fixed (a tick: 150 VP), per time (a count: 50
-    VP each Fated dispel), and tiered (a choice: 2, 3, 4+ standards for
-    50, 100, 150 VP).
-  - Game over: totals laid out like the pack's score sheet.
+- **Scoring.** The app isn't the score sheet: the final, canonical score
+  goes into Best Coast Pairings, Good Game Club or Old World Rankings. The
+  app helps with two things: what you give your opponent (your losses, as
+  today) and what you score from the scenario. Of your opponent's, it
+  tracks only the per-turn objectives, so you both agree turn by turn.
+  - King of the Hill: like Strategic Locations, each turn records who held
+    the hill (you, your opponent, nobody); 100 VP to the holder.
+  - Secret objective (yours only): at the start you pick it from the pack's
+    list; at the end you record how you did. Rewards come in three kinds,
+    set in the pack data (builder's call): fixed (a tick: 150 VP), per time
+    (a count: 50 VP each Fated dispel), and tiered (a choice: 2, 3, 4+
+    standards for 50, 100, 150 VP).
+  - Game over: what you scored from the scenario, in VP: the hill,
+    Strategic Locations held (×30), your secret objective; beside the VP
+    your losses give away (as today). Baggage Trains, Special Features and
+    Domination stay as today's "score by hand" cards.
 - **Reminders in the right phase** (the app's "Don't forget" cards, and the
   rules at the step):
   - Scenario 2: no Vanguard moves (Deployment); the hill is scored at the
@@ -101,7 +107,9 @@ pack every year, so next year's pack should be mostly a data change.
   the app records it.
 - Event-level tracking: the six Secret objectives in a muster list, and
   which have been used at an event.
-- Scoring your opponent's secret objective for them (you enter its reward).
+- A full score sheet, or the opponent's score: their secret objective,
+  what they killed, a result or tournament points. That's for the pairing
+  apps.
 - Changing the existing secondary objectives' rules or VP.
 
 ## Anti-goals

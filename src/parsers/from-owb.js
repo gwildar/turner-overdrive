@@ -7,20 +7,23 @@
 
 import { armyFromList, wizardLevelIn } from "./army-from-list.js";
 
-/** Returns name_en values for all active items in an array (safe if arr is not an array). */
 /**
  * A Wizard's Level of Wizardry: from the active "Level N Wizard" option
  * (under "Wizard"), or a fixed level in the rules text ("Level 4 Wizard",
  * "Level 3 (or 4) Wizard": the first); null if neither says
- * @param {any[]} options
+ * @param {import("../types").OwbOption[] | undefined} options
  * @param {string} rulesText
  * @returns {number | null}
  */
 function levelOfWizardry(options, rulesText) {
-  /** @param {any[]} opts */
+  /**
+   * @param {import("../types").OwbOption[] | undefined} opts
+   * @returns {number | null}
+   */
   const fromOptions = (opts) => {
     for (const o of opts || []) {
       if (!o?.active) continue;
+      /** @type {number | null} */
       const level = wizardLevelIn(o.name_en) ?? fromOptions(o.options);
       if (level) return level;
     }
@@ -29,6 +32,11 @@ function levelOfWizardry(options, rulesText) {
   return fromOptions(options) ?? wizardLevelIn(rulesText);
 }
 
+/**
+ * The names of the active options in a list (none if it isn't a list)
+ * @param {import("../types").OwbOption[] | undefined} arr
+ * @returns {string[]}
+ */
 function collectActive(arr) {
   if (!Array.isArray(arr)) return [];
   return arr.filter((item) => item.active).map((item) => item.name_en);
@@ -36,10 +44,15 @@ function collectActive(arr) {
 
 /**
  * Calculate unit points from OWB raw data
+ * @param {import("../types").OwbUnit} raw
  */
 function calculateUnitPoints(raw) {
   let pts = (raw.points || 0) * (raw.strength || 1);
 
+  /**
+   * @param {import("../types").OwbOption[] | undefined} items
+   * @param {boolean} [recurse] - count active options' own options too
+   */
   const addActivePoints = (items, recurse = false) => {
     if (!Array.isArray(items)) return;
     for (const item of items) {
@@ -103,7 +116,11 @@ function calculateUnitPoints(raw) {
   return pts;
 }
 
-/** @param {any} raw @returns {any[]} every item chosen in the unit's slots */
+/**
+ * Every item chosen in the unit's slots
+ * @param {import("../types").OwbUnit} raw
+ * @returns {import("../types").OwbItem[]}
+ */
 const selectedItems = (raw) =>
   Array.isArray(raw.items)
     ? raw.items.flatMap((slot) =>
@@ -115,7 +132,7 @@ const selectedItems = (raw) =>
  * The unit's special rules text: the composition's own if it has one
  * (ok-renegade overrides), then its active options' names (Ambushers,
  * Scouts, The Grail Vow)
- * @param {any} raw
+ * @param {import("../types").OwbUnit} raw
  * @param {string} armyComposition
  * @param {string[]} activeOptions
  */
@@ -132,7 +149,10 @@ function rulesTextOf(raw, armyComposition, activeOptions) {
     .join(", ");
 }
 
-/** The list's unit categories, in the order they're read */
+/**
+ * The list's unit categories, in the order they're read
+ * @type {("characters" | "core" | "special" | "rare" | "mercenaries" | "allies" | "lords" | "heroes")[]}
+ */
 const OWB_CATEGORIES = [
   "characters",
   "core",
@@ -172,7 +192,7 @@ export function checkOwbList(json) {
 
 /**
  * One unit of an Old World Builder list as the app's list format
- * @param {any} raw
+ * @param {import("../types").OwbUnit} raw
  * @param {import("../types").UnitCategory} category
  * @param {string} composition
  * @returns {import("../types").ListUnit}
@@ -229,7 +249,8 @@ function owbUnit(raw, category, composition) {
 
 /**
  * An Old World Builder list as the app's list format
- * @param {any} json - the parsed .owb.json file (checked by checkOwbList)
+ * @param {import("../types").OwbList} json - the parsed .owb.json file
+ *   (checked by checkOwbList)
  * @returns {import("../types").ListArmy}
  */
 function owbToList(json) {

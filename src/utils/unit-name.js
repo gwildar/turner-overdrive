@@ -16,7 +16,11 @@ const SINGULARS = new Map(
   IRREGULAR.map(([one, many]) => [many.toLowerCase(), one]),
 );
 
-/** "Man" → "Men", "man" → "men" (keeping the capital) */
+/**
+ * "Man" → "Men", "man" → "men" (keeping the capital)
+ * @param {string} word
+ * @param {string} to
+ */
 const swapMan = (word, to) =>
   word.slice(0, -3) +
   (word.at(-3) === "M" ? to[0].toUpperCase() : to[0]) +
@@ -57,19 +61,27 @@ export function plainLabel({ name, strength = 1, customName = false }) {
   return strength > 1 ? `${shown} x${strength}` : shown;
 }
 
-/** "Witch Elves", 1 → "Witch Elf"; "Witch Elf", 24 → "Witch Elves" */
+/**
+ * "Witch Elves", 1 → "Witch Elf"; "Witch Elf", 24 → "Witch Elves"
+ * @param {string} name
+ * @param {number} strength
+ */
 export function displayUnitName(name, strength) {
   const singular = toSingular(name);
   return strength > 1 ? toPlural(singular) : singular;
 }
 
+/**
+ * @param {string} name
+ * @returns {string}
+ */
 function toSingular(name) {
   const known = SINGULARS.get(name.toLowerCase());
   if (known) return known;
   // "Men-at-Arms", "Sisters of the Thorns": only the first part changes
   const split = splitQualifier(name);
   if (split) return toSingular(split[0]) + split[1];
-  return name.replace(/(\S+)$/, (last) => {
+  return name.replace(/(\S+)$/, (/** @type {string} */ last) => {
     if (/(?:el|wol)ves$/i.test(last)) return last.slice(0, -3) + "f";
     if (last.endsWith("ies") && last.length > 4) return last.slice(0, -3) + "y";
     if (/(?:ss|x|z)es$/i.test(last)) return last.slice(0, -2);
@@ -80,12 +92,16 @@ function toSingular(name) {
   });
 }
 
+/**
+ * @param {string} name
+ * @returns {string}
+ */
 function toPlural(name) {
   const known = PLURALS.get(name.toLowerCase());
   if (known) return known;
   const split = splitQualifier(name);
   if (split) return toPlural(split[0]) + split[1];
-  return name.replace(/(\S+)$/, (last) => {
+  return name.replace(/(\S+)$/, (/** @type {string} */ last) => {
     if (/^guard$/i.test(last)) return last; // Temple Guard, Black Guard
     if (/(?:el|wol)f$/i.test(last)) return last.slice(0, -1) + "ves";
     if (/(?:ss|x|z)$/i.test(last)) return last + "es"; // Phoenixes
@@ -99,6 +115,8 @@ function toPlural(name) {
 /**
  * "Sisters of the Thorns" → ["Sisters", " of the Thorns"], "Men-at-Arms" →
  * ["Men", "-at-Arms"]: the part that takes the plural, and the rest
+ * @param {string} name
+ * @returns {[string, string] | null}
  */
 function splitQualifier(name) {
   const m = name.match(/^(.+?)((?:-at-arms| of .+))$/i);

@@ -17,7 +17,7 @@ export const HAND_WEAPON = {
   name: "Hand Weapon",
   s: "S",
   ap: "—",
-  rules: [],
+  rules: /** @type {string[]} */ ([]),
   magicalAttacks: false,
   poisonedAttacks: false,
   rulesText: "",
@@ -33,9 +33,12 @@ export const HAND_WEAPON = {
  */
 export function withRuleFlags(w) {
   const rules = w.rules ?? [];
+  /** @param {string} r */
   const magical = (r) => /^Magical Attacks/i.test(r);
+  /** @param {string} r */
   const poisoned = (r) => /^Poisoned Attacks/i.test(r);
   // shown by its A (a weapon's own extra, or bonus attacks)
+  /** @param {string} r */
   const extra = (r) =>
     Boolean(w.attacks || w.bonusAttacks) && /^Extra Attacks\s*\(/i.test(r);
   return {
@@ -150,7 +153,10 @@ export function isWeaponMagical(w) {
   return Boolean(/** @type {any} */ (w).magicalAttacks);
 }
 
-/** A profile line for a mount: T "-" or "(+N)", Ld "-" */
+/**
+ * A profile line for a mount: T "-" or "(+N)", Ld "-"
+ * @param {import("../types").UnitProfile} s
+ */
 const isMountLine = (s) =>
   s.Ld === "-" && (s.T === "-" || s.T?.startsWith("(+"));
 
@@ -213,7 +219,10 @@ function findEmbeddedMount(unit) {
   return s ? { statLine: s, mountData: findMount(s.Name) } : null;
 }
 
-/** Extra attacks a rule gives, shown beside the profile's ("+D3") */
+/**
+ * Extra attacks a rule gives, shown beside the profile's ("+D3")
+ * @param {import("../types").Unit} unit
+ */
 const extraAttackBonus = (unit) =>
   (unit.specialRules || []).find((r) => r.extraAttacks)?.extraAttacks ?? null;
 
@@ -279,7 +288,10 @@ function mountProfile(stats, mount, isRiddenMonster, fightingMount) {
   };
 }
 
-/** Weapons from a list of weapon keys, skipping unknown ones */
+/**
+ * Weapons from a list of weapon keys, skipping unknown ones
+ * @param {string[]} keys
+ */
 const weaponsFromKeys = (keys) =>
   keys.map((wKey) => getWeapon(COMBAT_WEAPONS, wKey)).filter(Boolean);
 
@@ -552,6 +564,7 @@ function buildItemNames(unit) {
 function buildFilteredItems(u) {
   const suItems = detectSingleUseItems(u);
   const suNames = new Set(suItems.map((i) => i.name.toLowerCase()));
+  /** @type {string[]} */
   const bannerNames = [];
   /** @type {Record<string, string>} */
   const bannerLabels = {};

@@ -16,7 +16,6 @@
   "src/helpers.js": 1,
   "src/main.js": 3,
   "src/navigate.js": 10,
-  "src/parsers/profiles.js": 12,
   "src/phases.js": 7,
   "src/resume.js": 1,
   "src/screens/deployment.js": 2,
@@ -31,6 +30,5 @@
   "src/utils/characters.js": 10,
   "src/utils/ranks.js": 1,
   "src/utils/roles.js": 1,
-  "src/utils/unit-name.js": 11,
   "src/utils/wizardry.js": 1
 }

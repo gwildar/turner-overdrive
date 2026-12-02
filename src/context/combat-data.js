@@ -406,7 +406,7 @@ function joinedCharacterBanners(chars) {
   return {
     names: banners.map((i) => i.name),
     labels: Object.fromEntries(
-      banners.filter((i) => i.label).map((i) => [i.name, i.label]),
+      banners.flatMap((i) => (i.label ? [[i.name, i.label]] : [])),
     ),
   };
 }
@@ -449,7 +449,7 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     // (Ariandir, the Shadow Steed)
     mount: mount ?? null,
     crew: fighters.filter((f) => f.role === "crew"),
-    impactHits: mountRidden ? (char.mount.impactHits ?? null) : null,
+    impactHits: mountRidden ? (char.mount?.impactHits ?? null) : null,
     troopHits: body?.troopHits ?? null,
     tags: buildRiderTags(char, grantedRules),
     combatRules,
@@ -567,9 +567,11 @@ function unitWithoutStatsCard(unit, { card, grantedRules }) {
  * @param {ReturnType<typeof cardBasics>} basics
  * @returns {import("../types").CombatCard}
  */
-function unitCard(unit, { card, grantedRules }) {
-  // worked out when the army was read
-  const { fighters, combatBody: body } = unit;
+function unitCard(unit, basics) {
+  const { card, grantedRules } = basics;
+  // worked out when the army was read (always, for a unit with a profile)
+  const { fighters = [], combatBody: body } = unit;
+  if (!body) return unitWithoutStatsCard(unit, basics);
   const crewLost = card.casualties?.crew?.lost;
   return {
     ...card,
@@ -646,7 +648,7 @@ export function buildDefensiveStatsEntries(army) {
       mr,
       ld,
       hasEvasive,
-      mount: isRiddenMonster ? mount.name : null,
+      mount: isRiddenMonster ? (mount?.name ?? null) : null,
     };
   }
 
@@ -753,19 +755,23 @@ export function buildLeadershipAids(
 
   // Troll units may use the Ld of a Troll Hag (Motherly Love) or Ogdruz
   // (Da Troll Calla); in a Troll Horde (Oi! Dis Way!), of Shamans too
-  const lenders = army.units.filter((u) => ruleField(u, "lendsLdTo"));
+  const lenders = army.units.flatMap((u) => {
+    const lends = ruleField(u, "lendsLdTo");
+    return lends ? [{ unit: u, keyword: lends.value }] : [];
+  });
   const shamans = army.units
     .map((u) => ruleField(u, "ldFromUnits"))
     .find(Boolean);
   const sources = army.units.filter(
     (u) =>
       !down.has(u.id) &&
-      (lenders.includes(u) || shamans?.value.includes(u.id.split(".")[0])),
+      (lenders.some((l) => l.unit === u) ||
+        shamans?.value.includes(u.id.split(".")[0])),
   );
   const trollBest = sources.length ? bestLd(sources) : null;
   // who may use them: units named for a lender's rule (Troll units), and
   // in a Troll Horde its Troll Mobs
-  const keywords = new Set(lenders.map((u) => ruleField(u, "lendsLdTo").value));
+  const keywords = new Set(lenders.map((l) => l.keyword));
 
   // a General who aids units with a rule that otherwise bars it
   // (Mercenary Commander)
@@ -799,8 +805,10 @@ export function buildLeadershipAids(
           id: trollBest.id,
           name: trollBest.name,
           ld: ldOf.get(trollBest.id) ?? 0,
-          rule: (ruleField(trollBest, "lendsLdTo")?.rule ?? shamans.rule)
-            .displayName,
+          // a lender's own rule, or the Shamans' (one of them is why
+          // trollBest is a source)
+          rule: (ruleField(trollBest, "lendsLdTo")?.rule ?? shamans?.rule)
+            ?.displayName,
           units: new Set(
             army.units
               .filter(

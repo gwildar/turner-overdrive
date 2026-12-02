@@ -4,7 +4,7 @@ import { renderSpellLines } from "./combat-spells.js";
 import { renderCasualtyControls } from "./losses.js";
 import {
   getStepInfo,
-  unitChips,
+  stepUnitChips,
   cover,
   chipsForNames,
   plainChip,
@@ -153,20 +153,19 @@ const splitA = (freeA, remaining) => (remaining === 1 ? freeA : "?");
  * A fighter's weapons, or a hand weapon if it lists none
  * @param {any[] | null | undefined} weapons
  */
-const weaponsOrHand = (weapons) =>
-  weapons?.length > 0 ? weapons : [HAND_WEAPON];
+const weaponsOrHand = (weapons) => (weapons?.length ? weapons : [HAND_WEAPON]);
 
 /**
  * A mount's weapon rows (a unit's or a joined character's)
  * @param {Extract<import("../types").Fighter, { role: "mount" }> | null | undefined} m
- * @param {{ i?: any, ws?: any }} rider - the mount's I and WS when it has
+ * @param {{ i?: any, ws?: any } | undefined} rider - the mount's I and WS when it has
  *   none of its own
  * @param {number} apMod
  * @param {number | null} [woundsLeft]
  */
 function mountRows(m, rider, apMod, woundsLeft = null) {
   if (!m) return [];
-  const f = { i: m.i || rider.i, ws: m.ws || rider.ws, s: m.s };
+  const f = { i: m.i || rider?.i, ws: m.ws || rider?.ws, s: m.s };
   if (m.weapons?.length > 0)
     return budgetRows(m.weapons, m.a, splitA, (w, a) =>
       buildWeaponRow(
@@ -575,7 +574,7 @@ function impactStompLine(
    */
   const part = (icon, label, rule, value, ap) =>
     `${ruleLink(rule, `${icon} ${label} ${value}`)}${
-      ap
+      ap && troopHits
         ? ` ${ruleLink(troopHits.rule, `AP${ap}${troopHits.note ? ` (${troopHits.note})` : ""}`)}`
         : ""
     }`;
@@ -659,7 +658,7 @@ function cardChips(
   owner,
   ruleNames,
   itemNames,
-  ownLines,
+  ownLines = [],
   label = owner,
 ) {
   const info = getStepInfo();
@@ -776,8 +775,9 @@ function renderBlessing(blessing, unitId) {
  */
 function woundsLabel(w, c) {
   // a war machine fights with its crew's profile: their Wounds
-  const { left, max, lost } = c?.crew ?? c ?? {};
-  if (c?.kind !== "wounds" || !lost) return w;
+  if (c?.kind !== "wounds") return w;
+  const { left, max, lost } = c.crew ?? c;
+  if (!lost) return w;
   return woundsFraction(left, max);
 }
 
@@ -1143,7 +1143,7 @@ export function renderCombatLeadershipContext(
               <span class="text-wh-text text-sm">${unitLabel(r)}${nameIcons(cardUnits.get(r.id))}</span>
               <span class="flex items-center gap-2 shrink-0">${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}${aidIcons(/** @type {any} */ (r))}</span>
             </div>
-            ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
+            ${r.id ? stepUnitChips(r.id) : ""}
           </div>
         `,
           )
@@ -1185,7 +1185,7 @@ export function renderDefensiveStatsContext(
   // the Ld aids by each row (👑, 🚩, a vow's helm, 🧌), as on the cards
   prepareRender(army);
   /** @param {string | undefined} id */
-  const unitOf = (id) => cardUnits.get(id);
+  const unitOf = (id) => (id ? cardUnits.get(id) : undefined);
 
   // shot at: a war machine loses the machine's Wounds, not the crew's
   /**
@@ -1215,7 +1215,7 @@ export function renderDefensiveStatsContext(
               <span class="ml-auto flex items-center gap-2">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}${aidIcons(/** @type {any} */ (r))}</span>
             </div>
             ${r.id ? effectLines(effectsFor([r.id, ...(r.chars ?? []).map((c) => c.id)])) : ""}
-            ${getStepInfo() && r.id ? unitChips(getStepInfo(), r.id) : ""}
+            ${r.id ? stepUnitChips(r.id) : ""}
             ${r.casualties && r.id ? renderCasualtyControls(r.id, r.casualties, { context: "shooting" }) : ""}
             </div>
             ${(r.chars || [])

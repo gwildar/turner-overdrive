@@ -20,9 +20,21 @@ import { roleIcons } from "../utils/roles.js";
  * rules shown with its name (set when rendered)
  * @typedef {{ unitIds: string[], strength: number, merged?: boolean,
  *   customName?: boolean, championBS: string | null,
- *   hasArrowsOfIsha: boolean, weapons: import("../types").ShootingRow[],
+ *   hasArrowsOfIsha: boolean, weapons: WeaponRow[],
  *   sharedRules?: Set<string>, specificRules?: Set<string> }} ShootingGroup
  */
+
+/**
+ * A shooting row with a weapon the app knows
+ * @typedef {import("../types").ShootingRow & { weapon: NonNullable<import("../types").ShootingRow["weapon"]> }} WeaponRow
+ */
+
+/**
+ * @template {import("../types").ShootingRow} R
+ * @param {R} r
+ * @returns {r is R & WeaponRow}
+ */
+const hasWeapon = (r) => r.weapon != null;
 
 /** @param {import("../types").Unit} unit */
 function getBS(unit) {
@@ -137,35 +149,40 @@ function shootingRows(army) {
     getShootingUnits(army).flatMap(unitShootingEntries),
     (e) => `${e.unitName}||${e.weapon?.name || "other"}||${e.bs}`,
   );
-  const weaponRows = rows.filter((r) => r.weapon);
+  const weaponRows = rows.filter(hasWeapon);
   // every unit a card stands for (identical units share one)
   /** @type {Map<string, string[]>} */
   const idsByName = new Map();
   for (const u of getShootingUnits(army)) {
-    if (!idsByName.has(u.name)) idsByName.set(u.name, []);
-    idsByName.get(u.name).push(u.id);
+    let ids = idsByName.get(u.name);
+    if (!ids) idsByName.set(u.name, (ids = []));
+    ids.push(u.id);
   }
   /** @type {Map<string, ShootingGroup>} */
   const groups = new Map();
   for (const r of weaponRows) {
-    if (!groups.has(r.unitName))
-      groups.set(r.unitName, {
-        unitIds: idsByName.get(r.unitName) ?? [],
-        strength: r.strength,
-        merged: r.merged,
-        customName: r.customName,
-        championBS: r.championBS,
-        hasArrowsOfIsha: r.hasArrowsOfIsha,
-        weapons: [],
-      });
-    groups.get(r.unitName).weapons.push(r);
+    let group = groups.get(r.unitName);
+    if (!group)
+      groups.set(
+        r.unitName,
+        (group = {
+          unitIds: idsByName.get(r.unitName) ?? [],
+          strength: r.strength,
+          merged: r.merged,
+          customName: r.customName,
+          championBS: r.championBS,
+          hasArrowsOfIsha: r.hasArrowsOfIsha,
+          weapons: [],
+        }),
+      );
+    group.weapons.push(r);
   }
   return { groups, weaponRows, otherRows: rows.filter((r) => !r.weapon) };
 }
 
 /**
  * One weapon of a unit: BS, range, S, AP, rules and template shortcut
- * @param {import("../types").ShootingRow} r
+ * @param {WeaponRow} r
  * @param {{ championBS: string | null, hasArrowsOfIsha: boolean, sharedRules?: Set<string>, specificRules?: Set<string> }} group
  * @returns {string}
  */
@@ -255,10 +272,10 @@ function splitWeaponRules(weaponRows, unitChipNames) {
  * Your Shoot step: the unit's rules and items at this step, under its name
  * (covering every unit the card stands for)
  * @param {string[]} unitIds
- * @param {Set<string>} shared - weapon rules shown with the unit's name
+ * @param {Set<string>} [shared] - weapon rules shown with the unit's name
  * @param {Set<string>} [specific] - rules only some weapons have (lower case)
  */
-function groupChips(unitIds, shared, specific = new Set()) {
+function groupChips(unitIds, shared = new Set(), specific = new Set()) {
   const info = getStepInfo();
   if (!info || unitIds.length === 0) return "";
   for (const id of unitIds) cover(id);
@@ -370,15 +387,17 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
 }
 
 /**
- * @param {import("../types").ShootingRow[]} weaponRows
+ * @param {WeaponRow[]} weaponRows
  * @returns {string}
  */
 function renderMisfireTables(weaponRows) {
   const keys = [
     ...new Set(
-      weaponRows
-        .filter((r) => r.weapon?.misfireTable)
-        .map((r) => r.weapon.misfireTable),
+      weaponRows.flatMap((r) =>
+        "misfireTable" in r.weapon && r.weapon.misfireTable
+          ? [r.weapon.misfireTable]
+          : [],
+      ),
     ),
   ];
   if (keys.length === 0) return "";

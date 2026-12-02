@@ -180,8 +180,9 @@ export function renderPledgesContext(army) {
   for (const unit of army.units)
     for (const item of unit.magicItems || []) {
       if (item?.type !== "pledge") continue;
-      if (!sworn.has(item.name)) sworn.set(item.name, { item, units: [] });
-      sworn.get(item.name).units.push(unit.name);
+      let pledge = sworn.get(item.name);
+      if (!pledge) sworn.set(item.name, (pledge = { item, units: [] }));
+      pledge.units.push(unit.name);
     }
   if (sworn.size === 0) return "";
   return panel(

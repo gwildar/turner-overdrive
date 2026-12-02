@@ -280,7 +280,7 @@ function abilityRow(army, unit, ruleId, buff, effects) {
  * A spell's control on your casting step: cast on itself, or on a unit
  * @param {import("../types").Army} army
  * @param {import("../types").Unit} caster
- * @param {{ name: string, effect?: string, range?: string | null }} spell
+ * @param {{ name: string, effect?: string | null, range?: string | null }} spell
  * @param {"turn" | "next-start" | "dispelled"} until
  */
 export function spellCastControl(army, caster, spell, until) {

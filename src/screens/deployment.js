@@ -202,7 +202,7 @@ export function renderDeploymentScreen(army) {
     });
 
     byId("next-btn").addEventListener("click", () => {
-      saveDeploymentTime(Date.now() - getStartTime());
+      saveDeploymentTime(Date.now() - (getStartTime() ?? Date.now()));
       resetStartTime(); // seeds the timer for the game screen
       navigate("/first-turn");
     });

@@ -943,7 +943,7 @@ export interface JoinedCharacterProfile {
   spells?: CombatSpell[];
   /** Its casting rules and arcane items, listed with its spells */
   castingExtras?: { name: string; text: string }[];
-  id?: string;
+  id: string;
   /** The Blessing of the Lady's toggle (earned: Exiles) */
   blessing?: BlessingState | null;
   /** Wounds lost this game and the VP they give away */
@@ -969,7 +969,7 @@ export interface CombatCard {
   ld: string;
   /** Static combat result bonus and musician, beside Leadership */
   combatResult?: StaticCombatResult;
-  unitId?: string;
+  unitId: string;
   /** Leadership with Warband's Rank Bonus, when ranks raise it */
   ldWithRanks?: string | null;
   /** Ranks and Rank Bonus, for units that can claim one */
@@ -1013,7 +1013,7 @@ export interface CombatCard {
 
 /** A unit's row in the Break Test / Rally leadership list. */
 export interface LeadershipRow {
-  id?: string;
+  id: string;
   name: string;
   customName?: boolean;
   strength: number;
@@ -1212,7 +1212,7 @@ export interface DefensiveStats {
 
 /** A unit's row on the "Your Units" panel. */
 export interface DefensiveRow extends DefensiveStats {
-  id?: string;
+  id: string;
   /** Losses this game (recorded here in the opponent's Shooting phase) */
   casualties?: Casualties;
   /** Leadership with Warband's Rank Bonus, when ranks raise it */
@@ -1227,7 +1227,7 @@ export interface DefensiveRow extends DefensiveStats {
   /** Joined characters, with their own defences. */
   chars: (DefensiveStats & {
     name: string;
-    id?: string;
+    id: string;
     casualties?: Casualties;
     /** Look Out, Sir! against their shooting and magic; null once the unit is gone */
     lookOutSir?: LookOutSir | null;

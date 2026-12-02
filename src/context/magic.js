@@ -56,9 +56,10 @@ function aurasAt(army, stepId) {
   const around = new Map();
   for (const { unit, rule, description } of magicRulesAt(army, stepId)) {
     if (rule.magic !== "aura") continue;
-    if (!around.has(rule.displayName))
-      around.set(rule.displayName, { text: description, units: [] });
-    const { units } = around.get(rule.displayName);
+    let aura = around.get(rule.displayName);
+    if (!aura)
+      around.set(rule.displayName, (aura = { text: description, units: [] }));
+    const { units } = aura;
     if (!units.includes(unit.name)) units.push(unit.name);
   }
   return around;

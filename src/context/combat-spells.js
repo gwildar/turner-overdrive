@@ -43,7 +43,7 @@ function resolvedRule(r) {
 function boundSpellOf(b, source, types) {
   const spell = b.spell ? findSpell(b.spell) : null;
   const type = b.type ?? spell?.type;
-  if (!types.includes(type)) return [];
+  if (!type || !types.includes(type)) return [];
   return [
     {
       name: b.name ?? spell?.name ?? source,
@@ -87,7 +87,8 @@ export function castableSpells(model, types) {
   );
   const fromRules = (model.specialRules || []).flatMap((r) => {
     const rule = resolvedRule(r);
-    return (rule?.boundSpells || []).flatMap((b) =>
+    if (!rule) return [];
+    return (rule.boundSpells || []).flatMap((b) =>
       boundSpellOf(b, rule.displayName, types),
     );
   });
@@ -128,7 +129,10 @@ export function castingExtrasOf(model, stepId) {
       );
     if (!entry) return [];
     return [
-      { name: rule.displayName, text: entry.description ?? rule.description },
+      {
+        name: rule.displayName,
+        text: entry.description ?? rule.description ?? "",
+      },
     ];
   });
   const items = (model.magicItems || [])
@@ -141,7 +145,7 @@ export function castingExtrasOf(model, stepId) {
         !i.opponentOnly &&
         !(i.phases || []).every((p) => p === "passive"),
     )
-    .map((i) => ({ name: i.name, text: i.effect }));
+    .map((i) => ({ name: i.name, text: i.effect ?? "" }));
   return [...rules, ...items];
 }
 

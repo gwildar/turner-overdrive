@@ -134,11 +134,12 @@ function chargeTags(mods) {
  */
 function chargeChips(u, mods) {
   const info = getStepInfo();
+  if (!info) return "";
   cover(u.id);
   const mine = info.get(u.id) ?? [];
   const named = chipsForNames(
     mine,
-    mods.map((m) => m.source).filter(Boolean),
+    mods.flatMap((m) => (m.source ? [m.source] : [])),
     (name) => plainChip(name, u.name, plainLabel(u)),
   );
   const shown = new Set(named.map((c) => c.key));

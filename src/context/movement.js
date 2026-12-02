@@ -7,7 +7,7 @@ import {
   hasRule,
 } from "../helpers.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
-import { getStepInfo, unitChips, ruleIcon } from "./chips.js";
+import { getStepInfo, unitChips, stepUnitChips, ruleIcon } from "./chips.js";
 import { roleIcons } from "../utils/roles.js";
 import { unitEffectLines, movesUnit } from "./effects.js";
 
@@ -26,7 +26,7 @@ export function renderMovementStatsContext(army) {
       chars: joinedTo(u.id).map((c) => `${c.name}${roleIcons(c)}`),
     }))
     .filter(({ baseMv }) => baseMv != null)
-    .sort((a, b) => b.baseMv - a.baseMv);
+    .sort((a, b) => (b.baseMv ?? 0) - (a.baseMv ?? 0));
   if (rows.length === 0) return "";
 
   return panel(
@@ -126,7 +126,7 @@ function renderMovementRow({ u, baseMv, march, flyMv, chars }, army) {
                 }
               </div>
             </div>
-            ${getStepInfo() ? unitChips(getStepInfo(), u.id) : ""}
+            ${stepUnitChips(u.id)}
             ${unitEffectLines(army, u.id, movesUnit)}
           </div>
         `;

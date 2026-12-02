@@ -25,7 +25,7 @@ const COVER_FILL = {
 
 /** @type {{ settings: ReturnType<typeof getTemplateToolSettings>, offset: { x: number, y: number }, opener: HTMLElement | null, onKey: ((e: KeyboardEvent) => void) | null }} */
 const state = {
-  settings: null,
+  settings: getTemplateToolSettings(),
   offset: { x: 0, y: 0 },
   opener: null,
   onKey: null,

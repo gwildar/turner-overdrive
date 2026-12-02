@@ -10,8 +10,19 @@ import { getRuleset } from "../parsers/resolve.js";
  */
 
 /**
+ * A step's entry of a rule, with its text
+ * @typedef {import("../types").RulePhase & { description: string }} PhaseEntry
+ */
+
+/**
+ * A rule with every phase as a { subPhaseId, description, … } entry
+ * @typedef {Omit<import("../types").ResolvedRule, "phases"> & { phases: PhaseEntry[] }} RuleWithEntries
+ */
+
+/**
  * A rule with every phase as a { subPhaseId, description, … } entry.
- * @param {import("../types").SpecialRule} rule
+ * @param {import("../types").ResolvedRule} rule
+ * @returns {RuleWithEntries}
  */
 const withPhaseEntries = (rule) => ({
   ...rule,
@@ -19,13 +30,13 @@ const withPhaseEntries = (rule) => ({
     typeof entry === "string"
       ? {
           subPhaseId: entry,
-          description: rule.description,
+          description: rule.description ?? "",
           yourTurnOnly: rule.yourTurnOnly,
           opponentOnly: rule.opponentOnly,
           fromRound: rule.fromRound,
         }
       : // a step-specific entry without its own text uses the rule's
-        { description: rule.description, ...entry },
+        { ...entry, description: entry.description ?? rule.description ?? "" },
   ),
 });
 
@@ -88,7 +99,7 @@ function injectUnitTroopTypeRules(unitRules, unit) {
 /** @param {import("../types").Unit} unit */
 function buildUnitRules(unit) {
   // Resolved rule objects from the unit (already supplement-version-aware)
-  /** @type {Map<string, import("../types").SpecialRule>} */
+  /** @type {Map<string, import("../types").ResolvedRule>} */
   const resolvedRules = new Map();
   for (const rule of unit.specialRules || []) {
     if (rule.id && rule.phases) {
@@ -205,7 +216,7 @@ function renderRulesBlock(
  * types, mount rules) are looked up in the army's ruleset, so a standard army
  * never picks up a supplement's version of a rule.
  * @param {string} normName
- * @param {Map<string, import("../types").SpecialRule>} resolvedRules
+ * @param {Map<string, import("../types").ResolvedRule>} resolvedRules
  * @param {ReturnType<typeof getRuleset>} ruleset
  */
 function findRulesForName(normName, resolvedRules, ruleset) {
@@ -234,7 +245,7 @@ function* ruleEntries(army) {
 
 /**
  * Entries grouped by rule and text, listing the units that have each
- * @param {Iterable<{ unit: import("../types").Unit, rule: import("../types").SpecialRule, phase: import("../types").RulePhase }>} entries
+ * @param {Iterable<{ unit: import("../types").Unit, rule: RuleWithEntries, phase: PhaseEntry }>} entries
  * @returns {Record<string, RuleGroup>}
  */
 function groupByRule(entries) {
@@ -307,7 +318,7 @@ export const MAGIC_STEPS = ["conjuration", "shoot", "remaining-moves"];
 /**
  * Whether a rule is shown in the Magic panel (or on the combat cards) at
  * this step, rather than with the other special rules
- * @param {import("../types").SpecialRule} rule
+ * @param {import("../types").ResolvedRule} rule
  * @param {string} stepId
  */
 export function inMagicPanel(rule, stepId) {
@@ -341,7 +352,7 @@ export function yourRulesAt(army, stepId) {
  * Magic rules at a step of your turn, with the units that have them
  * @param {import("../types").Army} army
  * @param {string} stepId
- * @returns {{ unit: import("../types").Unit, rule: import("../types").SpecialRule, description: string }[]}
+ * @returns {{ unit: import("../types").Unit, rule: RuleWithEntries, description: string }[]}
  */
 export function magicRulesAt(army, stepId) {
   return yourRulesAt(army, stepId)

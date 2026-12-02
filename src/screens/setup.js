@@ -94,11 +94,13 @@ export function renderSetupScreen() {
  * @returns {string}
  */
 function renderSupplementVersionPicker(army) {
-  const versions = supplementVersions(army.composition);
+  const { composition } = army;
+  if (!composition) return "";
+  const versions = supplementVersions(composition);
   if (versions.length < 2) return "";
   const chosen = findSupplementVersion(
-    army.composition,
-    getSupplementVersion(army.composition),
+    composition,
+    getSupplementVersion(composition),
   );
   return `
     <label class="flex items-center gap-2 mt-2 text-sm text-wh-muted">
@@ -386,7 +388,7 @@ function bindArmyActions() {
     const firstTurn = getFirstTurn();
     if (!firstTurn) {
       const army = loadStoredArmy();
-      const casters = getCasters(army);
+      const casters = army ? getCasters(army) : [];
       navigate(casters.length > 0 ? "/spell-selection" : "/unit-assignment");
     } else {
       navigate(resumeGamePath());

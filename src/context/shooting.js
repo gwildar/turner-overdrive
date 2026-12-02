@@ -15,6 +15,15 @@ import {
 } from "./chips.js";
 import { roleIcons } from "../utils/roles.js";
 
+/**
+ * A unit's card on the shooting panel: its weapon rows, and the weapon
+ * rules shown with its name (set when rendered)
+ * @typedef {{ unitIds: string[], strength: number, merged?: boolean,
+ *   customName?: boolean, championBS: string | null,
+ *   hasArrowsOfIsha: boolean, weapons: import("../types").ShootingRow[],
+ *   sharedRules?: Set<string>, specificRules?: Set<string> }} ShootingGroup
+ */
+
 /** @param {import("../types").Unit} unit */
 function getBS(unit) {
   if (!unit.stats || unit.stats.length === 0) return null;
@@ -97,6 +106,7 @@ function unitShootingEntries(u) {
     if (seen.has(weapon.name)) continue;
     seen.add(weapon.name);
     // a crew's weapon uses the crew's BS, and its champion doesn't apply
+    /** @param {import("../types").ShootingRow["weapon"]} w */
     const entryFor = (w) => ({
       ...base,
       bs: weapon.crewBS || bs,
@@ -135,6 +145,7 @@ function shootingRows(army) {
     if (!idsByName.has(u.name)) idsByName.set(u.name, []);
     idsByName.get(u.name).push(u.id);
   }
+  /** @type {Map<string, ShootingGroup>} */
   const groups = new Map();
   for (const r of weaponRows) {
     if (!groups.has(r.unitName))
@@ -217,6 +228,7 @@ function weaponRulesHtml(rules, shared = new Set()) {
  */
 function splitWeaponRules(weaponRows, unitChipNames) {
   const lists = weaponRows.map((r) => r.weapon?.rules ?? []);
+  /** @param {string} rule */
   const base = (rule) => rule.replace(/\s*\(.*\)$/, "").toLowerCase();
   const all = new Set(lists.flat());
   // only rules move up to the unit's name; a weapon's notes ("No armour
@@ -251,6 +263,7 @@ function groupChips(unitIds, shared, specific = new Set()) {
   if (!info || unitIds.length === 0) return "";
   for (const id of unitIds) cover(id);
   // every unit the card stands for (one Glade Lord may carry a bow)
+  /** @type {import("./chips.js").Chip[]} */
   const chips = [];
   for (const id of unitIds)
     for (const c of remainingChips(info, id))
@@ -271,9 +284,16 @@ function groupChips(unitIds, shared, specific = new Set()) {
   return chipsHtml(chips);
 }
 
-/** A weapon that can't be used to Stand & Shoot */
+/**
+ * A weapon that can't be used to Stand & Shoot
+ * @param {{ rules?: string[] } | null} weapon
+ */
 const isCumbersome = (weapon) =>
   (weapon?.rules || []).some((r) => /^cumbersome\b/i.test(r));
+
+/** A breath weapon (Flaming Breath…): never a Stand & Shoot weapon */
+const isBreath = (/** @type {{ rules?: string[] } | null} */ w) =>
+  (w?.rules || []).some((r) => /^breath weapon/i.test(r));
 
 /**
  * Your shooting units and their weapons. As a charge reaction (your
@@ -283,15 +303,12 @@ const isCumbersome = (weapon) =>
  * @param {{ chargeReaction?: boolean }} [opts]
  * @returns {string}
  */
-/** A breath weapon (Flaming Breath…): never a Stand & Shoot weapon */
-const isBreath = (/** @type {any} */ w) =>
-  (w?.rules || []).some((r) => /^breath weapon/i.test(r));
-
 export function renderShootingContext(army, { chargeReaction = false } = {}) {
   const rows = shootingRows(army);
   const { weaponRows, otherRows } = rows;
   let { groups } = rows;
   if (chargeReaction) {
+    /** @type {Map<string, ShootingGroup>} */
     const usable = new Map();
     for (const [name, g] of groups) {
       // not Cumbersome weapons, nor breath weapons (Breath Weapon: they

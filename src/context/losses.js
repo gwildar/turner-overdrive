@@ -64,7 +64,13 @@ export function renderCasualtyControls(
   { character = false, context = "any" } = {},
 ) {
   const line = vpLine(c);
-  /** a "lost" stepper for one counter */
+  /**
+   * a "lost" stepper for one counter
+   * @param {string} label
+   * @param {string} key - the unit's id, or its crew's
+   * @param {number} lost
+   * @param {number} max
+   */
   const stepper = (label, key, lost, max) => `
       <span class="inline-flex items-center gap-1 h-6">${label}
       <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="-1" data-max="${max}" aria-label="One fewer lost${label === "Crew" ? " (crew)" : ""}">\u2212</button>
@@ -74,6 +80,7 @@ export function renderCasualtyControls(
   // (combat)
   // only the crew can be hit in combat, only the machine when shot at:
   // the other is shown, not edited
+  /** @param {string} label @param {number} left @param {number} max */
   const fixed = (label, left, max) =>
     `<span class="inline-flex items-center gap-1 h-6">${label} <span class="font-mono text-wh-text">${left}/${max}</span></span>`;
   const steppers = c.crew
@@ -120,6 +127,7 @@ function locationsHeld() {
   const scores = getScores();
   const turn = getIsOpponentTurn() ? "opponent" : "you";
   const now = scores[getRound()]?.[turn]?.you ?? 0;
+  /** @param {"you" | "opponent"} player */
   const totalFor = (player) =>
     Object.values(scores).reduce(
       (sum, round) =>
@@ -196,7 +204,11 @@ export function renderArmyStatus(army, { final = false } = {}) {
  */
 export function renderLossesPanel(army, title = "Losses", context = "any") {
   const { rows } = armyLosses(army);
+  /** @param {import("../types").Casualties} c */
   const hurt = (c) => c.lost > 0 || c.fleeing || c.destroyed || c.standardLost;
+  /**
+   * @param {{ unit: import("../types").Unit, c: import("../types").Casualties }} r
+   */
   const row = ({ unit, c }) => `
     <div class="p-2 rounded bg-wh-card ${c.destroyed ? "opacity-60" : ""}">
       <div class="flex justify-between items-baseline gap-2 text-sm">

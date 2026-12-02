@@ -615,6 +615,12 @@ it("Terror and Fear don't rely on colour: an icon, and a bar by the text", () =>
   for (const b of terror) expect(b.textContent).toMatch(/^💀 Terror/);
   const swift = findAll(getApp(), "[data-info^='rule:swiftstride:']");
   for (const b of swift) expect(b.textContent).toMatch(/^💨 Swiftstride/);
+  const frenzy = findAll(getApp(), "[data-info^='rule:frenzy:']");
+  expect(frenzy.length).toBeGreaterThan(0);
+  for (const b of frenzy) expect(b.textContent).toMatch(/^💢 Frenzy/);
+  expect(find(getApp(), "[data-must-not-miss='frenzy']").textContent).toMatch(
+    /^💢 Frenzy:/,
+  );
   const line = find(getApp(), "[data-must-not-miss='terror']");
   expect(line.className).toContain("border-l-2");
   expect(line.className).not.toMatch(/text-wh-red/);

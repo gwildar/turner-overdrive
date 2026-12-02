@@ -48,6 +48,10 @@ const chipOrText = (name, owner) => {
  * @param {import("../types").Mount} m
  */
 function mountLine(m) {
+  /**
+   * @param {number | string | null | undefined} own
+   * @param {number | string | null | undefined} plus
+   */
   const bonus = (own, plus) => (own ? `${own}` : plus ? `(+${plus})` : "-");
   return {
     Name: m.name,

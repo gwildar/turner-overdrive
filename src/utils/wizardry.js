@@ -37,6 +37,7 @@ export function dispelRangeOf(unit) {
 }
 
 /** Channelling dice by Level of Wizardry */
+/** @type {Record<number, string>} */
 const CHANNELLING = { 1: "D3", 2: "D3+1", 3: "2D3", 4: "2D3+1" };
 
 /** @param {number} level */

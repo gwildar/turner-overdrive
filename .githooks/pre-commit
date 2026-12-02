@@ -19,5 +19,4 @@ run() {
 run "formatting (prettier)" npx prettier --check --log-level warn .
 run "lint (eslint)" npm run --silent lint
 run "type check (tsc)" npm run --silent typecheck
-run "untyped values (noImplicitAny ratchet)" npm run --silent typecheck:strict
 run "tests (vitest)" npx vitest run --silent

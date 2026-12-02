@@ -53,7 +53,10 @@ export function joinedCharacters(army, { keepDestroyed = false } = {}) {
   };
 }
 
-/** A model's troop type: a mounted character takes its mount's */
+/**
+ * A model's troop type: a mounted character takes its mount's
+ * @param {import("../types").Unit} u
+ */
 const modelTroopType = (u) => u.mount?.troopType ?? troopTypeOf(u);
 
 /**
@@ -123,8 +126,11 @@ function isNamed(u, rules, token) {
 export function joinBlockers(char, unit) {
   const charRules = rulesOf(char);
   const unitRules = rulesOf(unit);
+  /** @param {import("../types").SpecialRule[]} rules @param {string} id */
   const has = (rules, id) => rules.some((r) => r.id === id);
+  /** @param {string} t */
   const charIs = (t) => isNamed(char, charRules, t);
+  /** @param {string} t */
   const unitIs = (t) => isNamed(unit, unitRules, t);
   // a rule or item that lets this character join it anyway (Ungrim with
   // Slayers, a Virtue of Empathy with peasants)
@@ -138,7 +144,9 @@ export function joinBlockers(char, unit) {
   if (admits)
     return admits.joinRules.admits.some(charIs) ? [] : [admits.displayName];
 
-  const name = (r) => r.displayName ?? r.name;
+  /** a rule's name, or an item's (rules and items both block joining) */
+  const name = (/** @type {{ displayName?: string, name?: string }} */ r) =>
+    r.displayName ?? r.name;
   const reasons = [
     // rulebook pairs
     ...charRules
@@ -177,6 +185,7 @@ export function joinBlockers(char, unit) {
   // Marks of Chaos, Daemonic Alignment: a character with one only joins a
   // unit with the same or none (Undivided goes with any)
   for (const group of ["mark", "alignment"]) {
+    /** @param {import("../types").SpecialRule[]} rules */
     const own = (rules) =>
       rules.filter(
         (r) => r.joinRules?.group === group && !r.joinRules.wildcard,

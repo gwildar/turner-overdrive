@@ -17,7 +17,7 @@ const ROLES = /** @type {const} */ ([
  * Whether the unit has a role. A Wizard has a Level of Wizardry: a model
  * with only Bound spells (a Bastiladon's Solar Engine) isn't one.
  * @param {RoleFlags & { wizardLevel?: number | null }} unit
- * @param {string} flag
+ * @param {"isGeneral" | "isBSB" | "isCaster"} flag
  */
 const has = (unit, flag) =>
   flag === "isCaster"

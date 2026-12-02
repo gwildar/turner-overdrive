@@ -1,0 +1,9 @@
+{
+  // Developer tools (run by hand, never shipped): type checked, but untyped
+  // values are allowed. The app's code (tsconfig.json) may not have any.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noImplicitAny": false
+  },
+  "include": ["src/types.d.ts", "scripts/**/*.mjs"]
+}

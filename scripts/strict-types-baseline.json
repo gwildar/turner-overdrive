@@ -40,8 +40,6 @@
   "src/screens/spell-selection.js": 17,
   "src/screens/unit-assignment.js": 2,
   "src/tools/army-list-sheet.js": 2,
-  "src/tools/blast-template-sheet.js": 33,
-  "src/tools/blast-template.js": 4,
   "src/utils/characters.js": 10,
   "src/utils/ranks.js": 1,
   "src/utils/roles.js": 1,

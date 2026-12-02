@@ -30,8 +30,10 @@ const state = {
   onKey: null,
 };
 
+/** A base size key as [width, depth] in mm: "25x50" → [25, 50] @param {string} key */
 const baseOf = (key) =>
   /** @type {[number, number]} */ (key.split("x").map(Number));
+/** @param {number} v @param {number} lo @param {number} hi */
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 function diameter() {
@@ -60,6 +62,7 @@ function limits() {
   };
 }
 
+/** Move the template, kept touching the unit @param {number} x @param {number} y */
 function setOffset(x, y) {
   const lim = limits();
   state.offset = { x: clamp(x, -lim.x, lim.x), y: clamp(y, -lim.y, lim.y) };
@@ -105,6 +108,12 @@ export function closeBlastTemplateTool() {
 
 function sheetHtml() {
   const { files, ranks, base, legacy } = state.settings;
+  /**
+   * @param {string} id
+   * @param {string} label
+   * @param {number} value
+   * @param {{ min: number, max: number }} range
+   */
   const stepper = (id, label, value, { min, max }) => `
     <label class="flex flex-col gap-1 text-[10px] uppercase tracking-wide text-wh-muted">
       ${label}
@@ -214,6 +223,11 @@ function render() {
   const expected = Number.isInteger(cov.expected)
     ? cov.expected
     : cov.expected.toFixed(1);
+  /**
+   * @param {string} label
+   * @param {number | string} value
+   * @param {string} colour
+   */
   const tile = (label, value, colour, note = "") => `
     <div class="rounded-lg bg-wh-card p-2 text-center">
       <div class="font-mono text-2xl font-bold" style="color:${colour}">${value}</div>
@@ -231,6 +245,7 @@ function render() {
     );
 }
 
+/** @param {HTMLElement} el - the sheet */
 function bind(el) {
   el.querySelector("[data-close]").addEventListener(
     "click",
@@ -254,8 +269,14 @@ function bind(el) {
       setOffset(state.offset.x, state.offset.y);
     });
 
+  /**
+   * @param {string} id
+   * @param {{ min: number, max: number }} range
+   * @param {"files" | "ranks"} key - the setting it changes
+   */
   const numberInput = (id, { min, max }, key) => {
     const input = /** @type {HTMLInputElement} */ (el.querySelector(`#${id}`));
+    /** @param {unknown} v */
     const apply = (v) => {
       const n = clamp(Math.round(Number(v) || min), min, max);
       input.value = String(n);
@@ -275,16 +296,24 @@ function bind(el) {
   numberInput("blast-files", FILES, "files");
   numberInput("blast-ranks", RANKS, "ranks");
 
-  el.querySelector("#blast-base").addEventListener("change", (e) => {
-    state.settings.base = /** @type {HTMLSelectElement} */ (e.target).value;
-    save();
-    setOffset(state.offset.x, state.offset.y);
-  });
-  el.querySelector("#blast-legacy").addEventListener("change", (e) => {
-    state.settings.legacy = /** @type {HTMLInputElement} */ (e.target).checked;
-    save();
-    render();
-  });
+  el.querySelector("#blast-base").addEventListener(
+    "change",
+    (/** @type {Event} */ e) => {
+      state.settings.base = /** @type {HTMLSelectElement} */ (e.target).value;
+      save();
+      setOffset(state.offset.x, state.offset.y);
+    },
+  );
+  el.querySelector("#blast-legacy").addEventListener(
+    "change",
+    (/** @type {Event} */ e) => {
+      state.settings.legacy = /** @type {HTMLInputElement} */ (
+        e.target
+      ).checked;
+      save();
+      render();
+    },
+  );
 
   for (const b of el.querySelectorAll("[data-nudge]"))
     b.addEventListener("click", () => {
@@ -300,14 +329,22 @@ function bind(el) {
   bindDrag(/** @type {SVGSVGElement} */ (el.querySelector("#blast-board")));
 }
 
-/** Drag the template, or tap the board to move it there */
+/**
+ * Drag the template, or tap the board to move it there
+ * @param {SVGSVGElement} svg
+ */
 function bindDrag(svg) {
+  /**
+   * A pointer's position on the board, in mm from the unit's centre
+   * @param {PointerEvent} e
+   */
   const toUnit = (e) => {
     const ctm = svg.getScreenCTM();
     if (!ctm) return null;
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
     return { x: p.x, y: p.y };
   };
+  /** @type {{ x: number, y: number } | null} - where the template was grabbed */
   let grab = null;
   svg.addEventListener("pointerdown", (e) => {
     const p = toUnit(e);
@@ -333,12 +370,13 @@ function bindDrag(svg) {
   svg.addEventListener("pointerup", end);
   svg.addEventListener("pointercancel", end);
   svg.addEventListener("keydown", (e) => {
-    const step = {
+    /** @type {[number, number] | undefined} */
+    const step = /** @type {Record<string, [number, number]>} */ ({
       ArrowLeft: [-1, 0],
       ArrowRight: [1, 0],
       ArrowUp: [0, -1],
       ArrowDown: [0, 1],
-    }[e.key];
+    })[e.key];
     if (!step) return;
     e.preventDefault();
     setOffset(

@@ -1,6 +1,7 @@
 import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
 import { version } from "../../package.json";
+import { byId } from "../dom.js";
 
 export function renderAboutScreen() {
   renderScreen(() => {
@@ -91,7 +92,7 @@ export function renderAboutScreen() {
       </div>
     `;
 
-    document.getElementById("back-btn").addEventListener("click", () => {
+    byId("back-btn").addEventListener("click", () => {
       navigate("/");
     });
   });

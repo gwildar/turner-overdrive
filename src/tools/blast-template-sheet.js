@@ -12,6 +12,7 @@ import {
   templateCoverage,
 } from "./blast-template.js";
 import { getTemplateToolSettings, saveTemplateToolSettings } from "../state.js";
+import { dataOf, find } from "../dom.js";
 
 const NUDGE_MM = MM_PER_INCH / 2;
 const FILES = { min: 1, max: 20 };
@@ -188,7 +189,7 @@ function render() {
     2 * (lim.x + pad),
     2 * (lim.y + pad) + 6,
   ];
-  const svg = el.querySelector("#blast-board");
+  const svg = find(el, "#blast-board");
   svg.setAttribute("viewBox", vb.join(" "));
   const stroke = Math.max(vb[2], vb[3]) / 300;
   svg.innerHTML = `
@@ -217,7 +218,7 @@ function render() {
     b.className = `px-3 py-1.5 font-mono text-sm ${on ? "bg-wh-accent text-wh-bg font-bold" : "text-wh-text"}`;
     b.setAttribute("aria-pressed", String(on));
   }
-  el.querySelector("#blast-offset").textContent = describeOffset(state.offset);
+  find(el, "#blast-offset").textContent = describeOffset(state.offset);
 
   const total = state.settings.files * state.settings.ranks;
   const expected = Number.isInteger(cov.expected)
@@ -234,7 +235,7 @@ function render() {
       <div class="text-[10px] uppercase tracking-wide text-wh-muted">${label}</div>
       ${note ? `<div class="text-[10px] text-wh-muted/70">${note}</div>` : ""}
     </div>`;
-  el.querySelector("#blast-results").innerHTML =
+  find(el, "#blast-results").innerHTML =
     tile("Hit automatically", cov.full, COVER_FILL.full, "completely under") +
     tile("Roll 4+", cov.partial, COVER_FILL.partial, "partly under") +
     tile(
@@ -247,14 +248,8 @@ function render() {
 
 /** @param {HTMLElement} el - the sheet */
 function bind(el) {
-  el.querySelector("[data-close]").addEventListener(
-    "click",
-    closeBlastTemplateTool,
-  );
-  el.querySelector("#blast-close").addEventListener(
-    "click",
-    closeBlastTemplateTool,
-  );
+  find(el, "[data-close]").addEventListener("click", closeBlastTemplateTool);
+  find(el, "#blast-close").addEventListener("click", closeBlastTemplateTool);
   state.onKey = (e) => {
     if (e.key === "Escape") closeBlastTemplateTool();
   };
@@ -296,7 +291,7 @@ function bind(el) {
   numberInput("blast-files", FILES, "files");
   numberInput("blast-ranks", RANKS, "ranks");
 
-  el.querySelector("#blast-base").addEventListener(
+  find(el, "#blast-base").addEventListener(
     "change",
     (/** @type {Event} */ e) => {
       state.settings.base = /** @type {HTMLSelectElement} */ (e.target).value;
@@ -304,7 +299,7 @@ function bind(el) {
       setOffset(state.offset.x, state.offset.y);
     },
   );
-  el.querySelector("#blast-legacy").addEventListener(
+  find(el, "#blast-legacy").addEventListener(
     "change",
     (/** @type {Event} */ e) => {
       state.settings.legacy = /** @type {HTMLInputElement} */ (
@@ -317,14 +312,12 @@ function bind(el) {
 
   for (const b of el.querySelectorAll("[data-nudge]"))
     b.addEventListener("click", () => {
-      const [dx, dy] = /** @type {HTMLElement} */ (b).dataset.nudge
+      const [dx, dy] = dataOf(/** @type {HTMLElement} */ (b), "nudge")
         .split(",")
         .map(Number);
       setOffset(state.offset.x + dx * NUDGE_MM, state.offset.y + dy * NUDGE_MM);
     });
-  el.querySelector("[data-centre]").addEventListener("click", () =>
-    setOffset(0, 0),
-  );
+  find(el, "[data-centre]").addEventListener("click", () => setOffset(0, 0));
 
   bindDrag(/** @type {SVGSVGElement} */ (el.querySelector("#blast-board")));
 }

@@ -1,7 +1,9 @@
 import { showErrorOverlay } from "../error-overlay.js";
+import { byId } from "../dom.js";
 
+/** The element every screen is drawn in */
 export function getApp() {
-  return document.getElementById("app");
+  return byId("app");
 }
 
 /**

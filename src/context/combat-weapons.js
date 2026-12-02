@@ -298,22 +298,24 @@ function collectWeaponRows(r) {
   }
 
   // Rank and file (or rider): a reserved weapon leaves the rest, as on
-  // mounts (a slash means "either/or": an optional weapon's)
-  rows.push(
-    ...budgetRows(
-      rider.weapons,
-      rider.a,
-      (freeA, _n, reserved) => (reserved ? freeA : rider.a),
-      (w, a) =>
-        row(
-          rider,
-          a,
-          w,
-          rider.name,
-          mergeTagParts(r.riderTags, weaponPoisonTags(w)),
-        ),
-    ),
-  );
+  // mounts (a slash means "either/or": an optional weapon's). Every unit
+  // read from a list has one; a card without (no profile) shows the rest.
+  if (rider)
+    rows.push(
+      ...budgetRows(
+        rider.weapons,
+        rider.a,
+        (freeA, _n, reserved) => (reserved ? freeA : rider.a),
+        (w, a) =>
+          row(
+            rider,
+            a,
+            w,
+            rider.name,
+            mergeTagParts(r.riderTags, weaponPoisonTags(w)),
+          ),
+      ),
+    );
 
   // Crew
   for (const c of fighters.filter((f) => f.role === "crew")) {

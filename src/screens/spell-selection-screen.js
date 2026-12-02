@@ -4,6 +4,7 @@ import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { renderSpellSelection, bindSpellSelectors } from "./spell-selection.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
+import { byId } from "../dom.js";
 
 /**
  * @param {import("../types").Army} army
@@ -29,11 +30,11 @@ export function renderSpellSelectionScreen(army) {
     bindSetupHeaderEvents();
     bindSpellSelectors(army);
 
-    document.getElementById("prev-btn").addEventListener("click", () => {
+    byId("prev-btn").addEventListener("click", () => {
       navigate("/");
     });
 
-    document.getElementById("next-btn").addEventListener("click", () => {
+    byId("next-btn").addEventListener("click", () => {
       navigate("/unit-assignment");
     });
   });

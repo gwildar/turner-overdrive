@@ -7,13 +7,16 @@ import {
   isWeaponMagical,
   MAGIC_TAGS,
   withRuleFlags,
+  combatKitOf,
 } from "../parsers/profiles.js";
 
 /**
- * What a unit carries into combat, worked out when the army was read
+ * What a unit carries into combat, worked out when the army was read (or
+ * now, for a unit that wasn't given one)
  * @param {import("../types").Unit} unit
+ * @returns {import("../types").CombatKit}
  */
-const kitOf = (unit) => unit.combatKit;
+const kitOf = (unit) => unit.combatKit ?? combatKitOf(unit);
 
 export { HAND_WEAPON };
 import { formationOf } from "./formation.js";
@@ -159,8 +162,8 @@ export function weaponPoisonTags(w) {
 }
 
 /**
- * @param {import("../types").WeaponTags | null} t1
- * @param {import("../types").WeaponTags | null} t2
+ * @param {import("../types").WeaponTags} t1
+ * @param {import("../types").WeaponTags} t2
  * @returns {import("../types").WeaponTags}
  */
 export function mergeTagParts(t1, t2) {

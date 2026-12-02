@@ -12,7 +12,11 @@ import {
 import { renderScoreTable } from "./scoring-table.js";
 import { panel } from "../context/panel.js";
 
-/** A score <select>'s options, with the current value chosen */
+/**
+ * A score <select>'s options, with the current value chosen
+ * @param {number[]} options
+ * @param {number} current
+ */
 const scoreOptionsHtml = (options, current) =>
   options
     .map(
@@ -25,6 +29,14 @@ const scoreOptionsHtml = (options, current) =>
  * A past turn's score cells (you, opponent) in the table: the current
  * turn's as plain numbers (it's chosen above), later turns' as —, earlier
  * turns' as selects to correct them
+ * @param {object} opts
+ * @param {number} opts.r - the round
+ * @param {"you" | "opponent"} opts.turn - whose turn
+ * @param {{ you: number, opponent: number }} opts.s - its scores
+ * @param {boolean} opts.isCurrent
+ * @param {boolean} opts.isFuture
+ * @param {number[]} opts.scoreOptions
+ * @param {boolean} opts.noObjectives
  */
 function historyScoreCells({
   r,
@@ -36,6 +48,7 @@ function historyScoreCells({
   noObjectives,
 }) {
   if (noObjectives) return "";
+  /** @param {"you" | "opponent"} player */
   const cell = (player) => {
     const val = s[player];
     if (isCurrent)
@@ -52,6 +65,7 @@ function historyScoreCells({
  * @param {{ you: number, opponent: number }} current
  */
 function currentScoreSelects(scoreOptions, current) {
+  /** @param {string} id @param {string} label @param {number} value */
   const select = (id, label, value) => `
         <div>
           <label class="block text-xs uppercase tracking-wider text-wh-muted mb-1">${label}</label>
@@ -63,14 +77,21 @@ function currentScoreSelects(scoreOptions, current) {
       </div>`;
 }
 
-/** A bonus for a nominated enemy (Orion's Wild Hunt, Royal Clans) */
+/**
+ * A bonus for a nominated enemy (Orion's Wild Hunt, Royal Clans)
+ * @param {string} title
+ * @param {string} text
+ */
 const vpNote = (title, text) => `
       <div class="mt-4 bg-wh-surface border border-wh-purple/30 rounded-lg p-3">
         <div class="text-xs font-semibold text-wh-purple mb-1">${title}</div>
         <div class="text-xs text-wh-muted">${text}</div>
       </div>`;
 
-/** The Victory Points an Army of Infamy's nominated enemy is worth */
+/**
+ * The Victory Points an Army of Infamy's nominated enemy is worth
+ * @type {Record<string, string>}
+ */
 const COMPOSITION_VP = {
   "orions-wild-hunt": vpNote(
     "Worthy of Kurnous",

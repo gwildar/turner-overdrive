@@ -9,7 +9,10 @@ import { getRuleset } from "../parsers/resolve.js";
  * @typedef {{ ruleName: string, description: string, table: any, units: string[] }} RuleGroup
  */
 
-/** A rule with every phase as a { subPhaseId, description, … } entry. */
+/**
+ * A rule with every phase as a { subPhaseId, description, … } entry.
+ * @param {import("../types").SpecialRule} rule
+ */
 const withPhaseEntries = (rule) => ({
   ...rule,
   phases: rule.phases.map((entry) =>
@@ -26,10 +29,14 @@ const withPhaseEntries = (rule) => ({
   ),
 });
 
-/** The rules data the army was resolved with (core + its supplement version). */
+/**
+ * The rules data the army was resolved with (core + its supplement version).
+ * @param {import("../types").Army} army
+ */
 const armyRuleset = (army) =>
   getRuleset(army.composition, army.supplementVersion);
 
+/** @type {Partial<Record<import("../types").TroopType, string[]>>} */
 const TROOP_TYPE_RULES = {
   MCr: ["Large Target"],
   Be: ["Large Target", "Lumbering"],
@@ -81,6 +88,7 @@ function injectUnitTroopTypeRules(unitRules, unit) {
 /** @param {import("../types").Unit} unit */
 function buildUnitRules(unit) {
   // Resolved rule objects from the unit (already supplement-version-aware)
+  /** @type {Map<string, import("../types").SpecialRule>} */
   const resolvedRules = new Map();
   for (const rule of unit.specialRules || []) {
     if (rule.id && rule.phases) {
@@ -162,7 +170,7 @@ function renderRulesBlock(
       <tbody>
         ${g.table
           .map(
-            (row) => `
+            (/** @type {Record<string, string>} */ row) => `
             <tr>
               ${Object.values(row)
                 .map(
@@ -196,6 +204,9 @@ function renderRulesBlock(
  * no reminders. Names the unit didn't resolve (weapons, weapon rules, troop
  * types, mount rules) are looked up in the army's ruleset, so a standard army
  * never picks up a supplement's version of a rule.
+ * @param {string} normName
+ * @param {Map<string, import("../types").SpecialRule>} resolvedRules
+ * @param {ReturnType<typeof getRuleset>} ruleset
  */
 function findRulesForName(normName, resolvedRules, ruleset) {
   const key = normName.toLowerCase();
@@ -250,6 +261,7 @@ function groupByRule(entries) {
  * @returns {boolean}
  */
 export function hasSpecialRulesForSubPhase(army, subPhaseId) {
+  /** @type {import("../types").RulePhaseId[]} */
   const ids = subPhaseIdsFor(subPhaseId);
   for (const { phase } of ruleEntries(army))
     if (ids.includes(phase.subPhaseId)) return true;
@@ -313,6 +325,7 @@ export function inMagicPanel(rule, stepId) {
  */
 export function yourRulesAt(army, stepId) {
   const round = getRound();
+  /** @type {import("../types").RulePhaseId[]} */
   const ids = subPhaseIdsFor(/** @type {any} */ (stepId)).filter(
     (id) => !(army.skipPhases || []).includes(id),
   );
@@ -351,6 +364,7 @@ export function opponentRulesIn(army, phase) {
     ({ phase: p }) => !(p.fromRound && round < p.fromRound) && !p.yourTurnOnly,
   );
   return phase.subPhases.flatMap((sub) => {
+    /** @type {import("../types").RulePhaseId[]} */
     const ids = subPhaseIdsFor(/** @type {any} */ (sub.id));
     return all.filter(({ phase: p }) => ids.includes(p.subPhaseId));
   });

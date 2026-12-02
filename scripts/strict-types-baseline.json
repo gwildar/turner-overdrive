@@ -1,13 +1,5 @@
 {
   "src/army.js": 2,
-  "src/context/charge.js": 3,
-  "src/context/chips.js": 9,
-  "src/context/combat-data.js": 7,
-  "src/context/combat-spells.js": 2,
-  "src/context/effects.js": 1,
-  "src/context/formation.js": 2,
-  "src/context/magic.js": 1,
-  "src/context/special-rules-context.js": 8,
   "src/data/magic-items.js": 1,
   "src/data/supplements/index.js": 6,
   "src/data/weapons.js": 2,

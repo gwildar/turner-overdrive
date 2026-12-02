@@ -261,7 +261,11 @@ export function renderChargeContext(army, { folded = false } = {}) {
 
   return (
     folded
-      ? (c, t, b) => fold(c, t, b, { summary: `${rows.length} units` })
+      ? (
+          /** @type {Parameters<typeof panel>[0]} */ c,
+          /** @type {string} */ t,
+          /** @type {string} */ b,
+        ) => fold(c, t, b, { summary: `${rows.length} units` })
       : panel
   )(
     "phase",

@@ -10,7 +10,10 @@ import { findRule } from "../data/special-rules.js";
 import { subPhaseIdsFor } from "../phases.js";
 import { blastTemplateButton } from "../tools/launchers.js";
 
-/** A spell by name, from any lore */
+/**
+ * A spell by name, from any lore
+ * @param {string} name
+ */
 function findSpell(name) {
   for (const lore of Object.values(LORES)) {
     const spell = lore.spells.find((s) => s.name === name);
@@ -76,7 +79,7 @@ export function castableSpells(model, types) {
           range: s.range ?? null,
           template: s.template ?? null,
           effect: spellEffect(s.name),
-          bound: null,
+          bound: /** @type {import("../types").CombatSpell["bound"]} */ (null),
         }))
     : [];
   const fromItems = (model.magicItems || []).flatMap((item) =>

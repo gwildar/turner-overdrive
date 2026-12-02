@@ -316,7 +316,10 @@ export function spellCastControl(army, caster, spell, until) {
   </select>`;
 }
 
-/** A spell's effect without its duration ("Until your next Start of Turn: …") */
+/**
+ * A spell's effect without its duration ("Until your next Start of Turn: …")
+ * @param {string} text
+ */
 function shortEffect(text) {
   return text
     .replace(/^\s*remains in play\.\s*/i, "")

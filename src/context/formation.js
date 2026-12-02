@@ -57,6 +57,7 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
   const mode = chosen === "lance" && bluntedWidth == null ? "lance" : "ranks";
   const width = bluntedWidth ?? getFormations()[unit.id] ?? rules.perRank;
 
+  /** @type {(n: number) => number} */
   const bonusAt =
     mode === "lance"
       ? (n) => lanceRanks(n, rules).bonus

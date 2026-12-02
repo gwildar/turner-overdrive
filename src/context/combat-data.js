@@ -184,6 +184,7 @@ export function mergeTagParts(t1, t2) {
  */
 const ownRows = (entries) => entries.map((e) => ({ ...e, merged: false }));
 
+/** @param {import("../types").Unit} u */
 function getUnitLd(u) {
   if (u.stats) {
     for (const profile of u.stats) {
@@ -412,6 +413,8 @@ function joinedCharacterBanners(chars) {
  * stats, weapons, mount and items, shown on the unit's card.
  * @param {import("../types").Unit} char
  * @param {Set<string>} grantedRules - rules the unit's items give everyone
+ * @param {import("../types").Army} army
+ * @param {boolean} [hostFleeing]
  * @returns {import("../types").JoinedCharacterProfile}
  */
 function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
@@ -462,6 +465,7 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
  * joined characters and Unit Strength.
  * @param {import("../types").Unit} unit
  * @param {import("../types").Unit[]} joined
+ * @param {import("../types").Army} army
  */
 function cardBasics(unit, joined, army) {
   const mr = unit.magicResistance ? parseInt(unit.magicResistance) : 0;
@@ -614,6 +618,7 @@ export function buildDefensiveStatsEntries(army) {
 
   const { isJoined, joinedTo } = joinedCharacters(army);
 
+  /** @param {import("../types").Unit} u */
   function extractStats(u) {
     const stats = u.stats?.[0];
     const mount = u.mount ?? null;
@@ -728,6 +733,7 @@ export function buildLeadershipAids(
       .map(({ unit }) => unit.id),
   );
   const ldOf = new Map(rows.map((r) => [r.id, parseInt(r.ld) || 0]));
+  /** @param {import("../types").Unit[]} units */
   const bestLd = (units) =>
     units.reduce((a, b) =>
       (ldOf.get(b.id) ?? 0) > (ldOf.get(a.id) ?? 0) ? b : a,

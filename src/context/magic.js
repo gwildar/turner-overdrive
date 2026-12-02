@@ -76,6 +76,7 @@ function renderCasterBlock(army, stepId, { unit, spells, extras }) {
     spells.length > 0
       ? ""
       : `<p class="text-[11px] text-wh-muted">${castableSpells(unit, ALL_TYPES).length ? "No Enchantment or Hex spells to cast now." : `No spells chosen. <a href="/spell-selection" class="text-wh-accent hover:underline">Choose spells</a>`}</p>`;
+  /** @param {import("../types").CombatSpell} s */
   const control = (s) => {
     const until =
       s.type === "enchantment" ? spellDuration(s.effect ?? "") : null;

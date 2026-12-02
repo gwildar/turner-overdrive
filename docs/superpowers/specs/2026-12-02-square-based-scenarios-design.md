@@ -98,7 +98,8 @@ pack every year, so next year's pack should be mostly a data change.
   (and its map images); code changes only for a rule of a kind the app
   hasn't seen.
 - **Acknowledgement.** The About page credits Square Based for the
-  scenarios and maps, with links to the pack and their shop.
+  scenarios and maps, with links to the pack and their shop
+  (https://thehonestwargamer.com/shop/).
 
 ## Non-goals
 

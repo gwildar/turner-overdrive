@@ -31,7 +31,7 @@ const RULE_TINTS = {
   terror: "text-wh-red",
   // half way to Terror
   fear: "text-orange-400",
-  swiftstride: "text-wh-phase-movement/70",
+  swiftstride: "text-wh-phase-movement",
 };
 
 /**
@@ -39,7 +39,11 @@ const RULE_TINTS = {
  * and orange look alike to many colour-blind players)
  * @type {Record<string, string>}
  */
-const RULE_ICONS = { terror: "\u{1F480}", fear: "\u{1F628}" };
+const RULE_ICONS = {
+  terror: "\u{1F480}",
+  fear: "\u{1F628}",
+  swiftstride: "\u{1F4A8}",
+};
 
 /** @param {string} key - a chip's key */
 const ruleIdOf = (key) => (key.startsWith("rule:") ? key.split(":")[1] : "");

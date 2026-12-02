@@ -451,7 +451,7 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
   let army;
 
   beforeEach(() => {
-    army = loadArmy("aliénor-de-parravon-");
+    army = loadArmy("alienor-de-parravon");
     startGame(army);
     savePhaseIndex(9); // choose-fight
   });

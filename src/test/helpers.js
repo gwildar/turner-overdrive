@@ -22,7 +22,7 @@ import mcSkeletonHordeJson from "./fixtures/mc-skeleton-horde.owb.json";
 import woodElvesJson from "./fixtures/wood-elves.owb.json";
 import trollsJson from "./fixtures/trolls.owb.json";
 import grandCathayJson from "./fixtures/grand-cathay.owb.json";
-import alienorJson from "./fixtures/aliénor-de-parravon-.owb.json";
+import alienorJson from "./fixtures/alienor-de-parravon.owb.json";
 import santasJollyElvesJson from "./fixtures/santas-jolly-elves.owb.json";
 import deRenegadeDraftJson from "./fixtures/de-renegade-draft.owb.json";
 
@@ -41,7 +41,7 @@ export function loadArmy(fixture) {
     "wood-elves": woodElvesJson,
     trolls: trollsJson,
     "grand-cathay": grandCathayJson,
-    "aliénor-de-parravon-": alienorJson,
+    "alienor-de-parravon": alienorJson,
     "santas-jolly-elves": santasJollyElvesJson,
     "de-renegade-draft": deRenegadeDraftJson,
   };

@@ -25,6 +25,7 @@ import { findMagicItem } from "../data/magic-items.js";
 import { roleIcons } from "../utils/roles.js";
 
 /** Rules whose chips stand out: Terror in red, Swiftstride in green */
+/** @type {Record<string, string>} */
 const RULE_TINTS = {
   terror: "text-wh-red/70",
   // half way to Terror
@@ -36,6 +37,12 @@ const RULE_TINTS = {
 const MUST_NOT_MISS = new Set(["impetuous", "terror", "frenzy", "stupidity"]);
 
 /** @type {Map<string, { title: string, kind: string, body: string, units: string[] }>} */
+/**
+ * A chip's sheet: its title, kind, text (HTML) and who has it
+ * @typedef {{ title: string, kind: "rule" | "item", body: string,
+ *   units: string[] }} SheetEntry
+ */
+/** @type {Map<string, SheetEntry>} */
 const registry = new Map();
 
 /**
@@ -132,6 +139,7 @@ function collectInfo(army, rules, itemShown) {
   }
   /** @type {Map<string, Chip[]>} */
   const byHost = new Map();
+  /** @param {import("../types").Unit} unit @param {Chip} chip */
   const add = (unit, chip) => {
     const host = hostOf.get(unit.id) ?? unit.id;
     if (!byHost.has(host)) byHost.set(host, []);
@@ -420,6 +428,7 @@ export function chipsForNames(available, names, fallback = () => null) {
     .filter(Boolean);
 }
 
+/** @param {Record<string, string>[]} rows */
 function tableHtml(rows) {
   const keys = Object.keys(rows[0] || {});
   return `<table class="w-full text-xs mt-2 border border-wh-border">
@@ -462,6 +471,7 @@ function closeSheet() {
   document.getElementById("info-sheet")?.remove();
 }
 
+/** @param {SheetEntry} entry */
 function openSheet({ title, kind, body, units }) {
   closeSheet();
   const sheet = document.createElement("div");

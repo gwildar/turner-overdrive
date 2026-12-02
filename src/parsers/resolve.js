@@ -9,6 +9,7 @@ import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
 import { UNIT_STATS } from "../data/units.js";
 
 // Index: lowercased id/alias → rule object. O(1) lookup in resolveSpecialRules.
+/** @param {import("../types").SpecialRule[]} rules */
 function buildRuleIndex(rules) {
   const map = new Map();
   for (const rule of rules) {
@@ -20,7 +21,6 @@ function buildRuleIndex(rules) {
   return map;
 }
 
-/** Item lookup key: lowercase, no accents. */
 /**
  * An item's lookup key: lower case, no accents, no leading "The" (lists
  * write "The Axe of Abandon" and "Axe of Abandon" alike)
@@ -36,6 +36,8 @@ const itemKey = (name) =>
 /**
  * Add items to a name → item map, keeping the first item for each name.
  * Callers add higher-priority items first.
+ * @param {Record<string, import("../types").MagicItem>} map
+ * @param {import("../types").MagicItem[]} items
  */
 function addItems(map, items) {
   for (const item of items) {
@@ -136,6 +138,7 @@ export const CORE_RULESET = getRuleset();
 
 // Maps canonical mount name (lowercase) → units.js key.
 // Used for mounts whose slug doesn't directly match a units.js key.
+/** @type {Record<string, string>} */
 const MOUNT_KEY_OVERRIDES = {
   griffon: "griffon-empire",
   manticore: "manticore-dark-elves",
@@ -152,6 +155,8 @@ const MOUNT_KEY_OVERRIDES = {
  * - chariot, and howdah (a behemoth with Howdah follows the chariot split
  *   profile): Wounds = rider's + chariot's, Toughness = the higher, better
  *   armour value of the two
+ * @param {string | null | undefined} troopType
+ * @param {string[] | null | undefined} rules
  * @returns {import("../types").MountKind}
  */
 function mountKindOf(troopType, rules) {
@@ -198,6 +203,7 @@ export function isBigMount(mount) {
 
 // Unit Strength per model, from the Troop Type table (rulebook p. 105).
 // "W" = as the model's starting Wounds.
+/** @type {Record<string, number | "W">} */
 const TROOP_STRENGTH_PER_MODEL = {
   RI: 1, // Regular Infantry
   HI: 1, // Heavy Infantry
@@ -214,7 +220,12 @@ const TROOP_STRENGTH_PER_MODEL = {
   WM: "W", // War Machines
 };
 
-/** Unit Strength per model for a troop type and the model's profile. */
+/**
+ * Unit Strength per model for a troop type and the model's profile.
+ * @param {string} troopType
+ * @param {{ W?: string } | null | undefined} profile
+ * @returns {number}
+ */
 function usPerModelFor(troopType, profile) {
   const us = TROOP_STRENGTH_PER_MODEL[troopType] ?? 1;
   if (us !== "W") return us;
@@ -227,8 +238,8 @@ const TROOP_TYPE_MARKERS = new Set(["Ch", "NCh"]);
  * Compute unit strength for a canonical unit.
  * For a character on a monster mount (mount.wBonus > 0), returns mount US + 1.
  * Otherwise derives US per model from the unit's primary troop type × model count.
+ * @param {Pick<import("../types").Unit, "mount" | "stats" | "strength" | "detachments">} unit
  */
-/** @param {Pick<import("../types").Unit, "mount" | "stats" | "strength" | "detachments">} unit */
 export function computeUnitStrength(unit) {
   const mount = unit.mount;
 
@@ -290,6 +301,8 @@ export function resolveUnitEntry(entry) {
 }
 
 /**
+ * @param {string | null | undefined} id
+ * @param {string | null | undefined} name
  * @param {Ruleset} [ruleset]
  * @returns {import("../types").UnitProfile[]}
  */
@@ -345,11 +358,15 @@ export function resolveStats(id, name, ruleset = CORE_RULESET) {
   return [];
 }
 
+/** The bonus in a characteristic: "(+1)" → 1 @param {unknown} val */
 function parseBonusInt(val) {
   return parseInt(String(val ?? "").match(/\(\+(\d+)\)/)?.[1] ?? "0", 10);
 }
 
-/** Whether an M value is a dice roll (Random Movement): "3D6", "2D6+1" */
+/**
+ * Whether an M value is a dice roll (Random Movement): "3D6", "2D6+1"
+ * @param {unknown} m
+ */
 export function isDiceMovement(m) {
   return /^\d*D\d+(?:\s*[+-]\s*\d+)?$/i.test(String(m ?? "").trim());
 }
@@ -454,12 +471,16 @@ export function findMount(name, ruleset = CORE_RULESET) {
 
 /**
  * Normalize an item name for lookup in MAGIC_ITEM_MAP
+ * @param {string} name
  */
 function normaliseItemName(name) {
   return itemKey(name.replace(/\s*\(.*$/, "").replace(/\*$/, ""));
 }
 
-/** @param {Ruleset} ruleset */
+/**
+ * @param {string} name
+ * @param {Ruleset} ruleset
+ */
 function lookupItem(name, ruleset) {
   return ruleset.items[normaliseItemName(name)] ?? null;
 }
@@ -535,6 +556,7 @@ export function resolveWeapons(
   // Default to hand weapon if nothing matched; and a model whose weapons
   // only work on the turn it charges (a lance) has its hand weapon for the
   // other rounds: Old World Builder lists some lords with just "Lance"
+  /** @param {{ rules: string[] }} w */
   const chargeOnly = (w) => w.rules.some((r) => /charge turn only/i.test(r));
   if (weapons.length === 0 || weapons.every(chargeOnly)) {
     weapons.unshift({
@@ -648,9 +670,8 @@ export function resolveMagicShootingWeapons(
  * Resolve magic items by name
  * @param {string[]} itemNames - magic item names
  * @param {Ruleset} [ruleset] - the army's rules data (supplement-aware)
- * @returns {object[]} - array of full magic item objects
+ * @returns {import("../types").ResolvedMagicItem[]} - full magic item objects
  */
-/** @returns {import("../types").ResolvedMagicItem[]} */
 export function resolveMagicItems(itemNames, ruleset = CORE_RULESET) {
   const items = [];
 
@@ -668,9 +689,8 @@ export function resolveMagicItems(itemNames, ruleset = CORE_RULESET) {
  * Resolve special rules from a comma-separated rules string
  * @param {string} rulesString - e.g. "Killing Blow, Hatred (Elves), Armoured Hide (1)"
  * @param {Ruleset} [ruleset] - the army's rules data (supplement-aware)
- * @returns {object[]} - array of resolved rule objects
+ * @returns {import("../types").ResolvedRule[]} - resolved rule objects
  */
-/** @returns {import("../types").ResolvedRule[]} */
 export function resolveSpecialRules(rulesString, ruleset = CORE_RULESET) {
   if (!rulesString || !rulesString.trim()) return [];
 
@@ -717,19 +737,14 @@ export function resolveSpecialRules(rulesString, ruleset = CORE_RULESET) {
 /**
  * Resolve a mount by name
  * @param {string} mountName
- * @returns {object|null} - full mount object or null
+ * @param {Ruleset} [ruleset]
+ * @returns {import("../types").Mount | null} - full mount object or null
  */
-/** @returns {import("../types").Mount | null} */
-/** @param {Ruleset} [ruleset] */
 export function resolveMount(mountName, ruleset = CORE_RULESET) {
   if (!mountName) return null;
   return findMount(mountName, ruleset);
 }
 
-/**
- * Compute armour save from equipment, armour, magic items, mount, special rules, and stats
- * Based on calculateArmourSave from combat-weapons.js
- */
 /**
  * Mundane armour's save, best match first: [words, save]
  * @type {[string[], number][]}
@@ -758,9 +773,20 @@ export function armourBaseOf(armour, { gromril = true } = {}) {
   return null;
 }
 
-/** An armour value as a save, 2+ at best and 6+ at worst */
+/** An armour value as a save, 2+ at best and 6+ at worst @param {number} n */
 export const clampSave = (n) => Math.max(2, Math.min(6, n));
 
+/**
+ * Compute armour save from equipment, armour, magic items, mount, special
+ * rules, and stats
+ * @param {string[]} equipmentStrings
+ * @param {string[]} armourStrings
+ * @param {import("../types").ResolvedMagicItem[]} magicItems
+ * @param {import("../types").Mount | null | undefined} mount
+ * @param {import("../types").ResolvedRule[]} specialRules
+ * @param {import("../types").UnitProfile[] | null | undefined} stats
+ * @returns {string | null} - "4+", or null with no armour
+ */
 export function computeArmourSave(
   equipmentStrings,
   armourStrings,
@@ -815,6 +841,7 @@ export function computeArmourSave(
     ...armourStrings.map((a) => a.toLowerCase()),
     ...statsEquipment,
   ];
+  /** @param {string} word */
   const kitHas = (word) => kit.some((k) => k.includes(word));
   if (hasMagicShield || kitHas("shield")) modifier -= 1;
   if (kitHas("barding") || mount?.weapons?.includes("barding")) modifier -= 1;
@@ -859,14 +886,20 @@ export function computeArmourSave(
   return baseAS === null ? null : `${clampSave(baseAS + modifier)}+`;
 }
 
-// Helper to extract a number from a rule string like "Magic Resistance (-1)"
+/**
+ * Extract a number from a rule string like "Magic Resistance (-1)"
+ * @param {string | null} str
+ */
 const extractNumber = (str) => {
   if (str === null) return;
   const match = str.match(/\(([-+]?\d+(?:\.\d+)?)\)/);
   return match ? parseInt(match[1], 10) : null;
 };
 
-// Base value of a ward string: "5+" → 5, "5+ (4+ vs S5+)" → 5. Lower is better.
+/**
+ * Base value of a ward string: "5+" → 5, "5+ (4+ vs S5+)" → 5. Lower is better.
+ * @param {unknown} ward
+ */
 function wardValue(ward) {
   const match = String(ward).match(/(\d)\+/);
   return match ? parseInt(match[1], 10) : Infinity;
@@ -875,11 +908,17 @@ function wardValue(ward) {
 /**
  * Compute ward save from magic items and special rules. Wards don't stack —
  * the model uses the single best one available.
+ * @param {import("../types").ResolvedMagicItem[]} magicItems
+ * @param {import("../types").ResolvedRule[]} specialRules
+ * @returns {string | null}
  */
 export function computeWard(magicItems, specialRules) {
+  /** @type {string | null} */
   let best = null;
   for (const source of [...magicItems, ...specialRules]) {
-    const ward = source.ward ?? wardFromRuleName(source.displayName);
+    const ward =
+      source.ward ??
+      wardFromRuleName("displayName" in source ? source.displayName : null);
     if (ward && (best === null || wardValue(ward) < wardValue(best))) {
       best = ward;
     }
@@ -891,6 +930,7 @@ export function computeWard(magicItems, specialRules) {
  * Rules whose Ward save is given in brackets in the army list, e.g.
  * "Chaos Armour (5+)". These resolve as bare entries (the bracket isn't part
  * of the rule id), so the value is read from the name.
+ * @param {string | null | undefined} name
  */
 function wardFromRuleName(name) {
   return name?.match(/^Chaos Armour\s*\((\d\+)\)/i)?.[1] ?? null;
@@ -898,6 +938,8 @@ function wardFromRuleName(name) {
 
 /**
  * Compute regeneration from magic items and special rules
+ * @param {import("../types").ResolvedMagicItem[]} magicItems
+ * @param {import("../types").ResolvedRule[]} specialRules
  */
 export function computeRegen(magicItems, specialRules) {
   // Check magic items
@@ -917,9 +959,9 @@ export function computeRegen(magicItems, specialRules) {
 /**
  * Compute magic resistance from stats, magic items, special rules, and mount.
  *
- * @param {Array}  magicItems   - List of resolved magic item objects.
- * @param {Array}  specialRules - List of resolved special rule objects.
- * @param {Object} mount        - Resolved mount object (may have .rules array).
+ * @param {import("../types").ResolvedMagicItem[]} magicItems
+ * @param {import("../types").ResolvedRule[]} specialRules
+ * @param {import("../types").Mount | null | undefined} mount
  * @returns {string|null} The strongest Magic Resistance, e.g. "-2", or null.
  */
 export function computeMR(magicItems, specialRules, mount) {
@@ -949,7 +991,7 @@ export function computeMR(magicItems, specialRules, mount) {
   // 3. From magic items (stacking ones added together)
   let stacked = 0;
   for (const item of magicItems ?? []) {
-    const val = parseInt(item?.mr, 10);
+    const val = parseInt(String(item?.mr), 10);
     if (isNaN(val)) continue;
     if (item.mrStacks) stacked += val;
     else values.push(val);
@@ -979,6 +1021,7 @@ function isRangedWeaponName(part, ruleset) {
  * Whether a unit has Poisoned Attacks in combat. A qualifier naming only
  * ranged weapons — "Poisoned Attacks (javelins and shortbows only)" — means
  * it doesn't; one naming models ("Necroserpent only") still counts.
+ * @param {import("../types").ResolvedRule[]} specialRules
  * @param {Ruleset} [ruleset]
  */
 export function computePoisonedAttacks(specialRules, ruleset = CORE_RULESET) {
@@ -1014,18 +1057,26 @@ function ruleValue(specialRules, name) {
   return null;
 }
 
-/** Stomp attacks: the mount's, else the unit's Stomp Attacks rule */
+/**
+ * Stomp attacks: the mount's, else the unit's Stomp Attacks rule
+ * @param {import("../types").Mount | null | undefined} mount
+ * @param {import("../types").ResolvedRule[]} specialRules
+ */
 export const computeStomp = (mount, specialRules) =>
   mount?.stomp || ruleValue(specialRules, "Stomp Attacks");
 
-/** Impact hits: the mount's, else the unit's Impact Hits rule */
+/**
+ * Impact hits: the mount's, else the unit's Impact Hits rule
+ * @param {import("../types").Mount | null | undefined} mount
+ * @param {import("../types").ResolvedRule[]} specialRules
+ */
 export const computeImpactHits = (mount, specialRules) =>
   mount?.impactHits || ruleValue(specialRules, "Impact Hits");
 
 /**
  * Derive spell selection behaviour from resolved magic items and special rules.
- * @param {object[]} magicItems - resolved magic item objects
- * @param {object[]} specialRules - resolved special rule objects
+ * @param {import("../types").ResolvedMagicItem[]} magicItems
+ * @param {import("../types").ResolvedRule[]} specialRules
  * @returns {{ canChoose: boolean, multiLore: boolean, maxSpells: number|null }}
  */
 export function deriveSpellSelectionMode(magicItems, specialRules) {

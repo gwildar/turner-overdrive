@@ -22,6 +22,8 @@ jobs:
         run: npm run lint
       - name: Type check (tsc)
         run: npm run typecheck
+      - name: Untyped values don't grow (noImplicitAny ratchet)
+        run: npm run typecheck:strict
       - name: Run Tests
         run: npm run test
 

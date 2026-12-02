@@ -94,41 +94,6 @@ const supplements = [
   docRenegade,
 ];
 
-// ── Per-release lists (used by tests and data checks) ──────────────
-export const STABLE_SUPPLEMENT_RULES = rlpV15.specialRules || [];
-export const DRAFT_SUPPLEMENT_RULES = [
-  ...(deRenegade.specialRules || []),
-  ...(okRenegade.specialRules || []),
-  ...(skRenegade.specialRules || []),
-  ...(cdRenegade.specialRules || []),
-  ...(lmRenegade.specialRules || []),
-  ...(vcRenegade.specialRules || []),
-  ...(docRenegade.specialRules || []),
-];
-
-export const STABLE_SUPPLEMENT_ITEMS = rlpV15.magicItems || [];
-export const DRAFT_SUPPLEMENT_ITEMS = [
-  ...(deRenegade.magicItems || []),
-  ...(okRenegade.magicItems || []),
-  ...(skRenegade.magicItems || []),
-  ...(cdRenegade.magicItems || []),
-  ...(lmRenegade.magicItems || []),
-  ...(vcRenegade.magicItems || []),
-  ...(docRenegade.magicItems || []),
-];
-
-export const STABLE_SUPPLEMENT_UNITS = Object.assign({}, rlpV15.units || {});
-export const DRAFT_SUPPLEMENT_UNITS = Object.assign(
-  {},
-  deRenegade.units || {},
-  okRenegade.units || {},
-  skRenegade.units || {},
-  cdRenegade.units || {},
-  lmRenegade.units || {},
-  vcRenegade.units || {},
-  docRenegade.units || {},
-);
-
 // ── Everything from every supplement ───────────────────────────────
 // For listings and data checks only — never for resolving an army's
 // units, rules, items or weapons, which must go through getRuleset().

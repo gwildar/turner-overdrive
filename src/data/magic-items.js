@@ -69,17 +69,3 @@ export function findMagicItem(name) {
   const lower = name.toLowerCase();
   return MAGIC_ITEMS.find((item) => item.name.toLowerCase() === lower) ?? null;
 }
-
-/**
- * Return all magic items relevant to a given phase ID.
- */
-export function itemsForPhase(phaseId) {
-  return MAGIC_ITEMS.filter((item) => item.phases.includes(phaseId));
-}
-
-/**
- * Return all magic items of a given type.
- */
-export function itemsByType(type) {
-  return MAGIC_ITEMS.filter((item) => item.type === type);
-}

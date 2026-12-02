@@ -7,10 +7,10 @@
 import { getScenarioOptions } from "../state.js";
 
 /** @param {number} level */
-export const castingBonus = (level) => Math.ceil(level / 2);
+const castingBonus = (level) => Math.ceil(level / 2);
 
 /** @param {number} level */
-export const dispelRange = (level) => (level <= 2 ? 18 : 24);
+const dispelRange = (level) => (level <= 2 ? 18 : 24);
 
 /** An item's text that adds 3" to the bearer's Dispel range */
 const PLUS_THREE =
@@ -40,7 +40,7 @@ export function dispelRangeOf(unit) {
 const CHANNELLING = { 1: "D3", 2: "D3+1", 3: "2D3", 4: "2D3+1" };
 
 /** @param {number} level */
-export const channellingDice = (level) => CHANNELLING[level] ?? null;
+const channellingDice = (level) => CHANNELLING[level] ?? null;
 
 /**
  * "Level 3 · +2 to cast · Channelling 2D3" for a Wizard (to dispel on your

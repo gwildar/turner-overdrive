@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { saveRound } from "../state.js";
-import { PHASES } from "../phases.js";
 
 // ── Test rule fixtures ────────────────────────────────────────────────────────
 
@@ -87,7 +86,7 @@ vi.mock("../data/special-rules.js", () => ({
 }));
 
 // Import after mock is set up
-const { renderSpecialRulesContext, renderSpecialRulesForPhase } =
+const { renderSpecialRulesContext } =
   await import("../context/special-rules-context.js");
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -122,16 +121,6 @@ describe("simple format: phases as array of strings", () => {
     });
     expect(html).not.toContain("Test Simple");
   });
-
-  it("renderSpecialRulesForPhase renders across all matching sub-phases", () => {
-    const combatPhase = PHASES.find((p) => p.id === "combat");
-    const html = renderSpecialRulesForPhase(
-      makeArmy(SIMPLE_MULTI_RULE),
-      combatPhase,
-    );
-    expect(html).toContain("Test Multi");
-    expect(html).toContain("Both phases.");
-  });
 });
 
 describe("simple format: yourTurnOnly at top level", () => {
@@ -140,15 +129,6 @@ describe("simple format: yourTurnOnly at top level", () => {
       id: "command",
     });
     expect(html).toContain("Your Turn Rule");
-  });
-
-  it("renderSpecialRulesForPhase suppresses it", () => {
-    const strategyPhase = PHASES.find((p) => p.id === "strategy");
-    const html = renderSpecialRulesForPhase(
-      makeArmy(YOUR_TURN_RULE),
-      strategyPhase,
-    );
-    expect(html).not.toContain("Your Turn Rule");
   });
 });
 
@@ -216,12 +196,5 @@ describe("table field renders D6 table", () => {
     });
     expect(html).toContain("Roll a D6:");
     expect(html).toContain("<td"); // table also present — not a replacement
-  });
-
-  it("renderSpecialRulesForPhase also renders the table", () => {
-    const combatPhase = PHASES.find((p) => p.id === "combat");
-    const html = renderSpecialRulesForPhase(makeArmy(TABLE_RULE), combatPhase);
-    expect(html).toContain(">1<");
-    expect(html).toContain(">2-6<");
   });
 });

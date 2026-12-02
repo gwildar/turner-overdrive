@@ -220,7 +220,7 @@ export function openArmyList({ opener: from = null } = {}) {
   /** @type {HTMLElement} */ (el.querySelector("#army-list-close")).focus();
 }
 
-export function closeArmyList() {
+function closeArmyList() {
   document.getElementById("army-list")?.remove();
   if (onKey) document.removeEventListener("keydown", onKey, true);
   onKey = null;

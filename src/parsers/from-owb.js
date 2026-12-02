@@ -232,7 +232,7 @@ function owbUnit(raw, category, composition) {
  * @param {any} json - the parsed .owb.json file (checked by checkOwbList)
  * @returns {import("../types").ListArmy}
  */
-export function owbToList(json) {
+function owbToList(json) {
   const composition = json.armyComposition || "";
   return {
     format: "list",

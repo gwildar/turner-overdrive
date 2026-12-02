@@ -1,5 +1,4 @@
 import { panel } from "./panel.js";
-import { renderMiscastTable } from "./miscast.js";
 import { subPhaseIdsFor } from "../phases.js";
 import { getRound } from "../state.js";
 import { normaliseRuleName } from "../helpers.js";
@@ -354,46 +353,5 @@ export function opponentRulesIn(army, phase) {
   return phase.subPhases.flatMap((sub) => {
     const ids = subPhaseIdsFor(/** @type {any} */ (sub.id));
     return all.filter(({ phase: p }) => ids.includes(p.subPhaseId));
-  });
-}
-
-/**
- * Special rules for a whole phase of the opponent's turn, step by step
- * @param {import("../types").Army} army
- * @param {{ subPhases: { id: string }[] }} phase
- * @returns {string}
- */
-export function renderSpecialRulesForPhase(army, phase) {
-  const inStepOrder = opponentRulesIn(army, phase);
-  // rules about spells, dispelling and miscasts are in the Magic panel
-  return renderRulesBlock(
-    groupByRule(inStepOrder.filter(({ rule }) => !rule.magic)),
-    "Special Rules This Phase",
-  );
-}
-
-/**
- * The opponent's turn: a Magic panel for the phase, with the army's rules
- * about spells, dispelling and miscasts, and the Miscast table folded away.
- * Nothing for an army with no Wizards and no such rules.
- * @param {import("../types").Army} army
- * @param {{ subPhases: { id: string }[] }} phase
- * @param {boolean} hasWizards
- * @returns {string}
- */
-export function renderMagicForPhase(army, phase, hasWizards) {
-  const round = getRound();
-  const ids = phase.subPhases.flatMap((sub) => subPhaseIdsFor(sub.id));
-  const magic = [...ruleEntries(army)].filter(
-    ({ rule, phase: p }) =>
-      rule.magic &&
-      !(p.fromRound && round < p.fromRound) &&
-      !p.yourTurnOnly &&
-      ids.includes(p.subPhaseId),
-  );
-  if (magic.length === 0 && !hasWizards) return "";
-  return renderRulesBlock(groupByRule(magic), "Magic", {
-    colour: "magic",
-    extra: renderMiscastTable(),
   });
 }

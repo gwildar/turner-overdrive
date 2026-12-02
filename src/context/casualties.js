@@ -19,7 +19,7 @@ import { hasRule } from "../helpers.js";
  * A single model's starting Wounds (a ridden monster's with its mount's)
  * @param {import("../types").Unit} unit
  */
-export function startingWounds(unit) {
+function startingWounds(unit) {
   const stats = unit.stats?.[0];
   const w = parseInt(stats?.W) || 1;
   if (!isBigMount(unit.mount)) return w;
@@ -37,7 +37,7 @@ export const crewKey = (unitId) => `${unitId}:crew`;
  * null for anything else
  * @param {import("../types").Unit} unit
  */
-export function warMachineCrewWounds(unit) {
+function warMachineCrewWounds(unit) {
   const [machine, crew] = unit.stats ?? [];
   if (!machine?.troopType?.includes("WM") || !crew) return null;
   return parseInt(crew.W) || null;

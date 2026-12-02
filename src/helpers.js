@@ -117,19 +117,6 @@ export function hasRule(unit, id) {
 }
 
 /**
- * @param {{ id?: string | null, aliases?: string[] }} rule
- * @param {string} normName
- * @returns {boolean}
- */
-export function ruleMatches(rule, normName) {
-  if (rule.id === normName.toLowerCase()) return true;
-  if (Array.isArray(rule.aliases)) {
-    return rule.aliases.some((a) => a.toLowerCase() === normName.toLowerCase());
-  }
-  return false;
-}
-
-/**
  * Extract fly movement value from a unit's specialRules or mount data.
  * Returns the numeric fly distance, or null if the unit cannot fly.
  * @param {import("./types").Unit} unit

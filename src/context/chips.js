@@ -229,7 +229,7 @@ export function renderChip(chip, { faint = false } = {}) {
 }
 
 /** A tappable rule or item, drawn as a quiet underlined word */
-export const CHIP_CLASS =
+const CHIP_CLASS =
   "inline-flex items-center text-[11px] leading-tight underline decoration-dotted underline-offset-3 hover:text-wh-text";
 
 /** The step being rendered (your turn, a chip step), for its panels */

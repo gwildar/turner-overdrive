@@ -12,7 +12,7 @@ import { isCharacter } from "./characters.js";
 import { mountKind } from "../parsers/resolve.js";
 
 /** Formations in the order a unit starts in the first it has */
-export const FORMATIONS = /** @type {const} */ ([
+const FORMATIONS = /** @type {const} */ ([
   "lance",
   "close-order",
   "open-order",

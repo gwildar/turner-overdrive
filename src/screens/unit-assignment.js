@@ -2,6 +2,7 @@ import {
   isCharacter,
   joinedCharacters,
   joinBlockers,
+  canBeJoined,
 } from "../utils/characters.js";
 import {
   getCharacterAssignments,
@@ -65,6 +66,8 @@ function renderCharCard(char) {
  *   unit a character has joined
  */
 function renderAddCharacter(unit, characters, unitOf) {
+  // a Lumbering unit is never joined: no list at all
+  if (!canBeJoined(unit)) return "";
   const others = characters.filter((c) => unitOf(c.id)?.id !== unit.id);
   // who may not join this unit, and why (Loner, Fly, Lumbering…)
   const why = new Map(others.map((c) => [c.id, joinBlockers(c, unit)]));

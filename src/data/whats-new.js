@@ -14,4 +14,6 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [];
+export const WHATS_NEW_FIXES = [
+  `A few rare cases that could show a wrong value or stop a screen drawing: Magic Resistance from a rule with no number, the combat card for a unit with no rider, and the spells of a caster no longer in the army.`,
+];

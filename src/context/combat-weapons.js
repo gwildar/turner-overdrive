@@ -102,6 +102,9 @@ function buildWeaponRow(
   };
 }
 
+/** A weapon's row on a combat card, before it's HTML */
+/** @typedef {ReturnType<typeof buildWeaponRow>} WeaponRow */
+
 /**
  * Rows for weapons sharing a model's Attacks: a reserved weapon (a tail's
  * one attack each turn) takes its own; the rest take what's left
@@ -139,10 +142,17 @@ function budgetRows(weapons, totalA, mainA, row) {
   ];
 }
 
-/** Several unreserved weapons: the split between them is the player's */
+/**
+ * Several unreserved weapons: the split between them is the player's
+ * @param {number} freeA
+ * @param {number} remaining
+ */
 const splitA = (freeA, remaining) => (remaining === 1 ? freeA : "?");
 
-/** A fighter's weapons, or a hand weapon if it lists none */
+/**
+ * A fighter's weapons, or a hand weapon if it lists none
+ * @param {any[] | null | undefined} weapons
+ */
 const weaponsOrHand = (weapons) =>
   weapons?.length > 0 ? weapons : [HAND_WEAPON];
 
@@ -211,6 +221,7 @@ function weaponRulesLine(rules) {
 // Renders a row descriptor as a <tbody class="text-xs"> containing one or two <tr>s.
 // Each weapon gets its own tbody so querySelectorAll(".text-xs") still finds individual
 // weapon lines (tests depend on this isolation).
+/** @param {WeaponRow} row */
 function renderWeaponRow(row) {
   const { inline: inlineTags = "", sub = "" } = row.tags ?? {};
   const subParts = [sub, row.rules ? weaponRulesLine(row.rules) : ""].filter(
@@ -235,6 +246,7 @@ function renderWeaponRow(row) {
   `;
 }
 
+/** @param {WeaponRow[]} rows */
 function renderWeaponTable(rows) {
   if (rows.length === 0) return "";
   let html = "";
@@ -272,6 +284,7 @@ function collectWeaponRows(r) {
       : parseInt(String(r.w)) || null;
   const rows = [];
   const apMod = r.apMod || 0;
+  /** @type {(f: Parameters<typeof buildWeaponRow>[0], a: any, w: any, label: string | null | undefined, tags: any) => WeaponRow} */
   const row = (f, a, w, label, tags) =>
     buildWeaponRow(f, a, w, label, tags, apMod, woundsLeft);
 
@@ -358,6 +371,7 @@ function collectCharWeaponRows(ch, apMod = 0) {
 function renderSingleUseItems(items = []) {
   if (items.length === 0) return "";
   // on a chip step the name opens the item
+  /** @param {import("../types").ResolvedMagicItem} item */
   const name = (item) => {
     const chip = getStepInfo() ? plainChip(item.name, "") : null;
     return chip
@@ -473,6 +487,11 @@ function renderRanksRow(card) {
     : f.mode === "lance"
       ? `Lance ${f.rankSizes.join("·")} · Ranks +${f.bonus}${f.lanceBonus ? " · Lance +1" : ""}`
       : `${f.blunted ? "Blunted: " : ""}${f.width} wide × ${f.ranks} · Ranks +${f.bonus}`;
+  /**
+   * @param {string} attr
+   * @param {string} label
+   * @param {boolean} pressed
+   */
   const toggle = (attr, label, pressed, extra = "") =>
     `<button type="button" ${attr} ${extra} aria-pressed="${pressed}"
         class="px-2 h-6 rounded border text-[11px] ${pressed ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-border text-wh-muted hover:border-wh-accent"}">${label}</button>`;
@@ -532,6 +551,8 @@ function formationControl(card) {
  * "💥 Impact D3 | 🦶 Stomp 1" under the weapons
  * @param {any} impactHits
  * @param {any} [stomp]
+ * @param {import("../types").CombatBody["troopHits"] | null} [troopHits]
+ * @param {{ hostId?: string, owner?: string }} [opts]
  */
 function impactStompLine(
   impactHits,
@@ -540,8 +561,16 @@ function impactStompLine(
   { hostId = "", owner = "" } = {},
 ) {
   if (!stomp && !impactHits) return "";
+  /** @param {string} rule @param {string} label */
   const ruleLink = (rule, label) => ruleLinkFor(rule, label, hostId, owner);
   // each opens its rule; its troop type's AP after it (Thunderstomp)
+  /**
+   * @param {string} icon
+   * @param {string} label
+   * @param {string} rule
+   * @param {any} value
+   * @param {string | null | undefined} ap
+   */
   const part = (icon, label, rule, value, ap) =>
     `${ruleLink(rule, `${icon} ${label} ${value}`)}${
       ap
@@ -590,6 +619,7 @@ const hitLines = (impactHits, stomp, troopHits) => [
  * @param {string} owner - whose rule
  */
 function ruleLinkFor(rule, label, hostId, owner) {
+  /** @param {string} n */
   const base = (n) => normaliseRuleName(n).toLowerCase();
   const chip =
     // theirs, or their mount's (a Screaming Bell's Impact Hits)
@@ -641,6 +671,7 @@ function cardChips(
   // and the rest: its banners and magic weapons (shown in their own blocks,
   // their effects here), other rules at this step
   // not those with a line of their own (single use, Impact and Stomp)
+  /** @param {string} n */
   const base = (n) => normaliseRuleName(n).toLowerCase();
   const elsewhere = new Set(ownLines.map(base));
   const others = mine.filter((c) => !shown.has(c.key));
@@ -685,6 +716,8 @@ function renderFooter(r) {
  * Assailment spells a model can cast, under it on its card: a Wizard's
  * chosen spells, and bound spells with their Power Level and item
  * @param {import("../types").CombatSpell[]} [spells]
+ * @param {{ name: string, text: string }[]} [extras]
+ * @param {string} [unitId]
  */
 function renderSpells(spells = [], extras = [], unitId = "") {
   if (spells.length === 0) return "";
@@ -746,11 +779,18 @@ function woundsLabel(w, c) {
   return woundsFraction(left, max);
 }
 
-/** Wounds left of max: "3/5" */
+/**
+ * Wounds left of max: "3/5"
+ * @param {number} left
+ * @param {number} max
+ */
 const woundsFraction = (left, max) =>
   `<span class="text-wh-red">${left}</span><span class="text-wh-muted">/${max}</span>`;
 
-/** A card's or character's magic items as text (a chip step shows chips) */
+/**
+ * A card's or character's magic items as text (a chip step shows chips)
+ * @param {string[]} [names]
+ */
 const itemsLine = (names = []) =>
   names.length > 0 && !getStepInfo()
     ? `<div class="text-xs text-wh-muted mt-0.5">${names.join(", ")}</div>`
@@ -760,6 +800,7 @@ const itemsLine = (names = []) =>
  * A joined character's section on its unit's card
  * @param {import("../types").JoinedCharacterProfile} ch
  * @param {number} apMod
+ * @param {string} hostId - the unit it has joined
  * @returns {string}
  */
 function renderJoinedCharacter(ch, apMod, hostId) {
@@ -950,6 +991,12 @@ function prepareRender(army, lead) {
  * @param {string} id
  */
 function aidLines(id) {
+  /**
+   * @param {import("./chips.js").Chip} chip
+   * @param {string} icon
+   * @param {string} colour
+   * @param {string} text
+   */
   const line = (chip, icon, colour, text) => {
     registerChip(chip);
     return `<button type="button" data-info="${chip.key}" class="block w-full text-left text-xs mt-1 hover:brightness-125">${icon} <span class="font-semibold ${colour}">${chip.name}:</span> <span class="text-wh-muted">${text}</span></button>`;
@@ -1002,6 +1049,11 @@ function aidIcons(card) {
     parseInt(String(card.ld ?? "")) || 0,
     parseInt(String(card.ldWithRanks ?? "")) || 0,
   );
+  /**
+   * @param {import("./chips.js").Chip} chip
+   * @param {string} label
+   * @param {string} title
+   */
   const icon = (chip, label, title) => {
     registerChip(chip);
     return `<button type="button" data-info="${chip.key}" title="${title}" aria-label="${title}" class="font-mono text-xs text-wh-text hover:brightness-125">${label}</button>`;
@@ -1130,9 +1182,14 @@ export function renderDefensiveStatsContext(
   if (rows.length === 0) return "";
   // the Ld aids by each row (👑, 🚩, a vow's helm, 🧌), as on the cards
   prepareRender(army);
+  /** @param {string | undefined} id */
   const unitOf = (id) => cardUnits.get(id);
 
   // shot at: a war machine loses the machine's Wounds, not the crew's
+  /**
+   * @param {string} w
+   * @param {import("../types").Casualties | undefined} c
+   */
   const machineWounds = (w, c) =>
     c?.kind === "wounds" && c.lost ? woundsFraction(c.max - c.lost, c.max) : w;
 

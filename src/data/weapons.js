@@ -2332,6 +2332,13 @@ export const MISFIRE_TABLES = {
   },
 };
 
+/**
+ * A weapon by key, or by its singular ("pistols" → "pistol")
+ * @template T
+ * @param {Record<string, T>} dict
+ * @param {string} key
+ * @returns {T | undefined}
+ */
 export function getWeapon(dict, key) {
   return dict[key] ?? dict[key.replace(/s$/, "")];
 }

@@ -36,6 +36,9 @@ const V1_5 = { id: "v1.5", label: "v1.5 (PDF)", layers: [rlpV15] };
 
 /**
  * A community draft. Anything the draft doesn't redefine falls back to v1.5.
+ * @param {string} id - its version, e.g. "v1.5.2.2"
+ * @param {Supplement} data
+ * @param {Record<string, string>} [loreRemaps]
  * @returns {SupplementVersion}
  */
 const draft = (id, data, loreRemaps) => ({
@@ -68,7 +71,10 @@ export const SUPPLEMENT_VERSIONS = {
   "doc-renegade": [V1_5, draft("v1.5.2.1", docRenegade)],
 };
 
-/** @returns {SupplementVersion[]} the versions on offer for a composition */
+/**
+ * @param {string | null | undefined} composition
+ * @returns {SupplementVersion[]} the versions on offer for a composition
+ */
 export function supplementVersions(composition) {
   return SUPPLEMENT_VERSIONS[composition ?? ""] ?? [];
 }
@@ -76,6 +82,8 @@ export function supplementVersions(composition) {
 /**
  * The version to use: the requested one if the composition offers it,
  * otherwise its default. Null for compositions without supplements.
+ * @param {string | null | undefined} composition
+ * @param {string | null | undefined} versionId
  * @returns {SupplementVersion | null}
  */
 export function findSupplementVersion(composition, versionId) {

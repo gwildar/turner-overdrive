@@ -72,6 +72,7 @@ export async function convertArmyFile(json) {
  * A stored Battle Builder list, converted with the current catalog when the
  * app started (prepareStoredArmy) or at import, so catalog fixes reach
  * lists imported before them.
+ * @type {import("./types").OwbList | null}
  */
 let convertedBattleBuilderList = null;
 

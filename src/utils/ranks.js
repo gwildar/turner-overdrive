@@ -12,6 +12,7 @@ import { isCharacter } from "./characters.js";
 import { formationNow, formationsOf } from "./formations.js";
 
 /** Models a rank needs to count, and the maximum Rank Bonus, by troop type */
+/** @type {Record<string, { perRank: number, max: number }>} */
 const TROOP_RANKS = {
   RI: { perRank: 5, max: 2 }, // Regular Infantry
   HI: { perRank: 4, max: 2 }, // Heavy Infantry

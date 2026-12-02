@@ -64,6 +64,7 @@ export const MAGIC_ITEMS = [...CORE_MAGIC_ITEMS, ...SUPPLEMENT_ITEMS];
 
 /**
  * Look up a magic item by name (case-insensitive).
+ * @param {string} name
  */
 export function findMagicItem(name) {
   const lower = name.toLowerCase();

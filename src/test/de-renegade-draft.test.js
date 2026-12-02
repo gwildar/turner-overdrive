@@ -3,6 +3,7 @@ import { saveSpellSelections } from "../state.js";
 import { renderMagicPanel } from "../context/magic.js";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { loadArmy, startGame } from "./helpers.js";
+import { joinBlockers } from "../utils/characters.js";
 import {
   resolveSpecialRules,
   resolveStats,
@@ -615,5 +616,39 @@ describe("supplement version integration — from-owb parse pipeline", () => {
       c.factionLores.includes("naggaroth-renegade"),
     );
     expect(hasRenegade).toBe(true);
+  });
+});
+
+describe("Death Hag on a Cauldron of Blood joins Witch Elves and Executioners (v1.5.2.2)", () => {
+  afterEach(() => saveSupplementVersion("de-renegade", "v1.5"));
+
+  /** The draft list's Death Hag on her Cauldron, and units to join */
+  const pieces = () => {
+    const army = loadArmy("de-renegade-draft");
+    /** @param {string} key */
+    const unit = (key) =>
+      defined(army.units.find((u) => u.id.startsWith(`${key}.`)));
+    const witchElves = unit("witch-elves");
+    return {
+      hag: unit("death-hag"),
+      witchElves,
+      // the list has none: Witch Elves under another name
+      executioners: { ...witchElves, id: "har-ganeth-executioners.x" },
+      darkRiders: unit("dark-riders"),
+    };
+  };
+
+  it("v1.5.2.2: Witch Elves and Executioners, nothing else", () => {
+    saveSupplementVersion("de-renegade", "v1.5.2.2");
+    const { hag, witchElves, executioners, darkRiders } = pieces();
+    expect(joinBlockers(hag, witchElves)).toEqual([]);
+    expect(joinBlockers(hag, executioners)).toEqual([]);
+    expect(joinBlockers(hag, darkRiders)).not.toEqual([]);
+  });
+
+  it("v1.5: a Cauldron (a heavy chariot) joins nothing", () => {
+    saveSupplementVersion("de-renegade", "v1.5");
+    const { hag, witchElves } = pieces();
+    expect(joinBlockers(hag, witchElves)).not.toEqual([]);
   });
 });

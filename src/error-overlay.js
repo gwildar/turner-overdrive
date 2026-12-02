@@ -18,6 +18,11 @@ export function isAppError(error, filename, origin = window.location.origin) {
   return error.stack.includes(origin);
 }
 
+/**
+ * A full-screen message for an error the app can't recover from, with a
+ * button to clear the saved data and start again
+ * @param {any} err - whatever was thrown (usually an Error)
+ */
 export function showErrorOverlay(err) {
   const existing = document.getElementById("error-overlay");
   if (existing) existing.remove();

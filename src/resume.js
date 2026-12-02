@@ -12,6 +12,7 @@ import { PHASES, getAllSubPhases, subPhaseToIndex } from "./phases.js";
 import { getIsOpponentTurn, getPhaseIndex, getRound } from "./state.js";
 
 /** Steps 11–13 of the old 14-step turn, by position */
+/** @type {Record<number, [string, string]>} */
 const BEFORE_5_1 = {
   11: ["combat", "break-test"],
   12: ["combat", "pursuit"],

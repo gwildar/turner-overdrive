@@ -30,6 +30,10 @@ import { renderGameOverScreen } from "./screens/game-over.js";
 import { renderSpellSelectionScreen } from "./screens/spell-selection-screen.js";
 import { renderScenarioSetupScreen } from "./screens/scenario-setup.js";
 
+/**
+ * Run a screen that needs an army, or go back to setup without one
+ * @param {(army: import("./types").Army) => void} fn
+ */
 function guardArmy(fn) {
   const army = loadStoredArmy();
   if (!army) {

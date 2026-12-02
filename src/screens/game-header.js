@@ -8,7 +8,7 @@ import { navigate } from "../navigate.js";
  * Renders the shared game/opponent-turn header.
  *
  * @param {object} opts
- * @param {object} opts.army            - canonical army object
+ * @param {import("../types").Army} opts.army - canonical army object
  * @param {number} opts.round           - current round number
  * @param {number} opts.activePhaseIndex - main-phase index (0–4) for progress bar
  * @param {boolean} opts.isOpponentTurn - shows "Opp" badge and dims army name

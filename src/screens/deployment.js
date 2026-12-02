@@ -28,7 +28,9 @@ function rulesWithIds(unit, ids) {
   );
 }
 
+/** @param {import("../types").Unit} unit */
 const getDeploymentRules = (unit) => rulesWithIds(unit, DEPLOYMENT_RULE_IDS);
+/** @param {import("../types").Unit} unit */
 const getPostDeploymentRules = (unit) =>
   rulesWithIds(unit, POST_DEPLOYMENT_RULE_IDS);
 

@@ -5,7 +5,7 @@ test("the army list: every unit's profile and rules, from any step", async ({
   page,
 }) => {
   const noErrors = failOnPageErrors(page);
-  await importList(page, "aliénor-de-parravon-.owb.json");
+  await importList(page, "alienor-de-parravon.owb.json");
   await startGameDirectly(page);
   await page.goto("/game/1/strategy/command");
 

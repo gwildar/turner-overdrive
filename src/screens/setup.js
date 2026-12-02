@@ -252,7 +252,7 @@ export function renderArmySummary(army, warnings = []) {
           <button id="start-game-btn"
             class="flex-1 bg-wh-accent text-wh-bg py-3 rounded-lg font-bold text-lg
                    hover:bg-wh-accent-dim transition-colors">
-            Start Game
+            ${getFirstTurn() ? "Continue Game" : "Start Game"}
           </button>
           <button id="replace-army-btn"
             class="bg-wh-card text-wh-muted px-4 py-3 rounded-lg border border-wh-border

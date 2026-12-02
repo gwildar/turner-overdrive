@@ -77,9 +77,11 @@ describe("Game Screen", () => {
     expect(Nav.navigate).toHaveBeenCalledWith("/");
   });
 
-  it("shows Manage Army button", () => {
+  it("the top-left button goes Home", () => {
     renderGameScreen(army);
-    expect(getApp().querySelector("#manage-army-btn")).toBeTruthy();
+    const home = byId("manage-army-btn");
+    expect(home.textContent).toContain("Home");
+    expect(home.textContent).not.toContain("Army");
   });
 
   it("has no Old World Builder link", () => {

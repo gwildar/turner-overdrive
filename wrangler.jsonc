@@ -9,8 +9,11 @@
     // Path routing: any path that isn't a file gets index.html
     "not_found_handling": "single-page-application",
   },
-  // The app's address; workers.dev keeps working too
+  // The app's address (workers.dev is off: the app is only served here)
   "routes": [{ "pattern": "turner-overdrive.fun", "custom_domain": true }],
+  // PR previews on workers.dev (<branch>-turner-overdrive.<subdomain>.
+  // workers.dev); the app itself stays off workers.dev
+  "preview_urls": true,
   // Branch previews (`wrangler preview`, run by Workers Builds for PRs)
   // need this block; empty means the same assets and settings as above.
   "previews": {},

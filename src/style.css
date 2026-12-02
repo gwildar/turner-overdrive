@@ -240,3 +240,25 @@ table:has(+ .joined-section) tbody:last-child tr:last-child,
 table:has(+ div:empty + .joined-section) tbody:last-child tr:last-child {
   border-bottom-width: 0;
 }
+
+/*
+ * Home-screen app on an iPad or iPhone: the page runs up behind the status
+ * bar (viewport-fit=cover, black-translucent), so the iOS fade under the
+ * clock lands on the header's background, not on "Round 1". Each header
+ * keeps its own padding below the status bar; the sticky Back / Next bar
+ * clears the home indicator, and the page the notch in landscape. In a
+ * browser tab the insets are 0 and nothing moves.
+ */
+header {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+}
+header.p-4 {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+}
+footer.sticky {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+body {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}

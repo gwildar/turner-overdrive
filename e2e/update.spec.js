@@ -33,7 +33,8 @@ test("a new version waits during a game, then applies after it", async ({
     );
 
     // leaving the game applies it (the page reloads into the new version)
-    await page.click("#manage-army-btn");
+    page.once("dialog", (d) => d.accept());
+    await page.click("#new-game-btn");
     await page.waitForFunction(() => window.__sameDocument !== true);
     await page.waitForFunction(
       async () => !(await navigator.serviceWorker.getRegistration()).waiting,

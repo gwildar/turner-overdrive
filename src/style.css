@@ -245,16 +245,16 @@ table:has(+ div:empty + .joined-section) tbody:last-child tr:last-child {
  * Home-screen app on an iPad or iPhone: the page runs up behind the status
  * bar (viewport-fit=cover, black-translucent). iOS blurs and darkens a band
  * about twice the status bar's height, so the header starts its content
- * below that band (2.25 × the inset) and the fade lands on its background,
+ * below that band (1.5 × the inset) and the fade lands on its background,
  * not on "Round 1" or "Setup". The sticky Back / Next bar clears the home
  * indicator, and the page the notch in landscape. In a browser tab the
  * insets are 0 and nothing moves.
  */
 header {
-  padding-top: calc(env(safe-area-inset-top, 0px) * 2.25 + 0.75rem);
+  padding-top: calc(env(safe-area-inset-top, 0px) * 1.5 + 0.75rem);
 }
 header.p-4 {
-  padding-top: calc(env(safe-area-inset-top, 0px) * 2.25 + 1rem);
+  padding-top: calc(env(safe-area-inset-top, 0px) * 1.5 + 1rem);
 }
 /*
  * An app added to the Home Screen before the black-translucent meta tag keeps
@@ -266,12 +266,12 @@ header.p-4 {
   @media (display-mode: standalone) {
     header {
       padding-top: calc(
-        max(env(safe-area-inset-top, 0px) * 2.25, 1.25rem) + 0.75rem
+        max(env(safe-area-inset-top, 0px) * 1.5, 1.25rem) + 0.75rem
       );
     }
     header.p-4 {
       padding-top: calc(
-        max(env(safe-area-inset-top, 0px) * 2.25, 1.25rem) + 1rem
+        max(env(safe-area-inset-top, 0px) * 1.5, 1.25rem) + 1rem
       );
     }
   }

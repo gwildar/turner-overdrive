@@ -77,11 +77,18 @@ describe("Game Screen", () => {
     expect(Nav.navigate).toHaveBeenCalledWith("/");
   });
 
-  it("the top-left button goes Home", () => {
+  it("has no Home button: New Game is the way out", () => {
     renderGameScreen(army);
-    const home = byId("manage-army-btn");
-    expect(home.textContent).toContain("Home");
-    expect(home.textContent).not.toContain("Army");
+    expect(getApp().querySelector("#manage-army-btn")).toBeNull();
+    expect(getApp().querySelector("header")?.textContent).not.toContain("Home");
+    expect(byId("new-game-btn")).toBeTruthy();
+  });
+
+  it("the round sits on the left of the header", () => {
+    renderGameScreen(army);
+    const header = find(getApp(), "header");
+    const left = defined(header.querySelector("div > div"));
+    expect(left.textContent).toMatch(/^\s*Round 1/);
   });
 
   it("has no Old World Builder link", () => {

@@ -27,10 +27,9 @@ describe("Setup Screen", () => {
       expect(h1.className).toContain("text-left");
     });
 
-    it("labels What's New with the current major.minor version", () => {
+    it("labels What's New with the full current version", () => {
       renderSetupScreen();
-      const majorMinor = version.split(".").slice(0, 2).join(".");
-      expect(getApp().textContent).toContain(`What's New — v${majorMinor}`);
+      expect(getApp().textContent).toContain(`What's New — v${version}`);
     });
 
     it("shows this release's notes from data/whats-new.js", () => {

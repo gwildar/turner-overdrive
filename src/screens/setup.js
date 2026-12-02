@@ -117,7 +117,6 @@ function renderSupplementVersionPicker(army) {
 }
 
 function renderWhatsNew() {
-  const majorMinor = version.split(".").slice(0, 2).join(".");
   /** @param {string} title */
   const heading = (title) =>
     `<p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">${title}</p>`;
@@ -132,7 +131,7 @@ function renderWhatsNew() {
   return `
     <details class="mb-4 group">
       <summary class="flex items-center justify-between cursor-pointer list-none py-2 px-3 rounded-lg border border-wh-border bg-wh-surface hover:border-wh-accent transition-colors">
-        <span class="text-sm font-semibold text-wh-accent">&#9733; What's New — v${majorMinor}</span>
+        <span class="text-sm font-semibold text-wh-accent">&#9733; What's New — v${version}</span>
         <span class="text-wh-muted text-xs group-open:hidden">Show</span>
         <span class="text-wh-muted text-xs hidden group-open:inline">Hide</span>
       </summary>

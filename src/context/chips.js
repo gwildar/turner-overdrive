@@ -25,13 +25,16 @@ import { findMagicItem } from "../data/magic-items.js";
 import { roleIcons } from "../utils/roles.js";
 import { dataOf } from "../dom.js";
 
-/** Rules whose chips stand out: Terror in red, Swiftstride in green */
+/** Rules whose chips stand out: Terror in red, Fear orange, Swiftstride
+ * green, Ethereal ghost-white, Frenzy pink */
 /** @type {Record<string, string>} */
 const RULE_TINTS = {
   terror: "text-wh-red",
   // half way to Terror
   fear: "text-orange-400",
   swiftstride: "text-wh-phase-movement",
+  ethereal: "text-slate-100",
+  frenzy: "text-pink-400",
 };
 
 /**
@@ -43,6 +46,8 @@ const RULE_ICONS = {
   terror: "\u{1F480}",
   fear: "\u{1F628}",
   swiftstride: "\u{1F4A8}",
+  ethereal: "\u{1F47B}",
+  frenzy: "\u{1F4A2}",
 };
 
 /** @param {string} key - a chip's key */

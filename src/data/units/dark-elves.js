@@ -236,6 +236,8 @@ const UNITS = {
       Ld: "-",
       WS: "-",
       troopType: ["HCh"],
+      // its base fills 3 × 4 places in a unit it joins
+      footprint: { files: 3, ranks: 4 },
       Name: "Cauldron of Blood",
       "Impact-Hits": "D6+1",
       as: 4,
@@ -1345,6 +1347,8 @@ const UNITS = {
   "cauldron-of-blood": {
     shared: {
       crewed: true,
+      // its base fills 3 × 4 places in a unit it joins
+      footprint: { files: 3, ranks: 4 },
       rules: [
         "Altar of Khaine",
         "Blessings of Khaine",

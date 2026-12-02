@@ -357,6 +357,16 @@ export interface UnitProfile {
   /** Toughness/Wounds this model adds to a character riding it ("(+1)"), when its own profile shows plain T/W. */
   mountT?: string;
   mountW?: string;
+  /** Places its base fills in a unit it joins (Cauldron of Blood, Screaming Bell) */
+  footprint?: Footprint;
+  /** Units it may join though Lumbering (unit keys: "clanrats") */
+  joins?: string[];
+}
+
+/** Places a big base fills in a unit's ranks: files wide, ranks deep */
+export interface Footprint {
+  files: number;
+  ranks: number;
 }
 
 /**
@@ -646,6 +656,10 @@ export interface Mount {
   f: number | null;
   /** Ranged weapon key of a breath attack. */
   breath: string | null;
+  /** Places its base fills in a unit its rider joins; null for most. */
+  footprint: Footprint | null;
+  /** Units its rider may join though it's Lumbering (unit keys). */
+  mayJoin: string[];
   /** The mount's special rules, as written in the unit data. */
   rules: string[];
 }

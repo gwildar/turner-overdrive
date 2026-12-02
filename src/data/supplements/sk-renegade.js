@@ -97,6 +97,9 @@ const SUPPLEMENT = {
     "screaming-bell-renegade": {
       shared: {
         crewed: true,
+        // its base fills 3 × 4 places in a unit it joins
+        footprint: { files: 3, ranks: 4 },
+        joins: ["clanrats", "stormvermin"],
         rules: [
           "Armour Bane (2, Rat Ogre only)",
           "Blessings of the Horned Rat",
@@ -152,6 +155,9 @@ const SUPPLEMENT = {
     "plague-furnace-renegade": {
       shared: {
         crewed: true,
+        // its base fills 3 × 4 places in a unit it joins
+        footprint: { files: 3, ranks: 4 },
+        joins: ["plague-monks"],
         rules: [
           "Frenzy",
           "Great Censer",

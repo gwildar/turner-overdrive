@@ -419,6 +419,8 @@ const UNITS = {
   "plague-furnace": {
     shared: {
       crewed: true,
+      // its base fills 3 × 4 places in a unit it joins
+      footprint: { files: 3, ranks: 4 },
       rules: [
         "Dragged Along",
         "Fear",
@@ -665,6 +667,8 @@ const UNITS = {
   "screaming-bell": {
     shared: {
       crewed: true,
+      // its base fills 3 × 4 places in a unit it joins
+      footprint: { files: 3, ranks: 4 },
       rules: [
         "Armour Bane (2, Rat Ogre only)",
         "Blessings of the Horned Rat",

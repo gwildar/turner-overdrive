@@ -238,7 +238,9 @@ const ITEMS = [
     type: "enchanted-item",
     points: 35,
     effect: `The bearer of the Sceptre of de Noirot may attempt to resurrect the fallen by using the Invocation of Nehek special rule twice during their Command sub-phase (rather than the usual once). Roll a D6 each time the sceptre is used. On a roll of 1, the bearer loses a single Wound.`,
-    phases: ["passive"],
+    phases: ["strategy"],
+    subPhases: ["command"],
+    yourTurnOnly: true,
   },
 ];
 

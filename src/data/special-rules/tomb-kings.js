@@ -128,8 +128,10 @@ const RULES = [
     displayName: "Steadfast Discipline",
     description:
       "Unit may perform Volley Fire even after moving this turn, or while performing a Stand & Shoot charge reaction.",
-    phases: ["shoot"],
-    yourTurnOnly: true,
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true },
+      { subPhaseId: "declare-charges", opponentOnly: true },
+    ],
   },
   {
     id: "arrows of asaph",

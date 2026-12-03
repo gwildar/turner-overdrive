@@ -407,7 +407,8 @@ const ITEMS = [
     points: 20,
     effect:
       "The unit does not suffer -1 To Hit when making a Stand & Shoot charge reaction.",
-    phases: ["shooting"],
+    phases: ["movement"],
+    opponentOnly: true,
   },
   {
     name: "Banner of Ellyrion",

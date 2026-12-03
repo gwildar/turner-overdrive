@@ -255,7 +255,8 @@ const ITEMS = [
     points: 25,
     effect:
       "The bearer and their unit may re-roll any failed Fear, Panic, Rally or Terror test.",
-    phases: ["passive"],
+    phases: ["strategy", "movement", "shooting", "combat"],
+    subPhases: ["rally", "declare-charges", "choose-fight"],
   },
   {
     name: "The Fires of Nan-Gau",
@@ -288,7 +289,8 @@ const ITEMS = [
     points: 45,
     effect:
       "Single use. During the Command sub-phase, if not engaged in combat, the bearer may make a Leadership test. If passed, until your next Start of Turn sub-phase enemy units cannot use the Fly (X) special rule.",
-    phases: ["combat"],
+    phases: ["strategy", "combat"],
+    subPhases: ["command", "choose-fight"],
   },
   {
     name: "The Jade Banner",

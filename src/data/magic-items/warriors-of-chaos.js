@@ -553,7 +553,8 @@ const ITEMS = [
     type: "enchanted-item",
     points: 30,
     effect: `Single use. At the start of your opponent's Declare Charges & Charge Reactions sub-phase, nominate a single enemy unit that is able to declare a charge against this model (or its unit). That enemy unit must make a Leadership test Leadership Tests. If this test is passed, the unit may act as normal. However, if this test is failed, it must declare a charge against this model (or its unit).`,
-    phases: ["combat"],
+    phases: ["movement"],
+    opponentOnly: true,
   },
   {
     name: `Soporific Musk*`,
@@ -631,7 +632,7 @@ const ITEMS = [
     type: "banner",
     points: 50,
     effect: `When calculating its combat result, a unit carrying the Icon of Eternal Virulence may claim an additional bonus of +1 combat result point (to a maximum of +3) for each unsaved wound caused by a Poisoned Attack.`,
-    phases: ["passive"],
+    phases: ["combat"],
   },
   {
     name: `Rotten Icon`,
@@ -668,7 +669,9 @@ const ITEMS = [
     type: "banner",
     points: 25,
     effect: `If an enemy unit charged by a unit carrying the Siren Standard wishes to Flee (or Fire & Flee) as a charge reaction, it must first make a Leadership test. If this test is passed, the unit may Flee (or Fire & Flee). However, if this test is failed, the unit must Hold.`,
-    phases: ["passive"],
+    phases: ["movement"],
+    subPhases: ["declare-charges"],
+    yourTurnOnly: true,
   },
 
   // ─── icons-of-tzeentch ─────────────────────────────

@@ -184,8 +184,9 @@ const ITEMS = [
     points: 0,
     effect:
       "5+ Ward save. During each Start of Turn sub-phase, roll a D6; on a 5+, recover a single lost Wound.",
-    phases: ["combat", "shooting"],
     ward: "5+",
+    phases: ["strategy", "combat", "shooting"],
+    subPhases: ["start-of-turn", "choose-fight"],
   },
   {
     name: "Deepwood Sphere",
@@ -375,7 +376,8 @@ const ITEMS = [
     points: 15,
     effect:
       "Single use. Asrai longbow only. If the target suffers an unsaved wound, it must make a Toughness test each subsequent turn. Failure inflicts an additional wound (no armour or Regeneration saves).",
-    phases: ["shooting"],
+    phases: ["strategy", "shooting"],
+    subPhases: ["start-of-turn", "shoot"],
   },
   {
     name: "An Annoyance of Netlings",

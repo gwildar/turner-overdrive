@@ -128,6 +128,7 @@ const ITEMS = [
       "Single use. During the Command sub-phase, the bearer recovers a single lost Wound and, until your next Start of Turn sub-phase, has a +1 modifier to their Toughness characteristic.",
     phases: ["strategy"],
     subPhases: ["command"],
+    yourTurnOnly: true,
   },
   {
     name: "Skavenbrew",
@@ -135,9 +136,10 @@ const ITEMS = [
     points: 20,
     effect:
       "Single use. Skaven Warlords and Chieftains only. During the Command sub-phase, if not engaged in combat, make a Leadership test. If passed, the bearer and any unit they have joined gains the Frenzy special rule until your next Start of Turn sub-phase.",
+    extremely: true,
     phases: ["strategy"],
     subPhases: ["command"],
-    extremely: true,
+    yourTurnOnly: true,
   },
   // Magic Standards
   {
@@ -146,8 +148,9 @@ const ITEMS = [
     points: 65,
     effect:
       "Single use. Activate during the Command sub-phase. Until your next Start of Turn sub-phase, enemy units cannot use the Fly (X) special rule and all enemy shooting suffers an additional -1 To Hit modifier.",
-    phases: ["strategy", "shooting", "movement"],
+    phases: ["strategy"],
     subPhases: ["command"],
+    yourTurnOnly: true,
   },
   {
     name: "Grand Banner of Superiority",

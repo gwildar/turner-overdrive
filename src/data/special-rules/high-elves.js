@@ -126,7 +126,7 @@ const RULES = [
     displayName: "Naval Discipline",
     description:
       "Lothern Sea Guard may Stand & Shoot regardless of how close the charging unit is. After resolving shooting, the unit may perform a free redress the ranks manoeuvre.",
-    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
+    phases: [{ subPhaseId: "declare-charges", opponentOnly: true }],
   },
   {
     id: "valour of ages",

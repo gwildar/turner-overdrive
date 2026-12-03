@@ -712,7 +712,8 @@ const SUPPLEMENT = {
       points: 15,
       effect:
         "Characters only. Unless fleeing, friendly models within its Command range may re-roll failed Panic and Rally tests.",
-      phases: ["movement"],
+      phases: ["strategy", "movement", "shooting", "combat"],
+      subPhases: ["rally"],
     },
     {
       name: "Deathcheater",

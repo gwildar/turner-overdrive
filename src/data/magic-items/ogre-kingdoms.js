@@ -33,8 +33,8 @@ const ITEMS = [
     points: 15,
     effect:
       "Army General only. Friendly models within command range may re-roll any failed Panic or Rally test, unless the character is fleeing.",
-    phases: ["strategy", "shooting", "combat"],
-    subPhases: ["rally", "shoot", "break-test"],
+    phases: ["strategy", "movement", "shooting", "combat"],
+    subPhases: ["rally"],
   },
   {
     name: "Longstrider",

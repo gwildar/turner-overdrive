@@ -197,7 +197,8 @@ const ITEMS = [
     points: 40,
     effect:
       "Enemy units cannot declare Stand & Shoot against this unit. Enemy models targeting the unit in the Shooting phase suffer an additional -1 To Hit.",
-    phases: ["shooting", "combat"],
+    phases: ["movement", "shooting", "combat"],
+    yourTurnPhases: ["movement"],
   },
   {
     name: "Skavenpelt Banner",

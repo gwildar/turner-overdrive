@@ -278,7 +278,7 @@ const RULES = [
     displayName: "Sky Lantern Bombs",
     phases: [
       {
-        subPhaseId: "shoot",
+        subPhaseId: "remaining-moves",
         yourTurnOnly: true,
         description: "Roll a D6 to determine the bombing run result:",
         table: [

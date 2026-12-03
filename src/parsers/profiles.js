@@ -239,7 +239,8 @@ function findCrewProfiles(unit) {
   if (stats0.crewed || stats0.A === "-") {
     return unit.stats.slice(1).filter((s) => s.A && s.A !== "-");
   }
-  return [];
+  // models fighting beside the first (Orion's Hounds)
+  return unit.stats.slice(1).filter((s) => s.companion);
 }
 
 /**

@@ -27,7 +27,7 @@ function buildRuleIndex(rules) {
  * write "The Axe of Abandon" and "Axe of Abandon" alike)
  * @param {string} name
  */
-const itemKey = (name) =>
+export const itemKey = (name) =>
   name
     .toLowerCase()
     .normalize("NFD")

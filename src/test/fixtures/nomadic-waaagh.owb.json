@@ -1,0 +1,1566 @@
+{
+  "name": "Nomadic Waaagh!",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "orc-and-goblin-tribes",
+  "characters": [
+    {
+      "name_en": "Kiknik Toofsnatcha",
+      "name_cn": "基克尼克·窃牙",
+      "name_de": "Kiknik Zahnklaua",
+      "name_es": "Kiknik Toofsnatcha",
+      "name_fr": "Kiknik Toofsnatcha",
+      "name_it": "Kiknik Toofsnatcha",
+      "name_pl": "Kiknik Toofsnatcha",
+      "id": "kiknik-toofsnatcha.zcfft",
+      "points": 105,
+      "named": true,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Da Boss' Trophy Rack, Da Skull Smasha, Cavalry spear",
+          "name_cn": "老大的战利品架, 碎头者, 骑兵长矛",
+          "name_de": "Da Trophäenstange vom Boss, Da Schäd'lknacker, Kavalleriespeer",
+          "name_es": "Da Boss' Trophy Rack, Da Skull Smasha, Cavalry spear",
+          "name_fr": "Râtelier à Trophées du Chef, Frakass’ Crânes, Lance de cavalerie",
+          "name_it": "Da Boss' Trophy Rack, Da Skull Smasha, Cavalry spear",
+          "name_pl": "Da Boss' Trophy Rack, Da Skull Smasha, Cavalry spear",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Shield, Light armour",
+          "name_cn": "盾牌, 轻甲",
+          "name_de": "Schild, Leichte Rüstung",
+          "name_es": "Shield, Light armour",
+          "name_fr": "Bouclier, Armure légère",
+          "name_it": "Shield, Light armour",
+          "name_pl": "Shield, Light armour",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [
+        {
+          "name_en": "Chompa",
+          "name_cn": "尖牙利爪",
+          "name_de": "Beißer",
+          "name_es": "Chompa",
+          "name_fr": "Mâchoir’",
+          "name_it": "Chompa",
+          "name_pl": "Chompa",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "All Sneaky Like, Ambushers, Armour Bane (1 - Chompa only), Armoured Hide (1), Chariot Runners, Fast Cavalry, Fear of Elves, Impetuous, 'It & Run, Rallying Cry, Swiftstride, Warband",
+        "name_cn": "阴险狡诈, 伏击, 碎甲攻击(1 - Chompa only), 坚硬皮肤(1), 战车骑伴, 快速骑兵, 惧怕精灵, 鲁莽, 打了就跑, 集结战吼, 快速行进, 战帮",
+        "name_de": "Echt gerissen, Überfall, Rüstungsfluch (1 - nur Beißer), Zähe Haut (1), Streitwagengarde, Wendige Kavallerie, Angst vor Elfen, Ungestüm, Zuhau'n und abhau'n, Sammelruf, Schnelle Bewegung, Kriegerschar",
+        "name_es": "All Sneaky Like, Ambushers, Armour Bane (1 - Chompa only), Armoured Hide (1), Chariot Runners, Fast Cavalry, Fear of Elves, Impetuous, 'It & Run, Rallying Cry, Swiftstride, Warband",
+        "name_fr": "En Tapinois, Embusqueurs, Arme Perforante (1 - Mâchoir’ uniquement), Peau Blindée (1), Escorteurs de Chars, Cavalerie Rapide, Peur des Elfes, Impétueux, ’Arrcèlement, Cri de Ralliement, Rapide, Bande de Guerre",
+        "name_it": "All Sneaky Like, Ambushers, Armour Bane (1 - Chompa only), Armoured Hide (1), Chariot Runners, Fast Cavalry, Fear of Elves, Impetuous, 'It & Run, Rallying Cry, Swiftstride, Warband",
+        "name_pl": "All Sneaky Like, Ambushers, Armour Bane (1 - Chompa only), Armoured Hide (1), Chariot Runners, Fast Cavalry, Fear of Elves, Impetuous, 'It & Run, Rallying Cry, Swiftstride, Warband"
+      },
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Goblin Bigboss",
+      "name_cn": "地精勇士",
+      "name_de": "Goblin-Gargboss",
+      "name_fr": "Grand Chef Gobelin",
+      "id": "goblin-bigboss.pjrifk",
+      "points": 35,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Battle Standard Bearer",
+          "name_cn": "战旗手",
+          "name_de": "Armeestandartenträger",
+          "name_fr": "Porteur de la Grande Bannière",
+          "name_es": "Battle Standard Bearer",
+          "points": 25,
+          "magic": { "types": ["banner"], "maxPoints": 0 },
+          "id": 1
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_fr": "Arme de base additionnelle",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_de": "Zweihandwaffe",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Cavalry spear",
+          "name_cn": "骑兵长矛",
+          "name_de": "Kavalleriespeer",
+          "name_fr": "Lance de cavalerie",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "If appropriately mounted",
+            "name_cn": "若处于骑乘状态",
+            "name_fr": "S’il est monté",
+            "name_de": "Wenn beritten"
+          },
+          "id": 3
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "points": 3,
+          "perModel": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_de": "Schild",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "Zu Fuß",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Giant Wolf",
+          "name_cn": "巨狼",
+          "name_de": "Riesenwolf",
+          "name_fr": "Loup Géant",
+          "points": 10,
+          "options": [
+            {
+              "name_en": "Ambushers",
+              "name_cn": "伏击",
+              "points": 10,
+              "armyComposition": ["nomadic-waaagh"],
+              "name_fr": "Embusqueurs",
+              "name_de": "Überfall"
+            }
+          ],
+          "specialRules": {
+            "name_en": "Chariot Runners, Fast Cavalry, Fire & Flee, Swiftstride",
+            "name_cn": "战车骑伴, 快速骑兵, 游击, 快速行进",
+            "name_fr": "Escorteurs de Chars, Cavalerie Rapide, Tir & Fuite, Rapide",
+            "name_de": "Streitwagengarde, Wendige Kavallerie, Schießen und Verschwinden, Schnelle Bewegung"
+          },
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "Gigantic Spider",
+          "name_cn": "巨型蜘蛛",
+          "name_de": "Gigantula",
+          "name_fr": "Araignée Géante",
+          "points": 35,
+          "specialRules": {
+            "name_en": "Armoured Hide (1), Fast Cavalry, Poisoned Attacks, Swiftstride",
+            "name_cn": "坚硬皮肤(1), 快速骑兵, 淬毒攻击, 快速行进",
+            "name_fr": "Peau Blindée (1), Cavalerie Rapide, Attaques Empoisonnées, Rapide",
+            "name_de": "Zähe Haut (1), Wendige Kavallerie, Giftattacken, Schnelle Bewegung"
+          },
+          "id": 2,
+          "active": true
+        },
+        {
+          "name_en": "Wolf Chariot",
+          "name_cn": "野狼战车",
+          "name_de": "Wolfstreitwagen",
+          "name_fr": "Char à Loups",
+          "points": 53,
+          "options": [
+            {
+              "name_en": "Third Giant Wolf",
+              "name_cn": "第三只巨狼",
+              "name_de": "Dritter Riesenwolf",
+              "name_fr": "Troisième Loup Géant",
+              "points": 5
+            },
+            {
+              "name_en": "Standard bearer",
+              "name_cn": "旗手",
+              "name_de": "Standartenträger",
+              "name_fr": "Porte-étendard",
+              "points": 5
+            }
+          ],
+          "id": 3,
+          "active": false
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 50
+        }
+      ],
+      "specialRules": {
+        "name_en": "Fear of Elves, Impetuous, Rallying Cry, Warband",
+        "name_cn": "惧怕精灵, 鲁莽, 集结战吼, 战帮",
+        "name_de": "Angst vor Elfen, Ungestüm, Sammelruf, Kriegerschar",
+        "name_es": "Fear of Elves, Impetuous, Rallying Cry, Warband",
+        "name_fr": "Peur des Elfes, Impétueux, Cri de Ralliement, Bande de Guerre"
+      }
+    },
+    {
+      "name_en": "Goblin Oddnob",
+      "name_cn": "地精怪老大",
+      "name_de": "Goblin-Oddboss",
+      "name_fr": "Zarbnob Gobelin",
+      "id": "goblin-oddnob.hknbcmdv",
+      "points": 135,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Wizard",
+          "name_cn": "法师",
+          "name_de": "Zauberer",
+          "name_fr": "Sorcier",
+          "name_es": "Hechicero",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 3 Wizard",
+              "name_cn": "3级法师",
+              "name_de": "Stufe 3 Zauberer",
+              "name_fr": "Sorcier de Niveau 3",
+              "name_es": "Hechicero de Nivel 3",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Level 4 Wizard",
+              "name_cn": "4级法师",
+              "name_de": "Stufe 4 Zauberer",
+              "name_fr": "Sorcier de Niveau 4",
+              "name_es": "Hechicero de Nivel 4",
+              "points": 30,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "Zu Fuß",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Giant Wolf",
+          "name_cn": "巨狼",
+          "name_de": "Riesenwolf",
+          "name_fr": "Loup Géant",
+          "points": 10,
+          "options": [
+            {
+              "name_en": "Ambushers",
+              "name_cn": "伏击",
+              "points": 10,
+              "armyComposition": ["nomadic-waaagh"],
+              "name_fr": "Embusqueurs",
+              "name_de": "Überfall"
+            }
+          ],
+          "specialRules": {
+            "name_en": "Chariot Runners, Fast Cavalry, Fire & Flee, Swiftstride",
+            "name_cn": "战车骑伴, 快速骑兵, 游击, 快速行进",
+            "name_fr": "Escorteurs de Chars, Cavalerie Rapide, Tir & Fuite, Rapide",
+            "name_de": "Streitwagengarde, Wendige Kavallerie, Schießen und Verschwinden, Schnelle Bewegung"
+          },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Wolf Chariot",
+          "name_cn": "野狼战车",
+          "name_de": "Wolfstreitwagen",
+          "points": 53,
+          "options": [
+            {
+              "name_en": "Third Giant Wolf",
+              "name_cn": "第三只巨狼",
+              "name_de": "Dritter Riesenwolf",
+              "name_fr": "Troisième Loup Géant",
+              "points": 5
+            },
+            {
+              "name_en": "Standard bearer",
+              "name_cn": "旗手",
+              "name_de": "Standartenträger",
+              "name_fr": "Porte-étendard",
+              "points": 5
+            }
+          ],
+          "name_fr": "Char à Loups",
+          "id": 2,
+          "active": false
+        },
+        {
+          "name_en": "Arachnarok Spider",
+          "name_cn": "阿拉克纳瑞巨蛛",
+          "name_de": "Arachnarok-Spinne",
+          "name_fr": "Arachnarok",
+          "points": 310,
+          "options": [
+            {
+              "name_en": "Spidersilk lobber",
+              "name_cn": "蛛丝投掷器",
+              "name_fr": "Catatoile",
+              "name_de": "Spinnnenseidenwerfer",
+              "points": 35
+            }
+          ],
+          "specialRules": {
+            "name_en": "Close Order, Howdah, Immune to Psychology, Large Target, Move Through Cover, Poisoned Attacks, Stomp Attacks (D6), Stubborn, Swiftstride, Terror",
+            "name_cn": "紧密阵型, 驼轿, 心理免疫, 大型目标, 穿行掩体, 淬毒攻击, 践踏攻击(D6), 坚毅, 快速行进, 惊骇",
+            "name_fr": "Ordre Serré, Howdah, Immunisé à la Psychologie, Grande Cible, Mouvement à Couvert, Attaques Empoisonnées, Attaques de Piétinement (D6), Obstiné, Rapide, Terreur",
+            "name_de": "Geschlossene Ränge, Sänfte, Immune gegen Psychologie, Großes Ziel, Durch Deckung bewegen, Giftattacken, Stampfattacken (W6), Unnachgiebig, Schnelle Bewegung, Entsetzen"
+          },
+          "id": 3,
+          "active": false
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "talisman", "arcane-item", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 100
+        }
+      ],
+      "lores": ["elementalism", "waaagh-magic", "troll-magic"],
+      "specialRules": {
+        "name_en": "Fear of Elves, Lore of Mork, Warband",
+        "name_cn": "惧怕精灵, 毛哥法系, 战帮",
+        "name_de": "Angst vor Elfen, Lehre des Mork, Kriegerschar",
+        "name_es": "Fear of Elves, Lore of Mork, Warband",
+        "name_fr": "Peur des Elfes, Domaine de Mork, Bande de Guerre"
+      }
+    },
+    {
+      "name_en": "Orc Weirdboy",
+      "name_cn": "兽人疯小子",
+      "name_de": "Ork-Wirrkopp",
+      "name_fr": "Bizarboy Orque",
+      "id": "orc-weirdboy.ucwlfzayh",
+      "points": 65,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Frenzy",
+          "name_cn": "狂暴",
+          "name_de": "Raserei",
+          "name_fr": "Frénésie",
+          "points": 0,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Wizard",
+          "name_cn": "法师",
+          "name_de": "Zauberer",
+          "name_fr": "Sorcier",
+          "name_es": "Hechicero",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Stufe 1 Zauberer",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_es": "Hechicero de Nivel 1",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Stufe 2 Zauberer",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_es": "Hechicero de Nivel 2",
+              "points": 30,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "Warpaint",
+          "name_cn": "战漆",
+          "name_de": "Kriegsbemalung",
+          "name_fr": "Peintures de Guerre",
+          "points": 5,
+          "perModel": true,
+          "notes": {
+            "name_en": "If frenzied",
+            "name_cn": "若具有狂暴",
+            "name_fr": "Si frénétique",
+            "name_de": "Wenn rasend"
+          },
+          "id": 1
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "Zu Fuß",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "War Boar",
+          "name_cn": "战猪",
+          "name_de": "Wildschwein",
+          "name_fr": "Sanglier",
+          "points": 16,
+          "specialRules": {
+            "name_en": "Armoured Hide (1), Counter Charge, Swiftstride, Tusker Charge",
+            "name_cn": "坚硬皮肤(1), 反制冲锋, 快速行进, 獠牙冲锋",
+            "name_fr": "Peau Blindée (1), Contre-charge, Rapide, Charge de Sanglier",
+            "name_de": "Zähe Haut (1), Gegenangriff, Schnelle Bewegung, Hauerangriff"
+          },
+          "id": 1,
+          "active": true
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "talisman", "arcane-item", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 50
+        }
+      ],
+      "lores": ["battle-magic", "elementalism", "waaagh-magic", "troll-magic"],
+      "specialRules": {
+        "name_en": "Choppas, Ignore Goblin Panic, Lore of Gork, Mob Rule, Warband",
+        "name_cn": "大砍刀, 无视地精恐慌, 搞哥法系, 帮派大哥, 战帮",
+        "name_de": "Spaltas, Goblin-Panik ignorieren, Lehre des Gork, Grüner Mob, Kriegerschar",
+        "name_es": "Choppas, Ignore Goblin Panic, Lore of Gork, Mob Rule, Warband",
+        "name_fr": "Kikoup’, Ignore la Panique des Gobelins, Domaine de Gork, La Loi du Nombre, Bande de Guerre"
+      }
+    },
+    {
+      "name_en": "Goblin Oddgit",
+      "name_cn": "地精怪家伙",
+      "name_de": "Goblin-Oddgit",
+      "name_fr": "Zarbzig Gobelin",
+      "id": "goblin-oddgit.dxmlzsugdt",
+      "points": 60,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Wizard",
+          "name_cn": "法师",
+          "name_de": "Zauberer",
+          "name_fr": "Sorcier",
+          "name_es": "Hechicero",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Stufe 1 Zauberer",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_es": "Hechicero de Nivel 1",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Stufe 2 Zauberer",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_es": "Hechicero de Nivel 2",
+              "points": 30,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "Zu Fuß",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Giant Wolf",
+          "name_cn": "巨狼",
+          "name_de": "Riesenwolf",
+          "name_fr": "Loup Géant",
+          "points": 10,
+          "options": [
+            {
+              "name_en": "Ambushers",
+              "name_cn": "伏击",
+              "points": 10,
+              "armyComposition": ["nomadic-waaagh"],
+              "name_fr": "Embusqueurs",
+              "name_de": "Überfall"
+            }
+          ],
+          "specialRules": {
+            "name_en": "Chariot Runners, Fast Cavalry, Fire & Flee, Swiftstride",
+            "name_cn": "战车骑伴, 快速骑兵, 游击, 快速行进",
+            "name_fr": "Escorteurs de Chars, Cavalerie Rapide, Tir & Fuite, Rapide",
+            "name_de": "Streitwagengarde, Wendige Kavallerie, Schießen und Verschwinden, Schnelle Bewegung"
+          },
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "Wolf Chariot",
+          "name_cn": "野狼战车",
+          "name_de": "Wolfstreitwagen",
+          "name_fr": "Char à Loups",
+          "points": 53,
+          "options": [
+            {
+              "name_en": "Third Giant Wolf",
+              "name_cn": "第三只巨狼",
+              "name_de": "Dritter Riesenwolf",
+              "name_fr": "Troisième Loup Géant",
+              "points": 5
+            },
+            {
+              "name_en": "Standard bearer",
+              "name_cn": "旗手",
+              "name_de": "Standartenträger",
+              "name_fr": "Porte-étendard",
+              "points": 5
+            }
+          ],
+          "id": 2,
+          "active": true
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "talisman", "arcane-item", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 50
+        }
+      ],
+      "lores": ["elementalism", "waaagh-magic", "troll-magic"],
+      "specialRules": {
+        "name_en": "Fear of Elves, Lore of Mork, Warband",
+        "name_cn": "惧怕精灵, 毛哥法系, 战帮",
+        "name_de": "Angst vor Elfen, Lehre des Mork, Kriegerschar",
+        "name_es": "Fear of Elves, Lore of Mork, Warband",
+        "name_fr": "Peur des Elfes, Domaine de Mork, Bande de Guerre"
+      }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Goblin Wolf Chariots",
+      "name_cn": "地精狼战车",
+      "name_de": "Goblin-Wolfstreitwagen",
+      "name_fr": "Chars à Loups Gobelins",
+      "id": "goblin-wolf-chariot.krpkasx",
+      "points": 53,
+      "minimum": 1,
+      "maximum": 5,
+      "armyComposition": {
+        "orc-and-goblin-tribes": { "category": "special" },
+        "nomadic-waaagh": { "category": "core" },
+        "troll-horde": { "category": "special" }
+      },
+      "command": [
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Cavalry spears, Shortbows",
+          "name_cn": "单手武器, 骑兵长矛, 短弓",
+          "name_de": "Handwaffen, Kavalleriespeere, Kurzbögen",
+          "name_fr": "Armes de base, Lances de cavalerie, Arcs courts",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "5+",
+          "name_cn": "5+",
+          "points": 0,
+          "active": true,
+          "name_fr": "5+",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Third Giant Wolf",
+          "name_cn": "第三只巨狼",
+          "name_de": "Dritter Riesenwolf",
+          "name_fr": "Troisième Loup Géant",
+          "points": 5,
+          "perModel": true,
+          "stackable": true,
+          "minimum": 0,
+          "maximum": 5,
+          "id": 0,
+          "stackableCount": 5
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Fear of Elves, Impact Hits (D3+1), Impetuous, Open Order, Swiftstride, Warband",
+        "name_cn": "惧怕精灵, 撞击(D3+1), 鲁莽, 开放阵型, 快速行进, 战帮",
+        "name_de": "Angst vor Elfen, Aufpralltreffer (W3+1), Ungestüm, Offene Ränge, Schnelle Bewegung, Kriegerschar",
+        "name_es": "Fear of Elves, Impact Hits (D3+1), Impetuous, Open Order, Swiftstride, Warband",
+        "name_fr": "Peur des Elfes, Touches d’Impact (D3+1), Impétueux, Ordre Dispersé, Rapide, Bande de Guerre"
+      },
+      "strength": 5,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Goblin Wolf Rider Mob",
+      "name_cn": "地精狼骑兵战帮",
+      "name_de": "Goblin-Wolfsreiter-Mob",
+      "name_fr": "Bande de Gobelins sur Loups",
+      "id": "goblin-wolf-rider-mob.wdcwtuq",
+      "points": 10,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Boss (champion)",
+          "name_cn": "老大(冠军)",
+          "name_de": "Boss (Champion)",
+          "name_fr": "Chef (champion)",
+          "points": 7,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Shields",
+          "name_cn": "单手武器, 盾牌",
+          "name_de": "Handwaffen, Schilde",
+          "name_fr": "Armes de base, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapons, Shields, Cavalry spears",
+          "name_cn": "单手武器, 盾牌, 骑兵长矛",
+          "name_de": "Handwaffen, Schilde, Kavalleriespeere",
+          "name_fr": "Armes de base, Boucliers, Lances de cavalerie",
+          "points": 0,
+          "perModel": true,
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "Hand weapons, Shortbows",
+          "name_cn": "单手武器, 短弓",
+          "name_de": "Handwaffen, Kurzbögen",
+          "name_fr": "Armes de base, Arcs courts",
+          "points": 0,
+          "perModel": true,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "points": 1,
+          "perModel": true,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Feigned Flight",
+          "name_cn": "诱敌诈退",
+          "name_de": "Vorgetäuschte Flucht",
+          "name_fr": "Fuite Feinte",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1.000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Reserve Move",
+          "name_cn": "预备移动",
+          "name_de": "Reservebewegung",
+          "name_fr": "Mouvement de Réserve",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1.000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": ["nomadic-waaagh"],
+          "id": 2
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "points": 0,
+          "perModel": true,
+          "armyComposition": ["nomadic-waaagh"],
+          "notes": {
+            "name_en": "0-1 Goblin Wolf Rider Mob if Kiknik is in the army",
+            "name_cn": "0-1Goblin Wolf Rider Mob if Kiknik is in the army",
+            "name_de": "0-1 Goblin Wolfsreiter-Mob, wenn Kiknik Teil der Armee ist",
+            "name_es": "0-1 Goblin Wolf Rider Mob if Kiknik is in the army",
+            "name_fr": "0-1 Bande de Gobelins sur Loups si Kiknik est dans l’armée"
+          },
+          "id": 3,
+          "active": true
+        },
+        {
+          "name_en": "Close Order, Horde",
+          "name_cn": "紧密阵型, 部群",
+          "name_de": "Geschlossene Ränge, Horde",
+          "name_fr": "Ordre Serré, Horde",
+          "points": 0,
+          "armyComposition": ["nomadic-waaagh"],
+          "notes": {
+            "name_en": "Replace Open Order and Skirmishers",
+            "name_cn": "替换 开放阵型 和 散兵",
+            "name_de": "Ersetzt Offene Ränge und Plänkler",
+            "name_fr": "Remplace Ordre Dispersé et Tirailleurs"
+          },
+          "id": 4,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Chariot Runners, Fast Cavalry, Fear of Elves, Fire & Flee, Impetuous, Open Order, Skirmishers, Swiftstride, Warband",
+        "name_cn": "战车骑伴, 快速骑兵, 惧怕精灵, 游击, 鲁莽, 开放阵型, 散兵, 快速行进, 战帮",
+        "name_de": "Streitwagengarde, Wendige Kavallerie, Angst vor Elfen, Schießen und Verschwinden, Ungestüm, Offene Ränge, Plänkler, Schnelle Bewegung, Kriegerschar",
+        "name_fr": "Escorteurs de Chars, Cavalerie Rapide, Peur des Elfes, Tir & Fuite, Impétueux, Ordre Dispersé, Tirailleurs, Rapide, Bande de Guerre"
+      },
+      "strength": 25,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Goblin Wolf Chariots",
+      "name_cn": "地精狼战车",
+      "name_de": "Goblin-Wolfstreitwagen",
+      "name_fr": "Chars à Loups Gobelins",
+      "id": "goblin-wolf-chariot.ojnhrcwi",
+      "points": 53,
+      "minimum": 1,
+      "maximum": 5,
+      "armyComposition": {
+        "orc-and-goblin-tribes": { "category": "special" },
+        "nomadic-waaagh": { "category": "core" },
+        "troll-horde": { "category": "special" }
+      },
+      "command": [
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Cavalry spears, Shortbows",
+          "name_cn": "单手武器, 骑兵长矛, 短弓",
+          "name_de": "Handwaffen, Kavalleriespeere, Kurzbögen",
+          "name_fr": "Armes de base, Lances de cavalerie, Arcs courts",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "5+",
+          "name_cn": "5+",
+          "points": 0,
+          "active": true,
+          "name_fr": "5+",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Third Giant Wolf",
+          "name_cn": "第三只巨狼",
+          "name_de": "Dritter Riesenwolf",
+          "name_fr": "Troisième Loup Géant",
+          "points": 5,
+          "perModel": true,
+          "stackable": true,
+          "minimum": 0,
+          "maximum": 5,
+          "id": 0,
+          "stackableCount": 5
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Fear of Elves, Impact Hits (D3+1), Impetuous, Open Order, Swiftstride, Warband",
+        "name_cn": "惧怕精灵, 撞击(D3+1), 鲁莽, 开放阵型, 快速行进, 战帮",
+        "name_de": "Angst vor Elfen, Aufpralltreffer (W3+1), Ungestüm, Offene Ränge, Schnelle Bewegung, Kriegerschar",
+        "name_es": "Fear of Elves, Impact Hits (D3+1), Impetuous, Open Order, Swiftstride, Warband",
+        "name_fr": "Peur des Elfes, Touches d’Impact (D3+1), Impétueux, Ordre Dispersé, Rapide, Bande de Guerre"
+      },
+      "strength": 5,
+      "magic": { "items": [] }
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Orc Boar Chariot",
+      "name_cn": "兽人野猪战车",
+      "name_de": "Ork-Wildschweinstreitwagen",
+      "name_fr": "Char à Sangliers Orque",
+      "id": "orc-boar-chariots.xlzjzb",
+      "points": 90,
+      "armyComposition": {
+        "orc-and-goblin-tribes": { "category": "special" },
+        "troll-horde": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-1 Orc Boar Chariot per 1000 points",
+            "name_cn": "每1000分0-1兽人野猪战车",
+            "name_fr": "0-1 Char à Sangliers Orque par tranche de 1000 points",
+            "name_de": "0-1 Ork-Wildschweinstreitwagen pro 1.000 Punkte"
+          }
+        },
+        "nomadic-waaagh": { "category": "special" }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Cavalry spears",
+          "name_cn": "单手武器, 骑兵长矛",
+          "name_de": "Handwaffen, Kavalleriespeere",
+          "name_fr": "Armes de base, Lances de cavalerie",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "4+",
+          "name_cn": "4+",
+          "points": 0,
+          "active": true,
+          "name_fr": "4+",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Third Orc crew member",
+          "name_cn": "第三个兽人乘员",
+          "name_de": "Drittes Ork-Besatzungsmitglied",
+          "name_fr": "Troisième Aurige Orque",
+          "points": 5,
+          "id": 0
+        },
+        {
+          "name_en": "Frenzy",
+          "name_cn": "狂暴",
+          "name_de": "Raserei",
+          "name_fr": "Frénésie",
+          "points": 4,
+          "notes": [
+            {
+              "name_en": "If 2 crew members",
+              "name_cn": "If 2 crew members",
+              "name_fr": "Si 2 auriges",
+              "name_de": "Bei 2 Besatzungsmitgliedern"
+            },
+            {
+              "name_en": "0-1 per 1000 points",
+              "name_cn": "每1000分0-1",
+              "name_de": "0-1 pro 1.000 Punkte",
+              "name_es": "0-1 por cada 1000 puntos",
+              "name_fr": "0-1 par tranche de 1000 points"
+            }
+          ],
+          "id": 1
+        },
+        {
+          "name_en": "Frenzy",
+          "name_cn": "狂暴",
+          "name_de": "Raserei",
+          "name_fr": "Frénésie",
+          "points": 6,
+          "notes": [
+            {
+              "name_en": "If 3 crew members",
+              "name_cn": "If 3 crew members",
+              "name_fr": "Si 3 auriges",
+              "name_de": "Bei 3 Besatzungsmitgliedern"
+            },
+            {
+              "name_en": "0-1 per 1000 points",
+              "name_cn": "每1000分0-1",
+              "name_de": "0-1 pro 1.000 Punkte",
+              "name_es": "0-1 por cada 1000 puntos",
+              "name_fr": "0-1 par tranche de 1000 points"
+            }
+          ],
+          "id": 2
+        },
+        {
+          "name_en": "Warpaint",
+          "name_cn": "战漆",
+          "name_de": "Kriegsbemalung",
+          "name_fr": "Peintures de Guerre",
+          "points": 10,
+          "notes": {
+            "name_en": "If frenzied",
+            "name_cn": "若具有狂暴",
+            "name_fr": "Si frénétique",
+            "name_de": "Wenn rasend"
+          },
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Choppas, Close Order, First Charge, Ignore Goblin Panic, Impact Hits (D6+1), Impetuous, Tusker Charge, Warband",
+        "name_cn": "大砍刀, 紧密阵型, 先行冲锋, 无视地精恐慌, 撞击(D6+1), 鲁莽, 獠牙冲锋, 战帮",
+        "name_de": "Spaltas, Geschlossen Ränge, Erster Angriff, Goblin-Panik ignorieren, Aufpralltreffer (W6+1), Ungestüm, Hauerangriff, Kriegerschar",
+        "name_es": "Choppas, Close Order, First Charge, Ignore Goblin Panic, Impact Hits (D6+1), Impetuous, Tusker Charge, Warband",
+        "name_fr": "Kikoup’, Ordre Serré, Première Charge, Ignore la Panique des Gobelins, Touches d’Impact (D6+1), Impétueux, Charge de Sanglier, Bande de Guerre"
+      }
+    },
+    {
+      "name_en": "Snotling Pump Wagons",
+      "name_cn": "鼻涕精泵车",
+      "name_de": "Snotling-Kurbelwagen",
+      "name_fr": "Chariots à Pompe Snotlings",
+      "id": "snotling-pump-wagon.ponksvk",
+      "points": 35,
+      "minimum": 1,
+      "maximum": 6,
+      "armyComposition": {
+        "orc-and-goblin-tribes": { "category": "special" },
+        "nomadic-waaagh": { "category": "special" }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Throwing weapons",
+          "name_de": "Handwaffen, Wurfwaffen",
+          "name_fr": "Armes de base, Armes de lancer",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "6+",
+          "name_cn": "6+",
+          "name_fr": "6+",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Armour Bane (3 - Impact Hits), Immune to Psychology, Impact Hits (D3+1), Loner, Open Order, Random Movement",
+        "name_cn": "碎甲攻击(3 - Impact Hits), 心理免疫, 撞击(D3+1), 独行, 开放阵型, 随机移动",
+        "name_de": "Rüstungsfluch (3 - Aufpralltreffer), Immun gegen Psychologie, Aufpralltreffer (W3+1), Einzelgänger, Offene Ränge, Zufällige Bewegung",
+        "name_es": "Armour Bane (3 - Impact Hits), Immune to Psychology, Impact Hits (D3+1), Loner, Open Order, Random Movement",
+        "name_fr": "Arme Perforante (3 - Touches d’Impact), Immunisé à la Psychologie, Touches d’Impact (D3+1), Solitaire, Ordre Dispersé, Mouvement Aléatoire"
+      },
+      "strength": 1
+    },
+    {
+      "name_en": "Orc Boar Boy Mob",
+      "name_cn": "兽人战猪小子战帮",
+      "name_de": "Ork-Wildschweinreiter-Mob",
+      "name_fr": "Bande d’Orques sur Sangliers",
+      "id": "orc-boar-boy-mob.sazrjw",
+      "points": 15,
+      "minimum": 4,
+      "maximum": 0,
+      "armyComposition": {
+        "orc-and-goblin-tribes": { "category": "special" },
+        "troll-horde": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-1 Orc Boar Boy Mob per 1000 points",
+            "name_cn": "每1000分0-1兽人战猪小子战帮",
+            "name_de": "0-1 0-1 Ork-Wildschweinreiter-Mob pro 1.000 Punkte",
+            "name_fr": "0-1 Bande d’Orques sur Sangliers par tranche de 1000 points"
+          }
+        },
+        "nomadic-waaagh": { "category": "special" }
+      },
+      "command": [
+        {
+          "name_en": "Boss (champion)",
+          "name_cn": "老大(冠军)",
+          "name_de": "Boss (Champion)",
+          "name_fr": "Chef (champion)",
+          "points": 8,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Cavalry spears",
+          "name_cn": "骑兵长矛",
+          "name_de": "Kavalleriespeere",
+          "name_fr": "Lances de cavalerie",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Frenzy",
+          "name_cn": "狂暴",
+          "name_de": "Raserei",
+          "name_fr": "Frénésie",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1.000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 2
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_de": "Schilde",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Big 'Uns",
+          "name_cn": "大只佬",
+          "name_de": "Moschas",
+          "name_fr": "Kostos",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_es": "0-1 per army",
+            "name_fr": "0-1 par armée"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Warpaint",
+          "name_cn": "战漆",
+          "name_de": "Kriegsbemalung",
+          "name_fr": "Peintures de Guerre",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "If frenzied",
+            "name_cn": "若具有狂暴",
+            "name_fr": "Si frénétique"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Vanguard",
+          "name_cn": "先锋",
+          "name_de": "Vorhut",
+          "name_fr": "Avant-garde",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": ["nomadic-waaagh"],
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1.000 Punkte",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Armoured Hide (1), Choppas, Close Order, Counter Charge, Furious Charge (Orc Boar Boys & Boss only), Ignore Goblin Panic, Impetuous, Swiftstride, Tusker Charge, Warband",
+        "name_cn": "坚硬皮肤(1), 大砍刀, 紧密阵型, 反制冲锋, 狂怒冲锋(Orc Boar Boys & Boss only), 无视地精恐慌, 鲁莽, 快速行进, 獠牙冲锋, 战帮",
+        "name_de": "Zähe Haut (1), Spaltas, Geschlossen Ränge, Gegenangriff, Rasender Angriff (nur Wildschweinreiter und Boss), Goblin-Panik ignorieren, Ungestüm, Schnelle Bewegung, Hauerangriff, Kriegerschar",
+        "name_es": "Armoured Hide (1), Choppas, Close Order, Counter Charge, Furious Charge (Orc Boar Boys & Boss only), Ignore Goblin Panic, Impetuous, Swiftstride, Tusker Charge, Warband",
+        "name_fr": "Peau Blindée (1), Kikoup’, Ordre Serré, Contre-charge, Charge Dévastatrice (Orques sur Sangliers & Chef uniquement), Ignore la Panique des Gobelins, Impétueux, Rapide, Charge de Sanglier, Bande de Guerre"
+      },
+      "strength": 4
+    }
+  ],
+  "rare": [
+    {
+      "name_en": "Black Orc Boar Chariot",
+      "name_cn": "黑兽人野猪战车",
+      "name_de": "Schwarzork-Wildschweinstreitwagen",
+      "name_es": "Black Orc Boar Chariot",
+      "name_fr": "Char à Sangliers Orque Noir",
+      "name_it": "Black Orc Boar Chariot",
+      "name_pl": "Black Orc Boar Chariot",
+      "id": "black-orc-boar-chariot-rare.llyfuozo",
+      "points": 130,
+      "armyComposition": { "nomadic-waaagh": { "category": "rare" } },
+      "command": [
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "name_it": "Standard bearer",
+          "name_pl": "Standard bearer",
+          "points": 10,
+          "magic": { "types": [], "maxPoints": 0 },
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon, Additional hand weapon",
+          "name_cn": "单手武器, 额外单手武器",
+          "name_de": "Handwaffen, Zusätzliche Handwaffen",
+          "name_es": "Hand weapon, Additional hand weapon",
+          "name_fr": "Arme de base, Arme de base additionnelle",
+          "name_it": "Hand weapon, Additional hand weapon",
+          "name_pl": "Hand weapon, Additional hand weapon",
+          "points": 2,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapon, Great weapon",
+          "name_cn": "单手武器, 重型武器",
+          "name_de": "Handwaffen, Zweihandwaffen",
+          "name_es": "Hand weapon, Great weapon",
+          "name_fr": "Arme de base, Arme lourde",
+          "name_it": "Hand weapon, Great weapon",
+          "name_pl": "Hand weapon, Great weapon",
+          "points": 4,
+          "active": false,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "3+",
+          "name_cn": "3+",
+          "name_de": "3+",
+          "points": 0,
+          "active": true,
+          "name_fr": "3+",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Choppas, Close Order, First Charge, Furious Charge (Black Orc Crew only), Ignore Panic, Impact Hits (D6+1), Tusker Charge",
+        "name_cn": "大砍刀, 紧密阵型, 先行冲锋, 狂怒冲锋(Black Orc Crew only), 无视恐慌, 撞击(D6+1), 獠牙冲锋",
+        "name_de": "Spaltas, Geschlossen Ränge, Erster Angriff, Rasender Angriff (nur Schwarzork-Besatzung), Panik ignorieren, Aufpralltreffer (W6+1), Hauerangriff",
+        "name_es": "Choppas, Close Order, First Charge, Furious Charge (Black Orc Crew only), Ignore Panic, Impact Hits (D6+1), Tusker Charge",
+        "name_fr": "Kikoup’, Ordre Serré, Première Charge, Charge Dévastatrice (Auriges Orques Noirs uniquement), Ignore la Panique, Touches d’Impact (D6+1), Charge de Sanglier",
+        "name_it": "Choppas, Close Order, First Charge, Furious Charge (Black Orc Crew only), Ignore Panic, Impact Hits (D6+1), Tusker Charge",
+        "name_pl": "Choppas, Close Order, First Charge, Furious Charge (Black Orc Crew only), Ignore Panic, Impact Hits (D6+1), Tusker Charge"
+      }
+    },
+    {
+      "name_en": "Giant",
+      "name_cn": "巨人",
+      "name_de": "Riese",
+      "name_fr": "Géant",
+      "id": "giant.ohfjyb",
+      "points": 200,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Giant's club",
+          "name_cn": "巨人大棒",
+          "name_de": "Riesenkeule",
+          "name_fr": "Massue de Géant",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "notes": {
+            "name_en": "Calloused hide",
+            "name_cn": "坚硬皮肤",
+            "name_de": "Schwielige Haut",
+            "name_fr": "Peau calleuse"
+          },
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Close Order, Giant Attacks, Immune to Psychology, Large Target, Pick Up And..., Stomp Attacks (D6), Terror, Timmm-berrr!, Unbreakable",
+        "name_cn": "紧密阵型, 巨人攻击, 心理免疫, 大型目标, 打包, 践踏攻击(D6), 惊骇, 倒啦！, 永不战败",
+        "name_de": "Geschlossen Ränge, Riesenattacken, Immun gegen Psychologie, Großes Ziel, Greifen und..., Stampfattacken (W6), Entsetzen, Baum fällt!, Unerschütterlich",
+        "name_es": "Close Order, Giant Attacks, Immune to Psychology, Large Target, Pick Up And..., Stomp Attacks (D6), Terror, Timmm-berrr!, Unbreakable",
+        "name_fr": "Ordre Serré, Attaques de Géant, Immunisé à la Psychologie, Grande Cible, Ramassage, Attaques de Piétinement (D6), Terreur, Timmm-berrr!, Indémoralisable"
+      }
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "rpskrgr",
+  "armyComposition": "nomadic-waaagh",
+  "compositionRule": "open-war"
+}

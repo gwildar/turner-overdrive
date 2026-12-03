@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
+import { parseArmyList } from "../army.js";
 import {
   resolveWeapons,
   resolveStats,
@@ -82,5 +84,31 @@ describe("from the rules comparison (npm run compare:rules)", () => {
     expect(findRule("deepwood ambush")?.description).toContain(
       "Gargantuan Treemen Ancients",
     );
+  });
+});
+
+describe("with real Old World Builder lists", () => {
+  const load = (f) =>
+    parseArmyList(
+      JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8")),
+    );
+
+  it("High Elves: Silver Helms 3+ (heavy armour, barding, shields); a Dragon Mage has her Sun Dragon's 4+", () => {
+    const army = load("high-elf-realms.owb.json");
+    expect(army.units.find((u) => u.name === "Silver Helm")?.armourSave).toBe(
+      "3+",
+    );
+    expect(army.units.find((u) => u.name === "Dragon Mage")?.armourSave).toBe(
+      "4+",
+    );
+  });
+
+  it("Bretonnia: Men-at-Arms' polearms, both profiles", () => {
+    const men = load("bretonnia-men-at-arms.owb.json").units.find(
+      (u) => u.name === "Man-at-Arms",
+    );
+    expect(
+      men?.weapons.filter((w) => w.choiceOf === "Polearm").map((w) => w.name),
+    ).toEqual(["Polearm (single-handed)", "Polearm (double-handed)"]);
   });
 });

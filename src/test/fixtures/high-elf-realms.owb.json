@@ -1,0 +1,732 @@
+{
+  "name": "High Elf Realms",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 1000,
+  "army": "high-elf-realms",
+  "characters": [
+    {
+      "name_en": "Dragon Mage",
+      "name_cn": "龙法师",
+      "name_it": "Mago Dragone",
+      "name_de": "Drachenmagier",
+      "name_fr": "Mage Dragon",
+      "name_es": "Mago Dragón",
+      "id": "dragon-mage.ibfboegjpt",
+      "points": 275,
+      "armyComposition": {
+        "high-elf-realms": { "category": "characters" },
+        "sea-guard-garrison": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Dragon Mage, High Elf Noble or High Elf Mage per 1000 points",
+            "name_es": "0-1 Mago Dragón, Noble Alto Elfo o Mago Alto Elfo por cada 1000 puntos",
+            "name_cn": "每1000分0-1龙法师, 高等精灵贵族或高等精灵法师",
+            "name_fr": "0-1 Mage Dragon, Noble Haut Elfe ou Mage Haut Elfe par tranche de 1000 points",
+            "name_de": "0-1 Drachenmagier, Edler oder Magier pro 1.000 Punkte"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generale",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffe",
+          "name_es": "Arma de mano",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "name_fr": "Arme de base",
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Armadura ligera",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "name_fr": "Armure légère",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Wizard",
+          "name_cn": "法师",
+          "name_de": "Zauberer",
+          "name_fr": "Sorcier",
+          "name_es": "Hechicero",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Stufe 1 Zauberer",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_es": "Hechicero de Nivel 1",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Stufe 2 Zauberer",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_es": "Hechicero de Nivel 2",
+              "points": 30,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_it": "Oggetti Magici",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "types": [
+            "weapon",
+            "armor",
+            "talisman",
+            "enchanted-item",
+            "arcane-item"
+          ],
+          "selected": [],
+          "maxPoints": 50,
+          "name_fr": "Objets Magiques"
+        }
+      ],
+      "lores": ["battle-magic", "elementalism"],
+      "specialRules": {
+        "name_en": "Blessings of Asuryan, Close Order, Dragon Armour, Elven Reflexes, Fly (10), Impetuous, Ithilmar Weapons, Large Target, Lileath's Blessing, Lore of Saphery, Stomp Attacks (D6), Swiftstride, Terror, Valour of Ages",
+        "name_cn": "阿苏焉赐福, 紧密阵型, 龙甲, 精灵反应, 飞行(10), 鲁莽, 伊瑟拉玛武器, 大型目标, 莉莉丝祝福, 萨芙睿法系, 践踏攻击(D6), 快速行进, 惊骇, 岁月的荣耀",
+        "name_it": "Blessings of Asuryan, Formazione Serrata, Armatura del Drago, Riflessi Elfici, Volo (10), Impetuosi, Ithilmar Weapons, Bersaglio Grande, Lileath's Blessing, Lore of Saphery, Calpestamento (D6), Passo Rapido, Terrore, Valore delle Ere",
+        "name_fr": "Bienfaits d’Asuryan, Ordre Serré, Armure Dragon, Réflexes Elfiques, Vol (10), Impétueux, Armes en Ithilmar, Grande Cible, Bienfait de Lileath, Domaine de Saphery, Attaques de Piétinement (D6), Rapide, Terreur, Valeur des Âges",
+        "name_es": "Bendiciones de Asuryan, Formación Cerrada, Armadura de Dragón, Reflejos Élficos, Volar (10), Impetuoso, Armas de Ithilmar, Objetivo Grande, Bendición de Lileath, Saber de Saphery, Golpetazo (D6), Zancada Veloz, Terror, Valor de las Eras",
+        "name_de": "Segnungen des Asuryan, Geschlossene Ränge, Drachenrüstung, Elfenreflexe, Fliegen (10), Ungestüm, Ithilmar-Waffen, Großes Ziel, Lileaths Segen, Lehre von Saphery, Stampfattacken (W6), Schnelle Bewegung, Entsetzen, Mut der Zeitalter"
+      },
+      "magic": { "items": [] }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Silver Helms",
+      "name_cn": "银盔骑士",
+      "name_it": "Elmi D'Argento",
+      "name_de": "Silberhelme",
+      "name_fr": "Heaumes d’Argent",
+      "name_es": "Yelmos Plateados",
+      "id": "silver-helms.evgsyaz",
+      "points": 23,
+      "armyComposition": { "high-elf-realms": { "category": "core" } },
+      "minimum": 4,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "High Helm (champion)",
+          "name_cn": "高盔(冠军)",
+          "name_it": "High Helm (campione)",
+          "name_de": "Adlerhelm (Champion)",
+          "name_es": "Yelmo Alto (campeón)",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "name_fr": "Grand Heaume (champion)",
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_es": "Portaestandarte",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 25 },
+          "name_fr": "Porte-étendard",
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "points": 6,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Lances, Hand weapons (Hooves)",
+          "name_cn": "单手武器, 长枪, 单手武器(Hooves)",
+          "name_it": "Armi Bianche, Lancie Pesanti, Armi Bianche (Hooves)",
+          "name_de": "Handwaffen, Lanzen, Handwaffen (Hufe)",
+          "name_es": "Armas de mano, Lanzas, Armas de mano (pezuñas)",
+          "points": 0,
+          "active": true,
+          "name_fr": "Armes de base, Lances de joute, Armes de base (Sabots)",
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Barding",
+          "name_cn": "重甲, 马铠",
+          "name_it": "Armatura Pesante, Bardatura",
+          "name_de": "Schwere Rüstung, Rossharnisch",
+          "name_es": "Armadura pesada, bardas",
+          "points": 0,
+          "active": true,
+          "name_fr": "Armure lourde, Caparaçon",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_it": "Scudi",
+          "name_de": "Schilde",
+          "name_es": "Escudos",
+          "points": 1,
+          "perModel": true,
+          "name_fr": "Boucliers",
+          "id": 0,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Close Order, Elven Reflexes, First Charge, Ithilmar Barding, Swiftstride, Valour of Ages",
+        "name_cn": "紧密阵型, 精灵反应, 先行冲锋, 伊瑟拉玛马铠, 快速行进, 岁月的荣耀",
+        "name_it": "Formazione Serrata, Riflessi Elfici, Prima Carica, Ithilmar Bardatura, Passo Rapido, Valore delle Ere",
+        "name_fr": "Ordre Serré, Réflexes Elfiques, Première Charge, Barde en Ithilmar, Rapide, Valeur des Âges",
+        "name_es": "Formación Cerrada, Reflejos Élficos, Primera Carga, Bardas de Ithilmar, Zancada Veloz, Valor de las Eras",
+        "name_de": "Geschlossene Ränge, Elfenreflexe, Erster Angriff, Ithilmar-Rossharnisch, Schnelle Bewegung, Mut der Zeitalter"
+      },
+      "strength": 11,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Lothern Sea Guard",
+      "name_cn": "洛瑟恩海卫",
+      "name_it": "Guardia del Mare di Lothern",
+      "name_de": "Seegarde von Lothern",
+      "name_fr": "Garde Maritime de Lothern",
+      "name_es": "Guardia del Mar de Lothern",
+      "id": "lothern-sea-guard.wqemih",
+      "armyComposition": {
+        "high-elf-realms": { "category": "core" },
+        "sea-guard-garrison": {
+          "category": "core",
+          "specialRules": {
+            "name_en": "Close Order, Elven Reflexes, Martial Prowess, Naval Discipline, Valour of Ages, Regimental Unit",
+            "name_cn": "紧密阵型, 精灵反应, 精湛武艺, 海军纪律, 岁月的荣耀, 主团单位",
+            "name_it": "Formazione Serrata, Riflessi Elfici, Martial Prowess, Naval Discipline, Valore delle Ere, Unità Madre",
+            "name_fr": "Ordre Serré, Réflexes Elfiques, Prouesses Martiales, Discipline Navale, Valeur des Âges, Unité Régimentaire",
+            "name_es": "Formación Cerrada, Reflejos Élficos, Destreza Marcial, Disciplina Naval, Valor de las Eras, Unidad Regimental",
+            "name_de": "Geschlossene Ränge, Elfenreflexe, Kriegerisches Können, Flottendisziplin, Mut der Zeitalter, Hauptregiment"
+          }
+        }
+      },
+      "points": 10,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Sea Master (champion)",
+          "name_cn": "海卫大师(冠军)",
+          "name_it": "Sea Master (campione)",
+          "name_de": "Seemeister (Champion)",
+          "name_es": "Maestro del Mar (campeón)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "name_fr": "Maître Maritime (champion)",
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_es": "Portaestandarte",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Thrusting spears, Warbows",
+          "name_cn": "单手武器, 刺矛, 战弓",
+          "name_it": "Armi Bianche, Picche, Archi da Guerra",
+          "name_de": "Handwaffen, Stoßspeere, Kriegsbögen",
+          "name_es": "Armas de mano, Lanzas largas, Arcos de guerra",
+          "name_fr": "Armes de base, Lances d’infanterie, Arcs de guerre",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Armadura ligera",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_it": "Scudi",
+          "name_de": "Schilde",
+          "name_es": "Escudos",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Veteran",
+          "name_cn": "老兵",
+          "name_it": "Veterani",
+          "name_de": "Veteranen",
+          "name_es": "Veterano",
+          "name_fr": "Vétérans",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Drilled",
+          "name_cn": "受训",
+          "name_it": "Drilled",
+          "name_de": "Gut ausgebildet",
+          "name_fr": "Bien Entraînés",
+          "name_es": "Bien Entrenados",
+          "points": 0,
+          "armyComposition": "sea-guard-garrison",
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 2
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Close Order, Elven Reflexes, Martial Prowess, Naval Discipline, Valour of Ages",
+        "name_cn": "紧密阵型, 精灵反应, 精湛武艺, 海军纪律, 岁月的荣耀",
+        "name_it": "Formazione Serrata, Riflessi Elfici, Martial Prowess, Naval Discipline, Valore delle Ere",
+        "name_fr": "Ordre Serré, Réflexes Elfiques, Prouesses Martiales, Discipline Navale, Valeur des Âges",
+        "name_es": "Formación Cerrada, Reflejos Élficos, Destreza Marcial, Disciplina Naval, Valor de las Eras",
+        "name_de": "Geschlossene Ränge, Elfenreflexe, Kriegerisches Können, Flottendisziplin, Mut der Zeitalter"
+      },
+      "strength": 5
+    },
+    {
+      "name_en": "Elven Archers",
+      "name_cn": "精灵弓箭手",
+      "name_it": "Elven Archers",
+      "name_de": "Elfische Bogenschützen",
+      "name_fr": "Archers Elfiques",
+      "name_es": "Arqueros Elfos",
+      "id": "elven-archers.gbgjjazb",
+      "points": 9,
+      "armyComposition": {
+        "high-elf-realms": { "category": "core" },
+        "the-chracian-warhost": { "category": "core" }
+      },
+      "minimum": 5,
+      "maximum": 0,
+      "minDetachmentSize": 5,
+      "command": [
+        {
+          "name_en": "Sentinel (champion)",
+          "name_cn": "哨卫(冠军)",
+          "name_it": "Sentinel (campione)",
+          "name_de": "Wächter (Champion)",
+          "name_fr": "Sentinelle (champion)",
+          "name_es": "Centinela (campeón)",
+          "points": 5,
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_es": "Portaestandarte",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "magic": { "types": ["banner"], "maxPoints": 25 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Longbows",
+          "name_cn": "单手武器, 长弓",
+          "name_it": "Arco Lungos, Armi Bianche",
+          "name_de": "Handwaffen, Langbögen",
+          "name_es": "Arma de mano, Arco largo",
+          "points": 0,
+          "active": true,
+          "name_fr": "Armes de base, Arcs longs",
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Armadura ligera",
+          "points": 1,
+          "perModel": true,
+          "name_fr": "Armure légère",
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Veteran",
+          "name_cn": "老兵",
+          "name_it": "Veterani",
+          "name_de": "Veteranen",
+          "name_es": "Veterano",
+          "name_fr": "Vétérans",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Detachment",
+          "name_cn": "分遣队",
+          "name_it": "Distaccamento",
+          "name_de": "Abteilung",
+          "name_fr": "Détachement",
+          "name_es": "Destacamento",
+          "points": 0,
+          "id": 1
+        },
+        {
+          "name_en": "Move Through Cover",
+          "name_cn": "穿行掩体",
+          "name_it": "Move Through Cover",
+          "name_de": "Durch Deckung bewegen",
+          "name_fr": "Mouvement à Couvert",
+          "name_es": "Mover a Través de Cobertura",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": "the-chracian-warhost",
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Lion Cloak",
+          "name_cn": "白狮斗篷",
+          "name_it": "Lion Cloak",
+          "name_de": "Löwenpelz",
+          "name_fr": "Cape de Lion",
+          "name_es": "Capa de León",
+          "points": 10,
+          "armyComposition": "the-chracian-warhost",
+          "id": 3
+        },
+        {
+          "name_en": "Detachment",
+          "name_cn": "分遣队",
+          "name_de": "Abteilung",
+          "name_fr": "Détachement",
+          "name_es": "Destacamento",
+          "points": 0,
+          "id": 4
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "specialRules": {
+        "name_en": "Close Order, Detachment, Elven Reflexes, Valour of Ages",
+        "name_cn": "紧密阵型, 分遣队, 精灵反应, 岁月的荣耀",
+        "name_it": "Formazione Serrata, Distaccamento, Riflessi Elfici, Valore delle Ere",
+        "name_fr": "Ordre Serré, Détachement, Réflexes Elfiques, Valeur des Âges",
+        "name_es": "Formación Cerrada, Destacamento, Reflejos Élficos, Valor de las Eras",
+        "name_de": "Geschlossene Ränge, Abteilung, Elfenreflexe, Mut der Zeitalter"
+      },
+      "strength": 6
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Tiranoc Chariots",
+      "name_cn": "泰伦诺克战车",
+      "name_it": "Carri di Tiranoc",
+      "name_de": "Tiranoc-Streitwagen",
+      "name_fr": "Chars de Tiranoc",
+      "name_es": "Carros de Tiranoc",
+      "id": "tiranoc-chariots.wzjrylax",
+      "points": 75,
+      "armyComposition": { "high-elf-realms": { "category": "special" } },
+      "minimum": 1,
+      "maximum": 4,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Cavalry spears, Longbows",
+          "name_cn": "骑兵长矛, 长弓",
+          "name_it": "Lancia Leggera, Arco Lungo",
+          "name_de": "Kavalleriespeere, Langbögen",
+          "name_es": "Lanza de caballería, Arco largo",
+          "points": 0,
+          "active": true,
+          "name_fr": "Lances de cavalerie, Arcs longs",
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "5+",
+          "name_cn": "5+",
+          "name_de": "5+",
+          "name_fr": "5+",
+          "name_es": "5+",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Elven Reflexes, Impact Hits (D6), Open Order, Quick Shot, Swiftstride, Valour of Ages",
+        "name_cn": "精灵反应, 撞击(D6), 开放阵型, 快速射击, 快速行进, 岁月的荣耀",
+        "name_it": "Riflessi Elfici, Colpi da Impatto (D6), Formazione Aperta, Tiro Rapido, Passo Rapido, Valore delle Ere",
+        "name_fr": "Réflexes Elfiques, Touches d’Impact (D6), Ordre Dispersé, Tir Rapide, Rapide, Valeur des Âges",
+        "name_es": "Reflejos Élficos, Impactos por Carga (D6), Formación Abierta, Disparo Rápido, Zancada Veloz, Valor de las Eras",
+        "name_de": "Elfenreflexe, Aufpralltreffer (W6), Offene Ränge, Schnellschuss, Schnelle Bewegung, Mut der Zeitalter"
+      },
+      "strength": 1
+    },
+    {
+      "name_en": "Phoenix Guard",
+      "name_cn": "凤凰守卫",
+      "name_it": "Phoenix Guard",
+      "name_de": "Phönixgarde",
+      "name_fr": "Garde Phénix",
+      "name_es": "Guardia del Fénix",
+      "id": "phoenix-guard.tkwnoecmzm",
+      "points": 16,
+      "armyComposition": { "high-elf-realms": { "category": "special" } },
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Keeper of the Flame",
+          "name_cn": "护焰者",
+          "name_it": "Keeper of the Flame",
+          "name_de": "Hüter der Flamme",
+          "name_es": "Guardián de la Llama",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "name_fr": "Gardien de la Flamme",
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_es": "Portaestandarte",
+          "points": 7,
+          "magic": { "types": ["banner"], "maxPoints": 100 },
+          "name_fr": "Porte-étendard",
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "points": 7,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Ceremonial halberds",
+          "name_cn": "仪式戟",
+          "name_it": "Ceremonial Alabarde",
+          "name_de": "Zeremoniehellebarden",
+          "name_es": "Alabardas ceremoniales",
+          "points": 0,
+          "active": true,
+          "name_fr": "Hallebardes de cérémonie",
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_it": "Armatura Completa",
+          "name_de": "Plattenrüstung",
+          "name_es": "Armadura de placas",
+          "points": 0,
+          "active": true,
+          "name_fr": "Armure de plate complète",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Drilled",
+          "name_cn": "受训",
+          "name_it": "Addestrati",
+          "name_de": "Gut ausgebildet",
+          "name_es": "Bien Entrenados",
+          "points": 1,
+          "perModel": true,
+          "name_fr": "Bien Entraînés",
+          "id": 0,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "specialRules": {
+        "name_en": "Blessings of Asuryan, Close Order, Elven Reflexes, Fear, Martial Prowess, Veteran, Witness to Destiny",
+        "name_cn": "阿苏焉赐福, 紧密阵型, 精灵反应, 恐惧, 精湛武艺, 老兵, 命运见证",
+        "name_it": "Blessings of Asuryan, Formazione Serrata, Riflessi Elfici, Paura, Martial Prowess, Veterani, Witness to Destiny",
+        "name_fr": "Bienfaits d’Asuryan, Ordre Serré, Réflexes Elfiques, Peur, Prouesses Martiales, Vétérans, Témoins du Destin",
+        "name_es": "Bendiciones de Asuryan, Formación Cerrada, Reflejos Élficos, Miedo, Destreza Marcial, Veterano, Testigos del Destino",
+        "name_de": "Segnungen des Asuryan, Geschlossene Ränge, Elfenflexe, Angst, Kriegerisches Können, Veteranen, Wisen um das Schicksal"
+      },
+      "strength": 14,
+      "magic": { "items": [] }
+    }
+  ],
+  "rare": [],
+  "mercenaries": [],
+  "allies": [],
+  "id": "utvgayighc",
+  "armyComposition": "high-elf-realms",
+  "compositionRule": "open-war"
+}

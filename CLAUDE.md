@@ -12,3 +12,13 @@ A snapshot of [tow.whfb.app](https://tow.whfb.app) (the Warhammer: The Old World
 - `meta.json`: the site's build ID and when each page was fetched.
 
 If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The crawl takes about 50 minutes at 1 request per second, so ask before starting it. The snapshot is Games Workshop's content: never commit it or copy large parts of it into the repo.
+
+## Releases
+
+Release only when asked. Then:
+
+1. Branch from main (it's protected: a PR and its 3 checks, test, e2e and Workers Builds, are required).
+2. `npm version X.Y.Z --no-git-tag-version`.
+3. Update `src/data/whats-new.js` (`WHATS_NEW`, `WHATS_NEW_FIXES`) for what's changed since the last release.
+4. Open a PR, and merge it once the checks pass.
+5. Tag the merge on main `vX.Y.Z` and push the tag (`git tag vX.Y.Z <merge sha> && git push origin vX.Y.Z`). Every release is tagged.

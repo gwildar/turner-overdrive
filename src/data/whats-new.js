@@ -27,6 +27,12 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Dwarf runes work: Weapon runes make the model's hand weapon or great weapon a runic magic weapon (Cleaving's AP, Smiting's Multiple Wounds, Fire's Flaming Attacks and the rest), and Fury, Might, Striking and Speed add to its A, S, WS and I. Engineers' runes go on the crossbow or handgun.`,
+  `A champion's runes are the champion's alone: an Elder's Rune of Fury makes him A3, not every Longbeard.`,
+  `A champion's items from Old World Builder (Rune of Fury*, Burning Blade*, Brazen Collar*) belong to the champion, not the whole unit.`,
+  `Magic missile weapons shoot with their own profile, not the bearer's Strength: Lifetaker (S3, AP -1), Bow of the Seafarer (S5, AP -3), Hawk's Talon, Vaul's Wrath and more. The Staff of the Lost Sun and Spear of Kurnous shoot with their ranged profiles again.`,
+  `The Grudge Thrower shoots: a stone thrower, 12–60", S4(8), AP -1(-3).`,
+  `Araloth has his profile in an Old World Builder list.`,
   `About thanks Square Based for the Renegade rules.`,
   `About 70 magic weapons fought as a plain hand weapon on the combat card, among them Da Choppiest Choppa, the Daemonsword, the Black Maul and Judgement. They have their Strength, AP and rules now, from the rules index, which also corrects a few (the Heartwood Lance is S+3, AP -3).`,
   `Two-profile magic weapons (the Sword of the Quest, Da Skull Smasha, Wollopa's One Hit Wunda) show a row for each, to choose between. A magic lance falls back to the hand weapon on a turn its wielder didn't charge.`,

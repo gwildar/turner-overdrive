@@ -9,6 +9,7 @@ import { getKnownSpells } from "../../context/caster.js";
 import { loadArmy, startGame, getApp, withCombatProfiles } from "../helpers.js";
 import {
   savePhaseIndex,
+  getPhaseIndex,
   saveCharacterAssignments,
   saveTimings,
   saveDeploymentTime,
@@ -1963,5 +1964,33 @@ describe("Magic items on combat cards", () => {
     // a magic weapon's name in its weapon row, too
     const axe = items.find((b) => /^Frontier Axe$/.test(b.textContent ?? ""));
     expect(axe?.className).toContain("text-purple-300");
+  });
+});
+
+describe("Start of Turn with nothing on it (Lizardmen, round 1)", () => {
+  it("a game saved there opens at the first step that has something", () => {
+    const army = loadArmy("lizardmen");
+    startGame(army);
+    savePhaseIndex(0); // start-of-turn
+    renderGameScreen(army);
+    expect(find(getApp(), "main h2").textContent).not.toBe("Start of Turn");
+    expect(getPhaseIndex()).toBeGreaterThan(0);
+    expect(window.location.pathname).not.toMatch(/start-of-turn/);
+  });
+
+  it("Back from the first step isn't an empty Start of Turn: it's greyed out on the first turn", () => {
+    const army = loadArmy("lizardmen");
+    startGame(army); // you go first: round 1 has no earlier turn
+    savePhaseIndex(1); // command
+    renderGameScreen(army);
+    expect(find(getApp(), "#prev-btn").hasAttribute("disabled")).toBe(true);
+  });
+
+  it("…and goes to the opponent's turn when they went first", () => {
+    const army = loadArmy("lizardmen");
+    startGame(army, "opponent");
+    savePhaseIndex(1); // command
+    renderGameScreen(army);
+    expect(find(getApp(), "#prev-btn").textContent).toContain("Opponent Turn");
   });
 });

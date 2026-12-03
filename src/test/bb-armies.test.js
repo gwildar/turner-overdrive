@@ -15,6 +15,7 @@ import {
   saveIsOpponentTurn,
   saveRound,
   saveCasualties,
+  getPhaseIndex,
 } from "../state.js";
 import { getAllSubPhases, PHASES } from "../phases.js";
 import { findRule } from "../data/special-rules.js";
@@ -112,6 +113,8 @@ describe("Battle Builder lists from many armies", () => {
       for (const [i, { subPhase, phase }] of all.entries()) {
         savePhaseIndex(i);
         renderGameScreen(army);
+        // a step this army skips forwards to the next: checked there
+        if (getPhaseIndex() !== i) continue;
         const keys = new Set(
           findAll(getApp(), "[data-info]").map((b) => b.dataset.info),
         );

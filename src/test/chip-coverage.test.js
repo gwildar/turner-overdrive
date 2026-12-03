@@ -11,6 +11,7 @@ import {
   savePhaseIndex,
   saveCharacterAssignments,
   saveIsOpponentTurn,
+  getPhaseIndex,
 } from "../state.js";
 import { getAllSubPhases } from "../phases.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
@@ -85,6 +86,8 @@ it("every rule and item of a chip step is a chip on the page", () => {
       const idx = all.findIndex((s) => s.subPhase.id === step);
       savePhaseIndex(idx);
       renderGameScreen(army);
+      // a step this army skips forwards to the next: checked there
+      if (getPhaseIndex() !== idx) continue;
       const keys = new Set(
         findAll(getApp(), "[data-info]").map((b) => b.dataset.info),
       );

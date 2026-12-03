@@ -2,12 +2,14 @@ import { setPanelPhase, panel } from "../context/panel.js";
 import { PHASES, getAllSubPhases } from "../phases.js";
 import {
   getPhaseIndex,
+  savePhaseIndex,
   getRound,
   canGoBackToPreviousTurn,
   getStartTime,
   resetStartTime,
   getScenarioOptions,
 } from "../state.js";
+import { replacePath } from "../navigate.js";
 import { PHASE_TEXT, hasRule } from "../helpers.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderMagicPanel } from "../context/magic.js";
@@ -80,10 +82,22 @@ export function renderGameScreen(army) {
     if (getStartTime() === null) {
       resetStartTime();
     }
-    const phaseIdx = getPhaseIndex();
+    let phaseIdx = getPhaseIndex();
     const round = getRound();
+    // a step this army skips (a saved game, another army's step, a link):
+    // show the next one it has, and say so in the address bar
+    if (shouldSkipSubPhase(army, allSubPhases[phaseIdx].subPhase.id)) {
+      const next = nextVisibleIdx(army, phaseIdx, 1);
+      if (next >= 0) {
+        phaseIdx = next;
+        savePhaseIndex(next);
+        const step = allSubPhases[next];
+        replacePath(`/game/${round}/${step.phase.id}/${step.subPhase.id}`);
+      }
+    }
     const { phase, subPhase } = allSubPhases[phaseIdx];
-    const isFirst = phaseIdx === 0;
+    // the first step this army shows (Start of Turn may be skipped)
+    const isFirst = nextVisibleIdx(army, phaseIdx, -1) < 0;
     const isLast = phaseIdx === allSubPhases.length - 1;
     const visiblePhases = getVisibleSubPhases(army);
     const visibleStep =
@@ -324,6 +338,10 @@ function hasStartOfTurnContent(army) {
  * @returns {boolean}
  */
 function shouldSkipSubPhase(army, subPhaseId) {
+  // nothing at the start of this army's turn (this round): no empty step,
+  // going forward or back
+  if (subPhaseId === "start-of-turn" && !hasStartOfTurnContent(army))
+    return true;
   if (subPhaseId === "reserve-moves" && !hasReserveMove(army)) return true;
   if (subPhaseId === "command" && !hasCommandContent(army)) return true;
   if ((army.skipPhases || []).includes(subPhaseId)) return true;
@@ -334,11 +352,9 @@ function shouldSkipSubPhase(army, subPhaseId) {
  * @param {import("../types").Army} army
  */
 function getVisibleSubPhases(army) {
-  return allSubPhases.filter(({ subPhase }) => {
-    if (subPhase.id === "start-of-turn" && !hasStartOfTurnContent(army))
-      return false;
-    return !shouldSkipSubPhase(army, subPhase.id);
-  });
+  return allSubPhases.filter(
+    ({ subPhase }) => !shouldSkipSubPhase(army, subPhase.id),
+  );
 }
 
 /**
@@ -361,15 +377,6 @@ function nextVisibleIdx(army, from, direction) {
   while (idx >= 0 && idx < allSubPhases.length) {
     const id = allSubPhases[idx].subPhase.id;
     if (shouldSkipSubPhase(army, id)) {
-      idx += direction;
-      continue;
-    }
-    // Only skip start-of-turn when navigating forward (user can go back to it)
-    if (
-      direction > 0 &&
-      id === "start-of-turn" &&
-      !hasStartOfTurnContent(army)
-    ) {
       idx += direction;
       continue;
     }

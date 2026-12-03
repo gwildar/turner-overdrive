@@ -20,8 +20,14 @@ const RULES = [
     displayName: "Stupidity",
     description:
       "Unless fleeing or in combat, test Ld. If failed: cannot move, shoot, cast, or dispel until next Start of Turn. Must Hold if charged.",
-    phases: ["start-of-turn"],
-    yourTurnOnly: true,
+    phases: [
+      { subPhaseId: "start-of-turn", yourTurnOnly: true },
+      {
+        subPhaseId: "declare-charges",
+        opponentOnly: true,
+        description: "Must Hold if charged, while it has succumbed.",
+      },
+    ],
   },
   {
     id: "ambushers",
@@ -240,7 +246,10 @@ const RULES = [
     displayName: "Quick Shot",
     description:
       "No -1 To Hit penalty for moving and shooting. Can Stand & Shoot regardless of distance.",
-    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true },
+      { subPhaseId: "declare-charges", opponentOnly: true },
+    ],
   },
   {
     id: "ignores cover",
@@ -601,6 +610,11 @@ const RULES = [
         subPhaseId: "break-test",
         description:
           "Auto-passes Panic and Fear tests (if majority). Still required to take a Break test if combat is lost.",
+      },
+      {
+        subPhaseId: "declare-charges",
+        opponentOnly: true,
+        description: "Can't choose Flee as a charge reaction (if majority).",
       },
     ],
   },

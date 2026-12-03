@@ -12,6 +12,8 @@ import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import { findRule } from "../data/special-rules.js";
 import { saveSupplementVersion } from "../state.js";
+import { MAGIC_ITEMS } from "../data/magic-items.js";
+import { itemShownAt } from "../context/items.js";
 
 describe("from the rules comparison (npm run compare:rules)", () => {
   it("Silver Helms' steeds have barding: heavy armour 5+, barding 4+", () => {
@@ -603,5 +605,74 @@ describe("Slayer Host, and the Skaven and Vampire Counts Renegades", () => {
     );
     expect(giants[0].specialRules.map((r) => r.id)).toContain("giant attacks");
     expect(unknownRules(load("lizardmen.owb.json").units)).toEqual([]);
+  });
+});
+
+describe("items and rules in the steps they act in (the rules index's phase pages)", () => {
+  /** @param {string} name */
+  const item = (name) => {
+    const found = MAGIC_ITEMS.find((i) => i.name === name);
+    if (!found) throw new Error(name);
+    return found;
+  };
+
+  it.each([
+    ["Cloak of Isha", "strategy", "start-of-turn"],
+    ["Icon of Heavenly Fury", "strategy", "command"],
+    ["Skalm", "strategy", "command"],
+    ["Storm Banner", "strategy", "command"],
+    ["Sceptre of De Noirot", "strategy", "command"],
+    ["Golden Lion", "strategy", "rally"],
+    ["Kineater", "strategy", "rally"],
+    ["Siren Standard", "movement", "declare-charges"],
+    ["Sun Standard of Chotec", "movement", "declare-charges"],
+    ["Banner of Unholy Victory", "combat", "choose-fight"],
+  ])("%s: in your %s phase's %s step", (name, phase, step) => {
+    expect(itemShownAt(item(name), /** @type {any} */ (phase), step)).toBe(
+      true,
+    );
+  });
+
+  it.each([
+    ["Banner of Confidence", "movement"],
+    ["Siren Song", "movement"],
+  ])("%s: in your opponent's %s phase (charge reactions)", (name, phase) => {
+    expect(itemShownAt(item(name), /** @type {any} */ (phase), null)).toBe(
+      true,
+    );
+  });
+
+  /** @param {string} id */
+  const steps = (id) =>
+    (findRule(id)?.phases ?? []).map((p) =>
+      typeof p === "string" ? p : p.subPhaseId,
+    );
+
+  it("Indiscriminate Hunger: Command, an enemy unit's Initiative test", () => {
+    expect(steps("indiscriminate hunger")).toEqual(["command"]);
+    expect(findRule("indiscriminate hunger")?.description).toMatch(
+      /Initiative test/,
+    );
+  });
+
+  it("Sky Lantern Bombs: Remaining Moves, not Shooting", () => {
+    expect(steps("sky lantern bombs")).toEqual(["remaining-moves"]);
+  });
+
+  it.each([
+    "stupidity",
+    "immune to psychology",
+    "quick shot",
+    "naval discipline",
+    "steadfast discipline",
+  ])("%s: the opponent's charge reactions", (id) => {
+    expect(steps(id)).toContain("declare-charges");
+  });
+
+  it("Hidden: revealed at Start of Turn or the start of combat", () => {
+    expect(steps("hidden (dark elves)")).toEqual([
+      "start-of-turn",
+      "choose-fight",
+    ]);
   });
 });

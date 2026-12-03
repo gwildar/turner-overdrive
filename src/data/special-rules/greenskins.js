@@ -126,10 +126,10 @@ const RULES = [
   {
     id: "indiscriminate hunger",
     displayName: "Indiscriminate Hunger",
-    description:
-      'At Start of Turn, if within 1" of a friendly unit, take a Leadership test. If failed, the unit attacks the nearest friendly unit this turn instead of the nearest enemy.',
-    phases: ["start-of-turn"],
     yourTurnOnly: true,
+    description:
+      "Command sub-phase, if engaged: nominate an enemy unit she's fighting. It takes an Initiative test: if failed, it loses a Wound and she recovers one.",
+    phases: ["command"],
   },
   {
     id: "motherly love",

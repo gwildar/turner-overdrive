@@ -930,7 +930,8 @@ const SUPPLEMENT = {
       points: 65,
       effect:
         "Enemy units cannot declare Stand & Shoot against this unit. Enemy models suffer -1 To Hit against the unit.",
-      phases: ["shooting", "combat"],
+      phases: ["movement", "shooting", "combat"],
+      yourTurnPhases: ["movement"],
     },
     {
       name: "Jaguar Standard",

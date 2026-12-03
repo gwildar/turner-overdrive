@@ -1309,7 +1309,7 @@ const SUPPLEMENT = {
       points: 50,
       effect:
         "When calculating its combat result, a unit carrying the Banner of Unholy Victory may claim an additional bonus of +D3 combat result points.",
-      phases: ["passive"],
+      phases: ["combat"],
     },
     {
       name: "Standard of Chaotic Glory",
@@ -1379,7 +1379,8 @@ const SUPPLEMENT = {
       points: 30,
       effect:
         "Single use. At the start of your opponent's Declare Charges sub-phase, nominate an enemy unit within 6\" able to charge this model (or its unit): it must declare a charge against it.",
-      phases: ["combat"],
+      phases: ["movement"],
+      opponentOnly: true,
     },
     {
       name: "Enrapturing Gaze",

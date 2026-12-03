@@ -28,6 +28,7 @@ import {
 import { renderRandomMoverContext } from "../context/random-mover.js";
 import {
   renderMagicItemsContext,
+  itemShownAt,
   renderVirtuesContext,
   renderPledgesContext,
 } from "../context/items.js";
@@ -308,7 +309,23 @@ function hasCommandContent(army) {
     )
   )
     return true;
-  return army.units.some((u) => hasRule(u, "rallying cry"));
+  if (army.units.some((u) => hasRule(u, "rallying cry"))) return true;
+  // an item used in Command (Orion's Horn of the Wild Hunt)
+  return hasItemsAt(army, "command");
+}
+
+/**
+ * Whether a unit carries an item that matters at this step of the
+ * Strategy phase, as the step's chips show it
+ * @param {import("../types").Army} army
+ * @param {"start-of-turn" | "command"} stepId
+ */
+function hasItemsAt(army, stepId) {
+  return army.units.some((unit) =>
+    (unit.magicItems || []).some(
+      (item) => item && itemShownAt(item, "strategy", stepId),
+    ),
+  );
 }
 
 /**
@@ -319,15 +336,7 @@ function hasStartOfTurnContent(army) {
   if (getScenarioOptions().specialFeatures) return true;
   const round = getRound();
   if (hasStartOfTurnRules(army, round)) return true;
-  return army.units.some((unit) =>
-    (unit.magicItems || []).some(
-      (item) =>
-        item &&
-        item.phases?.includes("strategy") &&
-        !(item.subPhases && !item.subPhases.includes("start-of-turn")) &&
-        !item.opponentOnly,
-    ),
-  );
+  return hasItemsAt(army, "start-of-turn");
 }
 
 /**

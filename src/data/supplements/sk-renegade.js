@@ -714,8 +714,8 @@ const SUPPLEMENT = {
       displayName: "Tolling the Bell",
       description:
         "During the Command sub-phase, roll 2D6. Effects range from backlash (2) to empowering friendly units to a devastating knell (12). Any double except 1-1 and 6-6 also causes Magical Backlash.",
-      phases: ["start-of-turn"],
       yourTurnOnly: true,
+      phases: ["command"],
     },
     {
       id: "great censer",
@@ -941,7 +941,9 @@ const SUPPLEMENT = {
       singleUse: true,
       effect:
         "Single use. Activate in Command sub-phase. For this turn and next: no Fly, missile range halved, war machines cannot shoot.",
-      phases: ["passive"],
+      phases: ["strategy"],
+      subPhases: ["command"],
+      yourTurnOnly: true,
     },
     {
       name: "Grand Banner of Superiority",
@@ -989,7 +991,9 @@ const SUPPLEMENT = {
       singleUse: true,
       effect:
         "Single use. During Command sub-phase, recover D3 Wounds and gain +1T until next Start of Turn.",
-      phases: ["passive"],
+      phases: ["strategy"],
+      subPhases: ["command"],
+      yourTurnOnly: true,
     },
     {
       name: "Skavenbrew",
@@ -999,7 +1003,9 @@ const SUPPLEMENT = {
       singleUse: true,
       effect:
         "Single use. Warlords/Chieftains only. During Command sub-phase, if not in combat, pass a Ld test to give character and joined unit Frenzy until next Start of Turn.",
-      phases: ["passive"],
+      phases: ["strategy"],
+      subPhases: ["command"],
+      yourTurnOnly: true,
     },
     {
       name: "Warp Condenser",

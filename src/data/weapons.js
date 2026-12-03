@@ -1659,6 +1659,7 @@ export const COMBAT_WEAPONS = {
     name: "Ironfist",
     s: "S",
     ap: "—",
+    attacks: "+1",
     rules: ["Extra Attacks (+1)", "Requires Two Hands. +1 armour value."],
   },
   "monstrous tusks": {

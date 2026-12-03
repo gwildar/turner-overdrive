@@ -1,0 +1,1298 @@
+{
+  "name": "Dwarfen Mountain Holds",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 1000,
+  "army": "dwarfen-mountain-holds",
+  "characters": [
+    {
+      "name_de": "Thorgrim Ulleksson",
+      "name_en": "Thorgrim Ulleksson",
+      "name_cn": "索尔葛林·乌莱克森（大仇恨之书学究）",
+      "name_fr": "Thorgrim Ulleksson",
+      "id": "thorgrim-ullekson.dmlmnqt",
+      "points": 250,
+      "named": true,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generale",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_de": "Handwaffe, Grolltilger, Der Grollstein",
+          "name_en": "Hand weapon, Grudge-settler, The Grudgestone",
+          "name_cn": "单手武器, 宿怨清算者, 仇恨之石",
+          "name_fr": "Arme de base, Solde-Rancunes, La Pierre de Rancune",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_de": "Die Rüstung von Skaldour, Schild",
+          "name_en": "The Armour of Skaldour, Shield",
+          "name_cn": "斯凯督尔护甲, 盾牌",
+          "name_fr": "L’Armure de Skaldor, Bouclier",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_de": "Gromrilrüstung, Grollwissen, Hass (Orks & Goblins), Magieresistenz (-1), Sammelruf, Resolut, Unnachgiebig",
+        "name_en": "Gromril Armour, Grudgelore, Hatred (Orcs & Goblins), Magic Resistance (-1), Rallying Cry, Resolute, Stubborn",
+        "name_cn": "陨铁铠甲, 仇恨学识, 仇恨(兽人 & 地精), 魔法抗性(-1), 集结战吼, 坚决, 坚毅",
+        "name_fr": "Armure en Gromril, Science des Rancunes, Haine (Orques & Gobelins), Résistance à la Magie (-1), Cri de Ralliement, Résolu, Obstiné"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "characters" },
+        "royal-clan": { "category": "characters" },
+        "expeditionary-force": { "category": "characters" }
+      },
+      "magic": { "items": [] }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Dwarf Warriors",
+      "name_cn": "矮人战士",
+      "name_it": "Nani Guerrieri",
+      "name_de": "Zwergenkrieger",
+      "name_fr": "Guerriers Nains",
+      "id": "dwarf-warriors.bskppibfw",
+      "points": 8,
+      "minimum": 5,
+      "maximum": 0,
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "core" },
+        "expeditionary-force": { "category": "core" }
+      },
+      "command": [
+        {
+          "name_en": "Veteran (champion)",
+          "name_cn": "老兵(冠军)",
+          "name_it": "Veteranio (campione)",
+          "name_de": "Veteran (Champion)",
+          "name_fr": "Vétéran (champion)",
+          "points": 5,
+          "magic": {
+            "types": ["weapon-runes"],
+            "maxPoints": 25,
+            "maxItemsPerCategory": 3
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "magic": {
+            "types": ["banner-runes"],
+            "maxPoints": 50,
+            "maxItemsPerCategory": 3
+          },
+          "notes": {
+            "name_de": "0-1 Einheit Zwergenkrieger pro 1000 Punkte kann Standartenrunen erwerben",
+            "name_en": "0-1 unit of Dwarf Warriors per 1000 points may purchase Standard runes",
+            "name_cn": "每1000分0-1个单位的矮人勇士可以购买标准符文",
+            "name_fr": "0-1 unité de Guerriers Nains par tranche de 1000 points peut acheter des runes de Bannière",
+            "name_it": "0-1 unità di Nani Guerrieri ogni 1000 punti può avere Rune di Stendardo",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_it": "Armi Bianche",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_it": "Grandi Armi",
+          "name_de": "Zweihandwaffen",
+          "name_fr": "Armes lourdes",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_it": "Scudi",
+          "name_de": "Schilde",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Drilled",
+          "name_cn": "受训",
+          "name_it": "Addestrati",
+          "name_de": "Gut ausgebildet",
+          "name_fr": "Bien Entraînés",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_de": "0-1 Einheit pro 1000 Punkte",
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "每1000分0-1单位",
+            "name_fr": "0-1 unité par tranche de 1000 points",
+            "name_it": "0-1 unità ogni 1000p.ti"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Veteran",
+          "name_cn": "老兵",
+          "name_it": "Veterani",
+          "name_de": "Veteranen",
+          "name_fr": "Vétérans",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_de": "0-1 Einheit pro 1000 Punkte",
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "每1000分0-1单位",
+            "name_fr": "0-1 unité par tranche de 1000 points",
+            "name_it": "0-1 unità ogni 1000p.ti"
+          },
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Close Order, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute, Shieldwall",
+        "name_cn": "紧密阵型, 仇恨(兽人 & 地精), 魔法抗性(-1), 坚决, 盾墙",
+        "name_it": "Formazione Serrata, Odio (Orchi & Goblin), Resistenza alla Magia (-1), Risoluti, Muro di Scudi",
+        "name_de": "Geschlossene Ränge, Hass (Orks & Goblins), Magieresistenz (-1), Resolut, Schildwall",
+        "name_es": "Close Order, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute, Shieldwall",
+        "name_fr": "Ordre Serré, Haine (Orques & Gobelins), Résistance à la Magie (-1), Résolu, Mur de Boucliers"
+      },
+      "strength": 8
+    },
+    {
+      "name_en": "Thunderers",
+      "name_cn": "雷霆枪手",
+      "name_it": "Archibugieri",
+      "name_de": "Musketenschützen",
+      "name_fr": "Arquebusiers",
+      "id": "thunderers.nfnlkq",
+      "points": 10,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Veteran (champion)",
+          "name_cn": "老兵(冠军)",
+          "name_it": "Veteranio (campione)",
+          "name_de": "Veteran (Champion)",
+          "name_fr": "Vétéran (champion)",
+          "points": 5,
+          "options": [
+            {
+              "name_en": "Handgun",
+              "name_cn": "火枪",
+              "name_it": "Archibugio",
+              "name_de": "Muskete",
+              "name_fr": "Arquebuse",
+              "points": 0,
+              "active": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Pistol",
+              "name_cn": "手枪",
+              "name_it": "Pistola",
+              "name_de": "Pistole",
+              "name_fr": "Pistolet",
+              "points": 0,
+              "exclusive": true
+            },
+            {
+              "name_en": "Brace of pistols",
+              "name_cn": "成对手枪",
+              "name_it": "Coppia di Pistole",
+              "name_de": "Pistolenpaar",
+              "name_fr": "Plusieurs pistolets",
+              "points": 5,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Handguns",
+          "name_cn": "单手武器, 火枪",
+          "name_it": "Armi Bianche, Archibugio",
+          "name_de": "Handwaffen, Musketen",
+          "name_fr": "Armes de base, Arquebuses",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_it": "Grandi Armi",
+          "name_de": "Zweihandwaffen",
+          "name_fr": "Armes lourdes",
+          "points": 2,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_it": "Scudi",
+          "name_de": "Schilde",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Expeditionary Marksmen",
+          "name_cn": "远征军神射手",
+          "name_it": "Expeditionary Marksmen",
+          "name_de": "Expeditionsschützen",
+          "name_fr": "Tireurs d’Élite Expéditionnaires",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": "expeditionary-force",
+          "notes": {
+            "name_de": "0-1 Einheit Musketenschützen pro 1.000 Punkte",
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "每1000分0-1单位",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 unité par tranche de 1000 points"
+          },
+          "id": 2
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Close Order, Dwarf Crafted, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute",
+        "name_cn": "紧密阵型, 矮人工艺, 仇恨(兽人 & 地精), 魔法抗性(-1), 坚决",
+        "name_it": "Formazione Serrata, Fattura Nanica, Odio (Orchi & Goblin), Resistenza alla Magia (-1), Risoluti",
+        "name_de": "Geschlossene Ränge, Zwergengefertigt, Hass (Orks & Goblins), Magieresistenz (-1), Resolut",
+        "name_es": "Close Order, Dwarf Crafted, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute",
+        "name_fr": "Ordre Serré, Facture Naine, Haine (Orques & Gobelins), Résistance à la Magie (-1), Résolu"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "core" },
+        "expeditionary-force": { "category": "core" }
+      },
+      "strength": 5
+    },
+    {
+      "name_en": "Quarrellers",
+      "name_cn": "弩手",
+      "name_it": "Balestrieri",
+      "name_de": "Armbrustschützen",
+      "name_fr": "Arbalétriers",
+      "id": "quarrellers.hdzayyoba",
+      "points": 9,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Veteran (champion)",
+          "name_cn": "老兵(冠军)",
+          "name_it": "Veteranio (campione)",
+          "name_de": "Veteran (Champion)",
+          "name_fr": "Vétéran (champion)",
+          "points": 5,
+          "options": [
+            {
+              "name_en": "Crossbow",
+              "name_cn": "十字弩",
+              "name_it": "Balestra",
+              "name_de": "Armbrust",
+              "name_fr": "Arbalète",
+              "points": 0,
+              "active": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Pistol",
+              "name_cn": "手枪",
+              "name_it": "Pistola",
+              "name_de": "Pistole",
+              "name_fr": "Pistolet",
+              "points": 0,
+              "exclusive": true
+            },
+            {
+              "name_en": "Brace of pistols",
+              "name_cn": "成对手枪",
+              "name_it": "Coppia di Pistole",
+              "name_de": "Pistolenpaar",
+              "name_fr": "Plusieurs pistolets",
+              "points": 5,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Crossbows",
+          "name_cn": "单手武器, 十字弩",
+          "name_it": "Armi Bianche, Balestra",
+          "name_de": "Handwaffen, Armbrüste",
+          "name_fr": "Armes de base, Arbalètes",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_it": "Grandi Armi",
+          "name_de": "Zweihandwaffen",
+          "name_fr": "Armes lourdes",
+          "points": 2,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_it": "Scudi",
+          "name_de": "Schilde",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Close Order, Dwarf Crafted, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute",
+        "name_cn": "紧密阵型, 矮人工艺, 仇恨(兽人 & 地精), 魔法抗性(-1), 坚决",
+        "name_it": "Formazione Serrata, Fattura Nanica, Odio (Orchi & Goblin), Resistenza alla Magia (-1), Risoluti",
+        "name_de": "Geschlossene Ränge, Zwergengefertigt, Hass (Orks & Goblins), Magieresistenz (-1), Resolut",
+        "name_es": "Close Order, Dwarf Crafted, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute",
+        "name_fr": "Ordre Serré, Facture Naine, Haine (Orques & Gobelins), Résistance à la Magie (-1), Résolu"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "core" },
+        "royal-clan": { "category": "core" }
+      },
+      "strength": 5
+    },
+    {
+      "name_en": "Rangers",
+      "name_cn": "游侠",
+      "name_it": "Ranger",
+      "name_de": "Grenzläufer",
+      "name_fr": "Rangers",
+      "id": "rangers-core.xsbnkjewm",
+      "points": 11,
+      "minimum": 5,
+      "maximum": 20,
+      "command": [
+        {
+          "name_en": "Ol' Deadeye (champion)",
+          "name_cn": "「老神枪手」(冠军)",
+          "name_it": "Vecchio Occhiosolo (campione)",
+          "name_de": "Alter Späher (Champion)",
+          "name_fr": "Baroudeur (champion)",
+          "points": 6,
+          "options": [
+            {
+              "name_en": "Crossbow",
+              "name_cn": "十字弩",
+              "name_it": "Balestra",
+              "name_de": "Armbrust",
+              "name_fr": "Arbalète",
+              "points": 0,
+              "active": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Pistol",
+              "name_cn": "手枪",
+              "name_it": "Pistola",
+              "name_de": "Pistole",
+              "name_fr": "Pistolet",
+              "points": 0,
+              "exclusive": true
+            },
+            {
+              "name_en": "Brace of pistols",
+              "name_cn": "成对手枪",
+              "name_it": "Coppia di Pistole",
+              "name_de": "Pistolenpaar",
+              "name_fr": "Plusieurs pistolets",
+              "points": 5,
+              "exclusive": true
+            }
+          ],
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": {
+            "types": ["banner-runes"],
+            "maxPoints": 25,
+            "maxItemsPerCategory": 3,
+            "armyComposition": { "royal-clan": { "maxPoints": 50 } }
+          },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Crossbows",
+          "name_cn": "单手武器, 十字弩",
+          "name_it": "Armi Bianche, Balestra",
+          "name_de": "Handwaffen, Armbrüste",
+          "name_fr": "Armes de base, Arbalètes",
+          "points": 0,
+          "perModel": true,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapons, Throwing axes",
+          "name_cn": "单手武器, 飞斧",
+          "name_it": "Armi Bianche, Asce da Lancio G9'' Fo+1 [Tiro Rapido]",
+          "name_de": "Handwaffen, Wurfäxte",
+          "name_fr": "Armes de base, Haches de lancer",
+          "points": 0,
+          "perModel": true,
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "Hand weapons, Crossbows, Throwing axes",
+          "name_cn": "单手武器, 十字弩, 飞斧",
+          "name_it": "Armi Bianche, Balestra, Asce da Lancio G9'' Fo+1 [Tiro Rapido]",
+          "name_de": "Handwaffen, Armbrüste, Wurfäxte",
+          "name_fr": "Armes de base, Arbalètes, Haches de lancer",
+          "points": 1,
+          "perModel": true,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_it": "Grandi Armi",
+          "name_de": "Zweihandwaffen",
+          "name_fr": "Armes lourdes",
+          "points": 2,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_it": "Scudi",
+          "name_de": "Schilde",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "perModel": true,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Dwarf Crafted, Hatred (Orcs & Goblins), Magic Resistance (-1), Move Through Cover, Open Order, Resolute, Scouts, Skirmishers",
+        "name_cn": "矮人工艺, 仇恨(兽人 & 地精), 魔法抗性(-1), 穿行掩体, 开放阵型, 坚决, 侦察, 散兵",
+        "name_it": "Fattura Nanica, Odio (Orchi & Goblin), Resistenza alla Magia (-1), Viaggiatore, Formazione Aperta, Risoluti, Esploratori, Schermagliatori",
+        "name_de": "Zwergengefertigt, Hass (Orks & Goblins), Magieresistenz (-1), Durch Deckung bewegen, Offene Ränge, Resolut, Kundschafter, Plänkler",
+        "name_es": "Dwarf Crafted, Hatred (Orcs & Goblins), Magic Resistance (-1), Move Through Cover, Open Order, Resolute, Scouts, Skirmishers",
+        "name_fr": "Facture Naine, Haine (Orques & Gobelins), Résistance à la Magie (-1), Mouvement à Couvert, Ordre Dispersé, Résolu, Éclaireurs, Tirailleurs"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 unit of Rangers may be taken as a Core choice",
+            "name_cn": "0-1个单位的Rangers may be taken as a Core choice",
+            "name_fr": "0-1 unité de Rangers peut être prise comme choix d’Unité de Base"
+          }
+        },
+        "expeditionary-force": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 unit of Rangers per 1000 points",
+            "name_cn": "每1000分0-1个单位的游侠",
+            "name_fr": "0-1 unité de Rangers par tranche de 1000 points"
+          }
+        }
+      },
+      "strength": 7,
+      "magic": { "items": [] }
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Miners",
+      "name_cn": "矮人矿工",
+      "name_it": "Minatori",
+      "name_de": "Bergwerker",
+      "name_fr": "Mineurs",
+      "id": "miners.ijlfkde",
+      "points": 12,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Prospector (champion)",
+          "name_cn": "探矿者(冠军)",
+          "name_it": "Cercatore (campione)",
+          "name_de": "Prospektor (Champion)",
+          "name_fr": "Prospecteur (champion)",
+          "points": 6,
+          "options": [
+            {
+              "name_en": "Steam drill",
+              "name_cn": "蒸汽钻头",
+              "name_it": "Trivella a Vapore Fo+3 PA-3 (ritira il D6 per l'agguato)[Carica Furiosa, Richiede Due Mani, Attacca Per Ultimo]",
+              "name_de": "Dampfhammer",
+              "name_fr": "Foreuse à vapeur",
+              "points": 20
+            }
+          ],
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": {
+            "types": ["banner-runes"],
+            "maxPoints": 25,
+            "maxItemsPerCategory": 3,
+            "armyComposition": { "royal-clan": { "maxPoints": 50 } }
+          },
+          "notes": {
+            "name_de": "0-1 Einheit Bergwerker pro 1000 Punkte kann Standartenrunen erwerben",
+            "name_en": "0-1 unit of Miners per 1000 points may purchase Standard runes",
+            "name_cn": "0-1个单位的Miners per 1000 points may purchase Standard runes",
+            "name_fr": "0-1 unité de Mineurs par tranche de 1000 points peut acheter des runes de Bannière",
+            "name_it": "0-1 unità di Minatori ogni 1000 punti può avere Rune di Stendardo",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Great weapons",
+          "name_cn": "单手武器, 重型武器",
+          "name_it": "Armi Bianche, Grandi Armi",
+          "name_de": "Handwaffen, Zweihandwaffen",
+          "name_fr": "Armes de base, Armes lourdes",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Blasting Charges",
+          "name_cn": "雷管",
+          "name_it": "Cariche Esplosive G6'' Fo3 PA-1 [Rottura dell'Armatura (1), Attacchi a Base di Fuoco, Tiro Rapido]",
+          "name_de": "Sprengladungen",
+          "name_fr": "Charges de démolition",
+          "points": 1,
+          "perModel": true,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Open Order",
+          "name_cn": "开放阵型",
+          "name_it": "Formazione Aperta",
+          "name_de": "Offene Ränge",
+          "name_fr": "Ordre Dispersé",
+          "points": 0,
+          "perModel": true,
+          "notes": [
+            {
+              "name_en": "Replaces the Close Order special rule",
+              "name_cn": "取代紧密阵型规则",
+              "name_it": "Sostituisce la regola speciale Formazione Serrata",
+              "name_de": "Ersetzt die Geschlossene Ränge Sonderregel",
+              "name_fr": "Remplace la règle spéciale Ordre Serré"
+            },
+            {
+              "name_en": "0-1 unit per 1000 points",
+              "name_cn": "每1000分0-1单位",
+              "name_it": "0-1 unità ogni 1000p.ti",
+              "name_de": "0-1 Einheit pro 1000 Punkte",
+              "name_fr": "0-1 unité par tranche de 1000 points"
+            }
+          ],
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Veteran",
+          "name_cn": "老兵",
+          "name_it": "Veterani",
+          "name_de": "Veteranen",
+          "name_fr": "Vétérans",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_de": "0-1 Einheit pro 1000 Punkte",
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "每1000分0-1单位",
+            "name_fr": "0-1 unité par tranche de 1000 points",
+            "name_it": "0-1 unità ogni 1000p.ti"
+          },
+          "id": 2
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Ambushers, Close Order, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute, Vanguard",
+        "name_cn": "伏击, 紧密阵型, 仇恨(兽人 & 地精), 魔法抗性(-1), 坚决, 先锋",
+        "name_it": "Agguatatori, Formazione Serrata, Odio (Orchi & Goblin), Resistenza alla Magia (-1), Risoluti, Avanguardia",
+        "name_de": "Überfall, Geschlossene Ränge, Hass (Orks & Goblins), Magieresistenz (-1), Resolut, Vorhut",
+        "name_es": "Ambushers, Close Order, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute, Vanguard",
+        "name_fr": "Embusqueurs, Ordre Serré, Haine (Orques & Gobelins), Résistance à la Magie (-1), Résolu, Avant-garde"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "special" },
+        "expeditionary-force": { "category": "special" }
+      },
+      "strength": 5,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Gyrocopters",
+      "name_cn": "矮人直升机",
+      "name_it": "Girocotteri",
+      "name_de": "Gyrokopter",
+      "name_fr": "Gyrocoptères",
+      "id": "gyrocopters.nxwptimd",
+      "points": 60,
+      "minimum": 1,
+      "maximum": 6,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Steam gun {dwarfs}",
+          "name_cn": "单手武器, 蒸汽枪（矮人）",
+          "name_it": "Armi Bianche, Cannone a Vapore",
+          "name_de": "Handwaffen, Dampfkanone",
+          "name_fr": "Armes de base, Canon à vapeur",
+          "points": 0,
+          "perModel": true,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapons, Brimstone guns",
+          "name_cn": "单手武器, 硫磺枪",
+          "name_it": "Armi Bianche, Cannone a Zolfo",
+          "name_de": "Handwaffen, Schwefelkanone",
+          "name_fr": "Armes de base, Canon à soufre",
+          "points": 5,
+          "perModel": true,
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "Hand weapons, Clatterguns",
+          "name_cn": "单手武器, 连发枪",
+          "name_it": "Armi Bianche, Sferragliatrice",
+          "name_de": "Handwaffen, Ratterkanone",
+          "name_fr": "Armes de base, Canon crépiteur",
+          "points": 10,
+          "perModel": true,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_it": "Armatura Completa",
+          "name_de": "Plattenrüstung",
+          "name_fr": "Armure de plate complète",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "notes": {
+            "name_de": "Panzerrumpf",
+            "name_en": "Armoured fuselage",
+            "name_cn": "装甲机身",
+            "name_fr": "Fuselage blindé",
+            "name_it": "Fusoliera Corazzata"
+          },
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Dive Bomb, Fire & Flee, Fly (9), Impact Hits (D3), Magic Resistance (-1), Skirmishers, Swiftstride, Vanguard, Dispersed Formation",
+        "name_cn": "俯冲轰炸, 游击, 飞行(9), 撞击(D3), 魔法抗性(-1), 散兵, 快速行进, 先锋, Dispersed Formation",
+        "name_it": "Bomba in Picchiata, Tirare e Fuggire, Volo (9), Colpi da Impatto (D3), Resistenza alla Magia (-1), Schermagliatori, Passo Rapido, Avanguardia, Dispersed Formation",
+        "name_de": "Bombenabwurf, Schießen und Verschwinden, Fliegen (9), Aufpralltreffer (W3), Magieresistenz (-1), Plänkler, Schnelle Bewegung, Vorhut, Dispersed Formation",
+        "name_es": "Dive Bomb, Fire & Flee, Fly (9), Impact Hits (D3), Magic Resistance (-1), Skirmishers, Swiftstride, Vanguard, Dispersed Formation",
+        "name_fr": "Largage en Piqué, Tir & Fuite, Vol (9), Touches d’Impact (D3), Résistance à la Magie (-1), Tirailleurs, Rapide, Avant-garde, Dispersed Formation"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "special" },
+        "expeditionary-force": { "category": "special" }
+      },
+      "strength": 1
+    },
+    {
+      "name_en": "Grudge Thrower",
+      "name_cn": "仇恨投石机",
+      "name_it": "Scaglia Rancori",
+      "name_de": "Grollschleuder",
+      "name_fr": "Catapulte à Rancunes",
+      "id": "grudge-thrower.arfksycf",
+      "points": 95,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Stone thrower, Hand weapons",
+          "name_cn": "投石器, 单手武器",
+          "name_it": "Stone thrower, Armi Bianche",
+          "name_de": "Steinschleuder, Handwaffen",
+          "name_fr": "Catapulte, Armes de base",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Engineering Runes",
+          "name_cn": "工程符文",
+          "name_it": "Engineering Rune",
+          "name_de": "Maschinenrunen",
+          "name_fr": "Runes d’Ingénierie",
+          "types": ["engineering-runes"],
+          "selected": [],
+          "maxPoints": 100,
+          "maxItemsPerCategory": 3
+        }
+      ],
+      "specialRules": {
+        "name_en": "Hatred (Orcs & Goblins), Magic Resistance (-1), Skirmishers, Stubborn",
+        "name_cn": "仇恨(兽人 & 地精), 魔法抗性(-1), 散兵, 坚毅",
+        "name_it": "Odio (Orchi & Goblin), Resistenza alla Magia (-1), Schermagliatori, Determinato",
+        "name_de": "Hass (Orks & Goblins), Magieresistenz (-1), Plänkler, Unnachgiebig",
+        "name_es": "Hatred (Orcs & Goblins), Magic Resistance (-1), Skirmishers, Stubborn",
+        "name_fr": "Haine (Orques & Gobelins), Résistance à la Magie (-1), Tirailleurs, Obstiné"
+      },
+      "notes": {
+        "name_en": "0-3 Bolt Throwers, Grudge Throwers or Cannons per 1000 points",
+        "name_cn": "每1000分0-3台弩炮, 仇恨投石机或加农炮",
+        "name_fr": "0-3 Balistes, Catapultes à Rancunes ou Canons par tranche de 1000 points"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "special" },
+        "royal-clan": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-3 Bolt Throwers or Grudge Throwers per 1000 points",
+            "name_cn": "每1000分0-3台弩炮或仇恨投石机",
+            "name_fr": "0-3 Balistes ou Catapultes à Rancunes par tranche de 1000 points"
+          }
+        },
+        "expeditionary-force": { "category": "special" }
+      }
+    },
+    {
+      "name_en": "Slayers",
+      "name_cn": "屠夫",
+      "name_it": "Sventratroll",
+      "name_de": "Slayer",
+      "name_fr": "Tueurs",
+      "id": "slayers.cdojuter",
+      "points": 12,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": {
+            "types": ["banner-runes"],
+            "maxPoints": 50,
+            "maxItemsPerCategory": 3,
+            "armyComposition": { "royal-clan": { "maxPoints": 75 } }
+          },
+          "options": [
+            {
+              "name_en": "Wards of Grimnir",
+              "name_cn": "Wards of Grimnir",
+              "name_it": "Wards of Grimnir",
+              "name_de": "Wards of Grimnir",
+              "name_fr": "Protections de Grimnir",
+              "points": 1,
+              "perModel": true,
+              "armyComposition": "slayer-host"
+            }
+          ],
+          "id": 0,
+          "active": false
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 1
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_it": "Armi Bianche",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Giant Slayers",
+          "name_cn": "巨人屠夫",
+          "name_it": "Giant Sventratroll",
+          "name_de": "Riesenslayer",
+          "name_fr": "Tueurs de Géants",
+          "points": 7,
+          "stackable": true,
+          "id": 0,
+          "stackableCount": 1
+        },
+        {
+          "name_en": "Additional hand weapons",
+          "name_cn": "额外单手武器",
+          "name_it": "Armi Addizionali",
+          "name_de": "Zusätzliche Handwaffen",
+          "name_fr": "Armes de base additionnelles",
+          "points": 1,
+          "stackable": true,
+          "id": 1
+        },
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_it": "Grandi Armi",
+          "name_de": "Zweihandwaffen",
+          "name_fr": "Armes lourdes",
+          "points": 2,
+          "stackable": true,
+          "id": 2
+        },
+        {
+          "name_en": "Ambushers, Skirmishers",
+          "name_cn": "伏击, 散兵",
+          "name_de": "Überfall, Plänkler",
+          "name_fr": "Embusqueurs, Tirailleurs",
+          "name_es": "Ambushers, Hostigadores",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": "slayer-host",
+          "notes": {
+            "name_en": "0-1 unit of Slayers with a Unit Strength of 10 or less",
+            "name_fr": "0-1 unité de Tueurs avec une Puissance d’Unité inférieure ou égale à 10"
+          },
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Deathblow, \"Fight Me!\" (Giant Slayer), Hatred (Orcs & Goblins), Immune to Psychology, Loner, Magic Resistance (-2), Motley Crew, Open Order, Resolute, Slayer, Unbreakable, Furious Charge",
+        "name_cn": "死亡反击, \"Fight Me!\"(Giant Slayer), 仇恨(兽人 & 地精), 心理免疫, 独行, 魔法抗性(-2), 散兵游勇, 开放阵型, 坚决, 屠夫, 永不战败, Furious Charge",
+        "name_it": "Ultimo Colpo, \"Affronta Me!\" (Giant Sventratore), Odio (Orchi & Goblin), Immune alla Psicologia, Solitario, Resistenza alla Magia (-2), Equipaggiamento Eterogeneo, Formazione Aperta, Risoluti, Sventratore, Irriducibile, Furious Charge",
+        "name_de": "Letzter Hieb, \"Trau dich!\" (Riesenslayer), Hass (Orks & Goblins), Immun gegen Psychologie, Einzelgänger, Magieresistenz (-2), Zusammengewürfelter Haufen, Offene Ränge, Resolut, Slayer, Unerschütterlich, Furious Charge",
+        "name_fr": "Ultime Attaque, \"Affronte-moi!\" (Tueur de Géant), Haine (Orques & Gobelins), Immunisé à la Psychologie, Solitaire, Résistance à la Magie (-2), Bande Hétéroclite, Ordre Dispersé, Résolu, Tueur, Indémoralisable, Furious Charge"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "special" },
+        "royal-clan": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 unit of Slayers per 1000 points if your general is Ungrim Ironfist",
+            "name_cn": "0-1个单位的Slayers per 1000 points if your general is Ungrim Ironfist",
+            "name_fr": "0-1 unité de Tueurs par tranche de 1000 points si votre général est Ungrim Poing-de-Fer"
+          }
+        },
+        "expeditionary-force": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 unit of Slayers per army",
+            "name_cn": "0-1个单位的Slayers per army",
+            "name_fr": "0-1 unité de Tueurs par armée"
+          }
+        },
+        "slayer-host": { "category": "core" }
+      },
+      "strength": 9,
+      "magic": { "items": [] }
+    }
+  ],
+  "rare": [],
+  "mercenaries": [
+    {
+      "name_en": "Prince Ulther's Dragon Company",
+      "name_cn": "乌瑟王子龙骑兵团",
+      "name_de": "Prinz Ulthers Drachenkompanie",
+      "name_es": "Prince Ulther's Dragon Company",
+      "name_fr": "Compagnie Dragon du Prince Ulther",
+      "name_it": "Prince Ulther's Dragon Company",
+      "name_pl": "Prince Ulther's Dragon Company",
+      "id": "prince-ulther's-dragon-company.yshmqbzgzto",
+      "points": 115,
+      "command": [
+        {
+          "name_en": "Prince Ulther",
+          "name_cn": "乌瑟王子",
+          "name_de": "Prinz Ulther",
+          "name_es": "Prince Ulther",
+          "name_fr": "Prince Ulther",
+          "name_it": "Prince Ulther",
+          "name_pl": "Prince Ulther",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "id": 0
+        },
+        {
+          "name_en": "Borri Forkbeard (champion)",
+          "name_cn": "博伊 分髯(冠军)",
+          "name_de": "Borri Gabelbart (Champion)",
+          "name_es": "Borri Forkbeard (champion)",
+          "name_fr": "Borri Forkbeard (champion)",
+          "name_it": "Borri Forkbeard (champion)",
+          "name_pl": "Borri Forkbeard (champion)",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "id": 1
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "name_it": "Standard bearer",
+          "name_pl": "Standard bearer",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "id": 2
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "name_it": "Musician",
+          "name_pl": "Musician",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "id": 3
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Brace of pistols, Dragonblade (Prince Ulther), Great weapon (Borri Forkbeard)",
+          "name_cn": "单手武器, 成对手枪, Dragonblade(乌瑟王子), 重型武器(博伊 分髯)",
+          "name_de": "Handwaffen, Pistolenpaar, Drachenklinge (Prinz Ulther), Great weapon (Borri Forkbeard)",
+          "name_es": "Hand weapons, Brace of pistols, Dragonblade (Prince Ulther), Great weapon (Borri Forkbeard)",
+          "name_fr": "Armes de base, Plusieurs pistolets, Lame Dragon (Prince Ulther), Arme lourde (Borri Forkbeard)",
+          "name_it": "Hand weapons, Brace of pistols, Dragonblade (Prince Ulther), Great weapon (Borri Forkbeard)",
+          "name_pl": "Hand weapons, Brace of pistols, Dragonblade (Prince Ulther), Great weapon (Borri Forkbeard)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour, Shields",
+          "name_cn": "轻甲, 盾牌",
+          "name_de": "Leichte Rüstung, Schilde",
+          "name_es": "Light armour, Shields",
+          "name_fr": "Armure légère, Boucliers",
+          "name_it": "Light armour, Shields",
+          "name_pl": "Light armour, Shields",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Additional Dragon Company Troopers",
+          "name_cn": "龙骑兵团增援士兵",
+          "name_de": "Additional Dragon Company Troopers",
+          "name_es": "Additional Dragon Company Troopers",
+          "name_fr": "Soldats de la Compagnie Dragon additionnels",
+          "name_it": "Additional Dragon Company Troopers",
+          "name_pl": "Additional Dragon Company Troopers",
+          "points": 14,
+          "stackable": true,
+          "id": 0,
+          "stackableCount": 1
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Drilled, Gromril Weapons, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute, Stubborn",
+        "name_cn": "紧密阵型, 受训, 陨铁武器, 仇恨(兽人 & 地精), 魔法抗性(-1), 坚决, 坚毅",
+        "name_de": "Geschlossene Ränge, Gut ausgebildet, Gromrilwaffen, Hass (Orks und Goblins), Magieresistenz (-1), Resolut, Unnachgiebig",
+        "name_es": "Close Order, Drilled, Gromril Weapons, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute, Stubborn",
+        "name_fr": "Ordre Serré, Bien Entraînés, Armes en Gromril, Haine (Orques & Gobelins), Résistance à la Magie (-1), Résolu, Obstiné",
+        "name_it": "Close Order, Drilled, Gromril Weapons, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute, Stubborn",
+        "name_pl": "Close Order, Drilled, Gromril Weapons, Hatred (Orcs & Goblins), Magic Resistance (-1), Resolute, Stubborn"
+      },
+      "notes": {
+        "name_en": "Must include Command Group and Prince Ulther",
+        "name_cn": "必须包含指挥组和乌瑟王子",
+        "name_de": "Muss die Kommandoabteilung und Prinz Ulther enthalten",
+        "name_es": "Must include Command Group and Prince Ulther",
+        "name_fr": "Doit inclure l’État-Major et Prince Ulther",
+        "name_it": "Must include Command Group and Prince Ulther",
+        "name_pl": "Must include Command Group and Prince Ulther"
+      },
+      "army": "dwarfen-mountain-holds"
+    }
+  ],
+  "allies": [],
+  "id": "nrfatu",
+  "armyComposition": "dwarfen-mountain-holds",
+  "compositionRule": "open-war"
+}

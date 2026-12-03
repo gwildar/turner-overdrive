@@ -732,6 +732,9 @@ export function resolveSpecialRules(rulesString, ruleset = CORE_RULESET) {
       .replace(/\*$/, "")
       .trim()
       .replace(/^[\u201C"]+|[\u201D"]+$/g, "")
+      // and before a bracket: '"Fight Me!" (Giant Slayer)', its opening
+      // quote already gone
+      .replace(/[\u201D"]+(?=\s*\()/g, "")
       .trim();
     // Strip {annotation} (e.g. "{renegade}", "{dark elves}") for fallback lookup
     const cleanPart = part.replace(/\s*\{[^}]*\}/g, "").trim();

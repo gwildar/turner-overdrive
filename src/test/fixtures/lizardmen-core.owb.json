@@ -1,0 +1,623 @@
+{
+  "name": "Lizardmen",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 1000,
+  "army": "lizardmen",
+  "characters": [
+    {
+      "name_en": "Slann Mage-Priest",
+      "name_cn": "史兰魔祭司",
+      "name_de": "Slann Mage-Priest",
+      "name_es": "Slann Mage-Priest",
+      "name_fr": "Prêtre-Mage Slann",
+      "id": "slann-mage-priest.nrkexc",
+      "points": 285,
+      "armyComposition": { "lizardmen": { "category": "characters" } },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "points": 0,
+          "exclusive": false,
+          "name_fr": "Général",
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Battle Standard Bearer",
+          "name_cn": "战旗手",
+          "name_de": "Battle Standard Bearer",
+          "points": 25,
+          "exclusive": false,
+          "magic": {
+            "types": ["banner"],
+            "maxPoints": 0,
+            "selected": [
+              {
+                "name_de": "Sonnenstandarte des Chotec",
+                "name_en": "Sun Standard of Chotec",
+                "name_cn": "辍特克日光旗",
+                "name_fr": "Étendard du Soleil de Chotec",
+                "name_it": "Sun Standard of Chotec",
+                "points": 40,
+                "type": "banner",
+                "onePerArmy": true,
+                "name": "sun standard of chotec",
+                "armyComposition": "lizardmen",
+                "id": 9
+              }
+            ]
+          },
+          "name_fr": "Porteur de la Grande Bannière",
+          "id": 1,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Hand weapon",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Level 4 Wizard",
+          "name_cn": "4级法师",
+          "name_de": "Level 4 Wizard",
+          "name_fr": "Sorcier de Niveau 4",
+          "name_es": "Hechicero de Nivel 4",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "name_fr": "Objets Magiques",
+          "types": [
+            "arcane-item",
+            "weapon",
+            "armor-mages",
+            "talisman",
+            "banner",
+            "enchanted-item"
+          ],
+          "selected": [
+            {
+              "name_de": "Kubus der Dunkelheit*",
+              "name_en": "Cube of Darkness*",
+              "name_cn": "黑暗立方*",
+              "name_fr": "Cube de Ténèbres*",
+              "name_it": "Cube of Darkness*",
+              "points": 50,
+              "stackable": true,
+              "type": "arcane-item",
+              "onePerArmy": false,
+              "name": "cube of darkness",
+              "id": 19
+            }
+          ],
+          "maxPoints": 100
+        },
+        {
+          "name_en": "Disciplines of the Old Ones",
+          "name_cn": "上古戒律",
+          "name_de": "Disciplines of the Old Ones",
+          "name_es": "Disciplines of the Old Ones",
+          "name_fr": "Disciplines Ancestrales",
+          "types": ["discipline-old-ones"],
+          "selected": [
+            {
+              "name_de": "Sorcerous Void",
+              "name_en": "Sorcerous Void",
+              "name_cn": "虚空杂音",
+              "name_fr": "Présence Surnaturelle",
+              "name_it": "Sorcerous Void",
+              "points": 30,
+              "type": "discipline-old-ones",
+              "onePerArmy": false,
+              "name": "sorcerous void",
+              "armyComposition": "lizardmen",
+              "id": 10
+            }
+          ],
+          "maxPoints": 0
+        }
+      ],
+      "lores": [
+        "elementalism",
+        "battle-magic",
+        "high-magic",
+        "necromancy",
+        "illusion"
+      ],
+      "specialRules": {
+        "name_en": "Arcane Shield, Cold Blooded, Close Order, Fly (8), Large Target, Lore of Lustria",
+        "name_cn": "奥术护盾, 冷血, 紧密阵型, 飞行(8), 大型目标, 露丝契亚法系",
+        "name_de": "Arcane Shield, Cold Blooded, Close Order, Fly (8), Large Target, Lore of Lustria",
+        "name_es": "Arcane Shield, Cold Blooded, Close Order, Fly (8), Large Target, Lore of Lustria",
+        "name_fr": "Bouclier Arcanique, Sang Froid, Ordre Serré, Vol (8), Grande Cible, Domaine de Lustrie"
+      },
+      "magic": { "items": [] },
+      "generatedSpells": null
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Saurus Warriors",
+      "name_cn": "蜥人勇士",
+      "name_de": "Saurus Warriors",
+      "name_es": "Saurus Warriors",
+      "name_fr": "Guerriers Saurus",
+      "name_it": "Saurus Warriors",
+      "id": "saurus-warrior.jhqqimloh",
+      "points": 14,
+      "armyComposition": { "lizardmen": { "category": "core" } },
+      "minimum": 10,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Spawn Leader (champion)",
+          "name_cn": "猎群领袖(冠军)",
+          "name_de": "Spawn Leader (champion)",
+          "name_es": "Spawn Leader (champion)",
+          "name_fr": "Premier de Couvée (champion)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "name_it": "Spawn Leader (champion)",
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standard bearer",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 7,
+          "name_it": "Standard bearer",
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musician",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 7,
+          "name_it": "Musician",
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Shields",
+          "name_cn": "单手武器, 盾牌",
+          "name_de": "Hand weapons, Shields",
+          "name_es": "Hand weapons, Shields",
+          "name_fr": "Armes de base, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "name_it": "Hand weapons, Shields",
+          "id": 0
+        },
+        {
+          "name_en": "Thrusting spears, Shields",
+          "name_cn": "刺矛, 盾牌",
+          "name_de": "Thrusting spears, Shields",
+          "name_es": "Thrusting spears, Shields",
+          "name_fr": "Lances d’infanterie, Boucliers",
+          "points": 1,
+          "perModel": true,
+          "name_it": "Thrusting spears, Shields",
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour (Scaly skin)",
+          "name_cn": "重甲(带鳞皮肤)",
+          "name_de": "Heavy armour (Scaly skin)",
+          "name_es": "Heavy armour (Scaly skin)",
+          "name_fr": "Armure lourde (Peau écailleuse)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "name_it": "Heavy armour (Scaly skin)",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shieldwall",
+          "name_cn": "盾墙",
+          "name_de": "Shieldwall",
+          "name_es": "Shieldwall",
+          "name_it": "Shieldwall",
+          "name_fr": "Mur de Boucliers",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "0-1 unit per 1000 points",
+            "name_de": "0-1 unit per 1000 points",
+            "name_es": "0-1 unit per 1000 points",
+            "name_fr": "0-1 unit per 1000 points"
+          },
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Cold Blooded, Obsidian Blades",
+        "name_cn": "紧密阵型, 冷血, 黑曜石之刃",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "Ordre Serré, Sang Froid, Lames d’Obsidienne"
+      },
+      "strength": 11
+    },
+    {
+      "name_en": "Temple Guard",
+      "name_cn": "神殿守卫",
+      "name_de": "Temple Guard",
+      "name_es": "Temple Guard",
+      "name_fr": "Gardien du Temple",
+      "id": "temple-guard.alqswco",
+      "points": 16,
+      "minimum": 10,
+      "maximum": 0,
+      "armyComposition": { "lizardmen": { "category": "core" } },
+      "command": [
+        {
+          "name_en": "Revered Guardian (champion)",
+          "name_cn": "威严守护者(冠军)",
+          "name_de": "Revered Guardian (champion)",
+          "name_es": "Revered Guardian (champion)",
+          "name_fr": "Gardien Révéré (champion)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 50
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standard bearer",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 7,
+          "magic": { "types": ["banner"], "maxPoints": 100 },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musician",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 7,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Halberds, Shields",
+          "name_cn": "单手武器, 长戟, 盾牌",
+          "name_de": "Hand weapons, Halberds, Shields",
+          "name_es": "Hand weapons, Halberds, Shields",
+          "name_fr": "Armes de base, Hallebardes, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour (Scaly skin)",
+          "name_cn": "重甲(Scaly skin)",
+          "name_de": "Heavy armour (Scaly skin)",
+          "name_es": "Heavy armour (Scaly skin)",
+          "name_fr": "Armure lourde (Peau écailleuse)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Cold Blooded, Guardians, Obsidian Blades, Shieldwall, Stubborn",
+        "name_cn": "紧密阵型, 冷血, 守卫, 黑曜石之刃, 盾墙, 坚毅",
+        "name_de": "Close Order, Cold Blooded, Guardians, Obsidian Blades, Shieldwall, Stubborn",
+        "name_es": "Close Order, Cold Blooded, Guardians, Obsidian Blades, Shieldwall, Stubborn",
+        "name_fr": "Ordre Serré, Sang Froid, Gardiens, Lames d’Obsidienne, Mur de Boucliers, Obstiné"
+      },
+      "strength": 10
+    },
+    {
+      "name_en": "Skink Skirmishers",
+      "name_cn": "灵蜥散兵",
+      "name_de": "Skink Skirmishers",
+      "name_es": "Skink Skirmishers",
+      "name_fr": "Tirailleurs Skinks",
+      "id": "skink-skirmishers.jnhcgv",
+      "points": 5,
+      "minimum": 10,
+      "maximum": 0,
+      "armyComposition": { "lizardmen": { "category": "core" } },
+      "command": [
+        {
+          "name_en": "Patrol Leader (champion)",
+          "name_cn": "巡游首领(冠军)",
+          "name_de": "Patrol Leader (champion)",
+          "name_es": "Patrol Leader (champion)",
+          "name_fr": "Chef de Patrouille (champion)",
+          "points": 5,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Javelins, Shields",
+          "name_cn": "单手武器, 标枪, 盾牌",
+          "name_de": "Hand weapons, Javelins, Shields",
+          "name_es": "Hand weapons, Javelins, Shields",
+          "name_fr": "Armes de base, Javelines, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapons, Blowpipes",
+          "name_cn": "单手武器, 吹管",
+          "name_de": "Hand weapons, Blowpipes",
+          "name_es": "Hand weapons, Blowpipes",
+          "name_fr": "Armes de base, Sarbacanes",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour (Calloused hides)",
+          "name_cn": "轻甲(细鳞)",
+          "name_de": "Light armour (Calloused hides)",
+          "name_es": "Light armour (Calloused hides)",
+          "name_fr": "Armure légère (Peaux calleuses)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Scouts",
+          "name_cn": "侦察",
+          "name_de": "Scouts",
+          "name_es": "Scouts",
+          "name_fr": "Éclaireurs",
+          "points": 10,
+          "exclusive": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Vanguard",
+          "name_cn": "先锋",
+          "name_de": "Vanguard",
+          "name_es": "Vanguard",
+          "name_fr": "Avant-garde",
+          "points": 5,
+          "exclusive": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Cold Blooded, Move Through Cover, Poisoned Attacks (Javelins only), Skirmishers",
+        "name_cn": "冷血, 穿行掩体, 淬毒攻击(Javelins only), 散兵",
+        "name_de": "Cold Blooded, Move Through Cover, Poisoned Attacks (Javelins only), Skirmishers",
+        "name_es": "Cold Blooded, Move Through Cover, Poisoned Attacks (Javelins only), Skirmishers",
+        "name_fr": "Sang Froid, Mouvement à Couvert, Attaques Empoisonnées (Javelines uniquement), Tirailleurs"
+      },
+      "notes": {
+        "name_en": "0-1 unit per 1000 points may have one of the following: The Scouts special rule, The Vanguard special rule",
+        "name_cn": "每1000分0-1个单位可以选择以下升级之一: 获得侦察特殊规则, 获得先锋特殊规则",
+        "name_de": "0-1 unit per 1000 points may have one of the following: The Scouts special rule, The Vanguard special rule",
+        "name_es": "0-1 unit per 1000 points may have one of the following: The Scouts special rule, The Vanguard special rule",
+        "name_fr": "0-1 unité par tranche de 1000 points peut avoir l’une des options suivantes: La règle spéciale Éclaireurs, La règle spéciale Avant-garde"
+      },
+      "strength": 10
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Kroxigors",
+      "name_cn": "巨蜥",
+      "name_de": "Kroxigors",
+      "name_es": "Kroxigors",
+      "name_fr": "Kroxigors",
+      "id": "kroxigors.zipa",
+      "points": 49,
+      "minimum": 3,
+      "maximum": 0,
+      "armyComposition": {
+        "lizardmen": {
+          "category": "special",
+          "specialRules": {
+            "name_en": "Aquatic, Close Order, Cold Blooded, Fear, Skirmish Screen",
+            "name_cn": "水生, 紧密阵型, 冷血, 恐惧, 散兵屏卫",
+            "name_de": "Aquatic, Close Order, Cold Blooded, Fear, Skirmish Screen",
+            "name_es": "Aquatic, Close Order, Cold Blooded, Fear, Skirmish Screen",
+            "name_fr": "Aquatique, Ordre Serré, Sang Froid, Peur, Écran de Tirailleurs"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Ancient (champion)",
+          "name_cn": "古老者(冠军)",
+          "name_de": "Ancient (champion)",
+          "name_es": "Ancient (champion)",
+          "name_fr": "Ancestral (champion)",
+          "points": 7,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_de": "Great weapons",
+          "name_es": "Great weapons",
+          "name_fr": "Armes lourdes",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour (Scaly skin)",
+          "name_cn": "重甲(Scaly skin)",
+          "name_de": "Heavy armour (Scaly skin)",
+          "name_es": "Heavy armour (Scaly skin)",
+          "name_fr": "Armure lourde (Peau écailleuse)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "strength": 3
+    },
+    {
+      "name_en": "Chameleon Skinks",
+      "name_cn": "变色龙",
+      "name_de": "Chameleon Skinks",
+      "name_es": "Chameleon Skinks",
+      "name_fr": "Skinks Caméléons",
+      "id": "chameleon-skinks.bwzxwliuv",
+      "points": 11,
+      "minimum": 5,
+      "maximum": 0,
+      "armyComposition": {
+        "lizardmen": {
+          "category": "special",
+          "specialRules": {
+            "name_en": "Cold Blooded, Evasive, Move Through Cover, Scouts, Skirmishers",
+            "name_cn": "冷血, 闪避, 穿行掩体, 侦察, 散兵",
+            "name_de": "Cold Blooded, Evasive, Move Through Cover, Scouts, Skirmishers",
+            "name_es": "Cold Blooded, Evasive, Move Through Cover, Scouts, Skirmishers",
+            "name_fr": "Sang Froid, Esquiveur, Mouvement à Couvert, Éclaireurs, Tirailleurs"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Patrol Leader (champion)",
+          "name_cn": "巡游首领(冠军)",
+          "name_de": "Patrol Leader (champion)",
+          "name_es": "Patrol Leader (champion)",
+          "name_fr": "Chef de Patrouille (champion)",
+          "points": 6,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Blowpipes, Hand weapons",
+          "name_cn": "吹管, 单手武器",
+          "name_de": "Blowpipes, Hand weapons",
+          "name_es": "Blowpipes, Hand weapons",
+          "name_fr": "Sarbacanes, Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour (Calloused hides)",
+          "name_cn": "轻甲(细鳞)",
+          "name_de": "Light armour (Calloused hides)",
+          "name_es": "Light armour (Calloused hides)",
+          "name_fr": "Armure légère (Peaux calleuses)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "strength": 5
+    }
+  ],
+  "rare": [],
+  "mercenaries": [],
+  "allies": [],
+  "id": "gesvrwm",
+  "armyComposition": "lizardmen",
+  "compositionRule": "open-war"
+}

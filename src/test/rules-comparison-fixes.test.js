@@ -444,3 +444,56 @@ describe("magic missile weapons shoot with their own profile", () => {
     expect(w).toMatchObject({ range, s, ap });
   });
 });
+
+describe("army variants, and a real Dwarf list's champions' runes", () => {
+  /** @param {string} f */
+  const load = (f) =>
+    parseArmyList(
+      JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8")),
+    );
+
+  it.each([
+    "dwarfs-runes.owb.json",
+    "nomadic-waaagh.owb.json",
+    "hordes-of-chaos.owb.json",
+    "heralds-of-darkness.owb.json",
+    "host-of-talsyn.owb.json",
+    "questing-host.owb.json",
+  ])("%s: every unit has a profile, and no rule is unknown", (f) => {
+    for (const u of load(f).units) {
+      expect(u.stats.length, u.name).toBeGreaterThan(0);
+      const unknown = u.specialRules.filter(
+        (r) => !r.id && !/\(/.test(r.displayName),
+      );
+      expect(
+        unknown.map((r) => r.displayName),
+        u.name,
+      ).toEqual([]);
+    }
+  });
+
+  it("a champion's runes are its own: an Elder's Rune of Fury, an Ironbeard's Cleaving", () => {
+    const units = load("dwarfs-runes.owb.json").units;
+    const row = (/** @type {string} */ unit, /** @type {string} */ role) =>
+      units
+        .find((u) => u.name === unit)
+        ?.fighters?.find((f) => f.role === role);
+    expect(row("Longbeard", "champion")).toMatchObject({ a: "3" });
+    expect(row("Longbeard", "champion")?.weapons[0].name).toBe(
+      "Runic Hand Weapon",
+    );
+    expect(row("Longbeard", "rider")).toMatchObject({ a: "1" });
+    expect(row("Longbeard", "rider")?.weapons[0].name).toBe("Hand Weapon");
+    expect(row("Ironbreaker", "champion")?.weapons[0]).toMatchObject({
+      ap: "-1",
+    });
+    expect(row("Ironbreaker", "rider")?.weapons[0]).toMatchObject({ ap: "—" });
+  });
+
+  it("Old World Builder's araloth is Araloth, Lord of Talsyn", () => {
+    const araloth = load("host-of-talsyn.owb.json").units.find((u) =>
+      /Araloth/.test(u.name),
+    );
+    expect(araloth?.stats[0]).toMatchObject({ WS: "8", I: "8" });
+  });
+});

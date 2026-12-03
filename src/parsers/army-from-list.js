@@ -562,7 +562,8 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const commandItems = new Set();
   for (const item of items.filter((i) => i.holder)) {
     magicItemNames.push(`${item.name} (${item.holder})`);
-    commandItems.add(item.name.toLowerCase());
+    // without a footnote mark ("Rune of Fury*"), as its item is named
+    commandItems.add(item.name.replace(/\*+$/, "").trim().toLowerCase());
   }
 
   // A list that names no equipment at all (Battle Builder's Merwyrm): the
@@ -677,6 +678,8 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     stats: withRuneStats(withStatMods(stats, specialRules), runic.statMods),
     weapons: runic.weapons,
     shootingWeapons: runic.shootingWeapons,
+    // its champion's runes: its weapon and characteristics
+    ...(runic.champion ? { championRunes: runic.champion } : {}),
     magicItems,
     specialRules,
     mount: mount || null,

@@ -724,6 +724,8 @@ export interface SpellSelectionMode {
 }
 
 export interface Unit {
+  /** Its champion's runes: the champion's weapon with them inscribed, and characteristic changes */
+  championRunes?: { statMods: [string, number][]; weapons: any[] | null };
   /** Weapons the list gives one model, by its profile's name ("Dragonblade (Prince Ulther)") */
   modelKit?: Record<string, ResolvedWeapon[]>;
   /** The list's army ("lizardmen"): a weapon can differ by army */

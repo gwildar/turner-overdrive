@@ -1,0 +1,1588 @@
+{
+  "name": "Questing Host",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "kingdom-of-bretonnia",
+  "characters": [
+    {
+      "name_en": "Baron",
+      "name_cn": "男爵",
+      "name_de": "Baron",
+      "id": "baron.dvtyqhdqw",
+      "points": 100,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "armyComposition": {
+        "kingdom-of-bretonnia": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Baron or Prophetess per 1000 points",
+            "name_cn": "每1000分0-1男爵或女先知",
+            "name_de": "0-1 Baron oder Dame pro 1.000 Punkte",
+            "name_es": "",
+            "name_fr": "0-1 Baron ou Prophétesse par tranche de 1000 points"
+          }
+        },
+        "errantry-crusades": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Baron or Prophetess per 1000 points",
+            "name_cn": "每1000分0-1男爵或女先知",
+            "name_de": "0-1 Baron oder Dame pro 1.000 Punkte ",
+            "name_es": "",
+            "name_fr": "0-1 Baron ou Prophétesse par tranche de 1000 points"
+          }
+        },
+        "bretonnian-exiles": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Baron per 1000 points",
+            "name_cn": "每1000分0-1男爵",
+            "name_de": "0-1 Baron pro 1.000 Punkte",
+            "name_es": "",
+            "name_fr": "0-1 Baron par tranche de 1000 points"
+          }
+        },
+        "questing-host": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Baron or Prophetess per 1000 points",
+            "name_cn": "0-1 Baron or Prophetess per 1000 points",
+            "name_de": "0-1 Baron or Prophetess per 1000 points",
+            "name_es": "0-1 Baron or Prophetess per 1000 points",
+            "name_fr": "0-1 Baron or Prophetess per 1000 points"
+          }
+        }
+      },
+      "equipment": [
+        {
+          "name_de": "Handwaffe",
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_de": "Morgenstern",
+          "name_en": "Morning star",
+          "name_cn": "晨星锤",
+          "name_fr": "Morgenstern",
+          "points": 3,
+          "id": 1
+        },
+        {
+          "name_de": "Zweihandwaffe",
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "id": 2
+        },
+        {
+          "name_de": "Lanze",
+          "name_en": "Lance",
+          "name_cn": "长枪",
+          "name_fr": "Lance de joute",
+          "points": 4,
+          "notes": {
+            "name_en": "if appropriately mounted",
+            "name_cn": "若处于骑乘状态",
+            "name_it": "if appropriately mounted",
+            "name_de": "sofern geeignet beritten",
+            "name_fr": "si monté"
+          },
+          "id": 3
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_de": "Schild",
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "id": 0
+        },
+        {
+          "name_en": "The Questing Vow",
+          "name_cn": "探索誓言",
+          "name_de": "Questgelübde",
+          "name_fr": "Le Vœu de la Quête",
+          "points": 15,
+          "id": 1
+        },
+        {
+          "name_en": "The Grail Vow",
+          "name_cn": "圣杯誓言",
+          "name_de": "Gralsgelübde",
+          "name_fr": "Le Vœu du Graal",
+          "points": 20,
+          "armyComposition": ["kingdom-of-bretonnia", "errantry-crusades"],
+          "id": 2
+        },
+        {
+          "name_en": "The Exile's Vow (replaces the Knight's Vow)",
+          "name_cn": "放逐誓言(替代骑士誓言)",
+          "name_de": "Das Exilantengelübde",
+          "name_fr": "Le Vœu de l’Exilé (remplace le Vœu du Chevalier)",
+          "points": 0,
+          "armyComposition": ["bretonnian-exiles"],
+          "id": 3
+        },
+        {
+          "name_en": "The Crusader's Vow (replaces the Knight's Vow)",
+          "name_cn": "The Crusader's Vow(replaces the Knight's Vow)",
+          "name_de": "The Crusader's Vow (replaces the Knight's Vow)",
+          "name_fr": "Le Vœu du Croisé (remplace le Vœu du Chevalier)",
+          "points": 0,
+          "armyComposition": ["errantry-crusades"],
+          "id": 4
+        }
+      ],
+      "mounts": [
+        {
+          "name_de": "Zu Fuß",
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Bretonnian Warhorse",
+          "name_cn": "巴托尼亚战马",
+          "name_de": "Bretonisches Schlachtross",
+          "name_fr": "Destrier Bretonnien",
+          "points": 16,
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "Barded Pegasus",
+          "name_cn": "披甲飞马",
+          "name_de": "Pegasus mit Rossharnisch",
+          "name_fr": "Pégase Caparaçonné",
+          "points": 30,
+          "id": 2,
+          "active": false
+        },
+        {
+          "name_en": "Royal Pegasus",
+          "name_cn": "皇家飞马",
+          "name_de": "Königspegasus",
+          "name_fr": "Pégase Royal",
+          "points": 70,
+          "id": 3,
+          "active": false
+        },
+        {
+          "name_de": "Hippogreif",
+          "name_en": "Hippogryph",
+          "name_cn": "角鹰",
+          "name_fr": "Hippogriffe",
+          "points": 120,
+          "options": [
+            {
+              "name_de": "Rossharnisch",
+              "name_en": "Barding",
+              "name_cn": "马铠",
+              "name_fr": "Caparaçon",
+              "points": 15
+            }
+          ],
+          "id": 4,
+          "active": true
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 75
+        },
+        {
+          "name_en": "Knightly Virtues",
+          "name_cn": "骑士美德",
+          "name_de": "Rittertugend",
+          "name_fr": "Vertus Chevaleresques",
+          "types": ["knightly-virtue"],
+          "selected": [],
+          "maxPoints": 0
+        },
+        {
+          "name_en": "Pledges of Honour",
+          "name_cn": "Pledges of Honour",
+          "name_de": "Pledges of Honour",
+          "name_fr": "Pledges of Honour",
+          "types": ["pledge-of-honour"],
+          "selected": [],
+          "maxPoints": 0,
+          "notes": { "name_en": "Requires the Questing Vow" },
+          "armyComposition": [
+            "kingdom-of-bretonnia",
+            "errantry-crusades",
+            "bretonnian-exiles"
+          ]
+        },
+        {
+          "name_en": "Pledges of Honour",
+          "name_cn": "Pledges of Honour",
+          "name_de": "Pledges of Honour",
+          "name_fr": "Pledges of Honour",
+          "types": ["pledge-of-honour"],
+          "selected": [],
+          "maxPoints": 0,
+          "armyComposition": "questing-host"
+        }
+      ],
+      "specialRules": {
+        "name_en": "Blessings of the Lady, Rallying Cry, The Knight's Vow",
+        "name_cn": "女神祝福, 集结战吼, 骑士誓言",
+        "name_de": "Segen der Herrin, Sammelruf, Rittertugend",
+        "name_fr": "Bénédiction de la Dame, Cri de Ralliement, Le Vœu du Chevalier"
+      },
+      "name_fr": "Baron",
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Sir Cecil Gastonne",
+      "name_cn": "塞西尔 加斯托涅爵士",
+      "name_de": "Sir Cecil Gastonne",
+      "name_es": "Sir Cecil Gastonne",
+      "name_fr": "Sir Cecil Gastonne",
+      "id": "sir-cecil-gastonne-the-wyrm-slayer.fqebkwwks",
+      "points": 165,
+      "named": true,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Sorrow's End",
+          "name_cn": "悲痛之末",
+          "name_de": "Ende der Trauer (Axt)",
+          "active": true,
+          "points": 0,
+          "name_fr": "Consolatrice",
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Dragonhide Cloak, Heavy armour, Shield",
+          "name_cn": "龙皮披风, 重甲, 盾牌",
+          "name_de": "Drachenhautmantel, Schwere Rüstung, Schild",
+          "active": true,
+          "points": 0,
+          "name_fr": "Cape en Peau de Dragon, Armure lourde, Bouclier",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Blessings of the Lady, Rallying Cry, The Wyrm Slayer, The Exile's Vow",
+        "name_cn": "女神祝福, 集结战吼, 妖龙杀手, 放逐誓言",
+        "name_de": "Segen der Herrin, Sammelruf, Der Wyrmtöter, Das Exilantengelübde",
+        "name_fr": "Bénédiction de la Dame, Cri de Ralliement, Le Sauroctone, Le Vœu de l’Exilé"
+      }
+    },
+    {
+      "name_en": "Outcast Wizard",
+      "name_cn": "流亡法师",
+      "name_de": "Ausgestoßene Zauberer",
+      "name_es": "Outcast Wizard",
+      "name_fr": "Mage Proscrit",
+      "id": "outcast-wizard.tjygwnqn",
+      "points": 45,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_fr": "Arme de base",
+          "name_de": "Handwaffe",
+          "name_es": "Hand weapon",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Wizard",
+          "name_cn": "法师",
+          "name_de": "Wizard",
+          "name_fr": "Sorcier",
+          "name_es": "Hechicero",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Level 1 Wizard",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_es": "Hechicero de Nivel 1",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Level 2 Wizard",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_es": "Hechicero de Nivel 2",
+              "points": 30,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 3 Wizard",
+              "name_cn": "3级法师",
+              "name_de": "Zauberer der Stufe 3",
+              "name_es": "Level 3 Wizard",
+              "name_fr": "Sorcier de Niveau 3",
+              "points": 60,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "mounts": [
+        {
+          "name_de": "Zu Fuß",
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Warhorse {bretonnia}",
+          "name_cn": "战马 {bretonnia}",
+          "name_de": "Schlachtross",
+          "name_fr": "Destrier",
+          "name_es": "Warhorse",
+          "points": 12,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "name_es": "Objetos mágicos",
+          "types": [
+            "weapon",
+            "talisman",
+            "armor-mages",
+            "arcane-item",
+            "enchanted-item"
+          ],
+          "selected": [],
+          "maxPoints": 75
+        }
+      ],
+      "lores": [
+        "battle-magic",
+        "daemonology",
+        "dark-magic",
+        "elementalism",
+        "illusion",
+        "necromancy"
+      ],
+      "specialRules": {
+        "name_en": "Magical Attacks, Magic Resistance (-1), Untutored Arcanist",
+        "name_cn": "魔法攻击, 魔法抗性(-1), 野蛮奥术",
+        "name_de": "Magische Attacken, Magieresistenz (-1), Ungelernter Arkanist",
+        "name_fr": "Attaques Magiques, Résistance à la Magie (-1), Arcaniste Autodidacte"
+      },
+      "armyComposition": {
+        "bretonnian-exiles": { "category": "characters" },
+        "questing-host": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Outcast Wizard",
+            "name_cn": "0-1 Outcast Wizard",
+            "name_de": "0-1 Outcast Wizard",
+            "name_es": "0-1 Outcast Wizard",
+            "name_fr": "0-1 Outcast Wizard"
+          }
+        }
+      }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Questing Knights",
+      "name_cn": "探索骑士",
+      "name_de": "Questritter",
+      "name_fr": "Chevaliers de la Quête",
+      "id": "questing-knights-core.wubpapvcrm",
+      "points": 26,
+      "minimum": 3,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Paragon (champion)",
+          "name_cn": "典范(冠军)",
+          "name_de": "Eremit",
+          "name_fr": "Champion de la Quête (champion)",
+          "points": 7,
+          "magic": {
+            "maxPoints": 25,
+            "types": ["weapon", "armor", "talisman", "enchanted-item"]
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_fr": "Porte-étendard",
+          "name_de": "Standartenträger",
+          "points": 7,
+          "magic": { "maxPoints": 100, "types": ["banner"] },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_fr": "Musicien",
+          "name_de": "Musiker",
+          "points": 7,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Great weapons, Shields",
+          "name_cn": "单手武器, 重型武器, 盾牌",
+          "name_de": "Handwaffen, Zweihandwaffe, Schilde",
+          "name_fr": "Armes de base, Armes lourdes, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Barding",
+          "name_cn": "重甲, 马铠",
+          "name_de": "Schwere Rüstung, Rossharnische",
+          "name_fr": "Armure lourde, Caparaçon",
+          "name_es": "Armadura pesada, Barding",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Paragon's Knightly Virtues",
+          "name_cn": "典范骑士可选择一项骑士美德",
+          "name_de": "Rittergelübde für Eremit",
+          "name_fr": "Vertu Chevaleresque du Champion de la Quête",
+          "types": ["knightly-virtue"],
+          "selected": [
+            {
+              "name_de": "Tugend des ritterlichen Ideals",
+              "name_en": "Virtue of the Ideal",
+              "name_cn": "理想主义的美德",
+              "name_fr": "Vertu de l’Idéal",
+              "name_it": "Virtue of the Ideal",
+              "points": 45,
+              "type": "knightly-virtue",
+              "onePerArmy": true,
+              "name": "virtue of the ideal",
+              "id": 4
+            }
+          ],
+          "maxPoints": 0
+        },
+        {
+          "name_en": "Knightly Pledges of Honour",
+          "name_cn": "Knightly Pledges of Honour",
+          "name_de": "Knightly Pledges of Honour",
+          "name_fr": "Knightly Pledges of Honour",
+          "types": ["knightly-pledge-of-honour"],
+          "selected": [],
+          "maxPoints": 0,
+          "armyComposition": [
+            "kingdom-of-bretonnia",
+            "errantry-crusades",
+            "bretonnian-exiles"
+          ]
+        },
+        {
+          "name_en": "Knightly Pledges of Honour",
+          "name_cn": "Knightly Pledges of Honour",
+          "name_de": "Knightly Pledges of Honour",
+          "name_fr": "Knightly Pledges of Honour",
+          "types": ["knightly-pledge-of-honour"],
+          "selected": [
+            {
+              "name_de": "Pledge of Honourable Warfare",
+              "name_en": "Pledge of Honourable Warfare",
+              "name_cn": "Pledge of Honourable Warfare",
+              "name_fr": "Pledge of Honourable Warfare",
+              "name_it": "Pledge of Honourable Warfare",
+              "name": "pledge of honourable warfare",
+              "points": 0,
+              "type": "knightly-pledge-of-honour",
+              "onePerArmy": true,
+              "id": 2
+            }
+          ],
+          "maxPoints": 0,
+          "armyComposition": "questing-host"
+        }
+      ],
+      "specialRules": {
+        "name_en": "Blessings of the Lady, Close Order, Finest Warhorses, First Charge, Lance Formation, Swiftstride, the Questing Vow",
+        "name_cn": "女神祝福, 紧密阵型, 良种战马, 先行冲锋, 枪骑阵型, 快速行进, 探索誓言",
+        "name_de": "Blessings of the Lady, Close Order, Finest Warhorses, First Charge, Lance Formation, Swiftstride, the Questing Vow",
+        "name_fr": "Bénédiction de la Dame, Ordre Serré, Destriers Supérieurs, Première Charge, Formation en Fer de Lance, Rapide, le Vœu de la Quête"
+      },
+      "armyComposition": {
+        "questing-host": {
+          "category": "core",
+          "notes": { "name_en": "1 unit of Questing Knights per 1,000 points" }
+        }
+      },
+      "strength": 7,
+      "generatedSpells": null,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Questing Knights",
+      "name_cn": "探索骑士",
+      "name_de": "Questritter",
+      "name_fr": "Chevaliers de la Quête",
+      "id": "questing-knights-core.xpfvcnon",
+      "points": 26,
+      "minimum": 3,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Paragon (champion)",
+          "name_cn": "典范(冠军)",
+          "name_de": "Eremit",
+          "name_fr": "Champion de la Quête (champion)",
+          "points": 7,
+          "magic": {
+            "maxPoints": 25,
+            "types": ["weapon", "armor", "talisman", "enchanted-item"]
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_fr": "Porte-étendard",
+          "name_de": "Standartenträger",
+          "points": 7,
+          "magic": { "maxPoints": 100, "types": ["banner"] },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_fr": "Musicien",
+          "name_de": "Musiker",
+          "points": 7,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Great weapons, Shields",
+          "name_cn": "单手武器, 重型武器, 盾牌",
+          "name_de": "Handwaffen, Zweihandwaffe, Schilde",
+          "name_fr": "Armes de base, Armes lourdes, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Barding",
+          "name_cn": "重甲, 马铠",
+          "name_de": "Schwere Rüstung, Rossharnische",
+          "name_fr": "Armure lourde, Caparaçon",
+          "name_es": "Armadura pesada, Barding",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Paragon's Knightly Virtues",
+          "name_cn": "典范骑士可选择一项骑士美德",
+          "name_de": "Rittergelübde für Eremit",
+          "name_fr": "Vertu Chevaleresque du Champion de la Quête",
+          "types": ["knightly-virtue"],
+          "selected": [
+            {
+              "name_de": "Tugend der Barmherzigkeit",
+              "name_en": "Virtue of Empathy",
+              "name_cn": "体恤黎民的美德",
+              "name_fr": "Vertu de Sollicitude",
+              "name_it": "Virtue of Empathy",
+              "points": 5,
+              "type": "knightly-virtue",
+              "onePerArmy": true,
+              "name": "virtue of empathy",
+              "id": 12
+            }
+          ],
+          "maxPoints": 0
+        },
+        {
+          "name_en": "Knightly Pledges of Honour",
+          "name_cn": "Knightly Pledges of Honour",
+          "name_de": "Knightly Pledges of Honour",
+          "name_fr": "Knightly Pledges of Honour",
+          "types": ["knightly-pledge-of-honour"],
+          "selected": [],
+          "maxPoints": 0,
+          "armyComposition": [
+            "kingdom-of-bretonnia",
+            "errantry-crusades",
+            "bretonnian-exiles"
+          ]
+        },
+        {
+          "name_en": "Knightly Pledges of Honour",
+          "name_cn": "Knightly Pledges of Honour",
+          "name_de": "Knightly Pledges of Honour",
+          "name_fr": "Knightly Pledges of Honour",
+          "types": ["knightly-pledge-of-honour"],
+          "selected": [
+            {
+              "name_de": "Pledge of Liberation",
+              "name_en": "Pledge of Liberation",
+              "name_cn": "Pledge of Liberation",
+              "name_fr": "Pledge of Liberation",
+              "name_it": "Pledge of Liberation",
+              "name": "pledge of liberation",
+              "points": 0,
+              "type": "knightly-pledge-of-honour",
+              "id": 1
+            }
+          ],
+          "maxPoints": 0,
+          "armyComposition": "questing-host"
+        }
+      ],
+      "specialRules": {
+        "name_en": "Blessings of the Lady, Close Order, Finest Warhorses, First Charge, Lance Formation, Swiftstride, the Questing Vow",
+        "name_cn": "女神祝福, 紧密阵型, 良种战马, 先行冲锋, 枪骑阵型, 快速行进, 探索誓言",
+        "name_de": "Blessings of the Lady, Close Order, Finest Warhorses, First Charge, Lance Formation, Swiftstride, the Questing Vow",
+        "name_fr": "Bénédiction de la Dame, Ordre Serré, Destriers Supérieurs, Première Charge, Formation en Fer de Lance, Rapide, le Vœu de la Quête"
+      },
+      "armyComposition": {
+        "questing-host": {
+          "category": "core",
+          "notes": { "name_en": "1 unit of Questing Knights per 1,000 points" }
+        }
+      },
+      "strength": 6,
+      "magic": { "items": [] },
+      "generatedSpells": null
+    },
+    {
+      "name_en": "Mounted Knights of the Realm",
+      "name_cn": "骑马王国骑士",
+      "name_de": "Berittene Ritter des Königs",
+      "name_fr": "Chevaliers du Royaume Montés",
+      "id": "mounted-knights-of-the-realm.nlkowqm",
+      "points": 24,
+      "minimum": 3,
+      "maximum": 0,
+      "armyComposition": {
+        "kingdom-of-bretonnia": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ unit of Knights of the Realm on Foot and/or Mounted Knights of the Realm",
+            "name_cn": "1个单位以上的步战王国骑士和/或骑马王国骑士",
+            "name_de": "1+ Einheiten Ritter des Königs zu Fuß und/oder Berittene Ritter des Königs",
+            "name_es": "",
+            "name_fr": "1+ unité de Chevaliers du Royaume à Pied et/ou de Chevaliers du Royaume Montés"
+          }
+        },
+        "bretonnian-exiles": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ unit of Knights of the Realm on Foot and/or Mounted Knights of the Realm",
+            "name_cn": "1个单位以上的步战王国骑士和/或骑马王国骑士",
+            "name_de": "1+ Einheiten Ritter des Königs zu Fuß und/oder Berittene Ritter des Königs ",
+            "name_es": "",
+            "name_fr": "1+ unité de Chevaliers du Royaume à Pied et/ou de Chevaliers du Royaume Montés"
+          }
+        },
+        "errantry-crusades": { "category": "core" },
+        "questing-host": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ unit of Knights of the Realm on Foot and/or Mounted Knights of the Realm",
+            "name_cn": "1个单位以上的步战王国骑士和/或骑马王国骑士",
+            "name_de": "1+ Einheiten Ritter des Königs zu Fuß und/oder Berittene Ritter des Königs",
+            "name_es": "",
+            "name_fr": "1+ unité de Chevaliers du Royaume à Pied et/ou de Chevaliers du Royaume Montés"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "First Knight (champion)",
+          "name_cn": "首席骑士(冠军)",
+          "name_de": "Erster Ritter",
+          "name_fr": "Champion du Royaume (champion)",
+          "points": 7,
+          "magic": {
+            "maxPoints": 25,
+            "types": ["weapon", "armor", "talisman", "enchanted-item"]
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_fr": "Porte-étendard",
+          "name_de": "Standartenträger",
+          "points": 7,
+          "magic": { "maxPoints": 25, "types": ["banner"] },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_fr": "Musicien",
+          "name_de": "Musiker",
+          "points": 7,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Lances, Shields",
+          "name_cn": "单手武器, 长枪, 盾牌",
+          "name_de": "Handwaffe, Lanzen, Schild",
+          "name_fr": "Armes de base, Lances de joute, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Barding",
+          "name_cn": "重甲, 马铠",
+          "name_de": "Schwere Rüstung, Rossharnische",
+          "name_fr": "Armure lourde, Caparaçon",
+          "name_es": "Armadura pesada, Barding",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "The Exile's Vow (replaces the Knight's Vow)",
+          "name_cn": "放逐誓言(替代骑士誓言)",
+          "name_de": "Das Exilantengelübde",
+          "name_fr": "Le Vœu de l’Exilé (remplace le Vœu du Chevalier)",
+          "points": 0,
+          "armyComposition": ["bretonnian-exiles"],
+          "id": 0
+        },
+        {
+          "name_en": "The Crusader's Vow (replaces the Knight's Vow)",
+          "name_cn": "远征誓言(替代骑士誓言)",
+          "name_de": "The Crusader's Vow (replaces the Knight's Vow)",
+          "name_fr": "Le Vœu du Croisé (remplace le Vœu du Chevalier)",
+          "points": 0,
+          "armyComposition": ["errantry-crusades"],
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Knightly Pledges of Honour",
+          "name_cn": "Knightly Pledges of Honour",
+          "name_de": "Knightly Pledges of Honour",
+          "name_fr": "Knightly Pledges of Honour",
+          "types": ["knightly-pledge-of-honour"],
+          "selected": [
+            {
+              "name_de": "Pledge of Liberation",
+              "name_en": "Pledge of Liberation",
+              "name_cn": "Pledge of Liberation",
+              "name_fr": "Pledge of Liberation",
+              "name_it": "Pledge of Liberation",
+              "name": "pledge of liberation",
+              "points": 0,
+              "type": "knightly-pledge-of-honour",
+              "id": 1
+            }
+          ],
+          "maxPoints": 0,
+          "armyComposition": "questing-host"
+        }
+      ],
+      "specialRules": {
+        "name_en": "Blessings of the Lady, Close Order, Counter Charge, Finest Warhorses, First Charge, Lance Formation, Swiftstride, The Knight's Vow",
+        "name_cn": "女神祝福, 紧密阵型, 反制冲锋, 良种战马, 先行冲锋, 枪骑阵型, 快速行进, 骑士誓言",
+        "name_de": "Blessings of the Lady, Close Order, Counter Charge, Finest Warhorses, First Charge, Lance Formation, Swiftstride, The Knight's Vow",
+        "name_fr": "Bénédiction de la Dame, Ordre Serré, Contre-charge, Destriers Supérieurs, Première Charge, Formation en Fer de Lance, Rapide, Le Vœu du Chevalier"
+      },
+      "strength": 3,
+      "magic": { "items": [] },
+      "generatedSpells": null
+    },
+    {
+      "name_en": "Squires",
+      "name_cn": "乡绅",
+      "name_de": "Knappen",
+      "name_fr": "Écuyers",
+      "id": "squires.ibgscxk",
+      "points": 7,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Esquire (champion)",
+          "name_cn": "士绅(冠军)",
+          "name_de": "Junker",
+          "name_fr": "Escuyer (champion)",
+          "points": 7,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_fr": "Porte-étendard",
+          "name_de": "Standartenträger",
+          "points": 5,
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_fr": "Musicien",
+          "name_de": "Musiker",
+          "points": 5,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Longbows",
+          "name_cn": "单手武器, 长弓",
+          "name_de": "Handwaffen, Langbogen",
+          "name_fr": "Armes de base, Arcs longs",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Fire & Flee",
+          "name_cn": "游击",
+          "name_de": "Schießen und Verschwinden",
+          "name_fr": "Tir & Fuite",
+          "points": 1,
+          "perModel": true,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Scouts",
+          "name_cn": "侦察",
+          "name_de": "Kundschafter",
+          "name_fr": "Éclaireurs",
+          "points": 1,
+          "perModel": true,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Move Through Cover, Open Order, Peasantry, Skirmishers, Vanguard",
+        "name_cn": "穿行掩体, 开放阵型, 农民, 散兵, 先锋",
+        "name_de": "Move Through Cover, Open Order, Peasantry, Skirmishers, Vanguard",
+        "name_fr": "Mouvement à Couvert, Ordre Dispersé, Paysannerie, Tirailleurs, Avant-garde"
+      },
+      "armyComposition": {
+        "kingdom-of-bretonnia": { "category": "special" },
+        "errantry-crusades": { "category": "core" },
+        "bretonnian-exiles": { "category": "special" },
+        "questing-host": { "category": "core" }
+      },
+      "strength": 20,
+      "magic": { "items": [] }
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Mounted Yeomen",
+      "name_cn": "骑马侍从",
+      "name_de": "Berittene Freisassen",
+      "name_fr": "Sergents montés",
+      "id": "mounted-yeomen.xglrkplki",
+      "points": 13,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Warden (champion)",
+          "name_cn": "监军(冠军)",
+          "name_de": "Voigt",
+          "name_fr": "Prévôt (champion)",
+          "points": 5,
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_fr": "Porte-étendard",
+          "name_de": "Standartenträger",
+          "points": 5,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_fr": "Musicien",
+          "name_de": "Musiker",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Cavalry spears, Shortbows",
+          "name_cn": "单手武器, 骑兵长矛, 短弓",
+          "name_de": "Handwaffen, Kavalleriespeere, Kurzbogen",
+          "name_fr": "Armes de base, Lances de cavalerie, Arcs courts",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "No armour",
+          "name_cn": "无甲",
+          "name_de": "Keine Rüstung",
+          "name_fr": "Pas d’armure",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "points": 2,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_de": "Schild",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Feigned Flight",
+          "name_cn": "诱敌诈退",
+          "name_de": "Vorgetäuschte Flucht",
+          "name_fr": "Fuite Feinte",
+          "points": 2,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Fast Cavalry, Fire & Flee, Levies, Open Order, Peasantry, Reserve Move, Skirmishers, Swiftstride",
+        "name_cn": "快速骑兵, 游击, 炮灰, 开放阵型, 农民, 预备移动, 散兵, 快速行进",
+        "name_de": "Fast Cavalry, Fire & Flee, Levies, Open Order, Peasantry, Reserve Move, Skirmishers, Swiftstride",
+        "name_fr": "Cavalerie Rapide, Tir & Fuite, Conscrits, Ordre Dispersé, Paysannerie, Mouvement de Réserve, Tirailleurs, Rapide"
+      },
+      "armyComposition": {
+        "kingdom-of-bretonnia": { "category": "special" },
+        "bretonnian-exiles": { "category": "core" },
+        "errantry-crusades": { "category": "rare" },
+        "questing-host": { "category": "special" }
+      },
+      "strength": 5
+    },
+    {
+      "name_en": "Pegasus Knights",
+      "name_cn": "飞马骑士",
+      "name_de": "Pegasusritter",
+      "name_fr": "Chevaliers Pégases",
+      "id": "pegasus-knights.godhlzge",
+      "points": 59,
+      "minimum": 3,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "First Knight (champion)",
+          "name_cn": "首席骑士(冠军)",
+          "name_de": "Erster Ritter",
+          "name_fr": "Champion Pégase (champion)",
+          "points": 7,
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_fr": "Porte-étendard",
+          "name_de": "Standartenträger",
+          "points": 7,
+          "magic": { "maxPoints": 50, "types": ["banner"] },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_fr": "Musicien",
+          "name_de": "Musiker",
+          "points": 7,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon, Lances, Shields",
+          "name_cn": "单手武器, 长枪, 盾牌",
+          "name_de": "Handwaffen, Lanzen, Schilde",
+          "name_fr": "Arme de base, Lances de joute, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Barding",
+          "name_cn": "重甲, 马铠",
+          "name_de": "Schwere Rüstung, Rossharnische",
+          "name_fr": "Armure lourde, Caparaçon",
+          "name_es": "Armadura pesada, Barding",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "The Exile's Vow (replaces the Knight's Vow)",
+          "name_cn": "放逐誓言(替代骑士誓言)",
+          "name_de": "Das Exilantengelübde",
+          "name_fr": "Le Vœu de l’Exilé (remplace le Vœu du Chevalier)",
+          "points": 0,
+          "armyComposition": ["bretonnian-exiles"],
+          "id": 0
+        },
+        {
+          "name_en": "The Crusader's Vow (replaces the Knight's Vow)",
+          "name_cn": "远征誓言(替代骑士誓言)",
+          "name_de": "The Crusader's Vow (replaces the Knight's Vow)",
+          "name_fr": "Le Vœu du Croisé (remplace le Vœu du Chevalier)",
+          "points": 0,
+          "armyComposition": ["errantry-crusades"],
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Knightly Pledges of Honour",
+          "name_cn": "Knightly Pledges of Honour",
+          "name_de": "Knightly Pledges of Honour",
+          "name_fr": "Knightly Pledges of Honour",
+          "types": ["knightly-pledge-of-honour"],
+          "selected": [],
+          "maxPoints": 0,
+          "armyComposition": "questing-host"
+        }
+      ],
+      "armyComposition": {
+        "kingdom-of-bretonnia": { "category": "special" },
+        "bretonnian-exiles": { "category": "special" },
+        "errantry-crusades": { "category": "special" },
+        "questing-host": {
+          "category": "special",
+          "notes": { "name_en": "0-1 unit of Pegasus Knights" }
+        }
+      },
+      "specialRules": {
+        "name_en": "Blessings of the Lady, Counter Charge, Dispersed Formation, First Charge, Fly (10), Furious Charge (Pegasus Knights & First Knight only), Skirmishers, Swiftstride, The Knight's Vow",
+        "name_cn": "女神祝福, 反制冲锋, 分散阵型, 先行冲锋, 飞行(10), 狂怒冲锋(仅限飞马骑士&首席骑士), 散兵, 快速行进, 骑士誓言",
+        "name_de": "Blessings of the Lady, Counter Charge, Dispersed Formation, First Charge, Fly (10), Furious Charge (Pegasus Knights & First Knight only), Skirmishers, Swiftstride, The Knight's Vow",
+        "name_fr": "Bénédiction de la Dame, Contre-charge, Formation Éparse, Première Charge, Vol (10), Charge Dévastatrice (Chevaliers Pégases & Champion Pégase uniquement), Tirailleurs, Rapide, Le Vœu du Chevalier"
+      },
+      "strength": 3
+    }
+  ],
+  "rare": [
+    {
+      "name_en": "Border Princes Brigands",
+      "name_cn": "边境亲王领盗贼",
+      "name_de": "Briganten der Grenzgrafschaften",
+      "name_es": "Border Princes Brigands",
+      "name_fr": "Brigands des Principautés Frontalières",
+      "id": "border-princes-brigands.lbxrvu",
+      "points": 4,
+      "minimum": 10,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Desperado (champion)",
+          "name_cn": "匪首(冠军)",
+          "name_de": "Rädelsführer",
+          "name_es": "Desperado (champion)",
+          "name_fr": "Desperado (champion)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 50
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_fr": "Porte-étendard",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "points": 5,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_fr": "Musicien",
+          "name_de": "Musiker",
+          "name_es": "Musician",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "name_es": "Light armour",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "zusätzliche Handwaffe",
+          "name_fr": "Arme de base additionnelle",
+          "name_es": "Additional hand weapon",
+          "points": 2,
+          "stackable": true,
+          "id": 0
+        },
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_de": "Schild",
+          "name_fr": "Boucliers",
+          "name_es": "Shields",
+          "points": 1,
+          "stackable": true,
+          "id": 1
+        },
+        {
+          "name_en": "Pistols",
+          "name_cn": "手枪",
+          "name_de": "Pistole",
+          "name_es": "Pistols",
+          "name_fr": "Pistolets",
+          "points": 2,
+          "stackable": true,
+          "id": 2
+        },
+        {
+          "name_en": "Blunderbusses",
+          "name_cn": "喇叭枪",
+          "name_de": "Donnerbüchse",
+          "name_es": "Blunderbusses",
+          "name_fr": "Tromblons",
+          "points": 4,
+          "stackable": true,
+          "id": 3
+        },
+        {
+          "name_en": "Crossbows",
+          "name_cn": "十字弩",
+          "name_de": "Armbrust",
+          "name_es": "Crossbows",
+          "name_fr": "Arbalètes",
+          "points": 3,
+          "stackable": true,
+          "id": 4
+        },
+        {
+          "name_en": "Formation",
+          "name_cn": "Formation",
+          "name_de": "Formation",
+          "name_fr": "Formation",
+          "name_es": "Formation",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "notes": {
+            "name_en": "0-1 Close Order and 0-1 Skirmishers per 1000 points",
+            "name_fr": "0-1 Ordre Serré et 0-1 Tirailleurs par tranche de 1000 points"
+          },
+          "options": [
+            {
+              "name_en": "Open Order",
+              "name_cn": "开放阵型",
+              "name_it": "Formazione Aperta",
+              "name_de": "Offene Ränge",
+              "name_fr": "Ordre Dispersé",
+              "points": 0,
+              "active": true,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Close Order",
+              "name_cn": "Close Order",
+              "name_it": "Close Order",
+              "name_de": "Close Order",
+              "name_fr": "Ordre Serré",
+              "points": 0,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Skirmishers",
+              "name_cn": "散兵",
+              "name_de": "Plänkler",
+              "name_fr": "Tirailleurs",
+              "points": 0,
+              "perModel": true,
+              "exclusive": true
+            }
+          ],
+          "id": 5
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_es": "Ambushers",
+          "name_fr": "Embusqueurs",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "If Skirmishers",
+            "name_cn": "如果散兵",
+            "name_de": "Wenn Plänkler",
+            "name_fr": "Si Tirailleurs",
+            "name_es": "If Skirmishers"
+          },
+          "id": 6
+        },
+        {
+          "name_en": "Scouts",
+          "name_cn": "侦察",
+          "name_de": "Kundschafter",
+          "name_es": "Scouts",
+          "name_fr": "Éclaireurs",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "If Skirmishers",
+            "name_cn": "如果散兵",
+            "name_de": "Wenn Plänkler",
+            "name_fr": "Si Tirailleurs",
+            "name_es": "If Skirmishers"
+          },
+          "id": 7
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Horde, Impetuous, Levies, Motley Crew, Open Order, Warband",
+        "name_cn": "部群, 鲁莽, 炮灰, 散兵游勇, 开放阵型, 战帮",
+        "name_de": "Horde, Impetuous, Levies, Motley Crew, Open Order, Warband",
+        "name_es": "Horde, Impetuous, Levies, Motley Crew, Open Order, Warband",
+        "name_fr": "Horde, Impétueux, Conscrits, Bande Hétéroclite, Ordre Dispersé, Bande de Guerre"
+      },
+      "armyComposition": {
+        "bretonnian-exiles": { "category": "rare" },
+        "questing-host": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 unit of Border Princes Brigands per 1,000 points"
+          }
+        }
+      },
+      "strength": 10
+    },
+    {
+      "name_en": "Grail Knights",
+      "name_cn": "圣杯骑士",
+      "name_de": "Gralsritter",
+      "name_fr": "Chevaliers du Graal",
+      "id": "grail-knights.mqzp",
+      "points": 38,
+      "minimum": 3,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Grail Guardian (champion)",
+          "name_cn": "圣杯守卫(冠军)",
+          "name_de": "Gralshüter",
+          "name_fr": "Gardien du Graal (champion)",
+          "points": 7,
+          "magic": {
+            "maxPoints": 50,
+            "types": ["weapon", "armor", "talisman", "enchanted-item"]
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_fr": "Porte-étendard",
+          "name_de": "Standartenträger",
+          "points": 7,
+          "magic": { "maxPoints": 100, "types": ["banner"] },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_fr": "Musicien",
+          "name_de": "Musiker",
+          "points": 7,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Lances, Shields",
+          "name_cn": "单手武器, 长枪, 盾牌",
+          "name_de": "Handwaffen, Lanzen, Schilde",
+          "name_fr": "Armes de base, Lances de joute, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Barding",
+          "name_cn": "重甲, 马铠",
+          "name_de": "Schwere Rüstung, Rossharnische",
+          "name_fr": "Armure lourde, Caparaçon",
+          "name_es": "Armadura pesada, Barding",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Grail Guardian's Knightly Virtues",
+          "name_cn": "圣杯守卫可选择一项骑士美德",
+          "name_de": "Rittertugend für Gralshüter",
+          "name_fr": "Vertu Chevaleresque du Gardien du Graal",
+          "types": ["knightly-virtue"],
+          "selected": [],
+          "maxPoints": 0
+        },
+        {
+          "name_en": "Knightly Pledges of Honour",
+          "name_cn": "Knightly Pledges of Honour",
+          "name_de": "Knightly Pledges of Honour",
+          "name_fr": "Knightly Pledges of Honour",
+          "types": ["knightly-pledge-of-honour"],
+          "selected": [
+            {
+              "name_de": "Pledge of Annihilation",
+              "name_en": "Pledge of Annihilation",
+              "name_cn": "Pledge of Annihilation",
+              "name_fr": "Pledge of Annihilation",
+              "name_it": "Pledge of Annihilation",
+              "name": "pledge of annihilation",
+              "points": 0,
+              "type": "knightly-pledge-of-honour",
+              "onePerArmy": true,
+              "id": 5
+            }
+          ],
+          "maxPoints": 0,
+          "armyComposition": "questing-host"
+        }
+      ],
+      "specialRules": {
+        "name_en": "Blessings of the Lady, Close Order, Counter Charge, Finest Warhorses, First Charge, Lance Formation, Living Saints, Swiftstride, The Grail Vow",
+        "name_cn": "女神祝福, 紧密阵型, 反制冲锋, 良种战马, 先行冲锋, 枪骑阵型, 活圣人, 快速行进, 圣杯誓言",
+        "name_de": "Blessings of the Lady, Close Order, Counter Charge, Finest Warhorses, First Charge, Lance Formation, Living Saints, Swiftstride, The Grail Vow",
+        "name_fr": "Bénédiction de la Dame, Ordre Serré, Contre-charge, Destriers Supérieurs, Première Charge, Formation en Fer de Lance, Saints Vivants, Rapide, Le Vœu du Graal"
+      },
+      "armyComposition": {
+        "kingdom-of-bretonnia": { "category": "rare" },
+        "errantry-crusades": { "category": "rare" },
+        "questing-host": { "category": "rare" }
+      },
+      "strength": 14,
+      "magic": { "items": [] },
+      "generatedSpells": null
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "ahoyrct",
+  "armyComposition": "questing-host",
+  "compositionRule": "open-war"
+}

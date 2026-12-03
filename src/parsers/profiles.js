@@ -202,8 +202,11 @@ function findChampions(unit) {
 
 /** @param {import("../types").Unit} unit */
 function getChampionWeapons(unit) {
+  // runes inscribed on the champion's weapon (parsers/runes.js)
+  if (unit.championRunes?.weapons)
+    return unit.championRunes.weapons.map(withRuleFlags);
   const item = (unit.magicItems || []).find(
-    (i) => i.championOnly && i.type === "weapon",
+    (i) => i.championOnly && i.type === "weapon" && !i.rune,
   );
   if (!item) return null;
   return [
@@ -397,12 +400,22 @@ function championProfiles(unit, champions, rankAndFile) {
     tags = ownWeapons.some(isWeaponMagical)
       ? MAGIC_TAGS
       : { inline: "", rules: [] };
+  // its runes' changes (a Veteran's Rune of Speed: +1 I), to a maximum of 10
+  const mods = unit.championRunes?.statMods ?? [];
+  /** @param {string} stat @param {any} value */
+  const plus = (stat, value) => {
+    const by = mods
+      .filter(([s]) => s === stat)
+      .reduce((sum, [, n]) => sum + n, 0);
+    const n = parseInt(value, 10);
+    return by && !Number.isNaN(n) ? `${Math.min(10, n + by)}` : value;
+  };
   return champions.map((champion) => ({
     name: champion.Name,
-    i: champion.I || rankAndFile.i,
-    ws: champion.WS || rankAndFile.ws,
-    s: champion.S || rankAndFile.s,
-    a: champion.A || "?",
+    i: plus("I", champion.I || rankAndFile.i),
+    ws: plus("WS", champion.WS || rankAndFile.ws),
+    s: plus("S", champion.S || rankAndFile.s),
+    a: plus("A", champion.A || "?"),
     weapons: ownWeapons || rankAndFile.weapons,
     tags,
   }));

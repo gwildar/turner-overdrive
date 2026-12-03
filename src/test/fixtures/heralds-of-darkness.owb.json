@@ -1,0 +1,2023 @@
+{
+  "name": "Heralds of Darkness",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "warriors-of-chaos",
+  "characters": [
+    {
+      "name_en": "Daemon Prince {warriors of chaos}",
+      "name_cn": "恶魔亲王 {warriors of chaos}",
+      "name_de": "Dämonenprinz",
+      "name_es": "Daemon Prince",
+      "name_fr": "Prince Démon",
+      "id": "daemon-prince.qwngpa",
+      "points": 215,
+      "armyComposition": {
+        "warriors-of-chaos": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Chaos Lord or Daemon Prince",
+            "name_cn": "0-1 混沌领主或恶魔亲王",
+            "name_de": "0-1 Kriegsherr des Chaos oder Dämonenprinz",
+            "name_es": "0-1 Chaos Lord or Daemon Prince",
+            "name_fr": "0-1 Seigneur du Chaos ou Prince Démon"
+          }
+        },
+        "wolves-of-the-sea": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Chaos Lord, Daemon Prince or Sorcerer Lord",
+            "name_cn": "0-1 混沌领主, 恶魔亲王或术士领主",
+            "name_de": "0-1 Kriegsherr des Chaos, Dämonenprinz oder Meisterhexer",
+            "name_es": "0-1 Chaos Lord, Daemon Prince or Sorcerer Lord",
+            "name_fr": "0-1 Seigneur du Chaos, Prince Démon ou Seigneur Sorcier"
+          }
+        },
+        "heralds-of-darkness": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Chaos Lord or Daemon Prince",
+            "name_cn": "0-1 混沌领主或恶魔亲王",
+            "name_de": "0-1 Kriegsherr des Chaos oder Dämonenprinz",
+            "name_es": "0-1 Chaos Lord or Daemon Prince",
+            "name_fr": "0-1 Seigneur du Chaos ou Prince Démon"
+          }
+        },
+        "hordes-of-chaos": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Chaos Lord, Daemon Prince or Beastlord",
+            "name_cn": "0-1 混沌领主, 恶魔亲王或兽王",
+            "name_de": "0-1 Kriegsherr des Chaos, Dämonenprinz oder Großhäuptling",
+            "name_es": "0-1 Chaos Lord, Daemon Prince or Beastlord",
+            "name_fr": "0-1 Seigneur du Chaos, Prince Démon ou Seigneur des Bêtes"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_es": "General",
+          "name_fr": "Général",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Light armour",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "active": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "points": 6,
+          "id": 1
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Fly (9)",
+          "name_cn": "飞行(9)",
+          "name_de": "Fliegen (9)",
+          "name_es": "Fly (9)",
+          "name_fr": "Vol (9)",
+          "points": 30,
+          "id": "fly",
+          "active": true
+        },
+        {
+          "name_en": "Mark of Chaos Undivided",
+          "name_cn": "混沌无分之印",
+          "name_de": "Mal des Ungeteilten Chaos",
+          "name_es": "Mark of Chaos Undivided",
+          "name_fr": "Marque du Chaos Universel",
+          "name_it": "Mark of Chaos Undivided",
+          "name_pl": "Mark of Chaos Undivided",
+          "id": "no-daemonic-alignment",
+          "points": 0,
+          "exclusive": true,
+          "active": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Zauberer der Stufe 1",
+              "name_es": "Level 1 Wizard",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_it": "Level 1 Wizard",
+              "name_pl": "Level 1 Wizard",
+              "points": 25,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Zauberer der Stufe 2",
+              "name_es": "Level 2 Wizard",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_it": "Level 2 Wizard",
+              "name_pl": "Level 2 Wizard",
+              "points": 50,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 3 Wizard",
+              "name_cn": "3级法师",
+              "name_de": "Zauberer der Stufe 3",
+              "name_es": "Level 3 Wizard",
+              "name_fr": "Sorcier de Niveau 3",
+              "name_it": "Level 3 Wizard",
+              "name_pl": "Level 3 Wizard",
+              "points": 75,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 4 Wizard",
+              "name_cn": "4级法师",
+              "name_de": "Zauberer der Stufe 4",
+              "name_es": "Level 4 Wizard",
+              "name_fr": "Sorcier de Niveau 4",
+              "name_it": "Level 4 Wizard",
+              "name_pl": "Level 4 Wizard",
+              "points": 100,
+              "exclusive": true
+            }
+          ]
+        },
+        {
+          "name_en": "Mark of Khorne",
+          "name_cn": "恐虐之印",
+          "name_de": "Mal des Khorne",
+          "name_es": "Mark of Khorne",
+          "name_fr": "Marque de Khorne",
+          "name_it": "Mark of Khorne",
+          "name_pl": "Mark of Khorne",
+          "id": "daemon-of-khorne",
+          "points": 10,
+          "exclusive": true
+        },
+        {
+          "name_en": "Mark of Nurgle",
+          "name_cn": "纳垢之印",
+          "name_de": "Mal des Nurgle",
+          "name_es": "Mark of Nurgle",
+          "name_fr": "Marque de Nurgle",
+          "name_it": "Mark of Nurgle",
+          "name_pl": "Mark of Nurgle",
+          "id": "daemon-of-nurgle",
+          "points": 10,
+          "exclusive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Zauberer der Stufe 1",
+              "name_es": "Level 1 Wizard",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_it": "Level 1 Wizard",
+              "name_pl": "Level 1 Wizard",
+              "points": 25,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Zauberer der Stufe 2",
+              "name_es": "Level 2 Wizard",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_it": "Level 2 Wizard",
+              "name_pl": "Level 2 Wizard",
+              "points": 50,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 3 Wizard",
+              "name_cn": "3级法师",
+              "name_de": "Zauberer der Stufe 3",
+              "name_es": "Level 3 Wizard",
+              "name_fr": "Sorcier de Niveau 3",
+              "name_it": "Level 3 Wizard",
+              "name_pl": "Level 3 Wizard",
+              "points": 75,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 4 Wizard",
+              "name_cn": "4级法师",
+              "name_de": "Zauberer der Stufe 4",
+              "name_es": "Level 4 Wizard",
+              "name_fr": "Sorcier de Niveau 4",
+              "name_it": "Level 4 Wizard",
+              "name_pl": "Level 4 Wizard",
+              "points": 100,
+              "exclusive": true
+            }
+          ]
+        },
+        {
+          "name_en": "Mark of Slaanesh",
+          "name_cn": "色孽之印",
+          "name_de": "Mal des Slaanesh",
+          "name_es": "Mark of Slaanesh",
+          "name_fr": "Marque de Slaanesh",
+          "name_it": "Mark of Slaanesh",
+          "name_pl": "Mark of Slaanesh",
+          "points": 10,
+          "id": "daemon-of-slaanesh",
+          "exclusive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Zauberer der Stufe 1",
+              "name_es": "Level 1 Wizard",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_it": "Level 1 Wizard",
+              "name_pl": "Level 1 Wizard",
+              "points": 25,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Zauberer der Stufe 2",
+              "name_es": "Level 2 Wizard",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_it": "Level 2 Wizard",
+              "name_pl": "Level 2 Wizard",
+              "points": 50,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 3 Wizard",
+              "name_cn": "3级法师",
+              "name_de": "Zauberer der Stufe 3",
+              "name_es": "Level 3 Wizard",
+              "name_fr": "Sorcier de Niveau 3",
+              "name_it": "Level 3 Wizard",
+              "name_pl": "Level 3 Wizard",
+              "points": 75,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 4 Wizard",
+              "name_cn": "4级法师",
+              "name_de": "Zauberer der Stufe 4",
+              "name_es": "Level 4 Wizard",
+              "name_fr": "Sorcier de Niveau 4",
+              "name_it": "Level 4 Wizard",
+              "name_pl": "Level 4 Wizard",
+              "points": 100,
+              "exclusive": true
+            }
+          ]
+        },
+        {
+          "name_en": "Mark of Tzeentch",
+          "name_cn": "奸奇之印",
+          "name_de": "Mal des Tzeentch",
+          "name_es": "Mark of Tzeentch",
+          "name_fr": "Marque de Tzeentch",
+          "name_it": "Mark of Tzeentch",
+          "name_pl": "Mark of Tzeentch",
+          "points": 10,
+          "id": "daemon-of-tzeentch",
+          "exclusive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Zauberer der Stufe 1",
+              "name_es": "Level 1 Wizard",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_it": "Level 1 Wizard",
+              "name_pl": "Level 1 Wizard",
+              "points": 25,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Zauberer der Stufe 2",
+              "name_es": "Level 2 Wizard",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_it": "Level 2 Wizard",
+              "name_pl": "Level 2 Wizard",
+              "points": 50,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 3 Wizard",
+              "name_cn": "3级法师",
+              "name_de": "Zauberer der Stufe 3",
+              "name_es": "Level 3 Wizard",
+              "name_fr": "Sorcier de Niveau 3",
+              "name_it": "Level 3 Wizard",
+              "name_pl": "Level 3 Wizard",
+              "points": 75,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 4 Wizard",
+              "name_cn": "4级法师",
+              "name_de": "Zauberer der Stufe 4",
+              "name_es": "Level 4 Wizard",
+              "name_fr": "Sorcier de Niveau 4",
+              "name_it": "Level 4 Wizard",
+              "name_pl": "Level 4 Wizard",
+              "points": 100,
+              "exclusive": true
+            }
+          ]
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Magic Items",
+          "name_fr": "Objets Magiques",
+          "types": [
+            "weapon",
+            "armor",
+            "talisman",
+            "arcane-item",
+            "enchanted-item"
+          ],
+          "selected": [],
+          "maxPoints": 100
+        },
+        {
+          "name_en": "Gifts of Chaos",
+          "name_cn": "混沌赠礼",
+          "name_de": "Gaben des Chaos",
+          "name_es": "Gifts of Chaos",
+          "name_fr": "Dons du Chaos",
+          "types": ["gift-of-chaos"],
+          "selected": [],
+          "maxPoints": 50
+        }
+      ],
+      "lores": ["battle-magic", "daemonology", "dark-magic"],
+      "specialRules": {
+        "name_en": "Chaos Armour {warriors of chaos} (4+), Ensorcelled Weapons, Fear, Gaze of the Gods, Immune to Psychology, Lore of Chaos, Regeneration (5+), Unbreakable, Unstable, Warp-spawned, Stomp Attacks (D3+1)",
+        "name_cn": "混沌甲 {warriors of chaos}(4+), 附魔武器, 恐惧, 诸神凝视, 心理免疫, 混沌法系, 重生(5+), 永不战败, 不稳定, 次元产物, Stomp Attacks (D3+1)",
+        "name_de": "Chaosrüstung (4+), Verzauberte Waffen, Angst, Blick der Götter, Immun gegen Psychologie, Lehre des Chaos, Regeneration (5+), Unerschütterlich, Instabil, Warpgezücht, Stomp Attacks (D3+1)",
+        "name_es": "Chaos Armour (4+), Ensorcelled Weapons, Fear, Gaze of the Gods, Immune to Psychology, Lore of Chaos, Regeneration (5+), Unbreakable, Unstable, Warp-spawned, Stomp Attacks (D3+1)",
+        "name_fr": "Armure du Chaos (4+), Armes Ensorcelées, Peur, Regard des Dieux, Immunisé à la Psychologie, Domaine du Chaos, Régénération (5+), Indémoralisable, Instable, Engeance du Warp, Attaques de Piétinement (D3+1)"
+      },
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Champion of Ruin",
+      "name_cn": "Champion of Ruin",
+      "name_de": "Champion of Ruin",
+      "name_es": "Champion of Ruin",
+      "name_fr": "Champion de la Ruine",
+      "id": "champion-of-ruin.pshafbph",
+      "points": 90,
+      "armyComposition": {
+        "warriors-of-chaos": { "category": "characters" },
+        "wolves-of-the-sea": { "category": "characters" },
+        "heralds-of-darkness": { "category": "characters" },
+        "hordes-of-chaos": { "category": "characters" }
+      },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_es": "General",
+          "name_fr": "Général",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_es": "Additional hand weapon",
+          "name_fr": "Arme de base additionnelle",
+          "points": 6,
+          "id": 1
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_de": "Zweihandwaffe",
+          "name_es": "Great weapon",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "id": 2
+        },
+        {
+          "name_en": "Lance",
+          "name_cn": "长枪",
+          "name_de": "Lanze",
+          "name_es": "Lance",
+          "name_fr": "Lance de joute",
+          "points": 4,
+          "id": 3
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "active": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_de": "Plattenrüstung",
+          "name_es": "Full plate armour",
+          "name_fr": "Armure de plate complète",
+          "points": 6,
+          "id": 1
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_de": "Schild",
+          "name_es": "Shield",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Mark of Chaos",
+          "name_cn": "混沌之印",
+          "name_de": "Mal des Chaos",
+          "name_es": "Mark of Chaos",
+          "name_fr": "Marque du Chaos",
+          "name_it": "Mark of Chaos",
+          "name_pl": "Mark of Chaos",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Mark of Chaos Undivided",
+              "name_cn": "混沌无分之印",
+              "name_de": "Mal des Ungeteilten Chaos",
+              "name_es": "Mark of Chaos Undivided",
+              "name_fr": "Marque du Chaos Universel",
+              "points": 0,
+              "active": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Khorne",
+              "name_cn": "恐虐之印",
+              "name_de": "Mal des Khorne",
+              "name_es": "Mark of Khorne",
+              "name_fr": "Marque de Khorne",
+              "points": 10,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Nurgle",
+              "name_cn": "纳垢之印",
+              "name_de": "Mal des Nurgle",
+              "name_es": "Mark of Nurgle",
+              "name_fr": "Marque de Nurgle",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Slaanesh",
+              "name_cn": "色孽之印",
+              "name_de": "Mal des Slaanesh",
+              "name_es": "Mark of Slaanesh",
+              "name_fr": "Marque de Slaanesh",
+              "points": 10,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Tzeentch",
+              "name_cn": "奸奇之印",
+              "name_de": "Mal des Tzeentch",
+              "name_es": "Mark of Tzeentch",
+              "name_fr": "Marque de Tzeentch",
+              "points": 10,
+              "exclusive": true
+            }
+          ],
+          "id": 1
+        },
+        {
+          "name_en": "Chaos Rewards",
+          "name_cn": "Chaos Rewards",
+          "name_de": "Chaos Rewards",
+          "name_es": "Chaos Rewards",
+          "name_fr": "Récompenses du Chaos",
+          "points": 25,
+          "perModel": true,
+          "stackable": true,
+          "minimum": 0,
+          "maximum": 3,
+          "id": 2
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Magic Items",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 100
+        },
+        {
+          "name_en": "Gifts of Chaos, Chaos Mutations",
+          "name_cn": "混沌赠礼, 混沌变异",
+          "name_de": "Gaben des Chaosm, Chaosmutationen",
+          "name_es": "Gifts of Chaos, Chaos Mutations",
+          "name_fr": "Dons du Chaos, Mutations du Chaos",
+          "types": ["gift-of-chaos", "chaos-mutation"],
+          "selected": [],
+          "maxPoints": 50
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "Zu Fuß",
+          "name_es": "On foot",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Chaos Steed",
+          "name_cn": "混沌战马",
+          "name_de": "Chaosross",
+          "name_es": "Chaos Steed",
+          "name_fr": "Destrier du Chaos",
+          "points": 16,
+          "id": 1
+        },
+        {
+          "name_en": "Daemonic Mount",
+          "name_cn": "恶魔坐骑",
+          "name_de": "Dämonisches Reittier",
+          "name_es": "Daemonic Mount",
+          "name_fr": "Monture Démoniaque",
+          "points": 35,
+          "id": 2
+        },
+        {
+          "name_en": "Chaos Chariot",
+          "name_cn": "混沌战车",
+          "name_de": "Chaos-Streitwagen",
+          "name_es": "Chaos Chariot",
+          "name_fr": "Char du Chaos",
+          "points": 110,
+          "options": [
+            {
+              "name_en": "Mark of Chaos Undivided",
+              "name_cn": "混沌无分之印",
+              "name_de": "Mal des Ungeteilten Chaos",
+              "name_es": "Mark of Chaos Undivided",
+              "name_fr": "Marque du Chaos Universel",
+              "points": 0,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Khorne",
+              "name_cn": "恐虐之印",
+              "name_de": "Mal des Khorne",
+              "name_es": "Mark of Khorne",
+              "name_fr": "Marque de Khorne",
+              "points": 10,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Nurgle",
+              "name_cn": "纳垢之印",
+              "name_de": "Mal des Nurgle",
+              "name_es": "Mark of Nurgle",
+              "name_fr": "Marque de Nurgle",
+              "points": 10,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Slaanesh",
+              "name_cn": "色孽之印",
+              "name_de": "Mal des Slaanesh",
+              "name_es": "Mark of Slaanesh",
+              "name_fr": "Marque de Slaanesh",
+              "points": 10,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Tzeentch",
+              "name_cn": "奸奇之印",
+              "name_de": "Mal des Tzeentch",
+              "name_es": "Mark of Tzeentch",
+              "name_fr": "Marque de Tzeentch",
+              "points": 10,
+              "exclusive": true
+            }
+          ],
+          "id": 3
+        },
+        {
+          "name_en": "Chaos Dragon",
+          "name_cn": "混沌龙",
+          "name_de": "Chaosdrache",
+          "name_es": "Chaos Dragon",
+          "name_fr": "Dragon du Chaos",
+          "points": 285,
+          "id": 4
+        }
+      ],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Chaos Armour {warriors of chaos} (5+), Ensorcelled Weapons, Gaze of the Gods, Rallying Cry",
+        "name_cn": "混沌甲 {warriors of chaos}(5+), 附魔武器, 诸神凝视, 集结战吼",
+        "name_de": "Chaosrüstung (5+), Verzauberte Waffen, Blick der Götter, Sammelruf",
+        "name_es": "Chaos Armour (5+), Ensorcelled Weapons, Gaze of the Gods, Rallying Cry",
+        "name_fr": "Armure du Chaos (5+), Armes Ensorcelées, Regard des Dieux, Cri de Ralliement"
+      }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Chaos Chariot",
+      "name_cn": "混沌战车",
+      "name_de": "Chaos-Streitwagen",
+      "name_es": "Chaos Chariot",
+      "name_fr": "Char du Chaos",
+      "id": "chaos-chariot.pfxlqrmsb",
+      "points": 110,
+      "command": [],
+      "armyComposition": {
+        "heralds-of-darkness": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 Chaos Chariot may be taken as a Core choice",
+            "name_cn": "0-1 混沌战车可作为核心选择",
+            "name_de": "0-1 Chaos-Streitwagen kann als Kernauswahl gewählt werden",
+            "name_es": "0-1 Chaos Chariot may be taken as a Core choice",
+            "name_fr": "0-1 Char du Chaos peut être pris en tant que choix d’unité de Base"
+          }
+        }
+      },
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Halberds",
+          "name_cn": "单手武器, 长戟",
+          "name_de": "Handwaffen, Hellebarden",
+          "name_es": "Hand weapons, Halberds",
+          "name_fr": "Armes de base, Hallebardes",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "3+",
+          "name_cn": "3+",
+          "name_de": "3+",
+          "name_fr": "3+",
+          "name_es": "3+",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Mark of Chaos Undivided",
+          "name_cn": "混沌无分之印",
+          "name_de": "Mal des Ungeteilten Chaos",
+          "name_es": "Mark of Chaos Undivided",
+          "name_fr": "Marque du Chaos Universel",
+          "points": 0,
+          "active": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Mark of Khorne",
+          "name_cn": "恐虐之印",
+          "name_de": "Mal des Khorne",
+          "name_es": "Mark of Khorne",
+          "name_fr": "Marque de Khorne",
+          "points": 10,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 1
+        },
+        {
+          "name_en": "Mark of Nurgle",
+          "name_cn": "纳垢之印",
+          "name_de": "Mal des Nurgle",
+          "name_es": "Mark of Nurgle",
+          "name_fr": "Marque de Nurgle",
+          "points": 10,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 2
+        },
+        {
+          "name_en": "Mark of Slaanesh",
+          "name_cn": "色孽之印",
+          "name_de": "Mal des Slaanesh",
+          "name_es": "Mark of Slaanesh",
+          "name_fr": "Marque de Slaanesh",
+          "points": 10,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 3
+        },
+        {
+          "name_en": "Mark of Tzeentch",
+          "name_cn": "奸奇之印",
+          "name_de": "Mal des Tzeentch",
+          "name_es": "Mark of Tzeentch",
+          "name_fr": "Marque de Tzeentch",
+          "points": 10,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 4
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Ensorcelled Weapons, First Charge, Impact Hits (D6+1)",
+        "name_cn": "紧密阵型, 附魔武器, 先行冲锋, 撞击(D6+1)",
+        "name_de": "Geschlossene Ränge, Verzauberte Waffen, Erster Angriff, Aufpralltreffer (W6+1)",
+        "name_es": "Close Order, Ensorcelled Weapons, First Charge, Impact Hits (D6+1)",
+        "name_fr": "Ordre Serré, Armes Ensorcelées, Première Charge, Touches d’Impact (D6+1)"
+      }
+    },
+    {
+      "name_en": "Chaos Knights",
+      "name_cn": "混沌骑士",
+      "name_de": "Chaosritter",
+      "name_es": "Chaos Knights",
+      "name_fr": "Chevaliers du Chaos",
+      "id": "chaos-knights.manjypdp",
+      "points": 27,
+      "minimum": 4,
+      "maximum": 0,
+      "armyComposition": {
+        "warriors-of-chaos": { "category": "core" },
+        "heralds-of-darkness": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ unit of Chaos Knights",
+            "name_cn": "1+ 混沌骑士单位",
+            "name_de": "1+ Einheit Chaosritter",
+            "name_es": "1+ unit of Chaos Knights",
+            "name_fr": "1+ unité de Chevaliers du Chaos"
+          }
+        },
+        "hordes-of-chaos": { "category": "special" }
+      },
+      "command": [
+        {
+          "name_en": "Champion",
+          "name_cn": "冠军",
+          "name_de": "Champion",
+          "name_es": "Champion",
+          "name_fr": "Champion",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Shields",
+          "name_cn": "单手武器, 盾牌",
+          "name_de": "Handwaffen, Schilde",
+          "name_es": "Hand weapons, Shields",
+          "name_fr": "Armes de base, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Lances, Shields",
+          "name_cn": "长枪, 盾牌",
+          "name_de": "Lanzen, Schilde",
+          "name_es": "Lances, Shields",
+          "name_fr": "Lances de joute, Boucliers",
+          "points": 2,
+          "perModel": true,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Barding",
+          "name_cn": "重甲, 马铠",
+          "name_de": "Schwere Rüstung, Rossharnische",
+          "name_fr": "Armure lourde, Caparaçon",
+          "name_es": "Armadura pesada, Barding",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Mark of Chaos",
+          "name_cn": "混沌之印",
+          "name_de": "Mal des Chaos",
+          "name_es": "Mark of Chaos",
+          "name_fr": "Marque du Chaos",
+          "name_it": "Mark of Chaos",
+          "name_pl": "Mark of Chaos",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Mark of Chaos Undivided",
+              "name_cn": "混沌无分之印",
+              "name_de": "Mal des Ungeteilten Chaos",
+              "name_es": "Mark of Chaos Undivided",
+              "name_fr": "Marque du Chaos Universel",
+              "points": 0,
+              "active": false,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Khorne",
+              "name_cn": "恐虐之印",
+              "name_de": "Mal des Khorne",
+              "name_es": "Mark of Khorne",
+              "name_fr": "Marque de Khorne",
+              "points": 2,
+              "perModel": true,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Mark of Nurgle",
+              "name_cn": "纳垢之印",
+              "name_de": "Mal des Nurgle",
+              "name_es": "Mark of Nurgle",
+              "name_fr": "Marque de Nurgle",
+              "points": 2,
+              "perModel": true,
+              "exclusive": true,
+              "active": false
+            },
+            {
+              "name_en": "Mark of Slaanesh",
+              "name_cn": "色孽之印",
+              "name_de": "Mal des Slaanesh",
+              "name_es": "Mark of Slaanesh",
+              "name_fr": "Marque de Slaanesh",
+              "points": 2,
+              "perModel": true,
+              "exclusive": true,
+              "active": false
+            },
+            {
+              "name_en": "Mark of Tzeentch",
+              "name_cn": "奸奇之印",
+              "name_de": "Mal des Tzeentch",
+              "name_es": "Mark of Tzeentch",
+              "name_fr": "Marque de Tzeentch",
+              "points": 2,
+              "perModel": true,
+              "exclusive": true,
+              "active": false
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Chaotic Traits",
+          "name_cn": "混沌特质",
+          "name_it": "Chaotic Traits",
+          "name_de": "Chaotic Traits",
+          "name_fr": "Traits Chaotiques",
+          "types": ["chaotic-trait"],
+          "selected": [
+            {
+              "name_de": "Sturmläufer",
+              "name_en": "Longstriders",
+              "name_cn": "阔步奔行",
+              "name_es": "Longstriders",
+              "name_fr": "Grands-pas",
+              "name_it": "Longstriders",
+              "points": 15,
+              "perModel": true,
+              "perModelPoints": 1,
+              "type": "chaotic-trait",
+              "onePerArmy": false,
+              "nonExclusive": true,
+              "notes": {
+                "name_en": "0-1 per 1000 points",
+                "name_cn": "每1000分0-1",
+                "name_de": "0-1 per 1000 points",
+                "name_fr": "0-1 par tranche de 1000 points",
+                "name_it": "0-1 per 1000 points"
+              },
+              "name": "longstriders",
+              "id": 2
+            }
+          ],
+          "maxPoints": 0,
+          "maxItemsPerCategory": 1
+        }
+      ],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Ensorcelled Weapons, First Charge, Swiftstride, Counter Charge, Chaos Armour (6+)",
+        "name_cn": "紧密阵型, 附魔武器, 先行冲锋, 快速行进, 反制冲锋, Chaos Armour (6+)",
+        "name_de": "Geschlossene Ränge, Verzauberte Waffen, Erster Angriff, Schnelle Bewegung, Gegenangriff, Chaos Armour (6+)",
+        "name_es": "Close Order, Ensorcelled Weapons, First Charge, Swiftstride, Counter Charge, Chaos Armour (6+)",
+        "name_fr": "Ordre Serré, Armes Ensorcelées, Première Charge, Rapide, Contre-charge, Armure du Chaos (6+)"
+      },
+      "strength": 24,
+      "magic": { "items": [] },
+      "generatedSpells": null
+    },
+    {
+      "name_en": "Marauder Horsemen",
+      "name_cn": "掠夺者骑兵",
+      "name_de": "Chaosbarbarenreiter",
+      "name_es": "Marauder Horsemen",
+      "name_fr": "Cavaliers Maraudeurs",
+      "id": "marauder-horsemen.zizsnngt",
+      "points": 12,
+      "minimum": 5,
+      "maximum": 0,
+      "armyComposition": {
+        "warriors-of-chaos": { "category": "core" },
+        "wolves-of-the-sea": { "category": "core" },
+        "heralds-of-darkness": { "category": "core" },
+        "hordes-of-chaos": { "category": "special" }
+      },
+      "command": [
+        {
+          "name_en": "Marauder Horsemaster (champion)",
+          "name_cn": "掠夺者大师（冠军）",
+          "name_de": "Barbaren-Pferdeherr (champion)",
+          "name_es": "Marauder Horsemaster (champion)",
+          "name_fr": "Chef Cavalier Maraudeur (champion)",
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "points": 7,
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "points": 5,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Cavalry spears",
+          "name_cn": "骑兵长矛",
+          "name_de": "Kavalleriespeere",
+          "name_es": "Cavalry spears",
+          "name_fr": "Lances de cavalerie",
+          "points": 0,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Throwing spears",
+          "name_cn": "投矛",
+          "name_de": "Wurfspeere",
+          "name_es": "Throwing spears",
+          "name_fr": "Javelots",
+          "points": 0,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Flails",
+          "name_cn": "连枷",
+          "name_de": "Flegel",
+          "name_es": "Flails",
+          "name_fr": "Fléaux",
+          "points": 1,
+          "perModel": true,
+          "id": 3
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour, Shields",
+          "name_cn": "轻甲, 盾牌",
+          "name_de": "Leichte Rüstung, Schilde",
+          "name_es": "Light armour, Shields",
+          "name_fr": "Armure légère, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Throwing axes",
+          "name_cn": "飞斧",
+          "name_de": "Wurfäxte",
+          "name_es": "Throwing axes",
+          "name_fr": "Haches de lancer",
+          "points": 1,
+          "perModel": true,
+          "exclusive": true,
+          "id": 0
+        },
+        {
+          "name_en": "Chaotic Cult",
+          "name_cn": "混沌教派",
+          "name_de": "Chaotic Cult",
+          "name_es": "Chaotic Cult",
+          "name_fr": "Culte Chaotique",
+          "name_it": "Chaotic Cult",
+          "name_pl": "Chaotic Cult",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "None",
+              "name_cn": "无",
+              "name_de": "None",
+              "name_es": "None",
+              "name_fr": "Aucun",
+              "points": 0,
+              "perModel": true,
+              "active": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Bloodied Hound",
+              "name_cn": "血犬教派",
+              "name_de": "Cult of the Bloodied Hound",
+              "name_es": "Cult of the Bloodied Hound",
+              "name_fr": "Le Culte du Chien Sanguinaire",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Carrion Crow",
+              "name_cn": "腐鸦教派",
+              "name_de": "Cult of the Carrion Crow",
+              "name_es": "Cult of the Carrion Crow",
+              "name_fr": "Le Culte de la Corneille Noire",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Slithering Serpent",
+              "name_cn": "游蛇教派",
+              "name_de": "Cult of the Slithering Serpent",
+              "name_es": "Cult of the Slithering Serpent",
+              "name_fr": "Le Culte du Serpent Sinueux",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Cult of the Fell Raptor",
+              "name_cn": "邪鹰教派",
+              "name_de": "Cult of the Fell Raptor",
+              "name_es": "Cult of the Fell Raptor",
+              "name_fr": "Le Culte du Rapace Néfaste",
+              "points": 1,
+              "perModel": true,
+              "exclusive": true
+            }
+          ],
+          "id": 1
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_es": "Ambushers",
+          "name_fr": "Embusqueurs",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": ["heralds-of-darkness", "warriors-of-chaos"],
+          "notes": {
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "每1000分0-1单位",
+            "name_de": "0-1 Einheit pro 1000 Punkte",
+            "name_fr": "0-1 unité par tranche de 1000 points",
+            "name_it": "0-1 unità ogni 1000p.ti"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_es": "Ambushers",
+          "name_fr": "Embusqueurs",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": "wolves-of-the-sea",
+          "id": 3
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_es": "Ambushers",
+          "name_fr": "Embusqueurs",
+          "points": 0,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 if Frydaal is in the army",
+            "name_fr": "0-1 si Frydaal est incluse dans l’armée",
+            "name_de": "0-1 wenn Frydaal Teil der Armee ist"
+          },
+          "id": 4
+        },
+        {
+          "name_en": "Formation",
+          "name_cn": "阵型",
+          "name_de": "Formation",
+          "name_es": "Formation",
+          "name_fr": "Formation",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Open Order",
+              "name_cn": "开放阵型",
+              "name_de": "Offene Ränge",
+              "name_es": "Open Order",
+              "name_fr": "Ordre Dispersé",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Skirmishers",
+              "name_cn": "散兵",
+              "name_de": "Plänkler",
+              "name_es": "Skirmishers",
+              "name_fr": "Tirailleurs",
+              "points": 0,
+              "exclusive": true,
+              "notes": {
+                "name_en": "0-1 unit per 1000 points",
+                "name_cn": "每1000分0-1单位",
+                "name_de": "0-1 Einheit pro 1000 Punkte",
+                "name_fr": "0-1 unité par tranche de 1000 points",
+                "name_it": "0-1 unità ogni 1000p.ti"
+              }
+            }
+          ],
+          "id": 5
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Chaotic Traits",
+          "name_cn": "混沌特质",
+          "name_it": "Chaotic Traits",
+          "name_de": "Chaotic Traits",
+          "name_fr": "Traits Chaotiques",
+          "types": ["chaotic-trait"],
+          "selected": [],
+          "maxPoints": 0,
+          "maxItemsPerCategory": 1
+        }
+      ],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Fast Cavalry, Fire & Flee, Mark of Chaos Undivided, Swiftstride, Warband",
+        "name_cn": "快速骑兵, 游击, 混沌无分之印, 快速行进, 战帮",
+        "name_de": "Fast Cavalry, Fire & Flee, Mark of Chaos Undivided, Swiftstride, Warband",
+        "name_es": "Fast Cavalry, Fire & Flee, Mark of Chaos Undivided, Swiftstride, Warband",
+        "name_fr": "Cavalerie Rapide, Tir & Fuite, Marque du Chaos Universel, Rapide, Bande de Guerre"
+      },
+      "strength": 5
+    },
+    {
+      "name_en": "Chaos Warhounds {warriors of chaos}",
+      "name_cn": "混沌猎犬 {warriors of chaos}",
+      "name_de": "Chaoshunde",
+      "name_es": "Chaos Warhounds",
+      "name_fr": "Chiens du Chaos",
+      "id": "chaos-warhounds.iafjha",
+      "points": 6,
+      "minimum": 5,
+      "maximum": 0,
+      "armyComposition": {
+        "warriors-of-chaos": { "category": "core" },
+        "wolves-of-the-sea": { "category": "core" },
+        "heralds-of-darkness": { "category": "core" },
+        "hordes-of-chaos": { "category": "core" }
+      },
+      "command": [
+        {
+          "name_en": "Handler",
+          "name_cn": "训犬师",
+          "name_de": "Chaoshundtreiber",
+          "name_es": "Handler",
+          "name_fr": "Dresseur",
+          "points": 15,
+          "options": [
+            {
+              "name_en": "Hand weapon",
+              "name_cn": "单手武器",
+              "name_de": "Handwaffe",
+              "points": 0,
+              "active": true,
+              "name_fr": "Arme de base"
+            },
+            {
+              "name_en": "Additional hand weapon",
+              "name_cn": "额外单手武器",
+              "name_de": "Zusätzliche Handwaffe",
+              "points": 0,
+              "exclusive": true,
+              "name_fr": "Arme de base additionnelle"
+            },
+            {
+              "name_en": "Whip",
+              "name_cn": "长鞭",
+              "name_de": "Peitsche",
+              "points": 0,
+              "exclusive": true,
+              "name_fr": "Fouet"
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Claws and fangs (Hand weapons)",
+          "name_cn": "尖牙利爪(单手武器)",
+          "name_de": "Klauen und Zähne (Handwaffen)",
+          "name_es": "Claws and fangs (Hand weapons)",
+          "name_fr": "Griffes et crocs (Armes de base)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Armoured Hide (1)",
+          "name_cn": "坚硬皮肤(1)",
+          "name_de": "Zähe Haut (1)",
+          "name_es": "Armoured Hide (1)",
+          "name_fr": "Peau Blindée (1)",
+          "points": 1,
+          "minimum": 0,
+          "maximum": 0,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Poisoned Attacks",
+          "name_cn": "淬毒攻击",
+          "name_de": "Giftattacken",
+          "name_es": "Poisoned Attacks",
+          "name_fr": "Attaques Empoisonnées",
+          "points": 1,
+          "minimum": 0,
+          "maximum": 0,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Vanguard",
+          "name_cn": "先锋",
+          "name_de": "Vorhut",
+          "name_es": "Vanguard",
+          "name_fr": "Avant-garde",
+          "points": 5,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 2
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Loner, Move Through Cover, Open Order, Swiftstride",
+        "name_cn": "独行, 穿行掩体, 开放阵型, 快速行进",
+        "name_de": "Einzelgänger, Durch Deckung bewegen, Offene Ränge, Schnelle Bewegung",
+        "name_es": "Loner, Move Through Cover, Open Order, Swiftstride",
+        "name_fr": "Solitaire, Mouvement à Couvert, Ordre Dispersé, Rapide"
+      },
+      "strength": 5
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Chosen Chaos Chariot",
+      "name_cn": "混沌神选者战车",
+      "name_de": "Auserkorener Chaos-Streitwagen",
+      "name_es": "Chosen Chaos Chariot",
+      "name_fr": "Char du Chaos Élu",
+      "name_it": "Chosen Chaos Chariot",
+      "name_pl": "Chosen Chaos Chariot",
+      "id": "chosen-chaos-chariot.jflrml",
+      "points": 140,
+      "armyComposition": { "heralds-of-darkness": { "category": "special" } },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Halberds",
+          "name_cn": "单手武器, 长戟",
+          "name_de": "Handwaffen, Hellebarden",
+          "name_es": "Hand weapons, Halberds",
+          "name_fr": "Armes de base, Hallebardes",
+          "name_it": "Hand weapons, Halberds",
+          "name_pl": "Hand weapons, Halberds",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "3+",
+          "name_cn": "3+",
+          "points": 0,
+          "active": true,
+          "name_fr": "3+",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Mark of Chaos",
+          "name_cn": "混沌之印",
+          "name_de": "Mal des Chaos",
+          "name_es": "Mark of Chaos",
+          "name_fr": "Marque du Chaos",
+          "name_it": "Mark of Chaos",
+          "name_pl": "Mark of Chaos",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Mark of Chaos Undivided",
+              "name_cn": "混沌无分之印",
+              "name_de": "Mal des Ungeteilten Chaos",
+              "name_es": "Mark of Chaos Undivided",
+              "name_fr": "Marque du Chaos Universel",
+              "points": 0,
+              "active": true,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Khorne",
+              "name_cn": "恐虐之印",
+              "name_de": "Mal des Khorne",
+              "name_es": "Mark of Khorne",
+              "name_fr": "Marque de Khorne",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Nurgle",
+              "name_cn": "纳垢之印",
+              "name_de": "Mal des Nurgle",
+              "name_es": "Mark of Nurgle",
+              "name_fr": "Marque de Nurgle",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Slaanesh",
+              "name_cn": "色孽之印",
+              "name_de": "Mal des Slaanesh",
+              "name_es": "Mark of Slaanesh",
+              "name_fr": "Marque de Slaanesh",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Tzeentch",
+              "name_cn": "奸奇之印",
+              "name_de": "Mal des Tzeentch",
+              "name_es": "Mark of Tzeentch",
+              "name_fr": "Marque de Tzeentch",
+              "points": 10,
+              "perModel": true,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Counter Charge, Ensorcelled Weapons, First Charge, Impact Hits (D6+1 - Chariot only), Mark of Chaos Undivided",
+        "name_cn": "紧密阵型, 反制冲锋, 附魔武器, 先行冲锋, 撞击(D6+1 - Chariot only), 混沌无分之印",
+        "name_de": "Geschlossene Ränge, Gegenangriff, Verzauberte Waffen, Erster Angriff, Aufpralltreffer (W6+1 - Chariot only), Mal des Ungeteilten Chaos",
+        "name_es": "Close Order, Counter Charge, Ensorcelled Weapons, First Charge, Impact Hits (D6+1 - Chariot only), Mark of Chaos Undivided",
+        "name_fr": "Ordre Serré, Contre-charge, Armes Ensorcelées, Première Charge, Touches d’Impact (D6+1 - Char uniquement), Marque du Chaos Universel",
+        "name_it": "Close Order, Counter Charge, Ensorcelled Weapons, First Charge, Impact Hits (D6+1 - Chariot only), Mark of Chaos Undivided",
+        "name_pl": "Close Order, Counter Charge, Ensorcelled Weapons, First Charge, Impact Hits (D6+1 - Chariot only), Mark of Chaos Undivided"
+      },
+      "notes": {
+        "name_en": "0-1 Chosen Chaos Chariot per 1000 points",
+        "name_cn": "每1000分0-1 Chosen Chaos Chariot",
+        "name_de": "0-1 Auserwählte Chaos-Streitwagen pro 1.000 Punkte",
+        "name_es": "0-1 Chosen Chaos Chariot per 1000 points",
+        "name_fr": "0-1 Char du Chaos Élu par tranche de 1000 points",
+        "name_it": "0-1 Chosen Chaos Chariot per 1000 points",
+        "name_pl": "0-1 Chosen Chaos Chariot per 1000 points"
+      }
+    },
+    {
+      "name_en": "Chosen Chaos Knights",
+      "name_cn": "混沌神选者骑士",
+      "name_de": "Auserwählte Chaosritter",
+      "name_es": "Chosen Chaos Knights",
+      "name_fr": "Chevaliers du Chaos Élus",
+      "id": "chosen-chaos-knights.qahndnzod",
+      "points": 36,
+      "minimum": 3,
+      "maximum": 0,
+      "armyComposition": {
+        "warriors-of-chaos": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-1 unit of Chosen Chaos Knights",
+            "name_cn": "0-1个单位的混沌神选者骑士",
+            "name_de": "0-1 Einheit Auserwählte Chaosritter",
+            "name_es": "0-1 unit of Chosen Chaos Knights",
+            "name_fr": "0-1 unité de Chevaliers du Chaos Élus"
+          }
+        },
+        "heralds-of-darkness": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-1 unit of Chosen Chaos Knights",
+            "name_cn": "0-1个单位的混沌神选者骑士",
+            "name_de": "0-1 Einheit Auserwählte Chaosritter",
+            "name_es": "0-1 unit of Chosen Chaos Knights",
+            "name_fr": "0-1 unité de Chevaliers du Chaos Élus"
+          }
+        },
+        "hordes-of-chaos": {
+          "category": "special",
+          "notes": {
+            "name_en": "If your General is a Chaos Lord, Exalted Champion or Daemon Prince, 0-1 unit of Chosen Chaos Knights may be taken as a Special choice",
+            "name_cn": "If your General is a Chaos Lord, Exalted Champion or Daemon Prince, 0-1 unit of Chosen Chaos Knights may be taken as a Special choice",
+            "name_de": "0-1 Einheit Auserwählte Chaosritter",
+            "name_es": "0-1 unit of Chosen Chaos Knights",
+            "name_fr": "Si votre Général est un Seigneur du Chaos, un Champion Exalté ou un Prince Démon, 0-1 unité de Chevaliers du Chaos Élus peut être prise en tant que choix d’unité Spéciale"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Champion",
+          "name_cn": "冠军",
+          "name_de": "Champion",
+          "name_es": "Champion",
+          "name_fr": "Champion",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 7,
+          "magic": { "types": ["banner"], "maxPoints": 100 },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 7,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Shields",
+          "name_cn": "单手武器, 盾牌",
+          "name_de": "Handwaffen, Schilde",
+          "name_es": "Hand weapons, Shields",
+          "name_fr": "Armes de base, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Lances, Shields",
+          "name_cn": "长枪, 盾牌",
+          "name_de": "Lanzen, Schilde",
+          "name_es": "Lances, Shields",
+          "name_fr": "Lances de joute, Boucliers",
+          "points": 2,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Barding",
+          "name_cn": "重甲, 马铠",
+          "name_de": "Schwere Rüstung, Rossharnische",
+          "name_es": "Armadura pesada, Barding",
+          "name_fr": "Armure lourde, Caparaçon",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Full plate armour, Barding",
+          "name_cn": "全身甲, 马铠",
+          "name_de": "Plattenrüstung, Rossharnische",
+          "name_es": "Full plate armour, Barding",
+          "name_fr": "Armure de plate complète, Caparaçon",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Mark of Chaos",
+          "name_cn": "混沌之印",
+          "name_de": "Mal des Chaos",
+          "name_es": "Mark of Chaos",
+          "name_fr": "Marque du Chaos",
+          "name_it": "Mark of Chaos",
+          "name_pl": "Mark of Chaos",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Mark of Chaos Undivided",
+              "name_cn": "混沌无分之印",
+              "name_de": "Mal des Ungeteilten Chaos",
+              "name_es": "Mark of Chaos Undivided",
+              "name_fr": "Marque du Chaos Universel",
+              "points": 0,
+              "active": true,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Khorne",
+              "name_cn": "恐虐之印",
+              "name_de": "Mal des Khorne",
+              "name_es": "Mark of Khorne",
+              "name_fr": "Marque de Khorne",
+              "points": 2,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Nurgle",
+              "name_cn": "纳垢之印",
+              "name_de": "Mal des Nurgle",
+              "name_es": "Mark of Nurgle",
+              "name_fr": "Marque de Nurgle",
+              "points": 2,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Slaanesh",
+              "name_cn": "色孽之印",
+              "name_de": "Mal des Slaanesh",
+              "name_es": "Mark of Slaanesh",
+              "name_fr": "Marque de Slaanesh",
+              "points": 2,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Mark of Tzeentch",
+              "name_cn": "奸奇之印",
+              "name_de": "Mal des Tzeentch",
+              "name_es": "Mark of Tzeentch",
+              "name_fr": "Marque de Tzeentch",
+              "points": 2,
+              "perModel": true,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "Drilled",
+          "name_cn": "受训",
+          "name_de": "Gut Ausgebildet",
+          "name_es": "Drilled",
+          "name_fr": "Bien Entraînés",
+          "points": 2,
+          "minimum": 0,
+          "maximum": 0,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Chaotic Traits",
+          "name_cn": "混沌特质",
+          "name_it": "Chaotic Traits",
+          "name_de": "Chaotic Traits",
+          "name_fr": "Traits Chaotiques",
+          "types": ["chaotic-trait"],
+          "selected": [],
+          "maxPoints": 0,
+          "maxItemsPerCategory": 2
+        }
+      ],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Chaos Armour {warriors of chaos} (6+), Close Order, Counter Charge, Ensorcelled Weapons, First Charge, Stubborn, Swiftstride",
+        "name_cn": "混沌甲 {warriors of chaos}(6+), 紧密阵型, 反制冲锋, 附魔武器, 先行冲锋, 坚毅, 快速行进",
+        "name_de": "Chaosrüstung (6+), Geschlossene Ränge, Gegenangriff, Verzauberte Waffen, Erster Angriff, Unnachgiebig, Schnelle Bewegung",
+        "name_es": "Chaos Armour (6+), Close Order, Counter Charge, Ensorcelled Weapons, First Charge, Stubborn, Swiftstride",
+        "name_fr": "Armure du Chaos (6+), Ordre Serré, Contre-charge, Armes Ensorcelées, Première Charge, Obstiné, Rapide"
+      },
+      "strength": 3
+    },
+    {
+      "name_en": "Chaos Spawn",
+      "name_cn": "混沌卵",
+      "name_de": "Chaosbrut",
+      "name_es": "Chaos Spawn",
+      "name_fr": "Rejetons du Chaos",
+      "id": "chaos-spawn.hrri",
+      "points": 50,
+      "minimum": 1,
+      "maximum": 4,
+      "armyComposition": {
+        "warriors-of-chaos": { "category": "special" },
+        "wolves-of-the-sea": { "category": "special" },
+        "heralds-of-darkness": { "category": "special" },
+        "hordes-of-chaos": { "category": "rare" }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Flailing appendages (Hand weapons)",
+          "name_cn": "鞭状肢体(单手武器)",
+          "name_de": "Peitschende Auswüchse (Handwaffen)",
+          "name_es": "Flailing appendages (Hand weapons)",
+          "name_fr": "Appendices fouettards (Armes de base)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Scaly skin (Heavy armour)",
+          "name_cn": "鳞皮(重甲)",
+          "name_de": "Schuppenhaut (Schwere Rüstung)",
+          "name_es": "Scaly skin (Heavy armour)",
+          "name_fr": "Peau écailleuse (Armure lourde)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Spawn of Khorne",
+          "name_cn": "恐虐混沌卵",
+          "name_de": "Brut des Khorne",
+          "name_es": "Spawn of Khorne",
+          "name_fr": "Rejeton de Khorne",
+          "points": 3,
+          "exclusive": true,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Spawn of Nurgle",
+          "name_cn": "纳垢混沌卵",
+          "name_de": "Brut des Nurgle",
+          "name_es": "Spawn of Nurgle",
+          "name_fr": "Rejeton de Nurgle",
+          "points": 2,
+          "exclusive": true,
+          "perModel": true,
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Spawn of Slaanesh",
+          "name_cn": "色孽混沌卵",
+          "name_de": "Brut des Slaanesh",
+          "name_es": "Spawn of Slaanesh",
+          "name_fr": "Rejeton de Slaanesh",
+          "points": 3,
+          "exclusive": true,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Spawn of Tzeentch",
+          "name_cn": "奸奇混沌卵",
+          "name_de": "Brut des Tzeentch",
+          "name_es": "Spawn of Tzeentch",
+          "name_fr": "Rejeton de Tzeentch",
+          "points": 1,
+          "exclusive": true,
+          "perModel": true,
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Armour Bane (2), Fear, Immune to Psychology, Open Order, Random Attacks, Random Movement, Stomp Attacks (1), Unbreakable",
+        "name_cn": "碎甲攻击(2), 恐惧, 心理免疫, 开放阵型, 随机攻击, 随机移动, 践踏攻击(1), 永不战败",
+        "name_de": "Rüstungsfluch (2), Angst, Immun gegen Psychologie, Offene Ränge, Zufällige Attacken, Zufällige Bewegung, Stampfattacken (1), Unerschütterlich",
+        "name_es": "Armour Bane (2), Fear, Immune to Psychology, Open Order, Random Attacks, Random Movement, Stomp Attacks (1), Unbreakable",
+        "name_fr": "Arme Perforante (2), Peur, Immunisé à la Psychologie, Ordre Dispersé, Attaques Aléatoires, Mouvement Aléatoire, Attaques de Piétinement (1), Indémoralisable"
+      },
+      "strength": 1
+    }
+  ],
+  "rare": [
+    {
+      "name_en": "Warpfire Dragon",
+      "name_cn": "次元火龙",
+      "name_de": "Warpfeuerdrache",
+      "name_es": "Warpfire Dragon",
+      "name_fr": "Dragon de Maleflamme",
+      "name_it": "Warpfire Dragon",
+      "name_pl": "Warpfire Dragon",
+      "id": "warpfire-dragon.hghooc",
+      "points": 375,
+      "minimum": 0,
+      "maximum": 0,
+      "regimentalUnit": false,
+      "detachment": false,
+      "armyComposition": {
+        "warriors-of-chaos": { "category": "rare" },
+        "heralds-of-darkness": { "category": "rare" }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Wicked Claws, Warpfire Blast",
+          "name_cn": "恶毒之爪, 次元爆炎",
+          "name_de": "Scheußliche Krallen, Warpfeuerstrahl",
+          "name_es": "Wicked Claws, Warpfire Blast",
+          "name_fr": "Griffes cruelles, Explosion de Maleflamme",
+          "name_it": "Wicked Claws, Warpfire Blast",
+          "name_pl": "Wicked Claws, Warpfire Blast",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Full plate armour (Draconic scales)",
+          "name_cn": "全身甲(Draconic scales)",
+          "name_de": "Plattenrüstung (Drachenschuppen)",
+          "name_es": "Full plate armour (Draconic scales)",
+          "name_fr": "Armure de plate complète (Écailles de Dragon)",
+          "name_it": "Full plate armour (Draconic scales)",
+          "name_pl": "Full plate armour (Draconic scales)",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Level 1 Wizard",
+          "name_cn": "1级法师",
+          "name_de": "Zauberer der Stufe 1",
+          "name_es": "Level 1 Wizard",
+          "name_fr": "Sorcier de Niveau 1",
+          "name_it": "Level 1 Wizard",
+          "name_pl": "Level 1 Wizard",
+          "points": 30,
+          "exclusive": true,
+          "id": 0
+        },
+        {
+          "name_en": "Level 2 Wizard",
+          "name_cn": "2级法师",
+          "name_de": "Zauberer der Stufe 2",
+          "name_es": "Level 2 Wizard",
+          "name_fr": "Sorcier de Niveau 2",
+          "name_it": "Level 2 Wizard",
+          "name_pl": "Level 2 Wizard",
+          "points": 60,
+          "exclusive": true,
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": ["battle-magic", "daemonology", "dark-magic"],
+      "specialRules": {
+        "name_en": "Explosive Demise, Fire & Chaos, Fly (10), Large Target, Lore of Chaos, Magical Attacks, Magic Resistance (-2), Mark of Chaos Undivided, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Warpfire Aura, Close Order",
+        "name_cn": "爆炸衰亡, 混沌之火, 飞行(10), 大型目标, 混沌法系, 魔法攻击, 魔法抗性(-2), 混沌无分之印, 重生(5+), 践踏攻击(D6), 快速行进, 惊骇, 次元火光环, 紧密阵型",
+        "name_de": "Explosiver Untergang, Feuer und Chaos, Fliegen (10), Großes Ziel, Lehre des Chaos, Magische Attacken, Magieresistenz (-2), Mal des Ungeteilten Chaos, Regeneration (5+), Stampfattacken (W6), Schnelle Bewegung, Entsetzen, Warpfeuerauro, Geschlossene Ränge",
+        "name_es": "Explosive Demise, Fire & Chaos, Fly (10), Large Target, Lore of Chaos, Magical Attacks, Magic Resistance (-2), Mark of Chaos Undivided, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Warpfire Aura, Close Order",
+        "name_fr": "Fin Explosive, Feu & Chaos, Vol (10), Grande Cible, Domaine du Chaos, Attaques Magiques, Résistance à la Magie (-2), Marque du Chaos Universel, Régénération (5+), Attaques de Piétinement (D6), Rapide, Terreur, Aura de Maleflamme, Ordre Serré",
+        "name_it": "Explosive Demise, Fire & Chaos, Fly (10), Large Target, Lore of Chaos, Magical Attacks, Magic Resistance (-2), Mark of Chaos Undivided, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Warpfire Aura, Close Order",
+        "name_pl": "Explosive Demise, Fire & Chaos, Fly (10), Large Target, Lore of Chaos, Magical Attacks, Magic Resistance (-2), Mark of Chaos Undivided, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Warpfire Aura, Close Order"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "",
+        "name_it": "",
+        "name_pl": ""
+      },
+      "strength": 0
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "kvivchdcu",
+  "armyComposition": "heralds-of-darkness",
+  "compositionRule": "open-war"
+}

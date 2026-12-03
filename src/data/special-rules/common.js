@@ -309,6 +309,15 @@ const RULES = [
     phases: ["choose-fight"],
   },
   {
+    id: "first to the fray",
+    displayName: "First to the Fray",
+    chargeMod: { range: 3, tag: "Fray", color: "orange", order: 2 },
+    description:
+      'Maximum possible charge range +3". When it makes a Charge roll, it may add +D3 to the result.',
+    phases: ["declare-charges"],
+    yourTurnOnly: true,
+  },
+  {
     id: "random attacks",
     displayName: "Random Attacks",
     description:

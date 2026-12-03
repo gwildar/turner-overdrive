@@ -77,6 +77,14 @@ export function isNotARule(name) {
     /^(shields?|light armour|heavy armour|full plate armour|barding)$/.test(key)
   )
     return true;
+  // an Old World Builder option group's name, not a rule ("Ranged weapon",
+  // "Chaotic Cult", "Formation", a troop type upgrade)
+  if (
+    /^(ranged weapon|chaotic cult|formation|heavy infantry|regular infantry)$/.test(
+      key,
+    )
+  )
+    return true;
   return Boolean(
     getWeapon(RANGED_WEAPONS, key) || getWeapon(COMBAT_WEAPONS, key),
   );

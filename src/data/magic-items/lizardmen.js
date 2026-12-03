@@ -28,6 +28,7 @@ const ITEMS = [
       'Ranged (12"): S4, AP -3, Magical Attacks, Multiple Shots (3). Combat: S+1, Magical Attacks, Requires Two Hands.',
     phases: ["shooting", "combat"],
     s: "S+1",
+    ranged: { range: '12"', s: "4", ap: "-3" },
   },
   {
     name: "Piranha Blade",

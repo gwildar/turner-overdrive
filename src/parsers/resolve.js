@@ -669,6 +669,9 @@ export function resolveMagicShootingWeapons(
     // listed for the Shooting phase for another reason (the Spelleater
     // Axe's Magic Resistance) but only used in combat
     if (item.subPhases && !item.subPhases.includes("shoot")) continue;
+    // a rune is inscribed on a weapon, not one (parsers/runes.js), unless
+    // it's thrown (the Master Rune of Flight)
+    if (item.rune && !item.ranged) continue;
     const profile =
       ruleset.rangedWeapons[item.name.toLowerCase()] ??
       ruleset.rangedWeapons[normaliseItemName(item.name)];
@@ -683,12 +686,15 @@ export function resolveMagicShootingWeapons(
     weapons.push({
       ...(profile ?? {}),
       name: item.name,
-      range: profile?.range ?? (range ? `${range}"` : "—"),
-      s: profile?.s ?? item.s ?? "S",
-      ap: profile?.ap ?? item.ap ?? "—",
+      // its own ranged profile, if its data has one (a combat weapon's s
+      // and ap are for combat: the Staff of the Lost Sun)
+      range:
+        profile?.range ?? item.ranged?.range ?? (range ? `${range}"` : "—"),
+      s: profile?.s ?? item.ranged?.s ?? item.s ?? "S",
+      ap: profile?.ap ?? item.ranged?.ap ?? item.ap ?? "—",
       rules: profile
         ? [...(profile.rules || []), item.effect].filter(Boolean)
-        : [item.effect],
+        : [...(item.ranged?.rules ?? []), item.effect],
       magical: true,
       attacks: profile?.attacks ?? null,
     });

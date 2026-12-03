@@ -28,6 +28,7 @@ const ITEMS = [
     effect:
       'Range 24", S3, AP -1. Armour Bane (1), Magical Attacks, Multiple Shots (D3+1), Poisoned Attacks.',
     phases: ["shooting"],
+    ranged: { range: '24"', s: "3", ap: "-1" },
   },
   {
     name: "Whip of Agony",

@@ -259,6 +259,16 @@ export interface MagicItem {
   // Weapon stats
   /** A lance: used only on the turn its wielder charged, a hand weapon otherwise */
   chargeOnly?: boolean;
+  /** A Dwarf rune, inscribed on a weapon: a Weapon rune (hand or great weapon) or an Engineers' rune (crossbow or handgun) */
+  rune?: "weapon" | "engineer";
+  /** What a rune does to the weapon it's on, for each one inscribed */
+  runeMod?: { s?: number; ap?: number; rules?: string[] };
+  /** Changes to its wielder's characteristics, for each one (Rune of Fury: +1 A) */
+  statMods?: Partial<
+    Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
+  >;
+  /** Its shooting profile, when it also fights in combat or its text holds it (Lifetaker: 24", S3, AP -1) */
+  ranged?: { range: string; s: string; ap: string; rules?: string[] };
   s?: string;
   ap?: string;
   attacks?: string;
@@ -829,6 +839,8 @@ export interface ListItem {
   type?: string;
   /** The command-group model carrying it ("Champion"), if not the unit */
   holder?: string;
+  /** How many (Old World Builder's amount: two Runes of Fury) */
+  count?: number;
 }
 
 /** A detachment of a unit (the beasts in a Wood Elf Beast Pack) */

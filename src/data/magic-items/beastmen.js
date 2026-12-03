@@ -60,6 +60,7 @@ const ITEMS = [
     effect:
       'Range 24", S6, AP -3. Cumbersome, Magical Attacks, Multiple Wounds (2), Through & Through.',
     phases: ["combat", "shooting"],
+    ranged: { range: '24"', s: "6", ap: "-3" },
   },
   {
     name: "The Brass Cleaver",

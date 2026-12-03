@@ -39,6 +39,7 @@ import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { findRule } from "../data/special-rules.js";
 import { getSupplementVersion } from "../state.js";
 import { combatKitOf, fightersOf } from "./profiles.js";
+import { applyRunes } from "./runes.js";
 import { displayUnitName } from "../utils/unit-name.js";
 
 const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => i.name.toLowerCase()));
@@ -481,6 +482,22 @@ function splitModelKit(equipment, stats) {
 }
 
 /**
+ * A unit's profile with its runes' changes to their wielder (Rune of Fury:
+ * +1 Attacks each, to a maximum of 10): its first line, the model itself
+ * @param {import("../types").UnitProfile[]} stats
+ * @param {[string, number][]} mods
+ */
+function withRuneStats(stats, mods) {
+  if (mods.length === 0 || !stats[0]) return stats;
+  const first = /** @type {any} */ ({ ...stats[0] });
+  for (const [stat, by] of mods) {
+    const n = parseInt(first[stat], 10);
+    if (!Number.isNaN(n)) first[stat] = `${Math.min(10, n + by)}`;
+  }
+  return [first, ...stats.slice(1)];
+}
+
+/**
  * A unit's profiles with its rules' characteristic changes (Celestial
  * Dragon Guard: +1 WS and Ld, to a maximum of 10); not a mount's line
  * @param {import("../types").UnitProfile[]} stats
@@ -594,6 +611,13 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     mount,
     ruleset,
   });
+  // Dwarf runes, inscribed on its weapon (parsers/runes.js)
+  const runic = applyRunes({
+    items: u.items,
+    magicItems,
+    weapons,
+    shootingWeapons,
+  });
 
   // a monster in the unit's own profile (a Dragon Mage's Sun Dragon) is
   // ridden like a mount: its armour counts if it's better
@@ -650,9 +674,9 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     category: u.category,
     strength: u.strength,
     points: u.points,
-    stats: withStatMods(stats, specialRules),
-    weapons,
-    shootingWeapons,
+    stats: withRuneStats(withStatMods(stats, specialRules), runic.statMods),
+    weapons: runic.weapons,
+    shootingWeapons: runic.shootingWeapons,
     magicItems,
     specialRules,
     mount: mount || null,

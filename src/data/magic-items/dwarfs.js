@@ -8,6 +8,8 @@ const ITEMS = [
     points: 75,
     effect: "The weapon gains Multiple Wounds (D6).",
     phases: ["combat"],
+    rune: "weapon",
+    runeMod: { rules: ["Multiple Wounds (D6)"] },
   },
   {
     name: "Master Rune of Skalf Blackhammer",
@@ -16,6 +18,7 @@ const ITEMS = [
     effect:
       "When rolling To Wound, a roll of 2+ is always a success regardless of Toughness.",
     phases: ["combat"],
+    rune: "weapon",
   },
   {
     name: "Master Rune of Alaric the Mad",
@@ -24,6 +27,7 @@ const ITEMS = [
     effect:
       "No armour save is permitted against wounds caused. Ward and Regeneration saves allowed.",
     phases: ["combat"],
+    rune: "weapon",
   },
   {
     name: "Rune of Parrying",
@@ -32,6 +36,7 @@ const ITEMS = [
     effect:
       "Enemy models directing attacks against the wielder in Combat suffer -1 To Hit.",
     phases: ["combat"],
+    rune: "weapon",
   },
   {
     name: "Master Rune of Dragon Slaying",
@@ -40,6 +45,7 @@ const ITEMS = [
     effect:
       "When rolling To Wound against behemoths, a roll of 2+ is always a success regardless of Toughness.",
     phases: ["combat"],
+    rune: "weapon",
   },
   {
     name: "Rune of Banishment",
@@ -48,6 +54,7 @@ const ITEMS = [
     effect:
       "Enemy models with Warp-spawned cannot make Ward saves against hits from this weapon.",
     phases: ["combat"],
+    rune: "weapon",
   },
   {
     name: "Master Rune of Breaking",
@@ -56,6 +63,7 @@ const ITEMS = [
     effect:
       "Any magic weapon carried by an enemy suffering unsaved wounds is destroyed for the remainder of the game.",
     phases: ["combat"],
+    rune: "weapon",
   },
   {
     name: "Master Rune of Flight",
@@ -64,6 +72,13 @@ const ITEMS = [
     effect:
       'Hand weapon only. May be thrown once per turn. Range 12", S user. Magical Attacks, Move & Shoot, Quick Shot.',
     phases: ["shooting"],
+    rune: "weapon",
+    ranged: {
+      range: '12"',
+      s: "S",
+      ap: "—",
+      rules: ["Magical Attacks", "Move & Shoot", "Quick Shot"],
+    },
   },
   {
     name: "Master Rune of Swiftness",
@@ -71,6 +86,8 @@ const ITEMS = [
     points: 25,
     effect: "The wielder gains Strike First.",
     phases: ["combat"],
+    rune: "weapon",
+    runeMod: { rules: ["Strike First"] },
   },
   {
     name: "Rune of Fury",
@@ -78,6 +95,8 @@ const ITEMS = [
     points: 25,
     effect: "For each Rune of Fury inscribed, the wielder gains +1 Attacks.",
     phases: ["combat"],
+    rune: "weapon",
+    statMods: { A: 1 },
   },
   {
     name: "Grudge Rune",
@@ -86,6 +105,7 @@ const ITEMS = [
     effect:
       "For each Grudge Rune inscribed, the wielder may re-roll a single To Hit roll of natural 1 in Combat.",
     phases: ["combat"],
+    rune: "weapon",
   },
   {
     name: "Rune of Might",
@@ -93,6 +113,8 @@ const ITEMS = [
     points: 20,
     effect: "For each Rune of Might inscribed, the wielder gains +1 Strength.",
     phases: ["combat"],
+    rune: "weapon",
+    statMods: { S: 1 },
   },
   {
     name: "Rune of Cleaving",
@@ -101,6 +123,8 @@ const ITEMS = [
     effect:
       "Hand weapon only. For each Rune of Cleaving inscribed, AP is improved by 1.",
     phases: ["combat"],
+    rune: "weapon",
+    runeMod: { ap: -1 },
   },
   {
     name: "Rune of Striking",
@@ -108,6 +132,8 @@ const ITEMS = [
     points: 15,
     effect: "For each Rune of Striking inscribed, the wielder gains +1 WS.",
     phases: ["combat"],
+    rune: "weapon",
+    statMods: { WS: 1 },
   },
   {
     name: "Rune of Fire",
@@ -115,6 +141,8 @@ const ITEMS = [
     points: 10,
     effect: "The wielder gains Flaming Attacks.",
     phases: ["combat"],
+    rune: "weapon",
+    runeMod: { rules: ["Flaming Attacks"] },
   },
   {
     name: "Rune of Speed",
@@ -123,6 +151,8 @@ const ITEMS = [
     effect:
       "For each Rune of Speed inscribed, the wielder gains +1 Initiative.",
     phases: ["combat"],
+    rune: "weapon",
+    statMods: { I: 1 },
   },
   // Armour Runes
   {
@@ -388,6 +418,7 @@ const ITEMS = [
     points: 5,
     effect: `A weapon inscribed with this rune gains the Magical Attacks special rule.`,
     phases: ["shooting"],
+    rune: "engineer",
   },
   {
     name: `Master Rune of Bursting Flame`,
@@ -395,6 +426,7 @@ const ITEMS = [
     points: 35,
     effect: `If the roll To Hit is successful, a weapon inscribed with this rune causes 2D3 hits to the target enemy unit, rather than the usual one hit.`,
     phases: ["shooting"],
+    rune: "engineer",
   },
   {
     name: `Master Rune of Piercing`,
@@ -402,6 +434,8 @@ const ITEMS = [
     points: 40,
     effect: `A weapon inscribed with this rune has a +1 modifier to its Strength characteristic. In addition, a weapon inscribed with this rune shoots like a bolt thrower, using the Through & Through special rule.`,
     phases: ["shooting"],
+    rune: "engineer",
+    runeMod: { s: 1, rules: ["Through & Through"] },
   },
   {
     name: `Master Rune of Slaying`,
@@ -409,6 +443,8 @@ const ITEMS = [
     points: 50,
     effect: `When making a roll To Wound against an enemy whose troop type is behemoth with a weapon inscribed with this rune, a roll of 3+ is always a success regardless of the target's Toughness. In addition, a weapon inscribed with this rune gains the Multiple Wounds (D3) special rule.`,
     phases: ["shooting"],
+    rune: "engineer",
+    runeMod: { rules: ["Multiple Wounds (D3)"] },
   },
   {
     name: `Rune of Accuracy`,
@@ -416,6 +452,7 @@ const ITEMS = [
     points: 20,
     effect: `A weapon inscribed with this rune does not suffer any negative To Hit modifiers.`,
     phases: ["shooting"],
+    rune: "engineer",
   },
   {
     name: `Rune of Concussive Force`,
@@ -423,6 +460,7 @@ const ITEMS = [
     points: 30,
     effect: `A unit hit with an attack made by a weapon inscribed with this rune gains the Stupidity special rule until your next Start of Turn sub-phase.`,
     phases: ["shooting"],
+    rune: "engineer",
   },
   {
     name: `Rune of Molten Steel`,
@@ -430,6 +468,8 @@ const ITEMS = [
     points: 10,
     effect: `A weapon inscribed with this rune gains the Flaming Attacks special rule.`,
     phases: ["shooting"],
+    rune: "engineer",
+    runeMod: { rules: ["Flaming Attacks"] },
   },
   {
     name: `Rune of Rapid Fire`,
@@ -437,6 +477,8 @@ const ITEMS = [
     points: 15,
     effect: `A weapon inscribed with this rune gains the Multiple Shots (2) and Quick Shot special rules.`,
     phases: ["shooting"],
+    rune: "engineer",
+    runeMod: { rules: ["Multiple Shots (2)", "Quick Shot"] },
   },
 
   // ─── magic-weapons ─────────────────────────────

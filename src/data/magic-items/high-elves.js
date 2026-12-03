@@ -37,6 +37,7 @@ const ITEMS = [
     effect:
       'Bow of Avelorn. Range 30", S5, AP -3. Cumbersome, Magical Attacks, Multiple Wounds (D3), Through & Through. Sea Guard Garrison only.',
     phases: ["shooting"],
+    ranged: { range: '30"', s: "5", ap: "-3" },
   },
   {
     name: "Star Lance",
@@ -56,6 +57,7 @@ const ITEMS = [
     effect:
       'Bow of Avelorn. Range 30", S+1. Magical Attacks. May make shooting attacks equal to Attacks characteristic. No modifiers for multiple shots.',
     phases: ["shooting"],
+    ranged: { range: '30"', s: "S+1", ap: "—" },
   },
   {
     name: "Blade of Sea Gold",

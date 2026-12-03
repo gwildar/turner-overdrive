@@ -220,7 +220,15 @@ function owbUnit(raw, category, composition) {
     // (a nameless item is left out)
     items: [
       ...selectedItems(raw).flatMap((item) =>
-        item.name_en ? [{ name: item.name_en, type: item.type }] : [],
+        item.name_en
+          ? [
+              {
+                name: item.name_en,
+                type: item.type,
+                ...((item.amount ?? 1) > 1 ? { count: item.amount } : {}),
+              },
+            ]
+          : [],
       ),
       // a command group's items, carried by that model
       ...commandGroup.flatMap((cmd) =>

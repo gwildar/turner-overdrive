@@ -1192,10 +1192,12 @@ export function renderCombatWeaponsContext(army) {
   };
   const rows = buildCombatEntries(army);
   if (rows.length === 0) return "";
+  // no frame: the cards are boxes of their own, and get the width
   return panel(
     "combat",
     "Combat Units",
     `<div class="space-y-2">${rows.map(renderCombatCard).join("")}</div>`,
+    { bare: true },
   );
 }
 

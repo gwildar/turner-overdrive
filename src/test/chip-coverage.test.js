@@ -164,7 +164,9 @@ it("your opponent's turn: a Magic panel with your Wizards and the Oaken Stave", 
   saveIsOpponentTurn(true);
   savePhaseIndex(0);
   renderOpponentTurnScreen(army);
-  const panels = findAll(getApp(), "main h3").map((h) => h.closest("div"));
+  const panels = findAll(getApp(), "main h3").map((h) =>
+    h.closest("[data-panel]"),
+  );
   const magic = panels.find(
     (p) => find(defined(p), "h3").textContent === "Magic",
   );

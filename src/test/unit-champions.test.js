@@ -16,7 +16,7 @@ describe("Unit Champions", () => {
   it("shows both Warden and Grail Monk for Yeomen Guard in combat phase", () => {
     savePhaseIndex(9); // choose-fight
     renderGameScreen(army);
-    const combatPanel = find(getApp(), ".border-wh-phase-combat\\/30");
+    const combatPanel = find(getApp(), '[data-panel="combat"]');
     const yeomenCard = defined(
       findAll(combatPanel, ".bg-wh-card").find(
         (el) =>

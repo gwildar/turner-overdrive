@@ -26,6 +26,7 @@ import {
   computeStomp,
   computeImpactHits,
   mountKind,
+  findMount,
   computeUnitStrength,
   armourBaseOf,
   clampSave,
@@ -488,11 +489,19 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     ruleset,
   });
 
+  // a monster in the unit's own profile (a Dragon Mage's Sun Dragon) is
+  // ridden like a mount: its armour counts if it's better
+  const profileMonster = mount
+    ? null
+    : stats
+        .slice(1)
+        .map((l) => findMount(l.Name, ruleset))
+        .find((m) => m && ["monster", "howdah"].includes(mountKind(m) ?? ""));
   const armourSave = computeArmourSave(
     equipment,
     armour,
     magicItems,
-    mount,
+    mount ?? profileMonster ?? null,
     specialRules,
     stats,
   );

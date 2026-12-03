@@ -900,6 +900,21 @@ export const RANGED_WEAPONS = {
     range: '12"-72"',
     noBS: true,
   },
+  // a plain stone thrower (a Dwarf Grudge Thrower's)
+  "stone thrower": {
+    name: "Stone Thrower",
+    s: "4(8)",
+    ap: "-1(-3)",
+    rules: [
+      "Bombardment",
+      "Cumbersome",
+      "Move or Shoot",
+      "Multiple Wounds (D3+1)",
+      'Shoots using the Bombardment special rule, a 3" blast template and the Stone Thrower Misfire table. The Multiple Wounds (D3+1) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
+    ],
+    range: '12"-60"',
+    noBS: true,
+  },
   "field trebuchet": {
     name: "Field Trebuchet",
     s: "5(10)",

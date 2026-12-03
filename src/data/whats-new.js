@@ -23,6 +23,10 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Silver Helms' steeds have barding: armour 4+, not 5+.`,
+  `Slashing Talons are AP -1 on a Gigantic Spawn, AP -3 with Multiple Wounds (D3) against monsters on a Carnosaur.`,
+  `Men-at-Arms' polearms show both profiles, single-handed and double-handed, to choose between when the combat is chosen.`,
+  `Ensorcelled Weapons: a Chaos model's hand weapon is AP -1 with Magical Attacks.`,
   `A Death Hag on a Cauldron of Blood can join Witch Elves (v1.5 and the v1.5.2.2 draft).`,
   `In the Skaven v1.5.2.2 draft, the Screaming Bell joins Clanrats or Stormvermin and the Plague Furnace joins Plague Monks, whatever id the army list gives them.`,
   `A crew's weapons show their Poisoned Attacks, even when the character riding carries a magic weapon.`,

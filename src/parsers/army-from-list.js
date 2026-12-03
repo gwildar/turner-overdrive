@@ -427,6 +427,51 @@ function parseDetachment(det, ruleset) {
 }
 
 /**
+ * Kit a list gives one model of a unit, named in brackets after it:
+ * "Dragonblade (Prince Ulther), Great weapon (Borri Forkbeard)". Parts whose
+ * bracket names one of the unit's profiles go to that profile; the rest
+ * ("Hand weapons (Hooves)", "Sword of Might (Champion)") stay the unit's.
+ * @param {string[]} equipment - the list's kit strings
+ * @param {import("../types").UnitProfile[]} stats - the unit's profiles
+ * @returns {{ shared: string[], byModel: Record<string, string[]> }}
+ */
+function splitModelKit(equipment, stats) {
+  const bare = (/** @type {string} */ n) =>
+    n
+      .replace(/\s*\([^)]*\)/g, "")
+      .trim()
+      .toLowerCase();
+  // the unit's own models, not a mount's line (T "-" or "(+N)", Ld "-"):
+  // "Horns of Stone (Stonehorn)" is the mount's weapon, as before
+  const models = stats.filter(
+    (l) => !(l.Ld === "-" && (l.T === "-" || String(l.T).startsWith("(+"))),
+  );
+  const profileFor = (/** @type {string} */ owner) =>
+    models.find((l) => {
+      const name = bare(l.Name ?? "");
+      return name && (name.startsWith(owner) || owner.startsWith(name));
+    })?.Name;
+  /** @type {Record<string, string[]>} */
+  const byModel = {};
+  const shared = equipment
+    .map((e) =>
+      e
+        .split(/,(?![^()]*\))/)
+        .map((p) => p.trim())
+        .filter((part) => {
+          const m = part.match(/^(.+?)\s*\(([^)]+)\)$/);
+          const profile = m && profileFor(m[2].trim().toLowerCase());
+          if (!profile) return true;
+          (byModel[profile] ??= []).push(m[1]);
+          return false;
+        })
+        .join(", "),
+    )
+    .filter(Boolean);
+  return { shared, byModel };
+}
+
+/**
  * A unit of an army list, with the rules data applied
  * @param {import("../types").ListUnit} u
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
@@ -434,7 +479,17 @@ function parseDetachment(det, ruleset) {
  */
 function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const id = u.id;
-  const equipment = [...u.equipment, ...u.options];
+  // Stats from units.js (source of truth)
+  const stats = resolveStats(id, u.name, ruleset);
+  // kit the list gives one model ("Dragonblade (Prince Ulther)") is that
+  // model's alone
+  const listKit = [...u.equipment, ...u.options];
+  const { shared, byModel } = stats[0]?.perModelKit
+    ? splitModelKit(listKit, stats)
+    : { shared: listKit, byModel: {} };
+  // combat weapons from the shared kit; shooting from all of it (a
+  // "Harpoon launcher (Ogre Crew)" still shoots)
+  const equipment = shared;
   const armour = [...u.armour];
   const rulesText = [...u.rules, u.options.join(", ")]
     .filter(Boolean)
@@ -452,8 +507,6 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     commandItems.add(item.name.toLowerCase());
   }
 
-  // Stats from units.js (source of truth)
-  const stats = resolveStats(id, u.name, ruleset);
   // A list that names no equipment at all (Battle Builder's Merwyrm): the
   // unit's own kit from its profile (a single-profile unit only: a Squig
   // Herd's kit is split between herders and squigs)
@@ -463,6 +516,18 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const weapons = resolveWeapons(equipment, magicItemNames, ruleset, {
     army,
   });
+  // each model's own weapons (a magic one replaces its mundane weapons);
+  // not the hand weapon a model with none would default to
+  /** @type {Record<string, any[]>} */
+  const modelKit = {};
+  for (const [profile, parts] of Object.entries(byModel)) {
+    const magic = parts.filter((p) => MAGIC_ITEM_NAMES.has(p.toLowerCase()));
+    const own = resolveWeapons(parts, magic, ruleset, { army }).filter(
+      (w) =>
+        w.name !== "Hand Weapon" || parts.some((p) => /hand weapon/i.test(p)),
+    );
+    if (own.length) modelKit[profile] = own;
+  }
   // a command group's items are the champion's (a standard's is the unit's)
   const magicItems = resolveMagicItems(magicItemNames, ruleset).map((item) =>
     commandItems.has(item.name.toLowerCase()) && item.type !== "banner"
@@ -480,7 +545,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
 
   const mount = u.mount ? resolveMount(u.mount, ruleset) : null;
   const shootingWeapons = shootingWeaponsOf({
-    equipment,
+    equipment: [...equipment, ...Object.values(byModel).flat()],
     rulesText,
     isWarMachine: (stats[0]?.troopType ?? []).includes("WM"),
     unitName: u.name || "",
@@ -534,6 +599,8 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   /** @type {Omit<import("../types").Unit, "unitStrength">} */
   const unit = {
     id,
+    // weapons the list gives one model, by profile name
+    ...(Object.keys(modelKit).length ? { modelKit } : {}),
     // the list's army: a weapon can differ by army (Slashing Talons)
     army,
     name: displayNameOf(u, stats),

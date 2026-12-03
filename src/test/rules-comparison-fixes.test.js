@@ -497,3 +497,42 @@ describe("army variants, and a real Dwarf list's champions' runes", () => {
     expect(araloth?.stats[0]).toMatchObject({ WS: "8", I: "8" });
   });
 });
+
+describe("the last army variants", () => {
+  /** @param {string} f */
+  const load = (f) =>
+    parseArmyList(
+      JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8")),
+    );
+
+  it.each([
+    "sea-guard-garrison.owb.json",
+    "jade-fleet.owb.json",
+    "royal-clan.owb.json",
+    "barrow-kingdoms.owb.json",
+    "nehekharan-royal-hosts.owb.json",
+  ])("%s: every unit has a profile, and no rule is unknown", (f) => {
+    for (const u of load(f).units) {
+      expect(u.stats.length, u.name).toBeGreaterThan(0);
+      const unknown = u.specialRules.filter(
+        (r) => !r.id && !/\(/.test(r.displayName),
+      );
+      expect(
+        unknown.map((r) => r.displayName),
+        u.name,
+      ).toEqual([]);
+    }
+  });
+
+  it("a Grudge Thrower shoots its stone thrower", () => {
+    const thrower = load("royal-clan.owb.json").units.find(
+      (u) => u.name === "Grudge Thrower",
+    );
+    expect(thrower?.shootingWeapons[0]).toMatchObject({
+      name: "Stone Thrower",
+      range: '12"-60"',
+      s: "4(8)",
+      ap: "-1(-3)",
+    });
+  });
+});

@@ -1,0 +1,2137 @@
+{
+  "name": "Sea Guard Garrison",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "high-elf-realms",
+  "characters": [
+    {
+      "name_en": "Ishaya Vess",
+      "name_cn": "伊莎雅·维斯",
+      "name_it": "Ishaya Vess",
+      "name_de": "Ishaya Vess",
+      "name_fr": "Ishaya Vess",
+      "name_es": "Ishaya Vess",
+      "id": "ishaya-vess.ashywygl",
+      "named": true,
+      "armyComposition": {
+        "high-elf-realms": { "category": "characters" },
+        "sea-guard-garrison": { "category": "characters" }
+      },
+      "points": 170,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generale",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon, Mathlann's Ire, Warbow",
+          "name_cn": "单手武器, 玛瑟兰之怒, 战弓",
+          "name_it": "Arma Bianca, Mathlann's Ire, Warbow",
+          "name_de": "Handwaffe, Mathlanns Zorn, Kriegsbogen",
+          "name_es": "Arma de mano, Mathlann's Ire, Warbow",
+          "name_fr": "Arme de base, Ire de Mathlann, Arc de guerre",
+          "points": 0,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Shield",
+          "name_cn": "重甲, 盾牌",
+          "name_it": "Armatura Pesante, Shield",
+          "name_de": "Schwere Rüstung, Schild",
+          "name_es": "Armadura pesada, Shield",
+          "name_fr": "Armure lourde, Bouclier",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "specialRules": {
+        "name_en": "Commanding Voice, Ithilmar Weapons, Naval Discipline, Rallying Cry, Strike First, Precision Strikes, Valour of Ages",
+        "name_cn": "指挥之声, 伊瑟拉玛武器, 海军纪律, 集结战吼, 先攻, 精确打击, 岁月的荣耀",
+        "name_it": "Commanding Voice, Ithilmar Weapons, Naval Discipline, Rallying Cry, Strike First, Precision Strikes, Valour of Ages",
+        "name_es": "Voz de Mando, Armas de Ithilmar, Disciplina Naval, Grito de Guerra, Golpea Primero, Golpes de Precisión, Valor de las Eras",
+        "name_fr": "Voix Autoritaire, Armes en Ithilmar, Discipline Navale, Cri de Ralliement, Frappe En Premier, Frappe de Précision, Valeur des Âges",
+        "name_de": "Gebieterische Stimme, Ithilmar-Waffen, Flottendisziplin, Sammelruf, Schlägt zuerst zu, Präzisionstreffer, Mut der Zeitalter"
+      },
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Sea Guard Garrison Commander",
+      "name_cn": "海卫戍军指挥官",
+      "name_it": "Sea Guard Garrison Commander",
+      "name_de": "Seegarde-Garnison-Befehlshaber",
+      "name_fr": "Commandant de Garnison de la Garde Maritime",
+      "name_es": "Comandante de la Guarnición de la Guardia del Mar",
+      "id": "sea-guard-garrison.commander.lqpmetfab",
+      "points": 90,
+      "armyComposition": { "sea-guard-garrison": { "category": "characters" } },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generale",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Battle Standard Bearer",
+          "name_cn": "战旗手",
+          "name_it": "Stendardo da Battaglia",
+          "name_de": "Armeestandartenträger",
+          "name_es": "Portaestandarte de Batalla",
+          "name_fr": "Porteur de la Grande Bannière",
+          "points": 25,
+          "magic": { "types": ["banner"], "maxPoints": 0 },
+          "id": 1
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon, Warbow",
+          "name_cn": "单手武器, 战弓",
+          "name_it": "Arma Bianca, Arco da Guerra",
+          "name_de": "Handwaffe, Kriegsbogen",
+          "name_es": "Arma de mano, Arco de guerra",
+          "name_fr": "Arme de base, Arc de guerre",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapon, Longbow",
+          "name_cn": "单手武器, 长弓",
+          "name_it": "Arma Bianca, Arco Lungo",
+          "name_de": "Handwaffe, Langbogen",
+          "name_es": "Arma de mano, Arco largo",
+          "name_fr": "Arme de base, Arc long",
+          "points": 4,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Armadura ligera",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "active": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Armadura pesada",
+          "name_fr": "Armure lourde",
+          "points": 3,
+          "id": 1
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Cavalry spear (if appropriately mounted)",
+          "name_cn": "骑兵长矛(若处于骑乘状态)",
+          "name_it": "Lancia Leggera (if appropriately mounted)",
+          "name_de": "Kavalleriespeer (wenn beritten",
+          "name_es": "Lanza de caballería (if appropriately mounted)",
+          "name_fr": "Lance de cavalerie (si monté)",
+          "points": 2,
+          "id": 0
+        },
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_it": "Scudo",
+          "name_de": "Schild",
+          "name_es": "Escudo",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "id": 1
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_it": "A Piedi",
+          "name_de": "Zu Fuß",
+          "name_es": "A pie",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Great Eagle {mount}",
+          "name_cn": "巨鹰{mount}",
+          "name_it": "Grandi Aquile",
+          "name_de": "Riesenadler",
+          "name_fr": "Grand Aigle",
+          "name_es": "Águila Gigante",
+          "points": 60,
+          "id": 1
+        },
+        {
+          "name_en": "Lothern Skycutter",
+          "name_cn": "洛瑟恩斩天艇",
+          "name_it": "Lothern Skycutter",
+          "name_de": "Himmelssegler von Lothern",
+          "name_es": "Escolta Celeste de Lothern",
+          "name_fr": "Cotre Volant de Lothern",
+          "points": 90,
+          "options": [
+            {
+              "name_en": "Eagle-Eye Bolt Thrower",
+              "name_cn": "鹰眼弩炮",
+              "name_it": "Eagle-Eye Balista",
+              "name_de": "Adlerauge-Speerschleuder",
+              "name_fr": "Baliste Œil-d’aigle",
+              "name_es": "Lanzavirotes Garra de Águila",
+              "points": 25
+            },
+            {
+              "name_en": "Ambushers",
+              "name_cn": "伏击",
+              "name_it": "Ambushers",
+              "name_de": "Überfall",
+              "name_fr": "Embusqueurs",
+              "name_es": "Emboscadores",
+              "points": 10,
+              "perModel": true,
+              "armyComposition": "sea-guard-garrison",
+              "notes": {
+                "name_en": "0-1 unit per 1000 points",
+                "name_es": "0-1 unidad por cada 1000 puntos",
+                "name_cn": "每1000分0-1单位",
+                "name_fr": "0-1 unité par tranche de 1000 points",
+                "name_de": "0-1 Einheit pro 1.000 Punkte"
+              }
+            }
+          ],
+          "id": 2
+        },
+        {
+          "name_en": "Griffon {high elves}",
+          "name_cn": "狮鹫 {high elves}",
+          "name_it": "Grifone",
+          "name_de": "Greif",
+          "name_fr": "Griffon",
+          "name_es": "Grifo",
+          "points": 130,
+          "id": 3
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_it": "Oggetti Magici",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "name_es": "Objetos mágicos",
+          "types": [
+            "weapon",
+            "armor",
+            "talisman",
+            "enchanted-item",
+            "arcane-item"
+          ],
+          "selected": [],
+          "maxPoints": 75
+        }
+      ],
+      "specialRules": {
+        "name_en": "Accomplished Archers, Ithilmar Weapons, Naval Discipline, Strike First*, Valour of Ages",
+        "name_cn": "娴熟弓手, 伊瑟拉玛武器, 海军纪律, 先攻*, 岁月的荣耀",
+        "name_it": "Accomplished Archers, Ithilmar Weapons, Naval Discipline, Strike First*, Valour of Ages",
+        "name_fr": "Archers Accomplis, Armes en Ithilmar, Discipline Navale, Frappe En Premier*, Valeur des Âges",
+        "name_es": "Arqueros Consumados, Armas de Ithilmar, Disciplina Naval, Golpea Primero*, Valor de las Eras",
+        "name_de": "Versierte Bogenschützen, Ithilmar-Waffen, Flottendisziplin, Schlägt zuerst zu*, Mut der Zeitalter"
+      }
+    },
+    {
+      "name_en": "Mage",
+      "name_cn": "法师",
+      "name_it": "Mage",
+      "name_de": "Magier",
+      "name_fr": "Mage",
+      "name_es": "Mago",
+      "id": "mage.jelcy",
+      "points": 80,
+      "armyComposition": {
+        "high-elf-realms": { "category": "characters" },
+        "sea-guard-garrison": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Dragon Mage, High Elf Noble or High Elf Mage per 1000 points",
+            "name_es": "0-1 Mago Dragón, Noble Alto Elfo o Mago Alto Elfo por cada 1000 puntos",
+            "name_cn": "每1000分0-1 龙法师, 高等精灵贵族或高等精灵法师",
+            "name_fr": "0-1 Mage Dragon, Noble Haut Elfe ou Mage Haut Elfe par tranche de 1000 points",
+            "name_de": "0-1 Drachenmagier, Elder oder Magier pro 1.000 Punkte"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generale",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffe",
+          "name_es": "Arma de mano",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "name_fr": "Arme de base",
+          "id": 0
+        },
+        {
+          "name_en": "Sword of Hoeth",
+          "name_cn": "荷斯之剑",
+          "name_it": "Sword of Hoeth",
+          "name_de": "Schwert aus Hoeth",
+          "name_es": "Espada de Hoeth",
+          "name_fr": "Épée de Hoeth",
+          "points": 0,
+          "requiredMagicItem": "Warden of Saphery",
+          "notes": {
+            "name_en": "Requires Warden of Saphery Elven Honour",
+            "name_es": "Requiere el Honor Élfico Guardián de Saphery",
+            "name_cn": "需要萨芙睿典卫精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Gardien de Saphery",
+            "name_de": "Benötigt die Elfenehrung Wächter von Saphery"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Bow of Avelorn",
+          "name_cn": "阿瓦隆之弓",
+          "name_it": "Arco di Avelorn",
+          "name_de": "Bogen von Avelorn",
+          "name_es": "Arco de Avelorn",
+          "name_fr": "Arc d’Avelorn",
+          "points": 0,
+          "requiredMagicItem": "Shadow Stalker",
+          "notes": {
+            "name_en": "Requires Shadow Stalker Elven Honour",
+            "name_es": "Requiere el Honor Élfico Acechador Sombrío",
+            "name_cn": "需要阴影阔步者精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Rôdeur des Ombres",
+            "name_de": "Benötigt die Elfenehrung Schattenpirscher"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Ceremonial halberd",
+          "name_cn": "仪式戟",
+          "name_it": "Ceremonial halberd",
+          "name_de": "Zeremoniehellebarde",
+          "name_es": "Alabarda ceremonial",
+          "name_fr": "Hallebarde de cérémonie",
+          "points": 0,
+          "requiredMagicItem": "Anointed of Asuryan",
+          "notes": {
+            "name_en": "Requires Anointed of Asuryan Elven Honour",
+            "name_es": "Requiere el Honor Élfico Ungido de Asuryan",
+            "name_cn": "需要阿苏焉圣选者精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Élu d’Asuryan",
+            "name_de": "Benötigt die Elfenehrung Gesalbter des Asuryan"
+          },
+          "id": 3
+        },
+        {
+          "name_en": "Chracian great blade",
+          "name_cn": "查瑞斯巨斧",
+          "name_it": "Chracian great blade",
+          "name_de": "Chracianische Zweihandklinge",
+          "name_es": "Espadón de Cracia",
+          "name_fr": "Grande lame de Chrace",
+          "points": 0,
+          "requiredMagicItem": "Chracian Hunter",
+          "notes": {
+            "name_en": "Requires Chracian Hunter Elven Honour",
+            "name_es": "Requiere el Honor Élfico Cazador de Cracia",
+            "name_cn": "需要查里安寻猎者精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Chasseur Chracien",
+            "name_de": "Benötigt die Elfenehrung Chracianischer Jäger"
+          },
+          "id": 4
+        },
+        {
+          "name_en": "Warbow",
+          "name_cn": "战弓",
+          "name_it": "Arco da Guerra",
+          "name_de": "Kriegsbogen",
+          "name_es": "Arco de guerra",
+          "name_fr": "Arc de guerre",
+          "points": 0,
+          "requiredMagicItem": "Sea Guard",
+          "notes": {
+            "name_en": "Requires Sea Guard Elven Honour",
+            "name_es": "Requiere el Honor Élfico Guardia del Mar",
+            "name_cn": "需要海护卫精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Garde Maritime",
+            "name_de": "Benötigt die Elfenehrung Seegarde"
+          },
+          "id": 5
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_it": "Armatura Completa",
+          "name_de": "Plattenrüstung",
+          "name_es": "Armadura completa",
+          "name_fr": "Armure de plate complète",
+          "points": 0,
+          "requiredMagicItem": "Blood of Caledor",
+          "notes": {
+            "name_en": "Requires Blood of Caledor Elven Honour",
+            "name_es": "Requiere el Honor Élfico Sangre de Caledor",
+            "name_cn": "需要卡勒多之血精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Sang de Caledor",
+            "name_de": "Benötigt die Elfenehrung Blut von Caledor"
+          },
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Wizard",
+          "name_cn": "法师",
+          "name_de": "Zauberer",
+          "name_fr": "Sorcier",
+          "name_es": "Hechicero",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Stufe 1 Zauberer",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_es": "Hechicero de Nivel 1",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Stufe 2 Zauberer",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_es": "Hechicero de Nivel 2",
+              "points": 30,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_it": "A Piedi",
+          "name_de": "Zu Fuß",
+          "name_es": "A pie",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Elven Steed",
+          "name_cn": "精灵骏马",
+          "name_it": "Cavallo Elfico",
+          "name_de": "Elfenross",
+          "name_fr": "Coursier Elfique",
+          "name_es": "Corcel Élfico",
+          "points": 14,
+          "id": 1
+        },
+        {
+          "name_en": "Barded Elven Steed",
+          "name_cn": "披甲精灵骏马",
+          "name_it": "Cavallo Elfico Bardato",
+          "name_de": "Elfenross mit Rossharnisch",
+          "name_fr": "Coursier Elfique Caparaçonné",
+          "name_es": "Corcel Élfico con Barda",
+          "points": 18,
+          "id": 2
+        },
+        {
+          "name_en": "Great Eagle {mount}",
+          "name_cn": "巨鹰{mount}",
+          "name_it": "Grandi Aquile",
+          "name_de": "Riesenadler",
+          "name_fr": "Grand Aigle",
+          "name_es": "Águila Gigante",
+          "points": 60,
+          "id": 3
+        },
+        {
+          "name_en": "Lothern Skycutter",
+          "name_cn": "洛瑟恩斩天艇",
+          "name_it": "Lothern Skycutter",
+          "name_de": "Himmelssegler von Lothern",
+          "name_es": "Escolta Celeste de Lothern",
+          "name_fr": "Cotre Volant de Lothern",
+          "points": 90,
+          "options": [
+            {
+              "name_en": "Eagle-Eye Bolt Thrower",
+              "name_cn": "鹰眼弩炮",
+              "name_it": "Eagle-Eye Balista",
+              "name_de": "Adlerauge-Speerschleuder",
+              "name_fr": "Baliste Œil-d’aigle",
+              "name_es": "Lanzavirotes Garra de Águila",
+              "points": 25
+            },
+            {
+              "name_en": "Ambushers",
+              "name_cn": "伏击",
+              "name_it": "Ambushers",
+              "name_de": "Überfall",
+              "name_fr": "Embusqueurs",
+              "name_es": "Emboscadores",
+              "points": 10,
+              "perModel": true,
+              "armyComposition": "sea-guard-garrison",
+              "notes": {
+                "name_en": "0-1 unit per 1000 points",
+                "name_es": "0-1 unidad por cada 1000 puntos",
+                "name_cn": "每1000分0-1单位",
+                "name_fr": "0-1 unité par tranche de 1000 points",
+                "name_de": "0-1 Einheit pro 1.000 Punkte"
+              }
+            }
+          ],
+          "requiredMagicItem": "Sea Guard",
+          "notes": {
+            "name_en": "Requires Sea Guard Elven Honour",
+            "name_es": "Requiere el Honor Élfico Guardia del Mar",
+            "name_cn": "需要海护卫精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Seegarde",
+            "name_fr": "Nécessite l’Honneur Elfique Garde Maritime"
+          },
+          "id": 4
+        },
+        {
+          "name_en": "Lion Chariot of Chrace",
+          "name_cn": "查瑞斯白狮战车",
+          "name_it": "Carro dei Leoni di Chrace",
+          "name_de": "Löwenstreitwagen von Chrace",
+          "name_fr": "Char à Lions de Chrace",
+          "name_es": "Carro de Leones de Cracia",
+          "points": 125,
+          "requiredMagicItem": "Chracian Hunter",
+          "notes": {
+            "name_en": "Requires Chractian Hunter Elven Honour",
+            "name_es": "Requiere el Honor Élfico Cazador de Cracia",
+            "name_cn": "需要查里安寻猎者精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Charcianischer Jäger",
+            "name_fr": "Nécessite l’Honneur Elfique Chasseur Chracien"
+          },
+          "id": 5
+        },
+        {
+          "name_en": "Flamespyre Phoenix {mount}",
+          "name_cn": "炽焰凤凰 {mount}",
+          "name_it": "Fenice di Fuoco",
+          "name_de": "Flammensäulen-Phönix",
+          "name_fr": "Phénix Spire-de-feu",
+          "name_es": "Fénix Pico Llameante",
+          "points": 170,
+          "requiredMagicItem": "Anointed of Asuryan",
+          "notes": {
+            "name_en": "Requires Anointed of Asuryan Elven Honour",
+            "name_es": "Requiere el Honor Élfico Ungido de Asuryan",
+            "name_cn": "需要阿苏焉圣选者精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Gesalbter des Asuryan",
+            "name_fr": "Nécessite l’Honneur Elfique Élu d’Asuryan"
+          },
+          "id": 6
+        },
+        {
+          "name_en": "Sun Dragon",
+          "name_cn": "烈阳龙",
+          "name_it": "Drago del Sole",
+          "name_de": "Sonnendrache",
+          "name_fr": "Dragon Solaire",
+          "name_es": "Dragón Solar",
+          "points": 180,
+          "requiredMagicItem": "Blood of Caledor",
+          "notes": {
+            "name_en": "Requires Blood of Caledor Elven Honour",
+            "name_es": "Requiere el Honor Élfico Sangre de Caledor",
+            "name_cn": "需要卡勒多之血精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Blut von Caledor",
+            "name_fr": "Nécessite l’Honneur Elfique Sang de Caledor"
+          },
+          "id": 7
+        },
+        {
+          "name_en": "Frostheart Phoenix {mount}",
+          "name_cn": "霜心凤凰 {mount}",
+          "name_it": "Fenice di Ghiaccio",
+          "name_de": "Frostherz-Phönix",
+          "name_fr": "Phénix Cœur-de-Givre",
+          "name_es": "Fénix Corazón Gélido",
+          "points": 205,
+          "requiredMagicItem": "Anointed of Asuryan",
+          "notes": {
+            "name_en": "Requires Anointed of Asuryan Elven Honour",
+            "name_es": "Requiere el Honor Élfico Ungido de Asuryan",
+            "name_cn": "需要阿苏焉圣选者精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Gesalbter des Asuryan",
+            "name_fr": "Nécessite l’Honneur Elfique Élu d’Asuryan"
+          },
+          "id": 8
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_it": "Oggetti Magici",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "name_fr": "Objets Magiques",
+          "types": [
+            "weapon",
+            "armor",
+            "talisman",
+            "enchanted-item",
+            "arcane-item"
+          ],
+          "selected": [],
+          "maxPoints": 50,
+          "notes": {
+            "name_en": "Magic armour requires Blood of Caledor Elven Honour",
+            "name_es": "La armadura mágica requiere el Honor Élfico Sangre de Caledor",
+            "name_fr": "Une armure magique nécessite l’Honneur Elfique Sang de Caledor",
+            "name_de": "Magische Rüstung benötigt die Elfenehrung Blut von Caledor oder Wächter von Saphery"
+          }
+        },
+        {
+          "name_en": "Elven Honours",
+          "name_cn": "精灵荣耀",
+          "name_it": "Onoroficenze Elfiche",
+          "name_de": "Elfenehrungen",
+          "name_es": "Honores Élficos",
+          "name_fr": "Honneurs Elfiques",
+          "types": ["elven-honour"],
+          "selected": [],
+          "maxPoints": 0
+        }
+      ],
+      "lores": ["battle-magic", "elementalism", "high-magic", "illusion"],
+      "specialRules": {
+        "name_en": "Elven Reflexes, Ithilmar Weapons, Lileath's Blessing, Lore of Saphery, Valour of Ages",
+        "name_cn": "精灵反应, 伊瑟拉玛武器, 莉莉丝祝福, 萨芙睿法系, 岁月的荣耀",
+        "name_it": "Riflessi Elfici, Ithilmar Weapons, Lileath's Blessing, Lore of Saphery, Valore delle Ere",
+        "name_fr": "Réflexes Elfiques, Armes en Ithilmar, Bienfait de Lileath, Domaine de Saphery, Valeur des Âges",
+        "name_es": "Reflejos Élficos, Armas de Ithilmar, Bendición de Lileath, Saber de Saphery, Valor de las Eras",
+        "name_de": "Elfenreflexe, Ithilmar-Waffen, Lileaths Segen, Lehre von Saphery, Mut der Zeitalter"
+      }
+    },
+    {
+      "name_en": "Noble",
+      "name_cn": "贵族",
+      "name_it": "Noble",
+      "name_de": "Edler",
+      "name_fr": "Noble",
+      "name_es": "Noble",
+      "id": "noble.lpsqfydg",
+      "points": 70,
+      "armyComposition": {
+        "high-elf-realms": { "category": "characters" },
+        "the-chracian-warhost": { "category": "characters" },
+        "sea-guard-garrison": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Dragon Mage, High Elf Noble or High Elf Mage per 1000 points",
+            "name_es": "0-1 Mago Dragón, Noble Alto Elfo o Mago Alto Elfo por cada 1000 puntos",
+            "name_cn": "每1000分0-1龙法师, 高等精灵贵族或高等精灵法师",
+            "name_fr": "0-1 Mage Dragon, Noble Haut Elfe ou Mage Haut Elfe par tranche de 1000 points",
+            "name_de": "0-1 Dragenmagier, Edler oder Magier pro 1.000 Punkte "
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generale",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Battle Standard Bearer",
+          "name_cn": "战旗手",
+          "name_it": "Stendardo da Battaglia",
+          "name_de": "Armeestandartenträger",
+          "name_es": "Portaestandarte de Batalla",
+          "points": 25,
+          "magic": { "types": ["banner"], "maxPoints": 0 },
+          "name_fr": "Porteur de la Grande Bannière",
+          "id": 1
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffe",
+          "name_es": "Arma de mano",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_it": "Arma Addizionale",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_es": "Arma de mano adicional",
+          "points": 3,
+          "perModel": true,
+          "name_fr": "Arme de base additionnelle",
+          "id": 1
+        },
+        {
+          "name_en": "Cavalry spear",
+          "name_cn": "骑兵长矛",
+          "name_it": "Lancia Leggera",
+          "name_de": "Kavalleriespeer",
+          "name_es": "Lanza de caballería",
+          "points": 2,
+          "perModel": true,
+          "name_fr": "Lance de cavalerie",
+          "id": 2
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_it": "Grande Arma",
+          "name_de": "Zweihandwaffe",
+          "name_es": "Arma a dos manos",
+          "points": 4,
+          "perModel": true,
+          "name_fr": "Arme lourde",
+          "id": 3
+        },
+        {
+          "name_en": "Halberd",
+          "name_cn": "长戟",
+          "name_it": "Alabarda",
+          "name_de": "Hellebarde",
+          "name_es": "Alabarda",
+          "points": 3,
+          "perModel": true,
+          "name_fr": "Hallebarde",
+          "id": 4
+        },
+        {
+          "name_en": "Lance",
+          "name_cn": "长枪",
+          "name_it": "Lancia Pesante",
+          "name_de": "Lanze",
+          "name_es": "Lanza",
+          "points": 4,
+          "perModel": true,
+          "name_fr": "Lance de joute",
+          "id": 5
+        },
+        {
+          "name_en": "Sword of Hoeth",
+          "name_cn": "荷斯之剑",
+          "name_it": "Sword of Hoeth",
+          "name_de": "Schwert aus Hoeth",
+          "name_es": "Espada de Hoeth",
+          "name_fr": "Épée de Hoeth",
+          "points": 0,
+          "requiredMagicItem": "Loremaster",
+          "notes": {
+            "name_en": "Requires Loremaster Elven Honour",
+            "name_es": "Requiere el Honor Élfico Señor del Conocimiento",
+            "name_cn": "需要魔剑士精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Maître du Savoir",
+            "name_de": "Benötigt die Elfenehrung Lehrmeister"
+          },
+          "id": 6
+        },
+        {
+          "name_en": "Sword of Hoeth",
+          "name_cn": "荷斯之剑",
+          "name_it": "Sword of Hoeth",
+          "name_de": "Schwert aus Hoeth",
+          "name_es": "Espada de Hoeth",
+          "name_fr": "Épée de Hoeth",
+          "points": 0,
+          "requiredMagicItem": "Warden of Saphery",
+          "notes": {
+            "name_en": "Requires Warden of Saphery Elven Honour",
+            "name_es": "Requiere el Honor Élfico Guardián de Saphery",
+            "name_cn": "需要萨芙睿典卫精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Gardien de Saphery",
+            "name_de": "Benötigt die Elfenehrung Wächter von Saphery"
+          },
+          "id": 7
+        },
+        {
+          "name_en": "Bow of Avelorn",
+          "name_cn": "阿瓦隆之弓",
+          "name_it": "Arco di Avelorn",
+          "name_de": "Bogen von Avelorn",
+          "name_es": "Arco de Avelorn",
+          "name_fr": "Arc d’Avelorn",
+          "points": 0,
+          "requiredMagicItem": "Shadow Stalker",
+          "notes": {
+            "name_en": "Requires Shadow Stalker Elven Honour",
+            "name_es": "Requiere el Honor Élfico Acechador Sombrío",
+            "name_cn": "需要阴影阔步者精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Rôdeur des Ombres",
+            "name_de": "Benötigt die Elfenehrung Schattenpirscher"
+          },
+          "id": 8
+        },
+        {
+          "name_en": "Ceremonial halberd",
+          "name_cn": "仪式戟",
+          "name_it": "Ceremonial halberd",
+          "name_de": "Zeremoniehellebarde",
+          "name_es": "Alabarda ceremonial",
+          "name_fr": "Hallebarde de cérémonie",
+          "points": 0,
+          "requiredMagicItem": "Anointed of Asuryan",
+          "notes": {
+            "name_en": "Requires Anointed of Asuryan Elven Honour",
+            "name_es": "Requiere el Honor Élfico Ungido de Asuryan",
+            "name_cn": "需要阿苏焉圣选者精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Élu d’Asuryan",
+            "name_de": "Benötigt die Elfenehrung Gesalbter des Asuryan"
+          },
+          "id": 9
+        },
+        {
+          "name_en": "Chracian great blade",
+          "name_cn": "查瑞斯巨斧",
+          "name_it": "Chracian great blade",
+          "name_de": "Chracianische Zweihandklinge",
+          "name_es": "Espadón de Cracia",
+          "name_fr": "Grande lame de Chrace",
+          "points": 0,
+          "requiredMagicItem": "Chracian Hunter",
+          "notes": {
+            "name_en": "Requires Chracian Hunter Elven Honour",
+            "name_es": "Requiere el Honor Élfico Cazador de Cracia",
+            "name_cn": "需要查里安寻猎者精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Chasseur Chracien",
+            "name_de": "Benötigt die Elfenehrung Chracianischer Jäger"
+          },
+          "id": 10
+        },
+        {
+          "name_en": "Warbow",
+          "name_cn": "战弓",
+          "name_it": "Arco da Guerra",
+          "name_de": "Kriegsbogen",
+          "name_es": "Arco de guerra",
+          "name_fr": "Arc de guerre",
+          "points": 0,
+          "requiredMagicItem": "Sea Guard",
+          "notes": {
+            "name_en": "Requires Sea Guard Elven Honour",
+            "name_es": "Requiere el Honor Élfico Guardia del Mar",
+            "name_cn": "需要海护卫精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Garde Maritime",
+            "name_de": "Benötigt die Elfenehrung Seegard"
+          },
+          "id": 11
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Armadura ligera",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "name_fr": "Armure légère",
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Armadura pesada",
+          "points": 3,
+          "perModel": true,
+          "name_fr": "Armure lourde",
+          "id": 1
+        },
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_it": "Armatura Completa",
+          "name_de": "Plattenrüstung",
+          "name_es": "Armadura de placas",
+          "points": 6,
+          "perModel": true,
+          "name_fr": "Armure de plate complète",
+          "id": 2
+        },
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_it": "Armatura Completa",
+          "name_de": "Plattenrüstung",
+          "name_es": "Armadura completa",
+          "name_fr": "Armure de plate complète",
+          "points": 0,
+          "requiredMagicItem": "Blood of Caledor",
+          "notes": {
+            "name_en": "Requires Blood of Caledor Elven Honour",
+            "name_es": "Requiere el Honor Élfico Sangre de Caledor",
+            "name_cn": "需要卡勒多之血精灵荣耀",
+            "name_fr": "Nécessite l’Honneur Elfique Sang de Caledor",
+            "name_de": "Benötigt die Elfenehrung Blut des Caledor"
+          },
+          "id": 3
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_it": "Scudo",
+          "name_de": "Schild",
+          "name_es": "Escudo",
+          "points": 2,
+          "perModel": true,
+          "name_fr": "Bouclier",
+          "id": 0
+        },
+        {
+          "name_en": "Longbow",
+          "name_cn": "长弓",
+          "name_it": "Arco Lungo",
+          "name_de": "Langbogen",
+          "name_es": "Arco largo",
+          "points": 4,
+          "perModel": true,
+          "name_fr": "Arc long",
+          "id": 1
+        },
+        {
+          "name_en": "Bow of Avelorn",
+          "name_cn": "阿瓦隆之弓",
+          "name_it": "Arco di Avelorn",
+          "name_de": "Bogen von Avelorn",
+          "name_es": "Arco de Avelorn",
+          "points": 12,
+          "perModel": true,
+          "name_fr": "Arc d’Avelorn",
+          "id": 2
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_it": "A Piedi",
+          "name_de": "Zu Fuß",
+          "name_es": "A pie",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Elven Steed",
+          "name_cn": "精灵骏马",
+          "name_it": "Cavallo Elfico",
+          "name_de": "Elfenross",
+          "name_fr": "Coursier Elfique",
+          "name_es": "Corcel Élfico",
+          "points": 14,
+          "id": 1
+        },
+        {
+          "name_en": "Barded Elven Steed",
+          "name_cn": "披甲精灵骏马",
+          "name_it": "Cavallo Elfico Bardato",
+          "name_de": "Elfenross mit Rossharnisch",
+          "name_fr": "Coursier Elfique Caparaçonné",
+          "name_es": "Corcel Élfico con Barda",
+          "points": 18,
+          "id": 2
+        },
+        {
+          "name_en": "Great Eagle {mount}",
+          "name_cn": "巨鹰{mount}",
+          "name_it": "Grandi Aquile",
+          "name_de": "Riesenadler",
+          "name_fr": "Grand Aigle",
+          "name_es": "Águila Gigante",
+          "points": 60,
+          "id": 3
+        },
+        {
+          "name_en": "Tiranoc Chariot",
+          "name_cn": "泰伦洛克战车",
+          "name_it": "Carro di Tiranoc",
+          "name_de": "Tiranoc-Streitwagen",
+          "name_fr": "Char de Tiranoc",
+          "name_es": "Carro de Tiranoc",
+          "points": 75,
+          "id": 4
+        },
+        {
+          "name_en": "Lothern Skycutter",
+          "name_cn": "洛瑟恩斩天艇",
+          "name_it": "Lothern Skycutter",
+          "name_de": "Himmelssegler von Lothern",
+          "name_es": "Escolta Celeste de Lothern",
+          "name_fr": "Cotre Volant de Lothern",
+          "points": 90,
+          "options": [
+            {
+              "name_en": "Eagle-Eye Bolt Thrower",
+              "name_cn": "鹰眼弩炮",
+              "name_it": "Eagle-Eye Balista",
+              "name_de": "Adlerauge-Speerschleuder",
+              "name_fr": "Baliste Œil-d’aigle",
+              "name_es": "Lanzavirotes Garra de Águila",
+              "points": 25
+            },
+            {
+              "name_en": "Ambushers",
+              "name_cn": "伏击",
+              "name_it": "Ambushers",
+              "name_de": "Überfall",
+              "name_fr": "Embusqueurs",
+              "name_es": "Emboscadores",
+              "points": 10,
+              "perModel": true,
+              "armyComposition": "sea-guard-garrison",
+              "notes": {
+                "name_en": "0-1 unit per 1000 points",
+                "name_es": "0-1 unidad por cada 1000 puntos",
+                "name_cn": "每1000分0-1单位",
+                "name_fr": "0-1 unité par tranche de 1000 points",
+                "name_de": "0-1 Einheit pro 1.000 Punkte"
+              }
+            }
+          ],
+          "requiredMagicItem": "Sea Guard",
+          "notes": {
+            "name_en": "Requires Sea Guard Elven Honour",
+            "name_es": "Requiere el Honor Élfico Guardia del Mar",
+            "name_cn": "需要海护卫精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Seegard",
+            "name_fr": "Nécessite l’Honneur Elfique Garde Maritime"
+          },
+          "id": 5
+        },
+        {
+          "name_en": "Lion Chariot of Chrace",
+          "name_cn": "查瑞斯白狮战车",
+          "name_it": "Carro dei Leoni di Chrace",
+          "name_de": "Löwenstreitwagen von Chrace",
+          "name_fr": "Char à Lions de Chrace",
+          "name_es": "Carro de Leones de Cracia",
+          "points": 125,
+          "requiredMagicItem": "Chracian Hunter",
+          "notes": {
+            "name_en": "Requires Chractian Hunter Elven Honour",
+            "name_es": "Requiere el Honor Élfico Cazador de Cracia",
+            "name_cn": "需要查里安寻猎者精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Charcianischer Jäger",
+            "name_fr": "Nécessite l’Honneur Elfique Chasseur Chracien"
+          },
+          "id": 6
+        },
+        {
+          "name_en": "Griffon {high elves}",
+          "name_cn": "狮鹫 {high elves}",
+          "name_it": "Grifone {high elves}",
+          "name_de": "Greif",
+          "name_fr": "Griffon",
+          "name_es": "Grifo",
+          "points": 130,
+          "id": 7
+        },
+        {
+          "name_en": "Flamespyre Phoenix {mount}",
+          "name_cn": "炽焰凤凰 {mount}",
+          "name_it": "Fenice di Fuoco",
+          "name_de": "Flammensäulen-Phönix",
+          "name_fr": "Phénix Spire-de-feu",
+          "name_es": "Fénix Pico Llameante",
+          "points": 170,
+          "requiredMagicItem": "Anointed of Asuryan",
+          "notes": {
+            "name_en": "Requires Anointed of Asuryan Elven Honour",
+            "name_es": "Requiere el Honor Élfico Ungido de Asuryan",
+            "name_cn": "需要阿苏焉圣选者精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Gesalbter des Asuryan",
+            "name_fr": "Nécessite l’Honneur Elfique Élu d’Asuryan"
+          },
+          "id": 8
+        },
+        {
+          "name_en": "Sun Dragon",
+          "name_cn": "烈阳龙",
+          "name_it": "Drago del Sole",
+          "name_de": "Sonnendrache",
+          "name_fr": "Dragon Solaire",
+          "name_es": "Dragón Solar",
+          "points": 180,
+          "requiredMagicItem": "Blood of Caledor",
+          "notes": {
+            "name_en": "Requires Blood of Caledor Elven Honour",
+            "name_es": "Requiere el Honor Élfico Sangre de Caledor",
+            "name_cn": "需要卡勒多之血精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Blut des Caledor",
+            "name_fr": "Nécessite l’Honneur Elfique Sang de Caledor"
+          },
+          "id": 9
+        },
+        {
+          "name_en": "Frostheart Phoenix {mount}",
+          "name_cn": "霜心凤凰 {mount}",
+          "name_it": "Fenice di Ghiaccio",
+          "name_de": "Frostherz-Phönix",
+          "name_fr": "Phénix Cœur-de-Givre",
+          "name_es": "Fénix Corazón Gélido",
+          "points": 205,
+          "requiredMagicItem": "Anointed of Asuryan",
+          "notes": {
+            "name_en": "Requires Anointed of Asuryan Elven Honour",
+            "name_es": "Requiere el Honor Élfico Ungido de Asuryan",
+            "name_cn": "需要阿苏焉圣选者精灵荣耀",
+            "name_de": "Benötigt die Elfenehrung Gesalbter des Asuryan",
+            "name_fr": "Nécessite l’Honneur Elfique Élu d’Asuryan"
+          },
+          "id": 10
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_it": "Oggetti Magici",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "name_es": "Objetos mágicos",
+          "types": [
+            "weapon",
+            "armor",
+            "talisman",
+            "enchanted-item",
+            "arcane-item"
+          ],
+          "selected": [],
+          "maxPoints": 50,
+          "notes": {
+            "name_en": "Arcane Items require the Loremaster Elven Honour",
+            "name_cn": "Arcane Items require the Loremaster Elven Honour",
+            "name_it": "Arcane Items require the Loremaster Elven Honour",
+            "name_de": "Arcane Items require the Loremaster Elven Honour",
+            "name_es": "Los objetos arcanos requieren el Honor Élfico Señor del Conocimiento",
+            "name_fr": "Arcane Items require the Loremaster Elven Honour"
+          }
+        },
+        {
+          "name_en": "Elven Honours",
+          "name_cn": "精灵荣耀",
+          "name_it": "Onoroficenze Elfiche",
+          "name_de": "Elfenehrungen",
+          "name_es": "Honores Élficos",
+          "types": ["elven-honour"],
+          "selected": [],
+          "maxPoints": 0,
+          "name_fr": "Honneurs Elfiques"
+        }
+      ],
+      "specialRules": {
+        "name_en": "Ithilmar Weapons, Strike First, Valour of Ages",
+        "name_cn": "伊瑟拉玛武器, 先攻, 岁月的荣耀",
+        "name_it": "Ithilmar Weapons, Attacca Per Primo, Valore delle Ere",
+        "name_fr": "Armes en Ithilmar, Frappe En Premier, Valeur des Âges",
+        "name_es": "Armas de Ithilmar, Golpea Primero, Valor de las Eras",
+        "name_de": "Ithilmar-Waffen, Schlägt zuerst zu, Mut der Zeitalter"
+      }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Lothern Sea Guard",
+      "name_cn": "洛瑟恩海卫",
+      "name_it": "Guardia del Mare di Lothern",
+      "name_de": "Seegarde von Lothern",
+      "name_fr": "Garde Maritime de Lothern",
+      "name_es": "Guardia del Mar de Lothern",
+      "id": "lothern-sea-guard.pzidjchge",
+      "armyComposition": {
+        "high-elf-realms": { "category": "core" },
+        "sea-guard-garrison": {
+          "category": "core",
+          "specialRules": {
+            "name_en": "Close Order, Elven Reflexes, Martial Prowess, Naval Discipline, Valour of Ages, Regimental Unit",
+            "name_cn": "紧密阵型, 精灵反应, 精湛武艺, 海军纪律, 岁月的荣耀, 主团单位",
+            "name_it": "Formazione Serrata, Riflessi Elfici, Martial Prowess, Naval Discipline, Valore delle Ere, Unità Madre",
+            "name_fr": "Ordre Serré, Réflexes Elfiques, Prouesses Martiales, Discipline Navale, Valeur des Âges, Unité Régimentaire",
+            "name_es": "Formación Cerrada, Reflejos Élficos, Destreza Marcial, Disciplina Naval, Valor de las Eras, Unidad Regimental",
+            "name_de": "Geschlossene Ränge, Elfenreflexe, Kriegerisches Können, Flottendisziplin, Mut der Zeitalter, Hauptregiment"
+          }
+        }
+      },
+      "points": 10,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Sea Master (champion)",
+          "name_cn": "海卫大师(冠军)",
+          "name_it": "Sea Master (campione)",
+          "name_de": "Seemeister (Champion)",
+          "name_es": "Maestro del Mar (campeón)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25,
+            "selected": [
+              {
+                "name_de": "Ring des Zorns*",
+                "name_en": "Ring of Fury*",
+                "name_cn": "狂怒之戒*",
+                "name_fr": "Anneau de Fureur*",
+                "name_it": "Ring of Fury*",
+                "points": 25,
+                "stackable": true,
+                "type": "enchanted-item",
+                "onePerArmy": false,
+                "name": "ring of fury",
+                "id": 27
+              }
+            ]
+          },
+          "name_fr": "Maître Maritime (champion)",
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_es": "Portaestandarte",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "magic": {
+            "types": ["banner"],
+            "maxPoints": 50,
+            "selected": [
+              {
+                "name_de": "Banner der Zuversicht",
+                "name_en": "Banner of Confidence",
+                "name_cn": "信心战旗",
+                "name_fr": "Bannière d’Assurance",
+                "name_it": "Banner of Confidence",
+                "points": 20,
+                "type": "banner",
+                "onePerArmy": true,
+                "name": "banner of confidence",
+                "id": 23
+              }
+            ]
+          },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "points": 5,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Thrusting spears, Warbows",
+          "name_cn": "单手武器, 刺矛, 战弓",
+          "name_it": "Armi Bianche, Picche, Archi da Guerra",
+          "name_de": "Handwaffen, Stoßspeere, Kriegsbögen",
+          "name_es": "Armas de mano, Lanzas largas, Arcos de guerra",
+          "name_fr": "Armes de base, Lances d’infanterie, Arcs de guerre",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Armadura ligera",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_it": "Scudi",
+          "name_de": "Schilde",
+          "name_es": "Escudos",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Veteran",
+          "name_cn": "老兵",
+          "name_it": "Veterani",
+          "name_de": "Veteranen",
+          "name_es": "Veterano",
+          "name_fr": "Vétérans",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Drilled",
+          "name_cn": "受训",
+          "name_it": "Drilled",
+          "name_de": "Gut ausgebildet",
+          "name_fr": "Bien Entraînés",
+          "name_es": "Bien Entrenados",
+          "points": 0,
+          "armyComposition": "sea-guard-garrison",
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 2
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Close Order, Elven Reflexes, Martial Prowess, Naval Discipline, Valour of Ages",
+        "name_cn": "紧密阵型, 精灵反应, 精湛武艺, 海军纪律, 岁月的荣耀",
+        "name_it": "Formazione Serrata, Riflessi Elfici, Martial Prowess, Naval Discipline, Valore delle Ere",
+        "name_fr": "Ordre Serré, Réflexes Elfiques, Prouesses Martiales, Discipline Navale, Valeur des Âges",
+        "name_es": "Formación Cerrada, Reflejos Élficos, Destreza Marcial, Disciplina Naval, Valor de las Eras",
+        "name_de": "Geschlossene Ränge, Elfenreflexe, Kriegerisches Können, Flottendisziplin, Mut der Zeitalter"
+      },
+      "strength": 11,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Ship's Company",
+      "name_cn": "随船连队",
+      "name_it": "Ship's Company",
+      "name_de": "Schiffskompanie",
+      "name_fr": "Compagnie d’Équipage",
+      "name_es": "Dotación",
+      "id": "ships-company.vfzmouukg",
+      "armyComposition": { "sea-guard-garrison": { "category": "core" } },
+      "points": 9,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Champion",
+          "name_cn": "冠军",
+          "name_it": "Campione",
+          "name_de": "Champion",
+          "name_es": "Campeón",
+          "name_fr": "Champion",
+          "points": 5,
+          "options": [
+            {
+              "name_en": "Midshipman",
+              "name_cn": "预备士官",
+              "name_it": "Midshipman",
+              "name_de": "Seekadett",
+              "name_es": "Guardiamarina",
+              "name_fr": "Aspirant",
+              "points": 0,
+              "active": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Bosun",
+              "name_cn": "水手长",
+              "name_it": "Bosun",
+              "name_de": "Bootsmann",
+              "name_es": "Contramaestre",
+              "name_fr": "Bosco",
+              "points": 0,
+              "exclusive": true
+            }
+          ],
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_es": "Portaestandarte",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "points": 5,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Warbows",
+          "name_cn": "单手武器, 战弓",
+          "name_it": "Armi Bianche, Archi da Guerra",
+          "name_de": "Handwaffen, Kriegsbögen",
+          "name_es": "Armas de mano, Arcos de guerra",
+          "name_fr": "Armes de base, Arcs de guerre",
+          "points": 0,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapons, Thrusting spears, Shields",
+          "name_cn": "单手武器, 刺矛, 盾牌",
+          "name_it": "Armi Bianche, Picche, Scudi",
+          "name_de": "Handwaffen, Stoßspeere, Schilde",
+          "name_es": "Armas de mano, Lanzas largas, Escudos",
+          "name_fr": "Armes de base, Lances d’infanterie, Boucliers",
+          "points": 0,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Armadura ligera",
+          "name_fr": "Armure légère",
+          "points": 1,
+          "perModel": true,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Skirmishers (Replaces Open Order)",
+          "name_cn": "散兵(Replaces Open Order)",
+          "name_it": "Skirmishers (Replaces Open Order)",
+          "name_de": "Plänkler (Ersetzt Offene Ränge)",
+          "name_es": "Hostigadores (Reemplaza Formación Abierta)",
+          "name_fr": "Tirailleurs (Remplace Ordre Dispersé)",
+          "points": 0,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Veteran (Replaces Valour of Ages)",
+          "name_cn": "老兵(Replaces Valour of Ages)",
+          "name_it": "Veteran (Replaces Valour of Ages)",
+          "name_de": "Veteranen (Ersetzt Mut der Zeitalter)",
+          "name_es": "Veterano (sustituye Valor de las Eras)",
+          "name_fr": "Vétérans (Remplace Valeur des Âges)",
+          "points": 1,
+          "perModel": true,
+          "id": 2,
+          "active": true
+        },
+        {
+          "name_en": "Detachment",
+          "name_cn": "分遣队",
+          "name_de": "Abteilung",
+          "name_fr": "Détachement",
+          "name_es": "Destacamento",
+          "points": 0,
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Detachment, Elven Reflexes, Evasive, Fire & Flee, Open Order, Valour of Ages",
+        "name_cn": "分遣队, 精灵反应, 闪避, 游击, 开放阵型, 岁月的荣耀",
+        "name_it": "Detachment, Elven Reflexes, Evasive, Fire & Flee, Open Order, Valour of Ages",
+        "name_fr": "Détachement, Réflexes Elfiques, Esquiveur, Tir & Fuite, Ordre Dispersé, Valeur des Âges",
+        "name_es": "Destacamento, Reflejos Élficos, Evasivo, Disparar y Huir, Formación Abierta, Valor de las Eras",
+        "name_de": "Abteilung, Elfenreflexe, Ausweichen, Schießen und Verschwinden, Offene Ränge, Mut der Zeitalter"
+      },
+      "strength": 33,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Shadow Warriors",
+      "name_cn": "阴影战士",
+      "name_it": "Guerrieri Ombra",
+      "name_de": "Schattenkrieger",
+      "name_fr": "Guerriers Fantômes",
+      "name_es": "Guerreros Sombríos",
+      "id": "shadow-warriors.ydthkyn",
+      "points": 14,
+      "armyComposition": {
+        "high-elf-realms": { "category": "special" },
+        "the-chracian-warhost": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 unit of Shadow Warriors or Sisters of Avelorn per 1000 points",
+            "name_es": "0-1 unidad de Guerreros Sombríos o Hermanas de Avelorn por cada 1000 puntos",
+            "name_cn": "每1000分0-1个单位的阴影战士或阿瓦隆姐妹",
+            "name_fr": "0-1 unité de Guerriers Fantômes ou Sœurs d’Avelorn par tranche de 1000 points",
+            "name_de": "0-1 Einheit Schattenkrieger oder Schwestern von Avelorn pro 1.000 Punkte"
+          }
+        },
+        "sea-guard-garrison": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 unit of Shadow Warriors per 1000 points",
+            "name_es": "0-1 unidad de Guerreros Sombríos por cada 1000 puntos",
+            "name_cn": "每1000分0-1个单位的阴影战士",
+            "name_fr": "0-1 unité de Guerriers Fantômes par tranche de 1000 points",
+            "name_de": "0-1 Einheit Schattenkrieger pro 1.000 Punkte"
+          }
+        }
+      },
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Shadow Walker",
+          "name_cn": "影行者",
+          "name_it": "Shadow Walker",
+          "name_de": "Schattenmeister",
+          "name_es": "Caminante de las Sombras",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "name_fr": "Arpenteur des Ombres",
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Longbows",
+          "name_cn": "长弓",
+          "name_it": "Arco Lungo",
+          "name_de": "Langbögen",
+          "name_es": "Arco largo",
+          "points": 0,
+          "active": true,
+          "name_fr": "Arcs longs",
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Armadura ligera",
+          "points": 0,
+          "active": true,
+          "name_fr": "Armure légère",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_it": "Agguatatori",
+          "name_de": "Überfall",
+          "name_es": "Emboscadores",
+          "name_fr": "Embusqueurs",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_es": "0-1 por ejército",
+            "name_fr": "0-1 par armée"
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Chariot Runners",
+          "name_cn": "战车骑伴",
+          "name_it": "Scorta dei Carri",
+          "name_de": "Streitwagengarde",
+          "name_es": "Corredores de Carros",
+          "name_fr": "Escorteurs de Chars",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_es": "0-1 por ejército",
+            "name_fr": "0-1 par armée"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Feigned Flight",
+          "name_cn": "诱敌诈退",
+          "name_it": "Feigned Flight",
+          "name_de": "Vorgetäuschte Flucht",
+          "name_es": "Falsa Retirada",
+          "name_fr": "Fuite Feinte",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_es": "0-1 por ejército",
+            "name_fr": "0-1 par armée"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_it": "Ambushers",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "name_es": "Emboscadores",
+          "points": 0,
+          "perModel": true,
+          "armyComposition": "sea-guard-garrison",
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_es": "0-1 por ejército",
+            "name_fr": "0-1 par armée"
+          },
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Elven Reflexes, Evasive, Fire & Flee, Ithilmar Weapons, Move Through Cover, Scouts, Skirmishers, Veteran, Warriors of Nagarythe",
+        "name_cn": "精灵反应, 闪避, 游击, 伊瑟拉玛武器, 穿行掩体, 侦察, 散兵, 老兵, 纳伽瑞斯的勇士",
+        "name_it": "Riflessi Elfici, Evasione, Tirare e Fuggire, Ithilmar Weapons, Viaggiatore, Esploratori, Schermagliatori, Veterani, Warriors of Nagarythe",
+        "name_fr": "Réflexes Elfiques, Esquiveur, Tir & Fuite, Armes en Ithilmar, Mouvement à Couvert, Éclaireurs, Tirailleurs, Vétérans, Guerriers de Nagarythe",
+        "name_es": "Reflejos Élficos, Evasivo, Disparar y Huir, Armas de Ithilmar, Mover a Través de Cobertura, Exploradores, Hostigadores, Veterano, Guerreros de Nagarythe",
+        "name_de": "Elfenreflexe, Ausweichen, Schießen und Verschwinden, Ithilmar-Waffen, Durch Deckung bewegen, Kundschafter, Plänkler, Veteranen, Krieger aus Nagarythe"
+      },
+      "strength": 15
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Great Eagle",
+      "name_cn": "巨鹰{mount}",
+      "name_it": "Grandi Aquile",
+      "name_de": "Riesenadler",
+      "name_fr": "Grand Aigle",
+      "name_es": "Águila Gigante",
+      "id": "great-eagle.wpteronwto",
+      "points": 60,
+      "armyComposition": {
+        "high-elf-realms": { "category": "rare" },
+        "the-chracian-warhost": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-2 Great Eagles per 1000 points",
+            "name_es": "0-2 Águilas Gigantes por cada 1000 puntos",
+            "name_cn": "每1000分0-2巨鹰",
+            "name_fr": "0-2 Grands Aigles par tranche de 1000 points",
+            "name_de": "0-2 Riesenadler pro 1.000 Punkte"
+          }
+        },
+        "sea-guard-garrison": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-2 Great Eagles per 1000 points",
+            "name_es": "0-2 Águilas Gigantes por cada 1000 puntos",
+            "name_cn": "每1000分0-2巨鹰",
+            "name_fr": "0-2 Grands Aigles par tranche de 1000 points",
+            "name_de": "0-2 Riesenadler pro 1.000 Punkte"
+          }
+        }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Wicked claws, Serrated maw",
+          "name_cn": "恶毒之爪, 锯齿巨口",
+          "name_de": "Scheußliche Klauen, Gezackter Schnabel",
+          "name_es": "Garras crueles, Dientes serrados",
+          "name_fr": "Griffes mortelles, Gueule dentelée",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Close Order, Fear, Fly (10), Stomp Attacks (1), Swiftstride",
+        "name_cn": "紧密阵型, 恐惧, 飞行(10), 践踏攻击(1), 快速行进",
+        "name_it": "Formazione Serrata, Paura, Volo (10), Calpestamento (1), Passo Rapido",
+        "name_fr": "Ordre Serré, Peur, Vol (10), Attaques de Piétinement (1), Rapide",
+        "name_es": "Formación Cerrada, Miedo, Volar (10), Golpetazo (1), Zancada Veloz",
+        "name_de": "Geschlossene Ränge, Angst, Fliegen (10), Stampfattacken (1), Schnelle Bewegung"
+      }
+    },
+    {
+      "name_en": "Eagle-Claw Bolt Thrower",
+      "name_cn": "鹰爪弩炮",
+      "name_it": "Eagle-Claw Balista",
+      "name_de": "Adlerauge-Speerschleuder",
+      "name_fr": "Baliste Serre d’Aigle",
+      "name_es": "Lanzavirotes Garra de Águila",
+      "id": "eagle-claw-bolt-thrower.ddutptzybb",
+      "points": 70,
+      "armyComposition": {
+        "high-elf-realms": { "category": "rare" },
+        "the-chracian-warhost": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 Eagle-claw Bolt Thrower per 1000 points",
+            "name_es": "0-1 Lanzavirotes Garra de Águila por cada 1000 puntos",
+            "name_cn": "每1000分0-1鹰爪弩炮",
+            "name_fr": "0-1 Baliste Serre d’Aigle par tranche de 1000 points",
+            "name_de": "0-1 Adlerauge-Speerschleuder pro 1.000 Punkte"
+          }
+        },
+        "sea-guard-garrison": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-3 Eagle-claw Bolt Throwers per 1000 points",
+            "name_es": "0-3 Lanzavirotes Garra de Águila por cada 1000 puntos",
+            "name_cn": "每1000分0-3鹰爪弩炮",
+            "name_fr": "0-3 Balistes Serre d’Aigle par tranche de 1000 points",
+            "name_de": "0-1 Adlerauge-Speerschleuder pro 1.000 Punkte"
+          }
+        }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Repeater Bolt Thrower, Hand weapons",
+          "name_es": "Lanzavirotes de repetición, Armas de mano",
+          "name_cn": "连发弩炮, 单手武器",
+          "name_it": "Repeater bolt thrower, Arma Bianca",
+          "name_de": "Repetier-Speerschleuder, Handwaffen",
+          "name_fr": "Baliste à répétition, Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Armadura ligera",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Elven Reflexes, Skirmishers, Valour of Ages",
+        "name_cn": "精灵反应, 散兵, 岁月的荣耀",
+        "name_it": "Riflessi Elfici, Schermagliatori, Valore delle Ere",
+        "name_fr": "Réflexes Elfiques, Tirailleurs, Valeur des Âges",
+        "name_es": "Reflejos Élficos, Hostigadores, Valor de las Eras",
+        "name_de": "Elfenreflexe, Plänkler, Mut der Zeitalter"
+      }
+    },
+    {
+      "name_en": "Lothern Skycutter",
+      "name_cn": "洛瑟恩斩天艇",
+      "name_it": "Lothern Skycutter",
+      "name_de": "Himmelssegler von Lothern",
+      "name_fr": "Cotre Volant de Lothern",
+      "name_es": "Escolta Celeste de Lothern",
+      "id": "lothern-skycutters.aigjmiqj",
+      "points": 90,
+      "armyComposition": {
+        "high-elf-realms": {
+          "category": "special",
+          "notes": {
+            "name_en": "If your General has the Sea Guard Elven Honour, 0-1 Lothern Skycutter may be taken as a Special choice",
+            "name_cn": "如果你的主将选择海护卫精灵荣耀, 可以选0-1个洛瑟恩斩天艇可以作为特殊单位",
+            "name_fr": "Si votre Général a l’Honneur Elfique Garde Maritime, 0-1 Cotre Volant de Lothern peut être pris comme choix Spécial",
+            "name_es": "Si tu general tiene el Honor Élfico Guardia del Mar, puedes incluir 0-1 Escolta Celeste de Lothern como unidad especial",
+            "name_de": "Wenn dein General die Elfenehrung Seegarde hat, kann 0-1 Himmelssegler von Lothern als Eliteauswahl gewählt werden"
+          }
+        },
+        "sea-guard-garrison": { "category": "special" }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Cavalry spears, Shortbows, Wicked claws (Swiftfeather Roc)",
+          "name_cn": "骑兵长矛, 短弓, 恶毒之爪 (Swiftfeather Roc)",
+          "name_it": "Lancia Leggera, Archi Corti, Artigli Malvagi (Swiftfeather Roc)",
+          "name_de": "Kavalleriespeere, Kurzbögen, Scheußliche Krallen (Flinkfeder-Roch)",
+          "name_es": "Lanzas de caballería, Arcos cortos, Garras crueles (Swiftfeather Roc)",
+          "points": 0,
+          "active": true,
+          "name_fr": "Lances de cavalerie, Arcs courts, Griffes mortelles (Rokh d’Écume)",
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Eagle-Eye Bolt Thrower",
+          "name_cn": "鹰眼弩炮",
+          "name_it": "Eagle-Eye Balista",
+          "name_de": "Adlerauge-Speerschleuder",
+          "name_es": "Lanzavirotes Garra de Águila",
+          "points": 25,
+          "perModel": true,
+          "name_fr": "Baliste Œil-d’aigle",
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_it": "Ambushers",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "name_es": "Emboscadores",
+          "points": 10,
+          "perModel": true,
+          "armyComposition": "sea-guard-garrison",
+          "notes": {
+            "name_en": "0-1 unit per 1000 points",
+            "name_es": "0-1 unidad por cada 1000 puntos",
+            "name_cn": "每1000分0-1单位",
+            "name_fr": "0-1 unité par tranche de 1000 points",
+            "name_de": "0-1 Einheit pro 1.000 Punkte"
+          },
+          "id": 1,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Close Order, Fear, Fly (10), Elven Reflexes (Sea Guard Crew only), Impact Hits (D3+1), Swiftstride, Valour of Ages",
+        "name_cn": "紧密阵型, 恐惧, 飞行(10), 精灵反应(仅海卫组员), 撞击(D3+1), 快速行进, 岁月的荣耀",
+        "name_it": "Formazione Serrata, Paura, Volo (10), Riflessi Elfici (Sea Guard Crew only), Colpi da Impatto (D3+1), Passo Rapido, Valore delle Ere",
+        "name_fr": "Ordre Serré, Peur, Vol (10), Réflexes Elfiques (Équipage Garde Maritime uniquement), Touches d’Impact (D3+1), Rapide, Valeur des Âges",
+        "name_es": "Formación Cerrada, Miedo, Volar (10), Reflejos Élficos (solo la tripulación de la Guardia del Mar), Impactos por Carga (D3+1), Zancada Veloz, Valor de las Eras",
+        "name_de": "Geschlossene Ränge, Angst, Fliegen (10), Elfenreflexe (Nur Seegarde Besatzung), Aufpralltreffer (W3+1), Schnelle Bewegung, Mut der Zeitalter"
+      }
+    }
+  ],
+  "rare": [
+    {
+      "name_en": "Flamespyre Phoenix",
+      "name_cn": "炽焰凤凰",
+      "name_it": "Fenice di Fuoco",
+      "name_de": "Flammensäulen-Phönix",
+      "name_fr": "Phénix Spire-de-feu",
+      "name_es": "Fénix Pico Llameante",
+      "id": "flamespyre-phoenix.pdxgzph",
+      "points": 170,
+      "armyComposition": {
+        "high-elf-realms": { "category": "rare" },
+        "sea-guard-garrison": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 Flamespyre or Frostheart Phoenix per 1000 points",
+            "name_es": "0-1 Fénix Pico Llameante o Fénix Corazón Gélido por cada 1000 puntos",
+            "name_cn": "每1000分0-1炽焰凤凰或霜心凤凰",
+            "name_fr": "0-1 Phénix Spire-de-Feu ou Cœur-de-Givre par tranche de 1000 points",
+            "name_de": "0-1 Flammensäulen- oder Frostherzphönix pro 1.000 Punkte"
+          }
+        }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Wicked claws",
+          "name_cn": "恶毒之爪",
+          "name_it": "Artigli Malvagi",
+          "name_de": "Scheußliche Krallen",
+          "name_es": "Garras crueles",
+          "name_fr": "Griffes mortelles",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Armadura pesada",
+          "points": 0,
+          "active": true,
+          "name_fr": "Armure lourde",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Blessings of Asuryan, Close Order, Fear, Flaming Attacks, Fly (10), From the Ashes, Large Target, Stomp Attacks (2), Swiftstride, Wake of Fire",
+        "name_cn": "阿苏焉赐福, 紧密阵型, 恐惧, 火焰攻击, 飞行(10), 灰烬重生, 大型目标, 践踏攻击(2), 快速行进, 烈焰尾迹",
+        "name_fr": "Bienfaits d’Asuryan, Ordre Serré, Peur, Attaques Enflammées, Vol (10), Renaître des Cendres, Grande Cible, Attaques de Piétinement (2), Rapide, Sillage de Feu",
+        "name_it": "Blessings of Asuryan, Formazione Serrata, Paura, Attacchi a Base di Fuoco, Volo (10), From the Aashes, Bersaglio Grande, Calpestamento (2), Passo Rapido, Wake of Fire",
+        "name_es": "Bendiciones de Asuryan, Formación Cerrada, Miedo, Ataques Flamígeros, Volar (10), De las Cenizas, Objetivo Grande, Golpetazo (2), Zancada Veloz, Estela de Fuego",
+        "name_de": "Segnungen des Asuryan, Geschlossene Ränge, Angst, Flammenattacken, Fliegen (10), Aus der Asche, Großes Ziel, Stampfattacken (2), Schnelle Bewegung, Flammenschweif"
+      }
+    },
+    {
+      "name_en": "Frostheart Phoenix",
+      "name_cn": "霜心凤凰",
+      "name_it": "Fenice di Ghiaccio",
+      "name_de": "Frostherz-Phönix",
+      "name_fr": "Phénix Cœur-de-Givre",
+      "name_es": "Fénix Corazón Gélido",
+      "id": "frostheart-phoenix-.gyygbnwu",
+      "points": 205,
+      "armyComposition": {
+        "high-elf-realms": { "category": "rare" },
+        "sea-guard-garrison": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 Flamespyre or Frostheart Phoenix per 1000 points",
+            "name_es": "0-1 Fénix Pico Llameante o Fénix Corazón Gélido por cada 1000 puntos",
+            "name_cn": "每1000分0-1炽焰凤凰或霜心凤凰",
+            "name_fr": "0-1 Phénix Spire-de-Feu ou Cœur-de-Givre par tranche de 1000 points",
+            "name_de": "0-1 Flammensäulen- oder Frostherzphönix pro 1.000 Punkte"
+          }
+        }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Wicked claws",
+          "name_cn": "恶毒之爪",
+          "name_it": "Artigli Malvagi",
+          "name_de": "Scheußliche Krallen",
+          "name_es": "Garras crueles",
+          "name_fr": "Griffes mortelles",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_it": "Armatura Completa",
+          "name_de": "Plattenrüstung",
+          "name_es": "Armadura completa",
+          "points": 0,
+          "active": true,
+          "name_fr": "Armure de plate complète",
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Blizzard Aura, Close Order, Fear, Fly (9), Large Target, Stomp Attacks (2), Swiftstride",
+        "name_cn": "暴雪光环, 紧密阵型, 恐惧, 飞行(9), 大型目标, 践踏攻击(2), 快速行进",
+        "name_it": "Blizzard Aura, Formazione Serrata, Paura, Volo (9), Bersaglio Grande, Calpestamento (2), Passo Rapido",
+        "name_fr": "Aura de Blizzard, Ordre Serré, Peur, Vol (9), Grande Cible, Attaques de Piétinement (2), Rapide",
+        "name_es": "Aura de Ventisca, Formación Cerrada, Miedo, Volar (9), Objetivo Grande, Golpetazo (2), Zancada Veloz",
+        "name_de": "Eissturmaura, Geschlossene Ränge, Angst, Fliegen (9), Großes Ziel, Stampfattacken (2), Schnelle Bewegung"
+      }
+    },
+    {
+      "name_en": "Merwyrm",
+      "name_cn": "海龙兽",
+      "name_it": "Merwyrm",
+      "name_de": "Merwyrm",
+      "name_fr": "Wyrm des Mers",
+      "name_es": "Merwyrm",
+      "id": "merwyrms.ylqpdenfp",
+      "points": 200,
+      "armyComposition": {
+        "high-elf-realms": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 Rare choice if you include one or more Lothern Sea Guard unit",
+            "name_es": "0-1 opción Singular si incluyes una o más unidades de Guardia del Mar de Lothern",
+            "name_cn": "0-1 Rare choice if you include one或more Lothern Sea Guard unit",
+            "name_fr": "0-1 en tant que choix d’unité Rare si l’armée inclut au moins une unité de Garde Maritime de Lothern",
+            "name_de": "0-1 als Seltene Einheit, wenn mindestens eine Einheit Seegarde enthalten ist"
+          }
+        },
+        "sea-guard-garrison": { "category": "rare" }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Lashing talons, Serpentine tail, Briny breath",
+          "name_cn": "尖锐利爪, 蛇形尾击, 咸涩吐息",
+          "name_de": "Peitschende Krallen, Schlangenschwanz, Salziger Atem",
+          "name_es": "Garras Lacerantes, Cola Serpentina, Aliento Salino",
+          "name_fr": "Serres cinglantes, Queue de serpent, Souffle saumâtre",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour (Iridescent scales)",
+          "name_cn": "重甲(Iridescent scales)",
+          "name_de": "Schwere Rüstung (Schimmernde Schuppen)",
+          "name_es": "Armadura pesada (Escamas iridiscentes)",
+          "name_fr": "Armure lourde (Écailles irisées)",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Abyssal Cloak, Close Order, Enfeebling Cold, Impact Hits (D3), Large Target, Stomp Attacks (D3+1), Terror",
+        "name_cn": "深渊暗影, 紧密阵型, 极度深寒, 撞击(D3), 大型目标, 践踏攻击(D3+1), 惊骇",
+        "name_it": "Abyssal Cloak, Close Order, Enfeebling Cold, Impact Hits (D3), Large Target, Stomp Attacks (D3+1), Terror",
+        "name_fr": "Cape Abyssale, Ordre Serré, Froid Engourdissant, Touches d’Impact (D3), Grande Cible, Attaques de Piétinement (D3+1), Terreur",
+        "name_es": "Capa Abisal, Formación Cerrada, Frío Debilitante, Impactos por Carga (D3), Objetivo Grande, Golpetazo (D3+1), Terror",
+        "name_de": "Mantel des Abgrunds, Geschlossene Ränge, Entkräftende Kälte, Aufpralltreffer (W3), Großes Ziel, Stampfattacken (W3+1), Entsetzen"
+      },
+      "notes": {}
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "lmockhhm",
+  "armyComposition": "sea-guard-garrison",
+  "compositionRule": "open-war"
+}

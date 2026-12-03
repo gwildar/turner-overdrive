@@ -1,0 +1,2108 @@
+{
+  "name": "Barrow Kingdoms",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "tomb-kings-of-khemri",
+  "characters": [
+    {
+      "name_en": "Tomb King",
+      "name_cn": "古墓王",
+      "name_de": "Gruftkönig",
+      "name_es": "Tomb King",
+      "name_fr": "Roi des Tombes",
+      "name_it": "Re dei Sepolcri",
+      "id": "tomb-king.mlbmdf",
+      "points": 160,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generale",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "armyComposition": [
+            "tomb-kings-of-khemri",
+            "nehekharan-royal-hosts",
+            "barrow-kingdoms"
+          ],
+          "options": [
+            {
+              "name_en": "Arise!, Level 1 Wizard",
+              "name_cn": "唤醒!, 1级法师",
+              "name_it": "Risorgi!, Mago di 1° Livello",
+              "name_de": "Erhebt euch!, Level 1 Zauberer",
+              "name_fr": "Levez-vous!, Sorcier de Niveau 1",
+              "points": 35,
+              "notes": {
+                "name_en": "Must be Hierophant",
+                "name_cn": "Must be Hierophant",
+                "name_de": "Must be Hierophant",
+                "name_es": "Must be Hierophant",
+                "name_fr": "Must be Hierophant",
+                "name_it": "Must be Hierophant"
+              },
+              "armyComposition": "nehekharan-royal-hosts"
+            }
+          ],
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "The Hierophant",
+          "name_cn": "The Hierophant",
+          "name_it": "The Hierophant",
+          "name_de": "The Hierophant",
+          "name_fr": "The Hierophant",
+          "name_es": "The Hierophant",
+          "points": 0,
+          "exclusive": false,
+          "notes": {
+            "name_en": "Only available to General if given Arise and Level 1 Wizard",
+            "name_cn": "Only available to General if given Arise and Level 1 Wizard",
+            "name_de": "Only available to General if given Arise and Level 1 Wizard",
+            "name_es": "Only available to General if given Arise and Level 1 Wizard",
+            "name_fr": "Only available to General if given Arise and Level 1 Wizard",
+            "name_it": "Only available to General if given Arise and Level 1 Wizard"
+          },
+          "armyComposition": ["nehekharan-royal-hosts"],
+          "id": 1
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_it": "Arma Addizionale",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_fr": "Arme de base additionnelle",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Flail",
+          "name_cn": "连枷",
+          "name_it": "Flagello",
+          "name_de": "Flegel",
+          "name_fr": "Fléau",
+          "points": 3,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_it": "Grande Arma",
+          "name_de": "Zweihandwaffe",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "perModel": true,
+          "id": 3
+        },
+        {
+          "name_en": "Halberd",
+          "name_cn": "长戟",
+          "name_it": "Alabarda",
+          "name_de": "Hellebarde",
+          "name_fr": "Hallebarde",
+          "points": 3,
+          "perModel": true,
+          "id": 4
+        },
+        {
+          "name_en": "Cavalry spear",
+          "name_cn": "骑兵长矛",
+          "name_it": "Lancia Leggera",
+          "name_de": "Kavalleriespeer",
+          "name_fr": "Lance de cavalerie",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "if appropriately mounted",
+            "name_cn": "若处于骑乘状态",
+            "name_it": "solo a Cavallo, Carro o Cavalcature Mostruose",
+            "name_de": "sofern geeignet beritten",
+            "name_fr": "si monté"
+          },
+          "id": 5
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_it": "Scudo",
+          "name_de": "Schild",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "perModel": true,
+          "id": 0
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_it": "A Piedi",
+          "name_de": "Zu Fuß",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Skeletal Steed {tomb kings}",
+          "name_cn": "骷髅骏马 {tomb kings}",
+          "name_it": "Destriero Scheletrico",
+          "name_de": "Skelettpferd",
+          "name_fr": "Coursier Squelette",
+          "points": 12,
+          "id": 1
+        },
+        {
+          "name_en": "Barded Skeletal Steed",
+          "name_cn": "Barded Skeletal Steed",
+          "name_it": "Barded Destriero Scheletrico",
+          "name_de": "Barded Skelettpferd",
+          "name_fr": "Coursier Squelette Caparaçonné",
+          "points": 16,
+          "id": 2
+        },
+        {
+          "name_en": "Skeleton Chariot",
+          "name_cn": "骷髅战车",
+          "name_it": "Carro Scheletrico",
+          "name_de": "Skelettstreitwagen",
+          "name_fr": "Char Squelette",
+          "points": 35,
+          "id": 3
+        },
+        {
+          "name_en": "Khemrian Warsphinx",
+          "name_cn": "喀穆里征战斯芬克斯",
+          "name_it": "Sfinge da Guerra Khemriana",
+          "name_de": "Khemrische Kriegssphinx",
+          "name_fr": "Sphinx de Guerre de Khemri",
+          "points": 175,
+          "options": [
+            {
+              "name_en": "Additional Tomb Guard Crew #1",
+              "name_cn": "额外的古墓守卫组员 #1",
+              "name_it": "Guardia del Sepolco Aggiuntiva #1",
+              "name_de": "Kann bis zu zwei zusätzliche Gruftwächterbesatzungsmitglieder erhalten",
+              "name_fr": "Gardiens des Tombes supplémentaire #1",
+              "points": 10
+            },
+            {
+              "name_en": "Additional Tomb Guard Crew #2",
+              "name_cn": "额外的古墓守卫组员 #2",
+              "name_it": "Guardia del Sepolco Aggiuntiva #2",
+              "name_de": "Kann bis zu zwei zusätzliche Gruftwächterbesatzungsmitglieder erhalten",
+              "name_fr": "Gardiens des Tombes supplémentaire #2",
+              "points": 10
+            },
+            {
+              "name_en": "Envenomed sting",
+              "name_cn": "毒液尾刺",
+              "name_it": "Puntura Avvelenata",
+              "name_de": "Giftstachel",
+              "name_fr": "Dard venimeux",
+              "points": 5
+            },
+            {
+              "name_en": "Fiery roar",
+              "name_cn": "凶猛咆哮",
+              "name_it": "Ruggito Infuocato",
+              "name_de": "Flammendes Brüllen",
+              "name_fr": "Rugissement ardent",
+              "points": 20
+            }
+          ],
+          "id": 4
+        },
+        {
+          "name_en": "Necrolith Bone Dragon",
+          "name_cn": "死灵骨龙",
+          "name_it": "Drago Scheletrico Necrolitico",
+          "name_de": "Nekrolith Knochendrache",
+          "name_fr": "Dragon d’Os Nécrolithe",
+          "points": 195,
+          "id": 5
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_it": "Oggetti Magici",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 100,
+          "armyComposition": ["tomb-kings-of-khemri", "barrow-kingdoms"]
+        },
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_it": "Oggetti Magici",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": [
+            "weapon",
+            "armor",
+            "talisman",
+            "enchanted-item",
+            "arcane-item"
+          ],
+          "selected": [],
+          "maxPoints": 100,
+          "armyComposition": "nehekharan-royal-hosts",
+          "notes": {
+            "name_en": "Arcane items are only available if the Tomb King is a wizard",
+            "name_fr": "Les objets cabalistiques ne sont disponibles que si le Roi des Tombes est un sorcier."
+          }
+        }
+      ],
+      "lores": ["necromancy"],
+      "specialRules": {
+        "name_en": "Curse of the Necropolis, Dry as Dust, Flammable, Indomitable (2), Khopesh, My Will Be Done, Nehekharan Undead, Regeneration (5+)",
+        "name_cn": "墓地诅咒, 干枯如尘, 易燃, 顽强不屈(2), 霍佩什, 吾愿必达, 尼赫喀拉亡灵, 重生(5+)",
+        "name_de": "Fluch der Nekropole, Staubtrocken, Brennbar, Unverwüstlich (2), Chepesh, Mein Wille geschehe, Untote von Nehekhara, Regeneration (5+)",
+        "name_es": "Curse of the Necropolis, Dry as Dust, Flammable, Costrutto (2), Khopesh, My Will Be Done, Nehekharan Undead, Regeneration (5+)",
+        "name_fr": "Malédiction de la Nécropole, Desséchés, Inflammable, Indomptable (2), Khopesh, Que Ma Volonté Soit Faite, Morts-vivants de Nehekhara, Régénération (5+)",
+        "name_it": "Maledizione della Necropoli, Arido come Polvere, Suscettibile al Fuoco, Costrutto (2), Khopesh, Sia Fatta la Mia Volontà, Non Morti di Nehekharan, Rigenerazione (5+)"
+      },
+      "magic": {
+        "types": [
+          "weapon",
+          "armor",
+          "talisman",
+          "banner",
+          "enchanted-item",
+          "arcane-item"
+        ],
+        "maxPoints": 100,
+        "items": []
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1+ Tomb King or Tomb Prince, 0-1 Tomb King or High Priest per 1000 points",
+            "name_cn": "1+ Tomb King或古墓王子, 每1000分0-1古墓王或高等祭司",
+            "name_de": "1+ Gruftkönig oder Gruftprinz, 0-1 Gruftkönig or Hohepriester pro 1000 Punkte",
+            "name_es": "1+ Tomb King or Tomb Prince, 0-1 Tomb King or High Priest per 1000 points",
+            "name_fr": "1+ Roi des Tombes ou Prince des Tombes, 0-1 Roi des Tombes ou Grand Prêtre par tranche de 1000 points",
+            "name_it": "1+ Re dei Sepolcri i Principe dei Sepolcri, 0-1 Re dei Sepolcri i Sommo Sacerdote Liche ogni 1.000 punti"
+          }
+        },
+        "nehekharan-royal-hosts": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1+ Tomb King or Tomb Prince",
+            "name_cn": "1+ Tomb King或古墓王子",
+            "name_de": "1+ Gruftkönig or Gruftprinz",
+            "name_es": "1+ Tomb King or Tomb Prince",
+            "name_fr": "1+ Roi des Tombes ou Prince des Tombes",
+            "name_it": "1+ Re dei Sepolcri i Principe dei Sepolcri"
+          }
+        },
+        "barrow-kingdoms": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Tomb King or High Priest",
+            "name_cn": "每1000分0-1古墓王或高等祭司",
+            "name_de": "0-1 Gruftkönig or Hohepriester",
+            "name_es": "0-1 Tomb King or High Priest",
+            "name_fr": "0-1 Roi des Tombes ou Grand Prêtre",
+            "name_it": "0-1 Re dei Sepolcri i Sommo Sacerdote Liche"
+          }
+        }
+      }
+    },
+    {
+      "name_en": "Tomb Prince",
+      "name_cn": "古墓王子",
+      "name_de": "Gruftprinz",
+      "name_es": "Tomb Prince",
+      "name_fr": "Prince des Tombes",
+      "name_it": "Principe dei Sepolcri",
+      "id": "tomb-prince.khxtog",
+      "points": 90,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generale",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "armyComposition": [
+            "tomb-kings-of-khemri",
+            "nehekharan-royal-hosts",
+            "barrow-kingdoms"
+          ],
+          "options": [
+            {
+              "name_en": "Arise!, Level 1 Wizard",
+              "name_cn": "唤醒!, 1级法师",
+              "name_it": "Risorgi!, Mago di 1° Livello",
+              "name_de": "Erhebt euch!, Level 1 Zauberer",
+              "name_fr": "Levez-vous!, Sorcier de Niveau 1",
+              "points": 35,
+              "notes": {
+                "name_en": "Must be Hierophant",
+                "name_cn": "Must be Hierophant",
+                "name_de": "Must be Hierophant",
+                "name_es": "Must be Hierophant",
+                "name_fr": "Must be Hierophant",
+                "name_it": "Must be Hierophant"
+              },
+              "armyComposition": "nehekharan-royal-hosts"
+            },
+            {
+              "name_en": "Arch Hierophant",
+              "name_cn": "Arch Hierophant",
+              "name_it": "Arch Hierophant",
+              "name_de": "Arch Hierophant",
+              "name_fr": "Arch Hierophant",
+              "name_es": "Arch Hierophant",
+              "points": 0,
+              "compositionRule": "battle-march"
+            }
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "The Hierophant",
+          "name_cn": "The Hierophant",
+          "name_it": "The Hierophant",
+          "name_de": "The Hierophant",
+          "name_fr": "The Hierophant",
+          "name_es": "The Hierophant",
+          "points": 0,
+          "exclusive": false,
+          "notes": {
+            "name_en": "Only available to General if given Arise and Level 1 Wizard",
+            "name_cn": "Only available to General if given Arise and Level 1 Wizard",
+            "name_de": "Only available to General if given Arise and Level 1 Wizard",
+            "name_es": "Only available to General if given Arise and Level 1 Wizard",
+            "name_fr": "Only available to General if given Arise and Level 1 Wizard",
+            "name_it": "Only available to General if given Arise and Level 1 Wizard"
+          },
+          "armyComposition": ["nehekharan-royal-hosts"],
+          "id": 1
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_it": "Arma Addizionale",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_fr": "Arme de base additionnelle",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Flail",
+          "name_cn": "连枷",
+          "name_it": "Flagello",
+          "name_de": "Flegel",
+          "name_fr": "Fléau",
+          "points": 3,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_it": "Grande Arma",
+          "name_de": "Zweihandwaffe",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "perModel": true,
+          "id": 3
+        },
+        {
+          "name_en": "Halberd",
+          "name_cn": "长戟",
+          "name_it": "Alabarda",
+          "name_de": "Hellebarde",
+          "name_fr": "Hallebarde",
+          "points": 3,
+          "perModel": true,
+          "id": 4
+        },
+        {
+          "name_en": "Cavalry spear",
+          "name_cn": "骑兵长矛",
+          "name_it": "Lancia Leggera",
+          "name_de": "Kavalleriespeer",
+          "name_fr": "Lance de cavalerie",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "if appropriately mounted",
+            "name_cn": "若处于骑乘状态",
+            "name_it": "solo a Cavallo, Carro o Cavalcature Mostruose",
+            "name_de": "sofern geeignet beritten",
+            "name_fr": "si monté"
+          },
+          "id": 5
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_it": "Scudo",
+          "name_de": "Schild",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "perModel": true,
+          "id": 0
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_it": "A Piedi",
+          "name_de": "Zu Fuß",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Skeletal Steed {tomb kings}",
+          "name_cn": "骷髅骏马 {tomb kings}",
+          "name_it": "Destriero Scheletrico",
+          "name_de": "Skelettpferd",
+          "name_fr": "Coursier Squelette",
+          "points": 12,
+          "id": 1
+        },
+        {
+          "name_en": "Barded Skeletal Steed",
+          "name_cn": "Barded Skeletal Steed",
+          "name_it": "Barded Destriero Scheletrico",
+          "name_de": "Barded Skelettpferd",
+          "name_fr": "Coursier Squelette Caparaçonné",
+          "points": 16,
+          "id": 2
+        },
+        {
+          "name_en": "Skeleton Chariot",
+          "name_cn": "骷髅战车",
+          "name_it": "Carro Scheletrico",
+          "name_de": "Skelettstreitwagen",
+          "name_fr": "Char Squelette",
+          "points": 35,
+          "id": 3
+        },
+        {
+          "name_en": "Necrolith Bone Dragon",
+          "name_cn": "死灵骨龙",
+          "name_it": "Drago Scheletrico Necrolitico",
+          "name_de": "Nekrolith Knochendrache",
+          "name_fr": "Dragon d’Os Nécrolithe",
+          "points": 195,
+          "armyComposition": "barrow-kingdoms",
+          "notes": { "name_en": "Only available to General" },
+          "id": 4
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_it": "Oggetti Magici",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 50,
+          "armyComposition": [
+            "tomb-kings-of-khemri",
+            "mortuary-cults",
+            "barrow-kingdoms"
+          ]
+        },
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_it": "Oggetti Magici",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": [
+            "weapon",
+            "armor",
+            "talisman",
+            "enchanted-item",
+            "arcane-item"
+          ],
+          "selected": [],
+          "maxPoints": 50,
+          "armyComposition": "nehekharan-royal-hosts",
+          "notes": {
+            "name_en": "Arcane items are only available if the Tomb Prince is a wizard",
+            "name_fr": "Les objets cabalistiques ne sont disponibles que si le Prince des Tombes est un sorcier."
+          }
+        }
+      ],
+      "lores": ["necromancy"],
+      "specialRules": {
+        "name_en": "Curse of the Necropolis, Dry as Dust, Flammable, Indomitable (2), Khopesh, My Will Be Done, Nehekharan Undead, Regeneration (5+)",
+        "name_cn": "墓地诅咒, 干枯如尘, 易燃, 顽强不屈(2), 霍佩什, 吾愿必达, 尼赫喀拉亡灵, 重生(5+)",
+        "name_de": "Fluch der Nekropole, Staubtrocken, Brennbar, Unverwüstlich (2), Chepesh, Mein Wille geschehe, Untote von Nehekhara, Regeneration (5+)",
+        "name_es": "Curse of the Necropolis, Dry as Dust, Flammable, Indomitable (2), Khopesh, My Will Be Done, Nehekharan Undead, Regeneration (5+)",
+        "name_fr": "Malédiction de la Nécropole, Desséchés, Inflammable, Indomptable (2), Khopesh, Que Ma Volonté Soit Faite, Morts-vivants de Nehekhara, Régénération (5+)",
+        "name_it": "Maledizione della Necropoli, Arido come Polvere, Suscettibile al Fuoco, Costrutto (2), Khopesh, Sia Fatta la Mia Volontà, Non Morti di Nehekharan, Rigenerazione (5+)"
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1+ Tomb King or Tomb Prince",
+            "name_cn": "1+ Tomb King或古墓王子",
+            "name_de": "1+ Gruftkönig or Gruftprinz",
+            "name_es": "1+ Tomb King or Tomb Prince",
+            "name_fr": "1+ Roi des Tombes ou Prince des Tombes",
+            "name_it": "1+ Re dei Sepolcri i Principe dei Sepolcri"
+          }
+        },
+        "nehekharan-royal-hosts": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1+ Tomb King or Tomb Prince",
+            "name_cn": "1+ Tomb King或古墓王子",
+            "name_de": "1+ Gruftkönig or Gruftprinz",
+            "name_es": "1+ Tomb King or Tomb Prince",
+            "name_fr": "1+ Roi des Tombes ou Prince des Tombes",
+            "name_it": "1+ Re dei Sepolcri i Principe dei Sepolcri"
+          }
+        },
+        "mortuary-cults": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Tomb Prince or Arch Necrotect per 1000 points",
+            "name_cn": "每1000分0-1古墓王子或古墓大技师",
+            "name_de": "0-1 Gruftprinz oder Erznekrotekt pro 1000 Punkte",
+            "name_es": "",
+            "name_fr": "0-1 Prince des Tombes ou Archi-Nécrotecte par tranche de 1000 points",
+            "name_it": "0-1 Principe dei Sepolcri o Gran Necrotetto ogni 1.0000 punti"
+          }
+        },
+        "barrow-kingdoms": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1+ Tomb Prince or Royal Herald",
+            "name_cn": "1+ Tomb Prince or Royal Herald",
+            "name_de": "1+ Tomb Prince or Royal Herald",
+            "name_es": "1+ Tomb Prince or Royal Herald",
+            "name_fr": "1+ Tomb Prince or Royal Herald",
+            "name_it": "1+ Tomb Prince or Royal Herald"
+          }
+        }
+      },
+      "magic": {
+        "types": [
+          "weapon",
+          "armor",
+          "talisman",
+          "banner",
+          "arcane-item",
+          "enchanted-item"
+        ],
+        "maxPoints": 50
+      }
+    },
+    {
+      "name_en": "Mortuary Priest",
+      "name_cn": "葬仪祭司",
+      "name_de": "Priester des Totenkults",
+      "name_es": "Mortuary Priest",
+      "name_fr": "Prêtre Mortuaire",
+      "name_it": "Sacerdote Liche",
+      "id": "mortuary-priest.icybrrom",
+      "points": 55,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generale",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "armyComposition": [
+            "tomb-kings-of-khemri",
+            "mortuary-cults",
+            "barrow-kingdoms"
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "The Hierophant",
+          "name_cn": "The Hierophant",
+          "name_it": "The Hierophant",
+          "name_de": "The Hierophant",
+          "name_fr": "The Hierophant",
+          "name_es": "The Hierophant",
+          "points": 0,
+          "exclusive": false,
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Battle Standard Bearer",
+          "name_cn": "战旗手",
+          "name_it": "Stendardo da Battaglia",
+          "name_de": "Armeestandartenträger",
+          "name_fr": "Porteur de la Grande Bannière",
+          "points": 25,
+          "magic": { "types": ["banner"], "maxPoints": 0 },
+          "armyComposition": "mortuary-cults",
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Wizard",
+          "name_cn": "法师",
+          "name_de": "Wizard",
+          "name_fr": "Sorcier",
+          "name_es": "Hechicero",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Level 1 Wizard",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_es": "Hechicero de Nivel 1",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Level 2 Wizard",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_es": "Hechicero de Nivel 2",
+              "points": 30,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_it": "A Piedi",
+          "name_de": "Zu Fuß",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Skeletal Steed {tomb kings}",
+          "name_cn": "骷髅骏马 {tomb kings}",
+          "name_it": "Destriero Scheletrico",
+          "name_de": "Skelettpferd",
+          "name_fr": "Coursier Squelette",
+          "points": 12,
+          "id": 1
+        },
+        {
+          "name_en": "Barded Skeletal Steed",
+          "name_cn": "Barded Skeletal Steed",
+          "name_it": "Barded Destriero Scheletrico",
+          "name_de": "Barded Skelettpferd",
+          "name_fr": "Coursier Squelette Caparaçonné",
+          "points": 16,
+          "id": 2
+        },
+        {
+          "name_en": "Necrolith Bone Dragon",
+          "name_cn": "死灵骨龙",
+          "name_it": "Drago Scheletrico Necrolitico",
+          "name_de": "Nekrolith Knochendrache",
+          "name_fr": "Dragon d’Os Nécrolithe",
+          "points": 195,
+          "armyComposition": "barrow-kingdoms",
+          "notes": { "name_en": "Only available to General" },
+          "id": 3
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_it": "Oggetti Magici",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": [
+            "weapon",
+            "armor-mages",
+            "talisman",
+            "arcane-item",
+            "enchanted-item"
+          ],
+          "selected": [],
+          "maxPoints": 50
+        },
+        {
+          "name_en": "Incantation Scrolls",
+          "name_cn": "Incantation Scrolls",
+          "name_it": "Incantation Scrolls",
+          "name_de": "Incantation Scrolls",
+          "name_fr": "Parchemins d’Incantation",
+          "types": ["incantation-scroll"],
+          "selected": [],
+          "maxPoints": 0,
+          "maxItemsPerCategory": 2
+        }
+      ],
+      "lores": ["elementalism", "illusion", "necromancy"],
+      "specialRules": {
+        "name_en": "Arise!, Curse of the Necropolis, Indomitable (1), Khopesh, Lore of Nehekhara, Nehekharan Undead, Regeneration (5+), From Beneath the Sands",
+        "name_cn": "唤醒!, 墓地诅咒, 顽强不屈(1), 霍佩什, 尼赫喀拉法系, 尼赫喀拉亡灵, 重生(5+), 黄沙裹尸",
+        "name_de": "Erhebt euch!, Fluch der Nekropole, Unverwüstlich (1), Chepesh, Lehre von Nehekhara, Untote von Nehekhara, Regeneration (5+), Aus dem Sand",
+        "name_es": "Arise!, Curse of the Necropolis, Indomitable (1), Khopesh, Lore of Nehekhara, Nehekharan Undead, Regeneration (5+), From Beneath the Sands",
+        "name_fr": "Levez-vous!, Malédiction de la Nécropole, Indomptable (1), Khopesh, Domaine de Nehekhara, Morts-vivants de Nehekhara, Régénération (5+), Surgis de Sous les Sables",
+        "name_it": "Risorgi!, Maledizione della Necropoli, Costrutto (1), Khopesh, Saperi di Nehekhara, Non Morti di Nehekharan, Rigenerazione (5+), Da sotto le sabbie"
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1+ High Priest or Mortuary Priest, 0-1 Tomb King or High Priest per 1000 points",
+            "name_cn": "1+ High Priest或葬仪祭司, 每1000分0-1古墓王或高等祭司",
+            "name_de": "1+ Hohepriester oder Priester des Totenkults, 0-1 Gruftkönig oder Hohepriester pro 1000 Punkte",
+            "name_es": "",
+            "name_fr": "1+ Grand Prêtre ou Prêtre Mortuaire, 0-1 Roi des Tombes ou Grand Prêtre par tranche de 1000 points",
+            "name_it": "1+ Sommo Sacerdote Liche o Sacerdote Liche, 0-1 Re dei Sepolcri o Sommo Sacerdote Liche ogni 1.000 punti"
+          }
+        },
+        "mortuary-cults": {
+          "category": "characters",
+          "notes": {
+            "name_en": "1+ High Priest or Mortuary Priest",
+            "name_cn": "1+ High Priest或葬仪祭司",
+            "name_de": "1+ Hohepriester oder Priester des Totenkults",
+            "name_es": "",
+            "name_fr": "1+ Grand Prêtre ou Prêtre Mortuaire",
+            "name_it": "1+ Sommo Sacerdote Liche o Sacerdote Liche"
+          }
+        },
+        "nehekharan-royal-hosts": { "category": "characters" },
+        "barrow-kingdoms": {
+          "category": "characters",
+          "lores": [
+            "battle-magic",
+            "dark-magic",
+            "elementalism",
+            "illusion",
+            "necromancy"
+          ],
+          "notes": {
+            "name_en": "1+ High Priest or Mortuary Priest",
+            "name_cn": "1+ High Priest或葬仪祭司",
+            "name_de": "1+ Hohepriester or Priester des Totenkults",
+            "name_es": "1+ High Priest or Mortuary Priest",
+            "name_fr": "1+ Grand Prêtre ou Prêtre Mortuaire",
+            "name_it": "1+ Sommo Sacerdote Liche o Sacerdote Liche"
+          }
+        }
+      },
+      "magic": { "items": [] }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Skeleton Archers",
+      "name_cn": "骷髅弓箭手",
+      "name_de": "Skelettbogenschützen",
+      "name_es": "Skeleton Archers",
+      "name_fr": "Archers Squelettes",
+      "name_it": "Scheletri Arcieri",
+      "id": "skeleton-archers.xogszug",
+      "points": 5,
+      "minimum": 10,
+      "maximum": 0,
+      "minDetachmentSize": 5,
+      "command": [
+        {
+          "name_en": "Master of Arrows (champion)",
+          "name_cn": "射艺大师(冠军)",
+          "name_it": "Maestro Arciere (campione)",
+          "name_de": "Meister der Bogen (Champion)",
+          "name_fr": "Maître des Flèches (champion)",
+          "points": 5,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Warbows",
+          "name_cn": "战弓",
+          "name_it": "Arco da Guerra",
+          "name_de": "Kriegsbogen",
+          "name_fr": "Arcs de guerre",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "points": 1,
+          "perModel": true,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Detachment",
+          "name_cn": "分遣队",
+          "name_de": "Abteilung",
+          "name_fr": "Détachement",
+          "name_it": "Distaccamento",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Arrows of Asaph, Detachment, Nehekharan Undead, Open Order, Regeneration (6+)",
+        "name_cn": "阿萨芙之箭, 分遣队, 尼赫喀拉亡灵, 开放阵型, 重生(6+)",
+        "name_de": "Pfeile der Asaph, Abteilung, Untote von Nehekhara, Offene Ränge, Regeneration (6+)",
+        "name_es": "Arrows of Asaph, Detachment, Nehekharan Undead, Open Order, Regeneration (6+)",
+        "name_fr": "Flèches d’Asaph, Détachement, Morts-vivants de Nehekhara, Ordre Dispersé, Régénération (6+)",
+        "name_it": "Formazione Aperta, Freccie di Asaph, Non morto di Nehekharan, Rigenerazione (6+), Distaccamento"
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ unit of Skeleton Warriors and/or Skeleton Archers",
+            "name_cn": "1+ 骷髅战士和/或骷髅弓箭手",
+            "name_de": "1+ Einheit von Skelettkriegern und/oder Skelettbogenschützen",
+            "name_es": "1+ unit of Skeleton Warriors and/or Skeleton Archers",
+            "name_fr": "1+ unité de Guerriers Squelette et/ou d’Archers Squelettes",
+            "name_it": "1+ Unità di Guarrieri Scheletri e/o Arcieri Scheletri"
+          }
+        },
+        "mortuary-cults": { "category": "core" },
+        "nehekharan-royal-hosts": { "category": "core" },
+        "barrow-kingdoms": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ unit of Skeleton Warriors and/or Skeleton Archers",
+            "name_cn": "1+ 骷髅战士和/或骷髅弓箭手",
+            "name_de": "1+ Einheit von Skelettkriegern und/oder Skelettbogenschützen",
+            "name_es": "1+ unit of Skeleton Warriors and/or Skeleton Archers",
+            "name_fr": "1+ unité de Guerriers Squelette et/ou d’Archers Squelettes",
+            "name_it": "1+ Unità di Guarrieri Scheletri e/o Arcieri Scheletri"
+          }
+        }
+      },
+      "strength": 55,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Skeleton Horse Archers",
+      "name_cn": "骷髅弓骑手",
+      "name_de": "Skelettbogenreiter",
+      "name_es": "Skeleton Horse Archers",
+      "name_fr": "Archers Squelettes à Cheval",
+      "name_it": "Arcieri a Cavallo Scheletrici",
+      "id": "skeleton-horse-archers.oonpbz",
+      "points": 11,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Master of Horse (champion)",
+          "name_cn": "马术大师(冠军)",
+          "name_it": "Signore dei Cavalli (campione)",
+          "name_de": "Meister der Reiter (Champion)",
+          "name_fr": "Maître des Chevaux (champion)",
+          "points": 6,
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Warbows",
+          "name_cn": "单手武器, 战弓",
+          "name_it": "Arma Bianca, Archi da Guerra",
+          "name_de": "Handwaffen, Kriegsbögen",
+          "name_fr": "Armes de base, Arcs de guerre",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_it": "Armatura Leggera",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Chariot Runners",
+          "name_cn": "战车骑伴",
+          "name_it": "Scorta ai Carri",
+          "name_de": "Streitwagengarde",
+          "name_fr": "Escorteurs de Chars",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Chariot Runners",
+          "name_cn": "战车骑伴",
+          "name_it": "Scorta ai Carri",
+          "name_de": "Streitwagengarde",
+          "name_fr": "Escorteurs de Chars",
+          "armyComposition": "nehekharan-royal-hosts",
+          "points": 0,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_it": "0-1 per 1000 punti",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Arrows of Asaph, Nehekharan Undead, Open Order, Regeneration (6+), Reserve Move, Scouts, Skirmishers, Swiftstride",
+        "name_cn": "阿萨芙之箭, 尼赫喀拉亡灵, 开放阵型, 重生(6+), 预备移动, 侦察, 散兵, 快速行进",
+        "name_de": "Pfeile der Asaph, Untote von Nehekhara, Offene Ränge, Regeneration (6+), Reservebewegung, Kundschafter, Plänkler, Schnelle Bewegung",
+        "name_es": "Arrows of Asaph, Nehekharan Undead, Open Order, Regeneration (6+), Reserve Move, Scouts, Skirmishers, Swiftstride",
+        "name_fr": "Flèches d’Asaph, Morts-vivants de Nehekhara, Ordre Dispersé, Régénération (6+), Mouvement de Réserve, Éclaireurs, Tirailleurs, Rapide",
+        "name_it": "Freccie di Asaph, Non morto di Nehekharan, Formazione Aperta, Rigenerazione (6+), Movimento Tattico, Esploratori, Schermagliatori, Passo Rapido"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "",
+        "name_it": ""
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": { "category": "core" },
+        "nehekharan-royal-hosts": { "category": "special" },
+        "mortuary-cults": { "category": "core" },
+        "barrow-kingdoms": { "category": "core" }
+      },
+      "strength": 5
+    },
+    {
+      "name_en": "Skeleton Skirmishers",
+      "name_cn": "骷髅散兵",
+      "name_de": "Skelettplänkler",
+      "name_es": "Skeleton Skirmishers",
+      "name_fr": "Tirailleurs Squelettes",
+      "name_it": "Scheletri Schermagliatori",
+      "id": "skeleton-skirmishers.nwndewudyh",
+      "points": 4,
+      "minimum": 5,
+      "maximum": 20,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapons, Warbows",
+          "name_cn": "单手武器, 战弓",
+          "name_it": "Arma Bianca, Archi da Guerra",
+          "name_de": "Handwaffen , Kriegsbogen",
+          "name_fr": "Armes de base, Arcs de guerre",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_it": "Scudi",
+          "name_de": "Schilde",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_it": "Agguato",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "points": 1,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_es": "0-1 per army",
+            "name_fr": "0-1 par armée"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_it": "Agguato",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "points": 0,
+          "perModel": true,
+          "armyComposition": "nehekharan-royal-hosts",
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_it": "0-1 per 1000 punti",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Shades of Death",
+          "name_cn": "Shades of Death",
+          "name_it": "Shades of Death",
+          "name_de": "Shades of Death",
+          "name_fr": "Shades of Death",
+          "points": 3,
+          "perModel": true,
+          "armyComposition": "barrow-kingdoms",
+          "notes": {
+            "name_en": "0-2 per army",
+            "name_cn": "0-2 per army",
+            "name_de": "0-2 pro Armee",
+            "name_es": "0-2 per army",
+            "name_fr": "0-2 par armée"
+          },
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Arrows of Asaph, Chariot Runners, Nehekharan Undead, Regeneration (6+), Skirmishers, Vanguard",
+        "name_cn": "阿萨芙之箭, 战车骑伴, 尼赫喀拉亡灵, 重生(6+), 散兵, 先锋",
+        "name_de": "Pfeile der Asaph, Streitwagengarde, Untote von Nehekhara, Regeneration (6+), Plänkler, Vorhut",
+        "name_es": "Arrows of Asaph, Chariot Runners, Nehekharan Undead, Regeneration (6+), Skirmishers, Vanguard",
+        "name_fr": "Flèches d’Asaph, Escorteurs de Chars, Morts-vivants de Nehekhara, Régénération (6+), Tirailleurs, Avant-garde",
+        "name_it": "Schermagliatori, Avanguardia, Freccie di Asaph, Non morto di Nehekharan, Rigenerazione (6+), Scorta dei Carri"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "",
+        "name_it": ""
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": { "category": "core" },
+        "nehekharan-royal-hosts": { "category": "special" },
+        "mortuary-cults": { "category": "core" },
+        "barrow-kingdoms": { "category": "core" }
+      },
+      "strength": 5
+    },
+    {
+      "name_en": "Skeleton Horsemen",
+      "name_cn": "骷髅骑手",
+      "name_de": "Skelettreiter",
+      "name_es": "Skeleton Horsemen",
+      "name_fr": "Cavaliers Squelettes",
+      "name_it": "Cavalieri Scheletrici",
+      "id": "skeleton-horsemen.xqsmfonteq",
+      "points": 11,
+      "minimum": 4,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Master of Horse (champion)",
+          "name_cn": "马术大师(冠军)",
+          "name_it": "Signore dei Cavalli(campione)",
+          "name_de": "Meister der Reiter (Champion)",
+          "name_fr": "Maître des Chevaux (champion)",
+          "points": 6,
+          "magic": {
+            "types": [
+              "weapon",
+              "armor",
+              "talisman",
+              "arcane-item",
+              "enchanted-item"
+            ],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Cavalry spears",
+          "name_cn": "骑兵长矛",
+          "name_it": "Lance Leggere",
+          "name_de": "Kavalleriespeere",
+          "name_fr": "Lances de cavalerie",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "No armour, Shields",
+          "name_cn": "无甲, 盾牌",
+          "name_it": "Senza Armatura, Scudi",
+          "name_de": "Keine Rüstung, Schilde",
+          "name_fr": "Pas d’armure, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Light armour, Shields",
+          "name_cn": "轻甲, 盾牌",
+          "name_it": "Armatura Leggera, Scudi",
+          "name_de": "Leichte Rüstung, Schilde",
+          "name_fr": "Armure légère, Boucliers",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Counter Charge",
+          "name_cn": "反制冲锋",
+          "name_it": "Contro Carica",
+          "name_de": "Gegenangriff",
+          "name_fr": "Contre-charge",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "每1000分0-1 单位",
+            "name_it": "Una ogni 1.000pti",
+            "name_de": "0-1 Einheit pro 1000 Punkte",
+            "name_fr": "0-1 unité par tranche de 1000 points"
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Noble Cavalry",
+          "name_cn": "Noble Cavalry",
+          "name_it": "Noble Cavalry",
+          "name_de": "Noble Cavalry",
+          "name_fr": "Noble Cavalry",
+          "points": 3,
+          "perModel": true,
+          "armyComposition": "barrow-kingdoms",
+          "notes": {
+            "name_en": "0-2 per army",
+            "name_cn": "0-2 per army",
+            "name_de": "0-2 pro Armee",
+            "name_es": "0-2 per army",
+            "name_fr": "0-2 par armée"
+          },
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Horde, Nehekharan Undead, Regeneration (6+), Swiftstride, Vanguard",
+        "name_cn": "紧密阵型, 部群, 尼赫喀拉亡灵, 重生(6+), 快速行进, 先锋",
+        "name_de": "Geschlossene Ränge, Horde, Untote von Nehekhara, Regeneration (6+), Schnelle Bewegung, Vorhut",
+        "name_es": "Close Order, Horde, Nehekharan Undead, Regeneration (6+), Swiftstride, Vanguard",
+        "name_fr": "Ordre Serré, Horde, Morts-vivants de Nehekhara, Régénération (6+), Rapide, Avant-garde",
+        "name_it": "Formazione Serrata, Orda, Non morto di Nehekharan, Rigenerazione (6+), Passo Rapido, Avanguardia"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "",
+        "name_it": ""
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": { "category": "core" },
+        "mortuary-cults": { "category": "core" },
+        "barrow-kingdoms": { "category": "core" }
+      },
+      "strength": 4
+    },
+    {
+      "name_en": "Skeleton Chariots",
+      "name_cn": "骷髅战车",
+      "name_de": "Skelettstreitwagen",
+      "name_es": "Skeleton Chariots",
+      "name_fr": "Chars Squelettes",
+      "name_it": "Carri Scheletrici",
+      "id": "skeleton-chariots.yugxbkdxe",
+      "points": 41,
+      "minimum": 1,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Master Charioteer (champion)",
+          "name_cn": "战车大师(冠军)",
+          "name_it": "Maestro Auriga (campione)",
+          "name_de": "Meister der Wagen (Champion)",
+          "name_fr": "Maître Aurige (champion)",
+          "points": 6,
+          "magic": {
+            "types": [
+              "weapon",
+              "armor",
+              "talisman",
+              "arcane-item",
+              "enchanted-item"
+            ],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Cavalry spears, Warbows",
+          "name_cn": "单手武器, 骑兵长矛, 战弓",
+          "name_it": "Arma Bianca, Lance Leggere, Archi da Guerra",
+          "name_de": "Handwaffen, Kavalleriespeere, Kriegsbögen",
+          "name_fr": "Armes de base, Lances de cavalerie, Arcs de guerre",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "4+",
+          "name_cn": "4+",
+          "name_it": "4+",
+          "name_de": "4+",
+          "name_fr": "4+",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "alwaysActive": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Finest Charioteers",
+          "name_cn": "Finest Charioteers",
+          "name_it": "Finest Charioteers",
+          "name_de": "Finest Charioteers",
+          "name_fr": "Finest Charioteers",
+          "points": 6,
+          "perModel": true,
+          "armyComposition": "barrow-kingdoms",
+          "notes": {
+            "name_en": "0-2 per army",
+            "name_cn": "0-2 per army",
+            "name_de": "0-2 pro Armee",
+            "name_es": "0-2 per army",
+            "name_fr": "0-2 par armée"
+          },
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Arrows of Asaph, Dry as Dust, Horde, Impact Hits (D3), Nehekharan Undead, Open Order, Regeneration (6+), Reserve Move, Swiftstride",
+        "name_cn": "阿萨芙之箭, 干枯如尘, 部群, 撞击(D3), 尼赫喀拉亡灵, 开放阵型, 重生(6+), 预备移动, 快速行进",
+        "name_de": "Pfeile der Asaph, Staubtrocken, Horde, Aufpralltreffer (W3), Untote von Nehekhara, Offene Ränge, Regeneration (6+), Reservebewegung, Schnelle Bewegung",
+        "name_es": "Arrows of Asaph, Dry as Dust, Horde, Impact Hits (D3), Nehekharan Undead, Open Order, Regeneration (6+), Reserve Move, Swiftstride",
+        "name_fr": "Flèches d’Asaph, Desséchés, Horde, Touches d’Impact (D3), Morts-vivants de Nehekhara, Ordre Dispersé, Régénération (6+), Mouvement de Réserve, Rapide",
+        "name_it": "Formazione Aperta, Movimento Tattico, Passo Rapido, Frecce di Asaph, Arido come Polvere, Orda, Colpi di Impatto (D3), Non morto di Nehekharan, Rigenerazione (6+)"
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": { "category": "core" },
+        "nehekharan-royal-hosts": {
+          "category": "core",
+          "notes": {
+            "name_en": "1+ unit of Skeleton Chariots",
+            "name_cn": "1+ 骷髅战车",
+            "name_de": "1+ Einheit Skelettstreitwagen",
+            "name_es": "",
+            "name_fr": "1+ unité de Chars Squelettes",
+            "name_it": "1+ unità di Carri Scheletrici"
+          }
+        },
+        "mortuary-cults": { "category": "special" },
+        "barrow-kingdoms": { "category": "core" }
+      },
+      "strength": 1
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Necroserpents",
+      "name_cn": "死亡蛇灵",
+      "name_it": "Necroserpenti",
+      "name_de": "Wächterschlangen",
+      "name_es": "Necroserpents",
+      "name_fr": "Nécroserpents",
+      "id": "necroserpents-special.xrsapjl",
+      "points": 38,
+      "minimum": 2,
+      "maximum": 0,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Lashing tails and venomous fangs (Hand weapons)",
+          "name_cn": "鞭击蛇尾和毒液獠牙(单手武器)",
+          "name_it": "Code Sferzanti e Zanne Velenose (contano come Armi Bianche)",
+          "name_de": "Peitschenschwänze und Giftfänge (Handwaffen)",
+          "name_es": "Lashing tails and venomous fangs (Hand weapons)",
+          "name_fr": "Queues fouettardes et crocs venimeux (Armes de base)",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "The Terrors Below",
+          "name_cn": "地下恐惧",
+          "name_it": "Terrori Sottostanti",
+          "name_de": "Der Schrecken von unten",
+          "name_fr": "Les Horreurs d’En dessous",
+          "points": 2,
+          "perModel": true,
+          "armyComposition": "mortuary-cults",
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Ambushers, Armoured Hide (1), Impact Hits (1), Indomitable (1), Move Through Cover, Nehekharan Undead, Open Order, Poisoned Attacks, Regeneration (6+), Swiftstride",
+        "name_cn": "伏击, 坚硬皮肤(1), 撞击(1), 顽强不屈(1), 穿行掩体, 尼赫喀拉亡灵, 开放阵型, 淬毒攻击, 重生(6+), 快速行进",
+        "name_it": "Agguato, Pelle a Scaglie (1), Colpi da Impatto (1), Indomito (1), Viaggiatore, Non Morto di Nehekharan, Formazione Aperta, Attacchi Venefici, Rigenerazione (6+), Passo Rapido",
+        "name_de": "Überfall, Zähe Haut (1), Aufpralltreffer (1), Unverwüstlich (1), Durch Deckung bewegen, Untote von Nehekhara, Offene Ränge, Giftattacken, Regeneration (6+), Schnelle Bewegung",
+        "name_es": "Ambushers, Armoured Hide (1), Impact Hits (1), Indomitable (1), Move Through Cover, Nehekharan Undead, Open Order, Poisoned Attacks, Regeneration (6+), Swiftstride",
+        "name_fr": "Embusqueurs, Peau Blindée (1), Touches d’Impact (1), Indomptable (1), Mouvement à Couvert, Morts-vivants de Nehekhara, Ordre Dispersé, Attaques Empoisonnées, Régénération (6+), Rapide"
+      },
+      "armyComposition": {
+        "mortuary-cults": { "category": "special" },
+        "barrow-kingdoms": { "category": "special" }
+      },
+      "strength": 2
+    },
+    {
+      "name_en": "Sepulchral Stalkers",
+      "name_cn": "幽冥行者",
+      "name_de": "Grabjäger",
+      "name_es": "Sepulchral Stalkers",
+      "name_fr": "Rôdeurs Sépulcraux",
+      "name_it": "Cacciatore dei Sepolcri",
+      "id": "sepulchral-stalkers.uwmfqkha",
+      "points": 49,
+      "minimum": 2,
+      "maximum": 0,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Halberds, Writhing tails, Petrifying gaze",
+          "name_cn": "单手武器, 长戟, 摇摆蛇尾, 石化凝视",
+          "name_it": "Arma Bianca, Alabarde, Code Contorte, Sguardo Pietrificante",
+          "name_de": "Handwaffen, Hellebarden, Windende Schwänze, Versteinender Blick",
+          "name_fr": "Armes de base, Hallebardes, Queues sinueuses, Regard pétrificateur",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_it": "Agguato",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "points": 2,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_es": "0-1 per army",
+            "name_fr": "0-1 par armée"
+          },
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Indomitable (1), Nehekharan Undead, Regeneration (6+), Swiftstride",
+        "name_cn": "紧密阵型, 顽强不屈(1), 尼赫喀拉亡灵, 重生(6+), 快速行进",
+        "name_de": "Geschlossene Ränge, Unverwüstlich (1), Untote von Nehekhara, Regeneration (6+), Schnelle Bewegung",
+        "name_es": "Close Order, Indomitable (1), Nehekharan Undead, Regeneration (6+), Swiftstride",
+        "name_fr": "Ordre Serré, Indomptable (1), Morts-vivants de Nehekhara, Régénération (6+), Rapide",
+        "name_it": "Formazione Serrata, Costrutto (1), Non morto di Nehekharan, Rigenerazione (6+), Passo Rapido"
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": { "category": "special" },
+        "mortuary-cults": { "category": "special" },
+        "barrow-kingdoms": { "category": "special" }
+      },
+      "strength": 10
+    },
+    {
+      "name_en": "Necropolis Knights",
+      "name_cn": "墓地骑士",
+      "name_de": "Nekropolenritter",
+      "name_es": "Necropolis Knights",
+      "name_fr": "Chevaliers de la Nécropole",
+      "name_it": "Cavalieri della Necropoli",
+      "id": "necropolis-knights.zsdvpdgoe",
+      "points": 54,
+      "minimum": 2,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Necropolis Captain (champion)",
+          "name_cn": "墓地队长(冠军)",
+          "name_it": "Capitano della Necropoli (Campione)",
+          "name_de": "Hauptmann der Nekropolenritter (Champion)",
+          "name_fr": "Capitaine de la Nécropole (champion)",
+          "points": 7,
+          "magic": {
+            "types": [
+              "weapon",
+              "armor",
+              "talisman",
+              "arcane-item",
+              "enchanted-item"
+            ],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 7,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 7,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Cavalry spears, Hand weapons (Lashing tails)",
+          "name_cn": "单手武器, 骑兵长矛, 单手武器(Lashing tails)",
+          "name_it": "Arma Bianca, Lance Leggere, Code sferzanti (conta come Arma Bianca)",
+          "name_de": "Handwaffen, Kavalleriespeere, Handwaffen (Peitschenschwänze)",
+          "name_fr": "Armes de base, Lances de cavalerie, Armes de base (Queues fouettardes)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour, Shields",
+          "name_cn": "轻甲, 盾牌",
+          "name_it": "Armatura Leggera, Scudi",
+          "name_de": "Leichte Rüstung, Schilde",
+          "name_fr": "Armure légère, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Great weapon for Captain only",
+          "name_cn": "仅墓地队长装备重型武器",
+          "name_it": "Grande Arma solo per Capitano della Necropoli",
+          "name_de": "Zweihandwaffe (nur Hauptmann)",
+          "name_fr": "Arme lourde pour le Capitaine uniquement",
+          "points": 3,
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Armoured Hide (1), Cleaving Blow, Close Order, Impact Hits (1), Indomitable (1), Khopesh, Nehekharan Undead, Poisoned Attacks, Regeneration (6+), Swiftstride",
+        "name_cn": "坚硬皮肤(1), 劈裂打击, 紧密阵型, 撞击(1), 顽强不屈(1), 霍佩什, 尼赫喀拉亡灵, 淬毒攻击, 重生(6+), 快速行进",
+        "name_de": "Zähe Haut (1), Spaltender Hieb, Geschlossene Ränge, Aufpralltreffer (1), Unverwüstlich (1), Chepesh, Untote von Nehekhara, Giftattacken, Regeneration (6+), Schnelle Bewegung",
+        "name_es": "Armoured Hide (1), Cleaving Blow, Close Order, Impact Hits (1), Indomitable (1), Khopesh, Nehekharan Undead, Poisoned Attacks, Regeneration (6+), Swiftstride",
+        "name_fr": "Peau Blindée (1), Coup de Fendoir, Ordre Serré, Touches d’Impact (1), Indomptable (1), Khopesh, Morts-vivants de Nehekhara, Attaques Empoisonnées, Régénération (6+), Rapide",
+        "name_it": "Pelle a Scaglie (1), Coplo di Grazia (solo cavalieri), Formazione Serrata, Colpi di Impatto (1), Costrutto (1), Khopesh, Rigenerazione (6+), Non morto di Nehekharan, Attacchi Venefici (Necroserpenti), Passo Rapido"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "",
+        "name_it": ""
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": { "category": "special" },
+        "nehekharan-royal-hosts": { "category": "special" },
+        "barrow-kingdoms": { "category": "special" }
+      },
+      "strength": 2
+    },
+    {
+      "name_en": "Khemrian Warsphinx",
+      "name_cn": "喀穆里征战斯芬克斯",
+      "name_de": "Khemrische Kriegssphinx",
+      "name_es": "Khemrian Warsphinx",
+      "name_fr": "Sphinx de Guerre de Khemri",
+      "name_it": "Sfinge da Guerra Khemriana",
+      "id": "khemrian-warsphinx.lzskmcjij",
+      "points": 175,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Wicked claws (Warsphinx), Hand weapons (Tomb Guard Crew only), Cavalry spears (Tomb Guard Crew only), Shortbows (Tomb Guard Crew only)",
+          "name_cn": "恶毒之爪(征战斯芬克斯), 单手武器(仅古墓守卫组员), 骑兵长矛(仅古墓守卫组员), 短弓(仅古墓守卫组员)",
+          "name_it": "Artigli Malvagi (Sfinge da Guerra Khemriana), Armi Bianche (Guardia dei Sepolcri), Lance Leggere (Guardia dei Sepolcri) and Archi Corti (Guardia dei Sepolcri)",
+          "name_de": "Scheußliche Krallen (Kriegssphinx), Handwaffen (Gruftwächter), Kavalleriespeere (Gruftwächter), Kurzbogen (Gruftwächter)",
+          "name_fr": "Griffes mortelles (Sphinx de Guerre), Armes de base (Aurige Gardien des Tombes uniquement), Lances de cavalerie (Aurige Gardien des Tombes uniquement), Arcs courts (Aurige Gardien des Tombes uniquement)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "5+",
+          "name_cn": "5+",
+          "name_de": "5+",
+          "name_es": "5+",
+          "name_fr": "5+",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "May add up to two additional Tomb Guard Crew",
+          "name_cn": "可以增加至多两个额外的古墓守卫组员",
+          "name_it": "Guardia dei Sepolcri Addizionale (0-2)",
+          "name_de": "Kann bis zu zwei zuzätzliche Gruftwächterbesatzungsmitglieder erhalten",
+          "name_fr": "Peut ajouter jusqu’à deux Gardiens des Tombes supplémentaires",
+          "points": 10,
+          "perModel": true,
+          "stackable": true,
+          "minimum": 0,
+          "maximum": 2,
+          "id": 0
+        },
+        {
+          "name_en": "Envenomed sting",
+          "name_cn": "毒液尾刺",
+          "name_it": "Aculeo avvelenato",
+          "name_de": "Giftstachel",
+          "name_fr": "Dard venimeux",
+          "points": 5,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Fiery roar",
+          "name_cn": "凶猛咆哮",
+          "name_it": "Ruggito Infuocato",
+          "name_de": "Flammendes Brüllen",
+          "name_fr": "Rugissement ardent",
+          "points": 20,
+          "perModel": true,
+          "id": 2
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Arrows of Asaph, Cleaving Blow (Tomb Guard Crew only), Close Order, Howdah, Indomitable (2), Khopesh (Tomb Guard Crew only), Large Target, Nehekharan Undead, Regeneration (6+), Stomp Attacks (D3), Terror",
+        "name_cn": "阿萨芙之箭, 劈裂打击(仅古墓守卫组员), 紧密阵型, 驼轿, 顽强不屈(2), 霍佩什(仅古墓守卫组员), 大型目标, 尼赫喀拉亡灵, 重生(6+), 践踏攻击(D3), 惊骇",
+        "name_de": "Pfeile der Asaph, Spaltender Hieb (nur Gruftwächter), Geschlossene Ränge, Sänfte, Unverwüstlich (2), Chepesh (nur Gruftwächter, Großes Ziel, Unote von Nehekhara, Regeneration (6+), Stampfattacken (W3), Entsetzen",
+        "name_es": "Arrows of Asaph, Cleaving Blow (Tomb Guard Crew only), Close Order, Howdah, Indomitable (2), Khopesh (Tomb Guard Crew only), Large Target, Nehekharan Undead, Regeneration (6+), Stomp Attacks (D3), Terror",
+        "name_fr": "Flèches d’Asaph, Coup de Fendoir (Aurige Gardien des Tombes uniquement), Ordre Serré, Howdah, Indomptable (2), Khopesh (Aurige Gardien des Tombes uniquement), Grande Cible, Morts-vivants de Nehekhara, Régénération (6+), Attaques de Piétinement (D3), Terreur",
+        "name_it": "Freccie di Asaph, Coplo di Grazia (solo Guardie dei Sepolcri), Palanchino, Costrutto (2), Bersaglio Grande, Rigenerazione (6+), Khopesh (solo Guardie dei Sepolcri), Non morto di Nehekharan, Calpestamento (D3), Terrore, Formazione Serrata"
+      },
+      "notes": {
+        "name_en": "0-2 Khemrian Warsphinx (not counting character mounts) per 1000 points",
+        "name_cn": "每1000分0-2喀穆里征战斯芬克斯(not counting character mounts)",
+        "name_de": "0-2 Khemrianische Kriegsshinx (Charaktermodell-Reittiere nicht mitgezählt) pro 1000 Punkte",
+        "name_es": "0-2 Khemrian Warsphinx (not counting character mounts) per 1000 points",
+        "name_fr": "0-2 Sphinx de Guerre de Khemri (sans compter les montures des personnages) par tranche de 1000 points",
+        "name_it": "0-2 Sfinge da Guerra Khemriana (senza contare le montature dei personaggi) ogni 1.000 punti"
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": { "category": "special" },
+        "nehekharan-royal-hosts": { "category": "special" },
+        "barrow-kingdoms": {
+          "category": "special",
+          "notes": {
+            "name_en": "0-2 Khemrian Warsphinx or Tomb Scorpions per 1000 points",
+            "name_cn": "0-2 Khemrian Warsphinx or Tomb Scorpions per 1000 points",
+            "name_de": "0-2 Khemrian Warsphinx or Tomb Scorpions per 1000 points",
+            "name_es": "0-2 Khemrian Warsphinx or Tomb Scorpions per 1000 points",
+            "name_fr": "0-2 Khemrian Warsphinx or Tomb Scorpions per 1000 points",
+            "name_it": "0-2 Khemrian Warsphinx or Tomb Scorpions per 1000 points"
+          }
+        }
+      }
+    }
+  ],
+  "rare": [
+    {
+      "name_en": "Necrolith Colossus",
+      "name_cn": "死灵巨像",
+      "name_de": "Nekrolith-Koloss",
+      "name_es": "Necrolith Colossus",
+      "name_fr": "Colosse Nécrolithe",
+      "name_it": "Colosso Necrolitico",
+      "id": "necrolith-colossus.sbzhqjejk",
+      "points": 160,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Paired great khopeshes",
+          "name_cn": "成对巨型霍佩什",
+          "name_it": "Grandi Khopesh Gemelle",
+          "name_de": "Riesiges Chepesh Paar",
+          "name_fr": "Paire de grands khopeshs",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_it": "Armatura Pesante",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Indomitable (2), Large Target, Nehekharan Undead, Regeneration (6+), Stomp Attacks (D3), Terror, Timmm-berrr!, Unstoppable Assault",
+        "name_cn": "紧密阵型, 顽强不屈(2), 大型目标, 尼赫喀拉亡灵, 重生(6+), 践踏攻击(D3), 惊骇, 倒啦！, 无阻突袭",
+        "name_de": "Geschlossene Ränge, Unverwüstlich (2), Großes Zield, Untote von Nehekhara, Regeneration (6+), Stampfattacken (W3), Entsetzen, Baum fällt!, Unaufhaltsamer Angriff",
+        "name_es": "Close Order, Indomitable (2), Large Target, Nehekharan Undead, Regeneration (6+), Stomp Attacks (D3), Terror, Timmm-berrr!, Unstoppable Assault",
+        "name_fr": "Ordre Serré, Indomptable (2), Grande Cible, Morts-vivants de Nehekhara, Régénération (6+), Attaques de Piétinement (D3), Terreur, Timmm-berrr!, Assaut Inexorable",
+        "name_it": "Formazione Serrata, Costrutto (2), Bersaglio Grande, Terrore, Rigenerazione (6+), Calpestamento (D3), Timmm-berrr!, Assalto Inarrestabile, Non morto di Nehekharan"
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": { "category": "rare" },
+        "mortuary-cults": { "category": "rare" },
+        "barrow-kingdoms": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_cn": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_de": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_es": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_fr": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_it": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points"
+          }
+        }
+      }
+    },
+    {
+      "name_en": "Winged Warsphinx",
+      "name_cn": "Winged Warsphinx",
+      "name_de": "Winged Warsphinx",
+      "name_es": "Winged Warsphinx",
+      "name_fr": "Sphinx de Guerre Ailé",
+      "name_it": "Winged Warsphinx",
+      "id": "winged-warsphinx.gwogwlw",
+      "points": 180,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Wicked claws",
+          "name_cn": "恶毒之爪",
+          "name_it": "Artigli Malvagi",
+          "name_de": "Scheußliche Krallen",
+          "name_fr": "Griffes mortelles",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Heavy armour",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Envenomed sting",
+          "name_cn": "毒液尾刺",
+          "name_it": "Aculeo avvelenato",
+          "name_de": "Giftstachel",
+          "name_fr": "Dard venimeux",
+          "points": 5,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Fiery roar",
+          "name_cn": "凶猛咆哮",
+          "name_it": "Ruggito Infuocato",
+          "name_de": "Flammendes Brüllen",
+          "name_fr": "Rugissement ardent",
+          "points": 20,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Counter Charge, Fly (9), Indomitable (2), Large Target, Nehekharan Undead, Regeneration (6+), Stomp Attacks (D3), Swiftstride, Terror",
+        "name_cn": "紧密阵型, 反制冲锋, 飞行(9), 顽强不屈(2), 大型目标, 尼赫喀拉亡灵, 重生(6+), 践踏攻击(D3), 快速行进, 惊骇",
+        "name_de": "Geschlossene Ränge, Gegenangriff, Fliegen (9), Unverwüstlich (2), Großes Ziel, Unote von Nehekhara, Regeneration (6+), Stampfattacken (W3), Schnelle Bewegung, Entsetzen",
+        "name_es": "Close Order, Contracarga, Fly (9), Indomitable (2), Large Target, Nehekharan Undead, Regeneration (6+), Stomp Attacks (D3), Swiftstride, Terror",
+        "name_fr": "Ordre Serré, Contre-charge, Vol (9), Indomptable (2), Grande Cible, Morts-vivants de Nehekhara, Régénération (6+), Attaques de Piétinement (D3), Rapide, Terreur",
+        "name_it": "Formazione Serrata, Controcarica, Volo (9), Costrutto (2), Bersaglio Grande, Rigenerazione (6+), Non morto di Nehekharan, Calpestamento (D3), Passo Rapido, Terrore"
+      },
+      "notes": {
+        "name_en": "0-1 Winged Warsphinx per 1000 points",
+        "name_cn": "0-1 Winged Warsphinx per 1000 points",
+        "name_de": "0-1 Winged Warsphinx per 1000 points",
+        "name_es": "0-1 Winged Warsphinx per 1000 points",
+        "name_fr": "0-1 Sphinx de Guerre Ailé par tranche de 1000 points",
+        "name_it": "0-1 Winged Warsphinx per 1000 points"
+      },
+      "armyComposition": {
+        "tomb-kings-of-khemri": { "category": "rare" },
+        "mortuary-cults": { "category": "rare" },
+        "barrow-kingdoms": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_cn": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_de": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_es": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_fr": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points",
+            "name_it": "0-1 Necrolith Colossus, Necrosphinx, or Winged Warsphinx per 1000 points"
+          }
+        }
+      }
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "zwslxtbin",
+  "armyComposition": "barrow-kingdoms",
+  "compositionRule": "open-war"
+}

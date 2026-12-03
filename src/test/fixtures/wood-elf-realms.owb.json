@@ -1,0 +1,1365 @@
+{
+  "name": "Wood Elf Realms",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 1000,
+  "army": "wood-elf-realms",
+  "characters": [
+    {
+      "name_en": "Orion",
+      "name_cn": "奥莱恩",
+      "name_de": "Orion",
+      "name_fr": "Orion",
+      "name_es": "Orión",
+      "name_pl": "Orion",
+      "id": "orion.trcbblfb",
+      "points": 405,
+      "named": true,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "name_pl": "Generał",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Cloak of Isha, Hawk's Talon, Horn of the Wild Hunt, Spear of Kurnous, Hand weapon (Hound)",
+          "name_cn": "艾莎斗, 隼爪, 狂猎号角, 库诺斯之矛, 单手武器(猎犬)",
+          "name_de": "Cloak of Isha, Hawks Talon, Horn of the Wild Hunt, Spear of Kurnous, Hand weapon (Hound)",
+          "name_fr": "Cape d’Isha, Serre du Faucon, Cor de la Chasse Sauvage, Lance de Kurnous, Arme de base (Chien)",
+          "name_es": "Manto de Isha, Garra de Halcónn, Cuerno de la Cacería Salvaje, Lanza de Kurnous, Arma de mano (Sabuesos)",
+          "name_pl": "Cloak of Isha, Hawks Talon, Horn of the Wild Hunt, Spear of Kurnous, Hand weapon (Hound)",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "specialRules": {
+        "name_en": "Frenzy, Immune to Psychology, Magical Attacks (Hound), Move Through Cover, Magic Resistance (2 - Orion), Open Order, Stomp Attacks (D3+2), Strike First (Orion), Terror, Spectral Hounds (Hound), Unbreakable",
+        "name_cn": "狂暴, 心理免疫, 魔法攻击(猎犬), 穿行掩体, 魔法抗性(2 - 奥莱恩), 开放阵型, 践踏攻击(D3+2), 先攻(奥莱恩), 惊骇, 幽魂猎犬(猎犬), 永不战败",
+        "name_de": "Frenzy, Immune to Psychology, Magical Attacks (Hound), Move Through Cover, Magic Resistance (2 - Orion), Open Order, Stomp Attacks (D3+2), Strike First (Orion), Terror, Spectral Hounds (Hound), Unbreakable",
+        "name_es": "Furia Asesina, Inmune a Psicología, Ataques Mágicos (Sabuesos), Mover a través de Cobertura, Resistencia a la Magía (-2), Formacion abierta, Golpetazo (1D3+2), Golpea Primero (Orión), Terror, Sabuesos Espectrales (Sabuesos), Indesmoralizable",
+        "name_fr": "Frénésie, Immunisé à la Psychologie, Attaques Magiques (Chien), Mouvement à Couvert, Résistance à la Magie (2 - Orion), Ordre Dispersé, Attaques de Piétinement (D3+2), Frappe En Premier (Orion), Terreur, Limiers Spectraux (Chien), Indémoralisable",
+        "name_pl": "Frenzy, Immune to Psychology, Magical Attacks (Hound), Move Through Cover, Magic Resistance (2 - Orion), Open Order, Stomp Attacks (D3+2), Strike First (Orion), Terror, Spectral Hounds (Hound), Unbreakable"
+      },
+      "armor": null,
+      "mounts": null,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Waystalker",
+      "name_cn": "迷踪客",
+      "name_de": "Waldpirscher",
+      "name_fr": "Rôdeur Sylvain",
+      "name_es": "Acechador de Caminos",
+      "name_pl": "Czatownik",
+      "id": "waystalker.ehxeoixo",
+      "points": 85,
+      "armyComposition": {
+        "wood-elf-realms": { "category": "characters" },
+        "orions-wild-hunt": { "category": "characters" }
+      },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "name_pl": "Generał",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "name_es": "Arma de mano",
+          "name_pl": "Broń ręczna",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_fr": "Arme de base additionnelle",
+          "name_es": "Arma de mano adicional",
+          "name_pl": "Dodatkowa broń ręczna",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "name_es": "Armadura ligera",
+          "name_pl": "Lekka zbroja",
+          "points": 3,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "name_es": "Emboscadores",
+          "name_pl": "Zasadzka",
+          "points": 10,
+          "id": 0
+        },
+        {
+          "name_en": "Arcane Bodkins",
+          "name_cn": "奥术之锥",
+          "name_de": "Arkane Dolchpfeile",
+          "name_fr": "Bodkins Cabalistiques",
+          "name_es": "Espadillas Arcanas",
+          "name_pl": "Nieprzeniknione szpile",
+          "points": 6,
+          "exclusive": true,
+          "id": 1
+        },
+        {
+          "name_en": "Hagbane Tips",
+          "name_cn": "淬毒箭尖",
+          "name_de": "Hexenfluchpfeile",
+          "name_fr": "Flèches de Fléau des Furies",
+          "name_es": "Maldicion de la Bruja",
+          "name_pl": "Zmora wiedźm",
+          "points": 6,
+          "exclusive": true,
+          "id": 2
+        },
+        {
+          "name_en": "Moonfire Shot",
+          "name_cn": "月火箭头",
+          "name_de": "Mondfeuerpfeile",
+          "name_fr": "Traits de Feu Lunaire",
+          "name_es": "Fuego Lunar",
+          "name_pl": "Pociski księżycowego ognia",
+          "points": 3,
+          "exclusive": true,
+          "id": 3
+        },
+        {
+          "name_en": "Swiftshiver Shards",
+          "name_cn": "迅银箭头",
+          "name_de": "Geschwinde Pfeile",
+          "name_fr": "Échardes d’Archère Hâtive",
+          "name_es": "Flechas Veloces",
+          "name_pl": "Szybkie odłamki",
+          "points": 6,
+          "exclusive": true,
+          "id": 4
+        },
+        {
+          "name_en": "Trueflight Arrows",
+          "name_cn": "制导箭头",
+          "name_de": "Jagende Pfeile",
+          "name_fr": "Pointes de Parabole Pure",
+          "name_es": "Flechas Certeras",
+          "name_pl": "Strzały celnego lotu",
+          "points": 3,
+          "exclusive": true,
+          "id": 5
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "name_es": "Objetos Mágicos",
+          "name_pl": "Magiczne przedmioty",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 50
+        },
+        {
+          "name_en": "Forest Spites",
+          "name_cn": "森林精魂",
+          "name_de": "Naturgeister",
+          "name_fr": "Fiel-follets des Forêts",
+          "name_es": "Duendes y Hadas",
+          "name_pl": "Leśne duchy",
+          "types": ["forest-spite"],
+          "selected": [],
+          "maxPoints": 50
+        }
+      ],
+      "magic": {
+        "types": ["weapon", "armor", "talisman", "enchanted-item"],
+        "maxPoints": 100
+      },
+      "specialRules": {
+        "name_en": "Elven Reflexes, Evasive, Feigned Flight, Fire & Flee, Hawk-eyed Archer, Ignores Cover, Move Through Cover, Scouts",
+        "name_cn": "精灵反应, 闪避, 诱敌诈退, 游击, 鹰眼, 无视掩体, 穿行掩体, 侦察",
+        "name_de": "Elfenreflexe, Ausweichen, Vorgetäuschte Flucht, Schießen und Verschwinden, Falkenäugiger Schütze, Deckung ignorieren, Durch Deckung bewegen, Kundschafter",
+        "name_es": "Reflejos Élficos, Evasivo, Huida Simulada, Disparar y Huir, Arquero Ojo de Halcón, Ignora Cobertura, Mover a Través de Cobertura, Exploradores",
+        "name_fr": "Réflexes Elfiques, Esquiveur, Fuite Feinte, Tir & Fuite, Archer à l’Œil de Faucon, Ignore les Couverts, Mouvement à Couvert, Éclaireurs",
+        "name_pl": "Elfickie Refleksy, Nieuchwytny, Udawana Ucieczka, Strzał i Ucieczka, Sokole Oko, Ignorowanie Zasłon, Przechodzenie przez Zasłony, Zwiadowcy"
+      }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Glade Guard",
+      "name_cn": "林地守卫",
+      "name_de": "Waldelfenkrieger",
+      "name_fr": "Gardes Sylvains",
+      "name_es": "Guardia del Bosque",
+      "name_pl": "Strażnik Polany",
+      "id": "glade-guard.hsfxuqdra",
+      "points": 10,
+      "minimum": 5,
+      "maximum": 0,
+      "armyComposition": {
+        "wood-elf-realms": { "category": "core" },
+        "host-of-talsyn": { "category": "core" },
+        "spirits-of-the-forest": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_cn": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_de": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_fr": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_es": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_pl": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Lord's Bowmen",
+          "name_cn": "领主之弓",
+          "name_de": "Bogenmeister",
+          "name_fr": "Féal",
+          "name_es": "Paladín del Bosque",
+          "name_pl": "Łucznicy",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "name_es": "Portaestandarte",
+          "name_pl": "Sztandarowy",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "name_pl": "Muzyk",
+          "points": 6,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon, Asrai longbows",
+          "name_cn": "单手武器, 阿斯莱长弓",
+          "name_de": "Handwaffen, Asrai-Langbogen",
+          "name_fr": "Arme de base, Arcs longs Asrai",
+          "name_es": "Arma de mano, arco largo Asrai",
+          "name_pl": "Broń ręczna, Długi łuk Asrai",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Fire & Flee",
+          "name_cn": "游击",
+          "name_de": "Schießen und Verschwinden",
+          "name_fr": "Tir & Fuite",
+          "name_es": "Disparar y Huir",
+          "name_pl": "Strzał i Ucieczka",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Vanguard",
+          "name_cn": "先锋",
+          "name_de": "Vorhut",
+          "name_fr": "Avant-garde",
+          "name_es": "Vanguardia",
+          "name_pl": "Awangarda",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Arcane Bodkins",
+          "name_cn": "奥术之锥",
+          "name_de": "Arkane Dolchpfeile",
+          "name_fr": "Bodkins Cabalistiques",
+          "name_es": "Espadillas Arcanas",
+          "name_pl": "Nieprzeniknione szpile",
+          "points": 2,
+          "perModel": true,
+          "group": "arrows",
+          "id": 2,
+          "active": true
+        },
+        {
+          "name_en": "Hagbane Tips",
+          "name_cn": "淬毒箭尖",
+          "name_de": "Hexenfluchpfeile",
+          "name_fr": "Flèches de Fléau des Furies",
+          "name_es": "Maldicion de la Bruja",
+          "name_pl": "Zmora wiedźm",
+          "points": 2,
+          "perModel": true,
+          "group": "arrows",
+          "id": 3,
+          "active": false
+        },
+        {
+          "name_en": "Moonfire Shot",
+          "name_cn": "月火箭头",
+          "name_de": "Mondfeuerpfeile",
+          "name_fr": "Traits de Feu Lunaire",
+          "name_es": "Fuego Lunar",
+          "name_pl": "Pociski księżycowego ognia",
+          "points": 1,
+          "perModel": true,
+          "group": "arrows",
+          "id": 4,
+          "active": false
+        },
+        {
+          "name_en": "Swiftshiver Shards",
+          "name_cn": "迅银箭头",
+          "name_de": "Geschwinde Pfeile",
+          "name_fr": "Échardes d’Archère Hâtive",
+          "name_es": "Flechas Veloces",
+          "name_pl": "Szybkie odłamki",
+          "points": 2,
+          "perModel": true,
+          "group": "arrows",
+          "id": 5,
+          "active": false
+        },
+        {
+          "name_en": "Trueflight Arrows",
+          "name_cn": "制导箭头",
+          "name_de": "Jagende Pfeile",
+          "name_fr": "Pointes de Parabole Pure",
+          "name_es": "Flechas Certeras",
+          "name_pl": "Strzały celnego lotu",
+          "points": 1,
+          "perModel": true,
+          "group": "arrows",
+          "id": 6,
+          "active": false
+        },
+        {
+          "name_en": "The Kinbands of Cavaroc",
+          "name_cn": "The Kinbands of Cavaroc",
+          "name_de": "The Kinbands of Cavaroc",
+          "name_fr": "The Kinbands of Cavaroc",
+          "name_es": "The Kinbands of Cavaroc",
+          "points": 15,
+          "group": "kinbands",
+          "id": 7,
+          "active": true
+        },
+        {
+          "name_en": "The Kinbands of Argwylon",
+          "name_cn": "The Kinbands of Argwylon",
+          "name_de": "The Kinbands of Argwylon",
+          "name_fr": "The Kinbands of Argwylon",
+          "name_es": "The Kinbands of Argwylon",
+          "points": 10,
+          "group": "kinbands",
+          "id": 8,
+          "active": false
+        },
+        {
+          "name_en": "The Kinbands of Atylwyth",
+          "name_cn": "The Kinbands of Atylwyth",
+          "name_de": "The Kinbands of Atylwyth",
+          "name_fr": "The Kinbands of Atylwyth",
+          "name_es": "The Kinbands of Atylwyth",
+          "points": 2,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 9,
+          "active": false
+        },
+        {
+          "name_en": "The Kinbands of Modryn",
+          "name_cn": "The Kinbands of Modryn",
+          "name_de": "The Kinbands of Modryn",
+          "name_fr": "The Kinbands of Modryn",
+          "name_es": "The Kinbands of Modryn",
+          "points": 2,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 10,
+          "active": false
+        },
+        {
+          "name_en": "The Kinbands of Cythral",
+          "name_cn": "The Kinbands of Cythral",
+          "name_de": "The Kinbands of Cythral",
+          "name_fr": "The Kinbands of Cythral",
+          "name_es": "The Kinbands of Cythral",
+          "points": 1,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 11,
+          "active": false
+        },
+        {
+          "name_en": "The Kinbands of Torgovann",
+          "name_cn": "The Kinbands of Torgovann",
+          "name_de": "The Kinbands of Torgovann",
+          "name_fr": "The Kinbands of Torgovann",
+          "name_es": "The Kinbands of Torgovann",
+          "points": 1,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 12,
+          "active": false
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "specialRules": {
+        "name_en": "Elven Reflexes, Move Through Cover, Open Order",
+        "name_cn": "精灵反应, 穿行掩体, 开放阵型",
+        "name_de": "Elfenreflexe, Durch Deckung bewegen, Offene Ränge",
+        "name_es": "Reflejos Élficos, Mover a Través de Cobertura, Formación Abierta",
+        "name_fr": "Réflexes Elfiques, Mouvement à Couvert, Ordre Dispersé",
+        "name_pl": "Elfickie Refleksy, Przechodzenie przez Zasłony, Luźny Szyk"
+      },
+      "strength": 6,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Glade Riders",
+      "name_cn": "林地骑手",
+      "name_de": "Waldreiter",
+      "name_fr": "Cavaliers Sylvains",
+      "name_es": "Jinetes del Bosque",
+      "name_pl": "Jeźdzcy Polany",
+      "id": "glade-riders.qbodza",
+      "points": 17,
+      "minimum": 4,
+      "maximum": 0,
+      "armyComposition": {
+        "wood-elf-realms": { "category": "core" },
+        "orions-wild-hunt": { "category": "core" },
+        "spirits-of-the-forest": { "category": "special" }
+      },
+      "command": [
+        {
+          "name_en": "Glade Knight",
+          "name_cn": "林地骑士",
+          "name_de": "Waldritter",
+          "name_fr": "Chevalier Sylvain",
+          "name_es": "Maestro de Jinetes",
+          "name_pl": "Rycerz Polany",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "name_es": "Portaestandarte",
+          "name_pl": "Sztandarowy",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "name_pl": "Muzyk",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon, Cavalry spears, Asrai longbows",
+          "name_cn": "单手武器, 骑兵长矛, 阿斯莱长弓",
+          "name_de": "Handwaffe, Kavalleriespeere, Asrai-Langbogen",
+          "name_fr": "Arme de base, Lances de cavalerie, Arcs longs Asrai",
+          "name_es": "Arma de mano, lanza (montado), arco largo Asrai",
+          "name_pl": "Broń ręczna, Lanca, Długi łuk Asrai",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "name_es": "Emboscadores",
+          "name_pl": "Zasadzka",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "每1000分0-1单位",
+            "name_de": "0-1 Einheit pro 1000 Punkte",
+            "name_fr": "0-1 unité par tranche de 1000 points",
+            "name_es": "0-1 unidad por cada 1.000 puntos",
+            "name_it": "0-1 unità ogni 1000p.ti"
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Drilled",
+          "name_cn": "受训",
+          "name_de": "Gut ausgebildet",
+          "name_fr": "Bien Entraînés",
+          "name_es": "Entrenados",
+          "name_pl": "Wymusztrowani",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "每1000分0-1单位",
+            "name_de": "0-1 Einheit pro 1000 Punkte",
+            "name_fr": "0-1 unité par tranche de 1000 points",
+            "name_es": "0-1 unidad por cada 1.000 puntos",
+            "name_it": "0-1 unità ogni 1000p.ti"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Reserve Move",
+          "name_cn": "预备移动",
+          "name_de": "Reservebewegung",
+          "name_fr": "Mouvement de Réserve",
+          "name_es": "Movimiento de Reserva",
+          "name_pl": "Ruch Rezerwowy",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 unit per 1000 points",
+            "name_cn": "每1000分0-1单位",
+            "name_de": "0-1 Einheit pro 1000 Punkte",
+            "name_fr": "0-1 unité par tranche de 1000 points",
+            "name_es": "0-1 unidad por cada 1.000 puntos",
+            "name_it": "0-1 unità ogni 1000p.ti"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Furious Charge, Impetuous",
+          "name_cn": "狂怒冲锋, 鲁莽",
+          "name_de": "Furious Charge, Impetuous",
+          "name_fr": "Charge Dévastatrice, Impétueux",
+          "name_es": "Carga Devastadora, Impetuosos",
+          "name_pl": "Furious Charge, Impetuous",
+          "points": 10,
+          "armyComposition": "orions-wild-hunt",
+          "notes": {
+            "name_en": "0-1 unit of Glade Riders, Warhawk Riders or Wood Elf Beast Packs per 1000 points",
+            "name_cn": "0-1unit of Glade Riders, 每1000分战隼骑手或Wood Elf Beast Packs",
+            "name_de": "0-1 unit of Glade Riders, Warhawk Riders or Wood Elf Beast Packs per 1000 points",
+            "name_fr": "0-1 unité de Cavaliers Sylvains, Guerriers Faucons ou Meutes de Bêtes des Elfes Sylvains par tranche de 1000 points",
+            "name_es": "0-1 unidad Jinetes del Bosque, Jinetes de Halcón o Manadas de Bestias por cada 1000 puntos",
+            "name_it": "0-1 unit of Glade Riders, Warhawk Riders or Wood Elf Beast Packs per 1000 points"
+          },
+          "id": 3
+        },
+        {
+          "name_en": "Arcane Bodkins",
+          "name_cn": "奥术之锥",
+          "name_de": "Arkane Dolchpfeile",
+          "name_fr": "Bodkins Cabalistiques",
+          "name_es": "Espadillas Arcanas",
+          "name_pl": "Nieprzeniknione szpile",
+          "points": 2,
+          "perModel": true,
+          "group": "arrows",
+          "id": 4
+        },
+        {
+          "name_en": "Hagbane Tips",
+          "name_cn": "淬毒箭尖",
+          "name_de": "Hexenfluchpfeile",
+          "name_fr": "Flèches de Fléau des Furies",
+          "name_es": "Maldicion de la Bruja",
+          "name_pl": "Zmora wiedźm",
+          "points": 2,
+          "perModel": true,
+          "group": "arrows",
+          "id": 5
+        },
+        {
+          "name_en": "Moonfire Shot",
+          "name_cn": "月火箭头",
+          "name_de": "Mondfeuerpfeile",
+          "name_fr": "Traits de Feu Lunaire",
+          "name_es": "Fuego Lunar",
+          "name_pl": "Pociski księżycowego ognia",
+          "points": 1,
+          "perModel": true,
+          "group": "arrows",
+          "id": 6
+        },
+        {
+          "name_en": "Swiftshiver Shards",
+          "name_cn": "迅银箭头",
+          "name_de": "Geschwinde Pfeile",
+          "name_fr": "Échardes d’Archère Hâtive",
+          "name_es": "Flechas Veloces",
+          "name_pl": "Szybkie odłamki",
+          "points": 2,
+          "perModel": true,
+          "group": "arrows",
+          "id": 7
+        },
+        {
+          "name_en": "Trueflight Arrows",
+          "name_cn": "制导箭头",
+          "name_de": "Jagende Pfeile",
+          "name_fr": "Pointes de Parabole Pure",
+          "name_es": "Flechas Certeras",
+          "name_pl": "Strzały celnego lotu",
+          "points": 1,
+          "perModel": true,
+          "group": "arrows",
+          "id": 8
+        },
+        {
+          "name_en": "The Kinbands of Cavaroc",
+          "name_cn": "The Kinbands of Cavaroc",
+          "name_de": "The Kinbands of Cavaroc",
+          "name_fr": "The Kinbands of Cavaroc",
+          "name_es": "The Kinbands of Cavaroc",
+          "points": 15,
+          "group": "kinbands",
+          "id": 9
+        },
+        {
+          "name_en": "The Kinbands of Argwylon",
+          "name_cn": "The Kinbands of Argwylon",
+          "name_de": "The Kinbands of Argwylon",
+          "name_fr": "The Kinbands of Argwylon",
+          "name_es": "The Kinbands of Argwylon",
+          "points": 10,
+          "group": "kinbands",
+          "id": 10
+        },
+        {
+          "name_en": "The Kinbands of Atylwyth",
+          "name_cn": "The Kinbands of Atylwyth",
+          "name_de": "The Kinbands of Atylwyth",
+          "name_fr": "The Kinbands of Atylwyth",
+          "name_es": "The Kinbands of Atylwyth",
+          "points": 2,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 11
+        },
+        {
+          "name_en": "The Kinbands of Modryn",
+          "name_cn": "The Kinbands of Modryn",
+          "name_de": "The Kinbands of Modryn",
+          "name_fr": "The Kinbands of Modryn",
+          "name_es": "The Kinbands of Modryn",
+          "points": 2,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 12
+        },
+        {
+          "name_en": "The Kinbands of Cythral",
+          "name_cn": "The Kinbands of Cythral",
+          "name_de": "The Kinbands of Cythral",
+          "name_fr": "The Kinbands of Cythral",
+          "name_es": "The Kinbands of Cythral",
+          "points": 1,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 13
+        },
+        {
+          "name_en": "The Kinbands of Torgovann",
+          "name_cn": "The Kinbands of Torgovann",
+          "name_de": "The Kinbands of Torgovann",
+          "name_fr": "The Kinbands of Torgovann",
+          "name_es": "The Kinbands of Torgovann",
+          "points": 1,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 14
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "specialRules": {
+        "name_en": "Elven Reflexes, Fast Cavalry, Fire & Flee, Open Order, Skirmishers, Swiftstride",
+        "name_cn": "精灵反应, 快速骑兵, 游击, 开放阵型, 散兵, 快速行进",
+        "name_de": "Elfenreflexe, Wendige Kavallerie, Schießen und Verschwinden, Offene Ränge, Plänkler, Schnelle Bewegung",
+        "name_es": "Reflejos Élficos, Caballería Rápida, Disparar y Huir, Formación Abierta, Hostigadores, Zancada Veloz",
+        "name_fr": "Réflexes Elfiques, Cavalerie Rapide, Tir & Fuite, Ordre Dispersé, Tirailleurs, Rapide",
+        "name_pl": "Elfickie Refleksy, Szybka Kawaleria, Strzał i Ucieczka, Luźny Szyk, Harcownicy, Szybki Krok"
+      },
+      "strength": 4
+    },
+    {
+      "name_en": "Deepwood Scouts",
+      "name_cn": "深林斥候",
+      "name_de": "Waldelfenkundschafter",
+      "name_fr": "Éclaireurs du Grand-bois",
+      "name_es": "Exploradores del Bosque Profundo",
+      "name_pl": "Zwiadowcy z Głębokiego Lasu",
+      "id": "deepwood-scouts-core.femutdkj",
+      "points": 13,
+      "minimum": 5,
+      "maximum": 0,
+      "armyComposition": {
+        "wood-elf-realms": { "category": "core" },
+        "host-of-talsyn": { "category": "core" },
+        "spirits-of-the-forest": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_cn": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_de": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_fr": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_es": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points",
+            "name_pl": "0-1 unit of Deepwood Scouts or Glade Guard may be taken as a Core choice per 1,000 points"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Lord's Bowmen",
+          "name_cn": "领主之弓",
+          "name_de": "Bogenmeister",
+          "name_fr": "Féal",
+          "name_es": "Paladín del Bosque",
+          "name_pl": "Łucznicy",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "name_es": "Portaestandarte",
+          "name_pl": "Sztandarowy",
+          "points": 6,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "name_pl": "Muzyk",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon, Asrai longbows",
+          "name_cn": "单手武器, 阿斯莱长弓",
+          "name_de": "Handwaffe, Asrai-Langbogen",
+          "name_fr": "Arme de base, Arcs longs Asrai",
+          "name_es": "Arma de mano, arco largo Asrai",
+          "name_pl": "Broń ręczna, Długi łuk Asrai",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Arcane Bodkins",
+          "name_cn": "奥术之锥",
+          "name_de": "Arkane Dolchpfeile",
+          "name_fr": "Bodkins Cabalistiques",
+          "name_es": "Espadillas Arcanas",
+          "name_pl": "Nieprzeniknione szpile",
+          "points": 2,
+          "perModel": true,
+          "group": "arrows",
+          "id": 0
+        },
+        {
+          "name_en": "Hagbane Tips",
+          "name_cn": "淬毒箭尖",
+          "name_de": "Hexenfluchpfeile",
+          "name_fr": "Flèches de Fléau des Furies",
+          "name_es": "Maldicion de la Bruja",
+          "name_pl": "Zmora wiedźm",
+          "points": 2,
+          "perModel": true,
+          "group": "arrows",
+          "id": 1
+        },
+        {
+          "name_en": "Moonfire Shot",
+          "name_cn": "月火箭头",
+          "name_de": "Mondfeuerpfeile",
+          "name_fr": "Traits de Feu Lunaire",
+          "name_es": "Fuego Lunar",
+          "name_pl": "Pociski księżycowego ognia",
+          "points": 1,
+          "perModel": true,
+          "group": "arrows",
+          "id": 2
+        },
+        {
+          "name_en": "Swiftshiver Shards",
+          "name_cn": "迅银箭头",
+          "name_de": "Geschwinde Pfeile",
+          "name_fr": "Échardes d’Archère Hâtive",
+          "name_es": "Flechas Veloces",
+          "name_pl": "Szybkie odłamki",
+          "points": 2,
+          "perModel": true,
+          "group": "arrows",
+          "id": 3
+        },
+        {
+          "name_en": "Trueflight Arrows",
+          "name_cn": "制导箭头",
+          "name_de": "Jagende Pfeile",
+          "name_fr": "Pointes de Parabole Pure",
+          "name_es": "Flechas Certeras",
+          "name_pl": "Strzały celnego lotu",
+          "points": 1,
+          "perModel": true,
+          "group": "arrows",
+          "id": 4
+        },
+        {
+          "name_en": "The Kinbands of Cavaroc",
+          "name_cn": "The Kinbands of Cavaroc",
+          "name_de": "The Kinbands of Cavaroc",
+          "name_fr": "The Kinbands of Cavaroc",
+          "name_es": "The Kinbands of Cavaroc",
+          "points": 15,
+          "group": "kinbands",
+          "id": 5
+        },
+        {
+          "name_en": "The Kinbands of Argwylon",
+          "name_cn": "The Kinbands of Argwylon",
+          "name_de": "The Kinbands of Argwylon",
+          "name_fr": "The Kinbands of Argwylon",
+          "name_es": "The Kinbands of Argwylon",
+          "points": 10,
+          "group": "kinbands",
+          "id": 6
+        },
+        {
+          "name_en": "The Kinbands of Atylwyth",
+          "name_cn": "The Kinbands of Atylwyth",
+          "name_de": "The Kinbands of Atylwyth",
+          "name_fr": "The Kinbands of Atylwyth",
+          "name_es": "The Kinbands of Atylwyth",
+          "points": 2,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 7
+        },
+        {
+          "name_en": "The Kinbands of Modryn",
+          "name_cn": "The Kinbands of Modryn",
+          "name_de": "The Kinbands of Modryn",
+          "name_fr": "The Kinbands of Modryn",
+          "name_es": "The Kinbands of Modryn",
+          "points": 2,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 8
+        },
+        {
+          "name_en": "The Kinbands of Cythral",
+          "name_cn": "The Kinbands of Cythral",
+          "name_de": "The Kinbands of Cythral",
+          "name_fr": "The Kinbands of Cythral",
+          "name_es": "The Kinbands of Cythral",
+          "points": 1,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 9
+        },
+        {
+          "name_en": "The Kinbands of Torgovann",
+          "name_cn": "The Kinbands of Torgovann",
+          "name_de": "The Kinbands of Torgovann",
+          "name_fr": "The Kinbands of Torgovann",
+          "name_es": "The Kinbands of Torgovann",
+          "points": 1,
+          "perModel": true,
+          "group": "kinbands",
+          "id": 10
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "specialRules": {
+        "name_en": "Elven Reflexes, Evasive, Fire & Flee, Move Through Cover, Scouts, Skirmishers",
+        "name_cn": "精灵反应, 闪避, 游击, 穿行掩体, 侦察, 散兵",
+        "name_de": "Elfenreflexe, Ausweichen, Schießen und Verschwinden, Durch Deckung bewegen, Kundschafter, Plänkler",
+        "name_es": "Reflejos Élficos, Evasivo, Disparar y Huir, Mover a Través de Cobertura, Exploradores, Hostigadores",
+        "name_fr": "Réflexes Elfiques, Esquiveur, Tir & Fuite, Mouvement à Couvert, Éclaireurs, Tirailleurs",
+        "name_pl": "Elfickie Refleksy, Nieuchwytny, Strzał i Ucieczka, Przechodzenie przez Zasłony, Zwiadowcy, Harcownicy"
+      },
+      "notes": {
+        "name_en": "0-1 unit of Deepwood Scouts may be taken as a Core choice per 1000 points",
+        "name_cn": "0-1 unit of Deepwood Scouts may be taken as a Core choice per 1000 points",
+        "name_de": "0-1 unit of Deepwood Scouts may be taken as a Core choice per 1000 points",
+        "name_es": "0-1 unidad de Exploradores del Bosque Profundo puede ser elegida como opción Básica cada 1.000 puntos",
+        "name_fr": "0-1 unit of Deepwood Scouts may be taken as a Core choice per 1000 points"
+      },
+      "strength": 5
+    },
+    {
+      "name_en": "Dryads",
+      "name_cn": "树妖",
+      "name_de": "Dryaden",
+      "name_fr": "Dryades",
+      "name_es": "Dríades",
+      "name_pl": "Driady",
+      "id": "dryads.jgyrdmo",
+      "points": 13,
+      "minimum": 5,
+      "maximum": 0,
+      "armyComposition": {
+        "wood-elf-realms": { "category": "core" },
+        "host-of-talsyn": { "category": "core" },
+        "spirits-of-the-forest": { "category": "core" }
+      },
+      "command": [
+        {
+          "name_en": "Nymph",
+          "name_cn": "林中精魄",
+          "name_de": "Nymphe",
+          "name_fr": "Nymphe",
+          "name_es": "Ninfa",
+          "name_pl": "Nimfa",
+          "points": 5,
+          "magic": { "types": ["forest-spite"], "maxPoints": 25 },
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "name_es": "Arma de mano",
+          "name_pl": "Broń ręczna",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour (Sapwood flesh)",
+          "name_cn": "轻甲(Sapwood flesh)",
+          "name_de": "Leichte Rüstung (Splintholzhaut)",
+          "name_fr": "Armure légère (Chair d’aubier)",
+          "name_es": "Armadura ligera (Carne de albura)",
+          "name_pl": "Lekka zbroja z bielu",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "name_es": "Emboscadores",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": ["host-of-talsyn", "spirits-of-the-forest"],
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "specialRules": {
+        "name_en": "Fear, Flammable, Immune to Psychology, Magical Attacks, Move Through Cover, Open Order, Regeneration (6+), Skirmishers, Stubborn, Tree Spirit, Armour Bane (1), Furious Charge",
+        "name_cn": "恐惧, 易燃, 心理免疫, 魔法攻击, 穿行掩体, 开放阵型, 重生(6+), 散兵, 坚毅, 树木精魂, 碎甲攻击(1), Furious Charge",
+        "name_de": "Angst, Brennbar, Immun gegen Psychologie, Magische Attacken, Durch Deckung bewegen, Offene Ränge, Regeneration (6+), Plänkler, Unnachgiebig, Baumgeist, Rüstungsfluch (1), Furious Charge",
+        "name_es": "Miedo, Inflamables, Inmunes a la Psicología, Ataques Mágicos, Mover a Través de Cobertura, Formación Abierta, Regeneración (6+), Hostigadores, Tozudos, Espíritu del Bosque, Perforacorazas (1), Furious Charge",
+        "name_fr": "Peur, Inflammable, Immunisé à la Psychologie, Attaques Magiques, Mouvement à Couvert, Ordre Dispersé, Régénération (6+), Tirailleurs, Obstiné, Esprit des Forêts, Arme Perforante (1), Furious Charge",
+        "name_pl": "Strach, Łatwopalny, Odporność na Psychologię, Magiczne Ataki, Przechodzenie przez Przeszkody, Luźny Szyk, Regeneracja (6+), Harcownicy, Upartość, Duch Drzew, Arme Perforante (1), Furious Charge"
+      },
+      "strength": 5
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Sisters of the Thorn",
+      "name_cn": "荆棘姐妹",
+      "name_de": "Schwestern der Dornen",
+      "name_fr": "Sœurs de l’Épine",
+      "name_es": "Hermanas del Espino",
+      "name_pl": "Siostry Ciernia",
+      "id": "sisters-of-the-thorn.prxjuktwmzl",
+      "points": 22,
+      "minimum": 4,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Handmaiden of the Thorn",
+          "name_cn": "荆棘侍女",
+          "name_de": "Zofe der Dornen",
+          "name_fr": "Suivante de l’Épine",
+          "name_es": "Doncella del Espino",
+          "name_pl": "Służka Ciernia",
+          "points": 8,
+          "magic": {
+            "types": ["weapon", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "name_es": "Portaestandarte",
+          "name_pl": "Sztandarowy",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "name_es": "Músico",
+          "name_pl": "Muzyk",
+          "points": 6,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Blackbriar javelins",
+          "name_cn": "单手武器, 乌木投枪",
+          "name_de": "Handwaffen, Schwarzdorn-Wurfspeere",
+          "name_fr": "Armes de base, Javelines de bruyère noire",
+          "name_es": "Arma de mano, jabalinas de brezo negro",
+          "name_pl": "Broń ręczna, Oszczep z czarnego wrzosu",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": ["battle-magic", "elementalism"],
+      "spellCount": 1,
+      "specialRules": {
+        "name_en": "Daughters of Eternity, Deepwood Coven, Elven Reflexes, Fast Cavalry, Fire & Flee, Move Through Cover, Open Order, Poisoned Attacks, Swiftstride",
+        "name_cn": "永恒之女, 深林密会, 精灵反应, 快速骑兵, 游击, 穿行掩体, 开放阵型, 淬毒攻击, 快速行进",
+        "name_de": "Töchter der Ewigkeit, Zirkel des tiefen Waldes, Elfenreflexe, Wendige Kavallerie, Schießen und Verschwinden, Durch Deckung bewegen, Offene Ränge, Giftattacken, Schnelle Bewegung",
+        "name_es": "Hijas de la Eternidad, Aquelarre del Bosque Profundo, Reflejos Élficos, Caballería Rápida, Disparar y Huir, Mover a Través de Cobertura, Formación Abierta, Ataques Envenenados, Zancada Veloz",
+        "name_fr": "Filles de l’Éternité, Sabbat du Grand-bois, Réflexes Elfiques, Cavalerie Rapide, Tir & Fuite, Mouvement à Couvert, Ordre Dispersé, Attaques Empoisonnées, Rapide",
+        "name_pl": "Córki Wiecznośći, Kowen Głębokiego Lasu, Elfickie Refleksy, Szybka Kawaleria, Strzał i Ucieczka, Przechodzenie przez Zasłony, Luźny Szyk, Trujące Ataki, Szybki Krok"
+      },
+      "strength": 4,
+      "magic": { "items": [] }
+    }
+  ],
+  "rare": [
+    {
+      "name_en": "Waywatchers",
+      "name_cn": "巡林客",
+      "name_de": "Waldläufer",
+      "name_fr": "Forestiers",
+      "name_es": "Forestales",
+      "name_pl": "Strażnicy Ścieżek",
+      "id": "waywatchers.jtgfqyw",
+      "points": 16,
+      "minimum": 5,
+      "maximum": 0,
+      "armyComposition": {
+        "wood-elf-realms": { "category": "rare" },
+        "orions-wild-hunt": { "category": "rare" }
+      },
+      "command": [
+        {
+          "name_en": "Sentinel",
+          "name_cn": "哨卫",
+          "name_de": "Hüter der Wege",
+          "name_fr": "Sentinelle",
+          "name_es": "Centinela",
+          "name_pl": "Wartownik",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon, Asrai longbows",
+          "name_cn": "单手武器, 阿斯莱长弓",
+          "name_de": "Handwaffe, Asrai-Langbogen",
+          "name_fr": "Arme de base, Arcs longs Asrai",
+          "name_es": "Arma de mano, arco largo Asrai",
+          "name_pl": "Broń ręczna, Długi łuk Asrai",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_fr": "Embusqueurs",
+          "name_es": "Emboscadores",
+          "name_pl": "Zasadzka",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Vanguard",
+          "name_cn": "先锋",
+          "name_de": "Vorhut",
+          "name_fr": "Avant-garde",
+          "name_es": "Vanguardia",
+          "name_pl": "Awangarda",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Veteran",
+          "name_cn": "老兵",
+          "name_de": "Veteranen",
+          "name_fr": "Vétérans",
+          "name_es": "Veteranos",
+          "name_pl": "Weterani",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Arcane Bodkins",
+          "name_cn": "奥术之锥",
+          "name_de": "Arkane Dolchpfeile",
+          "name_fr": "Bodkins Cabalistiques",
+          "name_es": "Espadillas Arcanas",
+          "name_pl": "Nieprzeniknione szpile",
+          "points": 2,
+          "perModel": true,
+          "exclusive": true,
+          "id": 3
+        },
+        {
+          "name_en": "Hagbane Tips",
+          "name_cn": "淬毒箭尖",
+          "name_de": "Hexenfluchpfeile",
+          "name_fr": "Flèches de Fléau des Furies",
+          "name_es": "Maldición de la Bruja",
+          "name_pl": "Zmora wiedźm",
+          "points": 2,
+          "perModel": true,
+          "exclusive": true,
+          "id": 4,
+          "active": true
+        },
+        {
+          "name_en": "Moonfire Shot",
+          "name_cn": "月火箭头",
+          "name_de": "Mondfeuerpfeile",
+          "name_fr": "Traits de Feu Lunaire",
+          "name_es": "Fuego Lunar",
+          "name_pl": "Pociski księżycowego ognia",
+          "points": 1,
+          "perModel": true,
+          "exclusive": true,
+          "id": 5
+        },
+        {
+          "name_en": "Swiftshiver Shards",
+          "name_cn": "迅银箭头",
+          "name_de": "Geschwinde Pfeile",
+          "name_fr": "Échardes d’Archère Hâtive",
+          "name_es": "Flechas Veloces",
+          "name_pl": "Szybkie odłamki",
+          "points": 2,
+          "perModel": true,
+          "exclusive": true,
+          "id": 6
+        },
+        {
+          "name_en": "Trueflight Arrows",
+          "name_cn": "制导箭头",
+          "name_de": "Jagende Pfeile",
+          "name_fr": "Pointes de Parabole Pure",
+          "name_es": "Flechas Certeras",
+          "name_pl": "Strzały celnego lotu",
+          "points": 1,
+          "perModel": true,
+          "exclusive": true,
+          "id": 7
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "specialRules": {
+        "name_en": "Elven Reflexes, Evasive, Feigned Flight, Fire & Flee, Ignores Cover, Move Through Cover, Scouts, Skirmishers",
+        "name_cn": "精灵反应, 闪避, 诱敌诈退, 游击, 无视掩体, 穿行掩体, 侦察, 散兵",
+        "name_de": "Elfenreflexe, Ausweichen, Vorgetäuschte Flucht, Schießen und Verschwinden, Deckung ignorieren, Durch Deckung bewegen, Kundschafter, Plänkler",
+        "name_es": "Reflejos Élficos, Evasivo, Huida Simulada, Disparar y Huir, Ignora Cobertura, Mover a Través de Cobertura, Exploradores, Hostigadores",
+        "name_fr": "Réflexes Elfiques, Esquiveur, Fuite Feinte, Tir & Fuite, Ignore les Couverts, Mouvement à Couvert, Éclaireurs, Tirailleurs",
+        "name_pl": "Elfickie Refleksy, Nieuchwytny, Udawana Ucieczka, Strzał i Ucieczka, Ignorowanie Zasłony, Przechodzenie przez Zasłony, Zwiadowcy, Harcownicy"
+      },
+      "strength": 5
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "wzuzbynhvu",
+  "armyComposition": "wood-elf-realms",
+  "compositionRule": "open-war"
+}

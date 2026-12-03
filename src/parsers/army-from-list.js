@@ -497,14 +497,17 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
         .slice(1)
         .map((l) => findMount(l.Name, ruleset))
         .find((m) => m && ["monster", "howdah"].includes(mountKind(m) ?? ""));
-  const armourSave = computeArmourSave(
-    equipment,
-    armour,
-    magicItems,
-    mount ?? profileMonster ?? null,
-    specialRules,
-    stats,
-  );
+  // when the list names armour the app doesn't know (Thorgrim's Armour of
+  // Skaldour), the save the unit's data gives; never when it names none
+  const armourSave =
+    computeArmourSave(
+      equipment,
+      armour,
+      magicItems,
+      mount ?? profileMonster ?? null,
+      specialRules,
+      stats,
+    ) ?? (armour.length > 0 && stats[0]?.as ? `${stats[0].as}+` : null);
   // stats[0].Stomps / stats[0]["Impact-Hits"] are authoritative for supplement overrides
   // (e.g. war-hydra-renegade has D3+1 stomps vs legacy D3 in the OWB fixture text).
   const stomp = stats?.[0]?.Stomps ?? computeStomp(mount, specialRules);

@@ -112,3 +112,33 @@ describe("with real Old World Builder lists", () => {
     ).toEqual(["Polearm (single-handed)", "Polearm (double-handed)"]);
   });
 });
+
+describe("Ogre, Lizardmen, Dwarf and Wood Elf lists", () => {
+  const load = (f) =>
+    parseArmyList(
+      JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8")),
+    );
+
+  it("Orion has his profile (both builders call him 'orion')", () => {
+    const orion = load("wood-elf-realms.owb.json").units.find((u) =>
+      /orion/i.test(u.name),
+    );
+    expect(orion?.stats.length).toBeGreaterThan(0);
+  });
+
+  it("Thorgrim's armour, which the app doesn't know, falls back to his data's 3+", () => {
+    const thorgrim = load("dwarfs.owb.json").units.find((u) =>
+      /thorgrim/i.test(u.name),
+    );
+    expect(thorgrim?.armourSave).toBe("3+");
+  });
+
+  it("an Ironfist adds its attack: A3+1", () => {
+    const mournfang = load("ogre-kingdoms-core.owb.json").units.find((u) =>
+      /mournfang/i.test(u.name),
+    );
+    expect(
+      mournfang?.fighters?.find((f) => f.role === "rider")?.weapons[0],
+    ).toMatchObject({ name: "Ironfist", attacks: "+1" });
+  });
+});

@@ -1,0 +1,924 @@
+{
+  "name": "Ogre Kingdoms",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 1000,
+  "army": "ogre-kingdoms",
+  "characters": [
+    {
+      "name_en": "Slaughtermaster",
+      "name_cn": "屠宰大师",
+      "name_fr": "Désosseur",
+      "name_de": "Fleischermeister",
+      "id": "slaughtermaster.byttzmrar",
+      "points": 230,
+      "armyComposition": { "ogre-kingdoms": { "category": "characters" } },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_fr": "Arme de base",
+          "name_de": "Handwaffe",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_fr": "Arme de base additionnelle",
+          "name_de": "Zusätzliche Handwaffe",
+          "points": 4,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Butcher's Cauldron",
+          "name_cn": "屠夫大锅",
+          "name_fr": "Chaudron de Boucher",
+          "name_de": "Fleischerkessel",
+          "points": 30,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Wizard",
+          "name_cn": "法师",
+          "name_de": "Wizard",
+          "name_fr": "Sorcier",
+          "name_es": "Hechicero",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 3 Wizard",
+              "name_cn": "3级法师",
+              "name_de": "Level 3 Wizard",
+              "name_fr": "Sorcier de Niveau 3",
+              "name_es": "Hechicero de Nivel 3",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Level 4 Wizard",
+              "name_cn": "4级法师",
+              "name_de": "Level 4 Wizard",
+              "name_fr": "Sorcier de Niveau 4",
+              "name_es": "Hechicero de Nivel 4",
+              "points": 35,
+              "exclusive": true
+            }
+          ],
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_fr": "Objets Magiques",
+          "name_de": "Magische Gegenstände",
+          "types": ["enchanted-item", "talisman", "weapon", "arcane-item"],
+          "selected": [],
+          "maxPoints": 100
+        },
+        {
+          "name_en": "Big Name",
+          "name_cn": "威名",
+          "name_de": "Großer Name",
+          "name_fr": "Grand Nom",
+          "types": ["big-name"],
+          "selected": [
+            {
+              "name_de": "Sippenfresser",
+              "name_en": "Kineater",
+              "name_cn": "噬亲者",
+              "name_fr": "Mâche-frère",
+              "name_it": "Kineater",
+              "points": 15,
+              "type": "big-name",
+              "onePerArmy": false,
+              "name": "kineater",
+              "armyComposition": "ogre-kingdoms",
+              "id": 8
+            }
+          ],
+          "maxPoints": 0
+        }
+      ],
+      "lores": ["battle-magic", "elementalism", "illusion"],
+      "specialRules": {
+        "name_en": "Armour Bane (1), Fear, Impact Hits (2), Lore of the Great Maw, Ogre Charge",
+        "name_cn": "碎甲攻击(1), 恐惧, 撞击(2), 大胃之神法系, 食人魔冲锋",
+        "name_fr": "Arme Perforante (1), Peur, Touches d’Impact (2), Domaine de La Gueule, Charge Ogre",
+        "name_de": "Rüstungsfluch (1), Angst, Aufpralltreffer (2), Lehre des Großen Schlundes, Ogerangriff"
+      },
+      "notes": {
+        "name_en": "0-1 per 1000 points",
+        "name_cn": "每1000分0-1",
+        "name_fr": "0-1 par tranche de 1000 points",
+        "name_de": "0-1 pro 1.000 Punkte"
+      },
+      "magic": { "items": [] },
+      "generatedSpells": null
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Ogre Bulls",
+      "name_cn": "食人魔蛮牛战士",
+      "name_de": "Ogerbullen",
+      "name_es": "Ogre Bulls",
+      "name_fr": "Buffles Ogres",
+      "name_it": "Ogre Bulls",
+      "id": "ogre-bulls.vfdaqgw",
+      "points": 31,
+      "minimum": 3,
+      "maximum": 0,
+      "regimentalUnit": false,
+      "detachment": false,
+      "armyComposition": {
+        "ogre-kingdoms": {
+          "category": "core",
+          "specialRules": {
+            "name_en": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Charge",
+            "name_cn": "碎甲攻击(1), 紧密阵型, 恐惧, 撞击(1), 食人魔冲锋",
+            "name_de": "Rüstungsfluch (1), Geschlossene Ränge, Angst, Aufpralltreffer (1), Ogerangriff",
+            "name_es": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Charge",
+            "name_fr": "Arme Perforante (1), Ordre Serré, Peur, Touches d’Impact (1), Charge Ogre",
+            "name_it": "Armour Bane (1), Close Order, Fear, Impact Hits (1), Ogre Charge"
+          },
+          "notes": {
+            "name_en": "1+",
+            "name_cn": "1+",
+            "name_fr": "1+",
+            "name_de": "1+"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Crusher (champion)",
+          "name_cn": "碾压者(冠军)",
+          "name_de": "Quetscher (Champion)",
+          "name_es": "Crusher (champion)",
+          "name_fr": "Broyeur (champion)",
+          "name_it": "Crusher (champion)",
+          "points": 6,
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "name_it": "Standard bearer",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "options": [
+            {
+              "name_en": "Look-out Gnoblar",
+              "name_cn": "瞭望孬不拉",
+              "name_de": "Spähgnoblar",
+              "name_es": "Look-out Gnoblar",
+              "name_fr": "Gnoblar Longue-vue",
+              "name_it": "Look-out Gnoblar",
+              "points": 5
+            }
+          ],
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Bellower (musician)",
+          "name_cn": "大嗓门(乐手)",
+          "name_de": "Brüller (Musiker)",
+          "name_es": "Bellower (musician)",
+          "name_fr": "Beugleur (musicien)",
+          "name_it": "Bellower (musician)",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "name_it": "Hand weapon",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapons",
+          "name_cn": "额外单手武器",
+          "name_de": "Zusätzliche Handwaffen",
+          "name_es": "Additional hand weapons",
+          "name_fr": "Armes de base additionnelles",
+          "name_it": "Additional hand weapons",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Ironfists",
+          "name_cn": "铁拳套",
+          "name_de": "Eisenfäuste",
+          "name_es": "Ironfists",
+          "name_fr": "Poings d’Acier",
+          "name_it": "Ironfists",
+          "points": 4,
+          "perModel": true,
+          "id": 2
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Light armour",
+          "name_fr": "Armure légère",
+          "name_it": "Light armour",
+          "points": 0,
+          "perModel": false,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "strength": 3
+    },
+    {
+      "name_en": "Ironguts",
+      "name_cn": "铁胃",
+      "name_de": "Eisenwänste",
+      "name_es": "Ironguts",
+      "name_fr": "Ventres-durs",
+      "name_it": "Ironguts",
+      "id": "ironguts.upksbus",
+      "points": 39,
+      "minimum": 3,
+      "maximum": 0,
+      "regimentalUnit": false,
+      "detachment": false,
+      "armyComposition": {
+        "ogre-kingdoms": {
+          "category": "core",
+          "specialRules": {
+            "name_en": "Close Order, Fear, Impact Hits (1), Ogre Charge",
+            "name_cn": "紧密阵型, 恐惧, 撞击(1), 食人魔冲锋",
+            "name_de": "Angst, Aufpralltreffer (1), Geschlossene Ränge, Ogerangriff",
+            "name_es": "Close Order, Fear, Impact Hits (1), Ogre Charge",
+            "name_fr": "Ordre Serré, Peur, Touches d’Impact (1), Charge Ogre",
+            "name_it": "Close Order, Fear, Impact Hits (1), Ogre Charge"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Gutlord (champion)",
+          "name_cn": "大肚王(冠军)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "name_de": "Stahlwanst (Champion)",
+          "name_es": "Gutlord",
+          "name_fr": "Ventre de fer (champion)",
+          "name_it": "Gutlord",
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "points": 7,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "name_it": "Standard bearer",
+          "id": 1
+        },
+        {
+          "name_en": "Bellower (musician)",
+          "name_cn": "大嗓门(乐手)",
+          "name_de": "Brüller (Musiker)",
+          "name_es": "Bellower (musician)",
+          "name_fr": "Beugleur (musicien)",
+          "name_it": "Bellower (musician)",
+          "points": 7,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Great weapons",
+          "name_cn": "单手武器, 重型武器",
+          "name_de": "Handwaffen, Zweihandwaffen",
+          "name_es": "Hand weapons, Great weapons",
+          "name_fr": "Armes de base, Armes lourdes",
+          "name_it": "Hand weapons, Great weapons",
+          "points": 0,
+          "perModel": false,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "name_it": "Heavy armour",
+          "points": 0,
+          "perModel": false,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Look-out Gnoblar (Standard bearer)",
+          "name_cn": "瞭望孬不拉(旗手)",
+          "name_de": "Spähgnoblar (Standartenträger)",
+          "name_es": "Look-out Gnoblar (Standard bearer)",
+          "name_fr": "Gnoblar Longue-vue (Porte-étendard)",
+          "name_it": "Look-out Gnoblar (Standard bearer)",
+          "points": 5,
+          "id": 0
+        },
+        {
+          "name_en": "Veteran",
+          "name_cn": "老兵",
+          "name_de": "Veteranen",
+          "name_es": "Veteran",
+          "name_fr": "Vétérans",
+          "name_it": "Veteran",
+          "points": 2,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "name_fr": "Objets Magiques",
+          "name_it": "Oggetti magici",
+          "types": [],
+          "selected": [],
+          "maxPoints": 0
+        }
+      ],
+      "lores": [],
+      "strength": 3
+    },
+    {
+      "name_en": "Gnoblar Trappers",
+      "name_cn": "孬不拉捕手",
+      "name_de": "Gnoblar-Fallensteller",
+      "name_es": "Gnoblar Trappers",
+      "name_fr": "Trappeurs Gnoblars",
+      "name_it": "Gnoblar Trappers",
+      "id": "gnoblar-trappers.eflydh",
+      "points": 5,
+      "minimum": 10,
+      "maximum": 0,
+      "regimentalUnit": false,
+      "detachment": false,
+      "armyComposition": {
+        "ogre-kingdoms": {
+          "category": "core",
+          "specialRules": {
+            "name_en": "Largely Insignificant, Move Through Cover, Scouts, Skirmishers, Traps & Snares",
+            "name_cn": "微不足道, 穿行掩体, 侦察, 散兵, 陷阱与圈套",
+            "name_de": "Völlig Unbedeutend, Durch Deckung bewegen, Kundschafter, Plänkler, Fallen & Schlingen",
+            "name_es": "Largely Insignificant, Move Through Cover, Scouts, Skirmishers, Traps & Snares",
+            "name_fr": "Complètement Insignifiant, Mouvement à Couvert, Éclaireurs, Tirailleurs, Pièges & Collets",
+            "name_it": "Largely Insignificant, Move Through Cover, Scouts, Skirmishers, Traps & Snares"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Snarefinger (champion)",
+          "name_cn": "陷阱手(冠军)",
+          "name_de": "Lederstrumpf (Champion)",
+          "name_es": "Snarefinger",
+          "name_fr": "Braconnier (champion)",
+          "name_it": "Snarefinger",
+          "points": 5,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Throwing weapons (Sharp stuff)",
+          "name_cn": "单手武器, 投掷武器(尖锐玩意)",
+          "name_de": "Handwaffen, Wurfwaffen (Spitzes Zeug)",
+          "name_es": "Hand weapons, Throwing weapons (Sharp stuff)",
+          "name_fr": "Armes de base, Armes de lancer (Trucs pointus)",
+          "name_it": "Hand weapons, Throwing weapons (Sharp stuff)",
+          "points": 0,
+          "perModel": false,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "strength": 10,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Gnoblar Fighters",
+      "name_cn": "孬不拉战士",
+      "name_de": "Gnoblarkrieger",
+      "name_es": "Gnoblar Fighters",
+      "name_fr": "Guerriers Gnoblars",
+      "name_it": "Gnoblar Fighters",
+      "id": "gnoblar-fighters.bpjdp",
+      "armyComposition": { "ogre-kingdoms": { "category": "core" } },
+      "points": 2,
+      "minimum": 20,
+      "maximum": 0,
+      "regimentalUnit": false,
+      "detachment": false,
+      "command": [
+        {
+          "name_en": "Groinbiter (champion)",
+          "name_cn": "孬不拉队长(冠军)",
+          "name_de": "Wadenbeißer (Champion)",
+          "name_es": "Groinbiter",
+          "name_fr": "Mord-nez (champion)",
+          "name_it": "Groinbiter",
+          "points": 5,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Throwing weapons (Sharp stuff)",
+          "name_cn": "单手武器, 投掷武器(尖锐玩意)",
+          "name_de": "Handwaffen, Wurfwaffen (Spitzes Zeug)",
+          "name_es": "Hand weapons, Throwing weapons (Sharp stuff)",
+          "name_fr": "Armes de base, Armes de lancer (Trucs pointus)",
+          "name_it": "Hand weapons, Throwing weapons (Sharp stuff)",
+          "points": 0,
+          "perModel": false,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Horde, Largely Insignificant",
+        "name_cn": "紧密阵型, 部群, 微不足道",
+        "name_de": "Geschlossene Ränge, Horde, Völlig Unbedeutend",
+        "name_es": "Close Order, Horde, Largely Insignificant",
+        "name_fr": "Ordre Serré, Horde, Complètement Insignifiant",
+        "name_it": "Close Order, Horde, Largely Insignificant"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "",
+        "name_it": ""
+      },
+      "strength": 34,
+      "magic": { "items": [] }
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Mournfang Cavalry",
+      "name_cn": "丧牙兽骑兵",
+      "name_de": "Trauerfangkavallerie",
+      "name_es": "Mournfang Cavalry",
+      "name_fr": "Cavalerie Férox",
+      "name_it": "Mournfang Cavalry",
+      "id": "mournfang-cavalry.bpyrqxbcur",
+      "points": 64,
+      "minimum": 2,
+      "maximum": 0,
+      "regimentalUnit": false,
+      "detachment": false,
+      "armyComposition": {
+        "ogre-kingdoms": {
+          "category": "special",
+          "specialRules": {
+            "name_en": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Swiftstride",
+            "name_cn": "坚硬皮肤(1), 紧密阵型, 恐惧, 撞击(D3), 丧牙兽冲锋, 快速行进",
+            "name_de": "Zähe Haut (1), Geschlossene Ränge, Angst, Aufpralltreffer (W3), Trauerfangangriff, Schnelle Bewegung",
+            "name_es": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Swiftstride",
+            "name_fr": "Peau Blindée (1), Ordre Serré, Peur, Touches d’Impact (D3), Charge Férox, Rapide",
+            "name_it": "Armoured Hide (1), Close Order, Fear, Impact Hits (D3), Mournfang Charge, Swiftstride"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Crusher (champion)",
+          "name_cn": "碾压者(冠军)",
+          "name_de": "Quetscher (Champion)",
+          "name_es": "Crusher (champion)",
+          "name_fr": "Broyeur (champion)",
+          "name_it": "Crusher (champion)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "options": [
+            {
+              "name_en": "Brace of Ogre pistols",
+              "name_cn": "成对食人魔手枪",
+              "name_de": "Ogerpistolenpaar",
+              "name_es": "Brace of Ogre pistols",
+              "name_fr": "Paire de pistolets Ogres",
+              "name_it": "Brace of Ogre pistols",
+              "points": 12
+            }
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "name_it": "Standard bearer",
+          "name_cn": "旗手",
+          "points": 7,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Bellower (musician)",
+          "name_cn": "大嗓门(乐手)",
+          "name_de": "Brüller (Musiker)",
+          "name_es": "Bellower (musician)",
+          "name_fr": "Beugleur (musicien)",
+          "name_it": "Bellower (musician)",
+          "points": 7,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon, Monstrous tusks (Mournfang)",
+          "name_cn": "单手武器, Monstrous tusks (Mournfang)",
+          "name_de": "Handwaffen, Monstrous tusks (Mournfang)",
+          "name_es": "Hand weapon, Monstrous tusks (Mournfang)",
+          "name_fr": "Arme de base, Défenses monstrueuses (Férox)",
+          "name_it": "Hand weapon, Monstrous tusks (Mournfang)",
+          "points": 0,
+          "perModel": true,
+          "active": false,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Ironfist",
+          "name_cn": "铁拳套",
+          "name_de": "Eisenfäuste",
+          "name_es": "Ironfist",
+          "name_fr": "Poing d’Acier",
+          "name_it": "Ironfist",
+          "points": 4,
+          "perModel": true,
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_de": "Zweihandwaffen",
+          "name_es": "Great weapon",
+          "name_fr": "Arme lourde",
+          "name_it": "Great weapon",
+          "points": 4,
+          "perModel": true,
+          "id": 2,
+          "active": false
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Light armour",
+          "name_fr": "Armure légère",
+          "name_it": "Light armour",
+          "points": 0,
+          "perModel": true,
+          "active": false,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "name_it": "Heavy armour",
+          "points": 3,
+          "perModel": true,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "notes": {
+        "name_en": "0-1 unit of Mournfang Cavalry per 1000 points",
+        "name_cn": "0-1个单位的Mournfang Cavalry per 1, 000分",
+        "name_de": "0-1 Einheit Trauerfangkavallerie pro 1.000 Punkte",
+        "name_es": "0-1 unit of Mournfang Cavalry per 1000 points",
+        "name_fr": "0-1 unité de Cavalerie Férox par tranche de 1000 points",
+        "name_it": "0-1 unit of Mournfang Cavalry per 1000 points",
+        "name_pl": "0-1 unit of Mournfang Cavalry per 1000 points"
+      },
+      "strength": 2
+    },
+    {
+      "name_en": "Leadbelchers",
+      "name_cn": "喷铅者",
+      "name_de": "Bleispucker",
+      "name_es": "Leadbelchers",
+      "name_fr": "Crache-plomb",
+      "name_it": "Leadbelchers",
+      "id": "leadbelchers.brsvnhfku",
+      "points": 41,
+      "minimum": 2,
+      "maximum": 0,
+      "regimentalUnit": false,
+      "detachment": false,
+      "armyComposition": {
+        "ogre-kingdoms": {
+          "category": "special",
+          "specialRules": {
+            "name_en": "Close Order, Fear, Impact Hits (1), Ogre Charge",
+            "name_cn": "紧密阵型, 恐惧, 撞击(1), 食人魔冲锋",
+            "name_de": "Geschlossene Ränge, Angst, Aufpralltreffer (1), Ogerangriff",
+            "name_es": "Close Order, Fear, Impact Hits (1), Ogre Charge",
+            "name_fr": "Ordre Serré, Peur, Touches d’Impact (1), Charge Ogre",
+            "name_it": "Close Order, Fear, Impact Hits (1), Ogre Charge"
+          }
+        }
+      },
+      "command": [
+        {
+          "name_en": "Thunderfist (champion)",
+          "name_cn": "雷霆拳(冠军)",
+          "name_de": "Donnerfaust (Champion)",
+          "name_es": "Thunderfist",
+          "name_fr": "Crache-tonnerre (champion)",
+          "name_it": "Thunderfist",
+          "points": 8,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Bellower (musician)",
+          "name_cn": "大嗓门(乐手)",
+          "name_de": "Brüller (Musiker)",
+          "name_es": "Bellower (musician)",
+          "name_fr": "Beugleur (musicien)",
+          "name_it": "Bellower (musician)",
+          "points": 6,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Leadbelcher guns",
+          "name_cn": "单手武器, 喷铅炮",
+          "name_de": "Handwaffen, Donnerrohr",
+          "name_es": "Hand weapons, Leadbelcher guns",
+          "name_fr": "Armes de base, Crache-plomb",
+          "name_it": "Hand weapons, Leadbelcher guns",
+          "points": 0,
+          "perModel": false,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Light armour",
+          "name_fr": "Armure légère",
+          "name_it": "Light armour",
+          "points": 0,
+          "perModel": false,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Veteran",
+          "name_cn": "老兵",
+          "name_de": "Veteranen",
+          "name_es": "Veteran",
+          "name_fr": "Vétérans",
+          "name_it": "Veteran",
+          "points": 2,
+          "perModel": true,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "strength": 2,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Yhetees",
+      "name_cn": "雪怪",
+      "name_de": "Yhetis",
+      "name_es": "Yhetees",
+      "name_fr": "Yétis",
+      "name_it": "Yhetees",
+      "id": "yhetees.rvxkjmlo",
+      "points": 46,
+      "minimum": 3,
+      "maximum": 0,
+      "regimentalUnit": false,
+      "detachment": false,
+      "armyComposition": { "ogre-kingdoms": { "category": "special" } },
+      "command": [
+        {
+          "name_en": "Greyback",
+          "name_cn": "灰背",
+          "name_de": "Silberrücken",
+          "name_es": "Greyback",
+          "name_fr": "Dos-gris",
+          "name_it": "Greyback",
+          "points": 7,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Grimfrost weapons",
+          "name_cn": "寒霜武器",
+          "name_de": "Eiswaffen",
+          "name_es": "Grimfrost weapons",
+          "name_fr": "Arme de Sinistregivre",
+          "name_it": "Grimfrost weapons",
+          "points": 0,
+          "perModel": false,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Scouts",
+          "name_cn": "侦察",
+          "name_de": "Kundschafter",
+          "name_es": "Scouts",
+          "name_fr": "Éclaireurs",
+          "name_it": "Scouts",
+          "points": 3,
+          "perModel": true,
+          "exclusive": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Vanguard",
+          "name_cn": "先锋",
+          "name_de": "Vorhut",
+          "name_es": "Vanguard",
+          "name_fr": "Avant-garde",
+          "name_it": "Vanguard",
+          "points": 2,
+          "perModel": true,
+          "exclusive": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 1
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Armoured Hide (1), Fear, Flammable, Loner, Move Through Cover, Numbing Chill, Open Order, Swiftstride",
+        "name_cn": "坚硬皮肤(1), 恐惧, 易燃, 独行, 穿行掩体, 麻木寒意, 开放阵型, 快速行进",
+        "name_de": "Zähe Haut (1), Angst, Brennbar, Einzelgänger, Durch Deckung bewegen, Lähmende Kälte, Offene Ränge, Schnelle Bewegung",
+        "name_es": "Armoured Hide (1), Fear, Flammable, Loner, Move Through Cover, Numbing Chill, Open Order, Swiftstride",
+        "name_fr": "Peau Blindée (1), Peur, Inflammable, Solitaire, Mouvement à Couvert, Frisson Paralysant, Ordre Dispersé, Rapide",
+        "name_it": "Armoured Hide (1), Fear, Flammable, Loner, Move Through Cover, Numbing Chill, Open Order, Swiftstride"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "",
+        "name_it": ""
+      },
+      "strength": 3,
+      "magic": { "items": [] }
+    }
+  ],
+  "rare": [],
+  "mercenaries": [],
+  "allies": [],
+  "id": "phqzet",
+  "armyComposition": "ogre-kingdoms",
+  "compositionRule": "open-war"
+}

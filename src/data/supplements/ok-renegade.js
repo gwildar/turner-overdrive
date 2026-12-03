@@ -803,6 +803,7 @@ const SUPPLEMENT = {
       name: "Ironfist (Smash)",
       s: "S",
       ap: "—",
+      attacks: "+1",
       rules: [
         "Extra Attacks (+1)",
         "Requires Two Hands",

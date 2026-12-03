@@ -167,6 +167,7 @@ const UNIT_KEY_ALIASES = {
   "treemen-ancient": "treeman-ancient",
   "warhorse-realms-of-men": "warhorse",
   "great-eagle-mount": "great-eagle",
+  "orion-the-king-in-the-woods": "orion",
 };
 
 /**

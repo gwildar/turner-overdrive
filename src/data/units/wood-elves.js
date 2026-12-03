@@ -578,7 +578,8 @@ const UNITS = {
       optionalRules: [],
     },
   ],
-  "orion,-the-king-in-the-woods": {
+  // as both army builders name him ("tow/wood-elf-realms/orion")
+  orion: {
     shared: {
       rules: [],
       equipment: [],

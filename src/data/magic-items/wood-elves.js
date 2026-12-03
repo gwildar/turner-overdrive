@@ -18,6 +18,7 @@ const ITEMS = [
     effect:
       'Range 32", S+1, AP -2. Flaming Attacks, Magical Attacks, Multiple Wounds (2). Once per game, if the wielder did not move, may fire as a bolt thrower using Through & Through.',
     phases: ["shooting"],
+    ranged: { range: '32"', s: "S+1", ap: "-2" },
   },
   {
     name: "Blades of Loec",
@@ -46,6 +47,7 @@ const ITEMS = [
     effect:
       'Asrai longbow. Range 32", S, Armour Bane (1), Magical Attacks. May make shooting attacks equal to Attacks characteristic. No modifiers for multiple shots.',
     phases: ["shooting"],
+    ranged: { range: '32"', s: "S", ap: "—" },
   },
   {
     name: "Hunt Master's Pride",
@@ -74,6 +76,7 @@ const ITEMS = [
     effect:
       'Asrai longbow. Range 32", S. May re-roll a single failed To Hit roll during the Shooting phase. If the re-roll also fails, the wielder suffers a single S3 hit.',
     phases: ["shooting"],
+    ranged: { range: '32"', s: "S", ap: "—" },
   },
   {
     name: "The Spear of Kurnous",
@@ -84,6 +87,7 @@ const ITEMS = [
     phases: ["shooting", "combat"],
     s: "S+1",
     ap: "-2",
+    ranged: { range: '18"', s: "S+1", ap: "-2" },
   },
   {
     name: "Hawk's Talon",
@@ -91,6 +95,7 @@ const ITEMS = [
     points: 0,
     effect: 'Range 30", S, AP -1. Magical Attacks, Multiple Shots (D3+1).',
     phases: ["shooting"],
+    ranged: { range: '30"', s: "S", ap: "-1" },
   },
   {
     name: "Spear of Talsyn",

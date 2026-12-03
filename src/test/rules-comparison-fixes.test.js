@@ -5,6 +5,7 @@ import {
   resolveWeapons,
   resolveStats,
   computeArmourSave,
+  resolveMagicShootingWeapons,
 } from "../parsers/resolve.js";
 import { fightersOf, findMagicWeapon } from "../parsers/profiles.js";
 import catalog from "../data/battle-builder-catalog.json";
@@ -341,5 +342,105 @@ describe("Empire and Grand Cathay lists", () => {
     );
     expect(jade?.stats[0]).toMatchObject({ WS: "5", Ld: "9" });
     expect(jade?.ward).toBe("6+");
+  });
+});
+
+describe("Dwarf runes are inscribed on a weapon", () => {
+  /** Old World Builder's form: a Thane's great weapon, an Engineer's handgun */
+  const army = () => {
+    const list = JSON.parse(
+      fs.readFileSync("src/test/fixtures/dwarfs.owb.json", "utf8"),
+    );
+    const eq = (/** @type {string} */ n) => ({
+      name_en: n,
+      points: 0,
+      active: true,
+    });
+    const rune = (/** @type {string} */ n, amount = 1) => ({
+      name_en: n,
+      type: "weapon-runes",
+      points: 10,
+      amount,
+    });
+    list.characters = [
+      {
+        id: "thane.runes",
+        name_en: "Thane",
+        points: 100,
+        equipment: [eq("Hand weapon"), eq("Great weapon")],
+        armor: [eq("Heavy armour")],
+        options: [],
+        mounts: [eq("On foot")],
+        command: [],
+        items: [
+          {
+            name_en: "Runic items",
+            selected: [
+              rune("Rune of Fury", 2),
+              rune("Rune of Might"),
+              rune("Master Rune of Alaric the Mad"),
+            ],
+          },
+        ],
+      },
+      {
+        id: "engineer.runes",
+        name_en: "Engineer",
+        points: 60,
+        equipment: [eq("Hand weapon"), eq("Handgun")],
+        armor: [eq("Heavy armour")],
+        options: [],
+        mounts: [],
+        command: [],
+        items: [
+          {
+            name_en: "Runic items",
+            selected: [
+              rune("Rune of Rapid Fire"),
+              rune("Master Rune of Piercing"),
+            ],
+          },
+        ],
+      },
+    ];
+    return parseArmyList(list);
+  };
+
+  it("a Thane's runic great weapon: Fury ×2 and Might change him, Alaric the weapon", () => {
+    const thane = army().units.find((u) => u.name === "Thane");
+    expect(thane?.stats[0]).toMatchObject({ S: "5", A: "5" });
+    const [weapon] = thane?.fighters?.[0].weapons ?? [];
+    expect(weapon).toMatchObject({
+      name: "Runic Great Weapon",
+      s: "S+2",
+      ap: "-2",
+    });
+    expect(weapon.rules).toContain("Magical Attacks");
+    expect(weapon.rules.join(" ")).toMatch(/Alaric the Mad: No armour save/);
+  });
+
+  it("an Engineer's runic handgun: Piercing +1 S, Rapid Fire's Multiple Shots (2)", () => {
+    const engineer = army().units.find((u) => u.name === "Engineer");
+    const [gun] = engineer?.shootingWeapons ?? [];
+    expect(gun).toMatchObject({ name: "Runic Handgun", s: "5" });
+    expect(gun.rules).toEqual(
+      expect.arrayContaining(["Multiple Shots (2)", "Through & Through"]),
+    );
+  });
+});
+
+describe("magic missile weapons shoot with their own profile", () => {
+  it.each([
+    ["dark-elves", "Lifetaker", '24"', "3", "-1"],
+    ["lizardmen", "Staff of the Lost Sun", '12"', "4", "-3"],
+    ["high-elves", "Bow of the Seafarer", '30"', "5", "-3"],
+    ["wood-elves", "Hawk's Talon", '30"', "S", "-1"],
+  ])("%s: %s", async (army, name, range, s, ap) => {
+    const mod = await import(`../data/magic-items/${army}.js`);
+    const item = Object.values(mod)
+      .flatMap((l) => (Array.isArray(l) ? l : []))
+      .find((i) => i?.name === name);
+    const [w] = resolveMagicShootingWeapons([item]);
+    expect(w).toMatchObject({ range, s, ap });
   });
 });

@@ -27,6 +27,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `A Dragon Mage has her Sun Dragon's armour (4+), not just her own.`,
   `Silver Helms' steeds have barding: armour 4+, not 5+.`,
   `Slashing Talons are AP -1 on a Gigantic Spawn, AP -3 with Multiple Wounds (D3) against monsters on a Carnosaur.`,
   `Men-at-Arms' polearms show both profiles, single-handed and double-handed, to choose between when the combat is chosen.`,

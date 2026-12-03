@@ -93,6 +93,6 @@ describe("single-use items", () => {
     const { renderCombatWeaponsContext } =
       await import("../context/combat-weapons.js");
     const html = renderCombatWeaponsContext(loadArmy("bretonnian-exiles"));
-    expect(text(html)).toMatch(/Charmed Shield\s*🔮Ward:5\+\s*\(single use\)/u);
+    expect(text(html)).toMatch(/Charmed Shield\s*🧿Ward:5\+\s*\(single use\)/u);
   });
 });

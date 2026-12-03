@@ -1947,3 +1947,21 @@ describe("Combat phase with a Death Hag", () => {
     expect(text).toMatch(/Rune of Khaine/);
   });
 });
+
+describe("Magic items on combat cards", () => {
+  it("are in the magic purple, with an icon by kind", () => {
+    const army = loadArmy("exiles-correct");
+    startGame(army);
+    savePhaseIndex(9); // choose-fight
+    renderGameScreen(army);
+    const items = [...getApp().querySelectorAll('[data-info^="item:"]')];
+    const helm = items.find((b) =>
+      /Gromril Great Helm/.test(b.textContent ?? ""),
+    );
+    expect(helm?.className).toContain("text-purple-300");
+    expect(helm?.textContent).toMatch(/^🛡️ Gromril Great Helm/u);
+    // a magic weapon's name in its weapon row, too
+    const axe = items.find((b) => /^Frontier Axe$/.test(b.textContent ?? ""));
+    expect(axe?.className).toContain("text-purple-300");
+  });
+});

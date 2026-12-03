@@ -611,6 +611,9 @@ const UNITS = {
         Ld: "6",
         WS: "4",
         Name: "Hound of Orion",
+        // beside Orion, fighting in its own row
+        companion: true,
+        equipment: ["Hand weapon"],
       },
     ],
   },

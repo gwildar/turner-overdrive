@@ -676,3 +676,34 @@ describe("items and rules in the steps they act in (the rules index's phase page
     ]);
   });
 });
+
+describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", () => {
+  const orion = () =>
+    parseArmyList(
+      JSON.parse(
+        fs.readFileSync("src/test/fixtures/wood-elf-realms.owb.json", "utf8"),
+      ),
+    ).units.find((u) => /Orion/.test(u.name));
+
+  it("a row for the Hound of Orion beside his own", () => {
+    const rows = orion()?.fighters ?? [];
+    expect(rows.map((f) => f.name)).toContain("Hound of Orion");
+    expect(rows.find((f) => f.name === "Hound of Orion")).toMatchObject({
+      a: "1",
+      ws: "4",
+    });
+  });
+
+  it('named gear finds "The Spear of Kurnous": he fights and throws with it', () => {
+    const o = orion();
+    expect(o?.magicItems.map((i) => i.name)).toContain("The Spear of Kurnous");
+    expect(o?.fighters?.[0].weapons[0]).toMatchObject({
+      name: "The Spear of Kurnous",
+      s: "S+1",
+      ap: "-2",
+    });
+    expect(o?.shootingWeapons.map((w) => w.name)).toContain(
+      "The Spear of Kurnous",
+    );
+  });
+});

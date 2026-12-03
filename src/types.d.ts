@@ -377,6 +377,8 @@ export interface UnitProfile {
   AS?: string;
   armourMod?: number;
   crewed?: boolean;
+  /** A model that fights beside the first in its own row (Orion's Hounds) */
+  companion?: boolean;
   Fly?: string;
   Regen?: string;
   "Magic-Res"?: string;

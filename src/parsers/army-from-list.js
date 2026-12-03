@@ -30,6 +30,7 @@ import {
   computeUnitStrength,
   armourBaseOf,
   clampSave,
+  itemKey,
 } from "./resolve.js";
 import {
   ARMY_COMPOSITIONS,
@@ -42,7 +43,8 @@ import { combatKitOf, fightersOf } from "./profiles.js";
 import { applyRunes } from "./runes.js";
 import { displayUnitName } from "../utils/unit-name.js";
 
-const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => i.name.toLowerCase()));
+// by the item resolver's key: "Spear of Kurnous" is "The Spear of Kurnous"
+const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => itemKey(i.name)));
 
 /**
  * The Level of Wizardry a name or rules text gives ("Level 2 Wizard",
@@ -558,7 +560,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   for (const part of [...equipment, ...armour].flatMap((e) =>
     e.split(",").map((s) => s.trim()),
   ))
-    if (MAGIC_ITEM_NAMES.has(part.toLowerCase())) magicItemNames.push(part);
+    if (MAGIC_ITEM_NAMES.has(itemKey(part))) magicItemNames.push(part);
   const commandItems = new Set();
   for (const item of items.filter((i) => i.holder)) {
     magicItemNames.push(`${item.name} (${item.holder})`);
@@ -580,7 +582,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   /** @type {Record<string, any[]>} */
   const modelKit = {};
   for (const [profile, parts] of Object.entries(byModel)) {
-    const magic = parts.filter((p) => MAGIC_ITEM_NAMES.has(p.toLowerCase()));
+    const magic = parts.filter((p) => MAGIC_ITEM_NAMES.has(itemKey(p)));
     const own = resolveWeapons(parts, magic, ruleset, { army }).filter(
       (w) =>
         w.name !== "Hand Weapon" || parts.some((p) => /hand weapon/i.test(p)),

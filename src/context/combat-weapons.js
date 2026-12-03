@@ -445,7 +445,7 @@ function renderSingleUseItems(items = []) {
       ? renderChip({ ...chip, name: `\u{1F6E1} ${item.name}` })
       : `<span class="text-wh-accent">\u{1F6E1} ${item.name}</span>`;
   };
-  return `<div class="mt-1">${items.map((item) => `<div class="text-xs">${name(item)}${item.singleUseWard ? ` <span class="text-purple-400 font-mono">\u{1F52E}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
+  return `<div class="mt-1">${items.map((item) => `<div class="text-xs">${name(item)}${item.singleUseWard ? ` <span class="text-purple-400 font-mono">\u{1F9FF}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
 }
 
 /**
@@ -697,7 +697,9 @@ function ruleLinkFor(rule, label, hostId, owner) {
     ) ?? plainChip(rule, "");
   if (!chip) return label;
   registerChip(chip);
-  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="underline decoration-dotted underline-offset-3 hover:brightness-125">${label}</button>`;
+  // a magic item (a magic weapon's name, a banner) in the magic purple
+  const look = chip.kind === "item" ? " text-purple-300" : "";
+  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="underline decoration-dotted underline-offset-3 hover:brightness-125${look}">${label}</button>`;
 }
 
 /**

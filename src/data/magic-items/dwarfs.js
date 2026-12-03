@@ -444,7 +444,11 @@ const ITEMS = [
     name: `Dragonblade`,
     type: "weapon",
     points: 0,
-    effect: `Notes: Dragonblade is inscribed with a Rune of Fury and a Grudge Rune, as described in Forces of Fantasy.`,
+    // a hand weapon with its two runes: Fury (+1 Attacks) and Grudge
+    s: "S",
+    ap: "—",
+    attacks: "+1",
+    effect: `Rune of Fury (+1 Attacks) and Grudge Rune (may re-roll a single To Hit roll of a natural 1 in combat).`,
     phases: ["combat"],
   },
 

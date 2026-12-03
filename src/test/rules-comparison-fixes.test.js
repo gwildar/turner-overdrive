@@ -143,6 +143,21 @@ describe("Ogre, Lizardmen, Dwarf and Wood Elf lists", () => {
   });
 });
 
+describe("kit a list gives one model (Prince Ulther's Dragon Company)", () => {
+  it("'Dragonblade (Prince Ulther), Great weapon (Borri Forkbeard)': each model its own", () => {
+    const company = parseArmyList(
+      JSON.parse(fs.readFileSync("src/test/fixtures/dwarfs.owb.json", "utf8")),
+    ).units.find((u) => /ulther/i.test(u.name));
+    const kit = (name) =>
+      company?.fighters
+        ?.find((f) => (f.name ?? "").startsWith(name))
+        ?.weapons.map((w) => w.name);
+    expect(kit("Prince Ulther")).toEqual(["Dragonblade"]);
+    expect(kit("Borri Forkbeard")).toEqual(["Hand Weapon", "Great Weapon"]);
+    expect(kit("Dragon Company trooper")).toEqual(["Hand Weapon"]);
+  });
+});
+
 describe("Chaos Dwarf, Renegade Crowns, Knights of Morr, Chracian and Wolves of the Sea lists", () => {
   const load = (f) =>
     parseArmyList(

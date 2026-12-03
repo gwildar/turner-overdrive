@@ -522,6 +522,21 @@ export function fightersOf(unit) {
     });
 
   // what each weapon's rules mean for the card, read once
+  // a model the list gives its own weapons ("Dragonblade (Prince Ulther)"):
+  // those, beside the unit's; a magic one replaces its mundane weapons
+  for (const f of fighters) {
+    // the unit's own models: a crewed beast's kit is its crew row's
+    if (f.role === "crew" || f.role === "mount") continue;
+    if (f.role === "rider" && stats.crewed) continue;
+    const own = unit.modelKit?.[f.name ?? stats.Name];
+    if (!own) continue;
+    f.weapons = own.some((w) => w.magical)
+      ? own
+      : [
+          ...f.weapons,
+          ...own.filter((w) => !f.weapons.some((x) => x.name === w.name)),
+        ];
+  }
   // as in this army's list (a Carnosaur's Slashing Talons), then what
   // each weapon's rules mean for the card
   for (const f of fighters)

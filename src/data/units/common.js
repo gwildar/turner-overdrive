@@ -150,6 +150,8 @@ const UNITS = {
       troopType: ["HI", "NCh"],
       magic: [],
       optionalRules: [],
+      // the list names whose each weapon is ("Dragonblade (Prince Ulther)")
+      perModelKit: true,
     },
     stats: [
       {

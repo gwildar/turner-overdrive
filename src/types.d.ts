@@ -334,6 +334,8 @@ export interface MisfireTable {
  */
 export interface UnitProfile {
   Name: string;
+  /** The list gives each model its own kit, named in brackets ("Dragonblade (Prince Ulther)") */
+  perModelKit?: boolean;
   M: string;
   WS: string;
   BS: string;
@@ -699,6 +701,8 @@ export interface SpellSelectionMode {
 }
 
 export interface Unit {
+  /** Weapons the list gives one model, by its profile's name ("Dragonblade (Prince Ulther)") */
+  modelKit?: Record<string, ResolvedWeapon[]>;
   /** The list's army ("lizardmen"): a weapon can differ by army */
   army?: string;
   /** OWB unit id, e.g. "dark-elf-dreadlord.abc123". Stable across re-parses. */

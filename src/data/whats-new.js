@@ -27,6 +27,17 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `About thanks Square Based for the Renegade rules.`,
+  `About 70 magic weapons fought as a plain hand weapon on the combat card, among them Da Choppiest Choppa, the Daemonsword, the Black Maul and Judgement. They have their Strength, AP and rules now, from the rules index, which also corrects a few (the Heartwood Lance is S+3, AP -3).`,
+  `Two-profile magic weapons (the Sword of the Quest, Da Skull Smasha, Wollopa's One Hit Wunda) show a row for each, to choose between. A magic lance falls back to the hand weapon on a turn its wielder didn't charge.`,
+  `A unit's magic weapon is its champion's: a Battle Builder list's Taskmaster's Scourge no longer arms every Marauder.`,
+  `Prince Ulther's Dragon Company: Ulther has the Dragonblade (+1 Attacks), Borri Forkbeard his great weapon, and the troopers their hand weapons, rather than everyone everything.`,
+  `The Steam Tank from an Old World Builder list has its profile.`,
+  `Shugengan Lords and Generals have Celestial Forged Armour's 5+ Ward save, and Celestial Dragon Guard get +1 WS, +1 Ld and a 6+ Ward save.`,
+  `The Organ Gun (Dwarfs and Border Princes) shoots: 30", S5, AP -1, Armour Bane (2), shots from two Artillery dice.`,
+  `A Doomseeker's First to the Fray has its text and adds 3" to its maximum charge.`,
+  `Orion has his profile, Thorgrim Ulleksson his armour save, an Ironfist its extra attack, and the Slayers' "Fight Me!" its rules.`,
+  `Option names an Old World Builder list files under special rules (Ranged weapon, Chaotic Cult, Formation, Heavy Infantry) aren't shown as rules.`,
   `A Dragon Mage has her Sun Dragon's armour (4+), not just her own.`,
   `Silver Helms' steeds have barding: armour 4+, not 5+.`,
   `Slashing Talons are AP -1 on a Gigantic Spawn, AP -3 with Multiple Wounds (D3) against monsters on a Carnosaur.`,

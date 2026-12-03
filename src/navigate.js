@@ -106,6 +106,17 @@ export function navigate(path) {
 }
 
 /**
+ * Show a different path for the screen being drawn, in place of the one in
+ * the address bar (no new history entry, nothing re-drawn): a step that
+ * forwards to the next one
+ * @param {string} path
+ */
+export function replacePath(path) {
+  window.history.replaceState({}, "", clean(path));
+  shownPath = clean(path);
+}
+
+/**
  * Call `listener` after every in-app navigation and back/forward.
  * @param {() => void} listener
  */

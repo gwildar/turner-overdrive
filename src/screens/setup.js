@@ -178,10 +178,6 @@ function renderUploadSection() {
         </ol>
       </div>
 
-      <p class="mt-4 text-center">
-        <a href="https://github.com/gwildar/turner-overdrive/issues" target="_blank" rel="noopener noreferrer"
-          class="text-xs text-wh-accent hover:underline">Report an issue or missing rules &rarr;</a>
-      </p>
     </div>
   `;
 }

@@ -1,0 +1,1675 @@
+{
+  "name": "Renegade",
+  "description": "",
+  "game": "the-old-world",
+  "version": "1.5.3.1",
+  "points": 2000,
+  "army": "vampire-counts",
+  "characters": [
+    {
+      "name_en": "Vampire Lord {renegade}",
+      "name_cn": "Vampire Lord",
+      "name_de": "Vampire Lord",
+      "name_es": "Vampire Lord",
+      "name_fr": "Vampire Lord",
+      "id": "vampire-lord-renegade.wteblaf",
+      "points": 185,
+      "armyComposition": { "vc-renegade": { "category": "characters" } },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_es": "Additional hand weapon",
+          "name_fr": "Arme de base additionnelle",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_de": "Zweihandwaffe",
+          "name_es": "Great weapon",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Lance (when mounted)",
+          "name_cn": "长枪(若处于骑乘状态)",
+          "name_de": "Lanze (nur beritten)",
+          "name_es": "Lance (when mounted)",
+          "name_fr": "Lance de joute (si monté)",
+          "points": 4,
+          "perModel": true,
+          "id": 3
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "No armour",
+          "name_cn": "无甲",
+          "name_de": "Keine Rüstung",
+          "name_es": "No armour",
+          "name_fr": "Pas d’armure",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Light armour",
+          "name_fr": "Armure légère",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "points": 6,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_de": "Plattenrüstung",
+          "name_es": "Full plate armour",
+          "name_fr": "Armure de plate complète",
+          "points": 9,
+          "perModel": true,
+          "id": 3
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_de": "Schild",
+          "name_es": "Shield",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Wizard",
+          "name_cn": "Wizard",
+          "name_de": "Wizard",
+          "name_es": "Wizard",
+          "name_fr": "Wizard",
+          "name_it": "Wizard",
+          "name_pl": "Wizard",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "Level 1 Wizard",
+              "name_de": "Level 1 Wizard",
+              "name_es": "Level 1 Wizard",
+              "name_fr": "Level 1 Wizard",
+              "name_it": "Level 1 Wizard",
+              "name_pl": "Level 1 Wizard",
+              "points": 0,
+              "active": false,
+              "exclusive": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "Level 2 Wizard",
+              "name_de": "Level 2 Wizard",
+              "name_es": "Level 2 Wizard",
+              "name_fr": "Level 2 Wizard",
+              "name_it": "Level 2 Wizard",
+              "name_pl": "Level 2 Wizard",
+              "points": 30,
+              "exclusive": true,
+              "active": false
+            },
+            {
+              "name_en": "Level 3 Wizard",
+              "name_cn": "Level 3 Wizard",
+              "name_de": "Level 3 Wizard",
+              "name_es": "Level 3 Wizard",
+              "name_fr": "Level 3 Wizard",
+              "name_it": "Level 3 Wizard",
+              "name_pl": "Level 3 Wizard",
+              "points": 60,
+              "exclusive": true,
+              "active": true
+            }
+          ],
+          "id": 1
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "Zu Fuß",
+          "name_es": "On foot",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Nightmare",
+          "name_cn": "梦魇",
+          "name_de": "Nachtmahr",
+          "name_es": "Nightmare",
+          "name_fr": "Cauchemar",
+          "points": 16,
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "Abyssal Terror",
+          "name_cn": "深渊惊惧兽",
+          "name_de": "Schrecken der Unterwelt",
+          "name_es": "Abyssal Terror",
+          "name_fr": "Terreur des Abîmes",
+          "points": 120,
+          "id": 2,
+          "active": false
+        },
+        {
+          "name_en": "Coven Throne {renegade}",
+          "name_cn": "女巫王座",
+          "name_de": "Hexenthron",
+          "name_es": "Coven Throne",
+          "name_fr": "Trône de Sabbat",
+          "points": 165,
+          "id": 3,
+          "active": false
+        },
+        {
+          "name_en": "Zombie Dragon {renegade}",
+          "name_cn": "僵尸龙",
+          "name_de": "Zombiedrache",
+          "name_es": "Zombie Dragon",
+          "name_fr": "Dragon Zombie",
+          "points": 215,
+          "id": 4,
+          "active": true
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "name_fr": "Objets Magiques",
+          "types": [
+            "weapon",
+            "armor",
+            "talisman",
+            "arcane-item",
+            "enchanted-item"
+          ],
+          "selected": [],
+          "maxPoints": 100
+        },
+        {
+          "name_en": "Vampiric Powers",
+          "name_cn": "吸血鬼之力",
+          "name_de": "Vampirkräfte",
+          "name_es": "Vampiric Powers",
+          "name_fr": "Pouvoirs Vampiriques",
+          "types": ["vampiric-power"],
+          "selected": [
+            {
+              "name_de": "Übernatürlicher Schrecken",
+              "name_en": "Supernatural Horror",
+              "name_cn": "超常恐惧",
+              "name_es": "Supernatural Horror",
+              "name_fr": "Horreur Surnaturelle",
+              "name_it": "Supernatural Horror",
+              "nonExclusive": true,
+              "points": 20,
+              "type": "vampiric-power",
+              "onePerArmy": true,
+              "name": "supernatural horror",
+              "id": 13
+            },
+            {
+              "name_de": "Fliegender Schrecken",
+              "name_en": "Flying Horror",
+              "name_cn": "翱翔惧翼",
+              "name_es": "Flying Horror",
+              "name_fr": "Créature Ailée",
+              "name_it": "Flying Horror",
+              "nonExclusive": true,
+              "points": 35,
+              "type": "vampiric-power",
+              "onePerArmy": true,
+              "name": "flying horror",
+              "id": 5
+            }
+          ],
+          "maxPoints": 100
+        }
+      ],
+      "lores": ["dark-magic", "illusion", "necromancy"],
+      "specialRules": {
+        "name_en": "Accursed Weapons {renegade}, Dark Vitality {renegade}, Flammable, Indomitable (2), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_cn": "Accursed Weapons {renegade}, Dark Vitality {renegade}, Flammable, Indomitable (2), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_de": "Accursed Weapons {renegade}, Dark Vitality {renegade}, Flammable, Indomitable (2), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_es": "Accursed Weapons {renegade}, Dark Vitality {renegade}, Flammable, Indomitable (2), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_fr": "Accursed Weapons {renegade}, Dark Vitality {renegade}, Flammable, Indomitable (2), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_it": "Accursed Weapons {renegade}, Dark Vitality {renegade}, Flammable, Indomitable (2), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_pl": "Accursed Weapons {renegade}, Dark Vitality {renegade}, Flammable, Indomitable (2), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)"
+      },
+      "notes": {
+        "name_en": "0-1 Vampire Lord, Master Necromancer or Strigoi Ghoul King per 1,000 points. The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_cn": "0-1 Vampire Lord, Master Necromancer or Strigoi Ghoul King per 1,000 points. The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_de": "0-1 Vampire Lord, Master Necromancer or Strigoi Ghoul King per 1,000 points. The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_es": "0-1 Vampire Lord, Master Necromancer or Strigoi Ghoul King per 1,000 points. The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_fr": "0-1 Vampire Lord, Master Necromancer or Strigoi Ghoul King per 1,000 points. The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_it": "0-1 Vampire Lord, Master Necromancer or Strigoi Ghoul King per 1,000 points. The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_pl": "0-1 Vampire Lord, Master Necromancer or Strigoi Ghoul King per 1,000 points. The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)"
+      },
+      "magic": { "items": [] },
+      "generatedSpells": null
+    },
+    {
+      "name_en": "Wight King {renegade}",
+      "name_cn": "尸妖王",
+      "name_de": "Fluchfürst",
+      "name_es": "Wight King",
+      "name_fr": "Roi Revenant",
+      "id": "wight-king-renegade.tcdjqnsw",
+      "points": 85,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_es": "Additional hand weapon",
+          "name_fr": "Arme de base additionnelle",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_de": "Zweihandwaffe",
+          "name_es": "Great weapon",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Lance (when mounted)",
+          "name_cn": "长枪(若处于骑乘状态)",
+          "name_de": "Lanze (nur beritten)",
+          "name_es": "Lance (when mounted)",
+          "name_fr": "Lance de joute (si monté)",
+          "points": 4,
+          "perModel": true,
+          "id": 3
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_de": "Schild",
+          "name_es": "Shield",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "Zu Fuß",
+          "name_es": "On foot",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Skeletal Steed {vampire counts} {renegade}",
+          "name_cn": "骷髅战马",
+          "name_de": "Skelettpferd",
+          "name_es": "Skeletal Steed",
+          "name_fr": "Coursier Squelette",
+          "points": 14,
+          "id": 1
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 100
+        }
+      ],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Indomitable (1), Killing Blow, Necromantic Undead, Regeneration (5+)",
+        "name_cn": "顽强不屈(1), 一击必杀, 不死亡灵, 重生(5+)",
+        "name_de": "Unverwüstlich (1), Todesstoß, Nekromantische Untote, Regeneration (5+)",
+        "name_es": "Indomitable (1), Killing Blow, Necromantic Undead, Regeneration (5+)",
+        "name_fr": "Indomptable (1), Coup Fatal, Mort-vivant Nécromantique, Régénération (5+)"
+      },
+      "notes": {
+        "name_en": "0-1 Wight King or Tomb Banshee per 1,000 points.",
+        "name_cn": "0-1 Wight King or Tomb Banshee per 1,000 points.",
+        "name_de": "0-1 Wight King or Tomb Banshee per 1,000 points.",
+        "name_es": "0-1 Wight King or Tomb Banshee per 1,000 points.",
+        "name_fr": "0-1 Wight King or Tomb Banshee per 1,000 points.",
+        "name_it": "0-1 Wight King or Tomb Banshee per 1,000 points.",
+        "name_pl": "0-1 Wight King or Tomb Banshee per 1,000 points."
+      },
+      "armyComposition": { "vc-renegade": { "category": "characters" } }
+    },
+    {
+      "name_en": "Cairn Wraith {renegade}",
+      "name_cn": "石冢恶灵",
+      "name_de": "Gespenst",
+      "name_es": "Cairn Wraith",
+      "name_fr": "Spectres des Cairns",
+      "id": "cairn-wraith-renegade.onjpvjjsxwc",
+      "points": 50,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Spectral scythe {cairn wraith}",
+          "name_cn": "幽灵之镰",
+          "name_de": "Spektrale Sense",
+          "name_es": "Spectral scythe",
+          "name_fr": "Faux spectrale",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Ethereal, Indomitable (1), Necromantic Undead, Regeneration (6+), Terror",
+        "name_cn": "灵体, 顽强不屈(1), 不死亡灵, 重生(6+), 惊骇",
+        "name_de": "Körperlos, Unverwüstlich (1), Nekromantische Untote, Regeneration (6+), Entsetzen",
+        "name_es": "Ethereal, Indomitable (1), Necromantic Undead, Regeneration (6+), Terror",
+        "name_fr": "Éthéré, Indomptable (1), Mort-vivant Nécromantique, Régénération (6+), Terreur"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "armyComposition": { "vc-renegade": { "category": "characters" } }
+    },
+    {
+      "name_en": "Vampire Thrall {renegade}",
+      "name_cn": "吸血鬼侍臣",
+      "name_de": "Vampir",
+      "name_es": "Vampire Thrall",
+      "name_fr": "Vampires Nouveau-né",
+      "id": "vampire-thrall-renegade.bwuqbkei",
+      "points": 70,
+      "armyComposition": { "vc-renegade": { "category": "characters" } },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Battle Standard Bearer",
+          "name_cn": "战旗手",
+          "name_de": "Armeestandartenträger",
+          "points": 25,
+          "magic": { "types": ["banner"], "maxPoints": 0 },
+          "name_fr": "Porteur de la Grande Bannière",
+          "id": 1
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffe",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_es": "Additional hand weapon",
+          "name_fr": "Arme de base additionnelle",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_de": "Zweihandwaffe",
+          "name_es": "Great weapon",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Lance (when mounted)",
+          "name_cn": "长枪(若处于骑乘状态)",
+          "name_de": "Lanze (nur beritten)",
+          "name_es": "Lance (when mounted)",
+          "name_fr": "Lance de joute (si monté)",
+          "points": 4,
+          "perModel": true,
+          "id": 3
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "No armour",
+          "name_cn": "无甲",
+          "name_de": "Keine Rüstung",
+          "name_es": "No armour",
+          "name_fr": "Pas d’armure",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_es": "Light armour",
+          "name_fr": "Armure légère",
+          "points": 3,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "points": 6,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_de": "Plattenrüstung",
+          "name_es": "Full plate armour",
+          "name_fr": "Armure de plate complète",
+          "points": 9,
+          "perModel": true,
+          "id": 3
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_de": "Schild",
+          "name_es": "Shield",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Level 1 Wizard",
+          "name_cn": "1级法师",
+          "name_de": "Stufe 1 Zauberer",
+          "name_es": "Level 1 Wizard",
+          "name_fr": "Sorcier de Niveau 1",
+          "points": 30,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "exclusive": true,
+          "id": 1
+        },
+        {
+          "name_en": "Level 2 Wizard",
+          "name_cn": "Level 2 Wizard",
+          "name_de": "Level 2 Wizard",
+          "name_es": "Level 2 Wizard",
+          "name_fr": "Level 2 Wizard",
+          "name_it": "Level 2 Wizard",
+          "name_pl": "Level 2 Wizard",
+          "points": 60,
+          "exclusive": true,
+          "id": 2
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "Zu Fuß",
+          "name_es": "On foot",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Nightmare",
+          "name_cn": "梦魇",
+          "name_de": "Nachtmahr",
+          "name_es": "Nightmare",
+          "name_fr": "Cauchemar",
+          "points": 16,
+          "id": 1
+        },
+        {
+          "name_en": "Coven Throne {renegade}",
+          "name_cn": "女巫王座",
+          "name_de": "Hexenthron",
+          "name_es": "Coven Throne",
+          "name_fr": "Trône de Sabbat",
+          "points": 165,
+          "id": 2
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "name_fr": "Objets Magiques",
+          "types": [
+            "weapon",
+            "armor",
+            "talisman",
+            "arcane-item",
+            "enchanted-item"
+          ],
+          "selected": [],
+          "maxPoints": 50
+        },
+        {
+          "name_en": "Vampiric Powers",
+          "name_cn": "吸血鬼之力",
+          "name_de": "Vampirkräfte",
+          "name_es": "Vampiric Powers",
+          "name_fr": "Pouvoirs Vampiriques",
+          "types": ["vampiric-power"],
+          "selected": [],
+          "maxPoints": 50
+        }
+      ],
+      "lores": ["dark-magic", "illusion", "necromancy"],
+      "specialRules": {
+        "name_en": "Accursed Weapons {renegade}, Banner of the Count, Dark Vitality {renegade}, Flammable, Indomitable (1), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_cn": "Accursed Weapons {renegade}, Banner of the Count, Dark Vitality {renegade}, Flammable, Indomitable (1), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_de": "Accursed Weapons {renegade}, Banner of the Count, Dark Vitality {renegade}, Flammable, Indomitable (1), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_es": "Accursed Weapons {renegade}, Banner of the Count, Dark Vitality {renegade}, Flammable, Indomitable (1), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_fr": "Accursed Weapons {renegade}, Banner of the Count, Dark Vitality {renegade}, Flammable, Indomitable (1), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_it": "Accursed Weapons {renegade}, Banner of the Count, Dark Vitality {renegade}, Flammable, Indomitable (1), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)",
+        "name_pl": "Accursed Weapons {renegade}, Banner of the Count, Dark Vitality {renegade}, Flammable, Indomitable (1), Lore of Undeath {renegade}, Necromantic Undead, Regeneration (5+)"
+      },
+      "notes": {
+        "name_en": "The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_cn": "The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_de": "The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_es": "The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_fr": "The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_it": "The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)",
+        "name_pl": "The army must include at least one Wizard as its Master of the Dead (this is the Wizard with the highest Level of Wizardry)"
+      }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Black Knights {renegade}",
+      "name_cn": "黑骑士",
+      "name_de": "Fluchritter",
+      "name_es": "Black Knights",
+      "name_fr": "Chevaliers Noirs",
+      "id": "black-knights-core-renegade.vzdbign",
+      "points": 24,
+      "minimum": 4,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Hell Knight",
+          "name_cn": "地狱骑士",
+          "name_de": "Höllenritter",
+          "name_es": "Hell Knight",
+          "name_fr": "Chevalier Infernal",
+          "points": 6,
+          "magic": {
+            "types": [
+              "weapon",
+              "armor",
+              "talisman",
+              "arcane-item",
+              "enchanted-item"
+            ],
+            "maxPoints": 25
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": {
+            "types": ["banner"],
+            "maxPoints": 50,
+            "selected": [
+              {
+                "name_de": "Kreischendes Banner",
+                "name_en": "The Screaming Banner {renegade}",
+                "name_cn": "哀嚎军旗",
+                "name_es": "La bandera de los gritos",
+                "name_fr": "Bannière Hurlante",
+                "name_it": "The Screaming Banner",
+                "points": 25,
+                "type": "banner",
+                "onePerArmy": true,
+                "name": "the screaming banner",
+                "armyComposition": "vc-renegade",
+                "id": 5
+              }
+            ]
+          },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Skeletal hooves",
+          "name_cn": "单手武器, 骷髅马蹄",
+          "name_de": "Handwaffen, Skeletthufe",
+          "name_es": "Hand weapons, Skeletal hooves",
+          "name_fr": "Armes de base, Sabots squelettiques",
+          "points": 0,
+          "perModel": true,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Lances, Skeletal hooves",
+          "name_cn": "长枪, 骷髅马蹄",
+          "name_de": "Lanzen, Skeletthufe",
+          "name_es": "Lances, Skeletal hooves",
+          "name_fr": "Lances de joute, Sabots squelettiques",
+          "points": 2,
+          "perModel": true,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour, Shields, Barding",
+          "name_cn": "Heavy armour, Shields, Barding",
+          "name_de": "Heavy armour, Shields, Barding",
+          "name_es": "Heavy armour, Shields, Barding",
+          "name_fr": "Heavy armour, Shields, Barding",
+          "name_it": "Heavy armour, Shields, Barding",
+          "name_pl": "Heavy armour, Shields, Barding",
+          "points": 0,
+          "active": true,
+          "perModel": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Cleaving Blow (Black Knights & Hell Knight only), Close Order, First Charge, Necromantic Undead, Regeneration (6+), Swiftstride, Spectral Steed {renegade}",
+        "name_cn": "Cleaving Blow (Black Knights & Hell Knight only), Close Order, First Charge, Necromantic Undead, Regeneration (6+), Swiftstride, Spectral Steed",
+        "name_de": "Cleaving Blow (Black Knights & Hell Knight only), Close Order, First Charge, Necromantic Undead, Regeneration (6+), Swiftstride, Spectral Steed",
+        "name_es": "Cleaving Blow (Black Knights & Hell Knight only), Close Order, First Charge, Necromantic Undead, Regeneration (6+), Swiftstride, Spectral Steed",
+        "name_fr": "Cleaving Blow (Black Knights & Hell Knight only), Close Order, First Charge, Necromantic Undead, Regeneration (6+), Swiftstride, Spectral Steed",
+        "name_it": "Cleaving Blow (Black Knights & Hell Knight only), Close Order, First Charge, Necromantic Undead, Regeneration (6+), Swiftstride, Spectral Steed",
+        "name_pl": "Cleaving Blow (Black Knights & Hell Knight only), Close Order, First Charge, Necromantic Undead, Regeneration (6+), Swiftstride, Spectral Steed"
+      },
+      "notes": {
+        "name_en": "0-1 unit of Grave Guard or Black Knights may be taken as a Core choice.",
+        "name_cn": "0-1 unit of Grave Guard or Black Knights may be taken as a Core choice.",
+        "name_de": "0-1 unit of Grave Guard or Black Knights may be taken as a Core choice.",
+        "name_es": "0-1 unit of Grave Guard or Black Knights may be taken as a Core choice.",
+        "name_fr": "0-1 unit of Grave Guard or Black Knights may be taken as a Core choice.",
+        "name_it": "0-1 unit of Grave Guard or Black Knights may be taken as a Core choice.",
+        "name_pl": "0-1 unit of Grave Guard or Black Knights may be taken as a Core choice."
+      },
+      "armyComposition": { "vc-renegade": { "category": "core" } },
+      "strength": 5,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Zombies {renegade}",
+      "name_cn": "僵尸",
+      "name_de": "Zombies",
+      "name_es": "Zombies",
+      "name_fr": "Zombies",
+      "id": "zombies-renegade.dphzkspr",
+      "points": 3,
+      "minimum": 20,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Horde, Necromantic Undead, Regeneration (6+), Shambling Horde {renegade}",
+        "name_cn": "Close Order, Horde, Necromantic Undead, Regeneration (6+), Shambling Horde {renegade}",
+        "name_de": "Close Order, Horde, Necromantic Undead, Regeneration (6+), Shambling Horde {renegade}",
+        "name_es": "Close Order, Horde, Necromantic Undead, Regeneration (6+), Shambling Horde {renegade}",
+        "name_fr": "Close Order, Horde, Necromantic Undead, Regeneration (6+), Shambling Horde {renegade}",
+        "name_it": "Close Order, Horde, Necromantic Undead, Regeneration (6+), Shambling Horde {renegade}",
+        "name_pl": "Close Order, Horde, Necromantic Undead, Regeneration (6+), Shambling Horde {renegade}"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "armyComposition": { "vc-renegade": { "category": "core" } },
+      "strength": 23,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Corpse Cart {renegade}",
+      "name_cn": "运尸车",
+      "name_de": "Leichenkarren",
+      "name_es": "Corpse Cart",
+      "name_fr": "Charrette Macabre",
+      "id": "corpse-cart-core-renegade.nglxhslqoj",
+      "points": 60,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Balefire Brazier {renegade}",
+          "name_cn": "焚尸业火",
+          "name_de": "Hexenfeuer",
+          "name_es": "Balefire Brazier",
+          "name_fr": "Brasero Infernal",
+          "points": 10,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Warped Tintinnabulation {renegade}",
+          "name_cn": "不洁磁石",
+          "name_de": "Unheiliger Sog",
+          "name_es": "Warped Tintinnabulation",
+          "name_fr": "Tintinnabulation Dissonante",
+          "points": 15,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "4+",
+          "name_cn": "4+",
+          "name_de": "4+",
+          "name_es": "4+",
+          "name_fr": "4+",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Whip",
+          "name_cn": "长鞭",
+          "name_de": "Peitsche",
+          "name_es": "Whip",
+          "name_fr": "Fouet",
+          "points": 3,
+          "perModel": true,
+          "exclusive": true,
+          "notes": {
+            "name_en": "Corpsemaster only",
+            "name_cn": "仅守尸者",
+            "name_it": "Corpsemaster only",
+            "name_de": "Nur Leichenmeister",
+            "name_fr": "Croque-mort uniquement"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Cavalry spear",
+          "name_cn": "骑兵长矛",
+          "name_de": "Kavalleriespeer",
+          "name_es": "Cavalry spear",
+          "name_fr": "Lance de cavalerie",
+          "points": 3,
+          "perModel": true,
+          "exclusive": true,
+          "notes": {
+            "name_en": "Corpsemaster only",
+            "name_cn": "仅守尸者",
+            "name_it": "Corpsemaster only",
+            "name_de": "Nur Leichenmeister",
+            "name_fr": "Croque-mort uniquement"
+          },
+          "id": 2
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Dark Vitality {renegade}, First Charge, Impact Hits (D3+1), Indomitable (1), Necromantic Undead, Random Attacks (The Restless Dead only), Regeneration (6+), Vigor Mortis {renegade}",
+        "name_cn": "Close Order, Dark Vitality, First Charge, Impact Hits (D3+1), Indomitable (1), Necromantic Undead, Random Attacks (The Restless Dead only), Regeneration (6+), Vigor Mortis",
+        "name_de": "Close Order, Dark Vitality, First Charge, Impact Hits (D3+1), Indomitable (1), Necromantic Undead, Random Attacks (The Restless Dead only), Regeneration (6+), Vigor Mortis",
+        "name_es": "Close Order, Dark Vitality, First Charge, Impact Hits (D3+1), Indomitable (1), Necromantic Undead, Random Attacks (The Restless Dead only), Regeneration (6+), Vigor Mortis",
+        "name_fr": "Close Order, Dark Vitality, First Charge, Impact Hits (D3+1), Indomitable (1), Necromantic Undead, Random Attacks (The Restless Dead only), Regeneration (6+), Vigor Mortis",
+        "name_it": "Close Order, Dark Vitality, First Charge, Impact Hits (D3+1), Indomitable (1), Necromantic Undead, Random Attacks (The Restless Dead only), Regeneration (6+), Vigor Mortis",
+        "name_pl": "Close Order, Dark Vitality, First Charge, Impact Hits (D3+1), Indomitable (1), Necromantic Undead, Random Attacks (The Restless Dead only), Regeneration (6+), Vigor Mortis"
+      },
+      "notes": {
+        "name_en": "0-3 Corpse Carts.",
+        "name_cn": "0-3 Corpse Carts.",
+        "name_de": "0-3 Corpse Carts.",
+        "name_es": "0-3 Corpse Carts.",
+        "name_fr": "0-3 Corpse Carts.",
+        "name_it": "0-3 Corpse Carts.",
+        "name_pl": "0-3 Corpse Carts."
+      },
+      "armyComposition": { "vc-renegade": { "category": "core" } }
+    },
+    {
+      "name_en": "Crypt Ghouls {renegade}",
+      "name_cn": "墓穴食尸鬼",
+      "name_de": "Gruftghule",
+      "name_es": "Crypt Ghouls",
+      "name_fr": "Goules",
+      "id": "crypt-ghouls-renegade.doieebgzr",
+      "points": 8,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Crypt Ghast (champion)",
+          "name_cn": "墓穴妖鬼 (champion)",
+          "name_de": "Gruftghast (champion)",
+          "name_es": "Crypt Ghast (champion)",
+          "name_fr": "Nécrophage (champion)",
+          "points": 6,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour (Calloused hide)",
+          "name_cn": "Light armour (Calloused hide)",
+          "name_de": "Light armour (Calloused hide)",
+          "name_es": "Light armour (Calloused hide)",
+          "name_fr": "Light armour (Calloused hide)",
+          "name_it": "Light armour (Calloused hide)",
+          "name_pl": "Light armour (Calloused hide)",
+          "points": 0,
+          "active": true,
+          "perModel": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Ambushers",
+          "name_cn": "Ambushers",
+          "name_de": "Ambushers",
+          "name_es": "Ambushers",
+          "name_fr": "Ambushers",
+          "name_it": "Ambushers",
+          "name_pl": "Ambushers",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Armour Bane (1), Dark Vitality {renegade}, Move Through Cover, Necromantic Undead, Open Order, Poisoned Attacks, Regeneration (6+), Reserve Move, Skirmishers, The Hunger {renegade}",
+        "name_cn": "Armour Bane (1), Dark Vitality, Move Through Cover, Necromantic Undead, Open Order, Poisoned Attacks, Regeneration (6+), Reserve Move, Skirmishers, The Hunger",
+        "name_de": "Armour Bane (1), Dark Vitality, Move Through Cover, Necromantic Undead, Open Order, Poisoned Attacks, Regeneration (6+), Reserve Move, Skirmishers, The Hunger",
+        "name_es": "Armour Bane (1), Dark Vitality, Move Through Cover, Necromantic Undead, Open Order, Poisoned Attacks, Regeneration (6+), Reserve Move, Skirmishers, The Hunger",
+        "name_fr": "Armour Bane (1), Dark Vitality, Move Through Cover, Necromantic Undead, Open Order, Poisoned Attacks, Regeneration (6+), Reserve Move, Skirmishers, The Hunger",
+        "name_it": "Armour Bane (1), Dark Vitality, Move Through Cover, Necromantic Undead, Open Order, Poisoned Attacks, Regeneration (6+), Reserve Move, Skirmishers, The Hunger",
+        "name_pl": "Armour Bane (1), Dark Vitality, Move Through Cover, Necromantic Undead, Open Order, Poisoned Attacks, Regeneration (6+), Reserve Move, Skirmishers, The Hunger"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "armyComposition": { "vc-renegade": { "category": "core" } },
+      "strength": 5
+    },
+    {
+      "name_en": "Dire Wolves {renegade}",
+      "name_cn": "恐狼",
+      "name_de": "Todeswölfe",
+      "name_es": "Dire Wolves",
+      "name_fr": "Loup Funeste",
+      "id": "dire-wolves-renegade.zdqslpge",
+      "points": 8,
+      "minimum": 5,
+      "maximum": 20,
+      "command": [
+        {
+          "name_en": "Doom Wolf",
+          "name_cn": "末日恐狼",
+          "name_de": "Warg",
+          "name_es": "Doom Wolf",
+          "name_fr": "Loup de Sang",
+          "points": 6,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Claws and fangs (Hand weapons)",
+          "name_cn": "尖牙利爪(单手武器)",
+          "name_de": "Klauen und Fangzähne (Handwaffen)",
+          "name_es": "Claws and fangs (Hand weapons)",
+          "name_fr": "Griffes et crocs (Armes de base)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Necromantic Undead, Open Order, Regeneration (6+), Reserve Move, Slavering Charge, Swiftstride, Vanguard",
+        "name_cn": "不死亡灵, 开放阵型, 重生(6+), 预备移动, 垂涎冲击, 快速行进, 先锋",
+        "name_de": "Nekromantische Untote, Offene Ränge, Regeneration (6+), Reservebewegung, Geifernder Angriff, Schnelle Bewegung, Vorhut",
+        "name_es": "Necromantic Undead, Open Order, Regeneration (6+), Reserve Move, Slavering Charge, Swiftstride, Vanguard",
+        "name_fr": "Mort-vivant Nécromantique, Ordre Dispersé, Régénération (6+), Mouvement de Réserve, Charge Écumante, Rapide, Avant-garde"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "armyComposition": { "vc-renegade": { "category": "core" } },
+      "strength": 5
+    },
+    {
+      "name_en": "Bat Swarms {renegade}",
+      "name_cn": "蝙蝠群",
+      "name_de": "Fledermausschwarm",
+      "name_es": "Bat Swarms",
+      "name_fr": "Nuées de Chauves-souris",
+      "id": "bat-swarm-renegade.xnnivysugti",
+      "points": 39,
+      "minimum": 2,
+      "maximum": 0,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapons (Claws and fangs)",
+          "name_cn": "Hand weapons (Claws and fangs)",
+          "name_de": "Hand weapons (Claws and fangs)",
+          "name_es": "Hand weapons (Claws and fangs)",
+          "name_fr": "Hand weapons (Claws and fangs)",
+          "name_it": "Hand weapons (Claws and fangs)",
+          "name_pl": "Hand weapons (Claws and fangs)",
+          "points": 0,
+          "active": true,
+          "perModel": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Fly (7), Necromantic Undead, Regeneration (6+), Skirmishers, Cloud of Horror {renegade}",
+        "name_cn": "Fly (7), Necromantic Undead, Regeneration (6+), Skirmishers, Cloud of Horror {renegade}",
+        "name_de": "Fly (7), Necromantic Undead, Regeneration (6+), Skirmishers, Cloud of Horror {renegade}",
+        "name_es": "Fly (7), Necromantic Undead, Regeneration (6+), Skirmishers, Cloud of Horror {renegade}",
+        "name_fr": "Fly (7), Necromantic Undead, Regeneration (6+), Skirmishers, Cloud of Horror {renegade}",
+        "name_it": "Fly (7), Necromantic Undead, Regeneration (6+), Skirmishers, Cloud of Horror {renegade}",
+        "name_pl": "Fly (7), Necromantic Undead, Regeneration (6+), Skirmishers, Cloud of Horror {renegade}"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "armyComposition": { "vc-renegade": { "category": "core" } },
+      "strength": 2
+    },
+    {
+      "name_en": "Skeleton Warriors {renegade}",
+      "name_cn": "骷髅战士",
+      "name_de": "Skelettkrieger",
+      "name_es": "Skeleton Warriors",
+      "name_fr": "Guerriers Squelette",
+      "id": "skeleton-warriors-renegade.unbukokpd",
+      "points": 4,
+      "minimum": 10,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Skeleton Champion",
+          "name_cn": "骷髅冠军",
+          "name_de": "Skeletthauptmann",
+          "name_es": "Skeleton Champion",
+          "name_fr": "Champion Squelette",
+          "points": 5,
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_cn": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_de": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_es": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_fr": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_it": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_pl": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence."
+          },
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Thrusting spears",
+          "name_cn": "刺矛",
+          "name_de": "Stoßspeere",
+          "name_es": "Thrusting spears",
+          "name_fr": "Lances d’infanterie",
+          "points": 1,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Shields",
+          "name_cn": "Shields",
+          "name_de": "Shields",
+          "name_es": "Shields",
+          "name_fr": "Shields",
+          "name_it": "Shields",
+          "name_pl": "Shields",
+          "points": 0,
+          "active": false,
+          "perModel": true,
+          "activeDefault": false,
+          "id": 0
+        },
+        {
+          "name_en": "Light armour, Shields",
+          "name_cn": "Light armour, Shields",
+          "name_de": "Light armour, Shields",
+          "name_es": "Light armour, Shields",
+          "name_fr": "Light armour, Shields",
+          "name_it": "Light armour, Shields",
+          "name_pl": "Light armour, Shields",
+          "points": 1,
+          "perModel": true,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Implacable Defence",
+          "name_cn": "Implacable Defence",
+          "name_de": "Implacable Defence",
+          "name_es": "Implacable Defence",
+          "name_fr": "Implacable Defence",
+          "name_it": "Implacable Defence",
+          "name_pl": "Implacable Defence",
+          "points": 10,
+          "notes": {
+            "name_en": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_cn": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_de": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_es": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_fr": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_it": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence.",
+            "name_pl": "0-1 unit per 1,000 points may purchase a magic standard and/or Implacable Defence."
+          },
+          "id": 0,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Horde, Necromantic Undead, Regeneration (6+)",
+        "name_cn": "紧密阵型, 部群, 不死亡灵, 重生(6+)",
+        "name_de": "Geschlossene Ränge, Horde, Nekromantische Untote, Regeneration (6+)",
+        "name_es": "Close Order, Horde, Necromantic Undead, Regeneration (6+)",
+        "name_fr": "Ordre Serré, Horde, Mort-vivant Nécromantique, Régénération (6+)"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "armyComposition": { "vc-renegade": { "category": "core" } },
+      "strength": 22,
+      "magic": { "items": [] }
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Varghulf {renegade}",
+      "name_cn": "嗜血蝠狼",
+      "name_de": "Varghulf",
+      "name_es": "Varghulf",
+      "name_fr": "Varghulf",
+      "id": "varghulf-renegade.hzxvmrsl",
+      "points": 110,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Wicked claws",
+          "name_cn": "恶毒之爪",
+          "name_de": "Boshafte Klauen",
+          "name_es": "Wicked claws",
+          "name_fr": "Griffes mortelles",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour (Scaly skin)",
+          "name_cn": "Heavy armour (Scaly skin)",
+          "name_de": "Heavy armour (Scaly skin)",
+          "name_es": "Heavy armour (Scaly skin)",
+          "name_fr": "Heavy armour (Scaly skin)",
+          "name_it": "Heavy armour (Scaly skin)",
+          "name_pl": "Heavy armour (Scaly skin)",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Bestial Fury, Close Order, Counter Charge, Dark Vitality {renegade}, Flammable, Indomitable (1), Necromantic Undead, Regeneration (5+), Swiftstride, Terror, The Hunger {renegade}",
+        "name_cn": "Bestial Fury, Close Order, Counter Charge, Dark Vitality, Flammable, Indomitable (1), Necromantic Undead, Regeneration (5+), Swiftstride, Terror, The Hunger",
+        "name_de": "Bestial Fury, Close Order, Counter Charge, Dark Vitality, Flammable, Indomitable (1), Necromantic Undead, Regeneration (5+), Swiftstride, Terror, The Hunger",
+        "name_es": "Bestial Fury, Close Order, Counter Charge, Dark Vitality, Flammable, Indomitable (1), Necromantic Undead, Regeneration (5+), Swiftstride, Terror, The Hunger",
+        "name_fr": "Bestial Fury, Close Order, Counter Charge, Dark Vitality, Flammable, Indomitable (1), Necromantic Undead, Regeneration (5+), Swiftstride, Terror, The Hunger",
+        "name_it": "Bestial Fury, Close Order, Counter Charge, Dark Vitality, Flammable, Indomitable (1), Necromantic Undead, Regeneration (5+), Swiftstride, Terror, The Hunger",
+        "name_pl": "Bestial Fury, Close Order, Counter Charge, Dark Vitality, Flammable, Indomitable (1), Necromantic Undead, Regeneration (5+), Swiftstride, Terror, The Hunger"
+      },
+      "notes": {
+        "name_en": "0-1 per 1,000 points.",
+        "name_cn": "0-1 per 1,000 points.",
+        "name_de": "0-1 per 1,000 points.",
+        "name_es": "0-1 per 1,000 points.",
+        "name_fr": "0-1 per 1,000 points.",
+        "name_it": "0-1 per 1,000 points.",
+        "name_pl": "0-1 per 1,000 points."
+      },
+      "armyComposition": { "vc-renegade": { "category": "special" } }
+    },
+    {
+      "name_en": "Spirit Hosts {renegade}",
+      "name_cn": "幽灵群",
+      "name_de": "Geisterschar",
+      "name_es": "Spirit Hosts",
+      "name_fr": "Nuée d’Esprits",
+      "id": "spirit-hosts-renegade.fggzpuctoe",
+      "points": 49,
+      "minimum": 2,
+      "maximum": 6,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Bound Spirits, Ethereal, Magical Attacks, Necromantic Undead, Open Order, Regeneration (6+), Reserve Move",
+        "name_cn": "受缚灵魂, 灵体, 魔法攻击, 不死亡灵, 开放阵型, 重生(6+), 预备移动",
+        "name_de": "Gebundene Geister, Körperlos, Magische Attacken, Nekromantische Untote, Offene Ränge, Regeneration (6+), Reservebewegung",
+        "name_es": "Bound Spirits, Ethereal, Magical Attacks, Necromantic Undead, Open Order, Regeneration (6+), Reserve Move",
+        "name_fr": "Esprits Liés, Éthéré, Attaques Magiques, Mort-vivant Nécromantique, Ordre Dispersé, Régénération (6+), Mouvement de Réserve"
+      },
+      "notes": {
+        "name_en": "0-1 unit per Cairn Wraith or Tomb Banshee taken.",
+        "name_cn": "0-1 unit per Cairn Wraith or Tomb Banshee taken.",
+        "name_de": "0-1 unit per Cairn Wraith or Tomb Banshee taken.",
+        "name_es": "0-1 unit per Cairn Wraith or Tomb Banshee taken.",
+        "name_fr": "0-1 unit per Cairn Wraith or Tomb Banshee taken.",
+        "name_it": "0-1 unit per Cairn Wraith or Tomb Banshee taken.",
+        "name_pl": "0-1 unit per Cairn Wraith or Tomb Banshee taken."
+      },
+      "armyComposition": { "vc-renegade": { "category": "special" } },
+      "strength": 2
+    },
+    {
+      "name_en": "Fell Bats {renegade}",
+      "name_cn": "恶蝠",
+      "name_de": "Vampirfledermäuse",
+      "name_es": "Fell Bats",
+      "name_fr": "Chauves-Souris Géantes",
+      "id": "fell-bats-renegade.dnarsz",
+      "points": 15,
+      "minimum": 3,
+      "maximum": 0,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapons (Claws and fangs)",
+          "name_cn": "Hand weapons (Claws and fangs)",
+          "name_de": "Hand weapons (Claws and fangs)",
+          "name_es": "Hand weapons (Claws and fangs)",
+          "name_fr": "Hand weapons (Claws and fangs)",
+          "name_it": "Hand weapons (Claws and fangs)",
+          "name_pl": "Hand weapons (Claws and fangs)",
+          "points": 0,
+          "active": true,
+          "perModel": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Fly (10), Necromantic Undead, Regeneration (6+), Skirmishers, Swiftstride",
+        "name_cn": "飞行(10), 不死亡灵, 重生(6+), 散兵, 快速行进",
+        "name_de": "Fliegen (10), Nekromantische Untote, Regeneration (6+), Plänkler, Schnelle Bewegung",
+        "name_es": "Fly (10), Necromantic Undead, Regeneration (6+), Skirmishers, Swiftstride",
+        "name_fr": "Vol (10), Mort-vivant Nécromantique, Régénération (6+), Tirailleurs, Rapide"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "",
+        "name_it": "",
+        "name_pl": ""
+      },
+      "armyComposition": { "vc-renegade": { "category": "special" } },
+      "strength": 3
+    }
+  ],
+  "rare": [
+    {
+      "name_en": "Terrorgheist {renegade}",
+      "name_cn": "惧龙蝠",
+      "name_de": "Flederbestie",
+      "name_es": "Terrorgheist",
+      "name_fr": "Terreurgheist",
+      "id": "terrorgheist-renegade.bthyomhlf",
+      "points": 205,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Filth-encrusted talons, Rancid maw",
+          "name_cn": "污秽之爪, 腐臭巨口",
+          "name_de": "Schmutzverkrustete Klauen, Fauliges Maul",
+          "name_es": "Filth-encrusted talons, Rancid maw",
+          "name_fr": "Serres crasseuses, Gueule pourrie",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour (Scaly skin)",
+          "name_cn": "Heavy armour (Scaly skin)",
+          "name_de": "Heavy armour (Scaly skin)",
+          "name_es": "Heavy armour (Scaly skin)",
+          "name_fr": "Heavy armour (Scaly skin)",
+          "name_it": "Heavy armour (Scaly skin)",
+          "name_pl": "Heavy armour (Scaly skin)",
+          "points": 0,
+          "active": true,
+          "perModel": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Fly (9), Indomitable (1), Infested {renegade}, Large Target, Necromantic Undead, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Wailing Dirge (-2) {renegade}",
+        "name_cn": "Close Order, Fly (9), Indomitable (1), Infested, Large Target, Necromantic Undead, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Wailing Dirge (-2) {renegade}",
+        "name_de": "Close Order, Fly (9), Indomitable (1), Infested, Large Target, Necromantic Undead, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Wailing Dirge (-2) {renegade}",
+        "name_es": "Close Order, Fly (9), Indomitable (1), Infested, Large Target, Necromantic Undead, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Wailing Dirge (-2) {renegade}",
+        "name_fr": "Close Order, Fly (9), Indomitable (1), Infested, Large Target, Necromantic Undead, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Wailing Dirge (-2) {renegade}",
+        "name_it": "Close Order, Fly (9), Indomitable (1), Infested, Large Target, Necromantic Undead, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Wailing Dirge (-2) {renegade}",
+        "name_pl": "Close Order, Fly (9), Indomitable (1), Infested, Large Target, Necromantic Undead, Regeneration (5+), Stomp Attacks (D6), Swiftstride, Terror, Wailing Dirge (-2) {renegade}"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": "",
+        "name_it": "",
+        "name_pl": ""
+      },
+      "armyComposition": { "vc-renegade": { "category": "rare" } }
+    },
+    {
+      "name_en": "Black Coach {renegade}",
+      "name_cn": "黑马车",
+      "name_de": "Schwarze Kutsche",
+      "name_es": "Black Coach",
+      "name_fr": "Carrosse Noir",
+      "id": "black-coach-renegade.dbbiswnmdl",
+      "points": 205,
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Spectral scythe {black coach}, Hand weapons (Iron-shod hooves)",
+          "name_cn": "Spectral scythe {black coach}, Hand weapons (Iron-shod hooves)",
+          "name_de": "Spectral scythe {black coach}, Hand weapons (Iron-shod hooves)",
+          "name_es": "Spectral scythe {black coach}, Hand weapons (Iron-shod hooves)",
+          "name_fr": "Spectral scythe {black coach}, Hand weapons (Iron-shod hooves)",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "3+",
+          "name_cn": "3+",
+          "name_de": "3+",
+          "name_es": "3+",
+          "name_fr": "3+",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, First Charge, Impact Hits (D6+2), Indomitable (1), Magical Attacks, Necromantic Undead, Regeneration (6+), Spectral Coach, Terror",
+        "name_cn": "紧密阵型, 先行冲锋, 撞击(D6+2), 顽强不屈(1), 魔法攻击, 不死亡灵, 重生(6+), 幽魂马车, 惊骇",
+        "name_de": "Geschlossene Ränge, Erster Angriff, Aufpralltreffer (W6+2), Unverwüstlich (1), Magische Attacken, Nekromantische Untote, Regeneration (6+), Spektraler Kutschwagen, Entsetzen",
+        "name_es": "Close Order, First Charge, Impact Hits (D6+2), Indomitable (1), Magical Attacks, Necromantic Undead, Regeneration (6+), Spectral Coach, Terror",
+        "name_fr": "Ordre Serré, Première Charge, Touches d’Impact (D6+2), Indomptable (1), Attaques Magiques, Mort-vivant Nécromantique, Régénération (6+), Spectre, Terreur"
+      },
+      "notes": {
+        "name_en": "0-1 per 1,000 points.",
+        "name_cn": "0-1 per 1,000 points.",
+        "name_de": "0-1 per 1,000 points.",
+        "name_es": "0-1 per 1,000 points.",
+        "name_fr": "0-1 per 1,000 points.",
+        "name_it": "0-1 per 1,000 points.",
+        "name_pl": "0-1 per 1,000 points."
+      },
+      "armyComposition": { "vc-renegade": { "category": "rare" } }
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "mtgetemw",
+  "armyComposition": "vc-renegade",
+  "compositionRule": "open-war"
+}

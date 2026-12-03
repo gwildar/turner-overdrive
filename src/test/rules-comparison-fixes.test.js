@@ -11,6 +11,7 @@ import { fightersOf, findMagicWeapon } from "../parsers/profiles.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import { findRule } from "../data/special-rules.js";
+import { saveSupplementVersion } from "../state.js";
 
 describe("from the rules comparison (npm run compare:rules)", () => {
   it("Silver Helms' steeds have barding: heavy armour 5+, barding 4+", () => {
@@ -534,5 +535,73 @@ describe("the last army variants", () => {
       s: "4(8)",
       ap: "-1(-3)",
     });
+  });
+});
+
+describe("Slayer Host, and the Skaven and Vampire Counts Renegades", () => {
+  /** @param {string} f */
+  const load = (f) =>
+    parseArmyList(
+      JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8")),
+    );
+  /** @param {import("../types").Unit[]} units */
+  const unknownRules = (units) =>
+    units.flatMap((u) =>
+      u.specialRules
+        .filter((r) => !r.id && !/\(/.test(r.displayName))
+        .map((r) => `${u.name}: ${r.displayName}`),
+    );
+
+  it("every Slayer Host unit has a profile and known rules", () => {
+    const units = load("slayer-host.owb.json").units;
+    expect(units.filter((u) => !u.stats.length)).toEqual([]);
+    expect(unknownRules(units)).toEqual([]);
+  });
+
+  it("Skaven Renegades on the draft: every rule known (Dodge {renegade} too)", () => {
+    saveSupplementVersion("sk-renegade", "v1.5.2.2");
+    expect(unknownRules(load("sk-renegade.owb.json").units)).toEqual([]);
+  });
+
+  it("the Skaven army's own rules are core rules: Scurry Away on v1.5", () => {
+    saveSupplementVersion("sk-renegade", "v1.5");
+    const warlord = load("sk-renegade.owb.json").units.find(
+      (u) => u.name === "Skaven Warlord",
+    );
+    const ids = warlord?.specialRules.map((r) => r.id);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "scurry away",
+        "verminous valour",
+        "warpstone weapons",
+      ]),
+    );
+  });
+
+  it.each(["v1.5", "v1.5.3.1"])(
+    "Vampire Counts Renegades (%s): the Vampire Lord and Skeleton Warriors have profiles",
+    (v) => {
+      saveSupplementVersion("vc-renegade", v);
+      const units = load("vc-renegade.owb.json").units;
+      expect(units.filter((u) => !u.stats.length).map((u) => u.name)).toEqual(
+        [],
+      );
+    },
+  );
+
+  it("the draft's Vampire Lord is its own profile, not the core Vampire Count's", () => {
+    saveSupplementVersion("vc-renegade", "v1.5.3.1");
+    const lord = load("vc-renegade.owb.json").units.find(
+      (u) => u.name === "Vampire Lord",
+    );
+    expect(lord?.stats[0]).toMatchObject({ WS: "7", A: "5" });
+  });
+
+  it("a footnote mark before or after a rule's name: *Giant Attacks, Aquatic**", () => {
+    const giants = load("trolls.owb.json").units.filter((u) =>
+      /Giant/.test(u.name),
+    );
+    expect(giants[0].specialRules.map((r) => r.id)).toContain("giant attacks");
+    expect(unknownRules(load("lizardmen.owb.json").units)).toEqual([]);
   });
 });

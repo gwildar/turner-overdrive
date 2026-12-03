@@ -808,7 +808,7 @@ const SUPPLEMENT = {
     {
       id: "dodge-skaven",
       displayName: "Dodge",
-      aliases: ["Dodge {skaven}"],
+      aliases: ["Dodge {skaven}", "Dodge {renegade}"],
       passive: true,
       description: "This model has a 5+ Ward Save.",
       phases: [],

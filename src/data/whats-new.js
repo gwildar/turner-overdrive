@@ -27,6 +27,11 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Every screen has a link at the bottom to report an issue or something missing.`,
+  `Items and rules show in the step they act in: the Cloak of Isha's and Horn of the Wild Hunt's start-of-turn effects, and the Command step now appears when only an item acts there.`,
+  `Orion fights alongside his two Hounds in their own row, and has the Spear of Kurnous.`,
+  `A combat card's rules come from the rules themselves: Counter Charge shows in your opponent's turn, the Sea Dragon Cloak only against shooting, and rules like Fight Me! and Cornered Rats now appear.`,
+  `Rules and items that never showed now appear when they act: Black Lotus, Warpstone Spikes and Warband in combat; Lion Cloak, Deflect Shots and Magic Missile wards against shooting; casting and dispel items in the Strategy phase; and more.`,
   `Dwarf runes work: Weapon runes make the model's hand weapon or great weapon a runic magic weapon (Cleaving's AP, Smiting's Multiple Wounds, Fire's Flaming Attacks and the rest), and Fury, Might, Striking and Speed add to its A, S, WS and I. Engineers' runes go on the crossbow or handgun.`,
   `A champion's runes are the champion's alone: an Elder's Rune of Fury makes him A3, not every Longbeard.`,
   `A champion's items from Old World Builder (Rune of Fury*, Burning Blade*, Brazen Collar*) belong to the champion, not the whole unit.`,

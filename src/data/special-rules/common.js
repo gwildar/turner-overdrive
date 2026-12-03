@@ -862,6 +862,7 @@ const RULES = [
   {
     id: "chaos armour",
     displayName: "Chaos Armour",
+    wardInBrackets: true,
     description:
       "Ward save shown in brackets (Daemons of Chaos: 4+). A Wizard with this rule may wear armour without penalty.",
     passive: true,

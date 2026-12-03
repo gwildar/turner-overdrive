@@ -324,6 +324,8 @@ const UNITS = {
     ],
   },
   "empire-steam-tank": {
+    // Old World Builder's id
+    aliases: ["steam-tank"],
     shared: {
       crewed: true,
       rules: [

@@ -3,6 +3,7 @@ const RULES = [
   {
     id: "celestial forged armour",
     displayName: "Celestial Forged Armour (X+)",
+    wardInBrackets: true,
     passive: true,
     phases: [],
     description:
@@ -237,6 +238,17 @@ const RULES = [
       'Magic Resistance (-2). Enemy wizards within 12" must make a Leadership test before casting: failed = -3 to casting roll; passed = -1 to casting roll.',
     phases: ["conjuration"],
     opponentOnly: true,
+  },
+  {
+    // Miao Ying's upgrade for a unit of Jade Warriors or Jade Lancers
+    id: "celestial dragon guard",
+    displayName: "Celestial Dragon Guard",
+    passive: true,
+    phases: [],
+    description:
+      "+1 WS and +1 Ld (max 10), and Celestial Forged Armour (6+): a 6+ Ward save.",
+    statMods: { WS: 1, Ld: 1 },
+    grantsRules: ["Celestial Forged Armour (6+)"],
   },
   {
     id: "supreme matriarch of nan-gau",

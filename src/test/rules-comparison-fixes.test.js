@@ -292,3 +292,54 @@ describe("magic weapons have their profiles (the snapshot's)", () => {
     expect(kit("Chaos Marauder")).toEqual(["Great Weapon"]);
   });
 });
+
+describe("Empire and Grand Cathay lists", () => {
+  /** @param {string} f */
+  const load = (f) =>
+    parseArmyList(
+      JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8")),
+    );
+  const LISTS = [
+    "empire-of-man.owb.json",
+    "grand-cathay-miao-ying.owb.json",
+    "warriors-of-wind-and-field.owb.json",
+  ];
+
+  it.each(LISTS)(
+    "%s: every unit has a profile, and no rule is unknown",
+    (f) => {
+      for (const u of load(f).units) {
+        expect(u.stats.length, u.name).toBeGreaterThan(0);
+        const unknown = u.specialRules.filter(
+          (r) => !r.id && !/\(/.test(r.displayName),
+        );
+        expect(
+          unknown.map((r) => r.displayName),
+          u.name,
+        ).toEqual([]);
+      }
+    },
+  );
+
+  it("Old World Builder's steam-tank is the Steam Tank (a unit alias)", () => {
+    const tank = load("empire-of-man.owb.json").units.find(
+      (u) => u.name === "Steam Tank",
+    );
+    expect(tank?.stats[0]).toMatchObject({ T: "7", W: "10" });
+  });
+
+  it("Celestial Forged Armour (5+): its Ward save from the bracket", () => {
+    const lord = load("warriors-of-wind-and-field.owb.json").units.find(
+      (u) => u.name === "Shugengan General",
+    );
+    expect(lord?.ward).toBe("5+");
+  });
+
+  it("Celestial Dragon Guard: +1 WS and Ld, and a 6+ Ward save", () => {
+    const jade = load("grand-cathay-miao-ying.owb.json").units.find(
+      (u) => u.name === "Jade Warrior",
+    );
+    expect(jade?.stats[0]).toMatchObject({ WS: "5", Ld: "9" });
+    expect(jade?.ward).toBe("6+");
+  });
+});

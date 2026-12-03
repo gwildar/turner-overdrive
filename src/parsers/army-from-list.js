@@ -36,6 +36,7 @@ import {
   ARMY_PHASE_CONFIG,
 } from "../data/army-compositions.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
+import { findRule } from "../data/special-rules.js";
 import { getSupplementVersion } from "../state.js";
 import { combatKitOf, fightersOf } from "./profiles.js";
 import { displayUnitName } from "../utils/unit-name.js";
@@ -480,6 +481,30 @@ function splitModelKit(equipment, stats) {
 }
 
 /**
+ * A unit's profiles with its rules' characteristic changes (Celestial
+ * Dragon Guard: +1 WS and Ld, to a maximum of 10); not a mount's line
+ * @param {import("../types").UnitProfile[]} stats
+ * @param {import("../types").ResolvedRule[]} rules
+ */
+function withStatMods(stats, rules) {
+  const mods = rules.flatMap((r) =>
+    Object.entries(
+      findRule(normaliseRuleName(r.displayName ?? ""))?.statMods ?? {},
+    ),
+  );
+  if (mods.length === 0) return stats;
+  return stats.map((line) => {
+    if (line.Ld === "-") return line;
+    const out = /** @type {any} */ ({ ...line });
+    for (const [stat, by] of mods) {
+      const n = parseInt(out[stat], 10);
+      if (!Number.isNaN(n)) out[stat] = `${Math.min(10, n + by)}`;
+    }
+    return out;
+  });
+}
+
+/**
  * A unit of an army list, with the rules data applied
  * @param {import("../types").ListUnit} u
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
@@ -625,7 +650,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     category: u.category,
     strength: u.strength,
     points: u.points,
-    stats,
+    stats: withStatMods(stats, specialRules),
     weapons,
     shootingWeapons,
     magicItems,

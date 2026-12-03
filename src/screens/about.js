@@ -49,7 +49,8 @@ export function renderAboutScreen() {
                 class="text-wh-accent hover:underline">Old World Rankings</a>, whose published army lists help test the app against real armies.
             </p>
             <p class="text-wh-muted text-sm">
-              And thank you to Square Based for the Renegade rules, which keep the Legacy armies on the table.
+              And thank you to <a href="https://www.squarebased.com/" target="_blank" rel="noopener noreferrer"
+                class="text-wh-accent hover:underline">Square Based</a> for the Renegade rules, which keep the Legacy armies on the table.
             </p>
           </div>
   

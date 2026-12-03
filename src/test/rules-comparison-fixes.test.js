@@ -142,3 +142,45 @@ describe("Ogre, Lizardmen, Dwarf and Wood Elf lists", () => {
     ).toMatchObject({ name: "Ironfist", attacks: "+1" });
   });
 });
+
+describe("Chaos Dwarf, Renegade Crowns, Knights of Morr, Chracian and Wolves of the Sea lists", () => {
+  const load = (f) =>
+    parseArmyList(
+      JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8")),
+    );
+  const LISTS = [
+    "chaos-dwarfs.owb.json",
+    "renegade-crowns.owb.json",
+    "knightly-order-morr.owb.json",
+    "the-chracian-warhost.owb.json",
+    "wolves-of-the-sea.owb.json",
+  ];
+
+  it.each(LISTS)(
+    "%s: every unit has a profile, and no rule is unknown",
+    (f) => {
+      for (const u of load(f).units) {
+        expect(u.stats.length, u.name).toBeGreaterThan(0);
+        const unknown = u.specialRules.filter(
+          (r) => !r.id && !/\(/.test(r.displayName),
+        );
+        expect(
+          unknown.map((r) => r.displayName),
+          u.name,
+        ).toEqual([]);
+      }
+    },
+  );
+
+  it('an Organ Gun shoots: 30", S5, AP -1', () => {
+    const gun = load("renegade-crowns.owb.json").units.find((u) =>
+      /organ gun/i.test(u.name),
+    );
+    expect(gun?.shootingWeapons[0]).toMatchObject({
+      name: "Organ Gun",
+      range: '30"',
+      s: "5",
+      ap: "-1",
+    });
+  });
+});

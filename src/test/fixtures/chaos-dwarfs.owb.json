@@ -1,0 +1,1286 @@
+{
+  "name": "Chaos Dwarfs",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 1000,
+  "army": "chaos-dwarfs",
+  "characters": [
+    {
+      "name_en": "Bull Centaur Taur'ruk",
+      "name_cn": "半人牛领军者",
+      "name_de": "Bull Centaur Taur'ruk",
+      "name_es": "Bull Centaur Taur'ruk",
+      "name_fr": "Taur’ruk Centaure-Taureau",
+      "id": "bull-centaur-taur'ruk.bbfcdtr",
+      "points": 145,
+      "armyComposition": {
+        "chaos-dwarfs": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 per unit of Bull Centaur Renders",
+            "name_cn": "0-1每队半人牛撕裂者",
+            "name_de": "0-1 per unit of Bull Centaur Renders",
+            "name_es": "0-1 per unit of Bull Centaur Renders",
+            "name_fr": "0-1 par unité de Hacheurs Centaures-Taureaux"
+          }
+        }
+      },
+      "command": [],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Hand weapon",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Darkforged weapon",
+          "name_cn": "邪铸武器",
+          "name_de": "Darkforged weapon",
+          "name_es": "Darkforged weapon",
+          "name_fr": "Arme de Sombreforge",
+          "points": 10,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "Additional hand weapon",
+          "name_es": "Additional hand weapon",
+          "name_fr": "Arme de base additionnelle",
+          "points": 3,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_de": "Great weapon",
+          "name_es": "Great weapon",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "perModel": true,
+          "id": 3
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Heavy armour",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_de": "Shield",
+          "name_es": "Shield",
+          "name_fr": "Bouclier",
+          "points": 3,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 75
+        }
+      ],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Armour Bane (1), Armoured Hide (1), Blackshard Armour, Ensorcelled Weapons, Fear, First Charge, Impact Hits (D3+1), Loner, Stampede, Stubborn, Swiftstride",
+        "name_cn": "碎甲攻击(1), 坚硬皮肤(1), 黑铁鳞甲, 附魔武器, 恐惧, 先行冲锋, 撞击(D3+1), 独行, 奔涌狂潮, 坚毅, 快速行进",
+        "name_de": "Armour Bane(1), Armoured Hide(1), Blackshard Armour, Ensorcelled Weapons, Fear, First Charge, Impact Hits(D3+1), Loner, Stampede, Stubborn, Swiftstride",
+        "name_es": "Armour Bane(1), Armoured Hide(1), Blackshard Armour, Ensorcelled Weapons, Fear, First Charge, Impact Hits(D3+1), Loner, Stampede, Stubborn, Swiftstride",
+        "name_fr": "Arme Perforante (1), Peau Blindée (1), Armure Sombréclat, Armes Ensorcelées, Peur, Première Charge, Touches d’Impact (D3+1), Solitaire, Ruée, Obstiné, Rapide"
+      }
+    },
+    {
+      "name_en": "Daemonsmith Sorcerer",
+      "name_cn": "恶魔铁匠",
+      "name_de": "Daemonsmith Sorcerer",
+      "name_es": "Daemonsmith Sorcerer",
+      "name_fr": "Forgeron-Démoniste",
+      "id": "daemonsmith-sorcerer.lxdlxhap",
+      "points": 85,
+      "armyComposition": { "chaos-dwarfs": { "category": "characters" } },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_es": "General",
+          "name_fr": "Général",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Hand weapon",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Darkforged weapon",
+          "name_cn": "邪铸武器",
+          "name_de": "Darkforged weapon",
+          "name_es": "Darkforged weapon",
+          "name_fr": "Arme de Sombreforge",
+          "points": 10,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Heavy armour",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Naptha bombs",
+          "name_cn": "火油炸弹",
+          "name_de": "Naptha bombs",
+          "name_es": "Naptha bombs",
+          "name_fr": "Bombes au Naptha",
+          "points": 15,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 0
+        },
+        {
+          "name_en": "Blood of Hashut",
+          "name_cn": "哈苏特之血",
+          "name_de": "Blood of Hashut",
+          "name_es": "Blood of Hashut",
+          "name_fr": "Sang d’Hashut",
+          "points": 20,
+          "perModel": true,
+          "stackable": true,
+          "id": 1
+        },
+        {
+          "name_en": "Wizard",
+          "name_cn": "法师",
+          "name_de": "Wizard",
+          "name_fr": "Sorcier",
+          "name_es": "Hechicero",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Level 1 Wizard",
+              "name_cn": "1级法师",
+              "name_de": "Level 1 Wizard",
+              "name_fr": "Sorcier de Niveau 1",
+              "name_es": "Hechicero de Nivel 1",
+              "points": 0,
+              "exclusive": true,
+              "active": true
+            },
+            {
+              "name_en": "Level 2 Wizard",
+              "name_cn": "2级法师",
+              "name_de": "Level 2 Wizard",
+              "name_fr": "Sorcier de Niveau 2",
+              "name_es": "Hechicero de Nivel 2",
+              "points": 30,
+              "exclusive": true
+            }
+          ],
+          "id": 2
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "On foot",
+          "name_es": "On foot",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Great Taurus",
+          "name_cn": "巨型魔牛",
+          "name_de": "Great Taurus",
+          "name_es": "Great Taurus",
+          "name_fr": "Grand Taurus",
+          "points": 120,
+          "id": 1
+        },
+        {
+          "name_en": "Lammasu",
+          "name_cn": "拉玛苏",
+          "name_de": "Lammasu",
+          "name_es": "Lammasu",
+          "name_fr": "Lammasu",
+          "points": 95,
+          "options": [
+            {
+              "name_en": "Mace tail",
+              "name_cn": "锤击尾部",
+              "name_de": "Mace tail",
+              "name_es": "Mace tail",
+              "name_fr": "Masse Caudale",
+              "points": 10
+            },
+            {
+              "name_en": "Sorcerous Exhalation",
+              "name_cn": "魔法吐息",
+              "name_de": "Sorcerous Exhalation",
+              "name_es": "Sorcerous Exhalation",
+              "name_fr": "Exhalaison Occulte",
+              "points": 15
+            }
+          ],
+          "id": 2
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "name_fr": "Objets Magiques",
+          "types": [
+            "weapon",
+            "armor-mages",
+            "talisman",
+            "arcane-item",
+            "enchanted-item",
+            "armor"
+          ],
+          "selected": [],
+          "maxPoints": 50
+        }
+      ],
+      "lores": ["daemonology", "dark-magic", "elementalism"],
+      "specialRules": {
+        "name_en": "Blackshard Armour, Ensorcelled Weapons, Infernal Engineer, Lore of Hashut, Resolute, Sorcerer's Curse, Stubborn",
+        "name_cn": "黑铁鳞甲, 附魔武器, 地狱工程师, 哈苏特法系, 坚决, 术士诅咒, 坚毅",
+        "name_de": "Blackshard Armour, Ensorcelled Weapons, Infernal Engineer, Lore of Hashut, Resolute, Sorcerer's Curse, Stubborn",
+        "name_es": "Blackshard Armour, Ensorcelled Weapons, Infernal Engineer, Lore of Hashut, Resolute, Sorcerer's Curse, Stubborn",
+        "name_fr": "Armure Sombréclat, Armes Ensorcelées, Ingénieur Infernal, Domaine d’Hashut, Résolu, Malédiction du Sorcier, Obstiné"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Hobgoblin Khan",
+      "name_cn": "大地精可汗",
+      "name_de": "Hobgoblin Khan",
+      "name_es": "Hobgoblin Khan",
+      "name_fr": "Khan Hobgobelin",
+      "id": "hobgoblin-khan.wnawd",
+      "points": 45,
+      "armyComposition": { "chaos-dwarfs": { "category": "characters" } },
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_es": "General",
+          "name_fr": "Général",
+          "points": 0,
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Hand weapon",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "Additional hand weapon",
+          "name_es": "Additional hand weapon",
+          "name_fr": "Arme de base additionnelle",
+          "points": 3,
+          "exclusive": true,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_de": "Great weapon",
+          "name_es": "Great weapon",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "exclusive": true,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Cavalry spear",
+          "name_cn": " 骑兵长矛",
+          "name_de": "Cavalry spear",
+          "name_es": "Cavalry spear",
+          "name_fr": "Lance de cavalerie",
+          "points": 2,
+          "exclusive": true,
+          "notes": {
+            "name_en": "if appropriately mounted",
+            "name_cn": "若处于骑乘状态",
+            "name_it": "if appropriately mounted",
+            "name_de": "if appropriately mounted",
+            "name_fr": "si monté"
+          },
+          "id": 3
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Light armour",
+          "name_es": "Light armour",
+          "name_fr": "Armure légère",
+          "points": 3,
+          "id": 0
+        },
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_de": "Shield",
+          "name_es": "Shield",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "id": 1
+        },
+        {
+          "name_en": "Ranged weapon",
+          "name_cn": "Ranged weapon",
+          "name_de": "Ranged weapon",
+          "name_es": "Ranged weapon",
+          "name_fr": "Arme de tir",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Throwing weapons",
+              "name_cn": "投掷武器",
+              "name_de": "Throwing weapons",
+              "name_es": "Throwing weapons",
+              "name_fr": "Armes de lancer",
+              "points": 0,
+              "active": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Shortbow",
+              "name_cn": "短弓",
+              "name_de": "Shortbow",
+              "name_es": "Shortbow",
+              "name_fr": "Arc court",
+              "points": 2,
+              "exclusive": true
+            }
+          ],
+          "id": 2
+        }
+      ],
+      "mounts": [
+        {
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_de": "On foot",
+          "name_es": "On foot",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Giant Wolf",
+          "name_cn": "巨狼",
+          "name_de": "Giant Wolf",
+          "name_es": "Giant Wolf",
+          "name_fr": "Loup Géant",
+          "points": 10,
+          "id": 1
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_es": "Objetos mágicos",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [],
+          "maxPoints": 50
+        }
+      ],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Backstab, Evasive, Levies, Warband",
+        "name_cn": "背刺, 闪避, 炮灰, 战帮",
+        "name_de": "Backstab, Evasive, Levies, Warband",
+        "name_es": "Backstab, Evasive, Levies, Warband",
+        "name_fr": "Coup en Traître, Esquiveur, Conscrits, Bande de Guerre"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      }
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Infernal Guard",
+      "name_cn": "地狱卫队",
+      "name_de": "Infernal Guard",
+      "name_es": "Infernal Guard",
+      "name_fr": "Garde Infernale",
+      "id": "infernal-guard.fzrqolvhh",
+      "points": 11,
+      "minimum": 10,
+      "maximum": 0,
+      "minDetachmentSize": 5,
+      "armyComposition": { "chaos-dwarfs": { "category": "core" } },
+      "notes": {
+        "name_en": "1+",
+        "name_cn": "1+",
+        "name_de": "1+",
+        "name_es": "1+",
+        "name_fr": "1+"
+      },
+      "command": [
+        {
+          "name_en": "Deathmask (champion)",
+          "name_cn": "死亡面具(冠军)",
+          "name_de": "Deathmask (champion)",
+          "name_es": "Deathmask (champion)",
+          "name_fr": "Masque de Mort (champion)",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "talisman", "armor", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "options": [
+            {
+              "name_en": "Pistol",
+              "name_cn": "手枪",
+              "name_de": "Pistol",
+              "name_es": "Pistol",
+              "name_fr": "Pistolet",
+              "points": 3,
+              "exclusive": true
+            },
+            {
+              "name_en": "Naptha bombs",
+              "name_cn": "火油炸弹",
+              "name_de": "Naptha bombs",
+              "name_es": "Naptha bombs",
+              "name_fr": "Bombes au Naptha",
+              "points": 6,
+              "exclusive": true
+            }
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standard bearer",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musician",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Hand weapons",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_de": "Great weapons",
+          "name_es": "Great weapons",
+          "name_fr": "Armes lourdes",
+          "points": 2,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Fireglaives",
+          "name_cn": "阔刃火枪",
+          "name_de": "Fireglaives",
+          "name_es": "Fireglaives",
+          "name_fr": "Glaive Ardents",
+          "points": 4,
+          "perModel": true,
+          "id": 2
+        },
+        {
+          "name_en": "Hailshot blunderbuss",
+          "name_cn": "霰弹短枪",
+          "name_de": "Hailshot blunderbuss",
+          "name_es": "Hailshot blunderbuss",
+          "name_fr": "Tromblon Grêle-de-Tir",
+          "points": 5,
+          "perModel": true,
+          "id": 3
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Heavy armour",
+          "name_es": "Heavy armour",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_de": "Shield",
+          "name_es": "Shield",
+          "name_fr": "Bouclier",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Drilled",
+          "name_cn": "受训",
+          "name_de": "Drilled",
+          "name_es": "Drilled",
+          "name_fr": "Bien Entraînés",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Blackshard Armour",
+          "name_cn": "黑铁鳞甲",
+          "name_de": "Blackshard Armour",
+          "name_es": "Blackshard Armour",
+          "name_fr": "Armure Sombréclat",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 2,
+          "active": true
+        },
+        {
+          "name_en": "Detachment",
+          "name_cn": "分遣队",
+          "name_de": "Detachment",
+          "name_es": "Detachment",
+          "name_fr": "Détachement",
+          "points": 0,
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Close Order, Detachment, Regimental Unit, Resolute, Shieldwall, Stubborn",
+        "name_cn": "紧密阵型, 分遣队, 主团单位, 坚决, 盾墙, 坚毅",
+        "name_de": "Close Order, Detachment, Regimental Unit, Resolute, Shieldwall, Stubborn",
+        "name_es": "Close Order, Detachment, Regimental Unit, Resolute, Shieldwall, Stubborn",
+        "name_fr": "Ordre Serré, Détachement, Unité Régimentaire, Résolu, Mur de Boucliers, Obstiné"
+      },
+      "strength": 10
+    },
+    {
+      "name_en": "Black Orc Mob",
+      "name_cn": "黑兽人战帮",
+      "name_de": "Black Orc Mob",
+      "name_es": "Black Orc Mob",
+      "name_fr": "Bande d’Orques Noirs",
+      "id": "black-orc-mob.ggdedugh",
+      "magicItemsArmy": "orc-and-goblin-tribes",
+      "points": 12,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Boss",
+          "name_cn": "老大",
+          "name_de": "Boss",
+          "name_es": "Boss",
+          "name_fr": "Chef",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "talisman", "armor", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standard bearer",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musician",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_de": "Hand weapon",
+          "name_es": "Hand weapon",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Full plate armour",
+          "name_cn": "全身甲",
+          "name_de": "Full plate armour",
+          "name_es": "Full plate armour",
+          "name_fr": "Armure de plate complète",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Stubborn",
+          "name_cn": "坚毅",
+          "name_de": "Stubborn",
+          "name_es": "Stubborn",
+          "name_fr": "Obstiné",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_fr": "0-1 par armée"
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Veteran",
+          "name_cn": "老兵",
+          "name_de": "Veteran",
+          "name_es": "Veteran",
+          "name_fr": "Vétérans",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per army",
+            "name_cn": "0-1 per army",
+            "name_de": "0-1 pro Armee",
+            "name_fr": "0-1 par armée"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_de": "Shields",
+          "name_es": "Shields",
+          "name_fr": "Boucliers",
+          "points": 1,
+          "stackable": true,
+          "id": 2,
+          "stackableCount": 1
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_de": "Great weapon",
+          "name_es": "Great weapon",
+          "name_fr": "Arme lourde",
+          "points": 2,
+          "stackable": true,
+          "id": 3,
+          "stackableCount": 1
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "Additional hand weapon",
+          "name_es": "Additional hand weapon",
+          "name_fr": "Arme de base additionnelle",
+          "points": 1,
+          "stackable": true,
+          "id": 4,
+          "stackableCount": 1
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Choppas, Close Order, Da Boyz, Furious Charge, Ignore Panic, Motley Crew, Quell Impetuosity",
+        "name_cn": "大砍刀, 紧密阵型, 大只佬, 狂怒冲锋, 无视恐慌, 散兵游勇, 抑制鲁莽",
+        "name_de": "Choppas, Close Order, Da Boyz, Furious Charge, Ignore Panic, Motley Crew, Quell Impetuosity",
+        "name_es": "Choppas, Close Order, Da Boyz, Furious Charge, Ignore Panic, Motley Crew, Quell Impetuosity",
+        "name_fr": "Kikoup’, Ordre Serré, Lé Boyz, Charge Dévastatrice, Ignore la Panique, Bande Hétéroclite, Calme l’Impétuosité"
+      },
+      "notes": {
+        "name_en": "0-1 Black Orc Mob",
+        "name_cn": "0-1 黑兽人战帮",
+        "name_de": "0-1 Black Orc Mob",
+        "name_es": "0-1 Black Orc Mob",
+        "name_fr": "0-1 Bande d’Orques Noirs"
+      },
+      "strength": 13
+    },
+    {
+      "name_en": "Hobgoblin Cutthroats",
+      "name_cn": "大地精割喉者",
+      "name_de": "Hobgoblin Cutthroats",
+      "name_es": "Hobgoblin Cutthroats",
+      "name_fr": "Coupe-jarrets Hobgobelins",
+      "id": "hobgoblin-cutthroats.kjfwpjd",
+      "armyComposition": { "chaos-dwarfs": { "category": "core" } },
+      "points": 3,
+      "minimum": 10,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Boss (champion)",
+          "name_cn": "老大(冠军)",
+          "name_de": "Boss (champion)",
+          "name_es": "Boss (champion)",
+          "name_fr": "Chef (champion)",
+          "points": 7,
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standard bearer",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musician",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Shields",
+          "name_cn": "单手武器, 盾牌",
+          "name_de": "Hand weapons, Shields",
+          "name_es": "Hand weapons, Shields",
+          "name_fr": "Armes de base, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapons, Shortbows",
+          "name_cn": "单手武器, 短弓",
+          "name_de": "Hand weapons, Shortbows",
+          "name_es": "Hand weapons, Shortbows",
+          "name_fr": "Armes de base, Arcs courts",
+          "points": 0,
+          "perModel": true,
+          "id": 1
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Light armour",
+          "name_es": "Light armour",
+          "name_fr": "Armure légère",
+          "points": 1,
+          "perModel": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Backstab, Close Order, Horde, Levies, Warband",
+        "name_cn": "背刺, 紧密阵型, 部群, 炮灰, 战帮",
+        "name_de": "Backstab, Close Order, Horde, Levies, Warband",
+        "name_es": "Backstab, Close Order, Horde, Levies, Warband",
+        "name_fr": "Coup en Traître, Ordre Serré, Horde, Conscrits, Bande de Guerre"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "strength": 30
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Bull Centaur Renders",
+      "name_cn": "半人牛撕裂者",
+      "name_de": "Bull Centaur Renders",
+      "name_es": "Bull Centaur Renders",
+      "name_fr": "Hacheurs Centaures-Taureaux",
+      "id": "bull-centaur-renders.ptzzwyc",
+      "points": 56,
+      "minimum": 3,
+      "maximum": 0,
+      "armyComposition": { "chaos-dwarfs": { "category": "special" } },
+      "command": [
+        {
+          "name_en": "Ba'hal (champion)",
+          "name_cn": "半人牛头目 (champion)",
+          "name_de": "Ba'hal (champion)",
+          "name_es": "Ba'hal (champion)",
+          "name_fr": "Ba’hal (champion)",
+          "points": 6,
+          "magic": {
+            "types": ["weapon", "talisman", "armor", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standard bearer",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musician",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Hand weapons",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_de": "Great weapons",
+          "name_es": "Great weapons",
+          "name_fr": "Armes lourdes",
+          "points": 4,
+          "perModel": true,
+          "id": 1
+        },
+        {
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_de": "Shield",
+          "name_es": "Shield",
+          "name_fr": "Bouclier",
+          "points": 3,
+          "perModel": true,
+          "id": 2
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Light armour",
+          "name_es": "Light armour",
+          "name_fr": "Armure légère",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Armoured Hide (1), Blackshard Armour, Close Order, Ensorcelled Weapons, Fear, First Charge, Impact Hits (D3), Loner, Stampede, Stubborn, Swiftstride",
+        "name_cn": "坚硬皮肤(1), 黑铁鳞甲, 紧密阵型, 附魔武器, 恐惧, 先行冲锋, 撞击(D3), 独行, 奔涌狂潮, 坚毅, 快速行进",
+        "name_de": "Armoured Hide (1), Blackshard Armour, Close Order, Ensorcelled Weapons, Fear, First Charge, Impact Hits (D3), Loner, Stampede, Stubborn, Swiftstride",
+        "name_es": "Armoured Hide (1), Blackshard Armour, Close Order, Ensorcelled Weapons, Fear, First Charge, Impact Hits (D3), Loner, Stampede, Stubborn, Swiftstride",
+        "name_fr": "Peau Blindée (1), Armure Sombréclat, Ordre Serré, Armes Ensorcelées, Peur, Première Charge, Touches d’Impact (D3), Solitaire, Ruée, Obstiné, Rapide"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "strength": 3
+    },
+    {
+      "name_en": "K'daai Fireborn",
+      "name_cn": "卡德艾焰魔",
+      "name_de": "K'daai Fireborn",
+      "name_es": "K'daai Fireborn",
+      "name_fr": "K’daai Rejetons de Feu",
+      "id": "k'daai-fireborn.cuxxcyk",
+      "points": 41,
+      "minimum": 3,
+      "maximum": 0,
+      "armyComposition": { "chaos-dwarfs": { "category": "special" } },
+      "command": [
+        {
+          "name_en": "Manburner (champion)",
+          "name_cn": "永燃者(冠军)",
+          "name_de": "Manburner (champion)",
+          "name_es": "Manburner (champion)",
+          "name_fr": "Brûleur d’Hommes (champion)",
+          "points": 7,
+          "magic": {
+            "types": [
+              "weapon",
+              "armor",
+              "armor-mages",
+              "talisman",
+              "enchanted-item",
+              "arcane-item"
+            ],
+            "maxPoints": 25
+          },
+          "id": 0
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Hand weapons",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Blazing Body, Close Order, Ensorcelled Weapons, Fear, Flaming Attacks, Immune to Psychology, Regeneration (5+), Unbreakable, Unstable, Warp-spawned",
+        "name_cn": "炽焰之躯, 紧密阵型, 附魔武器, 恐惧, 火焰攻击, 心理免疫, 重生(5+), 永不战败, 不稳定, 次元产物",
+        "name_de": "Blazing Body, Close Order, Ensorcelled Weapons, Fear, Flaming Attacks, Immune to Psychology, Regeneration (5+), Unbreakable, Unstable, Warp-spawned",
+        "name_es": "Blazing Body, Close Order, Ensorcelled Weapons, Fear, Flaming Attacks, Immune to Psychology, Regeneration (5+), Unbreakable, Unstable, Warp-spawned",
+        "name_fr": "Corps Embrasé, Ordre Serré, Armes Ensorcelées, Peur, Attaques Enflammées, Immunisé à la Psychologie, Régénération (5+), Indémoralisable, Instables, Engeance du Warp"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "strength": 3
+    }
+  ],
+  "rare": [
+    {
+      "name_en": "Hobgoblin Wolf Riders",
+      "name_cn": "大地精狼骑劫掠者",
+      "name_de": "Hobgoblin Wolf Riders",
+      "name_es": "Hobgoblin Wolf Riders",
+      "name_fr": "Chevaucheurs de Loups Hobgobelins",
+      "id": "hobgoblin-wolf-raiders.vsmevqhbvs",
+      "points": 12,
+      "minimum": 5,
+      "maximum": 0,
+      "armyComposition": { "chaos-dwarfs": { "category": "rare" } },
+      "command": [
+        {
+          "name_en": "Boss (champion)",
+          "name_cn": "老大(冠军)",
+          "name_de": "Boss (champion)",
+          "name_es": "Boss (champion)",
+          "name_fr": "Chef (champion)",
+          "points": 8,
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standard bearer",
+          "name_es": "Standard bearer",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musician",
+          "name_es": "Musician",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Hand weapons",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour, Shields",
+          "name_cn": "轻甲, 盾牌",
+          "name_de": "Light armour, Shields",
+          "name_es": "Light armour, Shields",
+          "name_fr": "Armure légère, Boucliers",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Cavalry spears",
+          "name_cn": "骑兵长矛",
+          "name_de": "Cavalry spears",
+          "name_es": "Cavalry spears",
+          "name_fr": "Lances de cavalerie",
+          "points": 0,
+          "perModel": true,
+          "id": 0
+        },
+        {
+          "name_en": "Shortbow",
+          "name_cn": "短弓",
+          "name_de": "Shortbow",
+          "name_es": "Shortbow",
+          "name_fr": "Arc court",
+          "points": 1,
+          "perModel": true,
+          "minimum": 0,
+          "maximum": 0,
+          "id": 1
+        },
+        {
+          "name_en": "Feigned Flight",
+          "name_cn": "诱敌诈退",
+          "name_de": "Feigned Flight",
+          "name_es": "Feigned Flight",
+          "name_fr": "Fuite Feinte",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Reserve Move",
+          "name_cn": "预备移动",
+          "name_de": "Reserve Move",
+          "name_es": "Reserve Move",
+          "name_fr": "Mouvement de Réserve",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Backstab, Evasive, Fast Cavalry, Fire & Flee, Levies, Open Order, Skirmishers, Swiftstride",
+        "name_cn": "背刺, 闪避, 快速骑兵, 游击, 炮灰, 开放阵型, 散兵, 快速行进",
+        "name_de": "Backstab, Evasive, Fast Cavalry, Fire & Flee, Levies, Open Order, Skirmishers, Swiftstride",
+        "name_es": "Backstab, Evasive, Fast Cavalry, Fire & Flee, Levies, Open Order, Skirmishers, Swiftstride",
+        "name_fr": "Coup en Traître, Esquiveur, Cavalerie Rapide, Tir & Fuite, Conscrits, Ordre Dispersé, Tirailleurs, Rapide"
+      },
+      "notes": {
+        "name_en": "",
+        "name_cn": "",
+        "name_de": "",
+        "name_es": "",
+        "name_fr": ""
+      },
+      "strength": 5
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "fgzzrqiina",
+  "armyComposition": "chaos-dwarfs",
+  "compositionRule": "open-war"
+}

@@ -13,7 +13,7 @@ const ITEMS = [
     type: "enchanted-item",
     points: 35,
     effect: `This model cannot be wounded by a roll To Wound of 2, regardless of the Strength of the attack.`,
-    phases: ["passive"],
+    phases: ["shooting", "combat"],
   },
   {
     name: `Many Arms*`,
@@ -51,7 +51,7 @@ const ITEMS = [
     type: "banner",
     points: 45,
     effect: `Daemonic Locus only. Friendly Daemonic units reduce the number of wounds suffered due to the Daemonic Instability special rule by an additional D3 whilst within the Command range of this model.`,
-    phases: ["passive"],
+    phases: ["combat"],
   },
 ];
 

@@ -33,10 +33,9 @@ const RULES = [
   {
     id: "black lotus",
     displayName: "Black Lotus",
-    passive: true,
     description:
       "For each unsaved Wound inflicted by this character, the enemy character suffers -1 Leadership for the remainder of the game.",
-    phases: [],
+    phases: ["choose-fight"],
   },
   {
     id: "blessings of khaine",
@@ -59,10 +58,9 @@ const RULES = [
   {
     id: "cry of war",
     displayName: "Cry of War",
-    passive: true,
     description:
       "Enemy units suffer -1 Leadership whilst within Command range of a non-fleeing Death Hag with this rule.",
-    phases: [],
+    phases: ["break-test"],
   },
   {
     id: "cursed coven",

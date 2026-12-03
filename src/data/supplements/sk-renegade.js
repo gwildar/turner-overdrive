@@ -741,18 +741,16 @@ const SUPPLEMENT = {
     {
       id: "warpstone spikes",
       displayName: "Warpstone Spikes",
-      passive: true,
       description:
         "Impact Hits made by a Hell Pit Abomination have AP -2 and Magical Attacks.",
-      phases: [],
+      phases: ["choose-fight"],
     },
     {
       id: "warpstone weapons",
       displayName: "Warpstone Weapons",
-      passive: true,
       description:
         "A single ordinary hand weapon carried by this model has the Magical Attacks special rule and AP -1. Does not apply if using two hand weapons or any other weapon.",
-      phases: [],
+      phases: ["choose-fight"],
     },
     {
       id: "poisoned wind",
@@ -1013,7 +1011,7 @@ const SUPPLEMENT = {
       points: 50,
       effect:
         'Dispel range +3". +1 to Casting rolls for Magic Missile spells. May re-roll Miscast table result.',
-      phases: ["passive"],
+      phases: ["strategy", "shooting"],
     },
     {
       name: "Storm Daemon",
@@ -1032,7 +1030,7 @@ const SUPPLEMENT = {
       singleUse: true,
       effect:
         "Single use each. Before a Casting roll, consume a token to add D3 to the roll. Then roll D6 — on a 1, the Wizard loses 1 Wound.",
-      phases: [],
+      phases: ["strategy"],
     },
   ],
   ranged_weapons: {

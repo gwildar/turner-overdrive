@@ -105,7 +105,8 @@ const ITEMS = [
     points: 20,
     effect:
       "Shield. During a turn in which the bearer was charged, the Shield of Nan-Gau improves the bearer's armour value by 2 (to a maximum of 2+).",
-    phases: ["passive"],
+    phases: ["combat"],
+    opponentOnly: true,
   },
   {
     name: "The Mantle of Heaven",
@@ -113,7 +114,8 @@ const ITEMS = [
     points: 20,
     effect:
       "Infantry or cavalry only. May be worn with other armour. The wearer improves their armour value by 2 (to a maximum of 2+) against non-magical shooting attacks.",
-    phases: ["passive"],
+    phases: ["shooting"],
+    opponentOnly: true,
   },
   // Talismans
   {
@@ -122,7 +124,7 @@ const ITEMS = [
     points: 35,
     effect:
       "5+ Ward save against any wounds suffered. If a natural 6 is rolled on the Ward save, every enemy model in base contact with the bearer suffers a Strength 3 hit (AP -) with Flaming Attacks.",
-    phases: ["passive"],
+    phases: ["combat"],
   },
   {
     name: "Sigil of Smoke & Powder",
@@ -130,7 +132,8 @@ const ITEMS = [
     points: 35,
     effect:
       "Any enemy model targeting this character or any unit they have joined during the Shooting phase suffers an additional -1 To Hit modifier.",
-    phases: ["passive"],
+    phases: ["shooting"],
+    opponentOnly: true,
   },
   {
     name: "Crown of Jade",
@@ -138,7 +141,8 @@ const ITEMS = [
     points: 20,
     effect:
       "4+ Ward save against wounds caused by a Magic Missile, Magical Vortex, or Assailment spell.",
-    phases: ["passive"],
+    phases: ["shooting", "combat"],
+    opponentOnly: true,
   },
   {
     name: "Vermilion Quills",

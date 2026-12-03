@@ -153,7 +153,8 @@ const ITEMS = [
     points: 25,
     effect:
       "The bearer and their unit has a 4+ Ward save against wounds caused by a Magic Missile.",
-    phases: ["passive"],
+    phases: ["shooting"],
+    opponentOnly: true,
   },
   {
     name: "Opal Amulet",

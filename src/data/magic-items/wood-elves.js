@@ -257,7 +257,7 @@ const ITEMS = [
     points: 50,
     effect:
       'Unless fleeing, enemy units within 6" suffer -1 Leadership (min 2).',
-    phases: ["passive"],
+    phases: ["combat"],
   },
   {
     name: "A Muster of Malevolents",

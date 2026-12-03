@@ -398,7 +398,7 @@ const ITEMS = [
     type: "banner",
     points: 40,
     effect: 'All enemy units within 6" suffer -1 Leadership (min 2).',
-    phases: ["passive"],
+    phases: ["combat"],
   },
   {
     name: "Vitriolic Totem",

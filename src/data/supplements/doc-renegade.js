@@ -1323,7 +1323,8 @@ const SUPPLEMENT = {
       type: "enchanted-item",
       points: 50,
       effect: "May attempt a Wizardly Dispel as if a Level 3 Wizard.",
-      phases: ["passive"],
+      phases: ["strategy"],
+      opponentOnly: true,
     },
     {
       name: "Armour of Khorne",
@@ -1347,7 +1348,8 @@ const SUPPLEMENT = {
       points: 30,
       effect:
         "When the unit carrying it declares a charge, it may re-roll its Charge roll.",
-      phases: ["passive"],
+      phases: ["movement"],
+      yourTurnOnly: true,
     },
     {
       name: "Trappings of Nurgle",
@@ -1363,7 +1365,7 @@ const SUPPLEMENT = {
       points: 15,
       effect:
         "Enemy units cannot claim bonus combat result for being engaged in the flank or rear of the unit carrying it.",
-      phases: ["passive"],
+      phases: ["combat"],
     },
     {
       name: "Infernal Enrapturess",
@@ -1371,7 +1373,7 @@ const SUPPLEMENT = {
       points: 50,
       effect:
         "Daemonic Heralds only. Friendly Daemons of Slaanesh Wizards within Command range (including this model) get +1 to Casting rolls; enemy Wizards within it get -1.",
-      phases: ["passive"],
+      phases: ["strategy"],
     },
     {
       name: "Siren Song",

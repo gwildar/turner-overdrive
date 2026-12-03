@@ -623,10 +623,9 @@ const RULES = [
   {
     id: "magic resistance",
     displayName: "Magic Resistance",
-    passive: true,
-    phases: [],
     description:
       "Enemy casting rolls targeting this unit suffer -X penalty. Does not stack (use highest).",
+    phases: [],
   },
   {
     id: "requires two hands",
@@ -646,10 +645,12 @@ const RULES = [
   {
     id: "warband",
     displayName: "Warband",
-    passive: true,
-    phases: [],
     description:
       "Ld bonus = current Rank Bonus (max Ld 10). May re-roll Charge rolls. Bonus does not apply to Restraint or Impetuous tests.",
+    phases: [
+      { subPhaseId: "declare-charges", yourTurnOnly: true },
+      "break-test",
+    ],
   },
   {
     id: "levies",

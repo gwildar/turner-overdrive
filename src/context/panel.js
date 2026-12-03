@@ -43,14 +43,37 @@ function coloursFor(colour) {
 }
 
 /**
+ * A panel's name for selectors, from its colour ("combat", "magic"),
+ * whichever phase "phase" stood for
+ * @param {string} border - its border class ("border-wh-phase-combat/30")
+ */
+const panelName = (border) =>
+  border.match(/wh-(?:phase-)?([a-z-]+)/)?.[1] ?? "";
+
+/**
  * @param {keyof typeof PANEL_COLOURS | "phase"} colour - "phase": the
  *   colour of the phase being shown ("rules" too, when there is one)
  * @param {string} title
  * @param {string} body - the panel's contents (HTML)
- * @param {{ titleGap?: "mb-1" | "mb-2" | "mb-3" }} [opts]
+ * @param {{ titleGap?: "mb-1" | "mb-2" | "mb-3", bare?: boolean }} [opts] - bare:
+ *   no frame, just the title over the body
  */
-export function panel(colour, title, body, { titleGap = "mb-3" } = {}) {
+export function panel(
+  colour,
+  title,
+  body,
+  { titleGap = "mb-3", bare = true } = {},
+) {
   const [border, text] = coloursFor(colour);
+  // bare: the title over the body, no frame (cards that are their own
+  // boxes get the full width)
+  if (bare)
+    return `
+    <section class="mb-4" data-panel="${panelName(border)}">
+      <h3 class="text-sm font-bold ${text} ${titleGap}">${title}</h3>
+      ${body}
+    </section>
+  `;
   return `
     <div class="bg-wh-surface rounded-lg border ${border} p-4 mb-4">
       <h3 class="text-sm font-bold ${text} ${titleGap}">${title}</h3>
@@ -76,7 +99,7 @@ export function fold(
 ) {
   const [border, text] = coloursFor(colour);
   return `
-    <details class="group bg-wh-surface rounded-lg border ${border} p-4 mb-4" ${key ? `data-fold="${key}"` : ""} ${open ? "open" : ""}>
+    <details class="group mb-4" data-panel="${panelName(border)}" ${key ? `data-fold="${key}"` : ""} ${open ? "open" : ""}>
       <summary class="cursor-pointer select-none list-none flex justify-between items-baseline gap-2">
         <h3 class="text-sm font-bold ${text} flex items-baseline gap-1.5"><span class="text-xs transition-transform group-open:rotate-90" aria-hidden="true">\u25B8</span>${title}</h3>
         ${summary ? `<span class="text-xs text-wh-muted">${summary}</span>` : ""}

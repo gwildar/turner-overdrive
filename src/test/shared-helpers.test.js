@@ -47,9 +47,9 @@ describe("mergeDuplicates", () => {
 });
 
 describe("panel", () => {
-  it("wraps content in a card with a coloured title", () => {
+  it("puts its contents under a coloured title, named for its colour", () => {
     const html = panel("combat", "Combat Units", "<p>body</p>");
-    expect(html).toContain("border-wh-phase-combat/30");
+    expect(html).toContain('data-panel="combat"');
     expect(html).toContain('text-wh-phase-combat mb-3">Combat Units</h3>');
     expect(html).toContain("<p>body</p>");
   });

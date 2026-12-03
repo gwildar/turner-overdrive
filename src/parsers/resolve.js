@@ -318,6 +318,10 @@ export function resolveStats(id, name, ruleset = CORE_RULESET) {
     slug,
     slug?.replace(/s$/, ""),
   ];
+  // and the entries they're another name for ("vampire-lord-renegade" is the
+  // Vampire Count): looked up like the rest, so a supplement version's own
+  // entry ("vampire-count-renegade") wins over the core one
+  keys.push(...keys.map((k) => (k ? UNIT_ALIASES[k] : undefined)));
   // The supplement version's own unit entries come first ("war-hydra" →
   // "war-hydra-renegade"), then the core units.
   for (const key of keys) {
@@ -327,10 +331,6 @@ export function resolveStats(id, name, ruleset = CORE_RULESET) {
   }
   for (const key of keys) {
     if (key && UNIT_STATS[key]) return resolveUnitEntry(UNIT_STATS[key]);
-  }
-  for (const key of keys) {
-    const alias = key && UNIT_ALIASES[key];
-    if (alias) return resolveUnitEntry(UNIT_STATS[alias]);
   }
   // Army lists sometimes give a Renegade unit its own id
   // ("repeater-crossbowmen-renegade") with no profile of its own: use the
@@ -737,10 +737,11 @@ export function resolveSpecialRules(rulesString, ruleset = CORE_RULESET) {
   const parts = rulesString.split(/,(?![^()]*\))/).map((s) => s.trim());
 
   for (const rawPart of parts) {
-    // Strip trailing * — OWB uses it as a footnote marker for conditional rules
+    // Strip * or ** before or after ("*Giant Attacks", "Aquatic**"): OWB's
+    // footnote markers for conditional rules
     // and quotes round a rule's name ("“Hold the Line!”")
     const part = rawPart
-      .replace(/\*$/, "")
+      .replace(/^\*+|\*+$/g, "")
       .trim()
       .replace(/^[\u201C"]+|[\u201D"]+$/g, "")
       // and before a bracket: '"Fight Me!" (Giant Slayer)', its opening

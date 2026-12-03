@@ -37,6 +37,80 @@ const RULES = [
     phases: ["shoot"],
     opponentOnly: true,
   },
+  // ─── The army's rules (Legacy army list) ───
+  {
+    id: "scurry away",
+    displayName: "Scurry Away",
+    description: "+1 to the result of any Flee roll this model makes.",
+    phases: ["declare-charges"],
+  },
+  {
+    id: "verminous valour",
+    displayName: "Verminous Valour",
+    description:
+      "Unless in a challenge, a character joined to a unit of US 10+ may retire to the rear at any time: it can't attack or be attacked, but the unit may still use its Leadership.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "warpstone weapons",
+    displayName: "Warpstone Weapons",
+    description:
+      "A single ordinary hand weapon has Magical Attacks and AP -1. Not with two hand weapons or any other weapon.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "eshin infiltration",
+    displayName: "Eshin Infiltration",
+    description:
+      'When friendly Gutter Runners with Ambushers arrive from reserve, they may be placed completely within 12" of this revealed Master Assassin and not within 6" of the enemy. They can\'t charge that turn and count as having moved. Not while hidden.',
+    phases: ["remaining-moves"],
+    yourTurnOnly: true,
+  },
+  {
+    id: "hidden (skaven)",
+    displayName: "Hidden",
+    aliases: ["Hidden {skaven}"],
+    description:
+      "Not deployed: hidden in a friendly Skaven infantry unit of US 10+ (note which). Revealed in any Start of Turn sub-phase or at the start of any Combat phase, placed as a joined character. Removed if the unit is destroyed or flees the battlefield first. Can't be the General.",
+    phases: ["start-of-turn", "choose-fight"],
+  },
+  {
+    id: "cloud of flies",
+    displayName: "Cloud of Flies",
+    description:
+      "Enemy models attacking this character in combat have -1 To Hit.",
+    phases: [{ subPhaseId: "choose-fight", opponentOnly: true }],
+  },
+  {
+    id: "crushing bulk",
+    displayName: "Crushing Bulk",
+    description:
+      "Stomp Attacks have AP -1. A unit taking Impact Hits from it makes a Leadership test: if failed, it's Disrupted until the end of the Combat phase.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "zzzzap!",
+    displayName: "Zzzzap!",
+    aliases: ["zzzzap"],
+    description:
+      'End of every Shooting phase: place up to three small (3") blast templates with their centre within 6", each scattering D6". Each model under one (friend or foe) risks a hit, Strength an Artillery dice roll, AP -2. A Misfire: that template is removed and this model loses a Wound.',
+    phases: ["shoot"],
+  },
+  {
+    id: "abominable attacks",
+    displayName: "Abominable Attacks",
+    description:
+      "Instead of attacking normally, a Hell Pit Abomination may make one Abominable Attack: Feed or Avalanche of Flesh.",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "leader of the pack",
+    displayName: "Leader of the Pack",
+    aliases: ["Leader of the Pack {skaven}"],
+    description:
+      "Only part of a Rat Ogre or Giant Rat unit, at its rear: the Rat Ogres or Giant Rats take the front rank(s). A Master Moulder may issue and accept challenges outside the fighting rank.",
+    phases: ["choose-fight"],
+  },
   // ─── From Battle Builder's rules (data-completeness gaps) ───
   {
     id: "pavise",

@@ -859,6 +859,8 @@ const UNITS = {
     },
   ],
   "skeleton-warriors-vampire-counts": {
+    // Old World Builder's Renegade id
+    aliases: ["skeleton-warriors-renegade"],
     shared: {
       rules: [
         "Close Order",
@@ -1060,33 +1062,38 @@ const UNITS = {
       optionalRules: [],
     },
   ],
-  "vampire-count": [
-    {
-      A: "4",
-      I: "6",
-      M: "6",
-      S: "5",
-      T: "5",
-      W: "3",
-      BS: "5",
-      Ld: "8",
-      WS: "7",
-      Name: "Vampire Count",
-      Regen: "5+",
-      rules: [
-        "Dark Vitality",
-        "Flammable",
-        "Indomitable (2)",
-        "Lore of Undeath",
-        "Necromantic Undead",
-        "Regeneration (5+)",
-      ],
-      equipment: ["Hand weapon"],
-      troopType: ["RI", "Ch"],
-      magic: ["dark magic", "illusion", "necromancy"],
-      optionalRules: [],
-    },
-  ],
+  "vampire-count": {
+    // Old World Builder's Renegade Vampire Lord (its 1.5.3.1 name)
+    aliases: ["vampire-lord-renegade"],
+    shared: {},
+    stats: [
+      {
+        A: "4",
+        I: "6",
+        M: "6",
+        S: "5",
+        T: "5",
+        W: "3",
+        BS: "5",
+        Ld: "8",
+        WS: "7",
+        Name: "Vampire Count",
+        Regen: "5+",
+        rules: [
+          "Dark Vitality",
+          "Flammable",
+          "Indomitable (2)",
+          "Lore of Undeath",
+          "Necromantic Undead",
+          "Regeneration (5+)",
+        ],
+        equipment: ["Hand weapon"],
+        troopType: ["RI", "Ch"],
+        magic: ["dark magic", "illusion", "necromancy"],
+        optionalRules: [],
+      },
+    ],
+  },
   "vampire-thrall": [
     {
       A: "3",

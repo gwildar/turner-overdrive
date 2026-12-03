@@ -1,0 +1,1208 @@
+{
+  "name": "Slayer Host",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "dwarfen-mountain-holds",
+  "characters": [
+    {
+      "name_en": "Daemon Slayer",
+      "name_cn": "恶魔屠夫",
+      "name_it": "Sventrademoni",
+      "name_de": "Dämonenslayer",
+      "name_fr": "Tueur de Démons",
+      "id": "daemon-slayer.spbscfkdn",
+      "points": 130,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_it": "Generalee",
+          "name_de": "General",
+          "name_es": "General",
+          "name_fr": "Général",
+          "points": 0,
+          "armyComposition": "slayer-host",
+          "notes": {
+            "name_en": "Only if Ungrim Ironfist is not in your list",
+            "name_fr": "Seulement si Ungrim Poing-de-Fer n’est pas présent dans votre liste d’armée"
+          },
+          "id": 0,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_it": "Arma Bianca",
+          "name_de": "Handwaffe",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "active": false,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_it": "Arma Addizionale",
+          "name_de": "Zusätzliche Handwaffe",
+          "name_fr": "Arme de base additionnelle",
+          "points": 3,
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_it": "Grande Arma",
+          "name_de": "Zweihandwaffe",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Scouts",
+          "name_cn": "侦察",
+          "name_de": "Kundschafter",
+          "name_fr": "Éclaireurs",
+          "name_es": "Exploradores",
+          "points": 10,
+          "armyComposition": "slayer-host",
+          "notes": {
+            "name_en": "0-1 character per 1000 points",
+            "name_fr": "0-1 personnage par tranche de 1000 points"
+          },
+          "id": 0,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Weapon Runes",
+          "name_cn": "武器符文",
+          "name_it": "Armi Runiche",
+          "name_de": "Waffenrunen",
+          "name_fr": "Runes d’Arme",
+          "types": ["weapon-runes"],
+          "selected": [
+            {
+              "name_de": "Artefaktbrechende Meisterrune",
+              "name_en": "Master Rune of Breaking",
+              "name_cn": "大师级破坏符文",
+              "name_fr": "Rune Majeure Brisante",
+              "name_it": "Master Rune of Breaking",
+              "points": 25,
+              "type": "weapon-runes",
+              "onePerArmy": true,
+              "name": "master rune of breaking",
+              "id": 6
+            }
+          ],
+          "maxPoints": 100,
+          "maxItemsPerCategory": 3,
+          "armyComposition": { "royal-clan": { "maxPoints": 125 } }
+        },
+        {
+          "name_en": "Talismanic Runes",
+          "name_cn": "护符符文",
+          "name_it": "Talismani Runici",
+          "name_de": "Talismanrunen",
+          "name_fr": "Runes de Talisman",
+          "types": ["talismanic-runes"],
+          "selected": [
+            {
+              "name_de": "Schmiedefeuerrune",
+              "name_en": "Rune of the Furnace",
+              "name_cn": "熔炉符文",
+              "name_fr": "Rune du Fourneau",
+              "name_it": "Rune of the Furnace",
+              "points": 5,
+              "type": "talismanic-runes",
+              "onePerArmy": false,
+              "name": "rune of the furnace",
+              "id": 37
+            }
+          ],
+          "maxPoints": 25,
+          "maxItemsPerCategory": 3
+        },
+        {
+          "name_de": "Runentätowierungen",
+          "name_en": "Runic Tattoos",
+          "name_cn": "符文纹身",
+          "name_fr": "Tatouages Runiques",
+          "types": ["runic-tattoos"],
+          "selected": [
+            {
+              "name_en": "Rune of the Reckless",
+              "name_de": "Rune der Leichtsinnigen",
+              "name_cn": "莽撞符文",
+              "points": 35,
+              "type": "runic-tattoos",
+              "name_fr": "Rune du Téméraire",
+              "onePerArmy": false,
+              "name": "rune of the reckless",
+              "id": 56
+            },
+            {
+              "name_en": "Rune of the Hateful",
+              "name_de": "Rune der Hasserfüllten",
+              "name_cn": "憎恶符文",
+              "points": 30,
+              "type": "runic-tattoos",
+              "name_fr": "Rune du Haineux",
+              "onePerArmy": false,
+              "name": "rune of the hateful",
+              "id": 57
+            }
+          ],
+          "maxPoints": 0,
+          "maxItemsPerCategory": 2
+        }
+      ],
+      "specialRules": {
+        "name_en": "Deathblow, Gromril Weapons, Hatred (Orcs & Goblins), Immune to Psychology, Killing Blow, Loner, Magic Resistance (-2), Resolute, Slayer of Daemons, Unbreakable, Vanguard",
+        "name_cn": "死亡反击, 陨铁武器, 仇恨(兽人 & 地精), 心理免疫, 一击必杀, 独行, 魔法抗性(-2), 坚决, 恶魔斩杀者, 永不战败, 先锋",
+        "name_it": "Ultimo Colpo, Armi di Gromril, Odio (Orchi & Goblin), Immune alla Psicologia, Colpo Mortale, Solitario, Resistenza alla Magia (-2), Risoluti, Sventrademoni, Irriducibile, Avanguardia",
+        "name_de": "Letzter Hieb, Gromrilwaffen, Hass (Orks & Goblins), Immun gegen Psychologie, Todesstoß, Einzelgänger, Magieresistenz (-2), Resolut, Dämonentöter, Unerschütterlich, Vorhut",
+        "name_es": "Deathblow, Gromril Weapons, Hatred (Orcs & Goblins), Immune to Psychology, Killing Blow, Loner, Magic Resistance (-2), Resolute, Slayer of Daemons, Unbreakable, Vanguard",
+        "name_fr": "Ultime Attaque, Armes en Gromril, Haine (Orques & Gobelins), Immunisé à la Psychologie, Coup Fatal, Solitaire, Résistance à la Magie (-2), Résolu, Tueur de Démons, Indémoralisable, Avant-garde"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "characters" },
+        "royal-clan": {
+          "category": "characters",
+          "notes": {
+            "name_en": "May only be taken as a character choice if your general is Ungrim Ironfist",
+            "name_cn": "仅当统帅为阿格里姆·铁拳（屠夫王）时方可选作角色",
+            "name_fr": "Ne peut être pris comme choix de Personnage que si votre général est Ungrim Poing-de-Fer"
+          }
+        },
+        "expeditionary-force": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Daemon Slayer or Dragon Slayer",
+            "name_cn": "0-1恶魔屠夫或巨龙屠夫",
+            "name_fr": "0-1 Tueur de Démons ou Tueur de Dragons"
+          }
+        },
+        "slayer-host": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Daemon Slayer per 1000 points",
+            "name_cn": "0-1 Daemon Slayer per 1000 points",
+            "name_fr": "0-1 Tueur de Démons par tranche de 1000 points"
+          }
+        }
+      },
+      "magic": { "items": [] },
+      "generatedSpells": null
+    }
+  ],
+  "core": [
+    {
+      "name_en": "Slayers",
+      "name_cn": "屠夫",
+      "name_it": "Sventratroll",
+      "name_de": "Slayer",
+      "name_fr": "Tueurs",
+      "id": "slayers.idwwykgp",
+      "points": 12,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": {
+            "types": ["banner-runes"],
+            "maxPoints": 50,
+            "maxItemsPerCategory": 3,
+            "armyComposition": { "royal-clan": { "maxPoints": 75 } },
+            "selected": [
+              {
+                "name_de": "Meisterrune des Zögerns",
+                "name_en": "Master Rune of Hesitation",
+                "name_cn": "大师级延缓符文",
+                "name_fr": "Rune Majeure d’Hésitation",
+                "name_it": "Master Rune of Hesitation",
+                "points": 45,
+                "type": "banner-runes",
+                "onePerArmy": true,
+                "name": "master rune of hesitation",
+                "id": 41
+              }
+            ]
+          },
+          "options": [
+            {
+              "name_en": "Wards of Grimnir",
+              "name_cn": "Wards of Grimnir",
+              "name_it": "Wards of Grimnir",
+              "name_de": "Wards of Grimnir",
+              "name_fr": "Protections de Grimnir",
+              "points": 1,
+              "perModel": true,
+              "armyComposition": "slayer-host",
+              "active": true
+            }
+          ],
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_it": "Armi Bianche",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Giant Slayers",
+          "name_cn": "巨人屠夫",
+          "name_it": "Giant Sventratroll",
+          "name_de": "Riesenslayer",
+          "name_fr": "Tueurs de Géants",
+          "points": 7,
+          "stackable": true,
+          "id": 0,
+          "stackableCount": 4
+        },
+        {
+          "name_en": "Additional hand weapons",
+          "name_cn": "额外单手武器",
+          "name_it": "Armi Addizionali",
+          "name_de": "Zusätzliche Handwaffen",
+          "name_fr": "Armes de base additionnelles",
+          "points": 1,
+          "stackable": true,
+          "id": 1,
+          "stackableCount": 1
+        },
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_it": "Grandi Armi",
+          "name_de": "Zweihandwaffen",
+          "name_fr": "Armes lourdes",
+          "points": 2,
+          "stackable": true,
+          "id": 2,
+          "stackableCount": 1
+        },
+        {
+          "name_en": "Ambushers, Skirmishers",
+          "name_cn": "伏击, 散兵",
+          "name_de": "Überfall, Plänkler",
+          "name_fr": "Embusqueurs, Tirailleurs",
+          "name_es": "Ambushers, Hostigadores",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": "slayer-host",
+          "notes": {
+            "name_en": "0-1 unit of Slayers with a Unit Strength of 10 or less",
+            "name_fr": "0-1 unité de Tueurs avec une Puissance d’Unité inférieure ou égale à 10"
+          },
+          "id": 3,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Deathblow, \"Fight Me!\" (Giant Slayer), Hatred (Orcs & Goblins), Immune to Psychology, Loner, Magic Resistance (-2), Motley Crew, Open Order, Resolute, Slayer, Unbreakable, Furious Charge",
+        "name_cn": "死亡反击, \"Fight Me!\"(Giant Slayer), 仇恨(兽人 & 地精), 心理免疫, 独行, 魔法抗性(-2), 散兵游勇, 开放阵型, 坚决, 屠夫, 永不战败, Furious Charge",
+        "name_it": "Ultimo Colpo, \"Affronta Me!\" (Giant Sventratore), Odio (Orchi & Goblin), Immune alla Psicologia, Solitario, Resistenza alla Magia (-2), Equipaggiamento Eterogeneo, Formazione Aperta, Risoluti, Sventratore, Irriducibile, Furious Charge",
+        "name_de": "Letzter Hieb, \"Trau dich!\" (Riesenslayer), Hass (Orks & Goblins), Immun gegen Psychologie, Einzelgänger, Magieresistenz (-2), Zusammengewürfelter Haufen, Offene Ränge, Resolut, Slayer, Unerschütterlich, Furious Charge",
+        "name_fr": "Ultime Attaque, \"Affronte-moi!\" (Tueur de Géant), Haine (Orques & Gobelins), Immunisé à la Psychologie, Solitaire, Résistance à la Magie (-2), Bande Hétéroclite, Ordre Dispersé, Résolu, Tueur, Indémoralisable, Furious Charge"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "special" },
+        "royal-clan": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 unit of Slayers per 1000 points if your general is Ungrim Ironfist",
+            "name_cn": "0-1个单位的Slayers per 1000 points if your general is Ungrim Ironfist",
+            "name_fr": "0-1 unité de Tueurs par tranche de 1000 points si votre général est Ungrim Poing-de-Fer"
+          }
+        },
+        "expeditionary-force": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 unit of Slayers per army",
+            "name_cn": "0-1个单位的Slayers per army",
+            "name_fr": "0-1 unité de Tueurs par armée"
+          }
+        },
+        "slayer-host": { "category": "core" }
+      },
+      "strength": 18,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Slayers",
+      "name_cn": "屠夫",
+      "name_it": "Sventratroll",
+      "name_de": "Slayer",
+      "name_fr": "Tueurs",
+      "id": "slayers.picvz",
+      "points": 12,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": {
+            "types": ["banner-runes"],
+            "maxPoints": 50,
+            "maxItemsPerCategory": 3,
+            "armyComposition": { "royal-clan": { "maxPoints": 75 } }
+          },
+          "options": [
+            {
+              "name_en": "Wards of Grimnir",
+              "name_cn": "Wards of Grimnir",
+              "name_it": "Wards of Grimnir",
+              "name_de": "Wards of Grimnir",
+              "name_fr": "Protections de Grimnir",
+              "points": 1,
+              "perModel": true,
+              "armyComposition": "slayer-host"
+            }
+          ],
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 1,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_it": "Armi Bianche",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Giant Slayers",
+          "name_cn": "巨人屠夫",
+          "name_it": "Giant Sventratroll",
+          "name_de": "Riesenslayer",
+          "name_fr": "Tueurs de Géants",
+          "points": 7,
+          "stackable": true,
+          "id": 0,
+          "stackableCount": 1
+        },
+        {
+          "name_en": "Additional hand weapons",
+          "name_cn": "额外单手武器",
+          "name_it": "Armi Addizionali",
+          "name_de": "Zusätzliche Handwaffen",
+          "name_fr": "Armes de base additionnelles",
+          "points": 1,
+          "stackable": true,
+          "id": 1
+        },
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_it": "Grandi Armi",
+          "name_de": "Zweihandwaffen",
+          "name_fr": "Armes lourdes",
+          "points": 2,
+          "stackable": true,
+          "id": 2,
+          "stackableCount": 1
+        },
+        {
+          "name_en": "Ambushers, Skirmishers",
+          "name_cn": "伏击, 散兵",
+          "name_de": "Überfall, Plänkler",
+          "name_fr": "Embusqueurs, Tirailleurs",
+          "name_es": "Ambushers, Hostigadores",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": "slayer-host",
+          "notes": {
+            "name_en": "0-1 unit of Slayers with a Unit Strength of 10 or less",
+            "name_fr": "0-1 unité de Tueurs avec une Puissance d’Unité inférieure ou égale à 10"
+          },
+          "id": 3,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Deathblow, \"Fight Me!\" (Giant Slayer), Hatred (Orcs & Goblins), Immune to Psychology, Loner, Magic Resistance (-2), Motley Crew, Open Order, Resolute, Slayer, Unbreakable, Furious Charge",
+        "name_cn": "死亡反击, \"Fight Me!\"(Giant Slayer), 仇恨(兽人 & 地精), 心理免疫, 独行, 魔法抗性(-2), 散兵游勇, 开放阵型, 坚决, 屠夫, 永不战败, Furious Charge",
+        "name_it": "Ultimo Colpo, \"Affronta Me!\" (Giant Sventratore), Odio (Orchi & Goblin), Immune alla Psicologia, Solitario, Resistenza alla Magia (-2), Equipaggiamento Eterogeneo, Formazione Aperta, Risoluti, Sventratore, Irriducibile, Furious Charge",
+        "name_de": "Letzter Hieb, \"Trau dich!\" (Riesenslayer), Hass (Orks & Goblins), Immun gegen Psychologie, Einzelgänger, Magieresistenz (-2), Zusammengewürfelter Haufen, Offene Ränge, Resolut, Slayer, Unerschütterlich, Furious Charge",
+        "name_fr": "Ultime Attaque, \"Affronte-moi!\" (Tueur de Géant), Haine (Orques & Gobelins), Immunisé à la Psychologie, Solitaire, Résistance à la Magie (-2), Bande Hétéroclite, Ordre Dispersé, Résolu, Tueur, Indémoralisable, Furious Charge"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "special" },
+        "royal-clan": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 unit of Slayers per 1000 points if your general is Ungrim Ironfist",
+            "name_cn": "0-1个单位的Slayers per 1000 points if your general is Ungrim Ironfist",
+            "name_fr": "0-1 unité de Tueurs par tranche de 1000 points si votre général est Ungrim Poing-de-Fer"
+          }
+        },
+        "expeditionary-force": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 unit of Slayers per army",
+            "name_cn": "0-1个单位的Slayers per army",
+            "name_fr": "0-1 unité de Tueurs par armée"
+          }
+        },
+        "slayer-host": { "category": "core" }
+      },
+      "strength": 23,
+      "magic": { "items": [] }
+    },
+    {
+      "name_en": "Slayers",
+      "name_cn": "屠夫",
+      "name_it": "Sventratroll",
+      "name_de": "Slayer",
+      "name_fr": "Tueurs",
+      "id": "slayers.zuuoxs",
+      "points": 12,
+      "minimum": 5,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": {
+            "types": ["banner-runes"],
+            "maxPoints": 50,
+            "maxItemsPerCategory": 3,
+            "armyComposition": { "royal-clan": { "maxPoints": 75 } }
+          },
+          "options": [
+            {
+              "name_en": "Wards of Grimnir",
+              "name_cn": "Wards of Grimnir",
+              "name_it": "Wards of Grimnir",
+              "name_de": "Wards of Grimnir",
+              "name_fr": "Protections de Grimnir",
+              "points": 1,
+              "perModel": true,
+              "armyComposition": "slayer-host"
+            }
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 1
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_it": "Armi Bianche",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Giant Slayers",
+          "name_cn": "巨人屠夫",
+          "name_it": "Giant Sventratroll",
+          "name_de": "Riesenslayer",
+          "name_fr": "Tueurs de Géants",
+          "points": 7,
+          "stackable": true,
+          "id": 0
+        },
+        {
+          "name_en": "Additional hand weapons",
+          "name_cn": "额外单手武器",
+          "name_it": "Armi Addizionali",
+          "name_de": "Zusätzliche Handwaffen",
+          "name_fr": "Armes de base additionnelles",
+          "points": 1,
+          "stackable": true,
+          "id": 1
+        },
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_it": "Grandi Armi",
+          "name_de": "Zweihandwaffen",
+          "name_fr": "Armes lourdes",
+          "points": 2,
+          "stackable": true,
+          "id": 2
+        },
+        {
+          "name_en": "Ambushers, Skirmishers",
+          "name_cn": "伏击, 散兵",
+          "name_de": "Überfall, Plänkler",
+          "name_fr": "Embusqueurs, Tirailleurs",
+          "name_es": "Ambushers, Hostigadores",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": "slayer-host",
+          "notes": {
+            "name_en": "0-1 unit of Slayers with a Unit Strength of 10 or less",
+            "name_fr": "0-1 unité de Tueurs avec une Puissance d’Unité inférieure ou égale à 10"
+          },
+          "id": 3
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_en": "Deathblow, \"Fight Me!\" (Giant Slayer), Hatred (Orcs & Goblins), Immune to Psychology, Loner, Magic Resistance (-2), Motley Crew, Open Order, Resolute, Slayer, Unbreakable, Furious Charge",
+        "name_cn": "死亡反击, \"Fight Me!\"(Giant Slayer), 仇恨(兽人 & 地精), 心理免疫, 独行, 魔法抗性(-2), 散兵游勇, 开放阵型, 坚决, 屠夫, 永不战败, Furious Charge",
+        "name_it": "Ultimo Colpo, \"Affronta Me!\" (Giant Sventratore), Odio (Orchi & Goblin), Immune alla Psicologia, Solitario, Resistenza alla Magia (-2), Equipaggiamento Eterogeneo, Formazione Aperta, Risoluti, Sventratore, Irriducibile, Furious Charge",
+        "name_de": "Letzter Hieb, \"Trau dich!\" (Riesenslayer), Hass (Orks & Goblins), Immun gegen Psychologie, Einzelgänger, Magieresistenz (-2), Zusammengewürfelter Haufen, Offene Ränge, Resolut, Slayer, Unerschütterlich, Furious Charge",
+        "name_fr": "Ultime Attaque, \"Affronte-moi!\" (Tueur de Géant), Haine (Orques & Gobelins), Immunisé à la Psychologie, Solitaire, Résistance à la Magie (-2), Bande Hétéroclite, Ordre Dispersé, Résolu, Tueur, Indémoralisable, Furious Charge"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": { "category": "special" },
+        "royal-clan": {
+          "category": "core",
+          "notes": {
+            "name_en": "0-1 unit of Slayers per 1000 points if your general is Ungrim Ironfist",
+            "name_cn": "0-1个单位的Slayers per 1000 points if your general is Ungrim Ironfist",
+            "name_fr": "0-1 unité de Tueurs par tranche de 1000 points si votre général est Ungrim Poing-de-Fer"
+          }
+        },
+        "expeditionary-force": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 unit of Slayers per army",
+            "name_cn": "0-1个单位的Slayers per army",
+            "name_fr": "0-1 unité de Tueurs par armée"
+          }
+        },
+        "slayer-host": { "category": "core" }
+      },
+      "strength": 5
+    }
+  ],
+  "special": [
+    {
+      "name_en": "Brotherhood of Grimnir",
+      "name_cn": "Brotherhood of Grimnir",
+      "name_it": "Brotherhood of Grimnir",
+      "name_de": "Brotherhood of Grimnir",
+      "name_fr": "Confrérie de Grimnir",
+      "id": "brotherhood-of-grimnir.ecbvlfqdm",
+      "points": 18,
+      "minimum": 5,
+      "maximum": 30,
+      "command": [
+        {
+          "name_en": "Shrine Keeper (champion)",
+          "name_cn": "Shrine Keeper (冠军)",
+          "name_it": "Shrine Keeper (campione)",
+          "name_de": "Shrine Keeper (Champion)",
+          "name_fr": "Protecteur du Sanctuaire (champion)",
+          "points": 21,
+          "maxItemsPerCategory": 1,
+          "magic": {
+            "types": ["runic-tattoos"],
+            "maxPoints": 0,
+            "maxItemsPerCategory": 3,
+            "selected": [
+              {
+                "name_en": "Rune of Endless Battle",
+                "name_de": "Rune der endlosen Schlacht",
+                "name_cn": "无尽之战符文",
+                "points": 40,
+                "type": "runic-tattoos",
+                "name_fr": "Rune des Batailles Éternelles",
+                "onePerArmy": false,
+                "name": "rune of endless battle",
+                "id": 55
+              }
+            ]
+          },
+          "id": 0,
+          "active": true
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_it": "Alfiere",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": {
+            "types": ["banner-runes"],
+            "maxPoints": 100,
+            "maxItemsPerCategory": 3,
+            "selected": [
+              {
+                "name_de": "Angstrune",
+                "name_en": "Rune of Fear",
+                "name_cn": "恐惧符文",
+                "name_fr": "Rune de Peur",
+                "name_it": "Rune of Fear",
+                "points": 30,
+                "type": "banner-runes",
+                "onePerArmy": false,
+                "name": "rune of fear",
+                "id": 43
+              }
+            ]
+          },
+          "options": [
+            {
+              "name_en": "Wards of Grimnir",
+              "name_cn": "Wards of Grimnir",
+              "name_it": "Wards of Grimnir",
+              "name_de": "Wards of Grimnir",
+              "name_fr": "Protections de Grimnir",
+              "points": 1,
+              "perModel": true,
+              "armyComposition": "slayer-host",
+              "active": true
+            }
+          ],
+          "id": 1,
+          "active": true
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_it": "Musico",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2,
+          "active": true
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_it": "Armi Bianche",
+          "name_de": "Handwaffen",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Additional hand weapons",
+          "name_cn": "额外单手武器",
+          "name_it": "Armi Addizionali",
+          "name_de": "Zusätzliche Handwaffen",
+          "name_fr": "Armes de base additionnelles",
+          "points": 1,
+          "stackable": true,
+          "id": 0,
+          "stackableCount": 1
+        },
+        {
+          "name_en": "Great weapons",
+          "name_cn": "重型武器",
+          "name_it": "Grandi Armi",
+          "name_de": "Zweihandwaffen",
+          "name_fr": "Armes lourdes",
+          "points": 2,
+          "stackable": true,
+          "id": 1,
+          "stackableCount": 1
+        }
+      ],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Weapon Runes",
+          "name_cn": "Weapon Runes",
+          "name_it": "Weapon Runes",
+          "name_de": "Weapon Runes",
+          "name_fr": "Runes d’Arme",
+          "types": ["weapon-runes"],
+          "selected": [],
+          "maxPoints": 50,
+          "notes": {
+            "name_en": "Only for the Shrine Keeper",
+            "name_fr": "Seulement pour le Protecteur du Sanctuaire"
+          }
+        },
+        {
+          "name_en": "Talismanic Runes",
+          "name_cn": "Talismanic Runes",
+          "name_it": "Talismanic Runes",
+          "name_de": "Talismanic Runes",
+          "name_fr": "Runes de Talisman",
+          "types": ["talismanic-runes"],
+          "selected": [],
+          "maxPoints": 50,
+          "notes": {
+            "name_en": "Only for the Shrine Keeper",
+            "name_fr": "Seulement pour le Protecteur du Sanctuaire"
+          }
+        }
+      ],
+      "specialRules": {
+        "name_en": "Blessings of Grimnir (Shrine Keeper only), Close Order, Deathblow, Gromril Weapons, Hatred (Orcs & Goblins), Immune to Psychology, Loner, Magic Resistance (-2), Motley Crew, Resolute, Slayer, Unbreakable",
+        "name_cn": "Blessings of Grimnir (Shrine Keeper only), Close Order, Deathblow, Gromril Weapons, Hatred (Orcs & Goblins), Immune to Psychology, Loner, Magic Resistance (-2), Motley Crew, Resolute, Slayer, Unbreakable",
+        "name_it": "Blessings of Grimnir (Shrine Keeper only), Close Order, Deathblow, Gromril Weapons, Hatred (Orcs & Goblins), Immune to Psychology, Loner, Magic Resistance (-2), Motley Crew, Resolute, Slayer, Unbreakable",
+        "name_de": "Blessings of Grimnir (Shrine Keeper only), Close Order, Deathblow, Gromril Weapons, Hatred (Orcs & Goblins), Immune to Psychology, Loner, Magic Resistance (-2), Motley Crew, Resolute, Slayer, Unbreakable",
+        "name_fr": "Bénédictions de Grimnir (Protecteur du Sanctuaire uniquement), Ordre Serré, Ultime Attaque, Armes en Gromril, Haine (Orques & Gobelins), Immunisé à la Psychologie, Solitaire, Résistance à la Magie (-2), Bande Hétéroclite, Résolu, Tueur, Indémoralisable"
+      },
+      "notes": {
+        "name_en": "0-1 Brotherhood of Grimnir",
+        "name_fr": "0-1 Confrérie de Grimnir"
+      },
+      "armyComposition": { "slayer-host": { "category": "special" } },
+      "strength": 30,
+      "magic": { "items": [] }
+    },
+    {
+      "name_de": "Dammaz Drengi",
+      "name_en": "Doomseeker",
+      "name_cn": "末日追寻者",
+      "name_fr": "Cherche-mort",
+      "id": "doomseeker.gjhcukl",
+      "points": 50,
+      "command": [],
+      "equipment": [
+        {
+          "name_de": "Handwaffe",
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "active": true,
+          "notes": {
+            "name_de": "Wirbelnde Klingen des Todes",
+            "name_en": "Whirling blades of death",
+            "name_cn": "死亡回旋刃",
+            "name_fr": "Lames de mort tourbillonnantes"
+          },
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Weapon Runes",
+          "name_cn": "武器符文",
+          "name_it": "Armi Runiche",
+          "name_de": "Waffenrunen",
+          "name_fr": "Runes d’Arme",
+          "types": ["weapon-runes"],
+          "selected": [
+            {
+              "name_de": "Bannrune",
+              "name_en": "Rune of Banishment",
+              "name_cn": "放逐符文",
+              "name_fr": "Rune de Bannissement",
+              "name_it": "Rune of Banishment",
+              "points": 25,
+              "type": "weapon-runes",
+              "onePerArmy": false,
+              "name": "rune of banishment",
+              "id": 8
+            }
+          ],
+          "maxPoints": 50,
+          "maxItemsPerCategory": 3,
+          "armyComposition": { "royal-clan": { "maxPoints": 75 } }
+        },
+        {
+          "name_de": "Runentätowierungen",
+          "name_en": "Runic Tattoos",
+          "name_cn": "符文纹身",
+          "name_fr": "Tatouages Runiques",
+          "types": ["runic-tattoos"],
+          "selected": [],
+          "maxPoints": 0,
+          "maxItemsPerCategory": 3
+        }
+      ],
+      "specialRules": {
+        "name_de": "Letzter Hieb, Dammaz Drengi, Erster im Getümmel, Gromrilwaffen, Hass (Orks & Goblins), Immun gegen Psychologie, Aufpralltreffer (W3+1), Einzelgänger, Magieresistenz (-2), Zufällige Attacken, Resolut, Unerschütterlich, Vorhut, Wirbelwind des Todes, Plänkler",
+        "name_en": "Deathblow, Doomseeker {dwarfs}, First to the Fray, Gromril Weapons, Hatred (Orcs & Goblins), Immune to Psychology, Impact Hits (D3+1), Loner, Magic Resistance (-2), Random Attacks, Resolute, Unbreakable, Vanguard, Whirlwind of Death, Skirmishers",
+        "name_cn": "死亡反击, 末日追寻者（矮人）, 先遣先锋, 陨铁武器, 仇恨(兽人 & 地精), 心理免疫, 撞击(D3+1), 独行, 魔法抗性(-2), 随机攻击, 坚决, 永不战败, 先锋, 死亡旋风, 散兵",
+        "name_fr": "Ultime Attaque, Cherche-mort, Premier au Combat, Armes en Gromril, Haine (Orques & Gobelins), Immunisé à la Psychologie, Touches d’Impact (D3+1), Solitaire, Résistance à la Magie (-2), Attaques Aléatoires, Résolu, Indémoralisable, Avant-garde, Tourbillon de Mort, Tirailleurs"
+      },
+      "armyComposition": {
+        "royal-clan": {
+          "category": "special",
+          "notes": {
+            "name_de": "0-4 Dammaz Drengi pro 1000 Punkte, wenn Ihr General Ungrim Eisenfaust ist",
+            "name_en": "0-4 Doomseeker per 1000 points if your general is Ungrim Ironfist",
+            "name_cn": "每1000分0-4名末日追寻者（主将为阿格里姆·铁拳时）",
+            "name_fr": "0-4 Cherche-mort par tranche de 1000 points si votre général est Ungrim Poing-de-Fer"
+          }
+        },
+        "slayer-host": {
+          "category": "special",
+          "notes": {
+            "name_de": "0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken",
+            "name_en": "0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken",
+            "name_cn": "0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken",
+            "name_fr": "0-4 Cherche-mort par Tueur de Démons ou Tueur de Dragons sélectionné"
+          }
+        }
+      },
+      "generatedSpells": null
+    },
+    {
+      "name_de": "Dammaz Drengi",
+      "name_en": "Doomseeker",
+      "name_cn": "末日追寻者",
+      "name_fr": "Cherche-mort",
+      "id": "doomseeker.jujiqzwl",
+      "points": 50,
+      "command": [],
+      "equipment": [
+        {
+          "name_de": "Handwaffe",
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "active": true,
+          "notes": {
+            "name_de": "Wirbelnde Klingen des Todes",
+            "name_en": "Whirling blades of death",
+            "name_cn": "死亡回旋刃",
+            "name_fr": "Lames de mort tourbillonnantes"
+          },
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Weapon Runes",
+          "name_cn": "武器符文",
+          "name_it": "Armi Runiche",
+          "name_de": "Waffenrunen",
+          "name_fr": "Runes d’Arme",
+          "types": ["weapon-runes"],
+          "selected": [],
+          "maxPoints": 50,
+          "maxItemsPerCategory": 3,
+          "armyComposition": { "royal-clan": { "maxPoints": 75 } }
+        },
+        {
+          "name_de": "Runentätowierungen",
+          "name_en": "Runic Tattoos",
+          "name_cn": "符文纹身",
+          "name_fr": "Tatouages Runiques",
+          "types": ["runic-tattoos"],
+          "selected": [],
+          "maxPoints": 0,
+          "maxItemsPerCategory": 3
+        }
+      ],
+      "specialRules": {
+        "name_de": "Letzter Hieb, Dammaz Drengi, Erster im Getümmel, Gromrilwaffen, Hass (Orks & Goblins), Immun gegen Psychologie, Aufpralltreffer (W3+1), Einzelgänger, Magieresistenz (-2), Zufällige Attacken, Resolut, Unerschütterlich, Vorhut, Wirbelwind des Todes, Plänkler",
+        "name_en": "Deathblow, Doomseeker {dwarfs}, First to the Fray, Gromril Weapons, Hatred (Orcs & Goblins), Immune to Psychology, Impact Hits (D3+1), Loner, Magic Resistance (-2), Random Attacks, Resolute, Unbreakable, Vanguard, Whirlwind of Death, Skirmishers",
+        "name_cn": "死亡反击, 末日追寻者（矮人）, 先遣先锋, 陨铁武器, 仇恨(兽人 & 地精), 心理免疫, 撞击(D3+1), 独行, 魔法抗性(-2), 随机攻击, 坚决, 永不战败, 先锋, 死亡旋风, 散兵",
+        "name_fr": "Ultime Attaque, Cherche-mort, Premier au Combat, Armes en Gromril, Haine (Orques & Gobelins), Immunisé à la Psychologie, Touches d’Impact (D3+1), Solitaire, Résistance à la Magie (-2), Attaques Aléatoires, Résolu, Indémoralisable, Avant-garde, Tourbillon de Mort, Tirailleurs"
+      },
+      "armyComposition": {
+        "royal-clan": {
+          "category": "special",
+          "notes": {
+            "name_de": "0-4 Dammaz Drengi pro 1000 Punkte, wenn Ihr General Ungrim Eisenfaust ist",
+            "name_en": "0-4 Doomseeker per 1000 points if your general is Ungrim Ironfist",
+            "name_cn": "每1000分0-4名末日追寻者（主将为阿格里姆·铁拳时）",
+            "name_fr": "0-4 Cherche-mort par tranche de 1000 points si votre général est Ungrim Poing-de-Fer"
+          }
+        },
+        "slayer-host": {
+          "category": "special",
+          "notes": {
+            "name_de": "0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken",
+            "name_en": "0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken",
+            "name_cn": "0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken",
+            "name_fr": "0-4 Cherche-mort par Tueur de Démons ou Tueur de Dragons sélectionné"
+          }
+        }
+      }
+    },
+    {
+      "name_de": "Dammaz Drengi",
+      "name_en": "Doomseeker",
+      "name_cn": "末日追寻者",
+      "name_fr": "Cherche-mort",
+      "id": "doomseeker.nimayctp",
+      "points": 50,
+      "command": [],
+      "equipment": [
+        {
+          "name_de": "Handwaffe",
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "active": true,
+          "notes": {
+            "name_de": "Wirbelnde Klingen des Todes",
+            "name_en": "Whirling blades of death",
+            "name_cn": "死亡回旋刃",
+            "name_fr": "Lames de mort tourbillonnantes"
+          },
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [
+        {
+          "name_en": "Weapon Runes",
+          "name_cn": "武器符文",
+          "name_it": "Armi Runiche",
+          "name_de": "Waffenrunen",
+          "name_fr": "Runes d’Arme",
+          "types": ["weapon-runes"],
+          "selected": [],
+          "maxPoints": 50,
+          "maxItemsPerCategory": 3,
+          "armyComposition": { "royal-clan": { "maxPoints": 75 } }
+        },
+        {
+          "name_de": "Runentätowierungen",
+          "name_en": "Runic Tattoos",
+          "name_cn": "符文纹身",
+          "name_fr": "Tatouages Runiques",
+          "types": ["runic-tattoos"],
+          "selected": [],
+          "maxPoints": 0,
+          "maxItemsPerCategory": 3
+        }
+      ],
+      "specialRules": {
+        "name_de": "Letzter Hieb, Dammaz Drengi, Erster im Getümmel, Gromrilwaffen, Hass (Orks & Goblins), Immun gegen Psychologie, Aufpralltreffer (W3+1), Einzelgänger, Magieresistenz (-2), Zufällige Attacken, Resolut, Unerschütterlich, Vorhut, Wirbelwind des Todes, Plänkler",
+        "name_en": "Deathblow, Doomseeker {dwarfs}, First to the Fray, Gromril Weapons, Hatred (Orcs & Goblins), Immune to Psychology, Impact Hits (D3+1), Loner, Magic Resistance (-2), Random Attacks, Resolute, Unbreakable, Vanguard, Whirlwind of Death, Skirmishers",
+        "name_cn": "死亡反击, 末日追寻者（矮人）, 先遣先锋, 陨铁武器, 仇恨(兽人 & 地精), 心理免疫, 撞击(D3+1), 独行, 魔法抗性(-2), 随机攻击, 坚决, 永不战败, 先锋, 死亡旋风, 散兵",
+        "name_fr": "Ultime Attaque, Cherche-mort, Premier au Combat, Armes en Gromril, Haine (Orques & Gobelins), Immunisé à la Psychologie, Touches d’Impact (D3+1), Solitaire, Résistance à la Magie (-2), Attaques Aléatoires, Résolu, Indémoralisable, Avant-garde, Tourbillon de Mort, Tirailleurs"
+      },
+      "armyComposition": {
+        "royal-clan": {
+          "category": "special",
+          "notes": {
+            "name_de": "0-4 Dammaz Drengi pro 1000 Punkte, wenn Ihr General Ungrim Eisenfaust ist",
+            "name_en": "0-4 Doomseeker per 1000 points if your general is Ungrim Ironfist",
+            "name_cn": "每1000分0-4名末日追寻者（主将为阿格里姆·铁拳时）",
+            "name_fr": "0-4 Cherche-mort par tranche de 1000 points si votre général est Ungrim Poing-de-Fer"
+          }
+        },
+        "slayer-host": {
+          "category": "special",
+          "notes": {
+            "name_de": "0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken",
+            "name_en": "0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken",
+            "name_cn": "0-4 Doomseekers per Daemon Slayer or Dragon Slayer taken",
+            "name_fr": "0-4 Cherche-mort par Tueur de Démons ou Tueur de Dragons sélectionné"
+          }
+        }
+      }
+    }
+  ],
+  "rare": [
+    {
+      "name_de": "Goblinschnitter",
+      "name_en": "Goblin-Hewer",
+      "name_cn": "地精收割机",
+      "name_fr": "Faucheuse de Gobelins",
+      "id": "goblin-hewer.fugvnse",
+      "points": 120,
+      "command": [],
+      "equipment": [
+        {
+          "name_de": "Goblinschnitter, Handwaffen",
+          "name_en": "Goblin-hewer, Hand weapons",
+          "name_cn": "地精收割机, 单手武器",
+          "name_fr": "Faucheuse de Gobelins, Armes de base",
+          "points": 0,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [],
+      "options": [],
+      "items": [
+        {
+          "name_en": "Engineering Runes",
+          "name_cn": "工程符文",
+          "name_it": "Engineering Rune",
+          "name_de": "Maschinenrunen",
+          "name_fr": "Runes d’Ingénierie",
+          "types": ["engineering-runes"],
+          "selected": [],
+          "maxPoints": 50,
+          "maxItemsPerCategory": 3
+        }
+      ],
+      "mounts": [],
+      "specialRules": {
+        "name_de": "Hass (Orks & Goblins), Immun gegen Psychologie, Magieresistenz (-1), Plänkler, Unerschütterlich",
+        "name_en": "Hatred (Orcs & Goblins), Immune to Psychology, Magic Resistance (-1), Skirmishers, Unbreakable",
+        "name_cn": "仇恨(兽人 & 地精), 心理免疫, 魔法抗性(-1), 散兵, 永不战败",
+        "name_fr": "Haine (Orques & Gobelins), Immunisé à la Psychologie, Résistance à la Magie (-1), Tirailleurs, Indémoralisable"
+      },
+      "armyComposition": {
+        "dwarfen-mountain-holds": {
+          "category": "rare",
+          "notes": {
+            "name_de": "0-1 Goblinschnitter pro 1000 Punkte, wenn deine Armee 1+ Legendären Slayer umfasst",
+            "name_en": "0-1 Goblin-Hewer per 1000 points if your army includes 1+ Slayer of Legend",
+            "name_cn": "每1000分0-1台地精收割机（若含至少1名传奇屠夫）",
+            "name_fr": "0-1 Faucheuse de Gobelins par tranche de 1000 points si votre armée inclut 1+ Tueur de Légende"
+          }
+        },
+        "slayer-host": {
+          "category": "rare",
+          "notes": {
+            "name_de": "0-1 Goblinschnitter pro 1000 Punkte",
+            "name_en": "0-1 Goblin-Hewer per 1000 points",
+            "name_cn": "每1000分0-1台地精收割机",
+            "name_fr": "0-1 Faucheuse de Gobelins par tranche de 1000 points"
+          }
+        }
+      }
+    },
+    {
+      "name_de": "Zwergenkarren",
+      "name_en": "Dwarf Cart",
+      "name_cn": "矮人矿车",
+      "name_fr": "Chariot Nain",
+      "id": "dwarf-cart-bugman.ctwlpf",
+      "points": 65,
+      "command": [],
+      "equipment": [
+        {
+          "name_de": "Handwaffen, Bugmans-Karren",
+          "name_en": "Hand weapons, Bugman's Cart",
+          "name_cn": "单手武器, 巴格曼马车",
+          "name_fr": "Armes de base, Chariot de Bugman",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "5+",
+          "name_cn": "5+",
+          "name_de": "5+",
+          "name_fr": "5+",
+          "name_es": "5+",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [],
+      "mounts": [],
+      "specialRules": {
+        "name_de": "Hass (Orks & Goblins), Aufpralltreffer (W3), Magieresistenz (-1), Offene Ränge, Resolut",
+        "name_en": "Hatred (Orcs & Goblins), Impact Hits (D3), Magic Resistance (-1), Open Order, Resolute",
+        "name_cn": "仇恨(兽人 & 地精), 撞击(D3), 魔法抗性(-1), 开放阵型, 坚决",
+        "name_fr": "Haine (Orques & Gobelins), Touches d’Impact (D3), Résistance à la Magie (-1), Ordre Dispersé, Résolu"
+      },
+      "armyComposition": {
+        "royal-clan": { "category": "special" },
+        "slayer-host": {
+          "category": "rare",
+          "notes": {
+            "name_en": "0-1 Dwarf Cart per 1000 points",
+            "name_fr": "0-1 Chariot Nain par tranche de 1000 points"
+          }
+        }
+      }
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "zfsabceweh",
+  "armyComposition": "slayer-host",
+  "compositionRule": "open-war"
+}

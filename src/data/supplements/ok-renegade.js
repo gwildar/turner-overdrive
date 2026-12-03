@@ -527,9 +527,8 @@ const SUPPLEMENT = {
     {
       id: "smooth ride",
       displayName: "Smooth Ride",
-      passive: true,
       description: "Ignores the To Hit modifier for Moving and Shooting.",
-      phases: [],
+      phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
     },
     {
       id: "monstrous-ranks-renegade",
@@ -552,10 +551,9 @@ const SUPPLEMENT = {
       id: "ogre-club",
       displayName: "Ogre Club",
       aliases: ["ogre club"],
-      passive: true,
       description:
         "A hand weapon carried by this model has an AP of -1. Only applies to a single non-magical hand weapon. Ceases to apply if using an Ironfist or any other weapon.",
-      phases: [],
+      phases: ["choose-fight"],
     },
     {
       id: "deluge-of-sharp-instruments",
@@ -663,7 +661,7 @@ const SUPPLEMENT = {
       singleUse: true,
       effect:
         "Single use each. After making a Casting roll for a spell from the Lore of the Great Maw, apply a +1 modifier to the result. A model may only use one Tooth-Gnoblar per Casting roll.",
-      phases: [],
+      phases: ["strategy"],
     },
     {
       name: "Beastkiller",

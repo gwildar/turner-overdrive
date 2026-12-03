@@ -270,7 +270,7 @@ const ITEMS = [
     points: 30,
     effect:
       'Black Orc, Orc, Goblin, and Night Goblin Bosses only. All enemy units within 6" suffer -1 Leadership (min 2).',
-    phases: ["passive"],
+    phases: ["combat"],
   },
   {
     name: "Da Thinkin' Orc's 'At",

@@ -297,8 +297,9 @@ const ITEMS = [
     points: 80,
     effect:
       'The unit gains a 5+ Ward save. Friendly units within 6" gain a 6+ Ward save during the Shooting phase.',
-    phases: ["passive"],
     ward: "5+",
+    phases: ["shooting"],
+    opponentOnly: true,
   },
   {
     name: "Master Rune of Stromni Redbeard",
@@ -370,7 +371,8 @@ const ITEMS = [
     type: "enchanted-item",
     points: 25,
     effect: "The war machine is always considered to be behind full cover.",
-    phases: ["passive"],
+    phases: ["shooting"],
+    opponentOnly: true,
   },
   {
     name: "Rune of Skewering",
@@ -408,7 +410,8 @@ const ITEMS = [
     points: 5,
     effect:
       "The war machine can shoot every turn, even if it misfired and malfunctioned the previous turn.",
-    phases: ["passive"],
+    phases: ["shooting"],
+    yourTurnOnly: true,
   },
 
   // ─── engineers-weapon-runes ─────────────────────────────

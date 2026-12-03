@@ -45,7 +45,8 @@ const ITEMS = [
     points: 40,
     effect:
       "Shield. Whenever the bearer sustains one or more Wounds from a Magic Missile, the caster suffers a single S5, AP -2 hit.",
-    phases: ["passive"],
+    phases: ["shooting"],
+    opponentOnly: true,
   },
   {
     name: "Hide of the Cold Ones",

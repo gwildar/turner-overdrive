@@ -225,7 +225,7 @@ const ITEMS = [
     points: 45,
     effect:
       "This character cannot be wounded by a To Wound roll of 2, regardless of Strength.",
-    phases: ["passive"],
+    phases: ["shooting", "combat"],
   },
   {
     name: "Bloodskull Pendant",
@@ -344,7 +344,7 @@ const ITEMS = [
     points: 65,
     effect:
       "All enemy units that can draw line of sight to the bearer suffer -1 Leadership.",
-    phases: ["passive"],
+    phases: ["combat"],
   },
   {
     name: "Banner of the Dark Powers",
@@ -484,7 +484,8 @@ const ITEMS = [
     type: "enchanted-item",
     points: 50,
     effect: `This model may be nominated to attempt a Wizardly Dispel, as if it were a Wizard. For the purposes of Wizardly Dispel attempts, this model counts as a Level 2 Wizard.`,
-    phases: ["passive"],
+    phases: ["strategy"],
+    opponentOnly: true,
   },
 
   // ─── gifts-of-nurgle ─────────────────────────────
@@ -538,15 +539,15 @@ const ITEMS = [
     type: "enchanted-item",
     points: 20,
     effect: `Enemy models engaged in combat with this model cannot use the Inspiring Presence special rule of their General.`,
-    phases: ["passive"],
     extremely: true,
+    phases: ["combat"],
   },
   {
     name: `Infernal Enrapturess`,
     type: "enchanted-item",
     points: 50,
     effect: `Daemonic Heralds whose troop type is infantry only. Whilst within this character's Command range, friendly Daemons of Slaanesh that are also Wizards (not including this model) may apply a +1 modifier to any Casting roll they make. Whilst within this character's Command range, enemy Wizards suffer a -1 modifier to any Casting roll they make.`,
-    phases: ["passive"],
+    phases: ["strategy"],
   },
   {
     name: `Siren Song`,
@@ -561,8 +562,8 @@ const ITEMS = [
     type: "enchanted-item",
     points: 30,
     effect: `Enemy models engaged in combat with this model cannot use the Strike First special rule. Enemy models that do not have the Strike First special rule become subject to the Strike Last special rule instead.`,
-    phases: ["passive"],
     extremely: true,
+    phases: ["combat"],
   },
 
   // ─── gifts-of-tzeentch ─────────────────────────────
@@ -579,7 +580,8 @@ const ITEMS = [
     type: "enchanted-item",
     points: 35,
     effect: `Whilst within this Wizard's dispel range, enemy Wizards suffer a -1 modifier to their Casting rolls.`,
-    phases: ["passive"],
+    phases: ["strategy"],
+    opponentOnly: true,
   },
   {
     name: `Staff of Change`,
@@ -609,14 +611,16 @@ const ITEMS = [
     type: "banner",
     points: 45,
     effect: `Any enemy Wizard that can draw a line of sight to the model carrying the Great Standard of Sundering suffers a -1 modifier to any Casting roll it makes.`,
-    phases: ["passive"],
+    phases: ["strategy"],
+    opponentOnly: true,
   },
   {
     name: `Icon of Endless War`,
     type: "banner",
     points: 30,
     effect: `When a unit carrying the Banner of Rage declares a charge, it may re-roll its Charge roll.`,
-    phases: ["passive"],
+    phases: ["movement"],
+    yourTurnOnly: true,
   },
   {
     name: `Skull Totem`,
@@ -639,14 +643,14 @@ const ITEMS = [
     type: "banner",
     points: 10,
     effect: `Enemy units cannot claim any bonus combat result points for being engaged with the rear arc of a unit carrying the Rotten Icon.`,
-    phases: ["passive"],
+    phases: ["combat"],
   },
   {
     name: `Standard of Seeping Decay`,
     type: "banner",
     points: 35,
     effect: `During the Combat phase, a unit carrying the Standard of Seeping Decay may re-roll any rolls To Wound of a natural 1.`,
-    phases: ["passive"],
+    phases: ["combat"],
   },
 
   // ─── icons-of-slaanesh ─────────────────────────────
@@ -655,14 +659,15 @@ const ITEMS = [
     type: "banner",
     points: 55,
     effect: `A single enemy unit engaged in combat with the bearer of the Banner of Acquiescence suffers a -D3 modifier to its Weapon Skill and Initiative characteristics (to a minimum of 1).`,
-    phases: ["passive"],
+    phases: ["combat"],
   },
   {
     name: `Rapturous Standard`,
     type: "banner",
     points: 35,
     effect: `Any enemy unit that charges the front arc of a unit carrying the Rapturous Standard makes a disordered charge.`,
-    phases: ["passive"],
+    phases: ["movement"],
+    opponentOnly: true,
   },
   {
     name: `Siren Standard`,
@@ -680,7 +685,7 @@ const ITEMS = [
     type: "banner",
     points: 45,
     effect: `At the start of the Combat phase, a single enemy unit engaged in combat with this model suffers 3D6 Strength 2 hits, each with an AP of -.`,
-    phases: ["passive"],
+    phases: ["combat"],
   },
   {
     name: `Banner of Discord`,

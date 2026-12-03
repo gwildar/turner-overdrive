@@ -313,10 +313,9 @@ const RULES = [
   {
     id: "warpstone sentinel",
     displayName: "Warpstone Sentinel",
-    passive: true,
-    phases: [],
     description:
       "Magical Attacks. Enemy units in base contact suffer -1 Toughness (minimum 1).",
+    phases: ["choose-fight"],
   },
   {
     id: "warriors of the field",

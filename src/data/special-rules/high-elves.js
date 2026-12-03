@@ -32,10 +32,9 @@ const RULES = [
   {
     id: "deflect shots",
     displayName: "Deflect Shots",
-    passive: true,
-    phases: [],
     description:
       "6+ Ward save against wounds caused by non-magical shooting attacks.",
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }],
   },
   {
     id: "dragon armour",
@@ -109,10 +108,9 @@ const RULES = [
   {
     id: "lion cloak",
     displayName: "Lion Cloak",
-    passive: true,
-    phases: [],
     description:
       "Improves armour value by 1 (max 2+) against non-magical shooting attacks.",
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }],
   },
   {
     id: "mighty constitution",
@@ -153,10 +151,9 @@ const RULES = [
   {
     id: "abyssal cloak",
     displayName: "Abyssal Cloak",
-    passive: true,
-    phases: [],
     description:
       "Enemy models targeting this model during the Shooting phase suffer a -2 To Hit modifier for firing at long range, rather than the usual -1.",
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }],
   },
   {
     id: "accomplished archers",

@@ -98,16 +98,19 @@ const ITEMS = [
     type: "weapon",
     points: 0,
     effect:
-      "S+1, AP -1. Armour Bane (1), Killing Blow, Magical Attacks. May re-roll failed To Wound rolls against Beastmen Brayherds.",
+      "Armour Bane (1), Killing Blow, Magical Attacks. May re-roll failed To Wound rolls against Beastmen Brayherds.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Judgement",
     type: "weapon",
     points: 0,
-    effect:
-      "S+2, AP -2. Magical Attacks, Multiple Wounds (2), Requires Two Hands.",
+    effect: "Magical Attacks, Multiple Wounds (2), Requires Two Hands.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-2",
   },
   {
     name: "Armour of Fortune",

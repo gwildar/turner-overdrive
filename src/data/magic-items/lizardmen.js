@@ -14,8 +14,11 @@ const ITEMS = [
     name: "Scimitar of the Sun Resplendent",
     type: "weapon",
     points: 50,
-    effect: "AP -1. Extra Attacks (+D3), Flaming Attacks, Magical Attacks.",
+    effect: "Extra Attacks (+D3), Flaming Attacks, Magical Attacks.",
     phases: ["combat"],
+    s: "S",
+    ap: "-1",
+    attacks: "+D3",
   },
   {
     name: "Staff of the Lost Sun",
@@ -24,13 +27,16 @@ const ITEMS = [
     effect:
       'Ranged (12"): S4, AP -3, Magical Attacks, Multiple Shots (3). Combat: S+1, Magical Attacks, Requires Two Hands.',
     phases: ["shooting", "combat"],
+    s: "S+1",
   },
   {
     name: "Piranha Blade",
     type: "weapon",
     points: 35,
-    effect: "AP -1. Magical Attacks, Multiple Wounds (2).",
+    effect: "Magical Attacks, Multiple Wounds (2).",
     phases: ["combat"],
+    s: "S",
+    ap: "-1",
   },
   {
     name: "Shield of the Mirror Pool",

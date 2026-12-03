@@ -84,8 +84,13 @@ export function findMagicWeapon(unit) {
         s: item.s ?? "S",
         ap: item.ap || "—",
         rules: item.effect ? [item.effect] : [],
+        magical: true,
         attacks: item.attacks || virtueAttacks || null,
-        profiles: item.profiles || null,
+        reservedAttacks: null,
+        // a row each, one chosen when the combat is
+        profiles:
+          item.profiles?.map((p) => ({ ...p, choiceOf: item.name })) ?? null,
+        chargeOnly: item.chargeOnly ?? false,
       };
     }
   }
@@ -105,6 +110,26 @@ function matchRiderWeapons(unit) {
       return { weapons: magicWeapon.profiles, matched };
     }
     matched.add(magicWeapon.name);
+    // a magic lance: the hand weapon on any other turn
+    if (magicWeapon.chargeOnly)
+      return {
+        weapons: [
+          {
+            ...magicWeapon,
+            rules: [...magicWeapon.rules, "Charge turn only."],
+          },
+          {
+            name: "Hand Weapon",
+            s: "S",
+            ap: "—",
+            rules: [],
+            magical: false,
+            attacks: null,
+            reservedAttacks: null,
+          },
+        ],
+        matched,
+      };
     return { weapons: [magicWeapon], matched };
   }
 

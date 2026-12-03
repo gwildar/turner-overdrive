@@ -8,6 +8,7 @@ const ITEMS = [
     effect:
       "Killing Blow, Magical Attacks. When an enemy model takes unsaved wounds, it must pass a Toughness test or gain Strike Last (I reduced to 1) for the remainder of the game.",
     phases: ["combat"],
+    s: "S",
   },
   {
     name: "Sword of Kings",
@@ -23,16 +24,21 @@ const ITEMS = [
     type: "weapon",
     points: 45,
     effect:
-      "S user, AP -1. If the wielder causes one or more unsaved wounds during the Combat phase, they recover a single lost Wound.",
+      "Magical Attacks. If the wielder causes one or more unsaved wounds during the Combat phase, they recover a single lost Wound.",
     phases: ["combat"],
+    s: "S",
+    ap: "-1",
   },
   {
     name: "Dreadlance",
     type: "weapon",
     points: 40,
     effect:
-      "S+2, AP -2. Armour Bane (1), Magical Attacks. Cavalry or monster only. Only usable during the turn a charge occurs; otherwise must use hand weapon. May re-roll failed To Hit rolls.",
+      "Armour Bane (1), Magical Attacks. Cavalry or monster only. Only usable during the turn a charge occurs; otherwise must use hand weapon. May re-roll failed To Hit rolls.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-2",
+    chargeOnly: true,
   },
   {
     name: "The Flayed Hauberk",

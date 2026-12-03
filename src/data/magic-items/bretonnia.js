@@ -6,8 +6,11 @@ const ITEMS = [
     type: "weapon",
     points: 60,
     effect:
-      "S+2, AP -2. Armour Bane (2), Furious Charge, Hatred (all enemies), Magical Attacks. Can only be used during a turn in which the wielder charged; otherwise must use hand weapon. Errantry Crusade only; cavalry or monster only.",
+      "Armour Bane (2), Furious Charge, Hatred (all enemies), Magical Attacks. Can only be used during a turn in which the wielder charged; otherwise must use hand weapon. Errantry Crusade only; cavalry or monster only.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-2",
+    chargeOnly: true,
   },
   {
     name: "Frontier Axe",
@@ -24,16 +27,19 @@ const ITEMS = [
     type: "weapon",
     points: 25,
     effect:
-      "S+2, AP -1. Armour Bane (1), Immune to Psychology, Magical Attacks, Requires Two Hands.",
+      "Armour Bane (1), Immune to Psychology, Magical Attacks, Requires Two Hands.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-1",
   },
   {
     name: "Foebreaker",
     type: "weapon",
     points: 20,
     effect:
-      "S+1. When a target suffers unsaved wounds, it must pass a Toughness test or suffer -1 to WS and Attacks (min 1) until end of next Combat phase.",
+      "Magical Attacks. When a target suffers unsaved wounds, it must pass a Toughness test or suffer -1 to WS and Attacks (min 1) until end of next Combat phase.",
     phases: ["combat"],
+    s: "S+1",
   },
   {
     name: "The Dolorous Blade",
@@ -62,8 +68,10 @@ const ITEMS = [
     name: "Sorrow's End",
     type: "weapon",
     points: 0,
-    effect: "S+1, AP -1. Magical Attacks, Monster Slayer, Multiple Wounds (2).",
+    effect: "Magical Attacks, Monster Slayer, Multiple Wounds (2).",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Anointed Armour",
@@ -213,33 +221,57 @@ const ITEMS = [
     name: "Sword of the Quest",
     type: "weapon",
     points: 70,
-    effect:
-      "Two profiles, chosen at start of each combat round. Single-handed: S user, AP -1, Armour Bane (1), Magical Attacks. Double-handed: S+2, AP -2, Armour Bane (1), Magical Attacks, Requires Two Hands.",
+    effect: "Choose a profile at the start of each round of combat.",
     phases: ["combat"],
+    profiles: [
+      {
+        name: "Single-handed",
+        s: "S+1",
+        ap: "-1",
+        rules: ["Magical Attacks", "Strike First"],
+      },
+      {
+        name: "Double-handed",
+        s: "S+2",
+        ap: "-2",
+        rules: [
+          "Magical Attacks",
+          "Multiple Wounds (2)",
+          "Requires Two Hands",
+          "Strike Last",
+        ],
+      },
+    ],
   },
   {
     name: "Sword of Heroes",
     type: "weapon",
     points: 60,
     effect:
-      "S user, AP -1. Always Wounds on a 5+, regardless of target Toughness. Magical Attacks.",
+      "Magical Attacks, Monster Slayer. Always Wounds on a 5+, regardless of target Toughness.",
     phases: ["combat"],
+    s: "S",
   },
   {
     name: "Heartwood Lance",
     type: "weapon",
     points: 50,
     effect:
-      "S+2, AP -2. Armour Bane (1), Magical Attacks, Unbreakable (wielder only). Cavalry or monster only. Only usable during the turn a charge occurs; otherwise must use hand weapon.",
+      "Magical Attacks. Cavalry or monster only. Only usable during the turn a charge occurs; otherwise must use hand weapon.",
     phases: ["combat"],
+    s: "S+3",
+    ap: "-3",
+    chargeOnly: true,
   },
   {
     name: "Morning Star of Fracasse",
     type: "weapon",
     points: 40,
     effect:
-      "S+1. Magical Attacks. If an enemy character suffers one or more unsaved wounds, any magic weapon they carry is destroyed.",
+      "Magical Attacks. If an enemy character suffers one or more unsaved wounds, any magic weapon they carry is destroyed.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Gilded Cuirass",

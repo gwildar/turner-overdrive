@@ -7,25 +7,28 @@ const ITEMS = [
     type: "weapon",
     points: 100,
     effect:
-      "Infantry characters only. S+3. Magical Attacks, Multiple Wounds (D3). No armour, Ward or Regeneration saves permitted against wounds caused. During each Command sub-phase, roll a D3 — on a 1, the wielder suffers a single Wound.",
+      "Magical Attacks, Multiple Wounds (D3). Infantry characters only. No armour, Ward or Regeneration saves permitted against wounds caused. During each Command sub-phase, roll a D3 — on a 1, the wielder suffers a single Wound.",
     phases: ["combat", "strategy"],
     subPhases: ["command"],
+    s: "S+3",
   },
   {
     name: "Weeping Blade",
     type: "weapon",
     points: 50,
-    effect:
-      "S-2, -2 AP. Magical Attacks, Multiple Wounds (D3), Poisoned Attacks.",
+    effect: "Magical Attacks, Multiple Wounds (D3), Poisoned Attacks.",
     phases: ["combat"],
+    s: "S",
+    ap: "-2",
   },
   {
     name: "Blade of Nurglitch",
     type: "weapon",
     points: 35,
     effect:
-      "S+1. Magical Attacks. Any enemy model that suffers one or more unsaved wounds must immediately make a Toughness test. If failed, they suffer a -1 modifier to their Toughness characteristic (to a minimum of 1) for the remainder of the game.",
+      "Magical Attacks. Any enemy model that suffers one or more unsaved wounds must immediately make a Toughness test. If failed, they suffer a -1 modifier to their Toughness characteristic (to a minimum of 1) for the remainder of the game.",
     phases: ["combat"],
+    s: "S+1",
   },
   {
     name: "Death Globe",

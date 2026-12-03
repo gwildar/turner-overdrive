@@ -58,6 +58,9 @@ function mergeStrength(baseS, weaponS) {
   if (!weaponS || weaponS === "S") return `${baseS}`;
   const mod = weaponS.match(/^S([+-]\d+)$/);
   if (mod) return `${parseInt(baseS) + parseInt(mod[1])}`;
+  // a dice bonus (a Daemonsword's S+D3): the model's S, plus the dice
+  const dice = weaponS.match(/^S(\+D\d+)$/);
+  if (dice && /^\d+$/.test(`${baseS}`)) return `${baseS}${dice[1]}`;
   return weaponS;
 }
 

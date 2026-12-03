@@ -6,8 +6,10 @@ const ITEMS = [
     type: "weapon",
     points: 70,
     effect:
-      "Killing Blow, Magical Attacks, Strike Last. AP -2. When making a roll To Wound, a roll of 2+ is always a success, regardless of the target's Toughness.",
+      "Killing Blow, Magical Attacks, Strike Last. When making a roll To Wound, a roll of 2+ is always a success, regardless of the target's Toughness.",
     phases: ["combat"],
+    s: "S",
+    ap: "-2",
   },
   {
     name: "Sword of Ruin",
@@ -16,6 +18,8 @@ const ITEMS = [
     effect:
       "Magical Attacks. No armour, Ward or Regeneration saves are permitted against wounds caused by the Sword of Ruin.",
     phases: ["combat"],
+    s: "S",
+    ap: "*",
   },
   {
     name: "Lifetaker",
@@ -30,8 +34,10 @@ const ITEMS = [
     type: "weapon",
     points: 30,
     effect:
-      "S+1, AP -1. Magical Attacks, Strike First. High Beastmasters only. Any enemy model that suffers one or more unsaved wounds suffers a -1 modifier to its Toughness (min 1) for the remainder of the game.",
+      "Magical Attacks, Strike First. High Beastmasters only. Any enemy model that suffers one or more unsaved wounds suffers a -1 modifier to its Toughness (min 1) for the remainder of the game.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Shield of Ghrond",

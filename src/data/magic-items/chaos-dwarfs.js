@@ -6,8 +6,10 @@ const ITEMS = [
     type: "weapon",
     points: 60,
     effect:
-      "S+2, AP -1. Flaming Attacks, Killing Blow (against Flammable units), Magical Attacks, Multiple Wounds (D3).",
+      "Flaming Attacks, Killing Blow (Flammable units), Magical Attacks, Multiple Wounds (D3).",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-1",
   },
   {
     name: "Dark Maul",
@@ -16,6 +18,8 @@ const ITEMS = [
     effect:
       "Killing Blow, Magical Attacks. When a model takes unsaved wounds, it must pass a Strength test or suffer an additional wound.",
     phases: ["combat"],
+    s: "S",
+    ap: "-2",
   },
   {
     name: "Dagger of Malice",
@@ -24,14 +28,16 @@ const ITEMS = [
     effect:
       "Frenzy, Hatred (all enemies), Magical Attacks. The wielder cannot lose Frenzy.",
     phases: ["combat"],
+    s: "S",
   },
   {
     name: "The Graven Sceptre",
     type: "weapon",
     points: 30,
     effect:
-      "S+1. Magical Attacks. When rolling To Wound, a roll of 4+ is always a success regardless of the target's Toughness.",
+      "Magical Attacks. When rolling To Wound, a roll of 4+ is always a success regardless of the target's Toughness.",
     phases: ["combat"],
+    s: "S+1",
   },
   {
     name: "Armour of Bazherak the Cruel",

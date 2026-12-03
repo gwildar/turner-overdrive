@@ -431,7 +431,7 @@ function parseDetachment(det, ruleset) {
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
  * @returns {import("../types").Unit}
  */
-function unitFromList(u, ruleset = CORE_RULESET) {
+function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const id = u.id;
   const equipment = [...u.equipment, ...u.options];
   const armour = [...u.armour];
@@ -459,7 +459,9 @@ function unitFromList(u, ruleset = CORE_RULESET) {
   if (u.equipment.length === 0 && stats.length === 1 && stats[0]?.equipment)
     equipment.push(...stats[0].equipment);
 
-  const weapons = resolveWeapons(equipment, magicItemNames, ruleset);
+  const weapons = resolveWeapons(equipment, magicItemNames, ruleset, {
+    army,
+  });
   // a command group's items are the champion's (a standard's is the unit's)
   const magicItems = resolveMagicItems(magicItemNames, ruleset).map((item) =>
     commandItems.has(item.name.toLowerCase()) && item.type !== "banner"
@@ -520,6 +522,8 @@ function unitFromList(u, ruleset = CORE_RULESET) {
   /** @type {Omit<import("../types").Unit, "unitStrength">} */
   const unit = {
     id,
+    // the list's army: a weapon can differ by army (Slashing Talons)
+    army,
     name: displayNameOf(u, stats),
     // a name the player gave the unit, shown as written (not pluralised)
     customName: Boolean(u.customName),
@@ -631,7 +635,7 @@ export function armyFromList(list) {
   const composition = list.composition || "";
   // Core data, plus the chosen supplement version for Renegade compositions
   const ruleset = getRuleset(composition, getSupplementVersion(composition));
-  const units = list.units.map((u) => unitFromList(u, ruleset));
+  const units = list.units.map((u) => unitFromList(u, ruleset, list.army));
 
   // Apply Army of Infamy composition bonuses if applicable
   for (const bonus of ARMY_COMPOSITIONS[composition]?.rules ?? []) {

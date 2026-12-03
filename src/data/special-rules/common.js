@@ -844,6 +844,8 @@ const RULES = [
   {
     id: "ensorcelled weapons",
     displayName: "Ensorcelled Weapons",
+    // a single non-magical hand weapon becomes this weapon
+    handWeaponBecomes: "ensorcelled weapon",
     description:
       "A single non-magical hand weapon has Magical Attacks and AP -1. Not with two hand weapons or other weapons; not the mount.",
     phases: ["choose-fight"],

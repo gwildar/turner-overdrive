@@ -126,9 +126,12 @@ function budgetRows(weapons, totalA, mainA, row) {
   const freeA = Math.max((parseInt(String(totalA)) || 0) - used, 0);
   // a bonus attack (Troll Vomit) is on top of the model's own: it doesn't
   // share them
+  // a weapon's profiles (a polearm's two) are one weapon: either is used
   const a = mainA(
     freeA,
-    remaining.filter((w) => !w.bonusAttacks).length,
+    new Set(
+      remaining.filter((w) => !w.bonusAttacks).map((w) => w.choiceOf ?? w.name),
+    ).size,
     reserved.length,
   );
   const optionalA = optional.reduce((sum, w) => sum + w.optionalAttacks, 0);

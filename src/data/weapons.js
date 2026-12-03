@@ -1566,11 +1566,46 @@ export const COMBAT_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (1)"],
   },
+  // a Gigantic Spawn's (the Chaos armies); a Carnosaur's are the
+  // Lizardmen's own (byArmy: the list's army)
   "slashing talons": {
     name: "Slashing Talons",
     s: "S",
+    ap: "-1",
+    rules: [],
+    byArmy: {
+      lizardmen: { ap: "-3", rules: ["Multiple Wounds (D3) vs Monsters."] },
+    },
+  },
+  // two profiles: the unit chooses one when its combat is chosen
+  polearm: {
+    name: "Polearm",
+    s: "S",
     ap: "—",
-    rules: ["Multiple Wounds (D3) vs Monsters."],
+    profiles: [
+      {
+        name: "Polearm (single-handed)",
+        s: "S",
+        ap: "—",
+        rules: ["Fight in Extra Rank"],
+      },
+      {
+        name: "Polearm (double-handed)",
+        s: "S+1",
+        ap: "-1",
+        rules: ["Requires Two Hands"],
+      },
+    ],
+    rules: [
+      "Choose a profile when the combat is chosen. No supporting attacks on a turn it charged.",
+    ],
+  },
+  // a hand weapon under the Ensorcelled Weapons rule
+  "ensorcelled weapon": {
+    name: "Ensorcelled Weapon",
+    s: "S",
+    ap: "-1",
+    rules: ["Magical Attacks"],
   },
   "great horns": {
     name: "Great Horns",

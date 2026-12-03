@@ -110,7 +110,10 @@ function profileTable(lines) {
 function kitLine(u) {
   const owner = u.name;
   const kit = [
-    ...(u.stats?.[0]?.equipment ?? []),
+    // without the army a weapon's named for ("{dark elves}")
+    ...(u.stats?.[0]?.equipment ?? []).map((e) =>
+      e.replace(/\s*\{[^}]*\}/g, ""),
+    ),
     ...(u.mount ? [u.mount.name] : []),
     ...(u.hasChampion ? ["Champion"] : []),
     ...(u.hasStandard ? ["Standard bearer"] : []),

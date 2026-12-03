@@ -5,6 +5,10 @@
  */
 export const WHATS_NEW = [
   {
+    title: `More room on a phone`,
+    text: `Panels lose their frames: each section is its coloured title over its cards, so cards are wider and less wraps.`,
+  },
+  {
     title: `Big bases in the ranks`,
     text: `A Cauldron of Blood, Screaming Bell or Plague Furnace that joins a unit fills a 3 × 4 block in the centre of its front ranks. The Formations screen draws it, and ranks beside it only count with enough rank and file of their own. It joins a unit of Unit Strength 10 or more.`,
   },

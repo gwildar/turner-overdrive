@@ -2,7 +2,7 @@ import { defined } from "./typed.js";
 import { saveSpellSelections } from "../state.js";
 import { renderMagicPanel } from "../context/magic.js";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { loadArmy, startGame } from "./helpers.js";
+import { loadArmy, startGame, combatCardText } from "./helpers.js";
 import { joinBlockers } from "../utils/characters.js";
 import {
   resolveSpecialRules,
@@ -211,11 +211,8 @@ describe("Death Hag on Cauldron of Blood", () => {
     expect(ruleIds).toContain("rune of khaine");
   });
 
-  it("Rune of Khaine shows in combat rules (choose-fight)", () => {
-    const combatRules = combatEntry.combatRules;
-    expect(
-      combatRules.some((r) => r.toLowerCase().includes("rune of khaine")),
-    ).toBe(true);
+  it("Rune of Khaine shows on its combat card (choose-fight)", () => {
+    expect(combatCardText(army, "Death Hag")).toContain("Rune of Khaine");
   });
 
   it("Poisoned Attacks suppressed when Death Hag has Ogre Blade (magic weapon)", () => {
@@ -260,12 +257,8 @@ describe("Death Hag assigned to Witch Elves", () => {
     expect(deathHagProfile.w).toBe("7");
   });
 
-  it("Death Hag assigned profile has Rune of Khaine in combatRules", () => {
-    expect(
-      deathHagProfile.combatRules.some((r) =>
-        r.toLowerCase().includes("rune of khaine"),
-      ),
-    ).toBe(true);
+  it("Death Hag joined to Witch Elves: Rune of Khaine on their card", () => {
+    expect(combatCardText(army, "Witch Elves")).toContain("Rune of Khaine");
   });
 
   it("Death Hag assigned profile has crew from Cauldron", () => {

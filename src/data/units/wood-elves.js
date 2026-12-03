@@ -610,7 +610,8 @@ const UNITS = {
         BS: "0",
         Ld: "6",
         WS: "4",
-        Name: "Hound of Orion",
+        // two of them (the rules index)
+        Name: "Hound of Orion (x2)",
         // beside Orion, fighting in its own row
         companion: true,
         equipment: ["Hand weapon"],

@@ -1,4 +1,7 @@
-import { partial } from "./typed.js";
+import { partial, defined } from "./typed.js";
+import { PHASES } from "../phases.js";
+import { stepInfo, opponentPhaseInfo, setStepInfo } from "../context/chips.js";
+import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
 import { byId } from "../dom.js";
 import { importArmy } from "../army.js";
 import {
@@ -91,4 +94,27 @@ export function startGame(army, firstTurn = "you") {
 
 export function getApp() {
   return byId("app");
+}
+
+/**
+ * A combat card's text as your Choose & Fight step draws it (its rules as
+ * the step's chips), or your opponent's Combat phase with `opponent`
+ * @param {import("../types").Army} army
+ * @param {string} unitName - a name on the card
+ * @param {{ opponent?: boolean }} [opts]
+ */
+export function combatCardText(army, unitName, { opponent = false } = {}) {
+  const combat = defined(PHASES.find((p) => p.id === "combat"));
+  setStepInfo(
+    opponent
+      ? opponentPhaseInfo(army, combat)
+      : stepInfo(army, "choose-fight", "combat"),
+  );
+  const div = document.createElement("div");
+  div.innerHTML = renderCombatWeaponsContext(army);
+  setStepInfo(null);
+  const card = [...div.querySelectorAll(".bg-wh-card")].find((c) =>
+    c.textContent?.includes(unitName),
+  );
+  return (card?.textContent ?? "").replace(/\s+/g, " ");
 }

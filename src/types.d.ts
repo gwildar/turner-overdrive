@@ -172,6 +172,8 @@ export interface SpecialRule {
   formation?: "close-order" | "open-order" | "skirmish" | "lance";
   /** Changes Look Out, Sir! for a character joined to the unit (or with the rule) */
   lookOutSir?: LookOutSirMod;
+  /** A single non-magical hand weapon becomes this weapon (Ensorcelled Weapons) */
+  handWeaponBecomes?: string;
 }
 
 /** A rule's change to Look Out, Sir! (Look-out Gnoblar, Protect Da Boss) */
@@ -297,6 +299,12 @@ export interface CombatWeapon {
   rulesText?: string;
   /** Attacks the model may make with it instead (Goring Horns: one); the rest keep the full count */
   optionalAttacks?: number;
+  /** One of a weapon's profiles (a polearm's): the weapon it's from */
+  choiceOf?: string;
+  /** Its profiles, each a row; the unit chooses one (a polearm) */
+  profiles?: { name: string; s: string; ap?: string; rules?: string[] }[];
+  /** What's different in a given army's list ("lizardmen": a Carnosaur's) */
+  byArmy?: Record<string, Partial<CombatWeapon>>;
 }
 
 export interface RangedWeapon {
@@ -599,6 +607,12 @@ export interface ResolvedWeapon {
   rulesText?: string;
   /** Attacks the model may make with it instead (Goring Horns: one); the rest keep the full count */
   optionalAttacks?: number;
+  /** One of a weapon's profiles (a polearm's): the weapon it's from */
+  choiceOf?: string;
+  /** Its profiles, each a row; the unit chooses one (a polearm) */
+  profiles?: { name: string; s: string; ap?: string; rules?: string[] }[];
+  /** What's different in a given army's list */
+  byArmy?: Record<string, any>;
 }
 
 /** A shooting weapon resolved for a unit. */
@@ -685,6 +699,8 @@ export interface SpellSelectionMode {
 }
 
 export interface Unit {
+  /** The list's army ("lizardmen"): a weapon can differ by army */
+  army?: string;
   /** OWB unit id, e.g. "dark-elf-dreadlord.abc123". Stable across re-parses. */
   id: string;
   name: string;

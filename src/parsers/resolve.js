@@ -499,6 +499,7 @@ export function resolveWeapons(
   equipmentStrings,
   magicItemNames,
   ruleset = CORE_RULESET,
+  { army = "" } = {},
 ) {
   const weaponMap = ruleset.combatWeapons;
   const weapons = [];
@@ -534,9 +535,30 @@ export function resolveWeapons(
       (key) => !matched.some((other) => other !== key && other.includes(key)),
     );
     for (const key of longest) {
-      const weapon = weaponMap[key];
-      if (!seen.has(weapon.name)) {
-        seen.add(weapon.name);
+      // a weapon of the same name that's different in this army's list
+      const weapon = {
+        ...weaponMap[key],
+        ...(weaponMap[key].byArmy?.[army] ?? {}),
+      };
+      if (seen.has(weapon.name)) continue;
+      seen.add(weapon.name);
+      // a weapon with two profiles (a polearm): a row each, the unit
+      // choosing one when its combat is chosen
+      if (weapon.profiles) {
+        for (const p of weapon.profiles)
+          weapons.push({
+            name: p.name,
+            s: p.s,
+            ap: p.ap || "—",
+            rules: [...(p.rules || []), ...(weapon.rules || [])],
+            magical: false,
+            attacks: null,
+            reservedAttacks: null,
+            choiceOf: weapon.name,
+          });
+        continue;
+      }
+      {
         weapons.push({
           name: weapon.name,
           s: weapon.s,

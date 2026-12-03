@@ -1,0 +1,86 @@
+import { describe, it, expect } from "vitest";
+import {
+  resolveWeapons,
+  resolveStats,
+  computeArmourSave,
+} from "../parsers/resolve.js";
+import { fightersOf } from "../parsers/profiles.js";
+import { findRule } from "../data/special-rules.js";
+
+describe("from the rules comparison (npm run compare:rules)", () => {
+  it("Silver Helms' steeds have barding: heavy armour 5+, barding 4+", () => {
+    const stats = resolveStats("silver-helms", "Silver Helms");
+    expect(stats[0].equipment).toContain("barding");
+    // a list that names only the riders' armour still gets the barding
+    expect(
+      computeArmourSave(
+        ["Hand weapons", "lances"],
+        ["Heavy armour"],
+        [],
+        null,
+        [],
+        stats,
+      ),
+    ).toBe("4+");
+  });
+
+  it("Slashing Talons: AP -1 (a Gigantic Spawn's), AP -3 in a Lizardmen list (a Carnosaur's)", () => {
+    expect(resolveWeapons(["Slashing talons"], [])[0]).toMatchObject({
+      ap: "-1",
+    });
+    expect(
+      resolveWeapons(["Slashing talons"], [], undefined, {
+        army: "lizardmen",
+      })[0],
+    ).toMatchObject({ ap: "-3", rules: ["Multiple Wounds (D3) vs Monsters."] });
+  });
+
+  it("a polearm's two profiles are rows the unit chooses between", () => {
+    const rows = resolveWeapons(["Hand weapons", "polearms"], []).filter(
+      (w) => w.choiceOf === "Polearm",
+    );
+    expect(rows.map((w) => [w.name, w.s, w.ap])).toEqual([
+      ["Polearm (single-handed)", "S", "—"],
+      ["Polearm (double-handed)", "S+1", "-1"],
+    ]);
+  });
+
+  it("Ensorcelled Weapons: a hand weapon is AP -1 with Magical Attacks", () => {
+    const warriors = {
+      id: "chaos-warriors.1",
+      name: "Chaos Warrior",
+      category: "core",
+      strength: 10,
+      stats: [
+        {
+          Name: "Chaos Warrior",
+          I: "4",
+          WS: "5",
+          S: "4",
+          A: "1",
+          T: "4",
+          W: "1",
+        },
+      ],
+      weapons: resolveWeapons(["Hand weapons"], []),
+      specialRules: [
+        { id: "ensorcelled weapons", displayName: "Ensorcelled Weapons" },
+      ],
+      magicItems: [],
+    };
+    const rider = fightersOf(/** @type {any} */ (warriors))?.fighters.find(
+      (f) => f.role === "rider",
+    );
+    expect(rider?.weapons[0]).toMatchObject({
+      name: "Ensorcelled Weapon",
+      ap: "-1",
+      magicalAttacks: true,
+    });
+  });
+
+  it("Deepwood Ambush names the Gargantuan Treemen Ancients", () => {
+    expect(findRule("deepwood ambush")?.description).toContain(
+      "Gargantuan Treemen Ancients",
+    );
+  });
+});

@@ -157,7 +157,7 @@ const RULES = [
     id: "deepwood ambush",
     displayName: "Deepwood Ambush",
     description:
-      'Spirits of the Forest: Dryads and Tree Kin (+1 pt per model), and Branchwraiths, Treemen, Treemen Ancients and Gargantuan Treemen (+10 pts per model), may have Ambushers. An Ambushing unit arriving from Reserves may be placed completely within a wood, not within 6" of an enemy unit, instead of at a battlefield edge.',
+      'Spirits of the Forest: Dryads and Tree Kin (+1 pt per model), and Branchwraiths, Treemen, Treemen Ancients, Gargantuan Treemen and Gargantuan Treemen Ancients (+10 pts per model), may have Ambushers. An Ambushing unit arriving from Reserves may be placed completely within a wood, not within 6" of an enemy unit, instead of at a battlefield edge.',
     phases: [
       {
         subPhaseId: "compulsory-moves",

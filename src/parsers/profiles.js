@@ -11,6 +11,7 @@ import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
 import { isMachineWeaponRule, present } from "../helpers.js";
 import { findMount, isBigMount, longestKeyIn, mountedTW } from "./resolve.js";
 import { TROOP_TYPE_HITS } from "../data/troop-types.js";
+import { findRule } from "../data/special-rules.js";
 import { troopTypeOf } from "../utils/ranks.js";
 
 export const HAND_WEAPON = {
@@ -124,6 +125,7 @@ function matchRiderWeapons(unit) {
           ...(weapon.optionalAttacks
             ? { optionalAttacks: weapon.optionalAttacks }
             : {}),
+          ...(weapon.choiceOf ? { choiceOf: weapon.choiceOf } : {}),
           ...(weapon.bonusAttacks ? { bonusAttacks: weapon.bonusAttacks } : {}),
           ...(weapon.autoHit ? { autoHit: true } : {}),
         });
@@ -396,7 +398,25 @@ function riderAndMountWeapons(unit, stats, crew, embedded) {
   let mountWeapons = unmatchedWeapons(unit.mount?.weapons ?? [], matched);
   if (embedded && mountWeapons.length === 0 && embedded.mountData?.weapons)
     mountWeapons = unmatchedWeapons(embedded.mountData.weapons, matched);
-  return { riderWeapons: riderWeaponsOf(stats, weapons, crew), mountWeapons };
+  return {
+    riderWeapons: ensorcelled(unit, riderWeaponsOf(stats, weapons, crew)),
+    mountWeapons,
+  };
+}
+
+/**
+ * A rule that turns a single non-magical hand weapon into another weapon
+ * (Ensorcelled Weapons: AP -1 and Magical Attacks); not the mount's
+ * @param {import("../types").Unit} unit
+ * @param {any[]} weapons - the rider's
+ */
+function ensorcelled(unit, weapons) {
+  const into = (unit.specialRules ?? [])
+    .map((r) => r.handWeaponBecomes ?? findRule(r.id ?? "")?.handWeaponBecomes)
+    .find(Boolean);
+  const weapon = into && getWeapon(COMBAT_WEAPONS, into);
+  if (!weapon) return weapons;
+  return weapons.map((w) => (w.name === "Hand Weapon" ? { ...weapon } : w));
 }
 
 /**
@@ -502,7 +522,12 @@ export function fightersOf(unit) {
     });
 
   // what each weapon's rules mean for the card, read once
-  for (const f of fighters) f.weapons = f.weapons.map(withRuleFlags);
+  // as in this army's list (a Carnosaur's Slashing Talons), then what
+  // each weapon's rules mean for the card
+  for (const f of fighters)
+    f.weapons = f.weapons.map((w) =>
+      withRuleFlags({ ...w, ...(w.byArmy?.[unit.army ?? ""] ?? {}) }),
+    );
 
   return {
     fighters,

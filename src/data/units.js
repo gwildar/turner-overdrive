@@ -44,3 +44,10 @@ export const UNIT_STATS = {
   ...WARRIORS_OF_CHAOS,
   ...WOOD_ELVES,
 };
+
+/** Another id a list gives a unit (Old World Builder's "steam-tank") → its key */
+export const UNIT_ALIASES = Object.fromEntries(
+  Object.entries(UNIT_STATS).flatMap(([key, entry]) =>
+    (Array.isArray(entry) ? [] : (entry.aliases ?? [])).map((a) => [a, key]),
+  ),
+);

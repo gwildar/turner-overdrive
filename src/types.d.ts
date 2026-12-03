@@ -139,6 +139,12 @@ export interface SpecialRule {
   fromRound?: number;
   aliases?: string[];
   ward?: SaveValue;
+  /** The army list gives its Ward save in brackets ("Chaos Armour (5+)") */
+  wardInBrackets?: boolean;
+  /** Changes to its models' characteristics (Celestial Dragon Guard: +1 WS and Ld, max 10) */
+  statMods?: Partial<
+    Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
+  >;
   chargeMod?: ChargeMod;
   /** Always applied to the armour value (negative = better). Conditional bonuses go in the description. */
   armourMod?: number;
@@ -387,7 +393,12 @@ export interface Footprint {
  */
 export type UnitEntry =
   | UnitProfile[]
-  | { shared: Partial<UnitProfile>; stats: Partial<UnitProfile>[] };
+  | {
+      shared: Partial<UnitProfile>;
+      stats: Partial<UnitProfile>[];
+      /** Other ids a list gives it (Old World Builder's "steam-tank") */
+      aliases?: string[];
+    };
 
 // ─── Spells (src/data/spells.js) ────────────────────────────────────────────
 

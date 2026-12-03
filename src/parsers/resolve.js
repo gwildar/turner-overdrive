@@ -1,12 +1,13 @@
 import { COMBAT_WEAPONS, RANGED_WEAPONS } from "../data/weapons.js";
 import { CORE_MAGIC_ITEMS } from "../data/magic-items.js";
-import { CORE_RULES } from "../data/special-rules.js";
+import { CORE_RULES, findRule } from "../data/special-rules.js";
+import { normaliseRuleName } from "../helpers.js";
 import {
   findSupplementVersion,
   SUPPLEMENT_VERSIONS,
 } from "../data/supplements/index.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
-import { UNIT_STATS } from "../data/units.js";
+import { UNIT_STATS, UNIT_ALIASES } from "../data/units.js";
 
 // Index: lowercased id/alias → rule object. O(1) lookup in resolveSpecialRules.
 /** @param {import("../types").SpecialRule[]} rules */
@@ -326,6 +327,10 @@ export function resolveStats(id, name, ruleset = CORE_RULESET) {
   }
   for (const key of keys) {
     if (key && UNIT_STATS[key]) return resolveUnitEntry(UNIT_STATS[key]);
+  }
+  for (const key of keys) {
+    const alias = key && UNIT_ALIASES[key];
+    if (alias) return resolveUnitEntry(UNIT_STATS[alias]);
   }
   // Army lists sometimes give a Renegade unit its own id
   // ("repeater-crossbowmen-renegade") with no profile of its own: use the
@@ -968,13 +973,15 @@ export function computeWard(magicItems, specialRules) {
 }
 
 /**
- * Rules whose Ward save is given in brackets in the army list, e.g.
- * "Chaos Armour (5+)". These resolve as bare entries (the bracket isn't part
- * of the rule id), so the value is read from the name.
+ * A rule whose Ward save the army list gives in brackets ("Chaos Armour
+ * (5+)", "Celestial Forged Armour (5+)": its data sets wardInBrackets).
+ * These resolve as bare entries (the bracket isn't part of the rule id), so
+ * the value is read from the name.
  * @param {string | null | undefined} name
  */
 function wardFromRuleName(name) {
-  return name?.match(/^Chaos Armour\s*\((\d\+)\)/i)?.[1] ?? null;
+  if (!name || !findRule(normaliseRuleName(name))?.wardInBrackets) return null;
+  return name.match(/\((\d\+)\)/)?.[1] ?? null;
 }
 
 /**

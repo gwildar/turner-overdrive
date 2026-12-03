@@ -201,6 +201,20 @@ export const RANGED_WEAPONS = {
     rules: [],
     noBS: true,
   },
+  // a Dwarf or Border Princes organ gun: shots from two Artillery dice
+  "organ gun": {
+    name: "Organ Gun",
+    range: '30"',
+    s: "5",
+    ap: "-1",
+    rules: [
+      "Armour Bane (2)",
+      "Cumbersome",
+      "Move or Shoot",
+      "Shots: the total of two Artillery dice. One Misfire: -1 To Hit this turn. Both: no shots; roll on the Black Powder Misfire table.",
+    ],
+    misfireTable: "black-powder",
+  },
   bombard: {
     name: "Bombard",
     range: '48"',

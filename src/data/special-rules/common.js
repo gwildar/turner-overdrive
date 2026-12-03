@@ -89,8 +89,8 @@ const RULES = [
     displayName: "Counter Charge",
     description:
       "Charge reaction vs cavalry/chariots/monsters charging front arc. Pivot to face, move D3+1\" toward charger. Both units count as having charged. Cannot use if distance < charger's M.",
-    phases: ["declare-charges"],
     opponentOnly: true,
+    phases: ["declare-charges", "choose-fight"],
   },
   {
     id: "fire & flee",
@@ -295,6 +295,7 @@ const RULES = [
     description:
       "+1 Initiative (max 10) during the first round of any combat. Does not apply to mount.",
     phases: ["choose-fight"],
+    riderOnly: true,
   },
   {
     id: "strike first",
@@ -302,6 +303,7 @@ const RULES = [
     description:
       "Initiative becomes 10 (before other modifiers). Cancelled out by Strike Last.",
     phases: ["choose-fight"],
+    riderOnly: true,
   },
   {
     id: "strike last",
@@ -352,7 +354,7 @@ const RULES = [
     displayName: "Wilful Beast",
     description:
       "At Start of Turn, mount makes a Leadership test (unmodified). If failed, the mount gains Frenzy (not the rider, and no +1 Attack for rider) until next Start of Turn.",
-    phases: ["start-of-turn"],
+    phases: ["start-of-turn", "choose-fight"],
   },
   {
     id: "hatred",
@@ -836,33 +838,29 @@ const RULES = [
   {
     id: "aspect of the hound",
     displayName: "Aspect of the Hound",
-    passive: true,
     description:
       "The character and their unit may re-roll any To Hit rolls of a natural 1 during the Combat phase.",
-    phases: [],
+    phases: ["choose-fight"],
   },
   {
     id: "aspect of the bear",
     displayName: "Aspect of the Bear",
-    passive: true,
     description: "+1 Strength and +1 Toughness. Infantry or cavalry only.",
-    phases: [],
+    phases: ["choose-fight"],
   },
   {
     id: "aspect of the boar",
     displayName: "Aspect of the Boar",
-    passive: true,
     description:
       "Impact Hits (1). Weapon AP improves by 1 on a turn in which the character charged.",
-    phases: [],
+    phases: ["choose-fight"],
   },
   {
     id: "aspect of the cat",
     displayName: "Aspect of the Cat",
-    passive: true,
     description:
       "Armour Bane (1). May re-roll failed To Hit rolls during a challenge.",
-    phases: [],
+    phases: ["choose-fight"],
   },
   {
     id: "ensorcelled weapons",
@@ -1064,10 +1062,11 @@ const RULES = [
   {
     id: "armour bane",
     displayName: "Armour Bane",
-    passive: true,
-    phases: [],
     description:
       "On a natural 6 To Wound, the weapon's AP improves by X: with Armour Bane (1), an AP of - counts as -1 for that wound's Armour Save.",
+    passive: true,
+    phases: [],
+    combatCard: true,
   },
   {
     id: "cannon fire",

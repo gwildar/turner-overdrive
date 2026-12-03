@@ -1,4 +1,4 @@
-import { defined, testArmy } from "./typed.js";
+import { testArmy } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderShootingContext } from "../context/shooting.js";
 import {
@@ -11,7 +11,7 @@ import {
 } from "../context/combat-weapons.js";
 import { resolveMagicItems } from "../parsers/resolve.js";
 import { saveCharacterAssignments } from "../state.js";
-import { loadArmy } from "./helpers.js";
+import { loadArmy, startGame, combatCardText } from "./helpers.js";
 
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
@@ -99,25 +99,18 @@ describe("Max Declarable Charge flags", () => {
 });
 
 describe("combat card rules line", () => {
-  it("Finest Warhorses, Lance Formation and Peasantry show with Counter Charge", async () => {
-    const { buildCombatEntries } = await import("../context/combat-data.js");
-    const cards = buildCombatEntries(loadArmy("bretonnia"));
-    const knights = defined(
-      cards.find(
-        (c) =>
-          c.unitName === "Knight of the Realm" &&
-          c.combatRules.includes("Lance Formation"),
-      ),
-    );
-    expect(knights.combatRules).toEqual(
-      expect.arrayContaining([
-        "Counter Charge",
-        "First Charge",
-        "Finest Warhorses",
-        "Lance Formation",
-      ]),
-    );
-    const bowmen = defined(cards.find((c) => c.unitName === "Peasant Bowman"));
-    expect(bowmen.combatRules).toContain("Peasantry");
+  it("Finest Warhorses and Peasantry; Counter Charge in the opponent's turn", () => {
+    const army = loadArmy("bretonnia");
+    startGame(army);
+    const knights = combatCardText(army, "Knights of the Realm");
+    // (Lance Formation is its formation line: "Lance 1·2·3·1")
+    for (const rule of ["First Charge", "Finest Warhorses"])
+      expect(knights).toContain(rule);
+    // a charge reaction: both count as charging, in your opponent's turn
+    expect(knights).not.toContain("Counter Charge");
+    expect(
+      combatCardText(army, "Knights of the Realm", { opponent: true }),
+    ).toContain("Counter Charge");
+    expect(combatCardText(army, "Peasant Bowmen")).toContain("Peasantry");
   });
 });

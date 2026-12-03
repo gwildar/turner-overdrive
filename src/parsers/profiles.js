@@ -8,7 +8,7 @@
  */
 
 import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
-import { isMachineWeaponRule, present } from "../helpers.js";
+import { isMachineWeaponRule, normaliseRuleName, present } from "../helpers.js";
 import { findMount, isBigMount, longestKeyIn, mountedTW } from "./resolve.js";
 import { TROOP_TYPE_HITS } from "../data/troop-types.js";
 import { findRule } from "../data/special-rules.js";
@@ -676,55 +676,32 @@ function buildFilteredItems(u) {
   return { itemNames, bannerNames, bannerLabels, singleUseItems: suItems };
 }
 
-const COMBAT_RELEVANT_RULES = [
-  "Untutored Arcanist",
-  "armour bane",
-  "beguiling aura",
-  "killing blow",
-  "flaming attacks",
-  "immune to psychology",
-  "stubborn",
-  "unbreakable",
-  "frenzy",
-  "hatred",
-  "eternal hatred",
-  "counter charge",
-  "furious charge",
-  "first charge",
-  "finest warhorses",
-  "lance formation",
-  "peasantry",
-  "strike first",
-  "strike last",
-  "cleaving blow",
-  "multiple wounds",
-  "shield of the lady",
-  "aura of the lady",
-  "living saints",
-  "murderous",
-  "elven reflexes",
-  "mighty constitution",
-  "valour of ages",
-  "arcane backlash",
-  "unstable",
-  "aspect of the hound",
-  "aspect of the bear",
-  "aspect of the boar",
-  "aspect of the cat",
-  "dance of death",
-  "dark venom",
-  "manbane",
-  "rune of khaine",
-  "stony stare",
-  "wilful beast",
-  "witchbrew",
-  "sea dragon cloak",
-  "abyssal howl",
-  "monster handlers",
-];
+// the combat steps: a rule with one of them in its data is on the card
+const COMBAT_STEPS = new Set([
+  "choose-fight",
+  "combat-result",
+  "break-test",
+  "pursuit",
+]);
 
-// Rules that apply only to the controlling model (rider/handler), not beasts or mounts
-const RIDER_ONLY_RULES = new Set(["strike first", "elven reflexes"]);
+/**
+ * A unit's rule as the data has it: its own, or looked up by name when it
+ * resolved without one ("Strike First (Orion)", "Chaos Armour (5+)")
+ * @param {import("../types").ResolvedRule} rule
+ */
+const ruleData = (rule) =>
+  rule.id
+    ? rule
+    : (findRule(normaliseRuleName(rule.displayName ?? "")) ?? rule);
+
+/**
+ * Whether a rule acts in combat: one of its steps is a combat step
+ * @param {{ phases?: (string | { subPhaseId: string })[] }} rule
+ */
+const actsInCombat = (rule) =>
+  (rule.phases ?? []).some((p) =>
+    COMBAT_STEPS.has(typeof p === "string" ? p : p.subPhaseId),
+  );
 
 // Troop types where rider and mount are distinct models (Elven Reflexes applies to rider only)
 const CAVALRY_TROOP_TYPES = new Set(["LC", "HC", "MCa"]);
@@ -753,16 +730,26 @@ function extractCombatRules(unit) {
       .replace(/\s*\([^)]*\)/g, "")
       .replace(/\s*\{[^}]*\}/g, "")
       .trim();
-    if (COMBAT_RELEVANT_RULES.some((cr) => lower.includes(cr))) {
-      let displayName = rule.displayName.replace(/\s*\{[^}]*\}/g, "").trim();
-      if (RIDER_ONLY_RULES.has(lower)) {
-        // Elven Reflexes is also the rider's on cavalry with no mount object
-        const ridden = lower === "elven reflexes" ? isRiderContext : hasMount;
-        if (ridden) displayName += " (rider)";
-        else if (hasDetachments) displayName += " (handler)";
-      }
-      results.push(displayName);
+    const data = ruleData(rule);
+    // a rule changing its attacks is on the card however it's timed
+    if (data.combatCard) {
+      results.push(rule.displayName.replace(/\s*\{[^}]*\}/g, "").trim());
+      continue;
     }
+    if (!actsInCombat(data)) continue;
+    // the rider's or handler's alone, not its mount's or beasts'
+    let label = "";
+    if (data.riderOnly) {
+      // Elven Reflexes is also the rider's on cavalry with no mount object
+      const ridden = lower === "elven reflexes" ? isRiderContext : hasMount;
+      if (ridden) label = " (rider)";
+      else if (hasDetachments) label = " (handler)";
+    }
+    // a rule in the index comes to the card as one of the step's chips,
+    // in the turns its data gives: here only those that can't, a rule
+    // resolved without an id ("Strike First (Orion)") or one labelled
+    if (rule.id && !label) continue;
+    results.push(rule.displayName.replace(/\s*\{[^}]*\}/g, "").trim() + label);
   }
   // Charge rules the mount brings (e.g. a Bretonnian Warhorse's Counter Charge
   // and First Charge). Strike First is labelled because it only affects the mount.

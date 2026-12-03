@@ -79,9 +79,10 @@ describe("Elven Reflexes labelling", () => {
             mount: { name: "Warhawk", troopType: "MCa", wBonus: 0 },
             specialRules: [
               {
-                id: "elven-reflexes",
+                id: "elven reflexes",
                 displayName: "Elven Reflexes",
-                phases: [],
+                phases: ["choose-fight"],
+                riderOnly: true,
               },
             ],
             weapons: [],

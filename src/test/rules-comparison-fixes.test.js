@@ -12,6 +12,7 @@ import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import { findRule } from "../data/special-rules.js";
 import { saveSupplementVersion } from "../state.js";
+import { startGame, combatCardText } from "./helpers.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { itemShownAt } from "../context/items.js";
 
@@ -685,10 +686,10 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
       ),
     ).units.find((u) => /Orion/.test(u.name));
 
-  it("a row for the Hound of Orion beside his own", () => {
+  it("a row for his two Hounds of Orion beside his own", () => {
     const rows = orion()?.fighters ?? [];
-    expect(rows.map((f) => f.name)).toContain("Hound of Orion");
-    expect(rows.find((f) => f.name === "Hound of Orion")).toMatchObject({
+    expect(rows.map((f) => f.name)).toContain("Hound of Orion (x2)");
+    expect(rows.find((f) => f.name === "Hound of Orion (x2)")).toMatchObject({
       a: "1",
       ws: "4",
     });
@@ -705,5 +706,33 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
     expect(o?.shootingWeapons.map((w) => w.name)).toContain(
       "The Spear of Kurnous",
     );
+  });
+});
+
+describe("a combat card's rules come from the rules' data, not a list of names", () => {
+  /** @param {string} f */
+  const load = (f) => {
+    const army = parseArmyList(
+      JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8")),
+    );
+    startGame(army);
+    return army;
+  };
+
+  it("a rule its data puts in combat is on the card: a Giant Slayer's Fight Me!", () => {
+    const army = load("slayer-host.owb.json");
+    expect(combatCardText(army, "Troll Slayers")).toContain("Fight Me!");
+  });
+
+  it("the Sea Dragon Cloak (non-magical shooting) isn't on a combat card", () => {
+    const army = load("dark-elves.owb.json");
+    for (const opponent of [false, true])
+      expect(
+        combatCardText(army, "Dark Elf Master", { opponent }),
+      ).not.toContain("Sea Dragon Cloak");
+  });
+
+  it("Armour Bane on a model's card however it's timed (combatCard)", () => {
+    expect(findRule("armour bane")?.combatCard).toBe(true);
   });
 });

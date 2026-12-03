@@ -136,6 +136,10 @@ export interface SpecialRule {
   passive?: boolean;
   yourTurnOnly?: boolean;
   opponentOnly?: boolean;
+  /** The rider's or handler's alone, not its mount's or beasts' (Elven Reflexes) */
+  riderOnly?: boolean;
+  /** On the model's combat card whatever its steps: it changes its attacks (Armour Bane) */
+  combatCard?: boolean;
   fromRound?: number;
   aliases?: string[];
   ward?: SaveValue;

@@ -26,10 +26,9 @@ const RULES = [
   {
     id: "abyssal howl",
     displayName: "Abyssal Howl",
-    passive: true,
     description:
       'Enemy units within 6" suffer -1 Leadership when making Fear, Panic, or Terror tests (min 2). Does not stack with similar effects.',
-    phases: [],
+    phases: ["choose-fight"],
   },
   {
     id: "black lotus",
@@ -149,18 +148,16 @@ const RULES = [
   {
     id: "sea dragon cloak",
     displayName: "Sea Dragon Cloak",
-    passive: true,
     description:
       "+1 armour save against non-magical shooting attacks (max 2+).",
-    phases: [],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }],
   },
   {
     id: "witchbrew",
     displayName: "Witchbrew",
-    passive: true,
     description:
       "This character, their mount, and any unit they have joined cannot lose the Frenzy special rule.",
-    phases: [],
+    phases: ["choose-fight"],
   },
   // ─── From Battle Builder's rules (data-completeness gaps) ───
   {

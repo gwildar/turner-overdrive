@@ -251,6 +251,8 @@ export interface MagicItem {
   /** Short label shown next to a banner, e.g. "+1 Combat Res". */
   label?: string;
   // Weapon stats
+  /** A lance: used only on the turn its wielder charged, a hand weapon otherwise */
+  chargeOnly?: boolean;
   s?: string;
   ap?: string;
   attacks?: string;

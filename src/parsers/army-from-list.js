@@ -449,13 +449,21 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     .join(", ");
   // magic items: the unit's, those named among its gear (named characters),
   // then its command group's ("Sword of Might (Champion)")
-  const magicItemNames = u.items.filter((i) => !i.holder).map((i) => i.name);
+  // a magic weapon in a unit (not a character) is its champion's: only
+  // characters and champions carry them (Battle Builder lists a Marauder
+  // Headman's Taskmaster's Scourge as the unit's)
+  const items = u.items.map((i) =>
+    !i.holder && i.type === "weapon" && u.category !== "characters"
+      ? { ...i, holder: "Champion" }
+      : i,
+  );
+  const magicItemNames = items.filter((i) => !i.holder).map((i) => i.name);
   for (const part of [...equipment, ...armour].flatMap((e) =>
     e.split(",").map((s) => s.trim()),
   ))
     if (MAGIC_ITEM_NAMES.has(part.toLowerCase())) magicItemNames.push(part);
   const commandItems = new Set();
-  for (const item of u.items.filter((i) => i.holder)) {
+  for (const item of items.filter((i) => i.holder)) {
     magicItemNames.push(`${item.name} (${item.holder})`);
     commandItems.add(item.name.toLowerCase());
   }

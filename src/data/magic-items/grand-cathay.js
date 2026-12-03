@@ -17,47 +17,61 @@ const ITEMS = [
     type: "weapon",
     points: 20,
     effect:
-      "If the wielder is struck by a Killing Blow, roll a D6. On a 4+, the Killing Blow is parried and discarded with no further effect.",
+      "Extra Attacks (+1), Magical Attacks, Requires Two Hands. If the wielder is struck by a Killing Blow, roll a D6. On a 4+, the Killing Blow is parried and discarded with no further effect.",
     phases: ["combat"],
+    s: "S",
+    ap: "-1",
+    attacks: "+1",
   },
   {
     name: "Spirit Longma Spear",
     type: "weapon",
     points: 25,
     effect:
-      "Cavalry, monster or chariot only. A Cathayan lance's Strength and Armour Piercing modifiers apply only during a turn in which the wielder charged.",
+      "Armour Bane (1), Magical Attacks. Cavalry, monster or chariot only. A Cathayan lance's Strength and Armour Piercing modifiers apply only during a turn in which the wielder charged.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-3",
   },
   {
     name: "Jade Blade of the Great Fleet",
     type: "weapon",
     points: 70,
-    effect: "The wielder gains the Regeneration (5+) special rule.",
+    effect:
+      "Armour Bane (1), Magical Attacks, Regeneration (5+). The wielder gains the Regeneration (5+) special rule.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-2",
   },
   {
     name: "The Sword of Reason",
     type: "weapon",
     points: 65,
     effect:
-      "The wielder strikes a Killing Blow on a natural 5 or 6 when making a roll To Wound, rather than the usual 6.",
+      "Killing Blow, Magical Attacks, Requires Two Hands. The wielder strikes a Killing Blow on a natural 5 or 6 when making a roll To Wound, rather than the usual 6.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-2",
   },
   {
     name: "The Brazen Blade",
     type: "weapon",
     points: 50,
     effect:
-      "Enemy models are not permitted a Ward or Regeneration save against an attack made with this weapon if the wielder rolls a natural 6 To Wound.",
+      "Magical Attacks, Multiple Wounds (2). Enemy models are not permitted a Ward or Regeneration save against an attack made with this weapon if the wielder rolls a natural 6 To Wound.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "The Wrath of Xen Yang",
     type: "weapon",
     points: 45,
     effect:
-      "Enemy models cannot make Regeneration saves against a wound caused by this weapon.",
+      "Armour Bane (1), Flaming Attacks, Magical Attacks. Enemy models cannot make Regeneration saves against a wound caused by this weapon.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "The Sword of Nan-Gau",

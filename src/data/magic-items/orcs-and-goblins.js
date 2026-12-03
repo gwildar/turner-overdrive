@@ -6,47 +6,58 @@ const ITEMS = [
     type: "weapon",
     points: 75,
     effect:
-      "S+2, AP -2. Extra Attacks (+D6), Magical Attacks, Requires Two Hands, Strike Last. If a natural 6 is rolled for Extra Attacks, the weapon loses Extra Attacks at end of the current Combat phase.",
+      "Extra Attacks (+D6), Magical Attacks, Requires Two Hands, Strike Last. If a natural 6 is rolled for Extra Attacks, the weapon loses Extra Attacks at end of the current Combat phase.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-2",
+    attacks: "+D6",
   },
   {
     name: "Bigger, Choppier Axe",
     type: "weapon",
     points: 55,
-    effect:
-      "S+2, AP -2. Killing Blow, Magical Attacks, Requires Two Hands, Strike Last.",
+    effect: "Killing Blow, Magical Attacks, Requires Two Hands, Strike Last.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-2",
   },
   {
     name: "Martog's Best Basha",
     type: "weapon",
     points: 50,
     effect:
-      "S+1, AP -2. Magical Attacks, Requires Two Hands. The wielder gains +1 WS and +1 Initiative.",
+      "Magical Attacks, Requires Two Hands. The wielder gains +1 WS and +1 Initiative.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-2",
   },
   {
     name: "Porko's Pigstikka",
     type: "weapon",
     points: 40,
     effect:
-      "Cavalry, Monster, or Chariot only. S+1, AP -1. Armour Bane (1), Magical Attacks. S and AP modifiers apply only during a turn the wielder charged. Grants +1 Attack per rank the enemy unit possesses.",
+      "Armour Bane (1), Magical Attacks. Cavalry, Monster, or Chariot only. S and AP modifiers apply only during a turn the wielder charged. Grants +1 Attack per rank the enemy unit possesses.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Da Choppiest Choppa",
     type: "weapon",
     points: 35,
-    effect: "S+1, AP -3. Magical Attacks.",
+    effect: "Magical Attacks.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-3",
   },
   {
     name: "Da Akrit Axe",
     type: "weapon",
     points: 30,
     effect:
-      "S+1. Armour Bane (1), Magical Attacks. May re-roll failed To Hit rolls.",
+      "Armour Bane (1), Magical Attacks. May re-roll failed To Hit rolls.",
     phases: ["combat"],
+    s: "S+1",
   },
   {
     name: "Backstabber's Blade",
@@ -56,30 +67,56 @@ const ITEMS = [
     effect:
       "Goblin and Night Goblin Bosses only. S+1, AP -1. Magical Attacks. May re-roll failed To Wound if engaged with enemy flank; re-roll failed To Hit and To Wound if engaged with rear.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Wollopa's One Hit Wunda",
     type: "weapon",
     points: 15,
     effect:
-      "Goblin and Night Goblin Bosses only. Single use. First round of combat: S10, AP -3, Magical Attacks, Strike First. Otherwise counts as a hand weapon with Magical Attacks.",
+      "Goblin and Night Goblin Bosses only. Single use: S10, AP -3 and Strike First in the first round of combat; otherwise a hand weapon with Magical Attacks.",
     phases: ["combat"],
+    profiles: [
+      {
+        name: "First round",
+        s: "10",
+        ap: "-3",
+        rules: ["Magical Attacks", "Strike First"],
+      },
+      { name: "After", s: "S", ap: "—", rules: ["Magical Attacks"] },
+    ],
   },
   {
     name: "Bog-wood Staff",
     type: "weapon",
     points: 0,
     effect:
-      "Ogdruz Swampdigga only. S+2, AP -1. Magical Attacks, Requires Two Hands. For each unsaved Wound inflicted, Ogdruz may recover a lost Wound.",
+      "Magical Attacks, Requires Two Hands. Ogdruz Swampdigga only. For each unsaved Wound inflicted, Ogdruz may recover a lost Wound.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-1",
   },
   {
     name: "Da Skull Smasha",
     type: "weapon",
     points: 0,
-    effect:
-      "Kiknik only. Choose profile when combat is chosen. Hammer: S+2, AP -1, Armour Bane (2), Magical Attacks. Pick: S, AP -2, Armour Bane (2), Magical Attacks, Multiple Wounds (2).",
+    effect: "Kiknik only. Choose a profile when the combat is chosen.",
     phases: ["combat"],
+    profiles: [
+      {
+        name: "Hammer",
+        s: "S+2",
+        ap: "-1",
+        rules: ["Armour Bane (2)", "Magical Attacks"],
+      },
+      {
+        name: "Pick",
+        s: "S",
+        ap: "-2",
+        rules: ["Armour Bane (2)", "Magical Attacks", "Multiple Wounds (2)"],
+      },
+    ],
   },
   {
     name: "Trollhide Trousers",

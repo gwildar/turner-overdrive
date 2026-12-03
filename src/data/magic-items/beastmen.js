@@ -6,8 +6,11 @@ const ITEMS = [
     type: "weapon",
     points: 80,
     effect:
-      "S+2, AP -3. Extra Attacks (+D6), Magical Attacks. Each natural 6 rolled for Extra Attacks causes -1 WS (min 1) for the remainder of the game.",
+      "Extra Attacks (+D6), Magical Attacks. Each natural 6 rolled for Extra Attacks causes -1 WS (min 1) for the remainder of the game.",
     phases: ["combat"],
+    s: "S+2",
+    ap: "-3",
+    attacks: "+D6",
   },
   {
     name: "Primeval Club",
@@ -16,30 +19,39 @@ const ITEMS = [
     effect:
       "S equals the wielder's current Leadership. AP -3. Hatred (Empire), Magical Attacks, Poisoned Attacks.",
     phases: ["combat"],
+    s: "*",
+    ap: "-3",
   },
   {
     name: "Axe of Men",
     type: "weapon",
     points: 50,
     effect:
-      "S-1. Killing Blow, Magical Attacks. If the wielder kills an enemy character (including champions) in a challenge, they gain Terror for the remainder of the game.",
+      "Killing Blow, Magical Attacks. If the wielder kills an enemy character (including champions) in a challenge, they gain Terror for the remainder of the game.",
     phases: ["combat"],
+    s: "S",
+    ap: "-1",
   },
   {
     name: "The Axes of Khorgor",
     type: "weapon",
     points: 40,
     effect:
-      "S+1, AP -2. Extra Attacks (+1), Magical Attacks, Requires Two Hands. May re-roll any To Wound rolls of natural 1.",
+      "Extra Attacks (+1), Magical Attacks, Requires Two Hands. May re-roll any To Wound rolls of natural 1.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-2",
+    attacks: "+1",
   },
   {
     name: "Mangelder",
     type: "weapon",
     points: 40,
     effect:
-      "S+1, AP -1. The wielder causes Terror. Any enemy unit suffering unsaved wounds gains -1 Leadership (min 2) until end of turn.",
+      "Magical Attacks, Terror. The wielder causes Terror. Any enemy unit suffering unsaved wounds gains -1 Leadership (min 2) until end of turn.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Hunter's Spear",
@@ -54,23 +66,29 @@ const ITEMS = [
     type: "weapon",
     points: 30,
     effect:
-      "S, AP -2. Magical Attacks. On a natural 6 To Wound, enemy cannot make armour, Ward, or Regeneration saves.",
+      "Magical Attacks. On a natural 6 To Wound, enemy cannot make armour, Ward, or Regeneration saves.",
     phases: ["combat"],
+    s: "S",
+    ap: "-2",
   },
   {
     name: "Scimitar of Skultar",
     type: "weapon",
     points: 25,
-    effect: "S, AP -1. Armour Bane (1), Magical Attacks, Multiple Wounds (2).",
+    effect: "Armour Bane (1), Magical Attacks, Multiple Wounds (2).",
     phases: ["combat"],
+    s: "S",
+    ap: "-1",
   },
   {
     name: "Mansmasher",
     type: "weapon",
     points: 0,
     effect:
-      "S+1, AP -1. Armour Bane (1), Magical Attacks, Multiple Wounds (D3). Strength modifier applies only during a turn in which the wielder charged.",
+      "Armour Bane (1), Magical Attacks, Multiple Wounds (D3). Strength modifier applies only during a turn in which the wielder charged.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Full Plate Chaos Armour",

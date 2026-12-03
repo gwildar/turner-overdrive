@@ -6,7 +6,9 @@ import {
   resolveStats,
   computeArmourSave,
 } from "../parsers/resolve.js";
-import { fightersOf } from "../parsers/profiles.js";
+import { fightersOf, findMagicWeapon } from "../parsers/profiles.js";
+import catalog from "../data/battle-builder-catalog.json";
+import { bbToList } from "../parsers/from-battle-builder.js";
 import { findRule } from "../data/special-rules.js";
 
 describe("from the rules comparison (npm run compare:rules)", () => {
@@ -182,5 +184,96 @@ describe("Chaos Dwarf, Renegade Crowns, Knights of Morr, Chracian and Wolves of 
       s: "5",
       ap: "-1",
     });
+  });
+});
+
+describe("magic weapons have their profiles (the snapshot's)", () => {
+  const ITEMS = [
+    "beastmen",
+    "bretonnia",
+    "chaos-dwarfs",
+    "dark-elves",
+    "empire",
+    "grand-cathay",
+    "high-elves",
+    "lizardmen",
+    "orcs-and-goblins",
+    "skaven",
+    "vampire-counts",
+    "warriors-of-chaos",
+    "wood-elves",
+  ];
+  /** @param {string} name */
+  const weaponOf = async (name) => {
+    for (const army of ITEMS) {
+      const mod = await import(`../data/magic-items/${army}.js`);
+      for (const list of Object.values(mod))
+        if (Array.isArray(list)) {
+          const item = list.find((i) => i?.name === name);
+          if (item)
+            return findMagicWeapon(/** @type {any} */ ({ magicItems: [item] }));
+        }
+    }
+    return null;
+  };
+
+  it("every combat magic weapon is a weapon on the card (not runes, which inscribe one)", async () => {
+    for (const army of ITEMS) {
+      const mod = await import(`../data/magic-items/${army}.js`);
+      for (const list of Object.values(mod)) {
+        if (!Array.isArray(list)) continue;
+        for (const item of list) {
+          if (item?.type !== "weapon" || !item.phases?.includes("combat"))
+            continue;
+          if (/\brune\b/i.test(item.name) || item.name === "Hunter's Spear")
+            continue;
+          expect(
+            findMagicWeapon(/** @type {any} */ ({ magicItems: [item] })),
+            `${army}: ${item.name}`,
+          ).not.toBeNull();
+        }
+      }
+    }
+  });
+
+  it("Da Choppiest Choppa: S+1, AP -3", async () => {
+    expect(await weaponOf("Da Choppiest Choppa")).toMatchObject({
+      s: "S+1",
+      ap: "-3",
+    });
+  });
+
+  it("the Sword of the Quest: two profiles, one chosen", async () => {
+    const w = await weaponOf("Sword of the Quest");
+    expect(w?.profiles?.map((p) => [p.name, p.s, p.ap, p.choiceOf])).toEqual([
+      ["Single-handed", "S+1", "-1", "Sword of the Quest"],
+      ["Double-handed", "S+2", "-2", "Sword of the Quest"],
+    ]);
+  });
+
+  it("a magic lance is used on the charge, a hand weapon otherwise", async () => {
+    const w = await weaponOf("Heartwood Lance");
+    expect(w).toMatchObject({ s: "S+3", ap: "-3", chargeOnly: true });
+  });
+
+  it("a unit's magic weapon is its champion's (Battle Builder's Marauders)", () => {
+    const army = parseArmyList(
+      bbToList(
+        JSON.parse(
+          fs.readFileSync(
+            "src/test/fixtures/warriors-of-chaos.bb.json",
+            "utf8",
+          ),
+        ),
+        catalog,
+      ),
+    );
+    const unit = army.units.find((u) =>
+      u.magicItems.some((i) => i.name === "Taskmaster's Scourge"),
+    );
+    const kit = (name) =>
+      unit?.fighters?.find((f) => f.name === name)?.weapons.map((w) => w.name);
+    expect(kit("Marauder Headman")).toEqual(["Taskmaster's Scourge"]);
+    expect(kit("Chaos Marauder")).toEqual(["Great Weapon"]);
   });
 });

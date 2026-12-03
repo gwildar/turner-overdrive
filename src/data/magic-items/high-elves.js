@@ -6,16 +6,20 @@ const ITEMS = [
     type: "weapon",
     points: 90,
     effect:
-      "S+3, AP -4. Magical Attacks, Monster Slayer, Requires Two Hands, Strike Last. Chracian Warhost only.",
+      "Magical Attacks, Monster Slayer, Requires Two Hands, Strike Last. Chracian Warhost only.",
     phases: ["combat"],
+    s: "S+3",
+    ap: "-4",
   },
   {
     name: "The White Sword",
     type: "weapon",
     points: 70,
     effect:
-      "S+3, AP -2. Magical Attacks, Monster Slayer, Requires Two Hands, Strike Last. Infantry or chariot only.",
+      "Magical Attacks, Monster Slayer, Requires Two Hands, Strike Last. Infantry or chariot only.",
     phases: ["combat"],
+    s: "S+3",
+    ap: "-2",
   },
   {
     name: "The Blade of Leaping Gold",
@@ -23,6 +27,8 @@ const ITEMS = [
     points: 50,
     effect: "Armour Bane (2), Extra Attacks (+D3), Magical Attacks.",
     phases: ["combat"],
+    s: "S",
+    attacks: "+D3",
   },
   {
     name: "Bow of the Seafarer",
@@ -37,8 +43,11 @@ const ITEMS = [
     type: "weapon",
     points: 45,
     effect:
-      "S+3, AP -4. Magical Attacks, Strike First. Cavalry or monster only. Only usable during a turn the wielder charged; otherwise must use hand weapon.",
+      "Magical Attacks, Strike First. Cavalry or monster only. Only usable during a turn the wielder charged; otherwise must use hand weapon.",
     phases: ["combat"],
+    s: "S+3",
+    ap: "-4",
+    chargeOnly: true,
   },
   {
     name: "Reaver Bow",
@@ -52,9 +61,10 @@ const ITEMS = [
     name: "Blade of Sea Gold",
     type: "weapon",
     points: 40,
-    effect:
-      "S+1, AP -1. Magical Attacks, Multiple Wounds (D3). Sea Guard Garrison only.",
+    effect: "Magical Attacks, Multiple Wounds (D3). Sea Guard Garrison only.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Foe Bane",
@@ -63,6 +73,7 @@ const ITEMS = [
     effect:
       "Magical Attacks. When rolling To Wound, a roll of 4+ is always a success regardless of the target's Toughness.",
     phases: ["combat"],
+    s: "S",
   },
   {
     name: "Chayal",
@@ -79,8 +90,10 @@ const ITEMS = [
     type: "weapon",
     points: 0,
     effect:
-      "S+1, AP -2. Armour Bane (1), Magical Attacks. Enemy models must re-roll a single successful To Hit roll against the wielder in Combat.",
+      "Armour Bane (1), Magical Attacks. Enemy models must re-roll a single successful To Hit roll against the wielder in Combat.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-2",
   },
   {
     name: "Armour of Stars",

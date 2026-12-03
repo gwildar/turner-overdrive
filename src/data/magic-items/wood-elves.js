@@ -6,8 +6,10 @@ const ITEMS = [
     type: "weapon",
     points: 65,
     effect:
-      "S+2. Killing Blow, Magical Attacks. When rolling To Wound, a roll of 3+ is always a success regardless of the target's Toughness.",
+      "Killing Blow, Magical Attacks. When rolling To Wound, a roll of 3+ is always a success regardless of the target's Toughness.",
     phases: ["combat"],
+    s: "S",
+    ap: "-2",
   },
   {
     name: "Vaul's Wrath",
@@ -24,14 +26,18 @@ const ITEMS = [
     effect:
       "Extra Attacks (+D3), Magical Attacks, Requires Two Hands. May re-roll any failed rolls To Wound.",
     phases: ["combat"],
+    s: "S",
+    attacks: "+D3",
   },
   {
     name: "Daith's Reaper",
     type: "weapon",
     points: 40,
     effect:
-      "S+1, AP -1. Enemy models must re-roll any successful Armour Save rolls against wounds caused by this weapon.",
+      "Magical Attacks. Enemy models must re-roll any successful Armour Save rolls against wounds caused by this weapon.",
     phases: ["combat"],
+    s: "S+1",
+    ap: "-1",
   },
   {
     name: "Bow of Loren",
@@ -48,13 +54,18 @@ const ITEMS = [
     effect:
       "Magical Attacks, Multiple Wounds (2). Multiple Wounds only against monstrous infantry, monstrous cavalry, monstrous creatures, or behemoths. Orion's Wild Hunt only.",
     phases: ["combat"],
+    s: "S",
+    ap: "-2",
   },
   {
     name: "Blades of Endless Flame",
     type: "weapon",
     points: 25,
-    effect: "S, AP -1. Extra Attacks (+1), Flaming Attacks, Magical Attacks.",
+    effect: "Extra Attacks (+1), Flaming Attacks, Magical Attacks.",
     phases: ["combat"],
+    s: "S",
+    ap: "-1",
+    attacks: "+1",
   },
   {
     name: "Asyendi's Bane",
@@ -71,6 +82,8 @@ const ITEMS = [
     effect:
       'Ranged (18"): S+1, AP -2. Combat: S+1, AP -2. Magical Attacks, Multiple Wounds (D3). Ranged shots use Through & Through (S reduced by -1 for each hit after the first).',
     phases: ["shooting", "combat"],
+    s: "S+1",
+    ap: "-2",
   },
   {
     name: "Hawk's Talon",
@@ -83,8 +96,10 @@ const ITEMS = [
     name: "Spear of Talsyn",
     type: "weapon",
     points: 0,
-    effect: "S, AP -1. Armour Bane (1), Magical Attacks.",
+    effect: "Armour Bane (1), Magical Attacks.",
     phases: ["combat"],
+    s: "S",
+    ap: "-1",
   },
   {
     name: "Helm of the Hunt",

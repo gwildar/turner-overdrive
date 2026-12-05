@@ -1,0 +1,27 @@
+name: Agy Issue Triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Ensure labels, assign, and notify gwildar
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          bash .github/scripts/ensure-labels.sh
+          gh issue edit "$ISSUE_NUM" --repo "$REPO" --add-assignee gwildar
+          gh issue comment "$ISSUE_NUM" --repo "$REPO" --body $'@gwildar New issue opened.\n\nChoose a model to create a plan:\n- Add label `model:claude` or `model:gemini`\n- Or comment `/claude` or `/gemini`'

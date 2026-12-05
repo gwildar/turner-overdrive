@@ -1,0 +1,226 @@
+name: Agy Plan & Implement
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: agy-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  # Runs on GitHub-hosted runner so untrusted actors never touch self-hosted.
+  gate:
+    if: ${{ !github.event.issue.pull_request }}
+    runs-on: ubuntu-latest
+    outputs:
+      action: ${{ steps.parse.outputs.action }}
+      model: ${{ steps.parse.outputs.model }}
+    steps:
+      - name: Strip unauthorized protected labels
+        if: ${{ github.event_name == 'issues' && github.event.sender.login != 'gwildar' && (startsWith(github.event.label.name, 'approved:') || startsWith(github.event.label.name, 'model:')) }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+        run: |
+          gh issue edit "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --remove-label "${{ github.event.label.name }}"
+
+      - uses: actions/checkout@v4
+        if: ${{ github.event.sender.login == 'gwildar' }}
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Authorize and parse command
+        id: parse
+        if: ${{ github.event.sender.login == 'gwildar' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          LABEL_NAME: ${{ github.event.label.name }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          bash .github/scripts/ensure-labels.sh
+          ACTION=""
+          MODEL=""
+
+          if [[ "$EVENT_NAME" == "issues" ]]; then
+            case "$LABEL_NAME" in
+              model:claude) ACTION="plan"; MODEL="claude" ;;
+              model:gemini) ACTION="plan"; MODEL="gemini" ;;
+              approved:plan) ACTION="implement" ;;
+            esac
+          elif [[ "$EVENT_NAME" == "issue_comment" ]]; then
+            cmd=$(echo "$COMMENT_BODY" | tr -d '\r' | head -n1 | xargs)
+            case "$cmd" in
+              /claude)
+                ACTION="plan"; MODEL="claude"
+                gh issue edit "$ISSUE_NUM" --repo "$REPO" --remove-label "model:gemini" 2>/dev/null || true
+                gh issue edit "$ISSUE_NUM" --repo "$REPO" --add-label "model:claude"
+                ;;
+              /gemini)
+                ACTION="plan"; MODEL="gemini"
+                gh issue edit "$ISSUE_NUM" --repo "$REPO" --remove-label "model:claude" 2>/dev/null || true
+                gh issue edit "$ISSUE_NUM" --repo "$REPO" --add-label "model:gemini"
+                ;;
+              /approve-plan)
+                ACTION="implement"
+                gh issue edit "$ISSUE_NUM" --repo "$REPO" --add-label "approved:plan"
+                ;;
+            esac
+          fi
+
+          if [[ "$ACTION" == "implement" ]]; then
+            labels=$(gh issue view "$ISSUE_NUM" --repo "$REPO" --json labels -q '.labels[].name')
+            if echo "$labels" | grep -qx "model:claude"; then
+              MODEL="claude"
+            else
+              MODEL="gemini"
+            fi
+          fi
+
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+          echo "model=$MODEL" >> "$GITHUB_OUTPUT"
+
+  plan:
+    needs: gate
+    if: ${{ needs.gate.outputs.action == 'plan' }}
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_WORKFLOW_TOKEN }}
+
+      - name: Generate plan with agy
+        env:
+          AGY_MODEL_CLAUDE: ${{ vars.AGY_MODEL_CLAUDE }}
+          AGY_MODEL_GEMINI: ${{ vars.AGY_MODEL_GEMINI }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          cat > /tmp/agy-plan-prompt.txt <<EOF
+          Read CLAUDE.md and inspect the codebase (and ~/tow-rules/ if rules or unit data is relevant).
+          Do NOT edit any files. Produce a concise, concrete implementation plan for GitHub issue #${{ github.event.issue.number }}:
+
+          Title: $ISSUE_TITLE
+          Body:
+          $ISSUE_BODY
+
+          Include: root cause or scope, files to change, test cases to add/run, and any open questions.
+          EOF
+
+          bash .github/scripts/run-agy.sh "${{ needs.gate.outputs.model }}" plan /tmp/agy-plan-prompt.txt /tmp/agy-plan-out.md /tmp/agy-used-model.txt
+
+      - name: Post plan comment
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          USED=$(cat /tmp/agy-used-model.txt)
+          {
+            echo "<!-- agy-plan -->"
+            echo "### Implementation Plan (model: \`$USED\`, requested: \`${{ needs.gate.outputs.model }}\`)"
+            echo ""
+            cat /tmp/agy-plan-out.md
+            echo ""
+            echo "---"
+            echo "@gwildar To approve and start implementation, add \`approved:plan\` or comment \`/approve-plan\`."
+          } > /tmp/agy-comment.md
+
+          gh issue comment "$ISSUE_NUM" --repo "${{ github.repository }}" --body-file /tmp/agy-comment.md
+          gh issue edit "$ISSUE_NUM" --repo "${{ github.repository }}" --add-label "status:awaiting-plan-approval" --remove-label "approved:plan" 2>/dev/null || true
+
+  implement:
+    needs: gate
+    if: ${{ needs.gate.outputs.action == 'implement' }}
+    # environment: plan-approval
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          fetch-depth: 0
+
+      - name: Implement approved plan and open PR
+        env:
+          AGY_MODEL_CLAUDE: ${{ vars.AGY_MODEL_CLAUDE }}
+          AGY_MODEL_GEMINI: ${{ vars.AGY_MODEL_GEMINI }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          BRANCH="agy/issue-${ISSUE_NUM}"
+          git config user.name "gwildar"
+          git config user.email "gwildar@users.noreply.github.com"
+          git checkout -B "$BRANCH" origin/main
+
+          PLAN=$(gh issue view "$ISSUE_NUM" --repo "$REPO" --json comments \
+            -q '[.comments[] | select(.body | contains("<!-- agy-plan -->"))][-1].body')
+
+          cat > /tmp/agy-impl-prompt.txt <<EOF
+          Implement GitHub issue #$ISSUE_NUM on this branch following CLAUDE.md and the approved plan below.
+          After editing, run:
+          - npx prettier --write .
+          - npm run lint
+          - npm run typecheck
+          - npm run test
+          Fix any failures before finishing. Do NOT bump package.json version or edit src/data/whats-new.js (that happens at release).
+
+          Issue Title: $ISSUE_TITLE
+          Issue Body:
+          $ISSUE_BODY
+
+          Approved Plan:
+          $PLAN
+          EOF
+
+          npm ci
+          bash .github/scripts/run-agy.sh "${{ needs.gate.outputs.model }}" auto /tmp/agy-impl-prompt.txt /tmp/agy-impl-out.md /tmp/agy-used-model.txt
+
+          npx prettier --write .
+          npx prettier --check .
+          npm run lint
+          npm run typecheck
+          npm run test
+
+          if git diff --quiet && git diff --cached --quiet && [[ -z "$(git ls-files --others --exclude-standard)" ]]; then
+            echo "Agent produced no changes" >&2
+            exit 1
+          fi
+
+          git add -A
+          git commit -m "fix: resolve #${ISSUE_NUM} (${ISSUE_TITLE})"
+          git push -u origin "$BRANCH" --force-with-lease
+
+          USED=$(cat /tmp/agy-used-model.txt)
+          {
+            echo "Closes #${ISSUE_NUM}"
+            echo ""
+            echo "Implemented with \`${USED}\` (requested \`${{ needs.gate.outputs.model }}\`)."
+            echo ""
+            cat /tmp/agy-impl-out.md
+          } > /tmp/agy-pr-body.md
+
+          EXISTING_PR=$(gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number -q '.[0].number')
+          if [[ -n "$EXISTING_PR" ]]; then
+            gh pr comment "$EXISTING_PR" --repo "$REPO" --body-file /tmp/agy-pr-body.md
+          else
+            gh pr create --repo "$REPO" \
+              --base main \
+              --head "$BRANCH" \
+              --title "Fix #${ISSUE_NUM}: ${ISSUE_TITLE}" \
+              --label "implemented-by:${USED}" \
+              --label "status:awaiting-release" \
+              --body-file /tmp/agy-pr-body.md
+          fi
+
+          gh issue edit "$ISSUE_NUM" --repo "$REPO" --remove-label "status:awaiting-plan-approval" 2>/dev/null || true

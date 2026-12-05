@@ -1,0 +1,208 @@
+name: Agy Review & Release
+
+on:
+  pull_request:
+    types: [opened, synchronize, labeled]
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: agy-pr-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  # Runs on GitHub-hosted runner so untrusted actors never touch self-hosted.
+  gate:
+    if: ${{ github.event_name == 'pull_request' || github.event.issue.pull_request != null }}
+    runs-on: ubuntu-latest
+    outputs:
+      action: ${{ steps.parse.outputs.action }}
+      pr_number: ${{ steps.parse.outputs.pr_number }}
+      bump_override: ${{ steps.parse.outputs.bump_override }}
+      review_model: ${{ steps.parse.outputs.review_model }}
+    steps:
+      - name: Strip unauthorized protected labels
+        if: ${{ github.event_name == 'pull_request' && github.event.sender.login != 'gwildar' && (startsWith(github.event.label.name, 'approved:') || startsWith(github.event.label.name, 'release:')) }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+        run: |
+          gh pr edit "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --remove-label "${{ github.event.label.name }}"
+
+      - uses: actions/checkout@v4
+        if: ${{ github.event.sender.login == 'gwildar' }}
+        with:
+          sparse-checkout: .github/scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Authorize and determine action
+        id: parse
+        if: ${{ github.event.sender.login == 'gwildar' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          LABEL_NAME: ${{ github.event.label.name }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          bash .github/scripts/ensure-labels.sh
+          PR_NUM="${{ github.event.pull_request.number || github.event.issue.number }}"
+          ACTION=""
+          BUMP=""
+
+          labels=$(gh pr view "$PR_NUM" --repo "$REPO" --json labels -q '.labels[].name')
+          head_subject=$(gh pr view "$PR_NUM" --repo "$REPO" --json commits -q '.commits[-1].messageHeadline' || true)
+
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            if [[ "$EVENT_ACTION" == "opened" || "$EVENT_ACTION" == "synchronize" ]]; then
+              # Skip automated review on automated release bump commits
+              if [[ "$head_subject" != chore:\ release\ * ]] && ! echo "$labels" | grep -qx "approved:release"; then
+                ACTION="review"
+              fi
+            elif [[ "$EVENT_ACTION" == "labeled" && "$LABEL_NAME" == "approved:release" ]]; then
+              ACTION="release"
+            fi
+          elif [[ "$EVENT_NAME" == "issue_comment" ]]; then
+            line=$(echo "$COMMENT_BODY" | tr -d '\r' | head -n1 | xargs)
+            case "$line" in
+              /review) ACTION="review" ;;
+              /approve-release|/release) ACTION="release" ;;
+              "/release patch") ACTION="release"; BUMP="patch" ;;
+              "/release minor") ACTION="release"; BUMP="minor" ;;
+              "/release major") ACTION="release"; BUMP="major" ;;
+            esac
+          fi
+
+          # Opposite model for code review (run-agy.sh falls back to Gemini if Claude is unavailable)
+          if echo "$labels" | grep -qx "implemented-by:claude"; then
+            REVIEW_MODEL="gemini"
+          else
+            REVIEW_MODEL="claude"
+          fi
+
+          if [[ -z "$BUMP" ]]; then
+            if echo "$labels" | grep -qx "release:major"; then BUMP="major"
+            elif echo "$labels" | grep -qx "release:minor"; then BUMP="minor"
+            elif echo "$labels" | grep -qx "release:patch"; then BUMP="patch"
+            fi
+          fi
+
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+          echo "pr_number=$PR_NUM" >> "$GITHUB_OUTPUT"
+          echo "bump_override=$BUMP" >> "$GITHUB_OUTPUT"
+          echo "review_model=$REVIEW_MODEL" >> "$GITHUB_OUTPUT"
+
+  review:
+    needs: gate
+    if: ${{ needs.gate.outputs.action == 'review' }}
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          fetch-depth: 0
+
+      - name: Run opposite-model code review
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          REPO: ${{ github.repository }}
+          AGY_MODEL_CLAUDE: ${{ vars.AGY_MODEL_CLAUDE }}
+          AGY_MODEL_GEMINI: ${{ vars.AGY_MODEL_GEMINI }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PR_NUM: ${{ needs.gate.outputs.pr_number }}
+        run: |
+          gh pr checkout "$PR_NUM" --repo "$REPO"
+          git diff origin/main...HEAD > /tmp/pr.diff
+
+          cat > /tmp/agy-review-prompt.txt <<EOF
+          Review PR #$PR_NUM for correctness, regressions, edge cases, Warhammer rules accuracy (check ~/tow-rules/ if applicable), and tests.
+          Do NOT edit any files. The diff is saved at /tmp/pr.diff.
+          EOF
+
+          bash .github/scripts/run-agy.sh "${{ needs.gate.outputs.review_model }}" plan /tmp/agy-review-prompt.txt /tmp/agy-review-out.md /tmp/agy-review-model.txt
+          USED=$(cat /tmp/agy-review-model.txt)
+
+          {
+            echo "### Automated Code Review (model: \`$USED\`, requested: \`${{ needs.gate.outputs.review_model }}\`)"
+            echo ""
+            cat /tmp/agy-review-out.md
+            echo ""
+            echo "---"
+            echo "@gwildar When CI passes and you are ready to release, add \`approved:release\` (with optional \`release:patch|minor|major\`) or comment \`/release [patch|minor|major]\`."
+          } > /tmp/agy-review-comment.md
+
+          gh pr comment "$PR_NUM" --repo "$REPO" --body-file /tmp/agy-review-comment.md
+
+  release:
+    needs: gate
+    if: ${{ needs.gate.outputs.action == 'release' }}
+    # environment: release-approval
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          fetch-depth: 0
+
+      - name: Bump version, update whats-new.js, merge & tag
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          REPO: ${{ github.repository }}
+          AGY_MODEL_CLAUDE: ${{ vars.AGY_MODEL_CLAUDE }}
+          AGY_MODEL_GEMINI: ${{ vars.AGY_MODEL_GEMINI }}
+          PR_NUM: ${{ needs.gate.outputs.pr_number }}
+          BUMP: ${{ needs.gate.outputs.bump_override }}
+        run: |
+          git config user.name "gwildar"
+          git config user.email "gwildar@users.noreply.github.com"
+          gh pr checkout "$PR_NUM" --repo "$REPO"
+
+          # 1. Infer semver bump if not explicitly overridden
+          if [[ -z "$BUMP" ]]; then
+            git diff origin/main...HEAD --stat > /tmp/pr-stat.txt
+            PR_META=$(gh pr view "$PR_NUM" --repo "$REPO" --json title,body -q '.title + "\n" + .body')
+            cat > /tmp/agy-bump-prompt.txt <<EOF
+          Based on this PR diff summary and metadata, output ONLY one lowercase word: patch, minor, or major.
+          Use patch for bug fixes/chores/tweaks, minor for new user-facing features, major only for breaking changes.
+
+          $PR_META
+
+          $(cat /tmp/pr-stat.txt)
+          EOF
+            bash .github/scripts/run-agy.sh gemini plan /tmp/agy-bump-prompt.txt /tmp/agy-bump.txt /tmp/agy-bump-model.txt
+            BUMP=$(grep -oE '\b(major|minor|patch)\b' /tmp/agy-bump.txt | head -n1 || echo "patch")
+          fi
+
+          # 2. Bump package.json version (per CLAUDE.md)
+          npm version "$BUMP" --no-git-tag-version
+          NEW_VERSION=$(node -p "require('./package.json').version")
+
+          # 3. Update src/data/whats-new.js (per CLAUDE.md)
+          cat > /tmp/agy-whatsnew-prompt.txt <<EOF
+          Update src/data/whats-new.js for release $NEW_VERSION ($BUMP) based on git diff origin/main...HEAD.
+          Follow the JSDoc comments at the top of src/data/whats-new.js (replace WHATS_NEW on a minor release, update WHATS_NEW_FIXES for fixes).
+          Run npx prettier --write src/data/whats-new.js when done.
+          EOF
+          bash .github/scripts/run-agy.sh gemini auto /tmp/agy-whatsnew-prompt.txt /tmp/agy-wn-out.txt /tmp/agy-wn-model.txt
+
+          npx prettier --write .
+          npx prettier --check .
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm run test
+
+          git add package.json package-lock.json src/data/whats-new.js
+          git commit -m "chore: release $NEW_VERSION"
+          git push
+
+          # Allow GitHub to register checks for the new release commit before watching
+          sleep 5
+          gh pr checks "$PR_NUM" --repo "$REPO" --watch --required
+          gh pr merge "$PR_NUM" --repo "$REPO" --merge --delete-branch
+
+          git fetch origin main
+          MERGE_SHA=$(git rev-parse origin/main)
+          git tag "v$NEW_VERSION" "$MERGE_SHA"
+          git push origin "v$NEW_VERSION"

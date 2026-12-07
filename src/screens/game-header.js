@@ -39,13 +39,13 @@ export function renderGameHeader({
       <div class="flex justify-between items-center mb-2">
         <div class="flex items-center gap-2">
           <span class="font-mono ${isOpponentTurn ? "" : "font-black "}text-wh-accent">Round ${round}</span>
+          ${isOpponentTurn ? `<span class="text-xs text-wh-red font-semibold border border-wh-red px-2 py-0.5 rounded">Opp</span>` : ""}
           <span class="text-wh-muted text-sm hidden sm:inline">|</span>
           <span class="text-sm ${isOpponentTurn ? "text-wh-muted" : "text-wh-accent"} hidden sm:inline">${army.name}</span>
         </div>
         <div class="flex items-center gap-3">
           ${armyListButton()}
           ${blastTemplateButton({ label: "&#9678;", className: "text-base leading-none text-wh-muted hover:text-wh-accent border border-wh-border px-2 py-1 rounded transition-colors" })}
-          ${isOpponentTurn ? `<span class="text-xs text-wh-red font-semibold border border-wh-red px-2 py-0.5 rounded">Opp</span>` : ""}
           <button id="new-game-btn"
             class="text-xs text-wh-muted hover:text-wh-red border border-wh-border px-2 py-1 rounded transition-colors">
             New Game

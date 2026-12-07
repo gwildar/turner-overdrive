@@ -27,6 +27,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `On your opponent's turn, the Opp badge sits beside the round number instead of among the buttons.`,
   `Every screen has a link at the bottom to report an issue or something missing.`,
   `Items and rules show in the step they act in: the Cloak of Isha's and Horn of the Wild Hunt's start-of-turn effects, and the Command step now appears when only an item acts there.`,
   `Orion fights alongside his two Hounds in their own row, and has the Spear of Kurnous.`,

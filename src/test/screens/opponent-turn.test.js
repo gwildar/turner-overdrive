@@ -53,6 +53,15 @@ describe("Opponent Turn Screen", () => {
     expect(find(getApp(), "#next-btn").textContent).toContain("End Turn");
   });
 
+  it("puts the Opp badge after the round, on the left", () => {
+    renderOpponentTurnScreen(army);
+    const badge = [...getApp().querySelectorAll("header span")].find(
+      (el) => el.textContent === "Opp",
+    );
+    expect(badge?.previousElementSibling?.textContent).toBe("Round 1");
+    expect(badge?.parentElement?.querySelector("#new-game-btn")).toBeNull();
+  });
+
   it("shows New Game button", () => {
     renderOpponentTurnScreen(army);
     expect(getApp().querySelector("#new-game-btn")).toBeTruthy();

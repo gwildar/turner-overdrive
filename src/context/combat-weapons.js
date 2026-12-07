@@ -625,13 +625,13 @@ function formationControl(card) {
  * @param {any} impactHits
  * @param {any} [stomp]
  * @param {import("../types").CombatBody["troopHits"] | null} [troopHits]
- * @param {{ hostId?: string, owner?: string }} [opts]
+ * @param {{ hostId?: string, owner?: string, impactS?: string | null, stompS?: string | null }} [opts]
  */
 function impactStompLine(
   impactHits,
   stomp = null,
   troopHits = null,
-  { hostId = "", owner = "" } = {},
+  { hostId = "", owner = "", impactS = null, stompS = null } = {},
 ) {
   if (!stomp && !impactHits) return "";
   /** @param {string} rule @param {string} label */
@@ -643,9 +643,10 @@ function impactStompLine(
    * @param {string} rule
    * @param {any} value
    * @param {string | null | undefined} ap
+   * @param {string | null} s
    */
-  const part = (icon, label, rule, value, ap) =>
-    `${ruleLink(rule, `${icon} ${label} ${value}`)}${
+  const part = (icon, label, rule, value, ap, s) =>
+    `${ruleLink(rule, `${icon} ${label} ${value}${s ? ` S${s}` : ""}`)}${
       ap && troopHits
         ? ` ${ruleLink(troopHits.rule, `AP${ap}${troopHits.note ? ` (${troopHits.note})` : ""}`)}`
         : ""
@@ -658,10 +659,18 @@ function impactStompLine(
           "Impact Hits",
           impactHits,
           troopHits?.impactAp,
+          impactS,
         )
       : "",
     stomp
-      ? part("\u{1F9B6}", "Stomp", "Stomp Attacks", stomp, troopHits?.stompAp)
+      ? part(
+          "\u{1F9B6}",
+          "Stomp",
+          "Stomp Attacks",
+          stomp,
+          troopHits?.stompAp,
+          stompS,
+        )
       : "",
   ]
     .filter(Boolean)
@@ -900,7 +909,7 @@ function renderJoinedCharacter(ch, apMod, hostId) {
       ${renderBlessing(ch.blessing, ch.id)}
       ${ch.casualties && ch.id ? renderCasualtyControls(ch.id, ch.casualties, { character: true }) : ""}
       ${renderWeaponTable(rows, hostId, ch.name)}
-      ${impactStompLine(ch.impactHits, null, ch.troopHits, { hostId, owner: ch.name })}
+      ${impactStompLine(ch.impactHits, null, ch.troopHits, { hostId, owner: ch.name, impactS: ch.impactS })}
       ${
         cardChips(hostId, ch.name, ch.combatRules, ch.itemNames || [], [
           ...(ch.singleUseItems || []).map((i) => i.name),
@@ -942,7 +951,7 @@ function renderCombatCard(r) {
     ${renderRanksRow(r)}
     ${renderBanners(r)}`;
   const weapons = `
-    ${renderWeaponTable(rows, r.unitId ?? "", owner)}${impactStompLine(r.impactHits, r.stomp, r.troopHits, { hostId: r.unitId, owner: r.unitName })}
+    ${renderWeaponTable(rows, r.unitId ?? "", owner)}${impactStompLine(r.impactHits, r.stomp, r.troopHits, { hostId: r.unitId, owner: r.unitName, impactS: r.impactS, stompS: r.stompS })}
     ${
       cardChips(
         r.unitId,

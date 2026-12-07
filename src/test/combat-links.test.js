@@ -111,16 +111,24 @@ it("a slain character in a unit fades; the unit doesn't", () => {
 describe("Stomp links", () => {
   beforeEach(() => fight("tsn-june"));
 
+  it("shows the Strength of the hits beside Stomp", () => {
+    const stomps = findAll(getApp(), "main [data-info]").filter((b) =>
+      b.textContent.includes("Stomp "),
+    );
+    expect(stomps.length).toBeGreaterThan(0);
+    for (const b of stomps) expect(b.textContent).toMatch(/Stomp \S+ S\d+/);
+  });
+
   it("each Stomp opens its own value, not another unit's", () => {
     const stomps = findAll(getApp(), "main [data-info]").filter((b) =>
       b.textContent.includes("Stomp "),
     );
-    const values = new Set(
-      stomps.map((b) => b.textContent.trim().split("Stomp ")[1]),
-    );
+    const valueOf = (/** @type {Element} */ b) =>
+      (b.textContent ?? "").trim().split("Stomp ")[1].split(" S")[0];
+    const values = new Set(stomps.map(valueOf));
     expect(values.size).toBeGreaterThan(1); // D3 and D3+1
     for (const b of stomps) {
-      const value = b.textContent.trim().split("Stomp ")[1];
+      const value = valueOf(b);
       b.click();
       const title = defined(
         byId("info-sheet").querySelector("h2, h3, .font-bold"),

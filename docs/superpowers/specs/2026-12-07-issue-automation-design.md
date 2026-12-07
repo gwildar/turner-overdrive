@@ -36,6 +36,8 @@ gets built until gwildar approves it.
   commits, job logs or uploaded job files. The repo is public, and the
   snapshot is Games Workshop's content.
 - Code from someone else reaching the home runner.
+- Anything able to add `approved` as gwildar other than gwildar (see the token
+  rule under Constraints).
 
 ## Constraints
 
@@ -45,6 +47,13 @@ gets built until gwildar approves it.
   Branches, PRs, merges and tags are made with the `GH_WORKFLOW_TOKEN` secret,
   so CI runs. It's a fine-grained token for this repo only, with read and write
   access to code, issues and pull requests.
+- `GH_WORKFLOW_TOKEN` is a personal token, so anything done with it shows up
+  as gwildar, including adding `approved`. **Claude never holds it.** No job
+  that runs Claude, or runs code Claude wrote, gets the token. That includes
+  the git credentials that `actions/checkout` saves, so checkouts in those jobs
+  use `persist-credentials: false`. Only `publish` jobs hold the token. They
+  run fixed steps from the workflow file, which the token can't change, and
+  they never add `approved`.
 - Claude runs through `anthropics/claude-code-action@v1` with the
   `CLAUDE_CODE_OAUTH_TOKEN` secret.
 - The home runner (`tow-runner.service`, label `tow-rules`) gives each job a fresh
@@ -109,13 +118,19 @@ gwildar chose A on 2026-12-07.
 - **One at a time:** if an open PR with the `auto` label already exists, it
   comments "queued behind #N" and stops. The tag step (4) picks up queued
   issues.
-- **What Claude does:** branches `auto/issue-<N>` from main and implements
-  the approved plan (the current plan comment). It runs `npm run test`,
-  `npm run lint` and `npm run typecheck`. It does the release steps in the
-  same PR: `npm version X.Y.Z --no-git-tag-version` and an update to
-  `src/data/whats-new.js`. Then it opens the PR with the token. The PR
-  body says `Closes #N`, the PR gets the `auto` label, and auto-merge is
-  turned on (`gh pr merge --auto --merge`).
+- **What Claude does (job `build`, no token):** branches `auto/issue-<N>`
+  from main and implements the approved plan (the current plan comment). It
+  runs `npm run test`, `npm run lint` and `npm run typecheck`. It also does
+  the release steps in the same PR: `npm version X.Y.Z --no-git-tag-version`
+  and an update to `src/data/whats-new.js`. Then it commits. The job uploads
+  the new commits as a git bundle, with the PR title and body as a file next
+  to it. That's code that will be public anyway.
+- **Publish (job `publish`, holds the token, never runs repo code):** a fresh
+  runner downloads the bundle. It checks that the bundle holds only
+  `auto/issue-<N>`, based on main, and pushes it with git hooks turned off
+  (`core.hooksPath=/dev/null`). It opens the PR with the token. The PR body
+  says `Closes #N`, the PR gets the `auto` label, and auto-merge is turned on
+  (`gh pr merge --auto --merge`).
 - **Version:** patch for fixes, minor for anything new.
 - **Releases:** releasing in the implementation PR, rather than in a separate
   release PR, differs from the steps in CLAUDE.md. CLAUDE.md gets a line
@@ -138,14 +153,15 @@ gwildar chose A on 2026-12-07.
      main's copy of that file. This is a new script, `scripts/check-verbatim.mjs`.
 - **Fixes (`auto` PRs only):** on a failure, Claude runs in the same
   container with the snapshot and both reports. It fixes the data in the
-  app's own wording, then pushes to the PR branch with the token, which runs
-  the checks again. Claude gets at most 2 attempts per PR. After that, the
-  job adds `needs-gwildar` and comments with the count of differences, not
-  their text.
+  app's own wording and commits. The job runs the copy check again on the
+  new commits, then hands them to a `publish` job, the same way as in step 2.
+  That job pushes to the PR branch, which runs the checks again. Claude gets
+  at most 2 attempts per PR. After that, the job adds `needs-gwildar` and
+  comments with the count of differences, not their text.
 - **What the job may show:** the log gets pass or fail and counts only.
   Reports and Claude's working output stay as files in the container, which
-  is thrown away. The job uploads nothing. Claude's full output is turned
-  off in the log.
+  is thrown away. The only upload is the fix bundle, and only after it has
+  passed the copy check. Claude's full output is turned off in the log.
 - **Branch protection:** `rules` becomes a fourth required check.
 
 ### 4. Merge and tag
@@ -153,13 +169,15 @@ gwildar chose A on 2026-12-07.
 - Auto-merge merges the PR once all 4 required checks pass.
 - `release-tag.yml` (`ubuntu-latest`) runs on a push to main. If the merge
   came from an `auto/issue-*` branch, it tags the merge commit
-  `v<package.json version>` with the token and pushes the tag. Then it
+  `v<package.json version>` with the token and pushes the tag. It reads
+  `package.json` as data and runs no repo code. Then it
   starts the oldest `approved` issue that has no PR yet (the queue in step 2).
 
 ### 5. When things fail
 
 - **A CI check fails** (`test` or `e2e`) on an `auto` PR: Claude gets up to
-  2 fix attempts on the branch, then the PR gets `needs-gwildar`.
+  2 fix attempts on the branch, then the PR gets `needs-gwildar`. Fixes go
+  through a `publish` job, as in step 2.
 - **The runner is down:** the rules check waits. Nothing merges.
 - **Anything unexpected:** `needs-gwildar` plus a comment. The automation
   never retries without limit.

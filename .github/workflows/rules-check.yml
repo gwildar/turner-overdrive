@@ -219,3 +219,31 @@ jobs:
         run: |
           gh pr edit "$PR" --add-label needs-gwildar
           gh pr comment "$PR" --body "@gwildar, rules check: $COUNT problem(s), and no automatic fix left to try or the fix didn't go through."
+
+  # On automated PRs, show "working" while the check (and any fix) runs
+  mark:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'auto/issue-')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr edit "$PR" --add-label working
+
+  unmark:
+    needs: [mark, rules, recheck, publish, stuck]
+    if: always() && needs.mark.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr edit "$PR" --remove-label working || true

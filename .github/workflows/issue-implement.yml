@@ -68,10 +68,12 @@ jobs:
           { echo "plan<<$delim"; jq -r .body "$RUNNER_TEMP/plan.json"; echo "$delim"; } >> "$GITHUB_OUTPUT"
           open=$(gh pr list --label auto --state open --json number,headRefName \
             --jq "[.[] | select(.headRefName != \"auto/issue-$ISSUE\")][0].number // empty")
+          gh api -X POST "repos/$GH_REPO/issues/$ISSUE/reactions" -f content=eyes > /dev/null || true
           if [ -n "$open" ]; then
             gh issue comment "$ISSUE" --body "Approved. Queued behind #$open."
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
+            gh issue edit "$ISSUE" --add-label working
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -171,9 +173,10 @@ jobs:
     secrets:
       GH_WORKFLOW_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
 
+  # However the run ends: take "working" off, and say so if it stopped
   stuck:
     needs: [approval, build, publish]
-    if: failure() && needs.approval.result == 'success'
+    if: always() && needs.approval.outputs.go == 'true'
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -183,6 +186,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
           ISSUE: ${{ needs.approval.outputs.issue }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          FAILED: ${{ needs.build.result != 'success' || needs.publish.result != 'success' }}
         run: |
+          gh issue edit "$ISSUE" --remove-label working || true
+          [ "$FAILED" = true ] || exit 0
           gh issue edit "$ISSUE" --add-label needs-gwildar
           gh issue comment "$ISSUE" --body "@gwildar, the build stopped: $RUN"

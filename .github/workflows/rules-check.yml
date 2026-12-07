@@ -1,0 +1,165 @@
+name: Rules check
+
+# Runs on the home runner, whose job container can read the rules snapshot
+# (Games Workshop's content) at /home/runner/tow-rules. Fails a PR that adds
+# differences from the snapshot, or copies 12+ words of it. On auto/issue-*
+# PRs Claude gets two tries to fix it. The gate scripts always come from
+# main, never from the PR.
+#
+# The repo is public, so this job's log shows only pass/fail, counts and
+# file:line, and nothing from the snapshot leaves the container except a fix
+# bundle that passed the copy check.
+
+on:
+  pull_request:
+
+permissions: {}
+
+env:
+  SNAPSHOT: /home/runner/tow-rules
+
+jobs:
+  rules:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, tow-rules]
+    permissions:
+      contents: read
+    outputs:
+      fixed: ${{ steps.fix.outputs.fixed }}
+      exhausted: ${{ steps.gate.outputs.exhausted }}
+      issue: ${{ steps.gate.outputs.issue }}
+      count: ${{ steps.gate.outputs.count }}
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      BRANCH: ${{ github.event.pull_request.head.ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .base
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - id: gate
+        name: Check against the snapshot
+        run: |
+          set -uo pipefail
+          if [ ! -d .base/scripts/rules-gate ]; then
+            echo "Rules gate not on main yet: passing."
+            echo "count=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          R="$RUNNER_TEMP/rules"
+          mkdir -p "$R"
+          cp -r .base/scripts "$RUNNER_TEMP/gate"
+          cp .base/.github/prompts/rules-fix.md "$RUNNER_TEMP/rules-fix.md"
+          (cd .base && npm ci --no-audit --no-fund > /dev/null 2>&1)
+          npm ci --no-audit --no-fund > /dev/null 2>&1
+          node "$RUNNER_TEMP/gate/compare-tow-data.mjs" --input "$SNAPSHOT" --repo .base --output "$R/base" > /dev/null 2>&1 ||
+            { echo "compare:rules failed on main"; exit 1; }
+          node "$RUNNER_TEMP/gate/compare-tow-data.mjs" --input "$SNAPSHOT" --repo . --output "$R/head" > /dev/null 2>&1 ||
+            { echo "compare:rules failed on this branch"; exit 1; }
+          rm -rf .base
+          ok=true
+          node "$RUNNER_TEMP/gate/rules-gate/new-differences.mjs" "$R/base/comparison.json" "$R/head/comparison.json" --list "$R/new.txt" || ok=false
+          node "$RUNNER_TEMP/gate/rules-gate/check-verbatim.mjs" --snapshot "$SNAPSHOT" --repo . --base "$BASE_SHA" > "$R/copies.out" || ok=false
+          cat "$R/copies.out"
+          tail -n +2 "$R/copies.out" > "$R/copies.txt"
+          count=$(( $(grep -c . "$R/new.txt" || true) + $(grep -c . "$R/copies.txt" || true) ))
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          fixes=$(git log --format=%s "$BASE_SHA..HEAD" | grep -c '^fix(rules):' || true)
+          if [ "$ok" = false ] && [[ $BRANCH =~ ^auto/issue-([0-9]+)$ ]]; then
+            echo "issue=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+            if [ "$fixes" -lt 2 ]; then echo "tryfix=true" >> "$GITHUB_OUTPUT"
+            else echo "exhausted=true" >> "$GITHUB_OUTPUT"; fi
+          fi
+
+      - name: Let Claude fix it
+        if: steps.gate.outputs.tryfix == 'true'
+        run: |
+          git switch -c "$BRANCH"
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+
+      - if: steps.gate.outputs.tryfix == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          show_full_output: false
+          prompt: |
+            Read ${{ runner.temp }}/rules-fix.md and follow it.
+            REPORT_DIR: ${{ runner.temp }}/rules
+            SNAPSHOT: /home/runner/tow-rules
+          claude_args: >-
+            --add-dir ${{ runner.temp }}
+            --add-dir /home/runner/tow-rules
+            --allowedTools Read,Edit,Write,Glob,Grep,Bash(npm run test:*),Bash(npm run lint:*),Bash(npm run typecheck),Bash(npx prettier:*),Bash(npx vitest:*),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)
+            --disallowedTools WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)
+
+      - id: fix
+        name: Check the fix and bundle it
+        if: steps.gate.outputs.tryfix == 'true'
+        run: |
+          set -euo pipefail
+          [ "$(git branch --show-current)" = "$BRANCH" ] || { echo "Wrong branch"; exit 1; }
+          [ -n "$(git rev-list "$HEAD_SHA..HEAD")" ] || { echo "No fix committed"; exit 1; }
+          git diff --quiet "$HEAD_SHA" HEAD -- .github || { echo "Fix changes .github/"; exit 1; }
+          node "$RUNNER_TEMP/gate/rules-gate/check-verbatim.mjs" --snapshot "$SNAPSHOT" --repo . --base "$BASE_SHA"
+          mkdir -p "$RUNNER_TEMP/out"
+          git bundle create "$RUNNER_TEMP/out/b.bundle" "$HEAD_SHA..$BRANCH"
+          echo "fixed=true" >> "$GITHUB_OUTPUT"
+
+      - if: steps.fix.outputs.fixed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rules-fix
+          path: ${{ runner.temp }}/out
+          retention-days: 1
+
+      - name: Result
+        if: steps.gate.outputs.ok == 'false'
+        run: |
+          echo "Rules check failed: ${{ steps.gate.outputs.count }} problem(s)."
+          exit 1
+
+  publish:
+    needs: rules
+    if: always() && needs.rules.outputs.fixed == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish-bundle.yml
+    with:
+      artifact: rules-fix
+      branch: ${{ github.event.pull_request.head.ref }}
+      mode: push
+      issue: ${{ fromJSON(needs.rules.outputs.issue) }}
+    secrets:
+      GH_WORKFLOW_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+
+  stuck:
+    needs: rules
+    if: always() && needs.rules.outputs.exhausted == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          COUNT: ${{ needs.rules.outputs.count }}
+        run: |
+          gh pr edit "$PR" --add-label needs-gwildar
+          gh pr comment "$PR" --body "@gwildar, rules check: $COUNT problem(s) left after 2 fixes."

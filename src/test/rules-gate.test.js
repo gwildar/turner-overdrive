@@ -1,8 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { flattenDifferences } from "../../scripts/rules-gate/flatten.mjs";
+import { newDifferences } from "../../scripts/rules-gate/new-differences.mjs";
 
 // A comparison.json as compare-tow-data.mjs writes it, cut down to one of each
-export const result = {
+const result = {
   units: {
     units: [{ key: "k", changes: [{ kind: "stat", what: "M 4→5" }] }],
     missing: [{ slug: "s", name: "N" }],
@@ -38,5 +39,18 @@ describe("flattenDifferences", () => {
         (k) => k.includes("x") || k.includes("y"),
       ),
     ).toBe(false);
+  });
+});
+
+describe("newDifferences", () => {
+  it("only differences the head adds count", () => {
+    const base = { ...result, items: { diffs: ["e"] } };
+    const head = { ...result, items: { diffs: ["e", "f"] } };
+    expect(newDifferences(base, head)).toEqual(["item:f"]);
+  });
+
+  it("fixing a difference is not a new one", () => {
+    const head = { ...result, items: { diffs: [] } };
+    expect(newDifferences(result, head)).toEqual([]);
   });
 });

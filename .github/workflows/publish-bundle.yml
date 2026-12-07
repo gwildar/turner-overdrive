@@ -29,6 +29,11 @@ on:
         type: string
         required: false
         default: ""
+      prefix:
+        description: For push, the subject prefix every fix commit must have (at most 2 per branch)
+        type: string
+        required: false
+        default: ""
     secrets:
       GH_WORKFLOW_TOKEN:
         required: true
@@ -52,6 +57,7 @@ jobs:
           BRANCH: ${{ inputs.branch }}
           MODE: ${{ inputs.mode }}
           START: ${{ inputs.start }}
+          PREFIX: ${{ inputs.prefix }}
         run: |
           set -euo pipefail
           [[ $BRANCH =~ ^auto/issue-[0-9]+$ ]] || { echo "Bad branch $BRANCH"; exit 1; }
@@ -69,11 +75,17 @@ jobs:
               sha=$START ;;
             push)
               [ -n "$remote" ] || { echo "$BRANCH does not exist"; exit 1; }
+              [[ $PREFIX == fix\(rules\): || $PREFIX == fix\(ci\): ]] || { echo "Bad prefix"; exit 1; }
               git fetch -q "$url" "+refs/heads/$BRANCH:refs/remotes/origin/branch"
               sha=$remote ;;
             *) echo "Bad mode $MODE"; exit 1 ;;
           esac
-          bash "$RUNNER_TEMP/verify-bundle.sh" "$RUNNER_TEMP/in/b.bundle" "$BRANCH" "$sha"
+          if [ "$MODE" = push ]; then
+            bash "$RUNNER_TEMP/verify-bundle.sh" "$RUNNER_TEMP/in/b.bundle" "$BRANCH" "$sha" \
+              "$PREFIX" 2 refs/remotes/origin/main
+          else
+            bash "$RUNNER_TEMP/verify-bundle.sh" "$RUNNER_TEMP/in/b.bundle" "$BRANCH" "$sha"
+          fi
           git push -q "$url" "refs/verified/tip:refs/heads/$BRANCH"
 
       - name: Open the PR and turn on auto-merge

@@ -11,10 +11,6 @@ on:
   issue_comment:
     types: [created]
 
-concurrency:
-  group: issue-${{ github.event.issue.number }}
-  cancel-in-progress: false
-
 permissions: {}
 
 jobs:
@@ -62,6 +58,11 @@ jobs:
   plan:
     needs: gate
     if: needs.gate.outputs.go == 'true'
+    # Job level, so runs whose jobs are skipped (comments from anyone else)
+    # never join the group and can't cancel a pending plan
+    concurrency:
+      group: issue-plan-${{ github.event.issue.number }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -80,7 +81,10 @@ jobs:
           ISSUE: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
-          gh issue view "$ISSUE" --comments > "$RUNNER_TEMP/issue.md"
+          # Claude can read and write only this folder (and the checkout),
+          # never the runner's own files in $RUNNER_TEMP
+          mkdir -p "$RUNNER_TEMP/claude"
+          gh issue view "$ISSUE" --comments > "$RUNNER_TEMP/claude/issue.md"
 
       - uses: anthropics/claude-code-action@v1
         with:
@@ -90,25 +94,21 @@ jobs:
           show_full_output: false
           prompt: |
             Read .github/prompts/plan.md and follow it.
-            ISSUE_FILE: ${{ runner.temp }}/issue.md
-            PLAN_FILE: ${{ runner.temp }}/plan.md
+            ISSUE_FILE: ${{ runner.temp }}/claude/issue.md
+            PLAN_FILE: ${{ runner.temp }}/claude/plan.md
           claude_args: >-
-            --add-dir ${{ runner.temp }}
+            --add-dir ${{ runner.temp }}/claude
             --allowedTools Read,Grep,Glob,Write
             --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)
 
+      # No secret in this step's environment: steps after Claude's can't be
+      # trusted with one. The credential check runs in the post job.
       - id: out
         name: Hand the plan on
-        env:
-          CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           set -euo pipefail
-          plan="$RUNNER_TEMP/plan.md"
+          plan="$RUNNER_TEMP/claude/plan.md"
           [ -s "$plan" ] || { echo "No plan written"; exit 1; }
-          if grep -qF "$CLAUDE_TOKEN" "$plan" || grep -qE 'sk-ant-|ghp_|github_pat_|ghs_' "$plan"; then
-            echo "The plan contains a credential; not posting it."
-            exit 1
-          fi
           {
             echo "plan<<PLAN_EOF_7f3a"
             cat "$plan"
@@ -129,8 +129,14 @@ jobs:
           COMMENT: ${{ needs.gate.outputs.comment }}
           RUNS: ${{ needs.gate.outputs.runs }}
           PLAN: ${{ needs.plan.outputs.plan }}
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           set -euo pipefail
+          if [ -z "$PLAN" ]; then echo "No plan came through"; exit 1; fi
+          if grep -qF -- "$CLAUDE_TOKEN" <<< "$PLAN" || grep -qE 'sk-ant-|ghp_|github_pat_|ghs_' <<< "$PLAN"; then
+            echo "The plan contains a credential; not posting it."
+            exit 1
+          fi
           body="$RUNNER_TEMP/body.md"
           {
             echo "<!-- auto-plan runs=$((RUNS + 1)) -->"

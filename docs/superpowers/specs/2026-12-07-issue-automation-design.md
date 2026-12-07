@@ -158,6 +158,15 @@ gwildar chose A on 2026-12-07.
   That job pushes to the PR branch, which runs the checks again. Claude gets
   at most 2 attempts per PR. After that, the job adds `needs-gwildar` and
   comments with the count of differences, not their text.
+- **Hardening (after review):** the copy check runs before any of the PR's
+  code does, and also checks commit messages and rich text split by bold or
+  italic. A fresh job on the home runner copy-checks the fix bundle again
+  before `publish` pushes it. `publish` itself re-checks that nothing under
+  `.github/` changes, and that fix commits carry the `fix(rules):` or
+  `fix(ci):` prefix, at most 2 per branch. Claude can write only to
+  `$RUNNER_TEMP/claude`, never to the runner's own files. The approval job
+  passes the plan it checked to the build, and refuses if the plan changed
+  after the label went on.
 - **What the job may show:** the log gets pass or fail and counts only.
   Reports and Claude's working output stay as files in the container, which
   is thrown away. The only upload is the fix bundle, and only after it has

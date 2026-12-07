@@ -4,6 +4,8 @@
 //
 // Usage: node scripts/rules-gate/check-verbatim.mjs --snapshot <dir> --repo <checkout> --base <sha>
 //
+// Checks the lines the PR adds and its commit messages.
+//
 // Prints a count and file:line for each copy, never the text (job logs are public).
 
 import fs from "node:fs";
@@ -97,23 +99,59 @@ export function findCopies({ added, snapshotStrings, baseText }) {
   );
 }
 
-/** Every string of n+ words in the snapshot's raw JSON. */
+/**
+ * Every run of text of n+ words in a parsed snapshot JSON value: long plain
+ * strings, and each rich-text node's text joined up (Contentful splits a
+ * paragraph into pieces wherever bold or italic starts or stops).
+ * @param {any} v
+ * @returns {Generator<string>}
+ */
+export function* stringsOf(v) {
+  const long = (s) => s.split(/\s+/).filter(Boolean).length >= N;
+  const textOf = (node) =>
+    typeof node?.value === "string"
+      ? node.value
+      : Array.isArray(node?.content)
+        ? node.content.map(textOf).join("")
+        : "";
+  if (typeof v === "string") {
+    if (long(v)) yield v;
+  } else if (Array.isArray(v)) for (const x of v) yield* stringsOf(x);
+  else if (v && typeof v === "object") {
+    if (typeof v.nodeType === "string" && Array.isArray(v.content)) {
+      const t = textOf(v);
+      if (long(t)) yield t;
+    }
+    for (const x of Object.values(v)) yield* stringsOf(x);
+  }
+}
+
+/** Every run of text of n+ words in the snapshot's raw JSON files. */
 function* snapshotStrings(dir) {
-  const walk = function* (v) {
-    if (typeof v === "string") {
-      if (v.split(/\s+/).length >= N) yield v;
-    } else if (Array.isArray(v)) for (const x of v) yield* walk(x);
-    else if (v && typeof v === "object")
-      for (const x of Object.values(v)) yield* walk(x);
-  };
   for (const f of fs.readdirSync(path.join(dir, "raw"), {
     recursive: true,
   })) {
     if (!String(f).endsWith(".json")) continue;
-    yield* walk(
+    yield* stringsOf(
       JSON.parse(fs.readFileSync(path.join(dir, "raw", String(f)), "utf8")),
     );
   }
+}
+
+/** The PR's commit messages, which are public too, as added lines. */
+function commitMessages(repo, base) {
+  const log = execFileSync(
+    "git",
+    ["-C", repo, "log", "--format=%B%x00", `${base}..HEAD`],
+    { encoding: "utf8", maxBuffer: 1 << 28 },
+  );
+  return log.split("\0").flatMap((msg, i) =>
+    msg.split("\n").map((text, j) => ({
+      file: `(commit message ${i + 1})`,
+      line: j + 1,
+      text,
+    })),
+  );
 }
 
 /** Added lines from git diff --unified=0. */
@@ -154,7 +192,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const repo = arg("--repo");
   const base = arg("--base");
   const hits = findCopies({
-    added: addedLines(repo, base),
+    added: [...addedLines(repo, base), ...commitMessages(repo, base)],
     snapshotStrings: snapshotStrings(arg("--snapshot")),
     baseText: (file) => {
       try {

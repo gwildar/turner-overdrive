@@ -15,10 +15,6 @@ on:
         required: true
         type: number
 
-concurrency:
-  group: issue-${{ github.event.issue.number || inputs.issue }}
-  cancel-in-progress: false
-
 permissions: {}
 
 jobs:
@@ -33,6 +29,7 @@ jobs:
     outputs:
       go: ${{ steps.check.outputs.go }}
       issue: ${{ steps.check.outputs.issue }}
+      plan: ${{ steps.check.outputs.plan }}
     steps:
       - id: check
         env:
@@ -52,9 +49,23 @@ jobs:
           [ "$state" = OPEN ] || { echo "Issue is $state"; exit 1; }
           gh issue view "$ISSUE" --json labels --jq '.labels[].name' | grep -qx approved ||
             { echo "Issue has no approved label"; exit 1; }
-          who=$(gh api --paginate "repos/$GH_REPO/issues/$ISSUE/timeline" \
-            --jq '.[] | select(.event == "labeled" and .label.name == "approved") | .actor.login' | tail -n 1)
+          last=$(gh api --paginate "repos/$GH_REPO/issues/$ISSUE/timeline" \
+            --jq '.[] | select(.event == "labeled" and .label.name == "approved") | "\(.actor.login) \(.created_at)"' | tail -n 1)
+          who=${last%% *}
+          approved_at=${last##* }
           [ "$who" = gwildar ] || refuse "the approved label was added by ${who:-nobody}, not gwildar."
+          # The plan gwildar approved: the one standing when the label went on.
+          # A plan revised after that was never read, so it needs approving again.
+          gh api --paginate "repos/$GH_REPO/issues/$ISSUE/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- auto-plan runs=")))' \
+            | jq -s 'last' > "$RUNNER_TEMP/plan.json"
+          [ "$(jq -r '.body // empty' "$RUNNER_TEMP/plan.json")" ] || refuse "there's no plan to build."
+          updated_at=$(jq -r .updated_at "$RUNNER_TEMP/plan.json")
+          if [[ "$updated_at" > "$approved_at" ]]; then
+            refuse "the plan changed after it was approved. Read the new plan and add the label again."
+          fi
+          delim="PLAN_$(openssl rand -hex 16)"
+          { echo "plan<<$delim"; jq -r .body "$RUNNER_TEMP/plan.json"; echo "$delim"; } >> "$GITHUB_OUTPUT"
           open=$(gh pr list --label auto --state open --json number,headRefName \
             --jq "[.[] | select(.headRefName != \"auto/issue-$ISSUE\")][0].number // empty")
           if [ -n "$open" ]; then
@@ -90,20 +101,19 @@ jobs:
       - run: npm ci
 
       - id: start
-        name: Branch and fetch the approved plan
+        name: Branch and write out the approved plan
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+          PLAN: ${{ needs.approval.outputs.plan }}
         run: |
           set -euo pipefail
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           git switch -c "auto/issue-$ISSUE"
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
-          gh api --paginate "repos/$GH_REPO/issues/$ISSUE/comments" \
-            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- auto-plan runs="))) | .body' \
-            > "$RUNNER_TEMP/plan.md"
-          [ -s "$RUNNER_TEMP/plan.md" ] || { echo "No plan comment"; exit 1; }
+          # Claude can read and write only this folder (and the checkout),
+          # never the runner's own files in $RUNNER_TEMP
+          mkdir -p "$RUNNER_TEMP/claude"
+          printf '%s\n' "$PLAN" > "$RUNNER_TEMP/claude/plan.md"
 
       - uses: anthropics/claude-code-action@v1
         with:
@@ -113,30 +123,33 @@ jobs:
           show_full_output: false
           prompt: |
             Read .github/prompts/implement.md and follow it.
-            PLAN_FILE: ${{ runner.temp }}/plan.md
-            PR_FILE: ${{ runner.temp }}/pr.md
+            PLAN_FILE: ${{ runner.temp }}/claude/plan.md
+            PR_FILE: ${{ runner.temp }}/claude/pr.md
             Issue: #${{ needs.approval.outputs.issue }}
           claude_args: >-
-            --add-dir ${{ runner.temp }}
-            --allowedTools Read,Edit,Write,Glob,Grep,Bash(npm run test:*),Bash(npm run lint:*),Bash(npm run typecheck),Bash(npx prettier:*),Bash(npx vitest:*),Bash(npm version:*),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)
-            --disallowedTools WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)
+            --add-dir ${{ runner.temp }}/claude
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run test:*),Bash(npm run lint:*),Bash(npm run typecheck),Bash(npx prettier:*),Bash(npx vitest:*),Bash(npm version:*),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)"
+            --disallowedTools "WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)"
 
+      # Steps after Claude's can be tampered with (Claude runs npm scripts),
+      # so these checks are a courtesy; publish-bundle.yml re-checks in a
+      # fresh job.
       - name: Check and bundle
         env:
           START: ${{ steps.start.outputs.sha }}
         run: |
           set -euo pipefail
-          if head -n 1 "$RUNNER_TEMP/pr.md" 2>/dev/null | grep -qx BLOCKED; then
+          if head -n 1 "$RUNNER_TEMP/claude/pr.md" 2>/dev/null | grep -qx BLOCKED; then
             echo "Claude could not build the plan"; exit 1
           fi
-          [ -s "$RUNNER_TEMP/pr.md" ] || { echo "No PR description"; exit 1; }
+          [ -s "$RUNNER_TEMP/claude/pr.md" ] || { echo "No PR description"; exit 1; }
           [ "$(git branch --show-current)" = "auto/issue-$ISSUE" ] || { echo "Wrong branch"; exit 1; }
           [ -n "$(git rev-list "$START..HEAD")" ] || { echo "No commits"; exit 1; }
           git diff --quiet "$START" HEAD -- .github || { echo "Changes .github/"; exit 1; }
           npm run test
           mkdir -p "$RUNNER_TEMP/out"
           git bundle create "$RUNNER_TEMP/out/b.bundle" "$START..auto/issue-$ISSUE"
-          cp "$RUNNER_TEMP/pr.md" "$RUNNER_TEMP/out/pr.md"
+          cp "$RUNNER_TEMP/claude/pr.md" "$RUNNER_TEMP/out/pr.md"
 
       - uses: actions/upload-artifact@v4
         with:

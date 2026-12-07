@@ -58,7 +58,10 @@ jobs:
         run: |
           set -euo pipefail
           npm ci
-          gh run view "$RUN_ID" --log-failed > "$RUNNER_TEMP/ci.log" || true
+          # Claude can read and write only this folder (and the checkout),
+          # never the runner's own files in $RUNNER_TEMP
+          mkdir -p "$RUNNER_TEMP/claude"
+          gh run view "$RUN_ID" --log-failed > "$RUNNER_TEMP/claude/ci.log" || true
           git switch -c "$BRANCH"
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
@@ -71,12 +74,14 @@ jobs:
           show_full_output: false
           prompt: |
             Read .github/prompts/ci-fix.md and follow it.
-            CI_LOG: ${{ runner.temp }}/ci.log
+            CI_LOG: ${{ runner.temp }}/claude/ci.log
           claude_args: >-
-            --add-dir ${{ runner.temp }}
-            --allowedTools Read,Edit,Write,Glob,Grep,Bash(npm run test:*),Bash(npm run lint:*),Bash(npm run typecheck),Bash(npx prettier:*),Bash(npx vitest:*),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)
-            --disallowedTools WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)
+            --add-dir ${{ runner.temp }}/claude
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run test:*),Bash(npm run lint:*),Bash(npm run typecheck),Bash(npx prettier:*),Bash(npx vitest:*),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)"
+            --disallowedTools "WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)"
 
+      # Steps after Claude's can be tampered with (Claude runs npm scripts);
+      # publish-bundle.yml re-checks the branch, .github/ and the fix limit.
       - id: bundle
         if: steps.count.outputs.tryfix == 'true'
         run: |
@@ -106,13 +111,16 @@ jobs:
       artifact: ci-fix
       branch: ${{ github.event.workflow_run.head_branch }}
       mode: push
+      prefix: "fix(ci):"
       issue: ${{ fromJSON(needs.fix.outputs.issue) }}
     secrets:
       GH_WORKFLOW_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
 
   stuck:
-    needs: fix
-    if: always() && (needs.fix.outputs.exhausted == 'true' || needs.fix.result == 'failure')
+    needs: [fix, publish]
+    if: >-
+      always() && (needs.fix.outputs.exhausted == 'true' ||
+      needs.fix.result == 'failure' || needs.publish.result == 'failure')
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write

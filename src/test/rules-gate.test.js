@@ -4,6 +4,7 @@ import { newDifferences } from "../../scripts/rules-gate/new-differences.mjs";
 import {
   findCopies,
   normalise,
+  stringsOf,
 } from "../../scripts/rules-gate/check-verbatim.mjs";
 
 // A comparison.json as compare-tow-data.mjs writes it, cut down to one of each
@@ -121,5 +122,26 @@ describe("findCopies", () => {
       "special",
       "rule",
     ]);
+  });
+});
+
+describe("stringsOf", () => {
+  it("joins a rich-text node's pieces, so text split by bold or italic marks is whole", () => {
+    const node = {
+      nodeType: "paragraph",
+      content: [
+        { nodeType: "text", value: "Models with this special rule may " },
+        { nodeType: "text", value: "reroll", marks: [{ type: "bold" }] },
+        { nodeType: "text", value: " any failed To Hit roll when charging" },
+      ],
+    };
+    expect([...stringsOf(node)]).toContain(
+      "Models with this special rule may reroll any failed To Hit roll when charging",
+    );
+  });
+
+  it("still yields long plain strings", () => {
+    const s = "one two three four five six seven eight nine ten eleven twelve";
+    expect([...stringsOf({ a: [s] })]).toContain(s);
   });
 });

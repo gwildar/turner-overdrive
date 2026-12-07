@@ -1,6 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { flattenDifferences } from "../../scripts/rules-gate/flatten.mjs";
 import { newDifferences } from "../../scripts/rules-gate/new-differences.mjs";
+import {
+  findCopies,
+  normalise,
+} from "../../scripts/rules-gate/check-verbatim.mjs";
 
 // A comparison.json as compare-tow-data.mjs writes it, cut down to one of each
 const result = {
@@ -52,5 +56,70 @@ describe("newDifferences", () => {
   it("fixing a difference is not a new one", () => {
     const head = { ...result, items: { diffs: [] } };
     expect(newDifferences(result, head)).toEqual([]);
+  });
+});
+
+describe("findCopies", () => {
+  // Made-up rules-like text: tests never hold snapshot text
+  const snap = [
+    "Models with this special rule may reroll any failed To Hit roll when charging into combat this turn",
+  ];
+  const copied =
+    "models with this special rule may reroll any failed to hit roll when charging";
+
+  it("an added line that copies 12+ snapshot words is caught", () => {
+    const added = [
+      { file: "src/data/rules.js", line: 9, text: `text: "${copied}",` },
+    ];
+    expect(
+      findCopies({ added, snapshotStrings: snap, baseText: () => "" }),
+    ).toEqual([{ file: "src/data/rules.js", line: 9 }]);
+  });
+
+  it("11 words is not a copy", () => {
+    const added = [
+      {
+        file: "f",
+        line: 1,
+        text: "models with this special rule may reroll any failed to hit",
+      },
+    ];
+    expect(
+      findCopies({ added, snapshotStrings: snap, baseText: () => "" }),
+    ).toEqual([]);
+  });
+
+  it("a passage already in main's copy of the file is not a new copy", () => {
+    const added = [{ file: "f", line: 1, text: copied }];
+    expect(
+      findCopies({ added, snapshotStrings: snap, baseText: () => copied }),
+    ).toEqual([]);
+  });
+
+  it("one hit per added line, however many windows match", () => {
+    const added = [{ file: "f", line: 2, text: snap[0] }];
+    expect(
+      findCopies({ added, snapshotStrings: snap, baseText: () => "" }),
+    ).toEqual([{ file: "f", line: 2 }]);
+  });
+
+  it("a copy split over consecutive added lines is caught at its first line", () => {
+    const added = [
+      { file: "f", line: 4, text: "models with this special rule may" },
+      { file: "f", line: 5, text: "reroll any failed to hit roll when" },
+    ];
+    expect(
+      findCopies({ added, snapshotStrings: snap, baseText: () => "" }),
+    ).toEqual([{ file: "f", line: 4 }]);
+  });
+
+  it("punctuation and case don't hide a copy", () => {
+    expect(normalise("Models, with THIS (special) rule")).toEqual([
+      "models",
+      "with",
+      "this",
+      "special",
+      "rule",
+    ]);
   });
 });

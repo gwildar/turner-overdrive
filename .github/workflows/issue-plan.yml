@@ -185,7 +185,7 @@ jobs:
           else
             gh issue comment "$ISSUE" --body-file "$body"
           fi
-          gh issue edit "$ISSUE" --add-label plan-ready
+          gh issue edit "$ISSUE" --add-label plan-ready --remove-label needs-gwildar
 
   # However the run ends: take "working" off, and say so if it stopped
   finish:

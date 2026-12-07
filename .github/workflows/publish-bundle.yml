@@ -72,6 +72,10 @@ jobs:
               [ -z "$remote" ] || { echo "$BRANCH already exists"; exit 1; }
               [[ $START =~ ^[0-9a-f]{40}$ ]] || { echo "Bad start sha"; exit 1; }
               git merge-base --is-ancestor "$START" origin/main || { echo "start is not on main"; exit 1; }
+              # GitHub refuses a new branch whose workflow files differ from
+              # main's (the token has no Workflows permission), so say so first
+              git diff --quiet "$START" origin/main -- .github/workflows ||
+                { echo "Workflows changed on main during the build: approve again to rebuild from main."; exit 1; }
               sha=$START ;;
             push)
               [ -n "$remote" ] || { echo "$BRANCH does not exist"; exit 1; }

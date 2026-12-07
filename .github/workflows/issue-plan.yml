@@ -4,9 +4,10 @@ name: Issue plan
 # marker) and labels it plan-ready. gwildar approves by adding "approved",
 # which starts issue-implement.yml.
 #
-# gwildar's own issues are planned as soon as they're opened. Anyone else's
-# get a fixed comment mentioning gwildar and no Claude run, so they cost
-# nothing, until gwildar adds the "plan" label. Design:
+# Only gwildar starts a plan: by opening an issue, commenting on one, or
+# adding the "plan" label. Anyone else's issue gets a fixed comment
+# mentioning gwildar; their comments are read as context the next time
+# gwildar starts a plan, but never start one. Design:
 # docs/superpowers/specs/2026-12-07-issue-automation-design.md
 
 on:
@@ -27,9 +28,7 @@ jobs:
        (github.event_name == 'issues' && github.event.action == 'labeled' &&
         github.event.label.name == 'plan' && github.event.sender.login == 'gwildar') ||
        (github.event_name == 'issue_comment' &&
-        github.event.comment.user.type != 'Bot' &&
-        (github.event.comment.user.login == 'gwildar' ||
-         github.event.comment.user.login == github.event.issue.user.login)))
+        github.event.comment.user.login == 'gwildar'))
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -47,21 +46,11 @@ jobs:
           ACTION: ${{ github.event.action }}
         run: |
           set -euo pipefail
-          # Someone else's issue: no Claude until gwildar adds "plan"
-          if [ "$AUTHOR" != gwildar ]; then
-            if [ "$ACTION" = opened ]; then
-              gh issue comment "$ISSUE" --body "@gwildar, a new issue from @$AUTHOR. Add the \`plan\` label to have Claude plan it."
-              echo "go=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            by=$(gh api --paginate "repos/$GH_REPO/issues/$ISSUE/timeline" \
-              --jq '.[] | select(.event == "labeled" and .label.name == "plan") | .actor.login' | tail -n 1)
-            if [ "$by" != gwildar ] ||
-               ! gh issue view "$ISSUE" --json labels --jq '.labels[].name' | grep -qx plan; then
-              echo "Not planned: gwildar hasn't added the plan label"
-              echo "go=false" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
+          # Someone else's new issue: tell gwildar, run no Claude
+          if [ "$ACTION" = opened ] && [ "$AUTHOR" != gwildar ]; then
+            gh issue comment "$ISSUE" --body "@gwildar, a new issue from @$AUTHOR. Comment or add the \`plan\` label to have Claude plan it."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           found=$(gh api --paginate "repos/$GH_REPO/issues/$ISSUE/comments" \
             --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- auto-plan runs="))) | "\(.id) \(.body | capture("runs=(?<n>[0-9]+)").n)"' | tail -n 1)

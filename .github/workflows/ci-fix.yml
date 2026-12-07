@@ -1,0 +1,135 @@
+name: CI fix
+
+# When CI fails on an auto/issue-* PR, Claude gets two tries to fix it. Its
+# commit goes out through publish-bundle.yml; Claude never holds
+# GH_WORKFLOW_TOKEN.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  fix:
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'auto/issue-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      fixed: ${{ steps.bundle.outputs.fixed }}
+      exhausted: ${{ steps.count.outputs.exhausted }}
+      issue: ${{ steps.count.outputs.issue }}
+    env:
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: count
+        run: |
+          set -euo pipefail
+          [[ $BRANCH =~ ^auto/issue-([0-9]+)$ ]] || exit 1
+          echo "issue=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          fixes=$(git log --format=%s "origin/main..HEAD" | grep -c '^fix(ci):' || true)
+          if [ "$fixes" -ge 2 ]; then echo "exhausted=true" >> "$GITHUB_OUTPUT"
+          else echo "tryfix=true" >> "$GITHUB_OUTPUT"; fi
+
+      - if: steps.count.outputs.tryfix == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - if: steps.count.outputs.tryfix == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          npm ci
+          # Claude can read and write only this folder (and the checkout),
+          # never the runner's own files in $RUNNER_TEMP
+          mkdir -p "$RUNNER_TEMP/claude"
+          gh run view "$RUN_ID" --log-failed > "$RUNNER_TEMP/claude/ci.log" || true
+          git switch -c "$BRANCH"
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+
+      - if: steps.count.outputs.tryfix == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          show_full_output: false
+          prompt: |
+            Read .github/prompts/ci-fix.md and follow it.
+            CI_LOG: ${{ runner.temp }}/claude/ci.log
+          claude_args: >-
+            --add-dir ${{ runner.temp }}/claude
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run test:*),Bash(npm run lint:*),Bash(npm run typecheck),Bash(npx prettier:*),Bash(npx vitest:*),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)"
+            --disallowedTools "WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)"
+
+      # Steps after Claude's can be tampered with (Claude runs npm scripts);
+      # publish-bundle.yml re-checks the branch, .github/ and the fix limit.
+      - id: bundle
+        if: steps.count.outputs.tryfix == 'true'
+        run: |
+          set -euo pipefail
+          [ "$(git branch --show-current)" = "$BRANCH" ] || { echo "Wrong branch"; exit 1; }
+          [ -n "$(git rev-list "$HEAD_SHA..HEAD")" ] || { echo "No fix committed"; exit 1; }
+          git diff --quiet "$HEAD_SHA" HEAD -- .github || { echo "Fix changes .github/"; exit 1; }
+          npm run test
+          mkdir -p "$RUNNER_TEMP/out"
+          git bundle create "$RUNNER_TEMP/out/b.bundle" "$HEAD_SHA..$BRANCH"
+          echo "fixed=true" >> "$GITHUB_OUTPUT"
+
+      - if: steps.bundle.outputs.fixed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-fix
+          path: ${{ runner.temp }}/out
+          retention-days: 1
+
+  publish:
+    needs: fix
+    if: needs.fix.outputs.fixed == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish-bundle.yml
+    with:
+      artifact: ci-fix
+      branch: ${{ github.event.workflow_run.head_branch }}
+      mode: push
+      prefix: "fix(ci):"
+      issue: ${{ fromJSON(needs.fix.outputs.issue) }}
+    secrets:
+      GH_WORKFLOW_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+
+  stuck:
+    needs: [fix, publish]
+    if: >-
+      always() && (needs.fix.outputs.exhausted == 'true' ||
+      needs.fix.result == 'failure' || needs.publish.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN: ${{ github.event.workflow_run.html_url }}
+        run: |
+          gh pr edit "$BRANCH" --add-label needs-gwildar
+          gh pr comment "$BRANCH" --body "@gwildar, CI still fails after automatic fixes, or the fix couldn't be made: $RUN"

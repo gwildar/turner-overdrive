@@ -4,6 +4,7 @@
 // Usage:
 //   npm run crawl:rules            # take a snapshot first (~50 min)
 //   npm run compare:rules [-- --input ~/tow-rules] [-- --since 2026-06-10]
+//                         [-- --repo <app checkout>] [-- --output <dir>]
 //
 // Reads the raw snapshot written by crawl-tow-rules.mjs and the app's data
 // modules, then writes {input}/comparison.md (full report) and
@@ -18,7 +19,10 @@ import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
 
-const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// --repo: the app checkout whose data is compared (default: this one)
+const REPO = path.resolve(
+  arg("--repo", path.join(path.dirname(fileURLToPath(import.meta.url)), "..")),
+);
 const appModule = (p) => import(path.join(REPO, p));
 
 // ---------------------------------------------------------------------------
@@ -34,6 +38,8 @@ const INPUT = arg("--input", path.join(os.homedir(), "tow-rules")).replace(
   os.homedir(),
 );
 const RAW = path.join(INPUT, "raw");
+// --output: where comparison.json and comparison.md go (default: --input)
+const OUTPUT = path.resolve(arg("--output", INPUT));
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -706,11 +712,12 @@ async function main() {
     await compareRules(since),
   ];
   const result = { meta, since, units, spells, weapons, items, rules };
+  fs.mkdirSync(OUTPUT, { recursive: true });
   fs.writeFileSync(
-    path.join(INPUT, "comparison.json"),
+    path.join(OUTPUT, "comparison.json"),
     JSON.stringify(result, null, 1),
   );
-  fs.writeFileSync(path.join(INPUT, "comparison.md"), report(result));
+  fs.writeFileSync(path.join(OUTPUT, "comparison.md"), report(result));
 
   const count = (k) =>
     units.units.reduce(
@@ -732,7 +739,7 @@ async function main() {
   console.log(
     `Rules:   ${rules.edited.length} edited and ${rules.created.length} new since ${since}; ${rules.unknown.length} used by units with no app entry`,
   );
-  console.log(`\nReport: ${path.join(INPUT, "comparison.md")}`);
+  console.log(`\nReport: ${path.join(OUTPUT, "comparison.md")}`);
 }
 
 main().catch((err) => {

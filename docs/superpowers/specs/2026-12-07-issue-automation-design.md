@@ -85,6 +85,13 @@ gwildar chose A on 2026-12-07.
 | `approved`      | Go: implement, merge and release          | gwildar only |
 | `auto`          | A PR made by the automation               | automation   |
 | `needs-gwildar` | The automation stopped and needs a person | automation   |
+| `working`       | Claude is planning, building or fixing    | automation   |
+
+When a plan or build starts, the issue gets a 👀 reaction (on gwildar's
+comment, when a comment started it) and the `working` label, which comes off
+when the run ends however it ends. The rules check and CI fix put `working`
+on an automated PR while they run. A plan or build that stops also gets
+`needs-gwildar` and a comment linking the run.
 
 ### 1. Plan: `issue-plan.yml` (`ubuntu-latest`)
 

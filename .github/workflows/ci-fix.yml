@@ -133,3 +133,32 @@ jobs:
         run: |
           gh pr edit "$BRANCH" --add-label needs-gwildar
           gh pr comment "$BRANCH" --body "@gwildar, CI still fails after automatic fixes, or the fix couldn't be made: $RUN"
+
+  # Show "working" on the PR while a fix is tried
+  mark:
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'auto/issue-')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: gh pr edit "$BRANCH" --add-label working
+
+  unmark:
+    needs: [mark, fix, publish, stuck]
+    if: always() && needs.mark.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: gh pr edit "$BRANCH" --remove-label working || true

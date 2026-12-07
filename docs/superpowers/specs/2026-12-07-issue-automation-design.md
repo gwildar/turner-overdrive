@@ -19,8 +19,9 @@ gets built until gwildar approves it.
   checks pass, and tags a release. Approving an issue also approves its release.
 - Rules data is checked against the local snapshot (`~/tow-rules/`), never the
   live site.
-- Issues from other people get the same plan, plus a comment that mentions
-  @gwildar.
+- Issues from other people get a comment that mentions @gwildar, and no
+  Claude run until gwildar adds the `plan` label (2026-12-07: so strangers
+  can't spend gwildar's tokens). Then they're planned the same way.
 
 ## Non-goals
 
@@ -78,6 +79,7 @@ gwildar chose A on 2026-12-07.
 
 | Label           | Meaning                                   | Who adds it  |
 | --------------- | ----------------------------------------- | ------------ |
+| `plan`          | Plan someone else's issue                 | gwildar only |
 | `plan-ready`    | A plan is posted and waiting for approval | automation   |
 | `approved`      | Go: implement, merge and release          | gwildar only |
 | `auto`          | A PR made by the automation               | automation   |
@@ -85,8 +87,11 @@ gwildar chose A on 2026-12-07.
 
 ### 1. Plan: `issue-plan.yml` (`ubuntu-latest`)
 
-- **Triggers:** an issue is opened, or a comment is added to an open issue
-  that has no `approved` label yet.
+- **Triggers:** an issue is opened, gwildar adds `plan`, or a comment is
+  added to an open issue that has no `approved` label yet.
+- **Someone else's issue:** when it's opened, a fixed comment mentions
+  @gwildar and Claude doesn't run. Nothing about it runs Claude until the
+  issue's timeline shows gwildar added `plan` (and it's still on).
 - **Who it listens to:** comments from gwildar or from the issue's author.
   Comments from bots, including its own, are ignored.
 - **What Claude does:** reads the issue and the code, then posts one plan

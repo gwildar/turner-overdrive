@@ -1,0 +1,175 @@
+name: Issue implement
+
+# Builds an issue's approved plan once gwildar adds the "approved" label, then
+# hands the commits to publish-bundle.yml, which opens the PR with auto-merge
+# on. Claude never holds GH_WORKFLOW_TOKEN. Design:
+# docs/superpowers/specs/2026-12-07-issue-automation-design.md
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number (it must already carry gwildar's approved label)
+        required: true
+        type: number
+
+concurrency:
+  group: issue-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  approval:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'approved' && github.event.sender.login == 'gwildar')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: read
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+      issue: ${{ steps.check.outputs.issue }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+        run: |
+          set -euo pipefail
+          echo "issue=$ISSUE" >> "$GITHUB_OUTPUT"
+          refuse() {
+            echo "$1"
+            gh issue edit "$ISSUE" --remove-label approved || true
+            gh issue comment "$ISSUE" --body "Not building: $1"
+            exit 1
+          }
+          state=$(gh issue view "$ISSUE" --json state --jq .state)
+          [ "$state" = OPEN ] || { echo "Issue is $state"; exit 1; }
+          gh issue view "$ISSUE" --json labels --jq '.labels[].name' | grep -qx approved ||
+            { echo "Issue has no approved label"; exit 1; }
+          who=$(gh api --paginate "repos/$GH_REPO/issues/$ISSUE/timeline" \
+            --jq '.[] | select(.event == "labeled" and .label.name == "approved") | .actor.login' | tail -n 1)
+          [ "$who" = gwildar ] || refuse "the approved label was added by ${who:-nobody}, not gwildar."
+          open=$(gh pr list --label auto --state open --json number,headRefName \
+            --jq "[.[] | select(.headRefName != \"auto/issue-$ISSUE\")][0].number // empty")
+          if [ -n "$open" ]; then
+            gh issue comment "$ISSUE" --body "Approved. Queued behind #$open."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: approval
+    if: needs.approval.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      start: ${{ steps.start.outputs.sha }}
+    env:
+      ISSUE: ${{ needs.approval.outputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - id: start
+        name: Branch and fetch the approved plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git switch -c "auto/issue-$ISSUE"
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          gh api --paginate "repos/$GH_REPO/issues/$ISSUE/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- auto-plan runs="))) | .body' \
+            > "$RUNNER_TEMP/plan.md"
+          [ -s "$RUNNER_TEMP/plan.md" ] || { echo "No plan comment"; exit 1; }
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_bots: github-actions
+          show_full_output: false
+          prompt: |
+            Read .github/prompts/implement.md and follow it.
+            PLAN_FILE: ${{ runner.temp }}/plan.md
+            PR_FILE: ${{ runner.temp }}/pr.md
+            Issue: #${{ needs.approval.outputs.issue }}
+          claude_args: >-
+            --add-dir ${{ runner.temp }}
+            --allowedTools Read,Edit,Write,Glob,Grep,Bash(npm run test:*),Bash(npm run lint:*),Bash(npm run typecheck),Bash(npx prettier:*),Bash(npx vitest:*),Bash(npm version:*),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)
+            --disallowedTools WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)
+
+      - name: Check and bundle
+        env:
+          START: ${{ steps.start.outputs.sha }}
+        run: |
+          set -euo pipefail
+          if head -n 1 "$RUNNER_TEMP/pr.md" 2>/dev/null | grep -qx BLOCKED; then
+            echo "Claude could not build the plan"; exit 1
+          fi
+          [ -s "$RUNNER_TEMP/pr.md" ] || { echo "No PR description"; exit 1; }
+          [ "$(git branch --show-current)" = "auto/issue-$ISSUE" ] || { echo "Wrong branch"; exit 1; }
+          [ -n "$(git rev-list "$START..HEAD")" ] || { echo "No commits"; exit 1; }
+          git diff --quiet "$START" HEAD -- .github || { echo "Changes .github/"; exit 1; }
+          npm run test
+          mkdir -p "$RUNNER_TEMP/out"
+          git bundle create "$RUNNER_TEMP/out/b.bundle" "$START..auto/issue-$ISSUE"
+          cp "$RUNNER_TEMP/pr.md" "$RUNNER_TEMP/out/pr.md"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auto-issue-${{ needs.approval.outputs.issue }}
+          path: ${{ runner.temp }}/out
+          retention-days: 1
+
+  publish:
+    needs: [approval, build]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish-bundle.yml
+    with:
+      artifact: auto-issue-${{ needs.approval.outputs.issue }}
+      branch: auto/issue-${{ needs.approval.outputs.issue }}
+      mode: create
+      issue: ${{ fromJSON(needs.approval.outputs.issue) }}
+      start: ${{ needs.build.outputs.start }}
+    secrets:
+      GH_WORKFLOW_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+
+  stuck:
+    needs: [approval, build, publish]
+    if: failure() && needs.approval.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ needs.approval.outputs.issue }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue edit "$ISSUE" --add-label needs-gwildar
+          gh issue comment "$ISSUE" --body "@gwildar, the build stopped: $RUN"

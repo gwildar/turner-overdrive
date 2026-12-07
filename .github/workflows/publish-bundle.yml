@@ -24,6 +24,11 @@ on:
         description: The issue number
         type: number
         required: true
+      start:
+        description: For create, the main commit the branch was built from
+        type: string
+        required: false
+        default: ""
     secrets:
       GH_WORKFLOW_TOKEN:
         required: true
@@ -46,6 +51,7 @@ jobs:
           REPO: ${{ github.repository }}
           BRANCH: ${{ inputs.branch }}
           MODE: ${{ inputs.mode }}
+          START: ${{ inputs.start }}
         run: |
           set -euo pipefail
           [[ $BRANCH =~ ^auto/issue-[0-9]+$ ]] || { echo "Bad branch $BRANCH"; exit 1; }
@@ -58,7 +64,9 @@ jobs:
           case "$MODE" in
             create)
               [ -z "$remote" ] || { echo "$BRANCH already exists"; exit 1; }
-              sha=$(git rev-parse origin/main) ;;
+              [[ $START =~ ^[0-9a-f]{40}$ ]] || { echo "Bad start sha"; exit 1; }
+              git merge-base --is-ancestor "$START" origin/main || { echo "start is not on main"; exit 1; }
+              sha=$START ;;
             push)
               [ -n "$remote" ] || { echo "$BRANCH does not exist"; exit 1; }
               git fetch -q "$url" "+refs/heads/$BRANCH:refs/remotes/origin/branch"

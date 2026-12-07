@@ -1,0 +1,86 @@
+name: Publish bundle
+
+# The only workflow, with release-tag.yml, that holds GH_WORKFLOW_TOKEN, a
+# personal token that acts as gwildar. It runs no code from the bundle or any
+# PR: it checks out nothing, runs verify-bundle.sh from main, and pushes with
+# git hooks off. It never adds the approved label.
+
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        description: Artifact holding b.bundle (and pr.md when mode is create)
+        type: string
+        required: true
+      branch:
+        description: auto/issue-<N>
+        type: string
+        required: true
+      mode:
+        description: create (new branch + PR) or push (fast-forward an open PR)
+        type: string
+        required: true
+      issue:
+        description: The issue number
+        type: number
+        required: true
+    secrets:
+      GH_WORKFLOW_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact }}
+          path: ${{ runner.temp }}/in
+
+      - name: Verify and push
+        env:
+          TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ inputs.branch }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          [[ $BRANCH =~ ^auto/issue-[0-9]+$ ]] || { echo "Bad branch $BRANCH"; exit 1; }
+          url="https://x-access-token:${TOKEN}@github.com/${REPO}"
+          git init -q "$RUNNER_TEMP/repo" && cd "$RUNNER_TEMP/repo"
+          git config core.hooksPath /dev/null
+          git fetch -q "$url" "+refs/heads/main:refs/remotes/origin/main"
+          git show origin/main:.github/scripts/verify-bundle.sh > "$RUNNER_TEMP/verify-bundle.sh"
+          remote=$(git ls-remote "$url" "refs/heads/$BRANCH" | cut -f1)
+          case "$MODE" in
+            create)
+              [ -z "$remote" ] || { echo "$BRANCH already exists"; exit 1; }
+              sha=$(git rev-parse origin/main) ;;
+            push)
+              [ -n "$remote" ] || { echo "$BRANCH does not exist"; exit 1; }
+              git fetch -q "$url" "+refs/heads/$BRANCH:refs/remotes/origin/branch"
+              sha=$remote ;;
+            *) echo "Bad mode $MODE"; exit 1 ;;
+          esac
+          bash "$RUNNER_TEMP/verify-bundle.sh" "$RUNNER_TEMP/in/b.bundle" "$BRANCH" "$sha"
+          git push -q "$url" "refs/verified/tip:refs/heads/$BRANCH"
+
+      - name: Open the PR and turn on auto-merge
+        if: inputs.mode == 'create'
+        env:
+          GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ inputs.branch }}
+          ISSUE: ${{ inputs.issue }}
+        run: |
+          set -euo pipefail
+          pr="$RUNNER_TEMP/in/pr.md"
+          title=$(head -n 1 "$pr")
+          { tail -n +3 "$pr"; printf '\n\nCloses #%s\n' "$ISSUE"; } > "$RUNNER_TEMP/body.md"
+          gh pr create --head "$BRANCH" --base main --title "$title" \
+            --body-file "$RUNNER_TEMP/body.md" --label auto
+          gh pr merge "$BRANCH" --auto --merge
+          gh issue edit "$ISSUE" --remove-label plan-ready || true

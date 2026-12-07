@@ -84,7 +84,11 @@ jobs:
           # Claude can read and write only this folder (and the checkout),
           # never the runner's own files in $RUNNER_TEMP
           mkdir -p "$RUNNER_TEMP/claude"
-          gh issue view "$ISSUE" --comments > "$RUNNER_TEMP/claude/issue.md"
+          # Not `gh issue view --comments`: piped, it prints only the comments
+          gh issue view "$ISSUE" --json title,body,author,comments --jq '
+            "# \(.title)\n\nOpened by @\(.author.login)\n\n\(.body)\n"
+            + ([.comments[] | "\n---\n\nComment by @\(.author.login):\n\n\(.body)\n"] | join(""))
+          ' > "$RUNNER_TEMP/claude/issue.md"
 
       - uses: anthropics/claude-code-action@v1
         with:

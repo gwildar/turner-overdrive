@@ -1,0 +1,149 @@
+name: Issue plan
+
+# Posts one living plan per issue (a comment starting with the auto-plan
+# marker) and labels it plan-ready. gwildar approves by adding "approved",
+# which starts issue-implement.yml. Design:
+# docs/superpowers/specs/2026-12-07-issue-automation-design.md
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  gate:
+    if: >-
+      github.event.issue.state == 'open' &&
+      !github.event.issue.pull_request &&
+      !contains(github.event.issue.labels.*.name, 'approved') &&
+      (github.event_name == 'issues' ||
+       (github.event.comment.user.type != 'Bot' &&
+        (github.event.comment.user.login == 'gwildar' ||
+         github.event.comment.user.login == github.event.issue.user.login)))
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    outputs:
+      go: ${{ steps.count.outputs.go }}
+      runs: ${{ steps.count.outputs.runs }}
+      comment: ${{ steps.count.outputs.comment }}
+    steps:
+      - id: count
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          found=$(gh api --paginate "repos/$GH_REPO/issues/$ISSUE/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- auto-plan runs="))) | "\(.id) \(.body | capture("runs=(?<n>[0-9]+)").n)"' | tail -n 1)
+          comment=${found%% *}
+          runs=${found##* }
+          runs=${runs:-0}
+          echo "comment=$comment" >> "$GITHUB_OUTPUT"
+          echo "runs=$runs" >> "$GITHUB_OUTPUT"
+          if [ "$runs" -ge 5 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            if ! gh issue view "$ISSUE" --json labels --jq '.labels[].name' | grep -qx needs-gwildar; then
+              gh issue edit "$ISSUE" --add-label needs-gwildar
+              gh issue comment "$ISSUE" --body "The plan has been revised 5 times, the most it will be automatically. @gwildar, over to you."
+            fi
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  plan:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      plan: ${{ steps.out.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Gather the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          gh issue view "$ISSUE" --comments > "$RUNNER_TEMP/issue.md"
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_non_write_users: "*"
+          show_full_output: false
+          prompt: |
+            Read .github/prompts/plan.md and follow it.
+            ISSUE_FILE: ${{ runner.temp }}/issue.md
+            PLAN_FILE: ${{ runner.temp }}/plan.md
+          claude_args: >-
+            --add-dir ${{ runner.temp }}
+            --allowedTools Read,Grep,Glob,Write
+            --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)
+
+      - id: out
+        name: Hand the plan on
+        env:
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          plan="$RUNNER_TEMP/plan.md"
+          [ -s "$plan" ] || { echo "No plan written"; exit 1; }
+          if grep -qF "$CLAUDE_TOKEN" "$plan" || grep -qE 'sk-ant-|ghp_|github_pat_|ghs_' "$plan"; then
+            echo "The plan contains a credential; not posting it."
+            exit 1
+          fi
+          {
+            echo "plan<<PLAN_EOF_7f3a"
+            cat "$plan"
+            echo "PLAN_EOF_7f3a"
+          } >> "$GITHUB_OUTPUT"
+
+  post:
+    needs: [gate, plan]
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          COMMENT: ${{ needs.gate.outputs.comment }}
+          RUNS: ${{ needs.gate.outputs.runs }}
+          PLAN: ${{ needs.plan.outputs.plan }}
+        run: |
+          set -euo pipefail
+          body="$RUNNER_TEMP/body.md"
+          {
+            echo "<!-- auto-plan runs=$((RUNS + 1)) -->"
+            if [ "$AUTHOR" != gwildar ]; then
+              echo "@gwildar, a plan for an issue from @$AUTHOR:"
+              echo
+            fi
+            printf '%s\n\n' "$PLAN"
+            echo "_Add the \`approved\` label to build and release this, or comment to change the plan._"
+          } > "$body"
+          if [ -n "$COMMENT" ]; then
+            gh api -X PATCH "repos/$GH_REPO/issues/comments/$COMMENT" -F "body=@$body" > /dev/null
+          else
+            gh issue comment "$ISSUE" --body-file "$body"
+          fi
+          gh issue edit "$ISSUE" --add-label plan-ready

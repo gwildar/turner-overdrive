@@ -112,6 +112,7 @@ jobs:
           set -euo pipefail
           pr="$RUNNER_TEMP/in/pr.md"
           title=$(head -n 1 "$pr")
+          [ -n "$(tr -d '[:space:]' <<< "$title")" ] || { echo "::error::pr.md's first line, the PR title, is blank"; exit 1; }
           { tail -n +3 "$pr"; printf '\n\nCloses #%s\n' "$ISSUE"; } > "$RUNNER_TEMP/body.md"
           gh pr create --head "$BRANCH" --base main --title "$title" \
             --body-file "$RUNNER_TEMP/body.md" --label auto --label ready-to-test

@@ -77,6 +77,19 @@ describe("findCopies", () => {
     ).toEqual([{ file: "src/data/rules.js", line: 9 }]);
   });
 
+  it("a passage copied into two places is caught at both", () => {
+    const added = [
+      { file: "src/data/a.js", line: 3, text: copied },
+      { file: "src/data/b.js", line: 7, text: copied },
+    ];
+    expect(
+      findCopies({ added, snapshotStrings: snap, baseText: () => "" }),
+    ).toEqual([
+      { file: "src/data/a.js", line: 3 },
+      { file: "src/data/b.js", line: 7 },
+    ]);
+  });
+
   it("11 words is not a copy", () => {
     const added = [
       {

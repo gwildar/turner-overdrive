@@ -3,6 +3,8 @@
 Date: 2026-12-07. Background and earlier decisions are in the design doc
 "turner-overdrive: issue automation & self-hosted runner" (claude.ai).
 
+> **Update 2026-12-08:** the home runner is retired. The `rules` check now runs on GitHub's machines and reads the snapshot from a private R2 bucket (#335). Where this document says "home runner", read that.
+
 ## Why
 
 Handling issues by hand takes time. The goal is to have Claude take a GitHub issue

@@ -1,5 +1,7 @@
 # Issue automation Implementation Plan
 
+> **Update 2026-12-08:** the home runner is retired. The `rules` check now runs on GitHub's machines and reads the snapshot from a private R2 bucket (#335). Where this document says "home runner", read that.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** GitHub issues go from plan to approval (an `approved` label added by gwildar), then to a merged PR and a tagged release. Rules data is checked against `~/tow-rules` on the home runner.

@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { defined } from "./typed.js";
 import fs from "node:fs";
 import { parseArmyList } from "../army.js";
 import {
@@ -693,6 +694,98 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
       a: "1",
       ws: "4",
     });
+  });
+
+  it("Unit Strength 5: Orion is Monstrous Infantry (3), each Hound a War Beast (1); T6", () => {
+    const o = defined(orion());
+    expect(o.unitStrength).toBe(5);
+    expect(o.stats[0].T).toBe("6");
+  });
+
+  it("his Hounds die apart from him: Unit Strength, their row and his losses follow", async () => {
+    const { casualtiesOf } = await import("../context/casualties.js");
+    const { buildCombatEntries } = await import("../context/combat-data.js");
+    const { renderCasualtyControls } = await import("../context/losses.js");
+    const { saveCasualties } = await import("../state.js");
+    localStorage.clear();
+    const army = parseArmyList(
+      JSON.parse(
+        fs.readFileSync("src/test/fixtures/wood-elf-realms.owb.json", "utf8"),
+      ),
+    );
+    startGame(army);
+    const o = defined(army.units.find((u) => /Orion/.test(u.name)));
+    const card = () =>
+      defined(buildCombatEntries(army).find((c) => c.unitId === o.id));
+    const hounds = () =>
+      (card().fighters ?? []).find((f) => /Hound/.test(f.name ?? ""));
+    expect(casualtiesOf(o).companions).toMatchObject({
+      max: 2,
+      lost: 0,
+      left: 2,
+    });
+    expect(card().unitStrength).toBe(5);
+    // a stepper for the Hounds beside his Wounds
+    const html = renderCasualtyControls(o.id, casualtiesOf(o), {
+      character: true,
+    });
+    expect(html).toContain("Hounds");
+    expect(html).toContain(`data-casualty-unit="${o.id}:companions"`);
+
+    saveCasualties(`${o.id}:companions`, 1);
+    expect(card().unitStrength).toBe(4);
+    expect(hounds()?.name).toBe("Hound of Orion (x1)");
+
+    saveCasualties(`${o.id}:companions`, 2);
+    expect(card().unitStrength).toBe(3);
+    expect(hounds()).toBeUndefined();
+    expect(casualtiesOf(o).destroyed).toBe(false);
+
+    // Orion slain, a Hound left: the unit isn't gone
+    saveCasualties(`${o.id}:companions`, 1);
+    saveCasualties(o.id, 5);
+    expect(casualtiesOf(o).destroyed).toBe(false);
+    expect(card().unitStrength).toBe(1);
+    saveCasualties(`${o.id}:companions`, 2);
+    expect(casualtiesOf(o).destroyed).toBe(true);
+  });
+
+  it("Spectral Hounds shows while a Hound remains, and goes with the last", async () => {
+    const { opponentPhaseInfo } = await import("../context/chips.js");
+    const { yourRulesAt } = await import("../context/special-rules-context.js");
+    const { PHASES } = await import("../phases.js");
+    const { saveCasualties } = await import("../state.js");
+    localStorage.clear();
+    const army = parseArmyList(
+      JSON.parse(
+        fs.readFileSync("src/test/fixtures/wood-elf-realms.owb.json", "utf8"),
+      ),
+    );
+    startGame(army);
+    const o = defined(army.units.find((u) => /Orion/.test(u.name)));
+    const shooting = defined(PHASES.find((p) => p.id === "shooting"));
+    const atTheirShoot = () =>
+      [...opponentPhaseInfo(army, shooting).values()]
+        .flat()
+        .some((c) => c.name.startsWith("Spectral Hounds"));
+    const inCombat = () =>
+      yourRulesAt(army, "choose-fight").some(
+        ({ unit, rule }) =>
+          unit.id === o.id && rule.displayName === "Spectral Hounds",
+      );
+    expect(atTheirShoot()).toBe(true);
+    expect(inCombat()).toBe(true);
+    saveCasualties(`${o.id}:companions`, 1);
+    expect(atTheirShoot()).toBe(true);
+    saveCasualties(`${o.id}:companions`, 2);
+    expect(atTheirShoot()).toBe(false);
+    expect(inCombat()).toBe(false);
+    // nor in his combat card's rules
+    const { buildCombatEntries } = await import("../context/combat-data.js");
+    const card = defined(
+      buildCombatEntries(army).find((c) => c.unitId === o.id),
+    );
+    expect(card.combatRules?.join()).not.toMatch(/Spectral Hounds/);
   });
 
   it('named gear finds "The Spear of Kurnous": he fights and throws with it', () => {

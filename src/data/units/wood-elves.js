@@ -593,12 +593,13 @@ const UNITS = {
         I: "8",
         M: "9",
         S: "5",
-        T: "5",
+        T: "6",
         W: "5",
         BS: "6",
         Ld: "10",
         WS: "8",
         Name: "Orion, the King in the Woods",
+        troopType: ["MI", "NCh"],
       },
       {
         A: "1",
@@ -610,10 +611,13 @@ const UNITS = {
         BS: "0",
         Ld: "6",
         WS: "4",
-        // two of them (the rules index)
-        Name: "Hound of Orion (x2)",
-        // beside Orion, fighting in its own row
+        Name: "Hound of Orion",
+        // beside Orion, fighting in its own row; two of them, lost apart
+        // from him (Orion and his Hounds are one unit)
         companion: true,
+        count: 2,
+        lossLabel: "Hounds",
+        troopType: ["WB"],
         equipment: ["Hand weapon"],
       },
     ],

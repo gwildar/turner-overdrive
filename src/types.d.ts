@@ -88,6 +88,9 @@ export interface RulePhase {
   /** Only on units that can shoot (a shooting weapon or a breath attack):
    * Poisoned Attacks at Shoot means nothing to Doomfire Warlocks. */
   shootersOnly?: boolean;
+  /** Only while one of the unit's companions is left: Spectral Hounds
+   *  means nothing once Orion's last Hound is gone. */
+  whileCompanions?: boolean;
   table?: Record<string, string>[];
 }
 
@@ -378,6 +381,10 @@ export interface UnitProfile {
   crewed?: boolean;
   /** A model that fights beside the first in its own row (Orion's Hounds) */
   companion?: boolean;
+  /** How many companion models of this profile (2 Hounds of Orion) */
+  count?: number;
+  /** The companions' name on the casualty stepper ("Hounds") */
+  lossLabel?: string;
   Fly?: string;
   Regen?: string;
   "Magic-Res"?: string;
@@ -1190,6 +1197,10 @@ export interface UnitStatus {
 
 /** A unit's losses and what they're worth to the opponent. */
 export interface Casualties {
+  /** Companions lost apart from the first model (Orion's Hounds), and their stepper's label */
+  companions?: { max: number; lost: number; left: number; label: string };
+  /** A unit with companions: its Unit Strength now */
+  unitStrengthLeft?: number;
   /** Models for a unit, Wounds for a single model */
   kind: "models" | "wounds";
   /** Starting models or Wounds */

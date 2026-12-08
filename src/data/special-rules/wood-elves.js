@@ -269,7 +269,11 @@ const RULES = [
   {
     id: "spectral hounds",
     displayName: "Spectral Hounds",
-    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
+    // nothing to it once the last Hound is gone
+    phases: [
+      { subPhaseId: "choose-fight", whileCompanions: true },
+      { subPhaseId: "shoot", opponentOnly: true, whileCompanions: true },
+    ],
     description:
       "Hounds of Orion can only be wounded by magical attacks. In addition, whilst one or more Hounds of Orion remains, Orion himself cannot be targeted by enemy shooting.",
   },

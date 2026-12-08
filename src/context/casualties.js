@@ -12,7 +12,12 @@
  */
 import { getCasualties, getUnitStatuses } from "../state.js";
 import { joinedCharacters } from "../utils/characters.js";
-import { isBigMount, mountedTW } from "../parsers/resolve.js";
+import {
+  isBigMount,
+  mountedTW,
+  companionsOf,
+  companionUS,
+} from "../parsers/resolve.js";
 import { hasRule } from "../helpers.js";
 
 /**
@@ -31,6 +36,12 @@ function startingWounds(unit) {
  * @param {string} unitId
  */
 export const crewKey = (unitId) => `${unitId}:crew`;
+
+/**
+ * The key a unit's companions' losses are saved under (Orion's Hounds)
+ * @param {string} unitId
+ */
+export const companionsKey = (unitId) => `${unitId}:companions`;
 
 /**
  * A war machine's crew Wounds (split profile: its second profile), or
@@ -75,14 +86,37 @@ export function casualtiesOf(unit, { unitFleeing = false } = {}) {
       : null;
   // the model goes when either is at zero; the fuller loss counts
   const left = Math.min(max - lost, crew ? crew.left * (max / crew.max) : max);
+  // models beside the first, lost apart from it (Orion's Hounds): the unit
+  // is gone when the first model and they all are
+  const profiles = companionsOf(unit);
+  const companionMax = profiles.reduce((n, s) => n + (s.count ?? 1), 0);
+  const companions = companionMax
+    ? (() => {
+        const gone = Math.min(all[companionsKey(unit.id)] ?? 0, companionMax);
+        return {
+          max: companionMax,
+          lost: gone,
+          left: companionMax - gone,
+          label: profiles[0].lossLabel ?? "Models",
+        };
+      })()
+    : null;
   const status = getUnitStatuses()[unit.id] ?? {};
-  const destroyed = Boolean(status.destroyed) || left <= 0;
+  const destroyed =
+    Boolean(status.destroyed) || (left <= 0 && !(companions?.left ?? 0));
   const fleeing = !destroyed && (Boolean(status.fleeing) || unitFleeing);
   // the 25% rule: a unit's models, or a single model's Wounds when its
   // Unit Strength is its Wounds (monsters); not a lone character
-  const quarterApplies = kind === "models" || (unit.unitStrength ?? 0) === max;
+  // with companions, by Unit Strength (Orion 3, a Hound 1)
+  const usStart = unit.unitStrength ?? 0;
+  const usLeft = companions
+    ? unitStrengthLeft(unit, left, companions.left)
+    : usStart;
+  const quarterApplies = !companions && (kind === "models" || usStart === max);
   const quarterAt = Math.floor(max * 0.25);
-  const quarter = quarterApplies && !destroyed && left <= quarterAt;
+  const quarter = companions
+    ? !destroyed && usLeft <= Math.floor(usStart * 0.25)
+    : quarterApplies && !destroyed && left <= quarterAt;
   const points = unit.points ?? 0;
   const half = Math.ceil(points / 2);
   const reason = destroyed
@@ -111,7 +145,23 @@ export function casualtiesOf(unit, { unitFleeing = false } = {}) {
         : null,
     points,
     ...(crew ? { crew } : {}),
+    ...(companions ? { companions, unitStrengthLeft: usLeft } : {}),
   };
+}
+
+/**
+ * A unit with companions' Unit Strength now: the first model's while it
+ * has Wounds, and each companion left's (Orion 3, each Hound 1)
+ * @param {import("../types").Unit} unit
+ * @param {number} left - the first model's Wounds left
+ * @param {number} companionsLeft
+ */
+function unitStrengthLeft(unit, left, companionsLeft) {
+  const profiles = companionsOf(unit);
+  const per = profiles.length ? companionUS(profiles[0]) : 1;
+  const all = profiles.reduce((n, s) => n + companionUS(s) * (s.count ?? 1), 0);
+  const first = (unit.unitStrength ?? 0) - all;
+  return (left > 0 ? first : 0) + companionsLeft * per;
 }
 
 /**

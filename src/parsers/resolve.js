@@ -237,6 +237,27 @@ function usPerModelFor(troopType, profile) {
 const TROOP_TYPE_MARKERS = new Set(["Ch", "NCh"]);
 
 /**
+ * A unit's companion profiles: models beside the first, in the same unit
+ * (Orion's Hounds)
+ * @param {{ stats?: any[] }} unit
+ * @returns {any[]}
+ */
+export function companionsOf(unit) {
+  return (unit.stats ?? []).slice(1).filter((s) => s.companion);
+}
+
+/**
+ * A companion model's Unit Strength, by its troop type
+ * @param {any} s - its profile
+ */
+export function companionUS(s) {
+  const type = (s.troopType ?? []).find(
+    (/** @type {string} */ t) => !TROOP_TYPE_MARKERS.has(t),
+  );
+  return type !== undefined ? usPerModelFor(type, s) : 1;
+}
+
+/**
  * Compute unit strength for a canonical unit.
  * For a character on a monster mount (mount.wBonus > 0), returns mount US + 1.
  * Otherwise derives US per model from the unit's primary troop type × model count.
@@ -280,6 +301,9 @@ export function computeUnitStrength(unit) {
       dPrimary !== undefined ? usPerModelFor(dPrimary, d.stats?.[0]) : 1;
     baseUS += dUsPerModel * (d.strength || 1);
   }
+
+  // models fighting beside the first, in its unit (Orion's Hounds)
+  for (const s of companionsOf(unit)) baseUS += companionUS(s) * (s.count ?? 1);
 
   return baseUS;
 }

@@ -174,9 +174,17 @@ export function renderStartOfTurnRolls(army) {
  * @param {(unit: import("../types").Unit) => [string, import("../data/buffs.js").Buff][]} [extra]
  */
 function renderAbilities(army, table, title, intro, extra = () => []) {
+  // a joined character's Stupidity is its unit's: one test, on the unit
+  const { isJoined, joinedTo } = joinedCharacters(army);
+  /** @param {import("../types").Unit} unit @param {string} id */
+  const has = (unit, id) =>
+    id === "stupidity"
+      ? !isJoined(unit.id) &&
+        [unit, ...joinedTo(unit.id)].some((m) => hasRule(m, id))
+      : hasRule(unit, id);
   const rows = army.units.flatMap((unit) => [
     ...Object.entries(table)
-      .filter(([id]) => hasRule(unit, id))
+      .filter(([id]) => has(unit, id))
       .map(([id, buff]) => ({ unit, id, buff })),
     // the unit's items that work the same way
     ...extra(unit).map(([id, buff]) => ({ unit, id, buff })),

@@ -1134,13 +1134,14 @@ export const computeImpactHits = (mount, specialRules) =>
  * Derive spell selection behaviour from resolved magic items and special rules.
  * @param {import("../types").ResolvedMagicItem[]} magicItems
  * @param {import("../types").ResolvedRule[]} specialRules
- * @returns {{ canChoose: boolean, multiLore: boolean, maxSpells: number|null }}
+ * @returns {import("../types").SpellSelectionMode}
  */
 export function deriveSpellSelectionMode(magicItems, specialRules) {
   const itemNames = magicItems.map((i) => i.name.toLowerCase());
   return {
     canChoose: itemNames.includes("lore familiar"),
     multiLore: itemNames.includes("arcane familiar"),
+    wizardingHat: itemNames.includes("wizarding hat"),
     maxSpells: specialRules.some((r) => r.id === "cursed coven") ? 1 : null,
   };
 }

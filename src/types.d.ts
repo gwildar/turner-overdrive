@@ -721,6 +721,8 @@ export interface SpellSelectionMode {
   canChoose: boolean;
   /** Arcane Familiar: choose from all lores. */
   multiLore: boolean;
+  /** Wizarding Hat: one spell from any lore, plus any signature spell. */
+  wizardingHat: boolean;
   /** Cursed Coven: only one spell. */
   maxSpells: number | null;
 }

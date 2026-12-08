@@ -523,6 +523,17 @@ function withStatMods(stats, rules) {
   });
 }
 
+/** The Lores of Magic a Wizarding Hat's spell may come from */
+const HAT_LORES = [
+  "battle-magic",
+  "daemonology",
+  "dark-magic",
+  "elementalism",
+  "high-magic",
+  "illusion",
+  "necromancy",
+];
+
 /**
  * A unit of an army list, with the rules data applied
  * @param {import("../types").ListUnit} u
@@ -662,6 +673,11 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     [...equipment, rulesText].join(", "),
     ruleset.loreRemaps,
   );
+  // a Wizarding Hat makes its wearer a Level 1 Wizard (a real Wizard keeps
+  // their own lores and level)
+  const hatWizard = spellSelectionMode.wizardingHat && lores.length === 0;
+  if (hatWizard) lores.push(...HAT_LORES);
+  else spellSelectionMode.wizardingHat = false;
   const isCaster = lores.length > 0;
 
   /** @type {Omit<import("../types").Unit, "unitStrength">} */
@@ -701,7 +717,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     detachments: u.detachments.map((det) => parseDetachment(det, ruleset)),
     ...commandFlagsOf(u.command),
     isCaster,
-    wizardLevel: isCaster ? u.wizardLevel : null,
+    wizardLevel: hatWizard ? 1 : isCaster ? u.wizardLevel : null,
     lores,
     spellSelectionMode,
     activeLore: u.activeLore || null,

@@ -62,16 +62,16 @@ export function renderFleeContext(army) {
     "movement",
     "Flee Rolls",
     `
-      <p class="text-xs text-wh-muted mb-2">These units roll their flee distance differently:</p>
+      <p class="text-xs text-wh-muted mb-2">These units roll their flee distance differently, or may roll extra dice:</p>
       <div class="space-y-1">
         ${[...groups.values()]
           .map(({ roll, names }) => {
             const notes = [
-              roll.swiftstride ? "Swiftstride: may add +D6" : "",
+              roll.swiftstride ? "Swiftstride: may roll an additional D6" : "",
               roll.resolute ? "Resolute: \u22121 (minimum 1)" : "",
               roll.rerollOnes ? "Re-roll natural 1s" : "",
             ].filter(Boolean);
-            const dice = `<span class="${DIE}">2D6</span>${roll.swiftstride ? `<span class="text-wh-muted text-xs">+</span><span class="${DIE} opacity-80">D6</span>` : ""}${roll.resolute ? `<span class="font-mono text-sm text-wh-red">\u22121</span>` : ""}`;
+            const dice = `<span class="${DIE}">2D6</span>${roll.swiftstride ? `<span class="text-wh-muted text-xs">+</span><span class="${DIE} border border-dashed border-wh-phase-movement bg-transparent opacity-80">D6</span><span class="text-wh-muted text-[10px]">optional</span>` : ""}${roll.resolute ? `<span class="font-mono text-sm text-wh-red">\u22121</span>` : ""}`;
             return `
           <div class="text-sm py-1.5 px-2 rounded bg-wh-card">
             <div class="flex justify-between items-center gap-2">

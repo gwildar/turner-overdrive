@@ -181,3 +181,28 @@ describe("core lore choice persists", () => {
     expect(reloaded.activeLore).toBe(newLore);
   });
 });
+
+describe("renderSpellSelection — signature spells grouped by lore", () => {
+  const caster = testUnit({
+    id: "sig.t",
+    name: "Sig Caster",
+    lores: ["elementalism"],
+    factionLores: ["athel-loren"],
+    activeLore: "elementalism",
+    spellSelectionMode: { canChoose: false, multiLore: false, maxSpells: null },
+  });
+
+  it("gives each lore its own heading, the core lore first", () => {
+    const html = renderSpellSelection([caster]);
+    expect(html).not.toContain("Signature Spells:");
+    const core = html.indexOf("Elementalism:");
+    const faction = html.indexOf("Lore of Athel Loren:");
+    expect(core).toBeGreaterThan(-1);
+    expect(faction).toBeGreaterThan(core);
+  });
+
+  it("keeps the spell keys", () => {
+    const html = renderSpellSelection([caster]);
+    expect(html).toContain('data-spell-key="athel-loren:S:');
+  });
+});

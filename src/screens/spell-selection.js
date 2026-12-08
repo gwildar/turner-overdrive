@@ -261,17 +261,12 @@ function hatSpells(loreKey, caster, unitSelections) {
 }
 
 /**
- * A signature spell's checkbox, with the lore it's from
- * @param {{ loreKey: string, loreName: string, loreClass: string, spell: import("../types").Spell }} sig
- *   loreClass: the core lore's name muted, a faction lore's purple
+ * A signature spell's checkbox
+ * @param {{ loreKey: string, spell: import("../types").Spell }} sig
  * @param {string} unitId
  * @param {Record<string, boolean>} unitSelections
  */
-function signatureCheckbox(
-  { loreKey, loreName, loreClass, spell },
-  unitId,
-  unitSelections,
-) {
+function signatureCheckbox({ loreKey, spell }, unitId, unitSelections) {
   const spellKey = `${loreKey}:${spell.num}:${spell.name}`;
   return `
             <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer">
@@ -280,7 +275,6 @@ function signatureCheckbox(
                 ${unitSelections[spellKey] ? "checked" : ""} />
               <span class="font-mono text-xs text-wh-muted w-4">S</span>
               <span class="text-wh-text flex-1">${spell.name}</span>
-              <span class="text-xs ${loreClass}">${loreName}</span>
               <span class="spell-type-${spell.type} text-xs">${getSpellTypeLabel(spell.type)}</span>
               <span class="text-wh-accent font-mono text-xs">${spell.cv}</span>
             </label>
@@ -318,37 +312,38 @@ function renderCasterSpells(
     `;
   }
 
-  // the core lore's signature spells, then its faction lores'
-  const signatures = [
-    ...coreLore.spells
-      .filter((s) => s.num === "S")
-      .map((spell) => ({
-        loreKey: coreLoreKey,
-        loreName: coreLore.name,
-        loreClass: "text-wh-muted",
-        spell,
+  // one group per lore: the core lore's signature spells, then each faction lore's
+  const loreGroups = [
+    { loreKey: coreLoreKey, lore: coreLore, headClass: "text-wh-muted" },
+    ...factionLoreKeys
+      .filter((fKey) => LORES[fKey])
+      .map((fKey) => ({
+        loreKey: fKey,
+        lore: LORES[fKey],
+        headClass: "text-wh-purple",
       })),
-    ...factionLoreKeys.flatMap((fKey) =>
-      (LORES[fKey]?.spells ?? [])
+  ]
+    .map((g) => ({
+      ...g,
+      signatures: g.lore.spells
         .filter((s) => s.num === "S")
-        .map((spell) => ({
-          loreKey: fKey,
-          loreName: LORES[fKey].name,
-          loreClass: "text-wh-purple",
-          spell,
-        })),
-    ),
-  ];
+        .map((spell) => ({ loreKey: g.loreKey, spell })),
+    }))
+    .filter((g) => g.signatures.length > 0);
   const numberedSpells = coreLore.spells.filter((s) => s.num !== "S");
 
-  let html = `
+  let html = loreGroups
+    .map(
+      (g) => `
     <div class="mb-3">
-      <div class="text-xs text-wh-muted mb-1">Signature Spells:</div>
+      <div class="text-xs ${g.headClass} mb-1">${g.lore.name}:</div>
       <div class="space-y-1">
-        ${signatures.map((sig) => signatureCheckbox(sig, caster.id, unitSelections)).join("")}
+        ${g.signatures.map((sig) => signatureCheckbox(sig, caster.id, unitSelections)).join("")}
       </div>
     </div>
-  `;
+  `,
+    )
+    .join("");
   if (numberedSpells.length > 0) {
     html += `
       <div>

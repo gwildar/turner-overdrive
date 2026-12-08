@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.26.0 (2026-12-08)
+
+### New
+
+- **Signature Spells by Lore**: On the spell screen, a caster's signature spells are grouped under a heading for each lore: the core lore first, then each faction lore. Your saved picks are unchanged.
+
 ## 5.25.1 (2026-12-08)
 
 ### Fixes

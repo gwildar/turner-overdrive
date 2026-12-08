@@ -14,4 +14,6 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [];
+export const WHATS_NEW_FIXES = [
+  `The Shooting phase no longer lists units that can't shoot just because they have Poisoned Attacks, Flaming Attacks or Multiple Wounds (Doomfire Warlocks, for one).`,
+];

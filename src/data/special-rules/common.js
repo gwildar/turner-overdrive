@@ -664,7 +664,6 @@ const RULES = [
   {
     id: "levies",
     displayName: "Levies",
-    noGeneralAid: true,
     // rallying (no Hold Your Ground) and Break tests (no General, no BSB;
     // other units ignore their rout for Panic)
     phases: [
@@ -678,7 +677,6 @@ const RULES = [
   {
     id: "mercenaries",
     displayName: "Mercenaries",
-    noGeneralAid: true,
     passive: true,
     phases: [
       { subPhaseId: "command", yourTurnOnly: true },

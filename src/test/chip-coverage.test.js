@@ -352,7 +352,7 @@ it("Kingdom of Bretonnia: small words stay lower-case", async () => {
   expect(formatSlug("the-empire-of-man")).toBe("The Empire of Man");
 });
 
-it("Rally Leadership: the General's and BSB's aids by each Ld, not a text box", () => {
+it("Rally Leadership: the General's and BSB's aids named after them, not a text box", () => {
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("bretonnian-exiles");
@@ -364,9 +364,7 @@ it("Rally Leadership: the General's and BSB's aids by each Ld, not a text box", 
   const icons = getApp().querySelectorAll(
     '[data-info="aid:inspiring-presence"], [data-info="aid:hold-your-ground"]',
   );
-  expect(icons.length).toBeGreaterThan(0);
-  // the General is marked in the list
-  expect(getApp().querySelector('[title="General"]')).toBeTruthy();
+  expect(icons).toHaveLength(2);
 });
 
 it("the musician's 🎺 opens Quick Time on Remaining Moves", () => {
@@ -408,7 +406,7 @@ it("Levies get no 👑 or 🚩", () => {
   expect(card.querySelector('[data-info^="aid:"]')).toBeNull();
 });
 
-it("Peasantry: peasants show a vow-bearer's Ld; Levies show their rule on Rally", () => {
+it("Peasantry: no vow-bearer's Ld by the peasants; Levies show their rule on Rally", () => {
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("bretonnia");
@@ -420,8 +418,7 @@ it("Peasantry: peasants show a vow-bearer's Ld; Levies show their rule on Rally"
       el.textContent.includes("Peasant Bowmen"),
     ),
   );
-  const helm = row.querySelector('[data-info="rule:peasantry:plain"]');
-  expect(helm?.textContent).toMatch(/\d/);
+  expect(row.querySelector("svg")).toBeNull();
   expect(row.querySelector('[data-info^="aid:"]')).toBeNull(); // Levies
   expect(row.textContent).toContain("Levies");
   // the vow-bearers' helms open their vow
@@ -521,40 +518,13 @@ it("the opponent's Strategy: Your Units have T, W, saves, Ld aids and losses", (
   );
   expect(units.textContent).toContain("T:");
   expect(units.querySelector("[data-casualty-row]")).toBeTruthy();
-  // Inspiring Presence, Hold Your Ground and the peasants' vow Ld
+  // Inspiring Presence and Hold Your Ground, by the General and BSB
   expect(
     units.querySelector('[data-info="aid:inspiring-presence"]'),
   ).toBeTruthy();
   expect(
     units.querySelector('[data-info="aid:hold-your-ground"]'),
   ).toBeTruthy();
-  expect(
-    units.querySelector('[data-info="rule:peasantry:plain"]'),
-  ).toBeTruthy();
-});
-
-it("Mercenary Commander as General: Mercenaries get the 👑", () => {
-  localStorage.clear();
-  saveCharacterAssignments({});
-  const army = loadArmy("trolls");
-  const general = defined(army.units.find((u) => u.isGeneral));
-  general.specialRules = [
-    ...(general.specialRules ?? []),
-    partial({ id: "mercenary commander", displayName: "Mercenary Commander" }),
-  ];
-  addCombatProfile(general); // re-worked out, as when the army is read
-  // a Mercenary unit whose own Ld is lower than the General's
-  const pebble = defined(army.units.find((u) => /Pebble/.test(u.name)));
-  for (const p of pebble.stats) if (p.Ld && p.Ld !== "-") p.Ld = "5";
-  startGame(army);
-  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
-  renderGameScreen(army);
-  const card = defined(
-    findAll(getApp(), "main .bg-wh-card").find((el) =>
-      el.textContent.includes("Pebble"),
-    ),
-  );
-  expect(card.querySelector('[data-info^="aid:"]')).toBeTruthy();
 });
 
 it("a lord with only a lance also fights with his hand weapon", () => {

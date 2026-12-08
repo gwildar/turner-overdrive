@@ -1010,7 +1010,6 @@ function renderCombatCard(r) {
 let aids = {
   general: null,
   bsb: null,
-  levies: new Set(),
   vow: { ids: new Set(), ld: null, peasants: new Set() },
   troll: null,
 };
@@ -1071,10 +1070,36 @@ let effectsNow = [];
 const effectsFor = (ids) => effectsNow.filter((e) => ids.includes(e.unitId));
 
 /**
- * A name's role tags and vow helm
+ * A name's role icons and vow helm. The General's and BSB's say what they
+ * give (Inspiring Presence, Hold Your Ground) and open its rule, while
+ * they can give it.
  * @param {import("../types").Unit | undefined} unit
  */
-const nameIcons = (unit) => (unit ? roleIcons(unit) + vowIcon(unit) : "");
+function nameIcons(unit) {
+  if (!unit) return "";
+  const { general, bsb } = aids;
+  /**
+   * @param {import("./chips.js").Chip} chip
+   * @param {string} icon
+   * @param {string} colour
+   */
+  const link = (chip, icon, colour) => {
+    registerChip(chip);
+    return `<button type="button" data-info="${chip.key}" class="ml-1 text-xs font-semibold ${colour} whitespace-nowrap hover:brightness-125">${icon} ${chip.name}</button>`;
+  };
+  const isGeneral = general?.id === unit.id;
+  const isBSB = bsb?.id === unit.id;
+  return (
+    (isGeneral ? link(general.chip, "\u{1F451}", "text-wh-accent") : "") +
+    (isBSB ? link(bsb.chip, "\u{1F6A9}", "text-wh-red") : "") +
+    roleIcons({
+      ...unit,
+      isGeneral: unit.isGeneral && !isGeneral,
+      isBSB: unit.isBSB && !isBSB,
+    }) +
+    vowIcon(unit)
+  );
+}
 
 /**
  * What every panel here reads while it draws: the Ld aids, Troll units,
@@ -1139,51 +1164,23 @@ function roleEdge(id) {
 }
 
 /**
- * 👑 and 🚩 by a card's Ld: the General's Ld if it's better than the
- * unit's own, and the Battle Standard's re-roll; each opens its rule
+ * A Troll lender's Ld by a card's, when it's better than the unit's own.
+ * The General's, BSB's and a vow's aren't here: they're named by their
+ * giver (Inspiring Presence on the General's card and list line).
  * @param {import("../types").CombatCard} card
  */
 function aidIcons(card) {
   // a card (unitId) or a Rally row (id)
   const id = card.unitId ?? /** @type {any} */ (card).id;
-  // Levies: neither the General's Ld nor the Battle Standard (a vow's, yes)
-  const levies = aids.levies.has(id);
   const own = Math.max(
     parseInt(String(card.ld ?? "")) || 0,
     parseInt(String(card.ldWithRanks ?? "")) || 0,
   );
-  /**
-   * @param {import("./chips.js").Chip} chip
-   * @param {string} label
-   * @param {string} title
-   */
-  const icon = (chip, label, title) => {
-    registerChip(chip);
-    return `<button type="button" data-info="${chip.key}" title="${title}" aria-label="${title}" class="font-mono text-xs text-wh-text hover:brightness-125">${label}</button>`;
-  };
-  const { general, bsb, vow, troll } = aids;
+  const { troll } = aids;
   return [
     // a Troll Hag's or Ogdruz's Ld, for Troll units, when it's better
     troll && troll.id !== id && troll.units.has(id) && troll.ld > own
       ? `<span class="font-mono text-xs text-wh-text">${ruleIcon(troll.rule, `\u{1F9CC}${troll.ld}`, `${troll.rule}: Ld ${troll.ld} within Command range of ${troll.name}`)}</span>`
-      : "",
-    // Peasantry: a vow-bearer's Ld within 6", when it's better
-    vow.peasants.has(id) && vow.ld && vow.ld > own
-      ? `<span class="font-mono text-xs text-wh-accent">${ruleIcon("Peasantry", `${HELM}${vow.ld}`, `Peasantry: Ld ${vow.ld} within 6" of a Knight with a vow`)}</span>`
-      : "",
-    !levies && general?.ld && general.ld > own
-      ? icon(
-          general.chip,
-          `\u{1F451}${general.ld}`,
-          `Inspiring Presence: Ld ${general.ld} within ${general.range}" of ${general.name}`,
-        )
-      : "",
-    !levies && bsb
-      ? icon(
-          bsb.chip,
-          "\u{1F6A9}",
-          `Hold Your Ground: re-roll Break tests within ${bsb.range}" of ${bsb.name}`,
-        )
       : "",
   ].join("");
 }

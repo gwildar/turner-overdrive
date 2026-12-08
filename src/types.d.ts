@@ -161,10 +161,6 @@ export interface SpecialRule {
   ldFromUnits?: string[];
   /** A unit with this rule may use the Ld of a model with one of these (Peasantry: the vows) */
   ldFromRules?: string[];
-  /** Neither the General's Ld nor the Battle Standard (Levies, Mercenaries) */
-  noGeneralAid?: boolean;
-  /** A General with this rule aids units with that rule after all (Mercenary Commander) */
-  generalAidFor?: string;
   /** The Battle Standard's aid is this rule instead of Hold Your Ground (Wight Banner) */
   replacesHoldYourGround?: boolean;
   /**
@@ -1129,8 +1125,6 @@ export interface LeadershipAids {
     chip: any;
   } | null;
   bsb: { id: string; name: string; range: number; chip: any } | null;
-  /** Units that can use neither the General's Ld nor the Battle Standard */
-  levies: Set<string>;
   /** Vow-bearers, the best Ld of those not fleeing, and the peasants who may use it */
   vow: { ids: Set<string>; ld: number | null; peasants: Set<string> };
   /** The best Ld Troll units may use, whose, by which rule, and those units */

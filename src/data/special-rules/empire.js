@@ -236,7 +236,6 @@ const RULES = [
   {
     id: "mercenary commander",
     displayName: "Mercenary Commander",
-    generalAidFor: "mercenaries",
     phases: ["command", "rally", "choose-fight"],
     description:
       "If Hans is the army's General, friendly units with the Mercenaries special rule may benefit from his Inspiring Presence rule and may be joined by him. In addition, friendly Mercenary units are not subject to the Misbehaving Mercenaries rules.",

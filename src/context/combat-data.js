@@ -769,9 +769,6 @@ export function buildLeadershipAids(
   // in a Troll Horde its Troll Mobs
   const keywords = new Set(lenders.map((l) => l.keyword));
 
-  // a General who aids units with a rule that otherwise bars it
-  // (Mercenary Commander)
-  const exception = general ? ruleField(general, "generalAidFor")?.value : null;
   const replaced = bsb ? ruleField(bsb, "replacesHoldYourGround")?.rule : null;
 
   return {
@@ -782,20 +779,6 @@ export function buildLeadershipAids(
         army.units.filter((u) => ruleField(u, "ldFromRules")).map((u) => u.id),
       ),
     },
-    // Levies and Mercenaries can use neither the General's Ld nor the
-    // Battle Standard
-    levies: new Set(
-      army.units
-        .filter((u) =>
-          (u.specialRules ?? []).some(
-            (r) =>
-              (r.noGeneralAid ??
-                findRule(r.id ?? r.displayName)?.noGeneralAid) &&
-              r.id !== exception,
-          ),
-        )
-        .map((u) => u.id),
-    ),
     troll: trollBest
       ? {
           id: trollBest.id,

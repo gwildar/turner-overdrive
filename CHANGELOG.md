@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.24.5 (2026-12-08)
+
+### Fixes
+
+- Orion and his Hounds are one unit: Unit Strength 5 (Orion is Monstrous Infantry), and Orion is T6. Hounds are lost on their own counter, each taking 1 off his Unit Strength, and Spectral Hounds goes once the last is gone.
+
 ## 5.24.4 (2026-12-08)
 
 ### Fixes

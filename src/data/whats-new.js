@@ -15,6 +15,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Orion and his Hounds are one unit: Unit Strength 5 (Orion is Monstrous Infantry), and Orion is T6. Hounds are lost on their own counter, each taking 1 off his Unit Strength, and Spectral Hounds goes once the last is gone.`,
   `A Waystalker now shoots its Asrai longbow in the Shooting phase and can Stand & Shoot, even though the army list doesn't name the bow.`,
   `Rally: whoever lends their Leadership says so after their name, as a link to the rule: the General's Inspiring Presence, the BSB's Hold Your Ground, a Knight's Vow (for Peasantry units) and a Troll Hag's Motherly Love. The icons by every other unit's Ld are gone, from the combat cards too, and a unit now lists the characters who've joined it.`,
   `Bretonnian Exiles: the Exile's Vow replaces the Knight's Vow, so exiles no longer lend their Leadership to peasants, and their Panic rule covers Levies as well as Peasantry.`,

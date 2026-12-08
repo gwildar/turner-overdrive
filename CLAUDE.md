@@ -27,8 +27,8 @@ Release only when asked. Then:
 
 1. Branch from main (it's protected: a PR and its 4 checks, test, e2e, rules (checks rules-data PRs against the snapshot) and Workers Builds, are required).
 2. `npm version X.Y.Z --no-git-tag-version`.
-3. Update `src/data/whats-new.js` (`WHATS_NEW`, `WHATS_NEW_FIXES`) for what's changed since the last release.
+3. Update `src/data/whats-new.js` (`WHATS_NEW`, `WHATS_NEW_FIXES`) for what's changed since the last release, then `npm run changelog`: it adds the release's section to `CHANGELOG.md` from what `whats-new.js` gained since the last tag.
 4. Open a PR, and merge it once the checks pass.
-5. Tag the merge on main `vX.Y.Z` and push the tag (`git tag -a vX.Y.Z -m vX.Y.Z <merge sha> && git push origin vX.Y.Z`: the local git config refuses a tag without a message). Every release is tagged.
+5. Tag the merge on main `vX.Y.Z` and push the tag (`git tag -a vX.Y.Z -m vX.Y.Z <merge sha> && git push origin vX.Y.Z`: the local git config refuses a tag without a message). Every release is tagged. `release.yml` then publishes a GitHub Release with the version's `CHANGELOG.md` section as its notes.
 
-Automated issues (`auto/issue-N` PRs) do steps 2–3 in the implementation PR. The PR doesn't merge itself: it links the branch's Workers preview, gwildar tests it and merges, and `release-tag.yml` tags the merge. See `docs/superpowers/specs/2026-12-07-issue-automation-design.md`.
+Automated issues (`auto/issue-N` PRs) do steps 2–3 in the implementation PR, `npm run changelog` included. The PR doesn't merge itself: it links the branch's Workers preview, gwildar tests it and merges, and `release-tag.yml` tags the merge. See `docs/superpowers/specs/2026-12-07-issue-automation-design.md`.

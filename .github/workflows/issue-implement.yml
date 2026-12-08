@@ -150,7 +150,7 @@ jobs:
             Issue: #${{ needs.approval.outputs.issue }}
           claude_args: >-
             --add-dir ${{ runner.temp }}/claude
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run test:*),Bash(npm run lint:*),Bash(npm run typecheck),Bash(npx prettier:*),Bash(npx vitest:*),Bash(npm version:*),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run test:*),Bash(npm run lint:*),Bash(npm run typecheck),Bash(npx prettier:*),Bash(npx vitest:*),Bash(npm version:*),Bash(npm run changelog),Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*)"
             --disallowedTools "WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)"
 
       # Steps after Claude's can be tampered with (Claude runs npm scripts),

@@ -1,0 +1,44 @@
+name: Release
+
+# When a v* tag is pushed (by hand, or by release-tag.yml for an automated
+# PR), publish a GitHub Release whose notes are that version's section of
+# CHANGELOG.md at the tag. Runs no repo code: it reads the file through
+# the API, with awk.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ $TAG =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]] || { echo "Not a release tag: $TAG"; exit 0; }
+          version=${BASH_REMATCH[1]}
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG exists"; exit 0
+          fi
+          notes=$(mktemp)
+          { gh api "repos/$GH_REPO/contents/CHANGELOG.md?ref=$TAG" \
+              -H "Accept: application/vnd.github.raw" 2>/dev/null || true; } \
+            | awk -v v="$version" '
+                index($0, "## " v " ") == 1 { on = 1; next }
+                on && /^## / { exit }
+                on { print }
+              ' > "$notes"
+          if [ -s "$notes" ] && grep -q '[^[:space:]]' "$notes"; then
+            gh release create "$TAG" --title "$version" --notes-file "$notes" --verify-tag
+          else
+            echo "No CHANGELOG.md section for $version: GitHub's generated notes instead"
+            gh release create "$TAG" --title "$version" --generate-notes --verify-tag
+          fi

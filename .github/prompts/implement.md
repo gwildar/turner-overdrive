@@ -18,7 +18,9 @@ with the line `BLOCKED`.
    as the plan's Release section says (never major). Then update
    `src/data/whats-new.js`: a minor release replaces `WHATS_NEW` with this
    release's items and empties `WHATS_NEW_FIXES`; a patch adds to
-   `WHATS_NEW_FIXES`. Follow the wording style already in that file.
+   `WHATS_NEW_FIXES`. Follow the wording style already in that file. Then
+   run `npm run changelog`: it adds the release's section to `CHANGELOG.md`
+   from what `whats-new.js` gained. Don't edit `CHANGELOG.md` by hand.
 4. Commit with clear messages in the repo's style (`feat: …`, `fix: …`).
    The pre-commit hook runs the checks; fix what it finds.
 5. Write `PR_FILE`: the PR title on line 1, a blank line, then the body (what

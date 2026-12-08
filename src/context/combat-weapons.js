@@ -314,6 +314,7 @@ function renderWeaponRow(row, hostId, owner) {
 function renderWeaponTable(rows, hostId, owner) {
   if (rows.length === 0) return "";
   let html = "";
+  /** @type {string | null | undefined} */
   let currentLabel = undefined;
   for (const row of rows) {
     if (row.label !== currentLabel) {

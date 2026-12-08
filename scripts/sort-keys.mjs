@@ -22,6 +22,7 @@ const after = src.slice(end);
 
 const body = src.slice(start + 1, end);
 const entries = [];
+/** @type {{ key: string, lines: string[] } | null} */
 let current = null;
 
 for (const line of body.split("\n")) {

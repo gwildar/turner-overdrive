@@ -195,6 +195,7 @@ function getUnitLd(u) {
 function getCrewedLds(u) {
   if (!u.stats || u.stats.length < 2 || !u.stats[0].crewed) return null;
   const beastLd = u.stats[0].Ld && u.stats[0].Ld !== "-" ? u.stats[0].Ld : null;
+  /** @type {string | null} */
   let crewLd = null;
   for (let i = 1; i < u.stats.length; i++) {
     if (u.stats[i].Ld && u.stats[i].Ld !== "-") {

@@ -404,6 +404,7 @@ export function findMount(name, ruleset = CORE_RULESET) {
       key.replace(/-renegade$/, ""),
     ]),
   ];
+  /** @type {import("../types").UnitEntry | null} */
   let entry = null;
   for (const c of candidates) {
     entry = ruleset.units[c + "-renegade"] ?? ruleset.units[c] ?? UNIT_STATS[c];
@@ -847,6 +848,7 @@ export function computeArmourSave(
   specialRules,
   stats,
 ) {
+  /** @type {number | null} */
   let baseAS = null;
 
   // Natural armour save from the unit's stat line — the "Armour Value" field for

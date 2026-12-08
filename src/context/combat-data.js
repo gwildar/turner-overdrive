@@ -30,7 +30,7 @@ import {
   prayedForBlessing,
   wardWithBlessing,
 } from "./blessing.js";
-import { getBlessingLost } from "../state.js";
+import { getBlessingLost, getUnitStatuses } from "../state.js";
 import { armyLosses } from "./casualties.js";
 import { findRule } from "../data/special-rules.js";
 import {
@@ -347,8 +347,13 @@ export function staticCombatResult(
     bonuses.push("Close Order +1");
     total += 1;
   }
-  // the unit's own standard (a BSB's banner counts below instead)
-  if (unit.hasStandard && !unit.isBSB) {
+  // the unit's own standard (a BSB's banner counts below instead), while
+  // it has it
+  if (
+    unit.hasStandard &&
+    !unit.isBSB &&
+    !getUnitStatuses()[unit.id]?.standardLost
+  ) {
     bonuses.push("Standard +1");
     total += 1;
   }
@@ -500,6 +505,19 @@ function cardBasics(unit, joined, army) {
       ld,
       ldWithRanks: warbandLd(unit, ld, formation),
       combatResult: staticCombatResult(unit, joined, unitStrengthNow),
+      // its command group: champions by name, standard (and whether it's
+      // been lost), musician; not a character's
+      command: isCharacter(unit)
+        ? null
+        : {
+            champions: (unit.fighters ?? [])
+              .filter((f) => f.role === "champion")
+              .map((f) => f.name ?? "Champion"),
+            standard: unit.hasStandard
+              ? { lost: Boolean(getUnitStatuses()[unit.id]?.standardLost) }
+              : null,
+            musician: Boolean(unit.hasMusician),
+          },
       formation,
       as: unit.armourSave ?? null,
       mr: mr !== 0 ? `${mr}` : null,

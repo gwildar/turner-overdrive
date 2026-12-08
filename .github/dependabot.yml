@@ -1,0 +1,20 @@
+# Weekly version updates. Security updates are on in the repo settings and
+# come as soon as an advisory lands. Minor and patch bumps come grouped, one
+# PR per ecosystem; majors come one PR each.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor:
+        update-types: [minor, patch]

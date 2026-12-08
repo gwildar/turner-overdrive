@@ -1,4 +1,4 @@
-import { isCharacter, joinedCharacters } from "../utils/characters.js";
+import { isCharacter, joinedCharacters, rulesOf } from "../utils/characters.js";
 import { hasRule } from "../helpers.js";
 import { isBigMount, mountedTW } from "../parsers/resolve.js";
 import {
@@ -265,6 +265,7 @@ export function buildCombatLeadershipData(army) {
       ldAlt,
       ldNum: parseInt(maxLd) || 0,
       chars: assignedChars.map((c) => c.name),
+      charIds: assignedChars.map((c) => c.id),
       hasMusician: Boolean(u.hasMusician),
     });
   }
@@ -741,12 +742,39 @@ export function buildLeadershipAids(
     );
   const ld = parseInt(generalLd ?? "") || null;
 
-  // Peasantry: the best Ld of a vow-bearer that isn't fleeing (within 6")
-  const vows = findRule("peasantry")?.ldFromRules ?? [];
-  const vowed = army.units.filter((u) => vows.some((v) => hasRule(u, v)));
-  const vowLd = Math.max(
-    0,
-    ...vowed.filter((u) => !down.has(u.id)).map((u) => ldOf.get(u.id) ?? 0),
+  // Peasantry: units within 6" of a vow-bearer who isn't fleeing may use
+  // their Ld
+  const peasantry = findRule("peasantry");
+  const vows = peasantry?.ldFromRules ?? [];
+  // a vow another replaces doesn't count (the Exile's Vow replaces the
+  // Knight's Vow; a Grail Vow the Knight's and Questing Vows)
+  /** @param {import("../types").Unit} u */
+  const vowOf = (u) =>
+    rulesOf(u).find((r) => r.id && vows.includes(r.id)) ?? null;
+  const vowed = army.units.filter((u) => vowOf(u));
+  const hasPeasants = army.units.some((u) => ruleField(u, "ldFromRules"));
+  const vowLenders = new Map(
+    (hasPeasants ? vowed : [])
+      .filter((u) => !down.has(u.id))
+      .flatMap((u) => {
+        const vow = vowOf(u);
+        if (!vow) return [];
+        const vowLd = ldOf.get(u.id) || null;
+        return [
+          [
+            u.id,
+            {
+              key: `aid:vow:${u.id}`,
+              name: vow.displayName,
+              kind: /** @type {const} */ ("rule"),
+              text: `Unless ${u.name} is fleeing, friendly units with the Peasantry special rule within 6" of them may use their Leadership${vowLd ? ` (${vowLd})` : ""} instead of their own. ${vow.description ?? ""}`.trim(),
+              table: null,
+              units: [u.name],
+              inline: false,
+            },
+          ],
+        ];
+      }),
   );
 
   // Troll units may use the Ld of a Troll Hag (Motherly Love) or Ogdruz
@@ -765,57 +793,32 @@ export function buildLeadershipAids(
         shamans?.value.includes(u.id.split(".")[0])),
   );
   const trollBest = sources.length ? bestLd(sources) : null;
-  // who may use them: units named for a lender's rule (Troll units), and
-  // in a Troll Horde its Troll Mobs
-  const keywords = new Set(lenders.map((l) => l.keyword));
+  // a lender's own rule, or the Shamans' (one of them is why trollBest is
+  // a source)
+  const trollRule = trollBest
+    ? (ruleField(trollBest, "lendsLdTo")?.rule ?? shamans?.rule)
+    : null;
+  const trollLd = trollBest ? (ldOf.get(trollBest.id) ?? 0) : 0;
 
-  // a General who aids units with a rule that otherwise bars it
-  // (Mercenary Commander)
-  const exception = general ? ruleField(general, "generalAidFor")?.value : null;
   const replaced = bsb ? ruleField(bsb, "replacesHoldYourGround")?.rule : null;
 
   return {
-    vow: {
-      ids: new Set(vowed.map((u) => u.id)),
-      ld: vowLd || null,
-      peasants: new Set(
-        army.units.filter((u) => ruleField(u, "ldFromRules")).map((u) => u.id),
-      ),
-    },
-    // Levies and Mercenaries can use neither the General's Ld nor the
-    // Battle Standard
-    levies: new Set(
-      army.units
-        .filter((u) =>
-          (u.specialRules ?? []).some(
-            (r) =>
-              (r.noGeneralAid ??
-                findRule(r.id ?? r.displayName)?.noGeneralAid) &&
-              r.id !== exception,
-          ),
-        )
-        .map((u) => u.id),
-    ),
-    troll: trollBest
-      ? {
-          id: trollBest.id,
-          name: trollBest.name,
-          ld: ldOf.get(trollBest.id) ?? 0,
-          // a lender's own rule, or the Shamans' (one of them is why
-          // trollBest is a source)
-          rule: (ruleField(trollBest, "lendsLdTo")?.rule ?? shamans?.rule)
-            ?.displayName,
-          units: new Set(
-            army.units
-              .filter(
-                (u) =>
-                  [...keywords].some((k) => u.name.toLowerCase().includes(k)) ||
-                  ruleField(u, "ldFromUnits"),
-              )
-              .map((u) => u.id),
-          ),
-        }
-      : null,
+    vow: { ids: new Set(vowed.map((u) => u.id)), lenders: vowLenders },
+    troll:
+      trollBest && trollRule
+        ? {
+            id: trollBest.id,
+            chip: {
+              key: "aid:troll",
+              name: trollRule.displayName,
+              kind: /** @type {const} */ ("rule"),
+              text: `${findRule(trollRule.id ?? trollRule.displayName)?.description ?? ""} (${trollBest.name}: Leadership ${trollLd}.)`.trim(),
+              table: null,
+              units: [trollBest.name],
+              inline: false,
+            },
+          }
+        : null,
     general:
       general && !down.has(general.id) && !worstAmongEquals(army, general)
         ? {

@@ -223,16 +223,26 @@ describe("the gaps", () => {
     byId("info-sheet").remove();
   });
 
-  it("Troll units show 🧌 with the Troll Hag's Ld when it's better", () => {
+  it("the Troll Hag's line names Motherly Love; Troll units show no 🧌 Ld", async () => {
+    const { installInfoModal } = await import("../context/chips.js");
+    installInfoModal();
     saveCharacterAssignments({});
     const army = loadArmy("trolls");
     startGame(army);
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "rally"));
     renderGameScreen(army);
-    const trollLd = findAll(getApp(), "[data-info]").filter((b) =>
-      /\u{1F9CC}/u.test(b.textContent),
-    );
-    expect(trollLd.length).toBeGreaterThan(0);
+    const links = findAll(getApp(), '[data-info="aid:troll"]');
+    expect(links).toHaveLength(1);
+    expect(links[0].textContent).toMatch(/\u{1F9CC} \S/u);
+    // no 🧌 with a number by any unit's Ld
+    expect(
+      findAll(getApp(), "[data-info]").some((b) =>
+        /\u{1F9CC}\d/u.test(b.textContent),
+      ),
+    ).toBe(false);
+    links[0].click();
+    expect(byId("info-sheet").textContent).toMatch(/Leadership \d+/);
+    byId("info-sheet").remove();
   });
 });
 

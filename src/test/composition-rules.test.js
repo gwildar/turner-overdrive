@@ -137,7 +137,9 @@ describe("Army of Infamy rules on existing panels", () => {
       "orc-weirdnob",
       "stone-troll-mobs",
     ]);
-    expect(renderCombatWeaponsContext(a)).toContain("Oi! Dis Way!: Ld");
+    // on the Shaman's card: what they give Troll units
+    expect(renderCombatWeaponsContext(a)).toContain('data-info="aid:troll"');
+    expect(renderCombatWeaponsContext(a)).toContain("Oi! Dis Way!:");
     // not outside a Troll Horde
     const grand = army("orc-and-goblin-tribes", "grand-army", [
       "orc-weirdnob",

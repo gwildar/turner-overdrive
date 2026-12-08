@@ -41,25 +41,28 @@ export function renderMovementStatsContext(army) {
 }
 
 /**
- * A unit's Movement, march and fly. A crewed unit moves at its crew's M (a
- * war machine can't march); a beast pack whose beasts outnumber their
- * keepers at its beasts' commonest M (Run with the Pack)
+ * A unit's Movement, march and fly. A war machine moves at its crew's M and
+ * can't march; another crewed unit at its beasts' M (the profiles after its
+ * crew), or else its own (a chariot with no beasts, a monster). A beast pack
+ * whose beasts outnumber their keepers moves at its beasts' commonest M (Run
+ * with the Pack)
  * @param {import("../types").Unit} u
  * @returns {{ baseMv: number | null, march: number | null, flyMv: number | null }}
  */
 function movementOf(u) {
-  const isWM = u.stats?.[0]?.troopType?.includes("WM");
-  const crewProfile =
-    u.stats?.[0]?.crewed === true
-      ? u.stats.find((s) => s.Ld && s.Ld !== "-")
-      : null;
-  if (crewProfile) {
-    const baseMv =
-      crewProfile.M && crewProfile.M !== "-" ? Number(crewProfile.M) : null;
+  if (u.stats?.[0]?.crewed === true) {
+    const isWM = u.stats[0].troopType?.includes("WM");
+    const crewAt = u.stats.findIndex((s) => s.Ld && s.Ld !== "-");
+    /** @param {typeof u.stats} profiles */
+    const mOf = (profiles) => profiles.find((s) => s.M && s.M !== "-")?.M;
+    const m = isWM
+      ? mOf(u.stats.slice(crewAt, crewAt + 1))
+      : (mOf(u.stats.slice(crewAt + 1)) ?? mOf(u.stats));
+    const baseMv = m ? Number(m) : null;
     return {
       baseMv,
       march: isWM || baseMv == null ? null : baseMv * 2,
-      flyMv: null,
+      flyMv: isWM ? null : extractFlyMovement(u),
     };
   }
   const packM = packMovement(u);

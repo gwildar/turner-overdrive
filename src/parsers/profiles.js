@@ -396,6 +396,7 @@ export const MAGIC_TAGS = { inline: "", rules: ["Magical Attacks"] };
  */
 function championProfiles(unit, champions, rankAndFile) {
   const ownWeapons = getChampionWeapons(unit);
+  /** @type {{ inline: string, rules: string[] } | null} */
   let tags = null;
   if (ownWeapons)
     tags = ownWeapons.some(isWeaponMagical)

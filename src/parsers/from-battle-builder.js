@@ -206,6 +206,7 @@ function bbUnit(u, entry, index, army, catalog, template) {
     wizardLevel: null,
     detachments: [],
   };
+  /** @type {number | null} */
   let level = null;
 
   for (const sel of u.selectedOptions || []) {

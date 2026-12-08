@@ -172,6 +172,7 @@ function addedLines(repo, base) {
     { encoding: "utf8", maxBuffer: 1 << 28 },
   );
   const out = [];
+  /** @type {string | null} */
   let file = null;
   let line = 0;
   for (const l of diff.split("\n")) {

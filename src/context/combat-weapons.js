@@ -482,20 +482,84 @@ function combatResultBadges(card) {
   if (!cr) return "";
   const ranks = card.formation?.bonus ?? 0;
   const lance = card.formation?.lanceBonus ?? 0;
+  /** @type {[string, number][]} */
   const parts = [
-    ...cr.bonuses,
-    ...(ranks ? [`Ranks +${ranks}`] : []),
-    ...(lance ? ["Lance +1"] : []),
+    ...(ranks ? /** @type {[string, number][]} */ ([["Ranks", ranks]]) : []),
+    ...(lance ? /** @type {[string, number][]} */ ([["Lance", 1]]) : []),
+    ...cr.bonuses.map((b) => {
+      const m = b.match(/^(.*) \+(\d+)$/);
+      return /** @type {[string, number]} */ (
+        m ? [m[1], Number(m[2])] : [b, 0]
+      );
+    }),
   ];
   const withRanks = cr.total + ranks + lance;
-  const pill =
-    withRanks > 0
-      ? `<span class="${PILL} border-wh-phase-combat/40 bg-wh-phase-combat/10 text-wh-phase-combat" title="Combat result: ${parts.join(", ")}"><span class="${PILL_LABEL}">CR</span>${baseToModified(`+${cr.total}`, `+${withRanks}`)}</span>`
-      : "";
-  const musician = cr.musician
-    ? `<span class="shrink-0 text-sm">${ruleIcon("Onwards to Victory!", "\u{1F3BA}", "Musician: Onwards to Victory! (+1 combat result in a draw)")}</span>`
+  if (withRanks <= 0 && !cr.musician) return "";
+  const name = card.unitName;
+  /** @type {import("./chips.js").Chip} */
+  const chip = {
+    key: `cr:${card.unitId ?? name}`,
+    name: `${name}: +${withRanks}`,
+    kind: "summary",
+    text: "Counted on the card, before the fight:",
+    table: [
+      ...parts.map(([what, n]) => ({ Bonus: what, Points: `+${n}` })),
+      {
+        Bonus: "<strong>Total</strong>",
+        Points: `<strong>+${withRanks}</strong>`,
+      },
+    ],
+    note: `<p class="text-wh-muted">Add in the fight:</p>
+      <ul class="list-disc ml-5 text-wh-muted">
+        <li>each unsaved wound caused (a Stand &amp; Shoot reaction's too)</li>
+        <li>+1 fighting the enemy's flank, +2 its rear</li>
+        <li>+1 fighting from higher ground</li>
+        <li>overkill in a challenge, up to +5</li>
+      </ul>${cr.musician ? `<p class="mt-2">\u{1F3BA} Musician: in a draw, +1 (cancelled by a musician on their side).</p>` : ""}`,
+    units: [],
+    inline: false,
+  };
+  registerChip(chip);
+  return withRanks > 0
+    ? `<button type="button" data-info="${chip.key}" data-cr class="${PILL} border-wh-phase-combat/40 bg-wh-phase-combat/10 text-wh-phase-combat hover:brightness-125" title="Combat result: tap for the sum"><span class="${PILL_LABEL}">CR</span>${baseToModified(`+${cr.total}`, `+${withRanks}`)}</button>`
     : "";
-  return pill + musician;
+}
+
+/**
+ * A unit's command group under its stats: its champions, standard and
+ * musician, each opening its rule; a lost standard struck through
+ * @param {import("../types").CombatCard} card
+ * @param {string} owner
+ */
+function commandLine(card, owner) {
+  const c = card.command;
+  if (!c || (!c.champions.length && !c.standard && !c.musician)) return "";
+  /**
+   * @param {string} rule
+   * @param {string} label
+   * @param {string} [extra] - classes
+   */
+  const link = (rule, label, extra = "") => {
+    const chip = plainChip(rule, owner);
+    if (!chip) return `<span class="${extra}">${label}</span>`;
+    registerChip(chip);
+    return `<button type="button" data-info="${escapeAttr(chip.key)}" class="text-wh-text underline decoration-dotted underline-offset-3 hover:brightness-125 ${extra}">${label}</button>`;
+  };
+  const parts = [
+    ...c.champions.map((n) => link("Champion", `\u{1F3C6} ${n}`)),
+    ...(c.standard
+      ? [
+          link(
+            "Standard Bearer",
+            "\u2691 Standard",
+            c.standard.lost ? "line-through opacity-60" : "",
+          ),
+        ]
+      : []),
+    // in combat, a musician's rule is Onwards to Victory!
+    ...(c.musician ? [link("Onwards to Victory!", "\u{1F3BA} Musician")] : []),
+  ];
+  return `<div class="text-xs text-wh-muted mt-1" data-command>Command: ${parts.join(" \u00B7 ")}</div>`;
 }
 
 /**
@@ -948,6 +1012,7 @@ function renderCombatCard(r) {
   });
   const defences = `
     ${statRow(r, woundsLabel(r.w, r.casualties), r)}
+    ${commandLine(r, owner)}
     ${aidLines(r.unitId)}
     ${effectLines(effectsFor([r.unitId]))}
     ${renderBlessing(r.blessing, r.unitId)}

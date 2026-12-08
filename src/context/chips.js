@@ -71,15 +71,16 @@ const MUST_NOT_MISS = new Set(["impetuous", "terror", "frenzy", "stupidity"]);
 /** @type {Map<string, { title: string, kind: string, body: string, units: string[] }>} */
 /**
  * A chip's sheet: its title, kind, text (HTML) and who has it
- * @typedef {{ title: string, kind: "rule" | "item", body: string,
+ * @typedef {{ title: string, kind: "rule" | "item" | "summary", body: string,
  *   units: string[] }} SheetEntry
  */
 /** @type {Map<string, SheetEntry>} */
 const registry = new Map();
 
 /**
- * @typedef {{ key: string, name: string, kind: "rule" | "item", text: string,
+ * @typedef {{ key: string, name: string, kind: "rule" | "item" | "summary", text: string,
  *   table: Record<string, string>[] | null, units: string[], inline: boolean,
+ *   note?: string,
  *   magic?: boolean, labels?: string[],
  *   itemType?: import("../types").MagicItemType }} Chip
  * units: who has it, as panels match it (model names); labels: the same
@@ -262,7 +263,7 @@ export function registerChip(chip) {
   registry.set(chip.key, {
     title: chip.name,
     kind: chip.kind,
-    body: `<p>${chip.text}</p>${chip.table ? tableHtml(chip.table) : ""}`,
+    body: `<p>${chip.text}</p>${chip.table ? tableHtml(chip.table) : ""}${chip.note ? `<div class="mt-3">${chip.note}</div>` : ""}`,
     units,
   });
 }
@@ -564,7 +565,7 @@ function openSheet({ title, kind, body, units }) {
       class="relative w-full max-w-2xl max-h-[75dvh] overflow-y-auto rounded-t-2xl border border-wh-border bg-wh-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <div class="text-[10px] uppercase tracking-wide text-wh-muted">${kind === "item" ? "Magic item" : "Special rule"}</div>
+          <div class="text-[10px] uppercase tracking-wide text-wh-muted">${kind === "item" ? "Magic item" : kind === "summary" ? "Combat result" : "Special rule"}</div>
           <h3 id="info-sheet-title" class="text-lg text-wh-accent">${title}</h3>
         </div>
         <button type="button" data-close class="w-9 h-9 rounded-full border border-wh-border text-wh-muted hover:text-wh-text" aria-label="Close">✕</button>

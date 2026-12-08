@@ -1101,6 +1101,23 @@ const RULES = [
     description:
       "If a war machine Breaks and flees from combat, its crew abandon it: the model is destroyed and removed from play. A war machine that loses a round of combat may still Fall Back in Good Order or Give Ground as normal.",
   },
+  // ─── A unit's command group (its combat card's Command line) ───
+  {
+    id: "champion",
+    displayName: "Champion",
+    passive: true,
+    phases: [],
+    description:
+      "Fights with their own profile, and may issue and accept challenges. Not removed as a casualty by shooting or in combat unless they're the last model, attacks are directed at them (in base contact, in combat), or they're under a template; then replaced by a rank and file model. When shot, a 2+ \"Look Out, Sir!\" with five or more rank and file.",
+  },
+  {
+    id: "standard bearer",
+    displayName: "Standard Bearer",
+    passive: true,
+    phases: [],
+    description:
+      "+1 combat result. The standard is taken as a trophy if the unit is destroyed in combat or run down whilst fleeing. Another model takes it up when its bearer falls, so it goes only with the unit's last models (before the champion).",
+  },
   // ─── A musician's rules (the 🎺 on a unit opens the one for the step) ───
   {
     id: "steadying rhythm",

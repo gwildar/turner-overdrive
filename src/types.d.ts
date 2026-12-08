@@ -1040,6 +1040,12 @@ export interface JoinedCharacterProfile {
 
 /** One unit's card on the Combat Units panel (buildCombatEntries). */
 export interface CombatCard {
+  /** Its command group (not a character's): champions by name, standard, musician */
+  command?: {
+    champions: string[];
+    standard: { lost: boolean } | null;
+    musician: boolean;
+  } | null;
   /** The formation it's in, and those it may switch to (utils/formations.js) */
   formationNow?: string | null;
   formationOptions?: string[];

@@ -472,6 +472,7 @@ const RULES = [
       {
         subPhaseId: "shoot",
         yourTurnOnly: true,
+        shootersOnly: true,
         description:
           "Natural 6 To Hit: +2 To Wound modifier. Cannot use if To Hit needs 7+ or hits automatically. Does not apply to spells or magic weapons.",
       },
@@ -487,14 +488,20 @@ const RULES = [
     displayName: "Flaming Attacks",
     description:
       "Attacks are Flaming. Causes Fear in war beasts/swarms. Does not apply to spells or magic weapons.",
-    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }, "choose-fight"],
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true, shootersOnly: true },
+      "choose-fight",
+    ],
   },
   {
     id: "multiple wounds",
     displayName: "Multiple Wounds",
     description:
       "Each unsaved wound is multiplied by X. Excess wounds do not spill over to other models.",
-    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }, "choose-fight"],
+    phases: [
+      { subPhaseId: "shoot", yourTurnOnly: true, shootersOnly: true },
+      "choose-fight",
+    ],
   },
   {
     id: "regeneration",

@@ -1,3 +1,4 @@
+import { canShoot } from "./helpers.js";
 import { checkOwbList, fromOwb } from "./parsers/from-owb.js";
 import {
   isBattleBuilderList,
@@ -159,20 +160,5 @@ export function getCasters(army) {
 /** @param {import("./types").Army} army */
 export function getShootingUnits(army) {
   if (!army) return [];
-  return army.units.filter((u) => {
-    // Check if unit has resolved shooting weapons
-    if (u.shootingWeapons && u.shootingWeapons.length > 0) {
-      return true;
-    }
-
-    // Check if unit's mount has breath attack
-    if (u.mount) {
-      const mountData = u.mount;
-      if (mountData?.breath != null) {
-        return true;
-      }
-    }
-
-    return false;
-  });
+  return army.units.filter(canShoot);
 }

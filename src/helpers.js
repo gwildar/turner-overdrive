@@ -178,3 +178,11 @@ export function isMachineWeaponRule(unit, ruleName) {
  * @returns {value is NonNullable<T>}
  */
 export const present = (value) => value != null;
+
+/**
+ * Whether a unit has a ranged attack: a shooting weapon, or a mount's breath
+ * @param {import("./types").Unit} unit
+ */
+export function canShoot(unit) {
+  return Boolean(unit.shootingWeapons?.length) || unit.mount?.breath != null;
+}

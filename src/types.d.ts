@@ -948,6 +948,9 @@ export interface CombatBody {
   iNum: number;
   stomp: string | null;
   impactHits: string | null;
+  /** The Strength of those hits: the mount's or vehicle's, else the model's */
+  impactS?: string | null;
+  stompS?: string | null;
   /** Its troop type's rule for them: Thunderstomp, Scythed Wheels */
   troopHits: {
     rule: string;
@@ -1012,6 +1015,7 @@ export interface JoinedCharacterProfile {
   mount: Extract<Fighter, { role: "mount" }> | null;
   crew: Fighter[];
   impactHits: string | null;
+  impactS?: string | null;
   troopHits?: CombatBody["troopHits"];
   tags: WeaponTags;
   /** Its crew's: Poisoned Attacks, whatever magic weapon it carries. */
@@ -1075,6 +1079,8 @@ export interface CombatCard {
   fighters: Fighter[];
   stomp: string | null;
   impactHits: string | null;
+  impactS?: string | null;
+  stompS?: string | null;
   troopHits?: CombatBody["troopHits"];
   riderTags: WeaponTags;
   /** The crew's: the unit's Poisoned Attacks, whatever its rider carries. */

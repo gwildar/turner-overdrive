@@ -484,6 +484,16 @@ function riderWeaponsOf(stats, weapons, crew) {
 }
 
 /**
+ * A Strength worth showing beside Impact or Stomp hits, else null
+ * @param {unknown} s
+ * @returns {string | null}
+ */
+const hitStrength = (s) => {
+  const v = String(s ?? "").trim();
+  return v && v !== "-" && v !== "?" ? v : null;
+};
+
+/**
  * A unit's fighters and fighting body, from its first profile (null for a
  * unit the app has no profile for)
  * @param {import("../types").Unit} unit
@@ -602,6 +612,9 @@ export function fightersOf(unit) {
         mount?.impactHits ||
         embedded?.mountData?.impactHits ||
         (unit.impactHits ?? null),
+      // the Strength of those hits: the mount's or vehicle's, else the model's
+      impactS: hitStrength(mountStats.s ?? stats.S),
+      stompS: hitStrength(mountStats.s ?? stats.S),
       // its troop type's effect on them (a behemoth's Thunderstomp, a heavy
       // chariot's Scythed Wheels); a rider takes its mount's
       troopHits:

@@ -146,18 +146,19 @@ on an automated PR while they run. A plan or build that stops also gets
   release PR, differs from the steps in CLAUDE.md. CLAUDE.md gets a line
   saying the automation does it this way.
 
-### 3. Rules check: `rules-check.yml` (home runner)
+### 3. Rules check: `rules-check.yml`
 
-- **Only when needed (2026-12-08):** a `scope` job reads the PR's file list.
-  Only PRs that touch rules data (`src/data/` except `whats-new.js`,
-  `src/phases.js`) or the gate itself (`scripts/compare-tow-data.mjs`,
-  `scripts/rules-gate/`) run `rules` on the home runner. The rest pass it on
-  `ubuntu-latest`, so they don't wait when the home machine is off. `rules`
-  always runs, since a skipped required check counts as passing, and it fails
-  if `scope` failed. Later option: keep the snapshot in a private Cloudflare
-  R2 bucket so no PR depends on the home machine (likely within R2's free
-  tier; check pricing first).
-
+- **Where (2026-12-08):** the snapshot lives in a private Cloudflare R2
+  bucket, `tow-rules-snapshot` (`npm run upload:rules`, under the user's own
+  Wrangler login). The rules jobs run on `ubuntu-latest` and download it in
+  one step, before any PR code or Claude runs, with a read-only key scoped to
+  that bucket (`R2_READ_KEY_ID`/`R2_READ_SECRET`, account ID in the
+  `R2_ACCOUNT_ID` variable). No PR depends on the home machine. A `scope` job
+  reads the PR's file list: only PRs that touch rules data (`src/data/` except
+  `whats-new.js`, `src/phases.js`) or the gate fetch the snapshot; the rest
+  pass `rules` straight away. `rules` always runs, since a skipped required
+  check counts as passing, and it fails if `scope` failed. Cost: within R2's
+  free tier (19 MB stored, one read per rules-data PR).
 - **Trigger:** `pull_request` on any PR whose branch is in this repo. Fork
   PRs skip it. A skipped job counts as passing, so making `rules` a required
   check doesn't block them; they need a manual look anyway.

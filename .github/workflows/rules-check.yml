@@ -1,14 +1,13 @@
 name: Rules check
 
-# Runs on the home runner, whose job container can read the rules snapshot
-# (Games Workshop's content) at /home/runner/tow-rules. Fails a PR that adds
+# Reads the rules snapshot (Games Workshop's content), downloaded from a
+# private R2 bucket (npm run upload:rules) to /home/runner/tow-rules. Fails a PR that adds
 # differences from the snapshot, or copies 12+ words of it into its lines or
 # commit messages. On auto/issue-* PRs Claude gets two tries to fix it. The
 # gate scripts always come from main, never from the PR.
 #
-# Only PRs that touch rules data, or the gate itself, need the home runner;
-# the rest pass `rules` on GitHub's machines, so they don't wait when the
-# home machine is off.
+# Only PRs that touch rules data, or the gate itself, fetch the snapshot and
+# run the gate; the rest pass `rules` straight away.
 #
 # The repo is public, so this job's log shows only pass/fail, counts and
 # file:line, and nothing from the snapshot leaves the container except a fix
@@ -44,7 +43,7 @@ jobs:
             --jq '.[] | .filename, (.previous_filename // empty)' | grep -vx 'src/data/whats-new.js' || true)
           if grep -qE '^(src/data/|src/phases\.js$|scripts/compare-tow-data\.mjs$|scripts/rules-gate/)' <<< "$files"; then
             echo "touches=true" >> "$GITHUB_OUTPUT"
-            echo "Touches rules data: checking on the home runner"
+            echo "Touches rules data: checking against the snapshot"
           else
             echo "touches=false" >> "$GITHUB_OUTPUT"
             echo "No rules data changed"
@@ -55,7 +54,7 @@ jobs:
   rules:
     needs: scope
     if: always() && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ fromJSON(needs.scope.outputs.touches == 'true' && '["self-hosted","tow-rules"]' || '["ubuntu-latest"]') }}
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read
@@ -77,6 +76,24 @@ jobs:
         run: |
           if [ "$SCOPE" != success ]; then echo "Couldn't tell what this PR changes"; exit 1; fi
           if [ "$TOUCHES" != true ]; then echo "No rules data changed: passing."; fi
+
+      # The only step that sees the R2 key: before any of the PR's code or
+      # Claude runs, and never in a later step's environment
+      - name: Fetch the rules snapshot
+        if: needs.scope.outputs.touches == 'true'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_READ_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET }}
+          AWS_DEFAULT_REGION: auto
+          ACCOUNT: ${{ vars.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$SNAPSHOT"
+          aws s3 cp s3://tow-rules-snapshot/snapshot.tar.gz - \
+            --endpoint-url "https://$ACCOUNT.r2.cloudflarestorage.com" --only-show-errors |
+            tar xz -C "$SNAPSHOT"
+          [ -f "$SNAPSHOT/meta.json" ] || { echo "Snapshot missing meta.json"; exit 1; }
+          echo "Snapshot fetched: $(find "$SNAPSHOT/raw" -name '*.json' | wc -l) files"
 
       - if: needs.scope.outputs.touches == 'true'
         uses: actions/checkout@v4
@@ -189,18 +206,35 @@ jobs:
           echo "Rules check failed: $COUNT problem(s)."
           exit 1
 
-  # A fresh container that runs none of the PR's code: copy-check the fix
-  # bundle itself before it can be pushed
+  # A fresh job that runs none of the PR's code: copy-check the fix bundle
+  # itself before it can be pushed
   recheck:
     needs: rules
     if: always() && needs.rules.outputs.fixed == 'true'
-    runs-on: [self-hosted, tow-rules]
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     env:
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
       BRANCH: ${{ github.event.pull_request.head.ref }}
     steps:
+      # The only step that sees the R2 key: before any of the PR's code or
+      # Claude runs, and never in a later step's environment
+      - name: Fetch the rules snapshot
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_READ_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET }}
+          AWS_DEFAULT_REGION: auto
+          ACCOUNT: ${{ vars.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$SNAPSHOT"
+          aws s3 cp s3://tow-rules-snapshot/snapshot.tar.gz - \
+            --endpoint-url "https://$ACCOUNT.r2.cloudflarestorage.com" --only-show-errors |
+            tar xz -C "$SNAPSHOT"
+          [ -f "$SNAPSHOT/meta.json" ] || { echo "Snapshot missing meta.json"; exit 1; }
+          echo "Snapshot fetched: $(find "$SNAPSHOT/raw" -name '*.json' | wc -l) files"
+
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}

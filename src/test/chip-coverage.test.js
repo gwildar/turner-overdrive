@@ -419,12 +419,16 @@ it("Peasantry: no vow-bearer's Ld by the peasants; Levies show their rule on Ral
     ),
   );
   expect(row.querySelector("svg")).toBeNull();
+  // a vow-bearer's line names their vow, and says what peasants may use
+  const vow = defined(getApp().querySelector('main [data-info^="aid:vow:"]'));
+  expect(vow.textContent).toContain("Vow");
+  expect(vow.querySelector("svg")).toBeTruthy();
   expect(row.querySelector('[data-info^="aid:"]')).toBeNull(); // Levies
   expect(row.textContent).toContain("Levies");
-  // the vow-bearers' helms open their vow
+  // and its sheet has the vow's own rule too
   expect(
-    getApp().querySelector('[data-info^="rule:the knights vow"]'),
-  ).toBeTruthy();
+    getApp().querySelectorAll('[data-info^="rule:the knights vow"]'),
+  ).toHaveLength(0);
 });
 
 describe("combat cards show the rules that change a combat", () => {

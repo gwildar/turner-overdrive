@@ -1125,16 +1125,13 @@ export interface LeadershipAids {
     chip: any;
   } | null;
   bsb: { id: string; name: string; range: number; chip: any } | null;
-  /** Vow-bearers, the best Ld of those not fleeing, and the peasants who may use it */
-  vow: { ids: Set<string>; ld: number | null; peasants: Set<string> };
-  /** The best Ld Troll units may use, whose, by which rule, and those units */
-  troll: {
-    id: string;
-    name: string;
-    ld: number;
-    rule: string;
-    units: Set<string>;
-  } | null;
+  /**
+   * Vow-bearers, and the chip of each whose Ld Peasantry units may use
+   * (when the army has any, and the bearer isn't slain or fleeing)
+   */
+  vow: { ids: Set<string>; lenders: Map<string, any> };
+  /** Whose Ld Troll units may use (the best), and the chip for it */
+  troll: { id: string; chip: any } | null;
 }
 
 export interface LeadershipData {

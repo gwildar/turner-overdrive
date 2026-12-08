@@ -120,23 +120,21 @@ describe("rule reminders added from the tow.whfb.app crawl", () => {
     renderSpecialRulesContext(armyWithRule(owbText), { id: step });
 
   it.each([
-    ["Infernal Favour (1)", "break-test", "Daemonic Instability"],
-    ["Lance Formation", "combat-result", "+1 combat result"],
-    // Choose & Fight includes the Combat Result and Break Test steps
+    // the combat result, Break test and pursuit happen at Choose & Fight
+    ["Infernal Favour (1)", "choose-fight", "Daemonic Instability"],
     ["Lance Formation", "choose-fight", "+1 combat result"],
     ["Indomitable (2)", "choose-fight", "Unstable"],
-    ["Blood Greed", "choose-fight", "single D6"],
-    ["Ignore Panic", "break-test", "No Panic test"],
+    ["Ignore Panic", "choose-fight", "No Panic test"],
     ["Backstab", "choose-fight", "re-roll failed To Hit"],
     ["Blood Greed", "choose-fight", "+2 Attacks"],
-    ["Blood Greed", "pursuit", "single D6"],
+    ["Blood Greed", "choose-fight", "single D6"],
   ])("%s shows at %s", (owbText, step, text) => {
     expect(shows(owbText, step)).toContain(text);
   });
 
   it.each([
-    ["Backstab", "combat-result"],
-    ["Blood Greed", "break-test"],
+    ["Backstab", "shoot"],
+    ["Blood Greed", "rally"],
   ])("%s does not show at %s", (owbText, step) => {
     expect(shows(owbText, step)).toBe("");
   });
@@ -203,11 +201,11 @@ describe("rules units use that had no app entry (tow.whfb.app crawl)", () => {
     ["Maddening Aura", "command", "D3 S3 hits"],
     ["Caged Fury", "start-of-turn", "Misfire table"],
     ["Dances of Loec", "choose-fight", "Whirling Death"],
-    ["Banner of the King", "break-test", "Unstable by D3"],
+    ["Banner of the King", "choose-fight", "Unstable by D3"],
     ["Steam Power", "remaining-moves", "discard the lowest"],
     ["Doomseeker", "scoring", "bonus VP"],
     ["Rampant Mutation", "choose-fight", "Killing Blow"],
-    ["Hit & Run", "combat-result", "Fall Back in Good Order"],
+    ["Hit & Run", "choose-fight", "Fall Back in Good Order"],
     ['"Stand Back Chief"', "shoot", ""],
   ])("%s shows at %s", (owbText, step, text) => {
     const html = shows(owbText, step);

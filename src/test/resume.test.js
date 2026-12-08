@@ -21,16 +21,6 @@ describe("resuming a saved game", () => {
     expect(resumeGamePath()).toBe("/opponent/2/shooting");
   });
 
-  // Saved before 5.1, when the turn had 14 steps
-  it.each([
-    [11, "/game/2/combat/choose-fight"], // Break Test
-    [12, "/game/2/combat/choose-fight"], // Follow Up & Pursuit
-    [13, "/game/2/scoring/scoring"], // Scoring
-  ])("reads old step %i from the 14-step turn", (idx, path) => {
-    savePhaseIndex(idx);
-    expect(resumeGamePath()).toBe(path);
-  });
-
   it("never fails on a step the turn doesn't have", () => {
     savePhaseIndex(99);
     expect(savedStepIndex()).toBe(getAllSubPhases().length - 1);

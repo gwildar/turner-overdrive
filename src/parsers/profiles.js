@@ -696,14 +696,6 @@ function buildFilteredItems(u) {
   return { itemNames, bannerNames, bannerLabels, singleUseItems: suItems };
 }
 
-// the combat steps: a rule with one of them in its data is on the card
-const COMBAT_STEPS = new Set([
-  "choose-fight",
-  "combat-result",
-  "break-test",
-  "pursuit",
-]);
-
 /**
  * A unit's rule as the data has it: its own, or looked up by name when it
  * resolved without one ("Strike First (Orion)", "Chaos Armour (5+)")
@@ -715,12 +707,12 @@ const ruleData = (rule) =>
     : (findRule(normaliseRuleName(rule.displayName ?? "")) ?? rule);
 
 /**
- * Whether a rule acts in combat: one of its steps is a combat step
+ * Whether a rule acts in combat: one of its steps is Choose & Fight
  * @param {{ phases?: (string | { subPhaseId: string })[] }} rule
  */
 const actsInCombat = (rule) =>
-  (rule.phases ?? []).some((p) =>
-    COMBAT_STEPS.has(typeof p === "string" ? p : p.subPhaseId),
+  (rule.phases ?? []).some(
+    (p) => (typeof p === "string" ? p : p.subPhaseId) === "choose-fight",
   );
 
 // Troop types where rider and mount are distinct models (Elven Reflexes applies to rider only)

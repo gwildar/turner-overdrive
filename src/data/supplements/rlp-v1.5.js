@@ -813,7 +813,7 @@ const SUPPLEMENT = {
       passive: true,
       description:
         "When making a Leadership or Break test, roll an extra D6 and discard the highest result. (Renegade Legacy Pack v1.5)",
-      phases: ["command", "rally", "choose-fight", "break-test"],
+      phases: ["command", "rally", "choose-fight"],
     },
     {
       id: "guardians-v1.5",

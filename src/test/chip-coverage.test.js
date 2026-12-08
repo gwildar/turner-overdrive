@@ -662,7 +662,7 @@ it("Peasantry: the Exile's Vow lends no Ld (it replaces the Knight's Vow); a Gra
   );
   expect(card.querySelector('[data-info^="rule:the knights vow"]')).toBeNull();
   expect(
-    card.querySelector('[data-info^="rule:exile\'s vow:break-test"]'),
+    card.querySelector('[data-info^="rule:exile\'s vow:choose-fight"]'),
   ).toBeTruthy();
   const bret = loadArmy("bretonnia");
   const grail = defined(bret.units.find((u) => /Grail Knight/.test(u.name)));

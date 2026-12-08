@@ -13,9 +13,7 @@ import { resolveUnitEntry } from "../parsers/resolve.js";
 
 const PHASE_IDS = PHASES.map((p) => p.id);
 /** Every sub-phase id rules and items may name, merged ones included */
-const SUB_PHASE_IDS = PHASES.flatMap((p) =>
-  p.subPhases.flatMap((s) => [s.id, ...(s.merges || [])]),
-);
+const SUB_PHASE_IDS = PHASES.flatMap((p) => p.subPhases.map((s) => s.id));
 
 // Runtime twin of the types in src/types.d.ts, so bad data also fails `npm test`.
 const ALL_ITEMS = [...MAGIC_ITEMS, ...SUPPLEMENT_ITEMS];

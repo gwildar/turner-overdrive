@@ -196,7 +196,7 @@ const ITEMS = [
     effect:
       "Single use. Bearer and their unit may re-roll 2D6 when making a Break test.",
     phases: ["combat"],
-    subPhases: ["break-test"],
+    subPhases: ["choose-fight"],
   },
 
   // Ogre Kingdoms Magic Standards
@@ -221,7 +221,7 @@ const ITEMS = [
     points: 30,
     effect: 'Unit gains Regeneration (5+), but may only pursue D6".',
     phases: ["combat"],
-    subPhases: ["choose-fight", "pursuit"],
+    subPhases: ["choose-fight"],
     regen: "5+",
   },
   {

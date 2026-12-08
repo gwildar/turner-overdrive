@@ -68,11 +68,7 @@ const RULES = [
       {
         subPhaseId: "choose-fight",
         description:
-          "+1 Attack during a turn the unit charged or the turn after a follow-up move. Auto-passes Fear, Panic, Terror tests. Lost after losing a combat round.",
-      },
-      {
-        subPhaseId: "pursuit",
-        description: "Cannot make Restraint tests — must pursue.",
+          "+1 Attack during a turn the unit charged or the turn after a follow-up move. Auto-passes Fear, Panic, Terror tests. Lost after losing a combat round. Cannot make Restraint tests — must pursue.",
       },
     ],
   },
@@ -135,7 +131,7 @@ const RULES = [
           'Max declarable charge range is M+6+3" (instead of M+6"). May add +D6 to Charge, Flee, or Pursuit rolls.',
       },
       {
-        subPhaseId: "pursuit",
+        subPhaseId: "choose-fight",
         description: "May add +D6 to Pursuit or Flee rolls.",
       },
     ],
@@ -431,14 +427,14 @@ const RULES = [
     displayName: "Shieldwall",
     description:
       "Once per game, a Close Order unit with shields that is charged may Give Ground instead of Falling Back in Good Order.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "stubborn",
     displayName: "Stubborn",
     description:
       "May decline first Break test — automatically Falls Back in Good Order instead. Does not transfer between Stubborn characters and non-Stubborn units.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "unbreakable",
@@ -446,14 +442,14 @@ const RULES = [
     joining: "both",
     description:
       "Never takes Break tests. Automatically Gives Ground when losing combat. Non-Unbreakable characters cannot join.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "unstable",
     displayName: "Unstable",
     description:
       "Loses 1 extra Wound per point of combat result lost by. No Regeneration saves. Wounds split between characters and unit.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "timmm-berrr!",
@@ -542,7 +538,7 @@ const RULES = [
     passive: true,
     phases: [
       {
-        subPhaseId: "combat-result",
+        subPhaseId: "choose-fight",
         description:
           "+1 combat result bonus when in Close Order formation and unit strength >= 10",
       },
@@ -613,14 +609,9 @@ const RULES = [
     displayName: "Immune to Psychology",
     phases: [
       {
-        subPhaseId: "combat-result",
+        subPhaseId: "choose-fight",
         description:
-          "Auto-passes Fear, Panic, Terror tests (if majority). Cannot choose Flee as a charge reaction.",
-      },
-      {
-        subPhaseId: "break-test",
-        description:
-          "Auto-passes Panic and Fear tests (if majority). Still required to take a Break test if combat is lost.",
+          "Auto-passes Fear, Panic and Terror tests (if majority). Still required to take a Break test if combat is lost.",
       },
       {
         subPhaseId: "declare-charges",
@@ -658,7 +649,7 @@ const RULES = [
       "Ld bonus = current Rank Bonus (max Ld 10). May re-roll Charge rolls. Bonus does not apply to Restraint or Impetuous tests.",
     phases: [
       { subPhaseId: "declare-charges", yourTurnOnly: true },
-      "break-test",
+      "choose-fight",
     ],
   },
   {
@@ -942,7 +933,7 @@ const RULES = [
     aliases: ['"for the dark gods!"', "for the dark gods"],
     description:
       "A character who kills their opponent in a challenge must roll on the Gaze of the Gods table. Once per game, your General may re-roll the D6 on that table.",
-    phases: ["combat-result"],
+    phases: ["choose-fight"],
   },
   {
     id: "chaos rewards",
@@ -986,7 +977,7 @@ const RULES = [
     displayName: "Non-Combatant",
     description:
       "Cannot charge, pursue, overrun or follow up, and cannot use the General's Inspiring Presence or a Battle Standard's Hold Your Ground.",
-    phases: ["declare-charges", "break-test"],
+    phases: ["declare-charges", "choose-fight"],
   },
   {
     id: "razor tusks",
@@ -1006,7 +997,7 @@ const RULES = [
     id: "resolute",
     displayName: "Resolute",
     description: "-1 to Flee rolls and Pursuit rolls (minimum 1).",
-    phases: ["pursuit", "break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "gaze of the gods",

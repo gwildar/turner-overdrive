@@ -734,7 +734,7 @@ const SUPPLEMENT = {
       displayName: "The Hunger",
       description:
         "At the end of a Combat phase in which it caused unsaved wounds, roll D6 per wound: each 5+ recovers a Wound (Behemoths max 1 per phase). To Pursue or Overrun, take a Leadership test — if failed, it moves only a single D6.",
-      phases: ["combat-result", "pursuit"],
+      phases: ["choose-fight"],
     },
     {
       id: "wailing dirge",
@@ -749,7 +749,7 @@ const SUPPLEMENT = {
       displayName: "Shambling Horde",
       description:
         "Never gets the Initiative bonus for charging. Pursues and Overruns with a single D6.",
-      phases: ["choose-fight", "pursuit"],
+      phases: ["choose-fight"],
     },
     {
       id: "cloud of horror",
@@ -801,7 +801,7 @@ const SUPPLEMENT = {
       displayName: "Warped Tintinnabulation",
       description:
         'When a friendly unit within 12" recovers Wounds from Invocation of Nehek, roll D6: on 4+ add 1 to the result. Friendly units within 12" of a model with this rule reduce Wounds lost to Unstable by 1.',
-      phases: ["command", "break-test"],
+      phases: ["command", "choose-fight"],
     },
     {
       id: "carrion feeders",

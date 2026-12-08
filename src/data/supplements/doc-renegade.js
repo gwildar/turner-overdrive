@@ -1173,7 +1173,7 @@ const SUPPLEMENT = {
           ],
         },
         {
-          subPhaseId: "break-test",
+          subPhaseId: "choose-fight",
           description: "Test for Daemonic Instability instead of Break tests.",
         },
       ],
@@ -1184,14 +1184,14 @@ const SUPPLEMENT = {
       displayName: "Daemonic Psychology",
       description:
         "Automatically passes Fear and Terror tests. Panic tests, Break tests and choosing to Flee are replaced by a Daemonic Instability test; a fleeing Daemonic unit always Falls Back in Good Order instead. Khorne: auto-pass Panic, can't Flee as a reaction. Nurgle: tests Panic, can't Flee. Slaanesh: auto-pass Panic, may Flee. Tzeentch: tests Panic (may choose to fail without testing Instability), may Flee.",
-      phases: ["shoot", "declare-charges", "break-test"],
+      phases: ["shoot", "declare-charges", "choose-fight"],
     },
     {
       id: "daemonic locus",
       displayName: "Daemonic Locus",
       description:
         "Replaces Hold Your Ground: friendly Daemonic units within the Battle Standard Bearer's Command range may re-roll Daemonic Instability tests (never a Banished! result).",
-      phases: ["break-test"],
+      phases: ["choose-fight"],
     },
     {
       id: "singular essence",
@@ -1214,7 +1214,7 @@ const SUPPLEMENT = {
       aliases: ["daemons of slaanesh"],
       description:
         'Enemies shooting at it suffer -1 To Hit. +1" maximum charge range and +1 to Charge, Pursuit and Flee rolls. Rival alignment: Hatred (Daemons of Khorne, Mark of Khorne).',
-      phases: ["declare-charges", "shoot", "pursuit"],
+      phases: ["declare-charges", "shoot", "choose-fight"],
     },
     {
       id: "locus of wrath",

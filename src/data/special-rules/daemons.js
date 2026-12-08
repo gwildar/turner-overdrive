@@ -14,14 +14,14 @@ const RULES = [
     displayName: "Daemonic Instability",
     description:
       "If combat is lost, take a Leadership test with +1 modifier per combat result point lost. If failed, lose Wounds equal to the amount failed by. Double 6 = unit is immediately removed from play.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "daemonic locus",
     displayName: "Daemonic Locus",
     description:
       'Friendly units with the same Daemonic Alignment within 12" reduce Daemonic Instability wounds by 1. Natural double 6 on Daemonic Instability test while within 12" does not destroy the unit.',
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "daemon of khorne",
@@ -54,7 +54,7 @@ const RULES = [
           'Hatred (Daemons of Khorne). +1" maximum charge range and +1 to Charge/Pursuit roll result.+1" maximum charge range and +1 to Charge/Pursuit roll result.',
       },
       {
-        subPhaseId: "pursuit",
+        subPhaseId: "choose-fight",
         description: "+1 to Pursuit roll result.",
       },
     ],
@@ -73,7 +73,7 @@ const RULES = [
     displayName: "Infernal Favour",
     description:
       "Reduce the wounds suffered from Daemonic Instability by the number in brackets. Not cumulative: a unit uses the highest Infernal Favour value among its models.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "scintillating sorcery",
@@ -97,7 +97,7 @@ const RULES = [
     displayName: "Slime Trail",
     description:
       "Enemy units cannot claim bonus combat result for being engaged in this unit's flank or rear.",
-    phases: ["combat-result"],
+    phases: ["choose-fight"],
   },
   {
     id: "soporific musk",

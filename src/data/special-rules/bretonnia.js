@@ -26,7 +26,7 @@ const RULES = [
           "Re-roll any natural 1s on Charge, Flee, or Pursuit rolls (before discarding dice).",
       },
       {
-        subPhaseId: "pursuit",
+        subPhaseId: "choose-fight",
         description:
           "Re-roll any natural 1s on Flee or Pursuit rolls (before discarding dice).",
       },
@@ -57,7 +57,7 @@ const RULES = [
     displayName: "Peasant's Duty",
     description:
       "May Give Ground instead of Fall Back in Good Order. Friendly Levies within Command range re-roll failed Panic tests.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "the grail vow",
@@ -81,7 +81,7 @@ const RULES = [
       replaces: ["the knights vow"],
     },
     description: "Stubborn. Re-roll failed Fear, Panic, and Terror tests.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "exile's vow",
@@ -90,7 +90,7 @@ const RULES = [
     joinRules: { replaces: ["the knights vow"] },
     description:
       "Replaces The Knight's Vow. Stubborn and Veteran. No Panic test when a friendly Levies or Peasantry unit is destroyed within 6\", or flees through this unit.",
-    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     grantsRules: ["stubborn", "veteran"],
   },
   {
@@ -100,7 +100,7 @@ const RULES = [
     ldFromRules: ["the knights vow", "the questing vow", "the grail vow"],
     description:
       "Within 6\" of a non-fleeing Knight's/Questing/Grail Vow model, may use that model's Ld. Standard cannot be taken as a trophy.",
-    phases: ["command", "rally", "break-test"],
+    phases: ["command", "rally", "choose-fight"],
   },
   {
     id: "blessed knight",
@@ -180,7 +180,7 @@ const RULES = [
     formation: "lance",
     description:
       "A unit in Lance formation with Unit Strength 5+ claims +1 combat result.",
-    phases: ["combat-result"],
+    phases: ["choose-fight"],
   },
   {
     id: "the knights vow",
@@ -189,7 +189,7 @@ const RULES = [
     aliases: ["the knight's vow"],
     description:
       'No Panic test when a friendly Peasantry unit is destroyed within 6", or flees through this unit. Cannot be joined by (or join) Peasantry characters/units.',
-    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "aura of the lady",
@@ -209,7 +209,7 @@ const RULES = [
     displayName: "Grail Reliquae",
     description:
       'Counts as six models (2 in each of the first three ranks), and as standard bearer and musician. Cannot lose Wounds while Battle Pilgrims remain. Within 12" of a non-fleeing friendly Grail Vow model, the unit is Immune to Psychology and Unbreakable.',
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "retinue of the saints",

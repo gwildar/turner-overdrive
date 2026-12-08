@@ -131,10 +131,6 @@ export const PHASES = [
       {
         id: "choose-fight",
         name: "Choose & Fight Combat",
-        // Calculate Combat Result, Break Test and Follow Up & Pursuit
-        // happen on this step too: rules and items tagged with those ids
-        // show here
-        merges: ["combat-result", "break-test", "pursuit"],
         rules: [
           "Active player picks a combat to resolve.",
           "Models fight in Initiative order (highest first).",
@@ -201,31 +197,12 @@ export function getAllSubPhases() {
 }
 
 /**
- * A step's index among every step of the turn (or a step merged into it),
- * -1 if there's none
+ * A step's index among every step of the turn, -1 if there's none
  * @param {string} phaseId
  * @param {string} subPhaseId
  */
 export function subPhaseToIndex(phaseId, subPhaseId) {
   return getAllSubPhases().findIndex(
-    (s) =>
-      s.phase.id === phaseId &&
-      (s.subPhase.id === subPhaseId ||
-        /** @type {string[]} */ (s.subPhase.merges || []).includes(subPhaseId)),
+    (s) => s.phase.id === phaseId && s.subPhase.id === subPhaseId,
   );
-}
-
-/**
- * The ids a step covers: its own and those of steps merged into it
- * ("choose-fight" also covers "combat-result" and "break-test").
- * @param {string | null} subPhaseId
- * @returns {import("./types").SubPhaseId[]}
- */
-export function subPhaseIdsFor(subPhaseId) {
-  if (!subPhaseId) return [];
-  const step = getAllSubPhases().find((s) => s.subPhase.id === subPhaseId);
-  return /** @type {import("./types").SubPhaseId[]} */ ([
-    subPhaseId,
-    ...(step?.subPhase.merges || []),
-  ]);
 }

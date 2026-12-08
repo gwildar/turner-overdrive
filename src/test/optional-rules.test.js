@@ -93,9 +93,9 @@ describe("Bretonnian Exiles: The Exile's Vow", () => {
     expect(ruleIds).not.toContain("fear");
   });
 
-  it("Stubborn appears in break-test render for Baron", () => {
+  it("Stubborn appears at Choose & Fight for Baron", () => {
     startGame(army);
-    const html = renderSpecialRulesContext(army, { id: "break-test" });
+    const html = renderSpecialRulesContext(army, { id: "choose-fight" });
     expect(html).toContain("Stubborn");
     expect(html).toContain("Baron");
   });

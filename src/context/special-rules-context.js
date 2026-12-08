@@ -1,5 +1,4 @@
 import { panel } from "./panel.js";
-import { subPhaseIdsFor } from "../phases.js";
 import { getRound } from "../state.js";
 import { canShoot, normaliseRuleName } from "../helpers.js";
 import { getRuleset } from "../parsers/resolve.js";
@@ -279,10 +278,8 @@ function groupByRule(entries) {
  * @returns {boolean}
  */
 export function hasSpecialRulesForSubPhase(army, subPhaseId) {
-  /** @type {import("../types").RulePhaseId[]} */
-  const ids = subPhaseIdsFor(subPhaseId);
   for (const { phase } of ruleEntries(army))
-    if (ids.includes(phase.subPhaseId)) return true;
+    if (phase.subPhaseId === subPhaseId) return true;
   return false;
 }
 
@@ -343,13 +340,9 @@ export function inMagicPanel(rule, stepId) {
  */
 export function yourRulesAt(army, stepId) {
   const round = getRound();
-  /** @type {import("../types").RulePhaseId[]} */
-  const ids = subPhaseIdsFor(/** @type {any} */ (stepId)).filter(
-    (id) => !(army.skipPhases || []).includes(id),
-  );
   return [...ruleEntries(army)].filter(
     ({ unit, phase }) =>
-      ids.includes(phase.subPhaseId) &&
+      phase.subPhaseId === stepId &&
       !(phase.fromRound && round < phase.fromRound) &&
       !phase.opponentOnly &&
       !(phase.shootersOnly && !canShoot(unit)) &&
@@ -387,9 +380,7 @@ export function opponentRulesIn(army, phase) {
       !(p.shootersOnly && !canShoot(unit)) &&
       !(p.whileCompanions && !companionsLeft(unit)),
   );
-  return phase.subPhases.flatMap((sub) => {
-    /** @type {import("../types").RulePhaseId[]} */
-    const ids = subPhaseIdsFor(/** @type {any} */ (sub.id));
-    return all.filter(({ phase: p }) => ids.includes(p.subPhaseId));
-  });
+  return phase.subPhases.flatMap((sub) =>
+    all.filter(({ phase: p }) => p.subPhaseId === sub.id),
+  );
 }

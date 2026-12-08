@@ -349,6 +349,6 @@ export const ARMY_COMPOSITIONS = {
  * @type {Record<string, { skipPhases: import("../types").SubPhaseId[] }>}
  */
 export const ARMY_PHASE_CONFIG = {
-  "vampire-counts": { skipPhases: ["rally", "break-test"] },
-  "tomb-kings-of-khemri": { skipPhases: ["rally", "break-test"] },
+  "vampire-counts": { skipPhases: ["rally"] },
+  "tomb-kings-of-khemri": { skipPhases: ["rally"] },
 };

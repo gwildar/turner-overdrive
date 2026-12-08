@@ -138,7 +138,7 @@ const RULES = [
     displayName: "Venerable",
     description:
       'Unless this unit is fleeing, friendly units within 6" may re-roll failed Panic tests.',
-    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "runes of protection",
@@ -228,7 +228,7 @@ const RULES = [
     aliases: ["hit and run"],
     description:
       "If it wins a round of combat, may Fall Back in Good Order instead of following up or pursuing.",
-    phases: ["combat-result"],
+    phases: ["choose-fight"],
   },
   {
     id: "king of the slayer hold",

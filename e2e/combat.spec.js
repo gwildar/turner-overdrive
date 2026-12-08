@@ -25,15 +25,19 @@ test("Choose & Fight: units, General and BSB aids, Leadership and combat result"
     .first()
     .click();
   await expect(page.locator("#info-sheet")).toContainText("Inspiring Presence");
+  await page.keyboard.press("Escape");
 
   // a Leadership pill on every unit card
   const cards = page.locator("main .bg-wh-card:has([title='Leadership'])");
   expect(await cards.count()).toBeGreaterThan(5);
-  // static combat result and musician beside it, on units that have them
+  // a command group line on units that have one
   await expect(
-    page.locator("main [title^='Combat result']").first(),
+    page.locator("main [data-command]", { hasText: "Musician" }).first(),
   ).toBeVisible();
-  await expect(page.locator("main [title^='Musician']").first()).toBeVisible();
+  // the combat result pill opens its sum
+  await page.locator("main [data-cr]").first().click();
+  await expect(page.locator("#info-sheet")).toContainText("Total");
+  await expect(page.locator("#info-sheet")).toContainText("Add in the fight");
   noErrors();
 });
 

@@ -430,7 +430,7 @@ const ITEMS = [
     points: 55,
     effect: "Model and its unit may re-roll the 2D6 when making a Break test.",
     phases: ["combat"],
-    subPhases: ["break-test"],
+    subPhases: ["choose-fight"],
   },
   {
     name: "Virtue of the Penitent",
@@ -484,7 +484,7 @@ const ITEMS = [
     effect:
       "Duke, Baron or Paladin only. +1 combat result bonus while the General is alive.",
     phases: ["combat"],
-    subPhases: ["combat-result"],
+    subPhases: ["choose-fight"],
   },
   {
     name: "Virtue of the Joust",

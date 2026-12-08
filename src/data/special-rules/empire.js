@@ -6,7 +6,7 @@ const RULES = [
     aliases: ["hold the line"],
     description:
       "This character and any joined unit automatically pass any Panic tests they are required to make.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "prayers of sigmar",
@@ -45,11 +45,7 @@ const RULES = [
     displayName: "Holy Fervour",
     description:
       'Unless this unit is fleeing, friendly units within 6" automatically pass Fear tests and may re-roll failed Panic tests.',
-    phases: [
-      "choose-fight",
-      { subPhaseId: "shoot", opponentOnly: true },
-      "break-test",
-    ],
+    phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
   },
   {
     id: "symbol of might",

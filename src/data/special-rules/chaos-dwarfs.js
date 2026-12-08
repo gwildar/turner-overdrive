@@ -45,7 +45,7 @@ const RULES = [
     displayName: "Quell Panic",
     description:
       'Unless this unit is fleeing, friendly Levies units within 6" may re-roll failed Panic tests.',
-    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "blazing body",

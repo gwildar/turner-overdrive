@@ -58,7 +58,7 @@ const DEFAULT_SCENARIO = {
  * from their original file on every load, so parser and data changes
  * don't need it.
  */
-export const STORAGE_VERSION = "11";
+export const STORAGE_VERSION = "12";
 
 /**
  * @returns {string | null}

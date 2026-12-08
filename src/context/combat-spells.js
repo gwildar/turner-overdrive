@@ -7,7 +7,6 @@ import { LORES } from "../data/spells.js";
 import { getKnownSpells } from "./caster.js";
 import { spellEffect } from "../data/spell-effects.js";
 import { findRule } from "../data/special-rules.js";
-import { subPhaseIdsFor } from "../phases.js";
 import { blastTemplateButton } from "../tools/launchers.js";
 
 /**
@@ -112,7 +111,6 @@ export function combatSpellsOf(model) {
  * @returns {{ name: string, text: string }[]}
  */
 export function castingExtrasOf(model, stepId) {
-  const ids = subPhaseIdsFor(stepId);
   const rules = (model.specialRules || []).flatMap((r) => {
     const rule = resolvedRule(r);
     if (rule?.magic !== true || rule.boundSpells) return [];
@@ -122,11 +120,7 @@ export function castingExtrasOf(model, stepId) {
           ? /** @type {import("../types").RulePhase} */ ({ subPhaseId: p })
           : p,
       )
-      .find(
-        (p) =>
-          /** @type {string[]} */ (ids).includes(p.subPhaseId) &&
-          !p.opponentOnly,
-      );
+      .find((p) => p.subPhaseId === stepId && !p.opponentOnly);
     if (!entry) return [];
     return [
       {

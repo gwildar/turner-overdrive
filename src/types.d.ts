@@ -24,9 +24,6 @@ export type SubPhaseId =
   | "shoot"
   | "reserve-moves"
   | "choose-fight"
-  | "combat-result"
-  | "break-test"
-  | "pursuit"
   | "scoring";
 
 /** Where a special rule reminder can appear: any game step, or the deployment screen. */
@@ -1422,8 +1419,6 @@ export interface Step {
   name: string;
   /** Rules Summary lines; "•" starts a sub-point. */
   rules: string[];
-  /** Steps folded into this one: their rules and items show here too. */
-  merges?: SubPhaseId[];
   /** A rule shown above everything else on the step, always visible. */
   pinnedRule?: string;
   /** Show casters' enchantments and hexes. */

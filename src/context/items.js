@@ -1,6 +1,5 @@
 import { panel } from "./panel.js";
 import { MAGIC_STEPS } from "./special-rules-context.js";
-import { subPhaseIdsFor } from "../phases.js";
 import { TEMPLATE_SPELL_NAMES, spellTemplateSize } from "../data/spells.js";
 import { blastTemplateButton } from "../tools/launchers.js";
 
@@ -52,9 +51,7 @@ export function itemShownAt(item, phaseId, subPhaseId) {
   if (
     subPhaseId &&
     item.subPhases &&
-    !subPhaseIdsFor(/** @type {any} */ (subPhaseId)).some((id) =>
-      item.subPhases.includes(id),
-    )
+    !item.subPhases.includes(/** @type {any} */ (subPhaseId))
   )
     return false;
   if (subPhaseId && item.opponentOnly) return false;
@@ -63,10 +60,8 @@ export function itemShownAt(item, phaseId, subPhaseId) {
   if (
     subPhaseId &&
     item.type === "arcane-item" &&
-    [.../** @type {string[]} */ (MAGIC_STEPS), "choose-fight"].some((id) =>
-      subPhaseIdsFor(/** @type {any} */ (subPhaseId)).includes(
-        /** @type {any} */ (id),
-      ),
+    [.../** @type {string[]} */ (MAGIC_STEPS), "choose-fight"].includes(
+      subPhaseId,
     )
   )
     return false;

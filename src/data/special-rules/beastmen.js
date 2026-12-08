@@ -27,11 +27,8 @@ const RULES = [
     phases: [
       {
         subPhaseId: "choose-fight",
-        description: "Whilst Frenzied, +2 Attacks (instead of the usual +1).",
-      },
-      {
-        subPhaseId: "pursuit",
-        description: "Rolls a single D6 for its Pursuit roll (instead of 2D6).",
+        description:
+          "Whilst Frenzied, +2 Attacks (instead of the usual +1). Rolls a single D6 for its Pursuit roll (instead of 2D6).",
       },
     ],
   },
@@ -139,7 +136,7 @@ const RULES = [
     displayName: "Endless Malice",
     description:
       'If it wins a round of combat and restrains and reforms (passing the Leadership test), enemy units within 6" take a Panic test as if a nearby friend was destroyed.',
-    phases: ["combat-result"],
+    phases: ["choose-fight"],
   },
   {
     id: "storm call",

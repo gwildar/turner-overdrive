@@ -23,7 +23,7 @@ const RULES = [
     displayName: "Will of the Dragons",
     description:
       'May re-roll a failed Panic test when a friendly unit is destroyed within 6", or when fled through by a friendly unit.',
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "eye of the dragon",
@@ -38,7 +38,7 @@ const RULES = [
     displayName: "Heavenly Beacon",
     description:
       'Unless fleeing, friendly units within 12" may re-roll failed Panic or Rally tests. Apply a +1 or -1 modifier when rolling for friendly Ambushers to arrive or be delayed. A Lord Magistrate or Strategist mounted on this model gains a 12" command range.',
-    phases: ["rally", "break-test"],
+    phases: ["rally", "choose-fight"],
   },
   {
     id: "disengage",
@@ -99,7 +99,7 @@ const RULES = [
     aliases: ["harmony of stone & steel"],
     description:
       "Friendly units within Command range may re-roll failed Leadership tests when attempting to reform after running down a foe, when redirecting a charge, or when making a Restraint test.",
-    phases: ["declare-charges", "pursuit"],
+    phases: ["declare-charges", "choose-fight"],
     yourTurnOnly: true,
   },
   {
@@ -178,7 +178,7 @@ const RULES = [
     displayName: "Grand Strategist",
     description:
       "Unless fleeing, all friendly units within Command range (except your General) may use this character's Leadership. Once per turn, a friendly unit that wins combat within Command range may Fall Back in Good Order instead of pursuing or following up.",
-    phases: ["break-test", "choose-fight"],
+    phases: ["choose-fight"],
   },
   {
     id: "granite sentinel",
@@ -330,7 +330,7 @@ const RULES = [
     displayName: "Warriors of the Land",
     description:
       "When Falling Back in Good Order, may choose which dice to discard when making the Flee roll rather than automatically discarding the lowest.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "warriors of the wind",

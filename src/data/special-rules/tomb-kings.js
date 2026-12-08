@@ -58,7 +58,7 @@ const RULES = [
     displayName: "Banner of the King",
     description:
       'Replaces "Hold Your Ground" when this model is your Battle Standard Bearer: friendly units within its Command range may re-roll failed Leadership tests, and reduce Wounds lost to Unstable by D3 (not cumulative with Indomitable — use the higher).',
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "sworn protector",
@@ -121,7 +121,7 @@ const RULES = [
     displayName: "Nehekharan Phalanx",
     description:
       "Units in Close Order with shields may choose not to Give Ground when losing combat. This protection fails if the winner's Unit Strength exceeds twice the loser's.",
-    phases: ["combat-result"],
+    phases: ["choose-fight"],
   },
   {
     id: "steadfast discipline",
@@ -165,7 +165,7 @@ const RULES = [
           "Cannot march (unless possessing Fly and choosing to fly). Immune to Psychology. Unbreakable — gives ground instead of breaking.",
       },
       {
-        subPhaseId: "combat-result",
+        subPhaseId: "choose-fight",
         description:
           "Unstable: if combat is lost, unit suffers additional Wounds equal to the combat result points lost (no saves of any kind allowed). Characters with this rule cannot join units without it.",
       },

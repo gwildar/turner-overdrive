@@ -13,7 +13,7 @@ const RULES = [
     passive: true,
     description:
       "When making a Fear, Panic, or Terror test, roll an extra D6 and discard the highest result.",
-    phases: ["command", "rally", "choose-fight", "break-test"],
+    phases: ["command", "rally", "choose-fight"],
   },
   {
     id: "aquatic",
@@ -89,7 +89,7 @@ const RULES = [
     displayName: "Impervious Defence",
     description:
       "Enemy units cannot claim bonus combat result for being engaged with this model's flank or rear.",
-    phases: ["combat-result"],
+    phases: ["choose-fight"],
   },
   {
     id: "primeval roar",

@@ -46,7 +46,7 @@ const RULES = [
     displayName: "Squigs Go Wild",
     description:
       'If the Squig Herd Breaks and flees with 5+ Cave Squigs, every unit (friend or foe) within 2D6" suffers D3 S5 AP -1 hits (+1 to the D3 per extra five Squigs). Then the herd is removed as destroyed.',
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "ker-splat",
@@ -168,7 +168,7 @@ const RULES = [
     displayName: "Ignore Panic",
     description:
       'No Panic test when a friendly unit without Ignore Panic is destroyed or Breaks and flees within 6", or when fled through by a friendly unit without Ignore Panic.',
-    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
   },
   {
     id: "fear of elves",

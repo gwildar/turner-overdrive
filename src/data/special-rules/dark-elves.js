@@ -60,7 +60,7 @@ const RULES = [
     displayName: "Cry of War",
     description:
       "Enemy units suffer -1 Leadership whilst within Command range of a non-fleeing Death Hag with this rule.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "cursed coven",
@@ -75,7 +75,7 @@ const RULES = [
     displayName: "Dance of Death",
     description:
       "If this unit makes a successful charge, the charge target suffers -1 to its Maximum Rank Bonus until the end of the Combat phase.",
-    phases: ["combat-result"],
+    phases: ["choose-fight"],
   },
   {
     id: "dark venom",

@@ -131,7 +131,7 @@ const RULES = [
     displayName: "Valour of Ages",
     description:
       "Re-roll any failed Panic test caused by heavy casualties or being fled through by a friendly unit.",
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "wake of fire",

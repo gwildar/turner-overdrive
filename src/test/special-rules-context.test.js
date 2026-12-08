@@ -15,7 +15,7 @@ const SIMPLE_MULTI_RULE = {
   id: "test multi",
   displayName: "Test Multi",
   description: "Both phases.",
-  phases: ["choose-fight", "break-test"],
+  phases: ["choose-fight", "rally"],
 };
 
 const YOUR_TURN_RULE = {
@@ -51,7 +51,7 @@ const COMPLEX_RULE = {
       yourTurnOnly: true,
       description: "On declare.",
     },
-    { subPhaseId: "pursuit", description: "On pursuit." },
+    { subPhaseId: "choose-fight", description: "On fight." },
   ],
 };
 
@@ -167,9 +167,9 @@ describe("complex object format still works", () => {
     });
     expect(html1).toContain("On declare.");
     const html2 = renderSpecialRulesContext(makeArmy(COMPLEX_RULE), {
-      id: "pursuit",
+      id: "choose-fight",
     });
-    expect(html2).toContain("On pursuit.");
+    expect(html2).toContain("On fight.");
   });
 });
 

@@ -85,16 +85,9 @@ describe("Immune to Psychology phase display", () => {
     saveRound(1);
   });
 
-  it("shows Immune to Psychology in combat-result context", () => {
+  it("shows Immune to Psychology at Choose & Fight", () => {
     const html = renderSpecialRulesContext(army, {
-      id: "combat-result",
-    });
-    expect(html).toContain("Immune to Psychology");
-  });
-
-  it("shows Immune to Psychology in break-test context", () => {
-    const html = renderSpecialRulesContext(army, {
-      id: "break-test",
+      id: "choose-fight",
     });
     expect(html).toContain("Immune to Psychology");
   });

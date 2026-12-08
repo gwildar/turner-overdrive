@@ -1684,10 +1684,9 @@ describe("Errantry Banner parsed from OWB command group", () => {
 describe("Psychology-immune armies skip phases", () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it("Vampire Counts army has skipPhases containing rally and break-test", () => {
+  it("Vampire Counts army skips the Rally step", () => {
     const vcArmy = loadArmy("vampire-counts");
-    expect(vcArmy.skipPhases).toContain("rally");
-    expect(vcArmy.skipPhases).toContain("break-test");
+    expect(vcArmy.skipPhases).toEqual(["rally"]);
   });
 
   it("skips rally phase when navigating for Vampire Counts army", () => {

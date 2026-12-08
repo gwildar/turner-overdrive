@@ -11,7 +11,7 @@ const RULES = [
           "Cannot march (unless using Fly). Immune to Psychology. Unbreakable — Gives Ground instead of breaking.",
       },
       {
-        subPhaseId: "combat-result",
+        subPhaseId: "choose-fight",
         description:
           "Unstable: if combat is lost, unit suffers additional Wounds equal to combat result lost (no saves). Characters with this rule cannot join units without it.",
       },
@@ -22,14 +22,9 @@ const RULES = [
     displayName: "The Hunger",
     phases: [
       {
-        subPhaseId: "combat-result",
+        subPhaseId: "choose-fight",
         description:
-          "At end of any Combat phase in which this character inflicted 1+ unsaved wounds, roll D6: on 6, recover 1 Wound.",
-      },
-      {
-        subPhaseId: "pursuit",
-        description:
-          "This character (and any joined unit) rolls only a single D6 for Pursuit rolls.",
+          "At end of any Combat phase in which this character inflicted 1+ unsaved wounds, roll D6: on 6, recover 1 Wound. This character (and any joined unit) rolls only a single D6 for Pursuit rolls.",
       },
     ],
   },
@@ -38,7 +33,7 @@ const RULES = [
     displayName: "Banner of the Count",
     description:
       'Replaces "Hold Your Ground" when this model is your Battle Standard Bearer: friendly units within its Command range may re-roll failed Leadership tests, and reduce Wounds lost to Unstable by D3 (not cumulative with Indomitable — use the higher).',
-    phases: ["break-test"],
+    phases: ["choose-fight"],
   },
   {
     id: "wight banner",
@@ -128,7 +123,7 @@ const RULES = [
     displayName: "Warped Tintinnabulation",
     description:
       'When a friendly unit within 15" recovers Wounds from Invocation of Nehek, roll D6: on 4+ it recovers one more. Friendly units within 15" reduce Wounds lost to Unstable by 1 (cumulative with Indomitable).',
-    phases: ["command", "break-test"],
+    phases: ["command", "choose-fight"],
   },
   {
     id: "accursed reliquary",
@@ -197,7 +192,7 @@ const RULES = [
     displayName: "Bestial Fury",
     description:
       "Enemy units cannot claim bonus combat result points for being engaged with this model's flank or rear arc.",
-    phases: ["combat-result"],
+    phases: ["choose-fight"],
   },
   {
     id: "ghoulish glamour",

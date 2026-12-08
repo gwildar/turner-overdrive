@@ -772,7 +772,7 @@ const SUPPLEMENT = {
       displayName: "Cornered Rats",
       description:
         'If this unit breaks and flees, it is destroyed. If 10+ models, every unit within 2D6" suffers D3 S3 hits (+1 per 5 models over 5, max +3). Engaged opponents may overrun.',
-      phases: ["break-test"],
+      phases: ["choose-fight"],
     },
     {
       id: "life is cheap",

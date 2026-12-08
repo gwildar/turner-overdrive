@@ -51,7 +51,7 @@ describe("Flee Rolls panel", () => {
     const text = html.replace(/<[^>]+>/g, " ");
     expect(text).toContain("Flee Rolls");
     expect(text).toMatch(/Grail Knight/);
-    expect(text).toContain("Swiftstride: may add +D6");
+    expect(text).toContain("Swiftstride: may roll an additional D6");
     expect(text).not.toMatch(/Peasant Bowm/);
   });
 

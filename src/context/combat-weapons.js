@@ -1,3 +1,4 @@
+import { rulesOf } from "../utils/characters.js";
 import { panel } from "./panel.js";
 import { renderMiscastTable } from "./miscast.js";
 import { renderSpellLines } from "./combat-spells.js";
@@ -14,7 +15,7 @@ import {
   ruleIcon,
   escapeAttr,
 } from "./chips.js";
-import { hasRule, normaliseRuleName } from "../helpers.js";
+import { normaliseRuleName } from "../helpers.js";
 import { findRule } from "../data/special-rules.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import {
@@ -1026,8 +1027,9 @@ const HELM = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"
  */
 function vowIcon(unit) {
   if (!aids.vow.ids.has(unit.id)) return "";
-  const name = findRule(
-    vows().find((v) => hasRule(unit, v)) ?? "",
+  // the vow it keeps: a Grail Vow, not the Knight's Vow it replaces
+  const name = rulesOf(unit).find(
+    (r) => r.id && vows().includes(r.id),
   )?.displayName;
   if (!name) return "";
   return `<span class="ml-1 text-wh-accent">${ruleIcon(name, HELM, `${name}: peasants within 6" may use this model's Ld`, plainLabel(unit))}</span>`;

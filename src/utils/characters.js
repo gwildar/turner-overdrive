@@ -67,7 +67,7 @@ const modelTroopType = (u) => u.mount?.troopType ?? troopTypeOf(u);
  * @param {import("../types").Unit} u
  * @returns {import("../types").ResolvedRule[]}
  */
-function rulesOf(u) {
+export function rulesOf(u) {
   const all = [
     ...(u.specialRules ?? []).map(
       (r) =>

@@ -87,9 +87,10 @@ const RULES = [
     id: "exile's vow",
     displayName: "The Exile's Vow",
     aliases: ["the exile's vow", "the exile's vow (replaces the knight's vow)"],
-    passive: true,
-    phases: [],
-    description: "Replaces The Knight's Vow. Grants Stubborn and Veteran.",
+    joinRules: { replaces: ["the knights vow"] },
+    description:
+      "Replaces The Knight's Vow. Stubborn and Veteran. No Panic test when a friendly Levies or Peasantry unit is destroyed within 6\", or flees through this unit.",
+    phases: [{ subPhaseId: "shoot", opponentOnly: true }, "break-test"],
     grantsRules: ["stubborn", "veteran"],
   },
   {

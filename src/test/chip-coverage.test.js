@@ -4,6 +4,7 @@ import { FORMATION_RULES } from "../utils/formations.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect } from "vitest";
 import { renderGameScreen } from "../screens/game.js";
+import { hasRule } from "../helpers.js";
 import { stepInfo, opponentPhaseInfo } from "../context/chips.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
 import { PHASES } from "../phases.js";
@@ -634,4 +635,38 @@ it("breath weapons: the Breath Weapon chip, and their notes in full", async () =
   expect(line, "Noxious Breath line").toBeTruthy();
   expect(defined(line).textContent).not.toMatch(/BS\d/);
   expect(getApp().textContent).toContain("-1 Weapon Skill");
+});
+
+it("Peasantry: the Exile's Vow lends no Ld (it replaces the Knight's Vow); a Grail Vow names itself", async () => {
+  const { buildLeadershipAids } = await import("../context/combat-data.js");
+  const exiles = loadArmy("bretonnian-exiles");
+  const lenders = buildLeadershipAids(exiles).vow.lenders;
+  const lends = (/** @type {RegExp} */ name) =>
+    lenders.has(defined(exiles.units.find((u) => name.test(u.name))).id);
+  expect(lends(/^Baron/)).toBe(false);
+  expect(lends(/^Pegasus Knight/)).toBe(false);
+  expect(lends(/^Knight of the Realm/)).toBe(true);
+  // the Knight's Vow is gone from an exile, whose own vow's chip shows
+  const baron = defined(exiles.units.find((u) => /^Baron/.test(u.name)));
+  expect(hasRule(baron, "the knights vow")).toBe(false);
+  expect(hasRule(baron, "exile's vow")).toBe(true);
+  localStorage.clear();
+  saveCharacterAssignments({});
+  startGame(exiles);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
+  renderGameScreen(exiles);
+  const card = defined(
+    findAll(getApp(), "main .bg-wh-card").find((el) =>
+      el.textContent.includes("Baron"),
+    ),
+  );
+  expect(card.querySelector('[data-info^="rule:the knights vow"]')).toBeNull();
+  expect(
+    card.querySelector('[data-info^="rule:exile\'s vow:break-test"]'),
+  ).toBeTruthy();
+  const bret = loadArmy("bretonnia");
+  const grail = defined(bret.units.find((u) => /Grail Knight/.test(u.name)));
+  expect(buildLeadershipAids(bret).vow.lenders.get(grail.id)?.name).toBe(
+    "The Grail Vow",
+  );
 });

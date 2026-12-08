@@ -1,4 +1,4 @@
-import { isCharacter, joinedCharacters } from "../utils/characters.js";
+import { isCharacter, joinedCharacters, rulesOf } from "../utils/characters.js";
 import { hasRule } from "../helpers.js";
 import { isBigMount, mountedTW } from "../parsers/resolve.js";
 import {
@@ -745,13 +745,18 @@ export function buildLeadershipAids(
   // their Ld
   const peasantry = findRule("peasantry");
   const vows = peasantry?.ldFromRules ?? [];
-  const vowed = army.units.filter((u) => vows.some((v) => hasRule(u, v)));
+  // a vow another replaces doesn't count (the Exile's Vow replaces the
+  // Knight's Vow; a Grail Vow the Knight's and Questing Vows)
+  /** @param {import("../types").Unit} u */
+  const vowOf = (u) =>
+    rulesOf(u).find((r) => r.id && vows.includes(r.id)) ?? null;
+  const vowed = army.units.filter((u) => vowOf(u));
   const hasPeasants = army.units.some((u) => ruleField(u, "ldFromRules"));
   const vowLenders = new Map(
     (hasPeasants ? vowed : [])
       .filter((u) => !down.has(u.id))
       .flatMap((u) => {
-        const vow = findRule(vows.find((v) => hasRule(u, v)) ?? "");
+        const vow = vowOf(u);
         if (!vow) return [];
         const vowLd = ldOf.get(u.id) || null;
         return [

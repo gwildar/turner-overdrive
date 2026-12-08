@@ -79,6 +79,14 @@ describe("combat card links", () => {
     expect(nameCell.textContent).not.toContain("✨");
   });
 
+  it("a weapon's attack rules sit inline in the same 10px line as its rules", () => {
+    const master = card("Dark Elf Master");
+    const magic = defined(master.querySelector("[data-attack-rules]"));
+    expect(magic.tagName).toBe("SPAN");
+    expect(magic.className).toContain("text-[10px]");
+    expect(magic.parentElement?.tagName).toBe("DIV");
+  });
+
   it("a crew's weapons show their Poisoned Attacks; a magic weapon doesn't, and the rules leave it out", () => {
     const hag = card("Death Hag");
     const rows = findAll(hag, "tbody.text-xs");

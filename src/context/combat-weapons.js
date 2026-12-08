@@ -203,7 +203,7 @@ function mountRows(m, rider, apMod, woundsLeft = null) {
  */
 function weaponRulesLine(rules) {
   if (!getStepInfo())
-    return `<span class="text-wh-muted text-[9px]">${rules}</span>`;
+    return `<span class="text-wh-muted text-[10px]">${rules}</span>`;
   // split on commas outside brackets ("Multiple Wounds (D3, …)" stays whole)
   const parts = rules
     .split(/[,.]\s+(?![^()]*\))/)
@@ -239,12 +239,12 @@ const ATTACK_RULES = {
  */
 function attackRulesLine(rules, hostId, owner) {
   if (rules.length === 0) return "";
-  return `<div class="text-xs mt-0.5 flex flex-wrap gap-x-3" data-attack-rules>${rules
+  return `<span class="inline-flex flex-wrap gap-x-3 text-[10px]" data-attack-rules>${rules
     .map((rule) => {
       const { icon = "", look = "" } = ATTACK_RULES[rule] ?? {};
       return `<span class="${look}"><span class="font-mono mr-1" aria-hidden="true">${icon}</span>${ruleLinkFor(rule, rule, hostId, owner)}</span>`;
     })
-    .join("")}</div>`;
+    .join("")}</span>`;
 }
 
 /**
@@ -300,7 +300,7 @@ function renderWeaponRow(row, hostId, owner) {
           ${inlineTags}
         </td>
       </tr>
-      ${subParts.length > 0 ? `<tr class="border-b border-wh-border/80"><td colspan="6" class="pl-1 pb-1">${subParts.join("")}</td></tr>` : ""}
+      ${subParts.length > 0 ? `<tr class="border-b border-wh-border/80"><td colspan="6" class="pl-1 pb-1"><div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5">${subParts.join("")}</div></td></tr>` : ""}
     </tbody>
   `;
 }

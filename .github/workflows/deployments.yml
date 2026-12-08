@@ -1,0 +1,54 @@
+name: Deployments
+
+# Cloudflare's Workers Builds reports a check, not a GitHub Deployment, so the
+# repo's Environments page and PRs wouldn't show what's deployed. When that
+# check finishes, record a deployment of the commit: main as production at
+# turner-overdrive.fun, any other branch as its Workers preview. Runs no repo
+# code and holds no Cloudflare credentials: it reads the check GitHub already has.
+
+on:
+  check_run:
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  record:
+    if: >-
+      github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+      startsWith(github.event.check_run.name, 'Workers Builds:') &&
+      contains(fromJSON('["success", "failure"]'), github.event.check_run.conclusion) &&
+      github.event.check_run.check_suite.head_branch != ''
+    runs-on: ubuntu-latest
+    permissions:
+      deployments: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.event.check_run.head_sha }}
+          BRANCH: ${{ github.event.check_run.check_suite.head_branch }}
+          CONCLUSION: ${{ github.event.check_run.conclusion }}
+          LOG_URL: ${{ github.event.check_run.details_url }}
+          PREVIEW_DOMAIN: ${{ vars.PREVIEW_DOMAIN }}
+        run: |
+          set -euo pipefail
+          if [ "$BRANCH" = main ]; then
+            env=production; url=https://turner-overdrive.fun; prod=true
+          else
+            # Workers Builds names the preview after the branch, lowercased,
+            # with anything but letters and digits as -: auto/issue-12
+            # becomes auto-issue-12-<PREVIEW_DOMAIN>
+            alias=$(tr '[:upper:]' '[:lower:]' <<< "$BRANCH" | sed 's/[^a-z0-9]/-/g')
+            env=preview; url="https://$alias-$PREVIEW_DOMAIN"; prod=false
+          fi
+          # Built with jq so the branch name is data, never JSON or shell
+          id=$(jq -n --arg ref "$SHA" --arg env "$env" --arg branch "$BRANCH" --argjson prod "$prod" \
+            '{ref: $ref, environment: $env, auto_merge: false, required_contexts: [],
+              production_environment: $prod, transient_environment: ($prod | not),
+              description: ("Workers Builds: " + $branch)[0:140]}' |
+            gh api "repos/$GH_REPO/deployments" --input - --jq .id)
+          state=$([ "$CONCLUSION" = success ] && echo success || echo failure)
+          gh api "repos/$GH_REPO/deployments/$id/statuses" \
+            -f state="$state" -f environment_url="$url" -f log_url="$LOG_URL" > /dev/null
+          echo "Recorded a $state deployment of $SHA to $env ($url)"

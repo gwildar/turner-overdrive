@@ -25,8 +25,9 @@ const RULES = [
   {
     id: "gromril weapons",
     displayName: "Gromril Weapons",
-    description:
-      "Hand weapon has AP -1. Does not apply with two hand weapons, other weapon types, or runed weapons.",
+    // a hand weapon becomes this weapon (not a runic or other weapon)
+    handWeaponBecomes: "gromril hand weapon",
+    description: "A hand weapon carried by this model has AP -1.",
     phases: ["choose-fight"],
   },
   {

@@ -161,8 +161,12 @@ describe("kit a list gives one model (Prince Ulther's Dragon Company)", () => {
         ?.find((f) => (f.name ?? "").startsWith(name))
         ?.weapons.map((w) => w.name);
     expect(kit("Prince Ulther")).toEqual(["Dragonblade"]);
-    expect(kit("Borri Forkbeard")).toEqual(["Hand Weapon", "Great Weapon"]);
-    expect(kit("Dragon Company trooper")).toEqual(["Hand Weapon"]);
+    // Gromril Weapons: their hand weapons are AP -1
+    expect(kit("Borri Forkbeard")).toEqual([
+      "Gromril Hand Weapon",
+      "Great Weapon",
+    ]);
+    expect(kit("Dragon Company trooper")).toEqual(["Gromril Hand Weapon"]);
   });
 });
 
@@ -488,11 +492,13 @@ describe("army variants, and a real Dwarf list's champions' runes", () => {
       "Runic Hand Weapon",
     );
     expect(row("Longbeard", "rider")).toMatchObject({ a: "1" });
-    expect(row("Longbeard", "rider")?.weapons[0].name).toBe("Hand Weapon");
+    expect(row("Longbeard", "rider")?.weapons[0].name).toBe(
+      "Gromril Hand Weapon",
+    );
     expect(row("Ironbreaker", "champion")?.weapons[0]).toMatchObject({
       ap: "-1",
     });
-    expect(row("Ironbreaker", "rider")?.weapons[0]).toMatchObject({ ap: "—" });
+    expect(row("Ironbreaker", "rider")?.weapons[0]).toMatchObject({ ap: "-1" });
   });
 
   it("Old World Builder's araloth is Araloth, Lord of Talsyn", () => {

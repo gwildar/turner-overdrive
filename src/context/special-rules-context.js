@@ -3,6 +3,13 @@ import { subPhaseIdsFor } from "../phases.js";
 import { getRound } from "../state.js";
 import { canShoot, normaliseRuleName } from "../helpers.js";
 import { getRuleset } from "../parsers/resolve.js";
+import { casualtiesOf } from "./casualties.js";
+
+/**
+ * Whether any of a unit's companions are left (Orion's Hounds)
+ * @param {import("../types").Unit} unit
+ */
+const companionsLeft = (unit) => (casualtiesOf(unit).companions?.left ?? 0) > 0;
 
 /**
  * A rule's text for a step, with the units that have it.
@@ -345,7 +352,8 @@ export function yourRulesAt(army, stepId) {
       ids.includes(phase.subPhaseId) &&
       !(phase.fromRound && round < phase.fromRound) &&
       !phase.opponentOnly &&
-      !(phase.shootersOnly && !canShoot(unit)),
+      !(phase.shootersOnly && !canShoot(unit)) &&
+      !(phase.whileCompanions && !companionsLeft(unit)),
   );
 }
 
@@ -376,7 +384,8 @@ export function opponentRulesIn(army, phase) {
     ({ unit, phase: p }) =>
       !(p.fromRound && round < p.fromRound) &&
       !p.yourTurnOnly &&
-      !(p.shootersOnly && !canShoot(unit)),
+      !(p.shootersOnly && !canShoot(unit)) &&
+      !(p.whileCompanions && !companionsLeft(unit)),
   );
   return phase.subPhases.flatMap((sub) => {
     /** @type {import("../types").RulePhaseId[]} */

@@ -1,5 +1,5 @@
 import { isCharacter, joinedCharacters, rulesOf } from "../utils/characters.js";
-import { hasRule } from "../helpers.js";
+import { hasRule, normaliseRuleName } from "../helpers.js";
 import { isBigMount, mountedTW, companionsOf } from "../parsers/resolve.js";
 import {
   HAND_WEAPON,
@@ -510,7 +510,16 @@ function cardBasics(unit, joined, army) {
       itemNames: items.itemNames,
       bannerNames: [...items.bannerNames, ...joinedBanners.names],
       bannerLabels: { ...items.bannerLabels, ...joinedBanners.labels },
-      combatRules: items.combatRules,
+      // not a rule that's only while companions are left, once they're gone
+      // (Spectral Hounds after Orion's last Hound)
+      combatRules: casualties.companions?.left
+        ? items.combatRules
+        : items.combatRules.filter(
+            (name) =>
+              !findRule(normaliseRuleName(name))?.phases.some(
+                (p) => typeof p === "object" && p.whileCompanions,
+              ),
+          ),
       spells: combatSpellsOf(unit),
       castingExtras: castingExtrasOf(unit, "choose-fight"),
       apMod,

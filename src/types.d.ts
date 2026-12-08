@@ -88,6 +88,9 @@ export interface RulePhase {
   /** Only on units that can shoot (a shooting weapon or a breath attack):
    * Poisoned Attacks at Shoot means nothing to Doomfire Warlocks. */
   shootersOnly?: boolean;
+  /** Only while one of the unit's companions is left: Spectral Hounds
+   *  means nothing once Orion's last Hound is gone. */
+  whileCompanions?: boolean;
   table?: Record<string, string>[];
 }
 

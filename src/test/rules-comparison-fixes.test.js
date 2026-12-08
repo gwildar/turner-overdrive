@@ -750,6 +750,44 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
     expect(casualtiesOf(o).destroyed).toBe(true);
   });
 
+  it("Spectral Hounds shows while a Hound remains, and goes with the last", async () => {
+    const { opponentPhaseInfo } = await import("../context/chips.js");
+    const { yourRulesAt } = await import("../context/special-rules-context.js");
+    const { PHASES } = await import("../phases.js");
+    const { saveCasualties } = await import("../state.js");
+    localStorage.clear();
+    const army = parseArmyList(
+      JSON.parse(
+        fs.readFileSync("src/test/fixtures/wood-elf-realms.owb.json", "utf8"),
+      ),
+    );
+    startGame(army);
+    const o = defined(army.units.find((u) => /Orion/.test(u.name)));
+    const shooting = defined(PHASES.find((p) => p.id === "shooting"));
+    const atTheirShoot = () =>
+      [...opponentPhaseInfo(army, shooting).values()]
+        .flat()
+        .some((c) => c.name.startsWith("Spectral Hounds"));
+    const inCombat = () =>
+      yourRulesAt(army, "choose-fight").some(
+        ({ unit, rule }) =>
+          unit.id === o.id && rule.displayName === "Spectral Hounds",
+      );
+    expect(atTheirShoot()).toBe(true);
+    expect(inCombat()).toBe(true);
+    saveCasualties(`${o.id}:companions`, 1);
+    expect(atTheirShoot()).toBe(true);
+    saveCasualties(`${o.id}:companions`, 2);
+    expect(atTheirShoot()).toBe(false);
+    expect(inCombat()).toBe(false);
+    // nor in his combat card's rules
+    const { buildCombatEntries } = await import("../context/combat-data.js");
+    const card = defined(
+      buildCombatEntries(army).find((c) => c.unitId === o.id),
+    );
+    expect(card.combatRules?.join()).not.toMatch(/Spectral Hounds/);
+  });
+
   it('named gear finds "The Spear of Kurnous": he fights and throws with it', () => {
     const o = orion();
     expect(o?.magicItems.map((i) => i.name)).toContain("The Spear of Kurnous");

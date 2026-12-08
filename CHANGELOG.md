@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.25.1 (2026-12-08)
+
+### Fixes
+
+- Vampire Counts and Tomb Kings rules that apply when a combat is lost, such as Unstable and the Banner of the King, now show at Choose & Fight.
+
 ## 5.25.0 (2026-12-08)
 
 ### New

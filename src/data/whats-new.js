@@ -19,5 +19,6 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Vampire Counts and Tomb Kings rules that apply when a combat is lost, such as Unstable and the Banner of the King, now show at Choose & Fight.`,
   `Gromril Weapons: a Dwarf unit's hand weapons (its champion's and crew's too) are AP -1 on the combat cards.`,
 ];

@@ -1,6 +1,15 @@
-import { partial } from "./typed.js";
-import { describe, it, expect } from "vitest";
+import { partial, defined, findAll } from "./typed.js";
+import { describe, it, expect, beforeEach } from "vitest";
 import { computePoisonedAttacks } from "../parsers/resolve.js";
+import { byId } from "../dom.js";
+import { renderGameScreen } from "../screens/game.js";
+import { plainChip, installInfoModal } from "../context/chips.js";
+import { SPECIAL_RULES } from "../data/special-rules.js";
+import { getAllSubPhases } from "../phases.js";
+import { savePhaseIndex, saveCharacterAssignments } from "../state.js";
+import { getApp, loadArmy, startGame } from "./helpers.js";
+
+installInfoModal();
 
 const poisoned = (qualifier) =>
   computePoisonedAttacks([
@@ -32,5 +41,62 @@ describe("computePoisonedAttacks", () => {
     expect(computePoisonedAttacks([partial({ displayName: "Hatred" })])).toBe(
       false,
     );
+  });
+});
+
+describe("Poisoned Attacks under a weapon the unit has it only through", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    saveCharacterAssignments({});
+    const army = loadArmy("tsn-june");
+    startGame(army);
+    savePhaseIndex(
+      getAllSubPhases().findIndex((s) => s.subPhase.id === "choose-fight"),
+    );
+    renderGameScreen(army);
+  });
+
+  it("the Kharibdyss's link opens the rule, saying it is the weapon's", () => {
+    const card = defined(
+      findAll(getApp(), "main .bg-wh-card").find((el) =>
+        el
+          .querySelector(".font-semibold")
+          ?.textContent?.startsWith("Kharibdyss"),
+      ),
+    );
+    const row = defined(
+      findAll(card, "tbody.text-xs").find((r) =>
+        r.textContent.includes("Writhing Tentacles"),
+      ),
+    );
+    defined(
+      findAll(row, "[data-info]").find(
+        (b) => b.textContent.trim() === "Poisoned Attacks",
+      ),
+    ).click();
+    const text = byId("info-sheet").textContent;
+    expect(text).toContain("From Writhing Tentacles:");
+    expect(text).toContain("Natural 6 To Hit");
+  });
+});
+
+describe("plainChip", () => {
+  it("never opens a rule that has phase text with an empty body", () => {
+    for (const rule of SPECIAL_RULES) {
+      const chip = plainChip(rule.displayName ?? rule.id, "");
+      if (chip?.kind === "rule" && !chip.text) {
+        const phased = rule.phases?.some(
+          (p) => typeof p === "object" && p.description,
+        );
+        expect(phased, rule.id).toBe(false);
+      }
+    }
+  });
+
+  it("notes the weapon a rule comes from", () => {
+    expect(plainChip("Poisoned Attacks", "", "", "Claws")?.text).toMatch(
+      /^From Claws: Natural 6/,
+    );
+    expect(plainChip("Poisoned Attacks", "")?.text).not.toContain("From");
   });
 });

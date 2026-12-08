@@ -338,22 +338,32 @@ export function cover(hostId) {
  * @param {string} name
  * @param {string} owner
  * @param {string} [label] - the owner as the sheet names it
+ * @param {string} [weapon] - the weapon the rule comes from, when the unit
+ *   has it only through that weapon
  * @returns {Chip | null}
  */
-export function plainChip(name, owner, label = owner) {
+export function plainChip(name, owner, label = owner, weapon = "") {
   const base = name.replace(/\s*\(.*\)$/, "");
   const rule = findRule(base);
-  if (rule)
+  if (rule) {
+    // a rule with only per-phase text still opens with that text
+    const text =
+      rule.description ??
+      rule.phases
+        .map((p) => (typeof p === "object" ? p.description : undefined))
+        .find(Boolean) ??
+      "";
     return {
-      key: `rule:${rule.id}:plain${valueOf(name)}`,
+      key: `rule:${rule.id}:plain${valueOf(name)}${weapon ? `:from:${weapon}` : ""}`,
       name,
       kind: "rule",
-      text: rule.description ?? "",
+      text: weapon && text ? `From ${weapon}: ${text}` : text,
       table: null,
       units: [owner],
       labels: [label],
       inline: MUST_NOT_MISS.has(rule.id),
     };
+  }
   const item = findMagicItem(base);
   if (item)
     return {

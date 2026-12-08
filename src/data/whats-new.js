@@ -16,4 +16,5 @@ export const WHATS_NEW = [
  */
 export const WHATS_NEW_FIXES = [
   `Combat cards show a weapon's Magical or Poisoned Attacks and its rules on one line, in the same small size.`,
+  `Tapping Poisoned Attacks under a weapon, like the Kharibdyss's Writhing Tentacles, opens the rule, and says it comes from that weapon.`,
 ];

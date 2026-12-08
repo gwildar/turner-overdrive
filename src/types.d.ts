@@ -10,11 +10,7 @@
 // ─── Phases ──────────────────────────────────────────────────────────────────
 
 export type PhaseId =
-  | "strategy"
-  | "movement"
-  | "shooting"
-  | "combat"
-  | "scoring";
+  "strategy" | "movement" | "shooting" | "combat" | "scoring";
 
 /** Sub-phase ids from phases.js — the steps the game screen walks through. */
 export type SubPhaseId =

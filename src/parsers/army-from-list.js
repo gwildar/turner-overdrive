@@ -6,7 +6,7 @@
 
 import { formatSlug, hasRule, normaliseRuleName } from "../helpers.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
-import { LORE_NAME_TO_KEY } from "../data/spells.js";
+import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import {
   resolveWeapons,
   resolveShootingWeapons,
@@ -523,16 +523,14 @@ function withStatMods(stats, rules) {
   });
 }
 
-/** The Lores of Magic a Wizarding Hat's spell may come from */
-const HAT_LORES = [
-  "battle-magic",
-  "daemonology",
-  "dark-magic",
-  "elementalism",
-  "high-magic",
-  "illusion",
-  "necromancy",
-];
+/**
+ * The Lores of Magic a Wizarding Hat's spell may come from: any full lore,
+ * a faction's too (Troll Magic), but not one a special rule grants (Lore of
+ * Beasts: signatureOnly) nor a bound lore
+ */
+const HAT_LORES = Object.keys(LORES).filter(
+  (k) => !LORES[k].signatureOnly && !LORES[k].bound,
+);
 
 /**
  * A unit of an army list, with the rules data applied

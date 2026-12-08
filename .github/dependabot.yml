@@ -11,7 +11,7 @@ updates:
       npm-minor:
         update-types: [minor, patch]
     ignore:
-      # Matches the Node version CI and the build run (22), not the latest
+      # Follows the Node major in .nvmrc (the latest LTS), bumped with it
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 

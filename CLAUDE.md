@@ -13,6 +13,14 @@ A snapshot of [tow.whfb.app](https://tow.whfb.app) (the Warhammer: The Old World
 
 If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The crawl takes about 50 minutes at 1 request per second, so ask before starting it. Afterwards, `npm run upload:rules` copies it to the private R2 bucket the `rules` check reads (needs `npx wrangler login`). The snapshot is Games Workshop's content: never commit it or copy large parts of it into the repo.
 
+## Dependencies: keep them current (priority)
+
+Keep the repo ship-shape: every dependency on its latest version. That means npm packages, GitHub Actions and Node itself. It's a priority, not a chore for later.
+
+- Merge Dependabot's PRs as soon as their checks pass. Several at once can go in one PR, to save a rebase after each merge.
+- When a major version needs code changes (a new TypeScript, eslint or Vite), make them. Don't pin the old version.
+- Node is the latest LTS, set once in `.nvmrc`: the workflows and Workers Builds read it. `@types/node` follows that major.
+
 ## Releases
 
 Release only when asked. Then:

@@ -66,5 +66,7 @@ export default defineConfig({
     setupFiles: "./src/test/setup.js",
     // e2e/ holds the Playwright tests (npm run test:e2e)
     include: ["src/**/*.test.js"],
+    // Node 25+ has its own localStorage, which hides jsdom's in the tests
+    execArgv: ["--no-experimental-webstorage"],
   },
 });

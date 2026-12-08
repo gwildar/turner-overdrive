@@ -13,4 +13,4 @@ ESLint, tsc and vitest (job `test`) and Playwright end-to-end tests (job
 3. Never quote Warhammer rules text from memory; write in the app's own words.
 4. Commit once, with a subject starting `fix(ci): `.
 
-Don't push and don't touch `.github/`.
+Don't push and don't touch `.github/`, `.githooks/`, `.claude/`, `CLAUDE.md`, `wrangler.jsonc`, `scripts/rules-gate/` or `scripts/compare-tow-data.mjs`, and don't add dependencies or change npm scripts: `package.json` and `package-lock.json` may change only their version. The branch is refused if it does.

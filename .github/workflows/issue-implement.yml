@@ -2,7 +2,9 @@ name: Issue implement
 
 # Builds an issue's approved plan once gwildar adds the "approved" label, then
 # hands the commits to publish-bundle.yml, which opens the PR with auto-merge
-# on. Claude never holds GH_WORKFLOW_TOKEN. Design:
+# on, unless the plan read text from someone other than gwildar (its marker
+# says trusted=no): then the PR waits for gwildar to merge it. Claude never
+# holds GH_WORKFLOW_TOKEN. Design:
 # docs/superpowers/specs/2026-12-07-issue-automation-design.md
 
 on:
@@ -38,6 +40,7 @@ jobs:
       go: ${{ steps.check.outputs.go }}
       issue: ${{ steps.check.outputs.issue }}
       plan: ${{ steps.check.outputs.plan }}
+      automerge: ${{ steps.check.outputs.automerge }}
     steps:
       - id: check
         env:
@@ -78,6 +81,9 @@ jobs:
           if [[ "$updated_at" > "$approved_at" ]]; then
             refuse "the plan changed after it was approved. Read the new plan and add the label again."
           fi
+          # Auto-merge only a plan whose every input came from gwildar
+          trusted=$(jq -r '.body | split("\n")[0] | if test("trusted=yes") then "true" else "false" end' "$RUNNER_TEMP/plan.json")
+          echo "automerge=$trusted" >> "$GITHUB_OUTPUT"
           delim="PLAN_$(openssl rand -hex 16)"
           { echo "plan<<$delim"; jq -r .body "$RUNNER_TEMP/plan.json"; echo "$delim"; } >> "$GITHUB_OUTPUT"
           open=$(gh pr list --label auto --state open --json number,headRefName \
@@ -184,6 +190,7 @@ jobs:
       mode: create
       issue: ${{ fromJSON(needs.approval.outputs.issue) }}
       start: ${{ needs.build.outputs.start }}
+      automerge: ${{ needs.approval.outputs.automerge == 'true' }}
     secrets:
       GH_WORKFLOW_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
 

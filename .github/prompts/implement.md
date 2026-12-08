@@ -24,4 +24,4 @@ with the line `BLOCKED`.
 5. Write `PR_FILE`: the PR title on line 1, a blank line, then the body (what
    changed and how it was tested). Don't add "Closes": that's added for you.
 
-Don't push, don't open PRs, and don't touch `.github/`.
+Don't push, don't open PRs, and don't touch `.github/`, `.githooks/`, `.claude/`, `CLAUDE.md`, `wrangler.jsonc`, `scripts/rules-gate/` or `scripts/compare-tow-data.mjs`, and don't add dependencies or change npm scripts: `package.json` and `package-lock.json` may change only their version. The branch is refused if it does.

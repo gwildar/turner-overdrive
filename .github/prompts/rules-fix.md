@@ -21,4 +21,4 @@ The rules snapshot is at `SNAPSHOT` (path below): `pages/` (Markdown) and
 4. Run `npm run test`, `npm run lint` and `npm run typecheck` until they pass.
 5. Commit once, with a subject starting `fix(rules): `.
 
-Don't push and don't touch `.github/`.
+Don't push and don't touch `.github/`, `.githooks/`, `.claude/`, `CLAUDE.md`, `wrangler.jsonc`, `scripts/rules-gate/` or `scripts/compare-tow-data.mjs`, and don't add dependencies or change npm scripts: `package.json` and `package-lock.json` may change only their version. The branch is refused if it does.

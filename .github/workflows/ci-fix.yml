@@ -29,7 +29,7 @@ jobs:
       BRANCH: ${{ github.event.workflow_run.head_branch }}
       HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
@@ -45,7 +45,7 @@ jobs:
           else echo "tryfix=true" >> "$GITHUB_OUTPUT"; fi
 
       - if: steps.count.outputs.tryfix == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -95,7 +95,7 @@ jobs:
           echo "fixed=true" >> "$GITHUB_OUTPUT"
 
       - if: steps.bundle.outputs.fixed == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ci-fix
           path: ${{ runner.temp }}/out

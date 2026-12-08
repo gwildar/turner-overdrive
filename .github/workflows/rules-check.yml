@@ -96,21 +96,21 @@ jobs:
           echo "Snapshot fetched: $(find "$SNAPSHOT/raw" -name '*.json' | wc -l) files"
 
       - if: needs.scope.outputs.touches == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 
       - if: needs.scope.outputs.touches == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: .base
           persist-credentials: false
 
       - if: needs.scope.outputs.touches == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -192,7 +192,7 @@ jobs:
           echo "fixed=true" >> "$GITHUB_OUTPUT"
 
       - if: steps.fix.outputs.fixed == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rules-fix
           path: ${{ runner.temp }}/out
@@ -235,24 +235,24 @@ jobs:
           [ -f "$SNAPSHOT/meta.json" ] || { echo "Snapshot missing meta.json"; exit 1; }
           echo "Snapshot fetched: $(find "$SNAPSHOT/raw" -name '*.json' | wc -l) files"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: .base
           persist-credentials: false
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: rules-fix
           path: ${{ runner.temp }}/in
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 

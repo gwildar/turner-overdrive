@@ -103,13 +103,13 @@ jobs:
     env:
       ISSUE: ${{ needs.approval.outputs.issue }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -167,7 +167,7 @@ jobs:
           git bundle create "$RUNNER_TEMP/out/b.bundle" "$START..auto/issue-$ISSUE"
           cp "$RUNNER_TEMP/claude/pr.md" "$RUNNER_TEMP/out/pr.md"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: auto-issue-${{ needs.approval.outputs.issue }}
           path: ${{ runner.temp }}/out

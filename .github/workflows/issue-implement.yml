@@ -165,6 +165,7 @@ jobs:
             echo "Claude could not build the plan"; exit 1
           fi
           [ -s "$RUNNER_TEMP/claude/pr.md" ] || { echo "No PR description"; exit 1; }
+          [ -n "$(head -n 1 "$RUNNER_TEMP/claude/pr.md" | tr -d '[:space:]')" ] || { echo "The PR description's first line (its title) is blank"; exit 1; }
           [ "$(git branch --show-current)" = "auto/issue-$ISSUE" ] || { echo "Wrong branch"; exit 1; }
           [ -n "$(git rev-list "$START..HEAD")" ] || { echo "No commits"; exit 1; }
           git diff --quiet "$START" HEAD -- .github || { echo "Changes .github/"; exit 1; }

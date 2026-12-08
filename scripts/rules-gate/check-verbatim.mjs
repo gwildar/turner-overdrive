@@ -49,8 +49,8 @@ export function shingles(words, n = N) {
  * @returns {{file: string, line: number}[]}
  */
 export function findCopies({ added, snapshotStrings, baseText }) {
-  // Each window of the added text → where it starts
-  /** @type {Map<string, {file: string, line: number}>} */
+  // Each window of the added text → every place it starts
+  /** @type {Map<string, {file: string, line: number}[]>} */
   const windows = new Map();
   let run = [];
   const flush = () => {
@@ -62,8 +62,11 @@ export function findCopies({ added, snapshotStrings, baseText }) {
         .slice(i, i + N)
         .map((x) => x.w)
         .join(" ");
-      if (!windows.has(key))
-        windows.set(key, { file: words[i].at.file, line: words[i].at.line });
+      const at = { file: words[i].at.file, line: words[i].at.line };
+      const all = windows.get(key);
+      if (!all) windows.set(key, [at]);
+      else if (!all.some((a) => a.file === at.file && a.line === at.line))
+        all.push(at);
     }
     run = [];
   };
@@ -88,11 +91,13 @@ export function findCopies({ added, snapshotStrings, baseText }) {
   // Drop what main already has; one hit per line
   const baseShingles = new Map();
   const out = new Map();
-  for (const [key, at] of hits) {
-    if (!baseShingles.has(at.file))
-      baseShingles.set(at.file, shingles(normalise(baseText(at.file))));
-    if (baseShingles.get(at.file).has(key)) continue;
-    out.set(`${at.file}:${at.line}`, at);
+  for (const [key, all] of hits) {
+    for (const at of all) {
+      if (!baseShingles.has(at.file))
+        baseShingles.set(at.file, shingles(normalise(baseText(at.file))));
+      if (baseShingles.get(at.file).has(key)) continue;
+      out.set(`${at.file}:${at.line}`, at);
+    }
   }
   return [...out.values()].sort(
     (a, b) => a.file.localeCompare(b.file) || a.line - b.line,

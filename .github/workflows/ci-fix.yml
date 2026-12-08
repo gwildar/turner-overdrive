@@ -11,6 +11,12 @@ on:
 
 permissions: {}
 
+# One run at a time per branch, publish included. A run that waited skips
+# its fix if the branch has moved on: the newer commit gets its own CI run.
+concurrency:
+  group: ci-fix-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
 jobs:
   fix:
     if: >-
@@ -40,6 +46,9 @@ jobs:
           set -euo pipefail
           [[ $BRANCH =~ ^auto/issue-([0-9]+)$ ]] || exit 1
           echo "issue=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          if [ "$(git rev-parse "origin/$BRANCH")" != "$HEAD_SHA" ]; then
+            echo "$BRANCH has moved on since this CI run; its own CI run will follow"; exit 0
+          fi
           fixes=$(git log --format=%s "origin/main..HEAD" | grep -c '^fix(ci):' || true)
           if [ "$fixes" -ge 2 ]; then echo "exhausted=true" >> "$GITHUB_OUTPUT"
           else echo "tryfix=true" >> "$GITHUB_OUTPUT"; fi

@@ -13,6 +13,7 @@
     "prepare": "git config core.hooksPath .githooks",
     "prettier": "prettier --write .",
     "crawl:rules": "node scripts/crawl-tow-rules.mjs",
+    "upload:rules": "node scripts/upload-tow-rules.mjs",
     "compare:rules": "node scripts/compare-tow-data.mjs",
     "build:bb-catalog": "node scripts/build-battle-builder-catalog.mjs",
     "test:e2e": "playwright test"

@@ -11,13 +11,13 @@ A snapshot of [tow.whfb.app](https://tow.whfb.app) (the Warhammer: The Old World
 - `comparison.md`: written by `npm run compare:rules`. It lists differences between the snapshot and the app's data.
 - `meta.json`: the site's build ID and when each page was fetched.
 
-If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The crawl takes about 50 minutes at 1 request per second, so ask before starting it. The snapshot is Games Workshop's content: never commit it or copy large parts of it into the repo.
+If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The crawl takes about 50 minutes at 1 request per second, so ask before starting it. Afterwards, `npm run upload:rules` copies it to the private R2 bucket the `rules` check reads (needs `npx wrangler login`). The snapshot is Games Workshop's content: never commit it or copy large parts of it into the repo.
 
 ## Releases
 
 Release only when asked. Then:
 
-1. Branch from main (it's protected: a PR and its 4 checks, test, e2e, rules (on the home runner when a PR touches rules data) and Workers Builds, are required).
+1. Branch from main (it's protected: a PR and its 4 checks, test, e2e, rules (checks rules-data PRs against the snapshot) and Workers Builds, are required).
 2. `npm version X.Y.Z --no-git-tag-version`.
 3. Update `src/data/whats-new.js` (`WHATS_NEW`, `WHATS_NEW_FIXES`) for what's changed since the last release.
 4. Open a PR, and merge it once the checks pass.

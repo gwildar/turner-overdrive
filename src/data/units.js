@@ -1,3 +1,4 @@
+// Test: rules check reads the snapshot from R2 (this PR is closed unmerged)
 /**
  * Unit stats registry.
  * Each faction's units live in their own file under units/.

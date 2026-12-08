@@ -9,6 +9,10 @@ name: Issue plan
 # mentioning gwildar; their comments are read as context the next time
 # gwildar starts a plan, but never start one. Design:
 # docs/superpowers/specs/2026-12-07-issue-automation-design.md
+#
+# The plan marker records whether every word Claude read came from gwildar
+# (trusted=yes). Once a plan has read anyone else's text, every later plan
+# on that issue is trusted=no, and its PR waits for gwildar to merge it.
 
 on:
   issues:
@@ -36,6 +40,7 @@ jobs:
       go: ${{ steps.count.outputs.go }}
       runs: ${{ steps.count.outputs.runs }}
       comment: ${{ steps.count.outputs.comment }}
+      prev_trusted: ${{ steps.count.outputs.prev_trusted }}
     steps:
       - id: count
         env:
@@ -53,12 +58,16 @@ jobs:
             exit 0
           fi
           found=$(gh api --paginate "repos/$GH_REPO/issues/$ISSUE/comments" \
-            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- auto-plan runs="))) | "\(.id) \(.body | capture("runs=(?<n>[0-9]+)").n)"' | tail -n 1)
-          comment=${found%% *}
-          runs=${found##* }
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- auto-plan runs="))) | "\(.id) \(.body | capture("runs=(?<n>[0-9]+)").n) \(.body | split("\n")[0] | if test("trusted=yes") then "yes" else "no" end)"' | tail -n 1)
+          read -r comment runs prev_trusted <<< "$found" || true
           runs=${runs:-0}
-          echo "comment=$comment" >> "$GITHUB_OUTPUT"
-          echo "runs=$runs" >> "$GITHUB_OUTPUT"
+          # No plan yet: nothing earlier to distrust
+          prev_trusted=${prev_trusted:-yes}
+          {
+            echo "comment=$comment"
+            echo "runs=$runs"
+            echo "prev_trusted=$prev_trusted"
+          } >> "$GITHUB_OUTPUT"
           if [ "$runs" -ge 5 ]; then
             echo "go=false" >> "$GITHUB_OUTPUT"
             if ! gh issue view "$ISSUE" --json labels --jq '.labels[].name' | grep -qx needs-gwildar; then
@@ -98,12 +107,14 @@ jobs:
       issues: read
     outputs:
       plan: ${{ steps.out.outputs.plan }}
+      trusted: ${{ steps.gather.outputs.trusted }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Gather the issue
+      - id: gather
+        name: Gather the issue
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -113,11 +124,18 @@ jobs:
           # Claude can read and write only this folder (and the checkout),
           # never the runner's own files in $RUNNER_TEMP
           mkdir -p "$RUNNER_TEMP/claude"
+          # One read, so the trust check sees exactly what Claude reads.
           # Not `gh issue view --comments`: piped, it prints only the comments
-          gh issue view "$ISSUE" --json title,body,author,comments --jq '
+          gh issue view "$ISSUE" --json title,body,author,comments > "$RUNNER_TEMP/issue.json"
+          jq -r '
             "# \(.title)\n\nOpened by @\(.author.login)\n\n\(.body)\n"
             + ([.comments[] | "\n---\n\nComment by @\(.author.login):\n\n\(.body)\n"] | join(""))
-          ' > "$RUNNER_TEMP/claude/issue.md"
+          ' "$RUNNER_TEMP/issue.json" > "$RUNNER_TEMP/claude/issue.md"
+          # gh shows the github-actions[bot] account as github-actions
+          others=$(jq -r '[.author.login, .comments[].author.login]
+            | map(select(. != "gwildar" and . != "github-actions")) | unique | join(" ")' "$RUNNER_TEMP/issue.json")
+          if [ -z "$others" ]; then echo "trusted=yes" >> "$GITHUB_OUTPUT"
+          else echo "trusted=no" >> "$GITHUB_OUTPUT"; echo "Text from: $others"; fi
 
       - uses: anthropics/claude-code-action@v1
         with:
@@ -131,7 +149,7 @@ jobs:
             PLAN_FILE: ${{ runner.temp }}/claude/plan.md
           claude_args: >-
             --add-dir ${{ runner.temp }}/claude
-            --allowedTools Read,Grep,Glob,Write
+            --allowedTools "Read(./**),Read(/${{ runner.temp }}/claude/**),Grep,Glob,Write"
             --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//sys/**)
 
       # No secret in this step's environment: steps after Claude's can't be
@@ -142,11 +160,8 @@ jobs:
           set -euo pipefail
           plan="$RUNNER_TEMP/claude/plan.md"
           [ -s "$plan" ] || { echo "No plan written"; exit 1; }
-          {
-            echo "plan<<PLAN_EOF_7f3a"
-            cat "$plan"
-            echo "PLAN_EOF_7f3a"
-          } >> "$GITHUB_OUTPUT"
+          delim="PLAN_$(openssl rand -hex 16)"
+          { echo "plan<<$delim"; cat "$plan"; echo "$delim"; } >> "$GITHUB_OUTPUT"
 
   post:
     needs: [gate, plan]
@@ -162,6 +177,7 @@ jobs:
           COMMENT: ${{ needs.gate.outputs.comment }}
           RUNS: ${{ needs.gate.outputs.runs }}
           PLAN: ${{ needs.plan.outputs.plan }}
+          TRUSTED: ${{ needs.gate.outputs.prev_trusted == 'yes' && needs.plan.outputs.trusted == 'yes' && 'yes' || 'no' }}
           CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           set -euo pipefail
@@ -172,13 +188,17 @@ jobs:
           fi
           body="$RUNNER_TEMP/body.md"
           {
-            echo "<!-- auto-plan runs=$((RUNS + 1)) -->"
+            echo "<!-- auto-plan runs=$((RUNS + 1)) trusted=$TRUSTED -->"
             if [ "$AUTHOR" != gwildar ]; then
               echo "@gwildar, a plan for an issue from @$AUTHOR:"
               echo
             fi
             printf '%s\n\n' "$PLAN"
-            echo "_Add the \`approved\` label to build and release this, or comment to change the plan._"
+            if [ "$TRUSTED" = yes ]; then
+              echo "_Add the \`approved\` label to build and release this, or comment to change the plan._"
+            else
+              echo "_This plan read text from someone other than @gwildar, so its PR won't merge itself. Add the \`approved\` label to build it, or comment to change the plan._"
+            fi
           } > "$body"
           if [ -n "$COMMENT" ]; then
             gh api -X PATCH "repos/$GH_REPO/issues/comments/$COMMENT" -F "body=@$body" > /dev/null

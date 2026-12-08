@@ -11,6 +11,10 @@ no other changes. The plan has these sections:
 
 - **What changes**: what a user of the app will see, in a few sentences.
 - **Files**: the files you expect to change, one line each on what changes.
+  The automatic build can't change `.github/`, `.githooks/`, `.claude/`,
+  `CLAUDE.md`, `wrangler.jsonc` or the rules gate scripts, add dependencies,
+  or change npm scripts. If the issue needs any of that, say so under
+  Questions: gwildar does that part by hand.
 - **Release**: `patch` for a fix, `minor` for anything new. Never `major`.
 - **Rules data**: if the change touches unit profiles, special rules, spells,
   items or the Rules Summary, say so. A rules check against the rules snapshot

@@ -29,6 +29,11 @@ on:
         type: string
         required: false
         default: ""
+      automerge:
+        description: For create, turn on auto-merge (false leaves the PR for gwildar to merge)
+        type: boolean
+        required: false
+        default: false
       prefix:
         description: For push, the subject prefix every fix commit must have (at most 2 per branch)
         type: string
@@ -95,6 +100,7 @@ jobs:
       - name: Open the PR and turn on auto-merge
         if: inputs.mode == 'create'
         env:
+          AUTOMERGE: ${{ inputs.automerge }}
           GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
           GH_REPO: ${{ github.repository }}
           BRANCH: ${{ inputs.branch }}
@@ -106,5 +112,10 @@ jobs:
           { tail -n +3 "$pr"; printf '\n\nCloses #%s\n' "$ISSUE"; } > "$RUNNER_TEMP/body.md"
           gh pr create --head "$BRANCH" --base main --title "$title" \
             --body-file "$RUNNER_TEMP/body.md" --label auto
-          gh pr merge "$BRANCH" --auto --merge
+          if [ "$AUTOMERGE" = true ]; then
+            gh pr merge "$BRANCH" --auto --merge
+          else
+            gh pr edit "$BRANCH" --add-label needs-gwildar
+            gh pr comment "$BRANCH" --body "The plan for this read text from someone other than gwildar, so it won't merge itself. Read the diff, then merge it."
+          fi
           gh issue edit "$ISSUE" --remove-label plan-ready || true

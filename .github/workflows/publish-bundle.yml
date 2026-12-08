@@ -29,8 +29,8 @@ on:
         type: string
         required: false
         default: ""
-      automerge:
-        description: For create, turn on auto-merge (false leaves the PR for gwildar to merge)
+      trusted:
+        description: For create, whether every word the plan read came from gwildar (false adds a warning)
         type: boolean
         required: false
         default: false
@@ -97,10 +97,13 @@ jobs:
           fi
           git push -q "$url" "refs/verified/tip:refs/heads/$BRANCH"
 
-      - name: Open the PR and turn on auto-merge
+      # Never auto-merges: gwildar tests the branch's preview, then merges
+      # the PR, and release-tag.yml tags it
+      - name: Open the PR with its preview link
         if: inputs.mode == 'create'
         env:
-          AUTOMERGE: ${{ inputs.automerge }}
+          TRUSTED: ${{ inputs.trusted }}
+          PREVIEW_DOMAIN: ${{ vars.PREVIEW_DOMAIN }}
           GH_TOKEN: ${{ secrets.GH_WORKFLOW_TOKEN }}
           GH_REPO: ${{ github.repository }}
           BRANCH: ${{ inputs.branch }}
@@ -111,11 +114,21 @@ jobs:
           title=$(head -n 1 "$pr")
           { tail -n +3 "$pr"; printf '\n\nCloses #%s\n' "$ISSUE"; } > "$RUNNER_TEMP/body.md"
           gh pr create --head "$BRANCH" --base main --title "$title" \
-            --body-file "$RUNNER_TEMP/body.md" --label auto
-          if [ "$AUTOMERGE" = true ]; then
-            gh pr merge "$BRANCH" --auto --merge
-          else
-            gh pr edit "$BRANCH" --add-label needs-gwildar
-            gh pr comment "$BRANCH" --body "The plan for this read text from someone other than gwildar, so it won't merge itself. Read the diff, then merge it."
-          fi
+            --body-file "$RUNNER_TEMP/body.md" --label auto --label ready-to-test
+          pr=$(gh pr view "$BRANCH" --json number --jq .number)
+          # Workers Builds names the preview after the branch: auto/issue-12
+          # becomes auto-issue-12-<PREVIEW_DOMAIN>
+          preview="https://${BRANCH//\//-}-$PREVIEW_DOMAIN"
+          note="$RUNNER_TEMP/note.md"
+          {
+            echo "Ready to test: $preview"
+            echo
+            echo "The link works once the \`Workers Builds\` check on #$pr is green, and it follows any fixes pushed to the branch. If it's right, merge #$pr to release it. If not, say what's wrong on the PR."
+            if [ "$TRUSTED" != true ]; then
+              echo
+              echo "**The plan read text from someone other than gwildar:** read the diff as well as testing the preview."
+            fi
+          } > "$note"
+          gh pr comment "$pr" --body-file "$note"
+          gh issue comment "$ISSUE" --body-file "$note"
           gh issue edit "$ISSUE" --remove-label plan-ready || true

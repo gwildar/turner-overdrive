@@ -12,7 +12,7 @@ name: Issue plan
 #
 # The plan marker records whether every word Claude read came from gwildar
 # (trusted=yes). Once a plan has read anyone else's text, every later plan
-# on that issue is trusted=no, and its PR waits for gwildar to merge it.
+# on that issue is trusted=no, and its PR says to read the diff too.
 
 on:
   issues:
@@ -195,9 +195,9 @@ jobs:
             fi
             printf '%s\n\n' "$PLAN"
             if [ "$TRUSTED" = yes ]; then
-              echo "_Add the \`approved\` label to build and release this, or comment to change the plan._"
+              echo "_Add the \`approved\` label to build this, or comment to change the plan. You'll get a preview link to test before you merge it._"
             else
-              echo "_This plan read text from someone other than @gwildar, so its PR won't merge itself. Add the \`approved\` label to build it, or comment to change the plan._"
+              echo "_This plan read text from someone other than @gwildar. Add the \`approved\` label to build it, or comment to change the plan. You'll get a preview link to test, and should read the diff too._"
             fi
           } > "$body"
           if [ -n "$COMMENT" ]; then

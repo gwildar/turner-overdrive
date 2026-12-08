@@ -31,4 +31,4 @@ Release only when asked. Then:
 4. Open a PR, and merge it once the checks pass.
 5. Tag the merge on main `vX.Y.Z` and push the tag (`git tag vX.Y.Z <merge sha> && git push origin vX.Y.Z`). Every release is tagged.
 
-Automated issues (`auto/issue-N` PRs) do steps 2–3 in the implementation PR, and `release-tag.yml` tags the merge. See `docs/superpowers/specs/2026-12-07-issue-automation-design.md`.
+Automated issues (`auto/issue-N` PRs) do steps 2–3 in the implementation PR. The PR doesn't merge itself: it links the branch's Workers preview, gwildar tests it and merges, and `release-tag.yml` tags the merge. See `docs/superpowers/specs/2026-12-07-issue-automation-design.md`.

@@ -15,5 +15,6 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `A Waystalker now shoots its Asrai longbow in the Shooting phase and can Stand & Shoot, even though the army list doesn't name the bow.`,
   `The Shooting phase no longer lists units that can't shoot just because they have Poisoned Attacks, Flaming Attacks or Multiple Wounds (Doomfire Warlocks, for one).`,
 ];

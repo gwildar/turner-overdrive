@@ -616,8 +616,20 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const spellSelectionMode = deriveSpellSelectionMode(magicItems, specialRules);
 
   const mount = u.mount ? resolveMount(u.mount, ruleset) : null;
+  // a list that names no ranged weapon (the Waystalker's built-in Asrai
+  // longbow): the ranged weapons of the unit's own profile, for shooting only
+  const listedKit = [...equipment, ...Object.values(byModel).flat()];
+  const profileKit =
+    stats.length === 1 &&
+    stats[0]?.equipment &&
+    resolveShootingWeapons(listedKit, ruleset).length === 0
+      ? stats[0].equipment.filter(
+          (/** @type {string} */ e) =>
+            resolveShootingWeapons([e], ruleset).length > 0,
+        )
+      : [];
   const shootingWeapons = shootingWeaponsOf({
-    equipment: [...equipment, ...Object.values(byModel).flat()],
+    equipment: [...listedKit, ...profileKit],
     rulesText,
     isWarMachine: (stats[0]?.troopType ?? []).includes("WM"),
     unitName: u.name || "",

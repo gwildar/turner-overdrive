@@ -1,0 +1,778 @@
+# Changelog
+
+Every release of Turner Overdrive, newest first. A release's section is
+also its GitHub Release's notes.
+
+## 5.24.4 (2026-12-08)
+
+### Fixes
+
+- A Waystalker now shoots its Asrai longbow in the Shooting phase and can Stand & Shoot, even though the army list doesn't name the bow.
+
+## 5.24.3 (2026-12-08)
+
+### Fixes
+
+- Rally: whoever lends their Leadership says so after their name, as a link to the rule: the General's Inspiring Presence, the BSB's Hold Your Ground, a Knight's Vow (for Peasantry units) and a Troll Hag's Motherly Love. The icons by every other unit's Ld are gone, from the combat cards too, and a unit now lists the characters who've joined it.
+- Bretonnian Exiles: the Exile's Vow replaces the Knight's Vow, so exiles no longer lend their Leadership to peasants, and their Panic rule covers Levies as well as Peasantry.
+
+## 5.24.2 (2026-12-08)
+
+### Fixes
+
+- Wizarding Hat: choose the Lore of Magic from a dropdown, now with every lore it may use (Waaagh! Magic and the faction lores, such as Troll Magic and Primal Magic), and pick one spell. A signature spell replaces the rolled spell instead of coming on top.
+
+## 5.24.1 (2026-12-08)
+
+### Fixes
+
+- The Shooting phase no longer lists units that can't shoot just because they have Poisoned Attacks, Flaming Attacks or Multiple Wounds (Doomfire Warlocks, for one).
+
+## 5.24.0 (2026-12-08)
+
+### New
+
+- **Wizarding Hat**: A character or champion with a Wizarding Hat is now a Level 1 Wizard on the Spell Selection step. Pick the spell you rolled from any Lore of Magic, plus any signature spell. Their unit gets Stupidity, and a joined character's Stupidity is tested on the unit.
+
+## 5.23.3 (2026-12-08)
+
+### Fixes
+
+- Flee Rolls shows a Swiftstride unit's extra D6 as optional, since the unit may choose to roll it.
+
+## 5.23.2 (2026-12-08)
+
+### Fixes
+
+- Tapping Poisoned Attacks under a weapon, like the Kharibdyss's Writhing Tentacles, opens the rule, and says it comes from that weapon.
+
+## 5.23.1 (2026-12-08)
+
+### Fixes
+
+- Combat cards show a weapon's Magical or Poisoned Attacks and its rules on one line, in the same small size.
+
+## 5.23.0 (2026-12-08)
+
+### New
+
+- **Strength on Impact and Stomp**: A combat card's Impact and Stomp hits show their Strength beside the count: 💥 Impact D3 S5 | 🦶 Stomp 1 S6. It is the S of the monster, chariot or mount.
+
+## 5.22.5 (2026-12-07)
+
+### Fixes
+
+- On your opponent's turn, the Opp badge sits beside the round number instead of among the buttons.
+
+## 5.22.4 (2026-12-03)
+
+### Fixes
+
+- Every screen has a link at the bottom to report an issue or something missing.
+- Items and rules show in the step they act in: the Cloak of Isha's and Horn of the Wild Hunt's start-of-turn effects, and the Command step now appears when only an item acts there.
+- Orion fights alongside his two Hounds in their own row, and has the Spear of Kurnous.
+- A combat card's rules come from the rules themselves: Counter Charge shows in your opponent's turn, the Sea Dragon Cloak only against shooting, and rules like Fight Me! and Cornered Rats now appear.
+- Rules and items that never showed now appear when they act: Black Lotus, Warpstone Spikes and Warband in combat; Lion Cloak, Deflect Shots and Magic Missile wards against shooting; casting and dispel items in the Strategy phase; and more.
+
+## 5.22.3 (2026-12-03)
+
+### Fixes
+
+- Dwarf runes work: Weapon runes make the model's hand weapon or great weapon a runic magic weapon (Cleaving's AP, Smiting's Multiple Wounds, Fire's Flaming Attacks and the rest), and Fury, Might, Striking and Speed add to its A, S, WS and I. Engineers' runes go on the crossbow or handgun.
+- A champion's runes are the champion's alone: an Elder's Rune of Fury makes him A3, not every Longbeard.
+- A champion's items from Old World Builder (Rune of Fury*, Burning Blade*, Brazen Collar*) belong to the champion, not the whole unit.
+- Magic missile weapons shoot with their own profile, not the bearer's Strength: Lifetaker (S3, AP -1), Bow of the Seafarer (S5, AP -3), Hawk's Talon, Vaul's Wrath and more. The Staff of the Lost Sun and Spear of Kurnous shoot with their ranged profiles again.
+- The Grudge Thrower shoots: a stone thrower, 12–60", S4(8), AP -1(-3).
+- Araloth has his profile in an Old World Builder list.
+
+## 5.22.2 (2026-12-03)
+
+### Fixes
+
+- About thanks Square Based for the Renegade rules.
+- About 70 magic weapons fought as a plain hand weapon on the combat card, among them Da Choppiest Choppa, the Daemonsword, the Black Maul and Judgement. They have their Strength, AP and rules now, from the rules index, which also corrects a few (the Heartwood Lance is S+3, AP -3).
+- Two-profile magic weapons (the Sword of the Quest, Da Skull Smasha, Wollopa's One Hit Wunda) show a row for each, to choose between. A magic lance falls back to the hand weapon on a turn its wielder didn't charge.
+- A unit's magic weapon is its champion's: a Battle Builder list's Taskmaster's Scourge no longer arms every Marauder.
+- Prince Ulther's Dragon Company: Ulther has the Dragonblade (+1 Attacks), Borri Forkbeard his great weapon, and the troopers their hand weapons, rather than everyone everything.
+- The Steam Tank from an Old World Builder list has its profile.
+- Shugengan Lords and Generals have Celestial Forged Armour's 5+ Ward save, and Celestial Dragon Guard get +1 WS, +1 Ld and a 6+ Ward save.
+- The Organ Gun (Dwarfs and Border Princes) shoots: 30", S5, AP -1, Armour Bane (2), shots from two Artillery dice.
+- A Doomseeker's First to the Fray has its text and adds 3" to its maximum charge.
+- Orion has his profile, Thorgrim Ulleksson his armour save, an Ironfist its extra attack, and the Slayers' "Fight Me!" its rules.
+- Option names an Old World Builder list files under special rules (Ranged weapon, Chaotic Cult, Formation, Heavy Infantry) aren't shown as rules.
+
+## 5.22.1 (2026-12-03)
+
+### Fixes
+
+- A Dragon Mage has her Sun Dragon's armour (4+), not just her own.
+
+## 5.22.0 (2026-12-03)
+
+### New
+
+- **More room on a phone**: Panels lose their frames: each section is its coloured title over its cards, so cards are wider and less wraps.
+
+## 5.21.12 (2026-12-03)
+
+### Fixes
+
+- Silver Helms' steeds have barding: armour 4+, not 5+.
+- Slashing Talons are AP -1 on a Gigantic Spawn, AP -3 with Multiple Wounds (D3) against monsters on a Carnosaur.
+- Men-at-Arms' polearms show both profiles, single-handed and double-handed, to choose between when the combat is chosen.
+- Ensorcelled Weapons: a Chaos model's hand weapon is AP -1 with Magical Attacks.
+
+## 5.21.11 (2026-12-03)
+
+### Fixes
+
+- No more empty Start of Turn: when your army has nothing then, it's skipped going back as well as forward, and a game saved there opens at your first step.
+
+## 5.21.10 (2026-12-03)
+
+### Fixes
+
+- Magic items are in the magic purple with an icon by kind: ⚔️ weapons, 🛡️ armour and shields, 🧿 talismans, 🔮 arcane items, 💍 enchanted items, 🚩 banners, ⚜️ virtues. A magic weapon's name in its weapon row is purple too, and the Ward save shows as 🧿.
+
+## 5.21.9 (2026-12-03)
+
+### Fixes
+
+- The army list shows a mounted character's mount rules too, each row named for its owner (Death Hag rules, Cauldron of Blood rules).
+- A Death Hag's combat card no longer lists Gifts of Khaine: the gift she took (Rune of Khaine, Cry of War, Witchbrew) shows instead.
+
+## 5.21.8 (2026-12-02)
+
+### Fixes
+
+- Ethereal and Frenzy have icons (👻 🤪) and colours too.
+
+## 5.21.7 (2026-12-02)
+
+- Maintenance.
+
+## 5.21.6 (2026-12-02)
+
+- Maintenance.
+
+## 5.21.5 (2026-12-02)
+
+### Fixes
+
+- The header's text sits below the iPad's status bar blur, so Round and Setup stay sharp, even in a home-screen app added before 5.21.3.
+
+## 5.21.4 (2026-12-02)
+
+### Fixes
+
+- The header's text sits below the iPad's status bar blur, so Round and Setup stay sharp.
+
+## 5.21.3 (2026-12-02)
+
+### Fixes
+
+- Ethereal and Frenzy have icons (👻 💢) and colours too.
+- On an iPad or iPhone home-screen app, the header runs up behind the status bar instead of fading under it.
+- The Rules Summary matches the rules: Panic tests (more than 25% lost in a phase; falls back or flees by models left), shooting To Hit modifiers, Overkill in challenges only, flank and rear bonuses, Falls Back in Good Order, Reserve Move and more.
+
+## 5.21.2 (2026-12-02)
+
+### Fixes
+
+- The game and setup headers show the round or Setup on the left, with no Home button: New Game is the way out, and the start screen says Continue Game while one is in progress.
+- Terror, Fear and Swiftstride have icons (💀 😨 💨), and the reminder lines under a unit's rules are easier to read, so they don't rely on colour.
+- Each Stomp opens its own value (D6, D3+1, D3), not the first one on the screen.
+- A War Hydra has If One Head is Severed once, with its text.
+- An update waiting when you leave a game applies straight away; before, it could wait for the next launch.
+
+## 5.21.1 (2026-12-02)
+
+### Fixes
+
+- In a game the header shows the round on the left; New Game is the way out (Home is on the setup screens), and the start screen says Continue Game while one is in progress.
+- With a Cauldron, Bell or Furnace in a unit, the Formations hint says what +1 takes: 10 models 8 wide, 5 beside it in a rank. A unit can be one rank of every model and the block.
+
+## 5.21.0 (2026-12-02)
+
+### New
+
+- **Big bases in the ranks**: A Cauldron of Blood, Screaming Bell or Plague Furnace that joins a unit fills a 3 × 4 block in the centre of its front ranks. The Formations screen draws it, and ranks beside it only count with enough rank and file of their own. It joins a unit of Unit Strength 10 or more.
+- **Tap for the rules on combat cards**: A magic weapon's name, each banner, and Magical and Poisoned Attacks (now with their ✨ and ☠️ beside them) open their rules, and no longer repeat in the card's special rules.
+- **Losses count down**: The casualty counters show what's left: Models 24, Wounds 3. − loses one, + takes one back.
+
+### Fixes
+
+- A Death Hag on a Cauldron of Blood can join Witch Elves (v1.5 and the v1.5.2.2 draft).
+- In the Skaven v1.5.2.2 draft, the Screaming Bell joins Clanrats or Stormvermin and the Plague Furnace joins Plague Monks, whatever id the army list gives them.
+- A crew's weapons show their Poisoned Attacks, even when the character riding carries a magic weapon.
+- A slain character fades on its unit's combat card.
+- The start screen's title sits on the left.
+
+## 5.20.1 (2026-12-02)
+
+### Fixes
+
+- A few rare cases that could show a wrong value or stop a screen drawing: Magic Resistance from a rule with no number, the combat card for a unit with no rider, and the spells of a caster no longer in the army.
+
+## 5.20.0 (2026-12-02)
+
+### New
+
+- **Look Out, Sir!**: In your opponent's Shooting and Strategy phases, each character joined to a unit shows 🙋LOS:2+ while the unit has 5 or more rank and file of its troop type (champions count). Record casualties and it greys out with the reason. Protect Da Boss and Look-out Gnoblar need only 2; Look-out Gnoblar and Champions of Chrace add a re-roll.
+
+## 5.19.1 (2026-12-02)
+
+### Fixes
+
+- iPhones no longer zoom in on two quick taps or when a box or list is tapped (pinch to zoom still works).
+
+## 5.19.0 (2026-12-02)
+
+### New
+
+- **Army list**: A 📜 button beside the blast template opens your whole army from any step: each unit's kit, magic items, special rules and profile, with a search box. Tap a rule or item to read it, for an opponent's question in any phase.
+
+### Fixes
+
+- Monsters, behemoths and heavy chariots have no "+ Add character" list: no character can join them.
+
+## 5.18.0 (2026-12-02)
+
+### New
+
+- **Formations**: Each combat card shows the formation a unit is in. A unit that can take more than one (Road Wardens: Open Order or Skirmish) switches with a tap, here or on the Formations screen, and its Rank Bonus follows: Skirmishers claim none, and Close Order's +1 is only for Close Order. A character on its own is a Skirmisher, or in its monster's or chariot's formation.
+- **Who can join whom**: On the Formations screen, characters who can't join a unit are greyed out with the reason: Loner, Fly, Unbreakable, Lumbering, Clumsy, Skirmishers of another troop type, the Bretonnian vows (and the Virtue of Empathy), Elven Honours, Marks of Chaos, Daemonic Alignment, Zealots and more.
+- **Calmer combat cards**: Rules are quiet underlined words instead of gold pills; only Terror, Fear and Swiftstride keep a colour. Impact Hits and Stomp open their rules and show a behemoth's Thunderstomp or a heavy chariot's Scythed Wheels (AP -2). Magic Resistance is purple and last on every screen.
+- **turner-overdrive.fun**: The app has its own address. A home-screen app now checks for a new version whenever it's opened, so iPhones stay up to date.
+
+### Fixes
+
+- Battle Builder Wizards with a "Lore of …" (Daemonology, Battle Magic, Dark Magic and five more) no longer show "Unknown lore".
+- Empire Knights of a Knightly Order (Knights of Morr…) have their profile.
+- A Wyvern's Venomous Tail takes one of its attacks; a Bale Taurus's Goring Horns show both splits (A3/4, A1/0).
+- Saved data from earlier versions is cleared once: import your list again.
+
+## 5.17.0 (2026-12-01)
+
+### New
+
+- **More Army of Infamy rules**: Every Royal Herald of the Barrow Kingdoms has Honour Thy King, plus Earn Your Spurs, Ancestral Fury, Enhanced Regeneration, For the Dark Gods!, An Unholy Union, Discipline of the Dragon and Cathayan Black Powder on their units, and a From the Mists deployment card for a Sea Guard Garrison.
+- **War Hydra heads**: On Command, a War Hydra shows a pip per Wound: tap a lost one to regrow its heads.
+
+### Fixes
+
+- A rule that only mentions a weapon no longer arms a unit: crossbowmen in a Jade Fleet don't get Handguns.
+
+## 5.16.0 (2026-12-01)
+
+### New
+
+- **Army of Infamy rules**: The composition rules that matter in play are on your units and steps: the Minotaur Blood Herd's Impetuous and Champions of Slaughter, the Host of Talsyn's Hatred, Steeds of Darkness, Hit 'em Fast for Orcs on War Boars, Handgun Drill, Grind Them Down! and more, with deployment cards for Striking a Grudge, Subterranean Ambush, "Look Snorri, Trolls!" and Entrenched Position.
+- **Leadership in a Troll Horde or Slayer Host**: A Troll Horde's Trolls may use an Orc or Goblin Shaman's Ld (🧌), and a Slayer General of a Slayer Host gives no Inspiring Presence. Striking a Grudge's 75 VP is on the score screen.
+- **More army rules**: About 25 rules from the army pages now open: the Helblaster, Helstorm and Cannonade, The Hierophant, Resurrecting the Fallen, The Grudgestone, Kralmaw's 4+ Ward, the Chaos Spawn marks and others.
+- **Fear tests and Troll Vomit**: Your Declare Charges step says which units take a Fear test before charging and which don't. Troll Vomit is one bonus attack that hits automatically.
+
+### Fixes
+
+- Goad Beast and the Horn of Isha are used on the Command step, not Start of Turn.
+- Honour Thy King offers all three bonuses, including Hasty Advance.
+- A unit still fleeing in Compulsory Moves continues along its path, straight ahead.
+- Composition rules reach Battle Builder units named in the plural (Gor Herds).
+
+## 5.15.0 (2026-12-01)
+
+### New
+
+- **Characters' own mounts fight alongside them**: A named character whose mount is part of their profile (Lady Élisse on Ariandir, the Green Knight on the Shadow Steed, a Shugengan on a Great Spirit Longma) keeps the mount's attacks when they join a unit, and a ridden Pegasus keeps its Armour Bane.
+- **Battle Builder lists, read directly**: Battle Builder files are read straight into the app's own list format, and a file that isn't an army list now says what's wrong with it.
+
+### Fixes
+
+- Goad Beast only targets monstrous creatures and behemoths.
+- No weapon row for a mount that doesn't fight (a Cauldron of Blood, Mortis Engine or Screaming Bell).
+
+## 5.14.0 (2026-11-30)
+
+### New
+
+- **Level of Wizardry**: Each Wizard's casting bonus and Dispel range (with items like the Prayer Icon of Quenelles), on every magic step. Turn on Channelling in the game options to see each Wizard's Channelling dice when choosing spells.
+- **Breath weapons in full**: Every breath weapon has its Breath Weapon chip and its whole note: Briny Breath's -1 Initiative, Noxious Breath's -1 Weapon Skill and no armour saves, and the rest. No BS shown, as they hit automatically.
+- **War Hydras and Merwyrms**: A War Hydra's Serrated Maws attack once per Wound it has left, and on the Command step you can set its Wounds back up as its heads regrow. A Merwyrm fights with its Lashing Talons and Serpentine Tail.
+- **Your opponent's turn, like yours**: Their charges get the same Max Declarable Charge panel as yours (folded away), with Terror showing the Fear it causes; their Strategy Magic panel matches Movement's.
+- **More armies, checked**: Lists from Battle Builder and Old World Rankings for most armies now test the app, with 44 more rules given their text and Renegade draft versions taking rules away as well as adding them.
+
+### Fixes
+
+- Breath weapons can't Stand & Shoot.
+- Hatred shows who it's against: Hatred (High Elves).
+- A lord with only a lance also has a hand weapon after the charge.
+- Goad Beast only targets monsters.
+- A War Hydra's regrowing heads show once.
+- Battle Builder points for per-model upgrades and Renegade templates.
+
+## 5.13.0 (2026-11-30)
+
+### New
+
+- **Abilities and spells that last**: Record a passed Command ability (Eternal Taskmaster, My Will Be Done, Prayers…), a Start of Turn test or roll (Stupidity, Drunken…), or a lasting enchantment you cast (Oaken Shield…). It shows on the unit until it ends: the end of your turn, your next Start of Turn, or when you end it.
+- **Leadership help on every list**: 👑 the General's Ld, 🚩 Hold Your Ground (or the Wight Banner), a helm with a Knight's Ld for peasants, and 🧌 a Troll Hag's Ld: beside each unit's Ld on combat cards, Rally Leadership and Your Units. Levies and Mercenaries get none.
+- **Your units on your opponent's Strategy**: Toughness, Wounds, saves, Magic Resistance and Ld for their hexes and vortices, with losses recorded right there. The Magic panel now comes first.
+- **Who's who**: 👑 General, 🚩 BSB and ✨ Wizard marked the same way everywhere, with a coloured edge on their combat cards.
+- **More rules on the combat cards**: Ethereal, Flammable, Indomitable, Terror, Giant Attacks, Dark Runes and more; weapon rules as chips; the musician's 🎺 opens its rule.
+
+### Fixes
+
+- Battle Builder lists keep a musician the catalog lists with a shield.
+- A Peasantry unit's standard isn't a trophy (no +50 VP).
+- The rule sheet lists every unit with the rule.
+- Rules named with an apostrophe (The Exile's Vow) are found.
+- A destroyed unit's characters go on alone, and rejoin if the losses are undone.
+
+## 5.12.0 (2026-11-30)
+
+### New
+
+- **Rules on the units, every step**: Every step of your turn and every phase of your opponent's now puts each unit's special rules and items on the unit as chips. Tap one to read it. The long Special Rules, Magic Items and Virtues lists are gone.
+- **A Magic panel on your opponent's turn**: Your Wizards, what you have against their spells (Dispel Scroll, Oaken Stave, Lodestones…) and each unit's Magic Resistance, with the Miscast table folded inside.
+- **Reserve Moves**: A Reserve Move panel lists the units that may make one and how far.
+- **New colours**: Panels take their phase's colour. Strategy is now teal and Magic is purple.
+
+### Fixes
+
+- Shooting cards show each rule once: the unit's rules below its weapons, and a weapon's own rules (Needs More Nails, Multiple Wounds) on that weapon. Armour Bane, Cannon Fire and Bombardment can now be opened.
+- A war machine's cannon rules no longer show on its combat card.
+- The fly charge distance is next to the ground one (Fly 19" / 15").
+
+## 5.11.0 (2026-11-29)
+
+### New
+
+- **Tap a rule to read it**: On Rally, Declare Charges, Remaining Moves, Shoot and Choose &amp; Fight, each unit's special rules and items are chips on the unit itself. Tap one to see what it does at this step. Rules you must not miss (Impetuous, Terror, Frenzy, Stupidity) also show their text. No more long Special Rules list at the bottom of these steps.
+- **A cleaner charge list**: Max Declarable Charge shows each unit's charge rules and items by name under it (Swiftstride, Virtue of the Impetuous Knight, Finest Warhorses), with the distance already counting them.
+
+### Fixes
+
+- Cumbersome no longer shows on your Declare Charges step (Stand &amp; Shoot is a reaction to their charge).
+
+## 5.10.0 (2026-11-29)
+
+### New
+
+- **Advanced scoring**: Record your losses as you play: models or Wounds lost, Fleeing, Destroyed and Standard lost, on the combat cards and on your opponent's Shooting phase. The Scoring step shows your Current Score: points still on the table, the VP your opponent has scored from your losses (as if the game ended now), General, BSB and standard bonuses, and strategic locations held by both sides (30 VP each).
+- **War machines**: War machines track the machine's Wounds (lost to shooting) and the crew's (lost in combat) separately; the crew lose an Attack for each Wound.
+
+### Fixes
+
+- Magic Resistance takes the best value; Obsidian Lodestones add up (two give -2).
+- Items that only help against enemy magic (Obsidian Lodestone, Dispel Scroll…) show on your opponent's turn.
+- Identical units each get their own combat card.
+
+## 5.9.1 (2026-11-29)
+
+### Fixes
+
+- A Wizard's Miscast table now sits under their spells on the combat card.
+- Max Declarable Charge flags Terror and Impetuous units; combat cards list Finest Warhorses, Lance Formation and Peasantry.
+- Rules an item gives its holder (Antlers of the Great Hunt: Move Through Cover…) show at their step.
+- Feigned Flight shows on your opponent's turn, when you react to a charge.
+
+## 5.9.0 (2026-11-29)
+
+### New
+
+- **A Magic panel on your turn**: Conjuration, Shooting and Remaining Moves show each caster's spells with what they do, then their casting rules (Hekarti's Blessing, Untutored Arcanist…) and arcane items. Bound spells from items and rules are proper spells, at the step their spell is cast. Rules affecting Wizards nearby (Witch Bane…) are listed too, with the Miscast table folded away.
+- **The Blessings of the Lady**: Bretonnia can kneel and pray on the First Turn screen (your opponent then goes first). Knights show their 6+ Ward (5+ vs S5+), with a toggle on each combat card for when it's lost. Grail Vow knights always have it. Bretonnian Exiles can't pray: they earn it in battle (Reclaimed Glory).
+
+### Fixes
+
+- Combat cards: no more double lines above spells or a joined character.
+- Arcane items aren't listed twice on a combat card.
+
+## 5.8.1 (2026-11-29)
+
+### Fixes
+
+- Spell descriptions are written out in full words.
+- The Charmed Shield shows its 5+ Ward on the combat card.
+
+## 5.8.0 (2026-11-29)
+
+### New
+
+- **Spells where you need them**: Every spell now says what it does, in short. Assailment spells sit on the combat cards under whoever casts them, bound spells from items included (&#129668; Hammerhand from the Ring of Fury). On your opponent's turn, dispel and miscast rules have their own Magic panel, with the Miscast table folded away.
+- **Cleaner steps**: Compulsory Moves, Shooting and your opponent's Movement show only what matters there and then: no charge items when nothing is charging, no Quick Shot on your opponent's turn. A Flee Rolls panel lists units that don't flee 2D6, and a Stand &amp; Shoot panel shows your shooting units when you're charged.
+- **More from ranks and banners**: A unit with the Battle Standard gets +1 combat result. Leadership with Warband shows on your opponent's turn too, and a musician's +1 to rally shows on the Rally list.
+
+### Fixes
+
+- War Hydra's Fiery Breath: Strength equal to its remaining Wounds (Battle Builder lists had the Salamander's).
+- The Spelleater Axe no longer shows as a shooting weapon.
+
+## 5.7.0 (2026-11-29)
+
+### New
+
+- **Formations**: The Characters step is now Formations. Set how wide each unit is deployed and see its Rank Bonus, with suggested widths and how many casualties it can take before losing a rank. Horde raises the maximum. Add characters to a unit from its own card.
+- **Ranks in combat**: Combat cards show the combat result and Leadership with ranks (CR +2 &#9656; +5, Warband Ld 6 &#9656; 9). Track models lost on each card, and mark a unit Disrupted to drop its Rank Bonus for that combat.
+- **Lance Formation**: Bretonnian knights start in a Lance, with its Rank Bonus and +1 combat result. Mark a Lance Blunted and it reforms into Close Order at the right width.
+
+## 5.6.0 (2026-11-29)
+
+### New
+
+- **A new look**: Iron &amp; Parchment: warm charcoal, parchment text and brass, with headings in an old printed-book face. Works offline like the rest of the app.
+- **Combat result on every card**: Each combat card shows its static combat result (CR +2) beside Leadership, with what makes it up on tap, and a trumpet for a musician. The separate Static Combat Bonuses panel is gone.
+
+### Fixes
+
+- Using Share on iOS no longer shows "Something went wrong".
+
+## 5.5.0 (2026-11-29)
+
+### New
+
+- **River of Bones**: The Relics of Ancient Barrows: 18 new common magic items for any army, from the Axe of Abandon to Crude Canopics. Tomb Kings get the Barrow Kingdoms rules; Wood Elves get the Spirits of the Forest rules, the Blessings of the Elder Wood and the Kinbands of Athel Loren.
+- **Questing Host**: Bretonnia's Questing Host rules apply where they belong: Holy Weapons and Warriors of Faith (a 5+ Ward) for models with the Questing Vow, Acts of Gallantry for the Grail Reliquae. All twelve Pledges of Honour are in, and the Scoring step lists the pledges sworn and the Victory Points at stake.
+- **Honour Thy King**: A Royal Herald leading your Tomb Kings: the Command step shows the Leadership test and its three bonuses (Hasty Advance, Finest Warriors, Swiftest Swords).
+
+## 5.4.0 (2026-11-29)
+
+### New
+
+- **Random Movers**: The Random Movers panel shows each unit's dice (e.g. Squig Hoppers 3D6", Chaos Spawn 2D6+1"), including characters on a Giant Cave Squig. Random movers no longer appear in charge and movement ranges.
+- **Battle Builder Lists Stay Current**: A .bb.json list picks up Battle Builder data fixes each time the app starts, without importing it again. Lists imported before 5.4 need one re-import.
+- **Unit Names**: Every panel shows units the same way: plural names with the model count (Witch Elves x24, Knights Errant, Men-at-Arms), and names you gave your units exactly as you wrote them.
+
+### Fixes
+
+- A character's item that poisons their unit (Amulet of the Serpent, Da Spider Banner, Vitriolic Totem) now shows on the unit's own attacks.
+- Continue Game no longer fails for a game saved before 5.1.
+- Doomfire Warlocks no longer get the Hellcannon's Doomfire.
+- Evasive from a mount (e.g. a Warhawk) shows for its rider.
+- Deployment rules show the Renegade version's text for Renegade armies.
+
+## 5.3.0 (2026-11-28)
+
+- Fix: Doomfire Warlocks don't get the Hellcannon's Doomfire; template spells
+- New: blast template tool on the game screens
+
+## 5.2.0 (2026-11-28)
+
+- New: works offline and installs as an app, with safe automatic updates
+
+## 5.1.0 (2026-11-28)
+
+- Fix: Battle Builder imports use the force template's overrides
+- New: remove the Follow Up & Pursuit step
+- New: one combat step — Choose & Fight includes Combat Result and Break Test
+- New: animated, phase-coloured priority reminders
+- New: Gargantuan Treeman and Gargantuan Treeman Ancient
+- Fix: Battle Builder Vampire Lord and Renegade rules version
+- Fix: import Battle Builder's Centigor Chieftain as the Warhoof
+- New: import Battle Builder (.bb.json) army lists
+- New: Disastrous Miscasts game option
+- New: path routing on Cloudflare; drop GitHub Pages
+- New: Blessings of Chaos, Doom Diver, Marks of Chaos; plural-tolerant rule matching
+- New: Great Stag and the units the army pages only link to
+- Fix: Unit Strength follows the rulebook Troop Type table
+- Fix: add Ring of Doom (Doombolt bound spell) to Dark Elves magic items
+- Fix: magic bows show as shooting attacks; Renegade units with their own id get stats
+- New: Renegade rules version picker on the army card, not in Settings
+- Fix: fill gaps in the Ogre Kingdoms and Skaven v1.5.2.2 drafts
+- New: Daemons of Chaos Renegade draft v1.5.2.1; Daemons alignment rules resolve
+- New: Vampire Counts Renegade draft v1.5.3.1; missing official VC rules
+- New: Lizardmen Renegade draft v1.5.2.1; missing v1.5 Lizardmen rules
+- Fix: Chaos Dwarfs draft — read struck-through text as removed
+- New: Chaos Dwarfs Renegade draft v1.5.2.2; v1.5 Renegade units apply on v1.5
+- Fix: Renegade rules whose id didn't match their name never resolved
+- New: 120 weapon profiles from tow.whfb.app the app was missing
+- Fix: update rules edited on tow.whfb.app since June; add new ones
+- New: entries for the 140 special rules units use that the app didn't know
+- New: add the 8 units on tow.whfb.app that the app was missing
+- Fix: weapon profiles match tow.whfb.app; compare:rules drops false positives
+- Fix: per-army Renegade rules versions; drafts no longer leak into standard armies
+- Fix: unit stats, troop types, armour values and stub units match tow.whfb.app
+- New: npm run compare:rules — diff a tow.whfb.app snapshot against the app's data
+- New: reminders for Indomitable, Infernal Favour, Lance Formation, Ignore Panic, Backstab and Blood Greed
+- Fix: save FAQ pages whose slugs exceed the filename length limit
+- Fix: combat cards could sort in the wrong order with a Cauldron of Blood or chariot mount
+- Fix: show Counter Charge, First Charge and Strike First from mounts on combat cards
+- Fix: Generals and BSBs on Large Target mounts get an 18" command range
+- Fix: show Scouts and Vanguard descriptions on the deployment screen
+- Fix: seven special rules pointed at steps that don't exist
+- Fix: Spelleater Axe and Spellshield never showed on the steps they matter
+- Fix: four renegade items used type "arcane" instead of "arcane-item"
+- Fix: upload help pointed to oldworldbuilder.com instead of old-world-builder.com
+- New: remove New Recruit import support
+- Fix: recover from a stored army file that no longer parses
+- New: store the imported army file and re-parse it on every load
+- Fix: don't add Swiftstride twice to charge range
+- Fix: New Recruit imports now count Magic Resistance from mounts
+- Fix: start your turn on the first visible step, not a hardcoded index
+- Fix: only show "Terror tests!" when the army has a Terror-causing unit
+- Fix: thrown weapons showed "S3+1" instead of the summed Strength
+- Fix: Green Knight's Blessed Knight ward was "+5" instead of "5+"
+- Fix: pick the best ward save when a unit has several
+- New: fixing issues with renegades 2.0 and adding call out for forgotten rules
+- New: general improvments - improved computation for magic res - improve parsing of special rules for mounts - additional support for renegades draft
+- Fix: give Impetuous to units with Errantry Banner
+- New: support supplement weapon overrides (de-renegade ravager harpoon)
+- New: Stegadon/Ancient Stegadon Howdah chariot split profile for mounted characters
+- New: make cold blooded non-passive
+- Fix: Scourgerunner crew shooting uses crew BS4 not character BS, shows crew label
+- Fix: Hekarti's Blessing showing both legacy and draft versions
+- Fix: Power of Darkness showing when draft toggle is off
+- Fix: Scourgerunner Chariot crew shooting weapons (Ravager Harpoon, Repeater Crossbow)
+- New: add isDraft awareness to from-new-recruit.js parser
+- New: thread isDraft through from-owb.js parse pipeline
+- New: draft-aware magic item lookup (STABLE vs DRAFT supplement item maps)
+- New: resolveStats gates -renegade unit variants on isDraft flag
+- New: draft-aware RULE_INDEX and resolveSpecialRules(str, isDraft)
+- New: export stable/draft supplement splits from index.js
+- Fix: Murderous {renegade} resolves to v1.5 rule (first round only), not draft
+- Fix: DE renegade Hekarti's Blessing phases — all casting sub-phases
+- Fix: Hekarti's Blessing also shows in choose-fight (Assailment spells)
+- Fix: Hekarti's Blessing shows in all casting phases (conjuration, remaining-moves, shoot)
+- Fix: War Hydra/Kharibdyss show handler Ld and beast Ld (Ld8/6); Monster Handlers rule update
+- Fix: Kharibdyss Cavernous Maw split (A1) + Writhing Tentacles poison tag; Scourgerunner Beastmaster Swiftstride
+- Fix: assigned chars on ridden monsters show correct T/W, crew, and impact hits
+- Fix: Cauldron of Blood W = chariot W5 + character W2 = W7
+- Fix: Death Hag on Cauldron — crew, impact hits, saves, Rune of Khaine, poison
+- Fix: War Hydra/Kharibdyss combat display for supplement crewed units
+- Fix: Scourgerunner charge range, Hydra march, Lumbering, Fiery Breath split, Murderous dedup
+- Fix: inject supplement unit rules + mount Terror + ITP phases
+- New: add What's New panel and label settings button
+- Fix: NR skipPhases for Undead + mount armour waste warning
+- Fix: armourSaveFromMount false positive + Orion VP on opponent turn
+- Fix: scope supplement items and unit stats to renegade compositions
+- Fix: NR magic resistance, computeRegen crash, setup.js optional chaining
+- Fix: clarify mount AS override warning as a question
+- Fix: ridden monster AS beats rider's equipment even with shield
+- New: comprehensive OK and Skaven Renegades update
+- New: comprehensive draft v1.5.2.2 unit and item updates
+- Fix: Hekarti's Blessing once per turn (not per game)
+- New: add Medusa variant + corrected draft magic items
+- New: add RLP v1.5 as default, draft v1.5.2.2 as toggle
+- Fix: gate lore remaps on setting, remove page reload
+- Fix: separate armour from weapons in gatherSelectionsData (M-R3)
+- New: add Skaven Renegades supplement
+- Fix: XSS in error overlay, broken restart link, and O(n²) rule resolution
+- New: add toggle to enable Renegades community supplements
+- New: add renegade supplement system for DE and OK
+- New: add Hydra/Kharibdyss renegade variants with armour diff
+- New: add stat variants for units with Legacy/Renegades differences
+- Fix: split legacy and renegade lore variants
+- New: support composition-specific lore variants
+- New: add Ogre Kingdoms Renegades composition support
+- New: support Dark Elves Renegades composition
+- New: hide VP columns and retitle when no objectives in play
+- New: add 76 missing items from tow.whfb.app snapshot
+- New: add ~45 missing rules from tow.whfb.app snapshot
+- New: fetch sub-pages and consolidate into per-type Markdown
+- New: add tow.whfb.app crawl script
+- New: warn when Peasant Bowmen missing Skirmishers option
+- New: skip start-of-turn when no content applies
+- Fix: skip to command not movement when start-of-turn is empty
+- New: skip start-of-turn phase when no content applies
+- New: army-composition deployment cards + Warriors' Duel + Arrow of Kurnous placement
+- New: added sea garrison army rules
+- Fix: chariots
+- New: show magic banner combat res bonus in static combat screen
+- New: add armour save values to all chariot units
+- New: add The Arrow of Kurnous to deployment screen
+- New: combat screen UX improvements
+- New: increase T/W stat row text size to text-sm
+- New: table layout for combat weapon profiles with aligned columns
+- Fix: hide champion BS in shooting when unit has no champion
+- New: show Needs More Nails in shooting phase special rules
+- New: show mount name as label on mount weapon attack lines
+- Fix: hide miscast table on opponent scoring screen
+- New: always-visible miscast table on opponent turn screen
+- New: add Woodland Ambush reminder to deployment screen
+- New: Worthy of Kurnous reminder on deployment and scoring screens
+- Fix: Beast Pack movement uses majority M (Run with the Pack)
+- New: add collapsible miscast table to spells panel
+- New: show mount attacks and single-use items for characters nested in units
+- New: MR in defensive stats, Spelleater Axe on opponent shooting, Ruby Ring your-turn-only, Knights of the Realm AS fix, group characters in defensive stats
+- New: add magic-shield-with-mundane validation check
+- New: wire army validation warnings into setup screen with dismiss
+- New: add warning panel to army summary screen
+- New: add exiles-missing-vow validation check
+- New: add no-stat-profile validation check
+- New: add magic-weapon-with-mundane validation check
+- New: add barding-without-mount validation check
+- New: add shield-in-multiple-arrays validation check
+- New: add validateArmy skeleton with extensible checks runner
+- Fix: apply shield bonus at most once; detect barding from unit stats
+- Fix: detect barding in equipment/options strings for armour save
+- Fix: bump schema to 8, add W bonus tests for Barded Pegasus riders
+- Fix: apply barding bonus from mounted character's mount
+- New: add hashbased routing tracking
+- Fix: add user-scalable=no to prevent iOS zoom on button tap
+- Fix: zoom scale for iOS
+- New: add global error overlay with restart option
+- New: convert weapon rules to arrays, surface shooting special rules, fix war machine combat T
+- Fix: hide war machines from declarable charge table
+- New: show war machine crew movement in remaining moves, suppress march
+- New: group assigned characters under unit in movement stats panel
+- New: show assigned character names under unit in break test table
+- New: group characters with assigned units in break test table, show highest Ld
+- Fix: resolve OWB {faction} mount name variants (e.g. Warhorse {bretonnia})
+- New: add Enemy Sighted pinned rule and expand Veteran phases
+- New: add Exile's Vow rule, simplify troop-type Fear/Terror injection
+- New: add plausible usage tracker
+- Fix: exclude dist from ESLint
+- Fix: rename 'Who Goes First' to 'First Turn' in setup nav
+- Fix: shorten 'Place Characters' to 'Characters' in setup nav
+- Fix: replace army button calls renderSetupScreen directly
+- Fix: use root URL / for setup screen and fix file upload re-render
+- New: update remaining screens to navigate by URL path
+- New: update setup.js to navigate by URL path
+- New: update first-turn.js to navigate by URL path
+- New: update game-over.js to navigate by URL path
+- New: update opponent-turn.js to navigate by URL path
+- New: update game.js to navigate by URL path
+- New: replace screen registry with navigo route definitions in main.js
+- New: add subPhaseToIndex helper to phases.js
+- New: install navigo and replace screen registry with hash router
+- New: add Empire weapons and magic items (v3.8.1)
+- New: add back button to first turn screen
+- New: add prev/next footer to deployment screen
+- New: add prev/next footer to scenario setup screen
+- New: add prev/next footer to unit assignment screen
+- New: add prev/next footer to spell selection screen
+- New: add previous/next footer navigation to setup screen
+- Fix: set correct phases for Explosive Demise, Warpfire Aura, Fire and Chaos
+- New: add Explosive Demise, Warpfire Aura, Fire and Chaos special rules
+- New: add Warpfire Blast ranged weapon
+- Fix: include magic items in combat screen dedup key
+- Fix: scale perModel item slot points by unit strength in calculateUnitPoints
+- New: add Gaze of the Gods special rule with D6 table
+- Fix: guard unitStrength with ?? 0 in domination unit strength table
+- New: add unit strength table to domination section on game over screen
+- New: show active scenario conditions on game over screen
+- New: add Scenario step to setup progress bar
+- New: add scenario setup screen with secondary objectives
+- Fix: show +1 attack bonus on Additional Hand Weapon lines
+- New: add Sky Lantern Bombs D6 table rule
+- New: convert Giant Attacks and Bonegrinder Giant Attacks to D6 table form
+- New: render D6 result tables in special rules cards
+- Fix: lore familiar bug
+- Fix: troll vomit
+- Fix: cathay phases
+- New: add support for Cathay
+- Fix: treat Engine of the Gods and Solar Engine as bound spells
+- Fix: guard empty lore list in renderAllLoresCasterSection, add badge assertions
+- New: add multi-lore spell selection for Arcane Familiar
+- New: add spellSelectionMode to New Recruit parser
+- New: add spellSelectionMode to OWB parser, replace hasCursedCoven/hasVortexOfSouls
+- New: add deriveSpellSelectionMode to resolve.js
+- Fix: refactor special rules, fix peasantry
+- Fix: remove stale movement phase entry from passive ithilmar rules
+- New: add Swamp Breath weapon profile (Troll Hag)
+- New: support string-array phase format in special rules rendering
+- New: filter removesRules from unit specialRules at parse time
+- New: add removesRules to Da Thinkin' Orc's 'At
+- Fix: include stackableCount option points in unit cost calculation
+- New: show bound spells read-only in spell selection; add phase display tests
+- New: auto-include bound lore spells in getKnownSpells without user selection
+- New: detect Vortex of Souls special rule and mark Casket as caster
+- New: add vortex-of-souls bound lore with Light of Death and Light of Protection
+- New: add O&G special rules, fix Greatbow in shooting phase
+- Fix: strip trailing OWB footnote marker * from special rule names before lookup
+- New: Doomfire Warlocks can select a spell via Cursed Coven
+- New: add Dark Elves army special rules
+- New: Doomfire Warlocks 5+ ward vs non-magical shooting via Dark Runes
+- Fix: Sisters of the Thorn ward save is 4+ not 6+
+- New: Sisters of the Thorn ward save via Daughters of Eternity
+- New: surface Alter Kindred aspects as special rules in combat panel
+- Fix: show Elven Reflexes (rider) on cavalry units like Glade Riders
+- Fix: Elven Reflexes (rider) only for character units on cavalry mounts
+- Fix: Elven Reflexes (rider) label only for cavalry mounts, not ridden monsters
+- New: Beast Keeper unit strength includes animal detachments
+- New: label Elven Reflexes and Strike First as (rider) or (handler) on combat panel
+- Fix: reduce mobile drag delay on character cards with touch-none
+- Fix: characters on cavalry mounts use mount's troop type for unit strength
+- New: label Strike First as (rider) or (mount) on combat panel when unit has a mount
+- Fix: Beast Keeper combat panel shows only actual animals, not all possible profiles
+- New: show detachment units (e.g. Deepwood Hound) under Beast Keeper on setup and combat panel
+- Fix: correct Forest Dragon mount name (was plural)
+- Fix: repair setup screen navigation tests
+- Fix: extend Close Order restriction to cover Be (Monstrous Beasts) in addition to MCr
+- Fix: LC and HC unit strength is 2 per model, not 1
+- Fix: ridden monster US = characterW + mount.wBonus, not mountTypeUS + 1
+- Fix: bump schema version to clear stale armies without unitStrength
+- Fix: compute unitStrength in New Recruit parser; update setup screen layout
+- Fix: use nullish coalescing for unitStrength in setup unit row
+- New: show unit strength and total army US on army list, move points below title
+- New: suppress Close Order combat bonus for monsters and characters with US < 10
+- Fix: use nullish coalescing for unitStrength fallback in combat entry
+- New: display combined unit strength on combat panel
+- New: add computeUnitStrength and unit.unitStrength to canonical schema
+- New: add Select Spells as first setup phase
+- Fix: hide future-turn score dropdowns; bump to 3.6.8
+- Fix: fix tomb scorpion attack profile
+- New: add detachments to canonical unit schema with parsed beast stats
+- Fix: include detachment points in Beast Pack point calculation
+- Fix: ensure From Beneath the Sands shows on your turn command sub-phase
+- Fix: include active unit options in special rules resolution
+- Fix: restrict Razor Standard to choose-fight sub-phase only
+- Fix: strip curly braces from unit names before slugifying in resolveStats
+- New: show poison icon on unit attacks when magic item grants Poisoned Attacks
+- Fix: show assigned character magic items on combat card
+- New: add Arrows of Asaph special rule to shooting phase display
+- New: add Mortuary Cult army composition with Sepulchral Animus rule
+- New: add Tomb Kings special rules, weapons, and fixture
+- New: add Tomb Kings of Khemri magic items
+- New: show GENERAL/BSB tags on unit assignment screen, improve drag-over highlight
+- Fix: display issues
+- New: skip heavy panels in lightweight mode on opponent turn
+- New: skip heavy panels in lightweight display mode
+- New: add display mode settings button and dialog to setup screen
+- New: add display mode state (getDisplayMode, saveDisplayMode)
+- Fix: add Strategic Locations title, use accent colour for New Game button
+- New: add End Game screen with scoring summary
+- Fix: move OWB button to right side of header
+- Fix: mute OWB button border, use green for text
+- Fix: rename gameview button label to OWB
+- Fix: shorten Opponent tag to Opp in header
+- Fix: rename game view to gameview
+- Fix: rename gameview to game view
+- Fix: restore gameview label on OWB link button
+- Fix: show OWB game-view button on mobile, emoji only
+- New: make past scoring rows editable for corrections
+- Fix: remove gameview link from army upload screen, use green bordered button style
+- New: add OWB game-view link button next to army name
+- New: move banner display to under unit name in combat card
+- Fix: hide Invocation of Nehek on opponent turn
+- Fix: hide Arch-Lightning Rod on opponent turn
+- Fix: normalise diacritics in item name lookup so accented banners resolve correctly
+- New: use distinct setup-phase colours not shared with game phases
+- New: give each setup phase a distinct colour in the phase bar
+- New: add game-style setup phase header to Place Characters, Deploy, and Who Goes First screens
+- New: match game screen header style on all pre-game screens with single Setup phase bar
+- New: consistent bg-wh-surface headers and move action buttons below content on pre-game screens
+- Fix: initialise start time on deployment screen load to prevent null subtraction
+- New: wire deployment screen into pre-game flow
+- Fix: remove startTime guard and add missing deployment screen tests
+- New: add deployment screen with explainer and deployment-rule unit cards
+- New: add Time column and Deploy row to scoring table
+- New: add deploymentTime state for tracking deployment duration
+- Fix: extend command range to 18" for General/BSB mounted on Large Target
+- Fix: amend shooting rules
+- New: show Unstable special rule on combat card
+- New: show Errantry Banner modifier inline and remove asterisk from weapon S
+- New: show Errantry Banner strength modifier inline on banner row
+- New: highlight magical banners on combat cards
+- Fix: use displayUnitName on unit drop zones in assignment screen
+- Fix: rename shooting sub-phases to match rulebook terminology
+
+## 3.4.6 (2026-04-09)
+
+- Fix: correct plural forms for -man/-men units and compound names
+- New: show special rules per section on combat cards
+- Fix: add select-none to character pool cards to prevent text selection on mobile drag
+
+## 3.4.5 (2026-04-09)
+
+- The first tagged release.

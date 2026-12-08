@@ -1,7 +1,7 @@
 import { panel } from "./panel.js";
 import { subPhaseIdsFor } from "../phases.js";
 import { getRound } from "../state.js";
-import { normaliseRuleName } from "../helpers.js";
+import { canShoot, normaliseRuleName } from "../helpers.js";
 import { getRuleset } from "../parsers/resolve.js";
 
 /**
@@ -341,10 +341,11 @@ export function yourRulesAt(army, stepId) {
     (id) => !(army.skipPhases || []).includes(id),
   );
   return [...ruleEntries(army)].filter(
-    ({ phase }) =>
+    ({ unit, phase }) =>
       ids.includes(phase.subPhaseId) &&
       !(phase.fromRound && round < phase.fromRound) &&
-      !phase.opponentOnly,
+      !phase.opponentOnly &&
+      !(phase.shootersOnly && !canShoot(unit)),
   );
 }
 
@@ -372,7 +373,10 @@ export function magicRulesAt(army, stepId) {
 export function opponentRulesIn(army, phase) {
   const round = getRound();
   const all = [...ruleEntries(army)].filter(
-    ({ phase: p }) => !(p.fromRound && round < p.fromRound) && !p.yourTurnOnly,
+    ({ unit, phase: p }) =>
+      !(p.fromRound && round < p.fromRound) &&
+      !p.yourTurnOnly &&
+      !(p.shootersOnly && !canShoot(unit)),
   );
   return phase.subPhases.flatMap((sub) => {
     /** @type {import("../types").RulePhaseId[]} */

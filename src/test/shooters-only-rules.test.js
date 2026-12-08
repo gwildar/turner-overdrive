@@ -1,0 +1,35 @@
+import { describe, it, expect } from "vitest";
+import { stepInfo } from "../context/chips.js";
+import { getShootingUnits } from "../army.js";
+import { loadArmy } from "./helpers.js";
+
+/**
+ * Attack rules a melee unit can have (Poisoned Attacks on Doomfire
+ * Warlocks) only matter at Shoot for a unit that can shoot
+ * @param {import("../types").Army} army
+ * @param {string} unitId
+ */
+const shootRules = (army, unitId) =>
+  (stepInfo(army, "shoot", "shooting").get(unitId) ?? []).map((c) => c.name);
+
+describe("shooters-only rules at Shoot", () => {
+  const army = loadArmy("dark-elves");
+  const warlocks = army.units.find((u) => u.name === "Doomfire Warlock");
+
+  it("leaves Poisoned Attacks off a unit that can't shoot", () => {
+    expect(warlocks).toBeDefined();
+    expect(getShootingUnits(army)).not.toContain(warlocks);
+    expect(
+      shootRules(army, /** @type {any} */ (warlocks).id).filter((n) =>
+        n.startsWith("Poisoned Attacks"),
+      ),
+    ).toEqual([]);
+  });
+
+  it("keeps it on a unit that shoots", () => {
+    const shooter = getShootingUnits(army).find((u) =>
+      shootRules(army, u.id).some((n) => n.startsWith("Poisoned Attacks")),
+    );
+    expect(shooter).toBeDefined();
+  });
+});

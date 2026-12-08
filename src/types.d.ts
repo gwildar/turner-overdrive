@@ -85,6 +85,9 @@ export interface RulePhase {
   opponentOnly?: boolean;
   /** Only shown from this round onwards. */
   fromRound?: number;
+  /** Only on units that can shoot (a shooting weapon or a breath attack):
+   * Poisoned Attacks at Shoot means nothing to Doomfire Warlocks. */
+  shootersOnly?: boolean;
   table?: Record<string, string>[];
 }
 

@@ -51,7 +51,9 @@ export function renderSpellSelection(casters) {
 function renderCaster(caster, unitSelections) {
   if (caster.lores.length > 0 && caster.lores.every((l) => LORES[l]?.bound))
     return renderBoundCaster(caster);
-  const { canChoose, multiLore } = caster.spellSelectionMode ?? {};
+  const { canChoose, multiLore, wizardingHat } =
+    caster.spellSelectionMode ?? {};
+  if (wizardingHat) return renderHatCasterSection(caster, unitSelections);
   if (multiLore)
     return renderAllLoresCasterSection(
       caster,
@@ -203,6 +205,50 @@ ${wizardryBlock(caster)}`;
 }
 
 /**
+ * A Wizarding Hat's wearer: one spell of any lore (the one rolled), and any
+ * lore's signature spell on top of it
+ * @param {import("../types").Unit} caster
+ * @param {Record<string, boolean>} unitSelections
+ */
+function renderHatCasterSection(caster, unitSelections) {
+  const lores = caster.lores.filter((k) => LORES[k] && !LORES[k].bound);
+  return `
+    <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="font-semibold text-wh-text">${caster.name}</span>
+        ${badgeHtml("Wizarding Hat")}
+      </div>
+${wizardryBlock(caster)}
+      <p class="text-xs text-wh-muted mb-3">Pick the spell you rolled, from any lore (one only). Signature spells are always available.</p>
+      ${lores
+        .map((loreKey) => {
+          const lore = LORES[loreKey];
+          return `
+            <div class="mb-3">
+              <div class="text-xs text-wh-muted mb-1">${lore.name}:</div>
+              <div class="space-y-1">
+                ${lore.spells
+                  .map((spell) =>
+                    renderSpellCheckbox(
+                      loreKey,
+                      spell,
+                      caster.id,
+                      unitSelections,
+                      false,
+                      spell.num !== "S",
+                    ),
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+/**
  * A signature spell's checkbox, with the lore it's from
  * @param {{ loreKey: string, loreName: string, loreClass: string, spell: import("../types").Spell }} sig
  *   loreClass: the core lore's name muted, a faction lore's purple
@@ -311,8 +357,16 @@ function renderCasterSpells(
  * @param {string} unitId
  * @param {Record<string, boolean>} unitSelections
  * @param {boolean} disabled
+ * @param {boolean} [hatPick] - the one spell a Wizarding Hat allows
  */
-function renderSpellCheckbox(loreKey, spell, unitId, unitSelections, disabled) {
+function renderSpellCheckbox(
+  loreKey,
+  spell,
+  unitId,
+  unitSelections,
+  disabled,
+  hatPick = false,
+) {
   const spellKey = `${loreKey}:${spell.num}:${spell.name}`;
   const isChecked = unitSelections[spellKey];
 
@@ -322,6 +376,7 @@ function renderSpellCheckbox(loreKey, spell, unitId, unitSelections, disabled) {
         class="spell-checkbox accent-wh-purple"
         data-unit-id="${unitId}"
         data-spell-key="${spellKey}"
+        ${hatPick ? "data-hat-pick" : ""}
         ${isChecked ? "checked" : ""}
         ${disabled ? "disabled" : ""} />
       <span class="font-mono text-xs text-wh-muted w-4">${spell.num}</span>
@@ -379,6 +434,17 @@ function bindSpellCheckboxes() {
       const spellKey = dataOf(cb, "spellKey");
       const selections = getSpellSelections();
       if (!selections[unitId]) selections[unitId] = {};
+      // a Wizarding Hat knows one spell: picking another replaces it
+      if (cb.checked && cb.hasAttribute("data-hat-pick"))
+        document
+          .querySelectorAll(`input[data-hat-pick][data-unit-id="${unitId}"]`)
+          .forEach((other) => {
+            if (other === cb) return;
+            /** @type {HTMLInputElement} */ (other).checked = false;
+            selections[unitId][
+              dataOf(/** @type {HTMLElement} */ (other), "spellKey")
+            ] = false;
+          });
       selections[unitId][spellKey] = cb.checked;
       saveSpellSelections(selections);
     });

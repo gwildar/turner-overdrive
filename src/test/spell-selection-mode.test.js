@@ -7,6 +7,7 @@ describe("deriveSpellSelectionMode", () => {
     expect(deriveSpellSelectionMode([], [])).toEqual({
       canChoose: false,
       multiLore: false,
+      wizardingHat: false,
       maxSpells: null,
     });
   });
@@ -19,6 +20,7 @@ describe("deriveSpellSelectionMode", () => {
     expect(result).toEqual({
       canChoose: true,
       multiLore: false,
+      wizardingHat: false,
       maxSpells: null,
     });
   });
@@ -31,6 +33,7 @@ describe("deriveSpellSelectionMode", () => {
     expect(result).toEqual({
       canChoose: false,
       multiLore: true,
+      wizardingHat: false,
       maxSpells: null,
     });
   });
@@ -43,6 +46,7 @@ describe("deriveSpellSelectionMode", () => {
     expect(result).toEqual({
       canChoose: false,
       multiLore: false,
+      wizardingHat: false,
       maxSpells: 1,
     });
   });

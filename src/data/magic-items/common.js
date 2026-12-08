@@ -458,6 +458,7 @@ const ITEMS = [
     points: 45,
     effect:
       "The wearer is a Level 1 Wizard and knows one randomly generated spell from a Lore of Magic of your choosing. The wearer also becomes subject to the Stupidity special rule.",
+    gainsRules: ["stupidity"],
     phases: ["strategy", "shooting"],
     subPhases: ["conjuration"],
   },

@@ -1112,6 +1112,8 @@ export interface LeadershipRow {
   hasMusician?: boolean;
   /** Joined characters' names. */
   chars: string[];
+  /** Joined characters' ids (their roles and aids after the unit's name) */
+  charIds?: string[];
 }
 
 /** What buildCombatLeadershipData returns. */

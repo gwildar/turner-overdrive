@@ -1108,6 +1108,22 @@ function nameIcons(unit) {
 }
 
 /**
+ * The characters who've joined a unit, after its name, each with their
+ * role and aid (a joined General's Inspiring Presence)
+ * @param {string[] | undefined} ids
+ */
+function joinedNames(ids) {
+  return (ids ?? [])
+    .map((id) => cardUnits.get(id))
+    .filter((c) => c !== undefined)
+    .map(
+      (c) =>
+        `<span class="text-wh-muted"> + ${plainLabel(c)}</span>${nameIcons(c)}`,
+    )
+    .join("");
+}
+
+/**
  * What every panel here reads while it draws: the Ld aids, Troll units,
  * units by id and the effects in play
  * @param {import("../types").Army} army
@@ -1241,7 +1257,7 @@ export function renderCombatLeadershipContext(
             (r) => `
           <div class="p-2 rounded bg-wh-card">
             <div class="flex justify-between items-center gap-2">
-              <span class="text-wh-text text-sm">${unitLabel(r)}${nameIcons(cardUnits.get(r.id))}</span>
+              <span class="text-wh-text text-sm">${unitLabel(r)}${nameIcons(cardUnits.get(r.id))}${joinedNames(r.charIds)}</span>
               <span class="flex items-center gap-2 shrink-0">${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}</span>
             </div>
             ${r.id ? stepUnitChips(r.id) : ""}

@@ -265,6 +265,7 @@ export function buildCombatLeadershipData(army) {
       ldAlt,
       ldNum: parseInt(maxLd) || 0,
       chars: assignedChars.map((c) => c.name),
+      charIds: assignedChars.map((c) => c.id),
       hasMusician: Boolean(u.hasMusician),
     });
   }

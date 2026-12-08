@@ -1863,6 +1863,35 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     expect(ldBox.some((b) => b.querySelector("svg"))).toBe(false);
   });
 
+  it("a unit the General and BSB have joined names them on the Rally list, with their aids", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const general = defined(army.units.find((u) => u.isGeneral));
+    const bsb = defined(army.units.find((u) => u.isBSB));
+    const knights = defined(
+      army.units.find((u) => /^Pegasus Knight/.test(u.name)),
+    );
+    saveCharacterAssignments({
+      [general.id]: knights.id,
+      [bsb.id]: knights.id,
+    });
+    startGame(army);
+    savePhaseIndex(subPhaseToIndex("strategy", "rally"));
+    renderGameScreen(army);
+    const row = defined(
+      findAll(getApp(), "main .bg-wh-card").find((el) =>
+        /Pegasus Knights/.test(el.textContent ?? ""),
+      ),
+    );
+    expect(row.textContent).toContain(general.name);
+    expect(row.textContent).toContain(bsb.name);
+    expect(
+      row.querySelector('[data-info="aid:inspiring-presence"]'),
+    ).toBeTruthy();
+    expect(
+      row.querySelector('[data-info="aid:hold-your-ground"]'),
+    ).toBeTruthy();
+  });
+
   it("names the General's and BSB's aids on the Rally list, as links to their rules", () => {
     const army = loadArmy("bretonnian-exiles");
     startGame(army);

@@ -1629,6 +1629,13 @@ export const COMBAT_WEAPONS = {
       "Choose a profile when the combat is chosen. No supporting attacks on a turn it charged.",
     ],
   },
+  // a hand weapon under the Gromril Weapons rule
+  "gromril hand weapon": {
+    name: "Gromril Hand Weapon",
+    s: "S",
+    ap: "-1",
+    rules: [],
+  },
   // a hand weapon under the Ensorcelled Weapons rule
   "ensorcelled weapon": {
     name: "Ensorcelled Weapon",

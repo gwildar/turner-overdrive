@@ -440,18 +440,19 @@ function riderAndMountWeapons(unit, stats, crew, embedded) {
   if (embedded && mountWeapons.length === 0 && embedded.mountData?.weapons)
     mountWeapons = unmatchedWeapons(embedded.mountData.weapons, matched);
   return {
-    riderWeapons: ensorcelled(unit, riderWeaponsOf(stats, weapons, crew)),
+    riderWeapons: riderWeaponsOf(stats, weapons, crew),
     mountWeapons,
   };
 }
 
 /**
- * A rule that turns a single non-magical hand weapon into another weapon
- * (Ensorcelled Weapons: AP -1 and Magical Attacks); not the mount's
+ * A rule that turns a hand weapon into another weapon (Ensorcelled
+ * Weapons: AP -1 and Magical Attacks; Gromril Weapons: AP -1); a magic or
+ * runic weapon isn't a hand weapon here. Not the mount's.
  * @param {import("../types").Unit} unit
- * @param {any[]} weapons - the rider's
+ * @param {any[]} weapons - a fighter's
  */
-function ensorcelled(unit, weapons) {
+function handWeaponAs(unit, weapons) {
   const into = (unit.specialRules ?? [])
     .map((r) => r.handWeaponBecomes ?? findRule(r.id ?? "")?.handWeaponBecomes)
     .find(Boolean);
@@ -588,6 +589,10 @@ export function fightersOf(unit) {
           ...own.filter((w) => !f.weapons.some((x) => x.name === w.name)),
         ];
   }
+  // a rule that changes the models' hand weapons (Gromril Weapons): the
+  // champions', rank and file's and crew's, not the mount's
+  for (const f of fighters)
+    if (f.role !== "mount") f.weapons = handWeaponAs(unit, f.weapons);
   // as in this army's list (a Carnosaur's Slashing Talons), then what
   // each weapon's rules mean for the card
   for (const f of fighters)

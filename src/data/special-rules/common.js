@@ -466,6 +466,8 @@ const RULES = [
   {
     id: "poisoned attacks",
     displayName: "Poisoned Attacks",
+    description:
+      "Natural 6 To Hit: +2 To Wound modifier. Cannot use if To Hit needs 7+ or hits automatically.",
     phases: [
       {
         subPhaseId: "shoot",

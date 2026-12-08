@@ -236,13 +236,14 @@ const ATTACK_RULES = {
  * @param {string[]} rules
  * @param {string} hostId
  * @param {string} owner
+ * @param {string} [weapon] - the weapon they belong to
  */
-function attackRulesLine(rules, hostId, owner) {
+function attackRulesLine(rules, hostId, owner, weapon = "") {
   if (rules.length === 0) return "";
   return `<span class="inline-flex flex-wrap gap-x-3 text-[10px]" data-attack-rules>${rules
     .map((rule) => {
       const { icon = "", look = "" } = ATTACK_RULES[rule] ?? {};
-      return `<span class="${look}"><span class="font-mono mr-1" aria-hidden="true">${icon}</span>${ruleLinkFor(rule, rule, hostId, owner)}</span>`;
+      return `<span class="${look}"><span class="font-mono mr-1" aria-hidden="true">${icon}</span>${ruleLinkFor(rule, rule, hostId, owner, weapon)}</span>`;
     })
     .join("")}</span>`;
 }
@@ -283,7 +284,7 @@ function without(names, shown) {
 function renderWeaponRow(row, hostId, owner) {
   const { inline: inlineTags = "", rules: tagRules = [] } = row.tags ?? {};
   const subParts = [
-    attackRulesLine(tagRules, hostId, owner),
+    attackRulesLine(tagRules, hostId, owner, row.name),
     row.rules ? weaponRulesLine(row.rules) : "",
   ].filter(Boolean);
 
@@ -699,8 +700,9 @@ const hitLines = (impactHits, stomp, troopHits) => [
  * @param {string} label
  * @param {string} hostId - the card's unit
  * @param {string} owner - whose rule
+ * @param {string} [weapon] - the weapon it comes from, if only the weapon has it
  */
-function ruleLinkFor(rule, label, hostId, owner) {
+function ruleLinkFor(rule, label, hostId, owner, weapon = "") {
   /** @param {string} n */
   const base = (n) => normaliseRuleName(n).toLowerCase();
   const chip =
@@ -709,7 +711,7 @@ function ruleLinkFor(rule, label, hostId, owner) {
       (c) =>
         base(c.name) === base(rule) &&
         (c.units.includes(owner) || c.units.length > 0),
-    ) ?? plainChip(rule, "");
+    ) ?? plainChip(rule, "", "", weapon);
   if (!chip) return label;
   registerChip(chip);
   // a magic item (a magic weapon's name, a banner) in the magic purple

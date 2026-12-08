@@ -17,7 +17,7 @@ If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The cr
 
 Release only when asked. Then:
 
-1. Branch from main (it's protected: a PR and its 4 checks, test, e2e, rules (on the home runner) and Workers Builds, are required).
+1. Branch from main (it's protected: a PR and its 4 checks, test, e2e, rules (on the home runner when a PR touches rules data) and Workers Builds, are required).
 2. `npm version X.Y.Z --no-git-tag-version`.
 3. Update `src/data/whats-new.js` (`WHATS_NEW`, `WHATS_NEW_FIXES`) for what's changed since the last release.
 4. Open a PR, and merge it once the checks pass.

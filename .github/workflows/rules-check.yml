@@ -6,6 +6,10 @@ name: Rules check
 # commit messages. On auto/issue-* PRs Claude gets two tries to fix it. The
 # gate scripts always come from main, never from the PR.
 #
+# Only PRs that touch rules data, or the gate itself, need the home runner;
+# the rest pass `rules` on GitHub's machines, so they don't wait when the
+# home machine is off.
+#
 # The repo is public, so this job's log shows only pass/fail, counts and
 # file:line, and nothing from the snapshot leaves the container except a fix
 # bundle that a fresh job has copy-checked again.
@@ -19,9 +23,39 @@ env:
   SNAPSHOT: /home/runner/tow-rules
 
 jobs:
-  rules:
+  # Does this PR touch rules data or the gate? Reads the file list only.
+  scope:
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, tow-rules]
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      touches: ${{ steps.files.outputs.touches }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          # What's New is release notes, not rules data: every release edits it
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)' | grep -vx 'src/data/whats-new.js' || true)
+          if grep -qE '^(src/data/|src/phases\.js$|scripts/compare-tow-data\.mjs$|scripts/rules-gate/)' <<< "$files"; then
+            echo "touches=true" >> "$GITHUB_OUTPUT"
+            echo "Touches rules data: checking on the home runner"
+          else
+            echo "touches=false" >> "$GITHUB_OUTPUT"
+            echo "No rules data changed"
+          fi
+
+  # The required check. It always runs (a skipped required check counts as
+  # passing), and fails if scope failed.
+  rules:
+    needs: scope
+    if: always() && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ${{ fromJSON(needs.scope.outputs.touches == 'true' && '["self-hosted","tow-rules"]' || '["ubuntu-latest"]') }}
     permissions:
       contents: read
       pull-requests: read
@@ -36,23 +70,35 @@ jobs:
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       BRANCH: ${{ github.event.pull_request.head.ref }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Scope
+        env:
+          SCOPE: ${{ needs.scope.result }}
+          TOUCHES: ${{ needs.scope.outputs.touches }}
+        run: |
+          if [ "$SCOPE" != success ]; then echo "Couldn't tell what this PR changes"; exit 1; fi
+          if [ "$TOUCHES" != true ]; then echo "No rules data changed: passing."; fi
+
+      - if: needs.scope.outputs.touches == 'true'
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/checkout@v4
+      - if: needs.scope.outputs.touches == 'true'
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: .base
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - if: needs.scope.outputs.touches == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - id: gate
+        if: needs.scope.outputs.touches == 'true'
         name: Check against the snapshot
         run: |
           set -uo pipefail

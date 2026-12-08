@@ -3,6 +3,17 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.25.0 (2026-12-08)
+
+### New
+
+- **Command Groups**: Each unit's combat card names its command group under its stats: 🏆 its champion, ⚑ its standard and 🎺 its musician, each opening what it does. A standard marked lost is struck through and no longer adds +1.
+- **Combat Result Sum**: Tap a unit's CR pill to see how it's added up (ranks, standard, Battle Standard, banners) and what to add in the fight: wounds caused, flank or rear, high ground, overkill, and a musician's +1 in a draw.
+
+### Fixes
+
+- Gromril Weapons: a Dwarf unit's hand weapons (its champion's and crew's too) are AP -1 on the combat cards.
+
 ## 5.24.5 (2026-12-08)
 
 ### Fixes

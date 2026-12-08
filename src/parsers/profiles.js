@@ -360,7 +360,8 @@ function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
         ]
       : []),
     ...crew.map((c) => ({
-      name: c.Name,
+      // companions: how many ("Hound of Orion (x2)")
+      name: (c.count ?? 1) > 1 ? `${c.Name} (x${c.count})` : c.Name,
       i: c.I,
       ws: c.WS,
       s: c.S,

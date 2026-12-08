@@ -1,6 +1,6 @@
 import { isCharacter, joinedCharacters, rulesOf } from "../utils/characters.js";
 import { hasRule } from "../helpers.js";
-import { isBigMount, mountedTW } from "../parsers/resolve.js";
+import { isBigMount, mountedTW, companionsOf } from "../parsers/resolve.js";
 import {
   HAND_WEAPON,
   findMagicWeapon,
@@ -480,7 +480,8 @@ function cardBasics(unit, joined, army) {
   const casualties = casualtiesOf(unit);
   const lost = casualties.kind === "models" ? casualties.lost : 0;
   const perModel = unit.strength ? (unit.unitStrength ?? 0) / unit.strength : 0;
-  const unitStrengthNow = (unit.unitStrength ?? 0) - lost * perModel;
+  const unitStrengthNow =
+    casualties.unitStrengthLeft ?? (unit.unitStrength ?? 0) - lost * perModel;
   return {
     grantedRules, // rules items give the whole unit (Poisoned Attacks)
     card: {
@@ -569,17 +570,32 @@ function unitCard(unit, basics) {
   const { fighters = [], combatBody: body } = unit;
   if (!body) return unitWithoutStatsCard(unit, basics);
   const crewLost = card.casualties?.crew?.lost;
+  // companions lost (Orion's Hounds): their row counts those left, and
+  // goes with the last
+  const companions = card.casualties?.companions;
+  const companionRow = companions?.lost
+    ? companionsOf(unit).find(Boolean)?.Name
+    : null;
+  const shown = companionRow
+    ? fighters.flatMap((f) =>
+        f.name?.startsWith(companionRow)
+          ? companions?.left
+            ? [{ ...f, name: `${companionRow} (x${companions.left})` }]
+            : []
+          : [f],
+      )
+    : fighters;
   return {
     ...card,
     ...body,
     // a war machine's crew: -1 Attack for each Wound they've lost
     fighters: crewLost
-      ? fighters.map((f) =>
+      ? shown.map((f) =>
           f.role === "crew" && /^\d+$/.test(String(f.a))
             ? { ...f, a: String(Math.max(0, Number(f.a) - crewLost)) }
             : f,
         )
-      : fighters,
+      : shown,
     // rules items give the whole unit, including a joined character's
     // (Amulet of the Serpent: "the bearer and any unit they join")
     riderTags: buildRiderTags(unit, grantedRules),

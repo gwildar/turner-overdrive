@@ -5,7 +5,12 @@
  * running totals. Bound by bindFormationControls (src/context/formation.js).
  */
 import { panel, fold, subFold } from "./panel.js";
-import { armyLosses, casualtiesOf, crewKey } from "./casualties.js";
+import {
+  armyLosses,
+  casualtiesOf,
+  crewKey,
+  companionsKey,
+} from "./casualties.js";
 import { unitLabel } from "../utils/unit-name.js";
 import {
   getScores,
@@ -95,7 +100,20 @@ export function renderCasualtyControls(
       (context === "shooting"
         ? fixed("Crew", c.crew.left, c.crew.max)
         : stepper("Crew", crewKey(unitId), c.crew.lost, c.crew.max))
-    : stepper(c.kind === "models" ? "Models" : "Wounds", unitId, c.lost, c.max);
+    : stepper(
+        c.kind === "models" ? "Models" : "Wounds",
+        unitId,
+        c.lost,
+        c.max,
+      ) +
+      (c.companions
+        ? stepper(
+            c.companions.label,
+            companionsKey(unitId),
+            c.companions.lost,
+            c.companions.max,
+          )
+        : "");
   return `
     <div class="flex items-center gap-1.5 flex-wrap mt-1 mb-2 text-xs text-wh-muted" data-casualty-row>
       ${steppers}
@@ -213,7 +231,7 @@ export function renderLossesPanel(army, title = "Losses", context = "any") {
     <div class="p-2 rounded bg-wh-card ${c.destroyed ? "opacity-60" : ""}">
       <div class="flex justify-between items-baseline gap-2 text-sm">
         <span class="text-wh-text">${unitLabel({ name: unit.name, strength: unit.strength, customName: unit.customName })}${roleTags({ isGeneral: unit.isGeneral, isBSB: unit.isBSB })}</span>
-        <span class="font-mono text-xs text-wh-muted shrink-0">${c.crew ? `machine ${c.max - c.lost}/${c.max} · crew ${c.crew.left}/${c.crew.max} W` : `${c.left}/${c.max} ${c.kind === "models" ? "models" : "W"}`} · ${c.points}pts</span>
+        <span class="font-mono text-xs text-wh-muted shrink-0">${c.crew ? `machine ${c.max - c.lost}/${c.max} · crew ${c.crew.left}/${c.crew.max} W` : `${c.left}/${c.max} ${c.kind === "models" ? "models" : "W"}${c.companions ? ` · ${c.companions.label.toLowerCase()} ${c.companions.left}/${c.companions.max}` : ""}`} · ${c.points}pts</span>
       </div>
       ${renderCasualtyControls(unit.id, c, { context })}
     </div>`;

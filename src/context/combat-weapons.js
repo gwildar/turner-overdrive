@@ -1,3 +1,4 @@
+import { rulesOf } from "../utils/characters.js";
 import { panel } from "./panel.js";
 import { renderMiscastTable } from "./miscast.js";
 import { renderSpellLines } from "./combat-spells.js";
@@ -14,7 +15,7 @@ import {
   ruleIcon,
   escapeAttr,
 } from "./chips.js";
-import { hasRule, normaliseRuleName } from "../helpers.js";
+import { normaliseRuleName } from "../helpers.js";
 import { findRule } from "../data/special-rules.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import {
@@ -537,7 +538,7 @@ function statRow(p, w, card = null, { line = true } = {}) {
       <span class="text-wh-text font-mono text-sm">T:${t}</span>
       <span class="text-wh-text font-mono text-sm">W:${w}</span>
       ${defenceBadges({ as: as_, ward, regen, mr })}
-      <span class="ml-auto flex items-center gap-2">${card ? combatResultBadges(card) : ""}${ldPill}${card ? aidIcons(card) : ""}</span>
+      <span class="ml-auto flex items-center gap-2">${card ? combatResultBadges(card) : ""}${ldPill}</span>
     </div>`;
 }
 
@@ -1010,8 +1011,7 @@ function renderCombatCard(r) {
 let aids = {
   general: null,
   bsb: null,
-  levies: new Set(),
-  vow: { ids: new Set(), ld: null, peasants: new Set() },
+  vow: { ids: new Set(), lenders: new Map() },
   troll: null,
 };
 
@@ -1027,8 +1027,9 @@ const HELM = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"
  */
 function vowIcon(unit) {
   if (!aids.vow.ids.has(unit.id)) return "";
-  const name = findRule(
-    vows().find((v) => hasRule(unit, v)) ?? "",
+  // the vow it keeps: a Grail Vow, not the Knight's Vow it replaces
+  const name = rulesOf(unit).find(
+    (r) => r.id && vows().includes(r.id),
   )?.displayName;
   if (!name) return "";
   return `<span class="ml-1 text-wh-accent">${ruleIcon(name, HELM, `${name}: peasants within 6" may use this model's Ld`, plainLabel(unit))}</span>`;
@@ -1071,10 +1072,56 @@ let effectsNow = [];
 const effectsFor = (ids) => effectsNow.filter((e) => ids.includes(e.unitId));
 
 /**
- * A name's role tags and vow helm
+ * A name's role icons and vow helm. The General's and BSB's say what they
+ * give (Inspiring Presence, Hold Your Ground) and open its rule, while
+ * they can give it.
  * @param {import("../types").Unit | undefined} unit
  */
-const nameIcons = (unit) => (unit ? roleIcons(unit) + vowIcon(unit) : "");
+function nameIcons(unit) {
+  if (!unit) return "";
+  const { general, bsb } = aids;
+  /**
+   * @param {import("./chips.js").Chip} chip
+   * @param {string} icon
+   * @param {string} colour
+   */
+  const link = (chip, icon, colour) => {
+    registerChip(chip);
+    return `<button type="button" data-info="${chip.key}" class="ml-1 text-xs font-semibold ${colour} whitespace-nowrap hover:brightness-125">${icon} ${chip.name}</button>`;
+  };
+  const isGeneral = general?.id === unit.id;
+  const isBSB = bsb?.id === unit.id;
+  const vowChip = aids.vow.lenders.get(unit.id);
+  return (
+    (isGeneral ? link(general.chip, "\u{1F451}", "text-wh-accent") : "") +
+    (isBSB ? link(bsb.chip, "\u{1F6A9}", "text-wh-red") : "") +
+    roleIcons({
+      ...unit,
+      isGeneral: unit.isGeneral && !isGeneral,
+      isBSB: unit.isBSB && !isBSB,
+    }) +
+    (vowChip ? link(vowChip, HELM, "text-wh-accent") : vowIcon(unit)) +
+    (aids.troll?.id === unit.id
+      ? link(aids.troll.chip, "\u{1F9CC}", "text-wh-text")
+      : "")
+  );
+}
+
+/**
+ * The characters who've joined a unit, after its name, each with their
+ * role and aid (a joined General's Inspiring Presence)
+ * @param {string[] | undefined} ids
+ */
+function joinedNames(ids) {
+  return (ids ?? [])
+    .map((id) => cardUnits.get(id))
+    .filter((c) => c !== undefined)
+    .map(
+      (c) =>
+        `<span class="text-wh-muted"> + ${plainLabel(c)}</span>${nameIcons(c)}`,
+    )
+    .join("");
+}
 
 /**
  * What every panel here reads while it draws: the Ld aids, Troll units,
@@ -1104,8 +1151,25 @@ function aidLines(id) {
     registerChip(chip);
     return `<button type="button" data-info="${chip.key}" class="block w-full text-left text-xs mt-1 hover:brightness-125">${icon} <span class="font-semibold ${colour}">${chip.name}:</span> <span class="text-wh-muted">${text}</span></button>`;
   };
-  const { general, bsb } = aids;
+  const { general, bsb, vow, troll } = aids;
+  const vowChip = vow.lenders.get(id);
   return [
+    vowChip
+      ? line(
+          vowChip,
+          `<span class="text-wh-accent">${HELM}</span>`,
+          "text-wh-accent",
+          `Peasantry units within 6" may use this model's Ld`,
+        )
+      : "",
+    troll && troll.id === id
+      ? line(
+          troll.chip,
+          "\u{1F9CC}",
+          "text-wh-text",
+          "Troll units within Command range may use this model's Ld",
+        )
+      : "",
     general && general.id === id
       ? line(
           general.chip,
@@ -1136,56 +1200,6 @@ function roleEdge(id) {
   if (id === roles.bsb) return "border-l-4 border-l-wh-red pl-2";
   if (roles.wizards.has(id)) return "border-l-4 border-l-wh-magic pl-2";
   return "";
-}
-
-/**
- * 👑 and 🚩 by a card's Ld: the General's Ld if it's better than the
- * unit's own, and the Battle Standard's re-roll; each opens its rule
- * @param {import("../types").CombatCard} card
- */
-function aidIcons(card) {
-  // a card (unitId) or a Rally row (id)
-  const id = card.unitId ?? /** @type {any} */ (card).id;
-  // Levies: neither the General's Ld nor the Battle Standard (a vow's, yes)
-  const levies = aids.levies.has(id);
-  const own = Math.max(
-    parseInt(String(card.ld ?? "")) || 0,
-    parseInt(String(card.ldWithRanks ?? "")) || 0,
-  );
-  /**
-   * @param {import("./chips.js").Chip} chip
-   * @param {string} label
-   * @param {string} title
-   */
-  const icon = (chip, label, title) => {
-    registerChip(chip);
-    return `<button type="button" data-info="${chip.key}" title="${title}" aria-label="${title}" class="font-mono text-xs text-wh-text hover:brightness-125">${label}</button>`;
-  };
-  const { general, bsb, vow, troll } = aids;
-  return [
-    // a Troll Hag's or Ogdruz's Ld, for Troll units, when it's better
-    troll && troll.id !== id && troll.units.has(id) && troll.ld > own
-      ? `<span class="font-mono text-xs text-wh-text">${ruleIcon(troll.rule, `\u{1F9CC}${troll.ld}`, `${troll.rule}: Ld ${troll.ld} within Command range of ${troll.name}`)}</span>`
-      : "",
-    // Peasantry: a vow-bearer's Ld within 6", when it's better
-    vow.peasants.has(id) && vow.ld && vow.ld > own
-      ? `<span class="font-mono text-xs text-wh-accent">${ruleIcon("Peasantry", `${HELM}${vow.ld}`, `Peasantry: Ld ${vow.ld} within 6" of a Knight with a vow`)}</span>`
-      : "",
-    !levies && general?.ld && general.ld > own
-      ? icon(
-          general.chip,
-          `\u{1F451}${general.ld}`,
-          `Inspiring Presence: Ld ${general.ld} within ${general.range}" of ${general.name}`,
-        )
-      : "",
-    !levies && bsb
-      ? icon(
-          bsb.chip,
-          "\u{1F6A9}",
-          `Hold Your Ground: re-roll Break tests within ${bsb.range}" of ${bsb.name}`,
-        )
-      : "",
-  ].join("");
 }
 
 /**
@@ -1243,8 +1257,8 @@ export function renderCombatLeadershipContext(
             (r) => `
           <div class="p-2 rounded bg-wh-card">
             <div class="flex justify-between items-center gap-2">
-              <span class="text-wh-text text-sm">${unitLabel(r)}${nameIcons(cardUnits.get(r.id))}</span>
-              <span class="flex items-center gap-2 shrink-0">${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}${aidIcons(/** @type {any} */ (r))}</span>
+              <span class="text-wh-text text-sm">${unitLabel(r)}${nameIcons(cardUnits.get(r.id))}${joinedNames(r.charIds)}</span>
+              <span class="flex items-center gap-2 shrink-0">${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}</span>
             </div>
             ${r.id ? stepUnitChips(r.id) : ""}
           </div>
@@ -1315,7 +1329,7 @@ export function renderDefensiveStatsContext(
               <span class="text-wh-muted font-mono text-xs">W:${machineWounds(r.w, r.casualties)}</span>
               ${defenceBadges(r)}
               ${r.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}
-              <span class="ml-auto flex items-center gap-2">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}${aidIcons(/** @type {any} */ (r))}</span>
+              <span class="ml-auto flex items-center gap-2">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}</span>
             </div>
             ${r.id ? effectLines(effectsFor([r.id, ...(r.chars ?? []).map((c) => c.id)])) : ""}
             ${r.id ? stepUnitChips(r.id) : ""}

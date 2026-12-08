@@ -1855,25 +1855,71 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     expect(getApp().textContent).toContain("BSB");
     expect(getApp().querySelector(".border-l-wh-accent")).toBeTruthy();
     expect(getApp().querySelector(".border-l-wh-red")).toBeTruthy();
-    // icons by the cards' Ld
-    const icons = () =>
-      [
-        ...getApp().querySelectorAll(
-          '[data-info="aid:inspiring-presence"], [data-info="aid:hold-your-ground"]',
-        ),
-      ].filter((b) => /\u{1F451}|\u{1F6A9}/u.test(b.textContent));
-    expect(icons().length).toBeGreaterThan(0);
-    // the General and BSB slain: no icons; undone: back
+    // nothing by the other cards' Ld: no 👑10, 🚩 or a vow's helm
+    const ldBox = [...getApp().querySelectorAll("span.ml-auto")];
+    expect(
+      ldBox.some((b) => /\u{1F451}|\u{1F6A9}/u.test(b.textContent ?? "")),
+    ).toBe(false);
+    expect(ldBox.some((b) => b.querySelector("svg"))).toBe(false);
+  });
+
+  it("a unit the General and BSB have joined names them on the Rally list, with their aids", () => {
+    const army = loadArmy("bretonnian-exiles");
     const general = defined(army.units.find((u) => u.isGeneral));
     const bsb = defined(army.units.find((u) => u.isBSB));
+    const knights = defined(
+      army.units.find((u) => /^Pegasus Knight/.test(u.name)),
+    );
+    saveCharacterAssignments({
+      [general.id]: knights.id,
+      [bsb.id]: knights.id,
+    });
+    startGame(army);
+    savePhaseIndex(subPhaseToIndex("strategy", "rally"));
+    renderGameScreen(army);
+    const row = defined(
+      findAll(getApp(), "main .bg-wh-card").find((el) =>
+        /Pegasus Knights/.test(el.textContent ?? ""),
+      ),
+    );
+    expect(row.textContent).toContain(general.name);
+    expect(row.textContent).toContain(bsb.name);
+    expect(
+      row.querySelector('[data-info="aid:inspiring-presence"]'),
+    ).toBeTruthy();
+    expect(
+      row.querySelector('[data-info="aid:hold-your-ground"]'),
+    ).toBeTruthy();
+  });
+
+  it("names the General's and BSB's aids on the Rally list, as links to their rules", () => {
+    const army = loadArmy("bretonnian-exiles");
+    startGame(army);
+    savePhaseIndex(subPhaseToIndex("strategy", "rally"));
+    renderGameScreen(army);
+    const link = (key) =>
+      /** @type {HTMLElement | null} */ (
+        getApp().querySelector(`button[data-info="aid:${key}"]`)
+      );
+    expect(link("inspiring-presence")?.textContent?.trim()).toBe(
+      "\u{1F451} Inspiring Presence",
+    );
+    expect(link("hold-your-ground")?.textContent?.trim()).toBe(
+      "\u{1F6A9} Hold Your Ground",
+    );
+    // one of each: none by the other units' Ld
+    expect(
+      getApp().querySelectorAll('[data-info="aid:inspiring-presence"]'),
+    ).toHaveLength(1);
+    expect(
+      getApp().querySelectorAll('[data-info="aid:hold-your-ground"]'),
+    ).toHaveLength(1);
+    // the General slain: their crown stays, the aid goes
+    const general = defined(army.units.find((u) => u.isGeneral));
     saveUnitStatus(general.id, "destroyed", true);
-    saveUnitStatus(bsb.id, "destroyed", true);
     renderGameScreen(army);
-    expect(icons()).toHaveLength(0);
-    saveUnitStatus(general.id, "destroyed", false);
-    saveUnitStatus(bsb.id, "destroyed", false);
-    renderGameScreen(army);
-    expect(icons().length).toBeGreaterThan(0);
+    expect(link("inspiring-presence")).toBeNull();
+    expect(getApp().querySelector('[title="General"]')).toBeTruthy();
   });
 
   it("shows Leadership next to T and W on each combat card", () => {

@@ -205,13 +205,15 @@ ${wizardryBlock(caster)}`;
 }
 
 /**
- * A Wizarding Hat's wearer: one spell of any lore (the one rolled), and any
- * lore's signature spell on top of it
+ * A Wizarding Hat's wearer: one Lore of Magic, chosen from a dropdown, and
+ * one spell from it (the one rolled, or the lore's signature spell instead)
  * @param {import("../types").Unit} caster
  * @param {Record<string, boolean>} unitSelections
  */
 function renderHatCasterSection(caster, unitSelections) {
-  const lores = caster.lores.filter((k) => LORES[k] && !LORES[k].bound);
+  const chosen = caster.lores.includes(caster.activeLore ?? "")
+    ? caster.activeLore
+    : null;
   return `
     <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
       <div class="flex items-center gap-2 mb-2">
@@ -219,31 +221,41 @@ function renderHatCasterSection(caster, unitSelections) {
         ${badgeHtml("Wizarding Hat")}
       </div>
 ${wizardryBlock(caster)}
-      <p class="text-xs text-wh-muted mb-3">Pick the spell you rolled, from any lore (one only). Signature spells are always available.</p>
-      ${lores
-        .map((loreKey) => {
-          const lore = LORES[loreKey];
-          return `
-            <div class="mb-3">
-              <div class="text-xs text-wh-muted mb-1">${lore.name}:</div>
-              <div class="space-y-1">
-                ${lore.spells
-                  .map((spell) =>
-                    renderSpellCheckbox(
-                      loreKey,
-                      spell,
-                      caster.id,
-                      unitSelections,
-                      false,
-                      spell.num !== "S",
-                    ),
-                  )
-                  .join("")}
-              </div>
-            </div>
-          `;
-        })
-        .join("")}
+      <div class="mb-3">
+        <label class="text-xs text-wh-muted">Lore of Magic:</label>
+        <select class="lore-select bg-wh-card border border-wh-border rounded px-2 py-1 text-sm text-wh-text ml-1"
+          data-unit-id="${caster.id}">
+          <option value="" ${chosen ? "" : "selected"}>Choose a lore</option>
+          ${caster.lores
+            .map(
+              (l) =>
+                `<option value="${l}" ${l === chosen ? "selected" : ""}>${LORES[l]?.name ?? formatSlug(l)}</option>`,
+            )
+            .join("")}
+        </select>
+      </div>
+      <div class="spell-list" data-unit-id="${caster.id}" data-lore="${chosen ?? ""}">
+        ${hatSpells(chosen, caster, unitSelections)}
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * The chosen lore's spells for a Wizarding Hat: one pick, its signature
+ * spell among them (it replaces the rolled spell, as any Wizard's may)
+ * @param {string | null | undefined} loreKey
+ * @param {import("../types").Unit} caster
+ * @param {Record<string, boolean>} unitSelections
+ */
+function hatSpells(loreKey, caster, unitSelections) {
+  const lore = loreKey ? LORES[loreKey] : null;
+  if (!loreKey || !lore)
+    return '<p class="text-sm text-wh-muted">Choose the Lore of Magic you rolled on, then the spell.</p>';
+  return `
+    <p class="text-xs text-wh-muted mb-2">Pick the spell you rolled, or the signature spell instead (one only).</p>
+    <div class="space-y-1">
+      ${lore.spells.map((spell) => renderSpellCheckbox(loreKey, spell, caster.id, unitSelections, false, true)).join("")}
     </div>
   `;
 }
@@ -411,12 +423,14 @@ export function bindSpellSelectors(army) {
       );
       if (container && caster) {
         container.dataset.lore = loreKey;
-        container.innerHTML = renderCasterSpells(
-          loreKey,
-          caster,
-          selections[unitId],
-          caster.factionLores,
-        );
+        container.innerHTML = caster.spellSelectionMode?.wizardingHat
+          ? hatSpells(loreKey, caster, selections[unitId])
+          : renderCasterSpells(
+              loreKey,
+              caster,
+              selections[unitId],
+              caster.factionLores,
+            );
         bindSpellCheckboxes();
       }
     });

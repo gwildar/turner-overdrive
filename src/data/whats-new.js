@@ -5,8 +5,8 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Signature Spells by Lore`,
-    text: `On the spell screen, a caster's signature spells are grouped under a heading for each lore: the core lore first, then each faction lore. Your saved picks are unchanged.`,
+    title: `Green Knight Stays Asleep`,
+    text: `On Start of Turn, a Green Knight gets a "Stays asleep?" toggle. Turn it on and the placement reminder at Compulsory Moves is left out for that turn.`,
   },
 ];
 

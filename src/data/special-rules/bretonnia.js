@@ -127,6 +127,7 @@ const RULES = [
         description:
           'If awakened this turn, place him completely within any natural terrain feature (woods, difficult or dangerous terrain), not within 1" of an enemy.',
         yourTurnOnly: true,
+        unlessRecorded: "Guardian of the Sacred Sites",
       },
       {
         subPhaseId: "remaining-moves",

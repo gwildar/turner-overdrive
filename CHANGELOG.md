@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.27.0 (2026-12-09)
+
+### New
+
+- **Green Knight Stays Asleep**: On Start of Turn, a Green Knight gets a "Stays asleep?" toggle. Turn it on and the placement reminder at Compulsory Moves is left out for that turn.
+
 ## 5.26.0 (2026-12-08)
 
 ### New

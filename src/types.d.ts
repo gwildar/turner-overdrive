@@ -88,6 +88,9 @@ export interface RulePhase {
   /** Only while one of the unit's companions is left: Spectral Hounds
    *  means nothing once Orion's last Hound is gone. */
   whileCompanions?: boolean;
+  /** Left out while this Start of Turn roll is recorded on the unit: the
+   *  Green Knight that stays asleep needs no placing. */
+  unlessRecorded?: string;
   table?: Record<string, string>[];
 }
 

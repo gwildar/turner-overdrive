@@ -207,8 +207,10 @@ function renderAbilities(army, table, title, intro, extra = () => []) {
  * passed
  * @param {string | undefined} test
  * @param {boolean} on
+ * @param {boolean} [asleep] the Green Knight's toggle
  */
-function toggleLabel(test, on) {
+function toggleLabel(test, on, asleep = false) {
+  if (asleep) return on ? "Stays asleep ✗" : "Stays asleep?";
   const [word, mark] =
     test === "failed"
       ? ["Failed", "\u2717"]
@@ -271,7 +273,7 @@ function abilityRow(army, unit, ruleId, buff, effects) {
   } else {
     const on = Boolean(current);
     control = `<button type="button" data-effect-toggle='${escapeAttr(JSON.stringify({ ...base, name, unitId: unit.id, effect: buff.effect }))}' aria-pressed="${on}"
-      class="px-2 h-6 rounded border text-[11px] ${on ? (buff.test === "failed" ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10") : "border-wh-border text-wh-muted hover:border-wh-accent"}">${toggleLabel(buff.test, on)}</button>`;
+      class="px-2 h-6 rounded border text-[11px] ${on ? (buff.test === "failed" ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10") : "border-wh-border text-wh-muted hover:border-wh-accent"}">${toggleLabel(buff.test, on, buff.asleep)}</button>`;
   }
   return `
     <div class="p-2 rounded bg-wh-card text-sm">

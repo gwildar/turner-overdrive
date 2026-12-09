@@ -14,4 +14,6 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [];
+export const WHATS_NEW_FIXES = [
+  `War machine crew no longer show as a champion.`,
+];

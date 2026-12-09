@@ -163,6 +163,63 @@ it("Stupidity failed on Start of Turn shows on the unit's Movement row", () => {
   expect(getApp().textContent).toContain("Can't move");
 });
 
+describe("Green Knight stays asleep", () => {
+  const goTo = (army, step) => {
+    savePhaseIndex(all.findIndex((s) => s.subPhase.id === step));
+    renderGameScreen(army);
+  };
+  const setup = () => {
+    saveCharacterAssignments({});
+    const army = loadArmy("bretonnian-exiles");
+    startGame(army);
+    saveFirstTurn("you");
+    saveRound(2);
+    saveIsOpponentTurn(false);
+    return army;
+  };
+  // the step lists the rule's chip while it has something to say
+  const placeText = "Guardian of the Sacred Sites";
+
+  it("shows the placement reminder until the toggle is on", () => {
+    const army = setup();
+    goTo(army, "start-of-turn");
+    const toggle = defined(
+      findAll(getApp(), "[data-effect-toggle]").find((b) =>
+        defined(b.dataset.effectToggle).includes("Guardian of the Sacred"),
+      ),
+    );
+    expect(toggle.textContent).toContain("Stays asleep?");
+    goTo(army, "compulsory-moves");
+    expect(getApp().textContent).toContain(placeText);
+
+    goTo(army, "start-of-turn");
+    defined(
+      findAll(getApp(), "[data-effect-toggle]").find((b) =>
+        defined(b.dataset.effectToggle).includes("Guardian of the Sacred"),
+      ),
+    ).click();
+    goTo(army, "compulsory-moves");
+    expect(getApp().textContent).not.toContain(placeText);
+  });
+
+  it("clears at the end of the turn", () => {
+    const army = setup();
+    goTo(army, "start-of-turn");
+    defined(
+      findAll(getApp(), "[data-effect-toggle]").find((b) =>
+        defined(b.dataset.effectToggle).includes("Guardian of the Sacred"),
+      ),
+    ).click();
+    expect(activeEffects()).toHaveLength(1);
+    saveIsOpponentTurn(true);
+    expect(activeEffects()).toEqual([]);
+    saveRound(3);
+    saveIsOpponentTurn(false);
+    goTo(army, "compulsory-moves");
+    expect(getApp().textContent).toContain(placeText);
+  });
+});
+
 describe("the gaps", () => {
   it("an item used on the Command step that lasts is a Command ability", async () => {
     const { itemBuffs } = await import("../data/buffs.js");

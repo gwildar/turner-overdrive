@@ -15,7 +15,7 @@
  * @typedef {{ target: "self" | "other" | "area",
  *   until: "turn" | "next-start" | "moves",
  *   effect?: string, choices?: [string, string][],
- *   test?: "failed" | "used", targets?: "monster" }} Buff
+ *   test?: "failed" | "used", asleep?: boolean, targets?: "monster" }} Buff
  * targets: "monster" - only monstrous creatures and behemoths (and models
  *         riding one) may be picked
  */
@@ -198,6 +198,13 @@ export const START_OF_TURN_ROLLS = {
     test: "failed",
     effect:
       "Attacks the nearest friendly unit this turn instead of the nearest enemy",
+  },
+  "guardian of the sacred sites": {
+    target: "self",
+    until: "turn",
+    test: "failed",
+    asleep: true,
+    effect: "Stays asleep: no placement at Compulsory Moves",
   },
   drunken: {
     target: "self",

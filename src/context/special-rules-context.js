@@ -3,6 +3,7 @@ import { getRound } from "../state.js";
 import { canShoot, normaliseRuleName } from "../helpers.js";
 import { getRuleset } from "../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
+import { activeEffects } from "./effects.js";
 
 /**
  * Whether any of a unit's companions are left (Orion's Hounds)
@@ -346,9 +347,18 @@ export function yourRulesAt(army, stepId) {
       !(phase.fromRound && round < phase.fromRound) &&
       !phase.opponentOnly &&
       !(phase.shootersOnly && !canShoot(unit)) &&
-      !(phase.whileCompanions && !companionsLeft(unit)),
+      !(phase.whileCompanions && !companionsLeft(unit)) &&
+      !(phase.unlessRecorded && recordedOn(unit, phase.unlessRecorded)),
   );
 }
+
+/**
+ * Whether a Start of Turn roll is recorded on the unit (and still in effect)
+ * @param {import("../types").Unit} unit
+ * @param {string} name
+ */
+const recordedOn = (unit, name) =>
+  activeEffects().some((e) => e.ownerId === unit.id && e.name === name);
 
 /**
  * Magic rules at a step of your turn, with the units that have them

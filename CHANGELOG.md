@@ -14,6 +14,7 @@ also its GitHub Release's notes.
 
 - Options bought for a command model, like a Grail Monk's Blessed Triptych, now count towards a unit's points.
 - A rider's own armour save on a mount with none of its own (a Barded Pegasus) is no longer flagged as wasted armour.
+- The Charmed Shield shows one shield icon, not two.
 
 ## 5.28.0 (2026-12-11)
 

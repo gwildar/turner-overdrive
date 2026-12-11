@@ -451,7 +451,12 @@ function renderSingleUseItems(items = []) {
   const name = (item) => {
     const chip = getStepInfo() ? plainChip(item.name, "") : null;
     return chip
-      ? renderChip({ ...chip, name: `\u{1F6E1} ${item.name}` })
+      ? // the small shield only: no armour chip's own (bigger) icon too
+        renderChip({
+          ...chip,
+          itemType: undefined,
+          name: `\u{1F6E1} ${item.name}`,
+        })
       : `<span class="text-wh-accent">\u{1F6E1} ${item.name}</span>`;
   };
   return `<div class="mt-1">${items.map((item) => `<div class="text-xs">${name(item)}${item.singleUseWard ? ` <span class="text-purple-400 font-mono">\u{1F9FF}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;

@@ -95,4 +95,19 @@ describe("single-use items", () => {
     const html = renderCombatWeaponsContext(loadArmy("bretonnian-exiles"));
     expect(text(html)).toMatch(/Charmed Shield\s*🧿Ward:5\+\s*\(single use\)/u);
   });
+
+  it("on a chip step, the Charmed Shield has one small shield, not two", async () => {
+    const { setStepInfo } = await import("../context/chips.js");
+    setStepInfo(new Map());
+    try {
+      const html = renderCombatWeaponsContext(loadArmy("bretonnian-exiles"));
+      const chip =
+        /<button[^>]*data-info[^>]*>([^<]*Charmed Shield)<\/button>/u.exec(
+          html,
+        );
+      expect(chip?.[1]).toBe("\u{1F6E1} Charmed Shield");
+    } finally {
+      setStepInfo(null);
+    }
+  });
 });

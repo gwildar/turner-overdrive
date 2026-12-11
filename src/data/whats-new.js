@@ -21,4 +21,5 @@ export const WHATS_NEW = [
 export const WHATS_NEW_FIXES = [
   `Options bought for a command model, like a Grail Monk's Blessed Triptych, now count towards a unit's points.`,
   `A rider's own armour save on a mount with none of its own (a Barded Pegasus) is no longer flagged as wasted armour.`,
+  `The Charmed Shield shows one shield icon, not two.`,
 ];

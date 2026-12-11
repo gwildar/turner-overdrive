@@ -18,6 +18,19 @@ export async function importList(page, file) {
 }
 
 /**
+ * Add another army from the army library (with armies already saved),
+ * and wait for its army card.
+ * @param {import("@playwright/test").Page} page
+ * @param {string} file - a fixture file name
+ */
+export async function importAnother(page, file) {
+  await page.goto("/");
+  await page.click("#add-army-btn");
+  await page.setInputFiles("#file-input", fixture(file));
+  await expect(page.locator("#start-game-btn")).toBeVisible();
+}
+
+/**
  * Skip the pre-game screens: a game in progress on your turn, round 1.
  * @param {import("@playwright/test").Page} page
  */

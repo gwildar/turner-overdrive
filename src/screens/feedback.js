@@ -87,7 +87,7 @@ export function renderFeedbackScreen() {
           </div>
         </header>
 
-        <main class="flex-1 p-4 max-w-2xl mx-auto w-full space-y-3">
+        <main data-no-feedback-link class="flex-1 p-4 max-w-2xl mx-auto w-full space-y-3">
           <textarea id="feedback-message" rows="8" maxlength="${MAX_LENGTH}"
             placeholder="What's wrong, missing, or good?"
             class="w-full p-3 rounded-lg bg-wh-surface border border-wh-border text-wh-text placeholder:text-wh-muted focus:outline-none focus:border-wh-accent"></textarea>

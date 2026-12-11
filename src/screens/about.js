@@ -1,5 +1,5 @@
 import { navigate } from "../navigate.js";
-import { getApp, renderScreen } from "./_app.js";
+import { getApp, renderScreen, inAppLink, ISSUES_URL } from "./_app.js";
 import { version } from "../../package.json";
 import { byId } from "../dom.js";
 
@@ -66,9 +66,14 @@ export function renderAboutScreen() {
           <div class="bg-wh-surface rounded-lg border border-wh-border p-4 space-y-3">
             <h2 class="text-lg font-bold text-wh-text">Feedback &amp; bugs</h2>
             <p class="text-wh-muted text-sm">
-              Found a missing rule, wrong stat, or broken army? Open an issue on GitHub — no account needed to report.
+              Found a missing rule, wrong stat, or broken army? Tell me.
             </p>
-            <a href="https://github.com/gwildar/turner-overdrive/issues" target="_blank" rel="noopener noreferrer"
+            <a href="/feedback" id="about-feedback-link"
+              class="inline-block text-sm text-wh-accent hover:underline">Send feedback &rarr;</a>
+            <p class="text-wh-muted text-sm">
+              Have a GitHub account? Open an issue.
+            </p>
+            <a href="${ISSUES_URL}" target="_blank" rel="noopener noreferrer"
               class="inline-block text-sm text-wh-accent hover:underline">github.com/gwildar/turner-overdrive/issues &rarr;</a>
           </div>
   
@@ -99,5 +104,6 @@ export function renderAboutScreen() {
     byId("back-btn").addEventListener("click", () => {
       navigate("/");
     });
+    inAppLink(byId("about-feedback-link"));
   });
 }

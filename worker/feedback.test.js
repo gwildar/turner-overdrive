@@ -120,6 +120,17 @@ describe("POST /api/feedback", () => {
     expect(sent(env).subject).toBe(subject);
   });
 
+  it("asks only whether it's advertising or abuse: tests and off-topic messages are fine", async () => {
+    turnstile();
+    const env = makeEnv();
+    await worker.fetch(post(goodBody()), env);
+    const [, input] = env.AI.run.mock.calls[0];
+    const system = input.messages[0].content;
+    expect(system).not.toMatch(/unrelated/i);
+    expect(system).toMatch(/test/i);
+    expect(system).toMatch(/otherwise.*OK/i);
+  });
+
   it("counts an AI failure as genuine", async () => {
     turnstile();
     const env = makeEnv({

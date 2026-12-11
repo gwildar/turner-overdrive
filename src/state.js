@@ -38,6 +38,8 @@ const KEYS = {
   supplementVersions: "tow-supplement-versions",
   // Blast template tool: formation, base and template last used
   templateTool: "tow-template-tool",
+  // The saved army (library entry, in IndexedDB) being played
+  activeLibraryId: "tow-active-library-id",
 };
 
 const DEFAULT_SCENARIO = {
@@ -56,9 +58,10 @@ const DEFAULT_SCENARIO = {
  * saved (the army and any game in progress) when the app next loads, so
  * only bump it when saved game state changes shape: armies are re-read
  * from their original file on every load, so parser and data changes
- * don't need it.
+ * don't need it. The saved-army library (IndexedDB, library.js) isn't
+ * affected.
  */
-export const STORAGE_VERSION = "12";
+export const STORAGE_VERSION = "13";
 
 /**
  * @returns {string | null}
@@ -127,6 +130,34 @@ export function getArmySourceConverted() {
  */
 export function saveArmySourceConverted(json) {
   save(KEYS.armySourceConverted, json);
+}
+
+/** @returns {string | null} the library entry of the army being played */
+export function getActiveLibraryId() {
+  return load(KEYS.activeLibraryId, null);
+}
+
+/** @param {string | null} id */
+export function saveActiveLibraryId(id) {
+  save(KEYS.activeLibraryId, id);
+}
+
+/**
+ * Whether playing another army would lose something: a game started, or
+ * any of its setup (spells, lores, characters joined, formations,
+ * scenario) chosen
+ */
+export function hasGameInProgress() {
+  const some = (/** @type {object} */ o) => Object.keys(o).length > 0;
+  return (
+    getFirstTurn() != null ||
+    localStorage.getItem(KEYS.scenario) != null ||
+    some(getCharacterAssignments()) ||
+    some(getFormations()) ||
+    some(getFormationModes()) ||
+    some(getActiveLores()) ||
+    Object.values(getSpellSelections()).some((s) => some(s ?? {}))
+  );
 }
 
 export function clearArmy() {

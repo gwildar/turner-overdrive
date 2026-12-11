@@ -1,0 +1,12 @@
+{
+  // The Cloudflare Worker (worker/) and the text rules it shares with the
+  // app: Workers' globals, not the DOM's
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": ["@cloudflare/workers-types"],
+    // tests use loose fakes for the bindings
+    "noImplicitAny": false
+  },
+  "include": ["worker/**/*.js", "src/feedback-rules.js"]
+}

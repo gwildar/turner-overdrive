@@ -214,6 +214,7 @@ describe("Feedback screen", () => {
 
   it("site key", () => {
     expect(turnstileSiteKey("localhost")).toBe("1x00000000000000000000AA");
+    expect(TURNSTILE_SITE_KEY).toBe("0x4AAAAAAGq1-47XvyJP3ORV");
     expect(turnstileSiteKey("turner-overdrive.fun")).toBe(TURNSTILE_SITE_KEY);
     expect(turnstileSiteKey("x-turner-overdrive.y.workers.dev")).toBe(
       TURNSTILE_SITE_KEY,

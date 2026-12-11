@@ -11,10 +11,11 @@ import { version } from "../../package.json";
 import { checkFeedback, MAX_LENGTH } from "../feedback-rules.js";
 
 /**
- * Turnstile's public site key for turner-overdrive.fun and its previews.
- * Until the widget is made (plan Task 6), Turnstile's always-pass test key.
+ * Turnstile's public site key for turner-overdrive.fun and its previews
+ * (the widget's hostnames: turner-overdrive.fun and the workers.dev
+ * subdomain). Public by design: the secret key is a Worker secret.
  */
-export const TURNSTILE_SITE_KEY = "1x00000000000000000000AA";
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAGq1-47XvyJP3ORV";
 const TEST_SITE_KEY = "1x00000000000000000000AA";
 const TURNSTILE_SCRIPT =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";

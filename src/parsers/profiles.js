@@ -514,11 +514,12 @@ export function fightersOf(unit) {
   const fightingMount =
     embedded?.statLine.A && embedded.statLine.A !== "-" ? embedded : null;
   // units with detachments (Beast Pack) list their animals there instead
+  const crew = findCrewProfiles(unit);
+  // crew lines aren't champions
   const champions =
     unit.category !== "characters" && !unit.detachments?.length
-      ? findChampions(unit)
+      ? findChampions(unit).filter((s) => !crew.includes(s))
       : [];
-  const crew = findCrewProfiles(unit);
   const { riderWeapons, mountWeapons } = riderAndMountWeapons(
     unit,
     stats,

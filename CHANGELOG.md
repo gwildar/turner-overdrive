@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.27.1 (2026-12-09)
+
+### Fixes
+
+- War machine crew no longer show as a champion.
+
 ## 5.27.0 (2026-12-09)
 
 ### New

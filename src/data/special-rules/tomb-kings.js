@@ -137,7 +137,7 @@ const RULES = [
     id: "arrows of asaph",
     displayName: "Arrows of Asaph",
     description: "Disregard all modifiers when making ranged attack rolls.",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", shootersOnly: true }],
     yourTurnOnly: true,
   },
   {

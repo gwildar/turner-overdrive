@@ -14,13 +14,16 @@ import {
   remainingChips,
 } from "./chips.js";
 import { roleIcons } from "../utils/roles.js";
+import { joinedCharacters } from "../utils/characters.js";
 
 /**
  * A unit's card on the shooting panel: its weapon rows, and the weapon
- * rules shown with its name (set when rendered)
- * @typedef {{ unitIds: string[], strength: number, merged?: boolean,
- *   customName?: boolean, championBS: string | null,
- *   hasArrowsOfIsha: boolean, weapons: WeaponRow[],
+ * rules shown with its name (set when rendered). host: a unit with
+ * characters who have joined it, its card theirs too (they shoot at one
+ * target); others: its firers with no weapon the app knows
+ * @typedef {{ name: string, unitIds: string[], strength: number, merged?: boolean,
+ *   customName?: boolean, championBS: string | null, host?: boolean,
+ *   weapons: WeaponRow[], others?: import("../types").ShootingRow[],
  *   sharedRules?: Set<string>, specificRules?: Set<string> }} ShootingGroup
  */
 
@@ -139,21 +142,32 @@ function unitShootingEntries(u) {
   return entries.length > 0 ? entries : [{ ...base, bs, weapon: null }];
 }
 
+/** @param {import("../types").ShootingRow} e */
+const rowKey = (e) =>
+  `${e.unitName}||${e.crewName ?? ""}||${e.weapon?.name || "other"}||${e.bs}`;
+
 /**
  * The army's shooting rows: weapon rows grouped by unit, and units that
- * shoot without a weapon the app knows ("other").
+ * shoot without a weapon the app knows ("other"). A character who has
+ * joined a unit shoots with it: their weapons go on its card, named.
  * @param {import("../types").Army} army
  */
 function shootingRows(army) {
-  const rows = mergeDuplicates(
-    getShootingUnits(army).flatMap(unitShootingEntries),
-    (e) => `${e.unitName}||${e.weapon?.name || "other"}||${e.bs}`,
+  const { isJoined, joinedTo } = joinedCharacters(army);
+  const shooters = getShootingUnits(army);
+  const shooterIds = new Set(shooters.map((u) => u.id));
+  const shootingChars = (/** @type {string} */ id) =>
+    joinedTo(id).filter((c) => shooterIds.has(c.id));
+  const hosts = army.units.filter(
+    (u) => !isJoined(u.id) && shootingChars(u.id).length > 0,
   );
+  const alone = shooters.filter((u) => !isJoined(u.id) && !hosts.includes(u));
+  const rows = mergeDuplicates(alone.flatMap(unitShootingEntries), rowKey);
   const weaponRows = rows.filter(hasWeapon);
   // every unit a card stands for (identical units share one)
   /** @type {Map<string, string[]>} */
   const idsByName = new Map();
-  for (const u of getShootingUnits(army)) {
+  for (const u of alone) {
     let ids = idsByName.get(u.name);
     if (!ids) idsByName.set(u.name, (ids = []));
     ids.push(u.id);
@@ -166,16 +180,46 @@ function shootingRows(army) {
       groups.set(
         r.unitName,
         (group = {
+          name: r.unitName,
           unitIds: idsByName.get(r.unitName) ?? [],
           strength: r.strength,
           merged: r.merged,
           customName: r.customName,
           championBS: r.championBS,
-          hasArrowsOfIsha: r.hasArrowsOfIsha,
           weapons: [],
         }),
       );
     group.weapons.push(r);
+  }
+  for (const host of hosts) {
+    const chars = shootingChars(host.id);
+    const hostRows = mergeDuplicates(
+      [
+        ...(shooterIds.has(host.id) ? unitShootingEntries(host) : []),
+        // the character's name with the weapon, as a crew's is
+        ...chars.flatMap((c) =>
+          unitShootingEntries(c).map((r) => ({
+            ...r,
+            unitName: host.name,
+            championBS: null,
+            crewName: r.crewName ? `${c.name}, ${r.crewName}` : c.name,
+          })),
+        ),
+      ],
+      rowKey,
+    );
+    const weapons = hostRows.filter(hasWeapon);
+    weaponRows.push(...weapons);
+    groups.set(`id:${host.id}`, {
+      name: host.name,
+      unitIds: [host.id, ...chars.map((c) => c.id)],
+      strength: host.strength,
+      customName: host.customName,
+      championBS: getChampionBS(host),
+      host: true,
+      weapons,
+      others: hostRows.filter((r) => !r.weapon),
+    });
   }
   return { groups, weaponRows, otherRows: rows.filter((r) => !r.weapon) };
 }
@@ -183,7 +227,7 @@ function shootingRows(army) {
 /**
  * One weapon of a unit: BS, range, S, AP, rules and template shortcut
  * @param {WeaponRow} r
- * @param {{ championBS: string | null, hasArrowsOfIsha: boolean, sharedRules?: Set<string>, specificRules?: Set<string> }} group
+ * @param {{ championBS: string | null, sharedRules?: Set<string>, specificRules?: Set<string> }} group
  * @returns {string}
  */
 function renderWeaponLine(r, group) {
@@ -200,10 +244,10 @@ function renderWeaponLine(r, group) {
         ${w.s ? `<span class="text-wh-muted font-mono text-xs">${w.s === "W" ? "S = Wounds left" : `S${resolveStrength(w.s, r.unitS)}`}</span>` : ""}
         ${w.ap && w.ap !== "—" ? `<span class="text-wh-muted font-mono text-xs">AP${w.ap}</span>` : ""}
         ${usesBlastTemplate(w) ? blastTemplateButton({ size: weaponBlastSize(w) }) : ""}
-        ${group.championBS && !noBS ? `<div class="text-xs text-wh-muted pl-1">Champion: <span class="text-wh-phase-shooting font-mono">BS${group.championBS}</span></div>` : ""}
+        ${group.championBS && !r.crewName && !noBS ? `<div class="text-xs text-wh-muted pl-1">Champion: <span class="text-wh-phase-shooting font-mono">BS${group.championBS}</span></div>` : ""}
       </div>
       ${w.rules?.length ? weaponRulesHtml(w.rules, group.sharedRules) : ""}
-      ${group.hasArrowsOfIsha && w.name.toLowerCase().includes("bow") ? '<p class="text-xs text-wh-accent mt-0.5">+Arrows of Isha: AP -1, Armour Bane (1)</p>' : ""}
+      ${r.hasArrowsOfIsha && w.name.toLowerCase().includes("bow") ? '<p class="text-xs text-wh-accent mt-0.5">+Arrows of Isha: AP -1, Armour Bane (1)</p>' : ""}
     </div>`;
 }
 
@@ -333,12 +377,12 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
       const weapons = g.weapons.filter(
         (r) => !isCumbersome(r.weapon) && !isBreath(r.weapon),
       );
-      if (weapons.length) usable.set(name, { ...g, weapons });
+      if (weapons.length) usable.set(name, { ...g, weapons, others: [] });
     }
     groups = usable;
     if (groups.size === 0) return "";
   }
-  if (weaponRows.length === 0 && otherRows.length === 0) return "";
+  if (groups.size === 0 && otherRows.length === 0) return "";
 
   // weapon rules shown once with the unit's name (your Shoot step)
   const info = getStepInfo();
@@ -352,13 +396,14 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
     group.sharedRules = split.shared;
     group.specificRules = split.specific;
   }
-  const unitCards = [...groups.entries()].map(
-    ([unitName, group]) => `
+  const unitCards = [...groups.values()].map(
+    (group) => `
       <div class="p-2 rounded bg-wh-card">
         <div class="text-sm font-semibold text-wh-text mb-1">
-          ${unitLabel({ name: unitName, strength: group.strength, merged: group.merged, customName: group.customName })}${group.unitIds.length === 1 ? roleIcons(army.units.find((u) => u.id === group.unitIds[0]) ?? {}) : ""}
+          ${unitLabel({ name: group.name, strength: group.strength, merged: group.merged, customName: group.customName })}${group.unitIds.length === 1 || group.host ? roleIcons(army.units.find((u) => u.id === group.unitIds[0]) ?? {}) : ""}
         </div>
         <div class="space-y-1">${group.weapons.map((r) => renderWeaponLine(r, group)).join("")}</div>
+        ${group.others?.length ? `<p class="text-xs text-wh-muted mt-1">${group.others.map((r) => `${r.crewName ?? "Unit"}${r.bs ? ` BS${r.bs}` : ""}`).join(", ")}</p>` : ""}
         <div class="mt-2">${groupChips(group.unitIds, group.sharedRules, group.specificRules)}</div>
       </div>`,
   );

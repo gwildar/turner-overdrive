@@ -192,6 +192,21 @@ function shootingWeaponsOf({
       sw.crewName = crew.name;
       weapons.push(sw);
     }
+  // a mount's rule that is a shooting attack (a Mortis Engine's Wailing
+  // Dirge); not its breath weapon, which comes from mount.breath
+  const mountRules = (mount?.rules ?? [])
+    .map((/** @type {string} */ r) => r.replace(/\([^)]*\)/g, "").trim())
+    .filter(
+      (/** @type {string} */ r) =>
+        r.toLowerCase() !== mount.breath?.toLowerCase() &&
+        getWeapon(ruleset.rangedWeapons, r.toLowerCase()),
+    );
+  for (const sw of resolveShootingWeapons(mountRules, ruleset)) {
+    if (weapons.some((w) => w.name === sw.name)) continue;
+    if ((sw.rules ?? []).some((r) => /^breath weapon/i.test(r))) continue;
+    sw.crewName = mount.name;
+    weapons.push(sw);
+  }
   return weapons;
 }
 

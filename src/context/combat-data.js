@@ -463,6 +463,22 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
 }
 
 /**
+ * A unit's Magic Resistance: the best (most negative) of anyone in it,
+ * while they live. A joined Paladin's Lodestones cover the knights he
+ * leads. 0 for none.
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").Unit[]} joined
+ */
+function unitMR(unit, joined) {
+  return Math.min(
+    0,
+    ...[unit, ...joined.filter((c) => !casualtiesOf(c).destroyed)].map(
+      (u) => parseInt(u.magicResistance ?? "0") || 0,
+    ),
+  );
+}
+
+/**
  * What every combat card has, whatever the unit: identity, defences,
  * items and banners (its joined characters' banners too), item bonuses,
  * joined characters and Unit Strength.
@@ -471,7 +487,7 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
  * @param {import("../types").Army} army
  */
 function cardBasics(unit, joined, army) {
-  const mr = unit.magicResistance ? parseInt(unit.magicResistance) : 0;
+  const mr = unitMR(unit, joined);
   const { apMod, conditionalStrengthMods, grantedRules } = detectItemBonuses([
     unit,
     ...joined,
@@ -700,12 +716,15 @@ export function buildDefensiveStatsEntries(army) {
     // as on the combat cards: casualties, and Warband's Ld with ranks
     const formation = formationOf(u, joined);
     const casualties = casualtiesOf(u);
+    const mr = unitMR(u, joined);
     entries.push({
       id: u.id,
       name: u.name,
       customName: u.customName,
       strength: (u.strength ?? 1) - (formation?.lost ?? 0),
       ...stats,
+      // the unit's row: the best MR of anyone in it
+      mr: mr !== 0 ? `${mr}` : null,
       ldWithRanks: warbandLd(u, stats.ld, formation),
       ranked: Boolean(formation),
       ldNum: parseInt(stats.ld) || 0,

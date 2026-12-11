@@ -1,35 +1,68 @@
-import { partial } from "./typed.js";
-import { describe, it, expect } from "vitest";
-import { computeMR, resolveMagicItems } from "../parsers/resolve.js";
+import { describe, it, expect, beforeEach } from "vitest";
+import { parseArmyList } from "../army.js";
+import {
+  buildCombatEntries,
+  buildDefensiveStatsEntries,
+} from "../context/combat-data.js";
+import { saveCharacterAssignments, saveCasualties } from "../state.js";
+import exiles from "./fixtures/bretonnian-exiles.owb.json";
 
-const items = (...names) => resolveMagicItems(names);
+/** The exiles list, its Paladin carrying `n` Obsidian Lodestones */
+function withLodestones(/** @type {number} */ n) {
+  const json = structuredClone(/** @type {any} */ (exiles));
+  const paladin = json.characters.find(
+    (/** @type {any} */ c) => c.name_en === "Paladin",
+  );
+  paladin.items = [
+    {
+      selected: [
+        {
+          name_en: "Obsidian Lodestone*",
+          type: "talisman",
+          points: 20,
+          stackable: true,
+          ...(n > 1 ? { amount: n } : {}),
+        },
+      ],
+    },
+  ];
+  return parseArmyList(json);
+}
+
+beforeEach(() => localStorage.clear());
 
 describe("Magic Resistance", () => {
-  it("Obsidian Lodestones add up: 1 → -1, 2 → -2, 3 → -3", () => {
-    expect(computeMR(items("Obsidian Lodestone"), [], null)).toBe("-1");
-    expect(
-      computeMR(items("Obsidian Lodestone", "Obsidian Lodestone"), [], null),
-    ).toBe("-2");
-    expect(
-      computeMR(
-        items("Obsidian Lodestone", "Obsidian Lodestone", "Obsidian Lodestone"),
-        [],
-        null,
-      ),
-    ).toBe("-3");
+  it.each([
+    [1, "-1"],
+    [2, "-2"],
+    [3, "-3"],
+  ])("%i Obsidian Lodestone(s): MR %s", (n, mr) => {
+    const paladin = withLodestones(n).units.find((u) => u.name === "Paladin");
+    expect(paladin?.magicResistance).toBe(mr);
   });
 
-  it("different sources don't add up: the best (most negative) counts", () => {
-    // Spelleater Axe -2 and one Lodestone -1: -2, not -1
-    expect(
-      computeMR(items("Spelleater Axe", "Obsidian Lodestone"), [], null),
-    ).toBe("-2");
-    /** @type {import("../types").ResolvedRule[]} */
-    const rules = partial([{ displayName: "Magic Resistance (-3)" }]);
-    expect(computeMR(items("Spelleater Axe"), rules, null)).toBe("-3");
-    expect(
-      computeMR([], [], partial({ rules: ["Magic Resistance (-1)"] })),
-    ).toBe("-1");
-    expect(computeMR([], [], null)).toBeNull();
+  it("a unit has the best MR of anyone in it, while they're alive", () => {
+    const army = withLodestones(2);
+    const paladin = /** @type {any} */ (
+      army.units.find((u) => u.name === "Paladin")
+    );
+    const knights = /** @type {any} */ (
+      army.units.find((u) => u.name === "Pegasus Knight")
+    );
+    const card = () =>
+      buildCombatEntries(army).find((c) => c.unitId === knights.id);
+    expect(card()?.mr ?? null).toBeNull();
+
+    saveCharacterAssignments({ [paladin.id]: knights.id });
+    expect(card()?.mr).toBe("-2");
+
+    const row = () =>
+      buildDefensiveStatsEntries(army).find((r) => r.id === knights.id);
+    expect(row()?.mr).toBe("-2");
+
+    // the Paladin slain: the knights have only their own again
+    saveCasualties(paladin.id, 99);
+    expect(card()?.mr ?? null).toBeNull();
+    expect(row()?.mr ?? null).toBeNull();
   });
 });

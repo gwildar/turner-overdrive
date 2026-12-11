@@ -617,6 +617,8 @@ export type ResolvedRule = Omit<SpecialRule, "id"> & { id: string | null };
 export type ResolvedMagicItem = MagicItem & {
   /** Bought for the unit's champion, not the whole unit. */
   championOnly?: boolean;
+  /** How many are carried, when more than one (two Obsidian Lodestones) */
+  count?: number;
 };
 
 /** A combat weapon resolved for a unit. */

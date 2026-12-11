@@ -617,11 +617,22 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     if (own.length) modelKit[profile] = own;
   }
   // a command group's items are the champion's (a standard's is the unit's)
-  const magicItems = resolveMagicItems(magicItemNames, ruleset).map((item) =>
-    commandItems.has(item.name.toLowerCase()) && item.type !== "banner"
-      ? { ...item, championOnly: true }
-      : item,
+  // how many of an item are carried, when more than one ("Obsidian
+  // Lodestone*" ×2), by its name without the footnote mark
+  const bare = (/** @type {string} */ name) =>
+    name.replace(/\*+$/, "").trim().toLowerCase();
+  const counts = new Map(
+    items
+      .filter((i) => !i.holder && (i.count ?? 1) > 1)
+      .map((i) => [bare(i.name), /** @type {number} */ (i.count)]),
   );
+  const magicItems = resolveMagicItems(magicItemNames, ruleset).map((item) => {
+    const count = counts.get(bare(item.name));
+    const counted = count ? { ...item, count } : item;
+    return commandItems.has(item.name.toLowerCase()) && item.type !== "banner"
+      ? { ...counted, championOnly: true }
+      : counted;
+  });
   const specialRules = specialRulesOf({
     unit: u,
     rulesText,

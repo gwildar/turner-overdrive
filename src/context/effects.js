@@ -26,7 +26,7 @@ import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import { roleIcons } from "../utils/roles.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
-import { plainChip, renderChip } from "./chips.js";
+import { plainChip, renderChip, claimChip } from "./chips.js";
 
 /** @typedef {import("../state.js").ActiveEffect} ActiveEffect */
 
@@ -182,6 +182,11 @@ function renderAbilities(army, table, title, intro, extra = () => []) {
       ? !isJoined(unit.id) &&
         [unit, ...joinedTo(unit.id)].some((m) => hasRule(m, id))
       : hasRule(unit, id);
+  // the unit a model's chips are on (a joined character's: its unit's)
+  /** @type {Map<string, string>} */
+  const hostOf = new Map();
+  for (const u of army.units)
+    for (const c of joinedTo(u.id)) hostOf.set(c.id, u.id);
   const rows = army.units.flatMap((unit) => [
     ...Object.entries(table)
       .filter(([id]) => has(unit, id))
@@ -197,7 +202,7 @@ function renderAbilities(army, table, title, intro, extra = () => []) {
     `
       <p class="text-xs text-wh-muted mb-2">${intro}</p>
       <div class="space-y-1">
-        ${rows.map(({ unit, id, buff }) => abilityRow(army, unit, id, buff, effects)).join("")}
+        ${rows.map(({ unit, id, buff }) => abilityRow(army, unit, id, buff, effects, hostOf.get(unit.id) ?? unit.id)).join("")}
       </div>`,
   );
 }
@@ -230,8 +235,9 @@ const isRoll = (/** @type {import("../data/buffs.js").Buff} */ b) =>
  * @param {string} ruleId
  * @param {import("../data/buffs.js").Buff} buff
  * @param {ActiveEffect[]} effects
+ * @param {string} hostId - the unit its chips are on
  */
-function abilityRow(army, unit, ruleId, buff, effects) {
+function abilityRow(army, unit, ruleId, buff, effects, hostId) {
   const name = findRule(ruleId)?.displayName ?? ruleId;
   const current = effects.find(
     (e) =>
@@ -239,7 +245,9 @@ function abilityRow(army, unit, ruleId, buff, effects) {
       e.ownerId === unit.id &&
       e.name.startsWith(name),
   );
-  const chip = plainChip(name, unit.name, plainLabel(unit));
+  // the step's own chip, so the Units panel doesn't show it again
+  const chip =
+    claimChip(hostId, name) ?? plainChip(name, unit.name, plainLabel(unit));
   const base = {
     source: "ability",
     ownerId: unit.id,

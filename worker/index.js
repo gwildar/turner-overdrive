@@ -151,7 +151,8 @@ async function humanCheck(secret, token, ip) {
 }
 
 /**
- * GENUINE, SPAM or ABUSE. A failure or a slow answer counts as GENUINE:
+ * GENUINE, SPAM or ABUSE (the model answers SPAM, ABUSE or OK; anything
+ * but the first two is genuine). A failure or a slow answer counts as GENUINE:
  * a real message is never lost to the check.
  * @param {Env} env
  * @param {string} message
@@ -167,7 +168,7 @@ async function label(env, message) {
           {
             role: "system",
             content:
-              "You screen feedback sent from a companion app for a tabletop wargame. Reply with one word: GENUINE if it is feedback, a question or a bug report about the app or the game (however short or rude about the app), SPAM if it is advertising or unrelated, ABUSE if it is harassment or threats.",
+              "You screen messages sent through the feedback box of a companion app for a tabletop wargame. Junk is the exception. Reply with one word: SPAM only if the message advertises, promotes or sells something; ABUSE only if it harasses or threatens someone; otherwise OK. Tests, one-word messages, off-topic chat, complaints and rude remarks about the app are all OK.",
           },
           { role: "user", content: message },
         ],

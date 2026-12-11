@@ -20,7 +20,7 @@ import {
   STORAGE_VERSION,
 } from "../state.js";
 import { addArmy, listEntries } from "../library.js";
-import { renderSetupScreen } from "../screens/setup.js";
+import { renderLibraryScreen } from "../screens/library.js";
 import lizardmenJson from "./fixtures/lizardmen.owb.json";
 import deRenegadeDraftJson from "./fixtures/de-renegade-draft.owb.json";
 
@@ -83,12 +83,12 @@ describe("army storage — raw file is stored and re-parsed on load", () => {
     expect(getArmySource()).toEqual(lizardmenJson);
   });
 
-  it("clears a stored army that no longer parses, and tells the user on the setup screen", () => {
+  it("clears a stored army that no longer parses, and tells the user on the army library", async () => {
     saveArmySource({ not: "an army" });
     expect(loadStoredArmy()).toBeNull();
     expect(getArmySource()).toBeNull();
 
-    renderSetupScreen();
+    await renderLibraryScreen();
     expect(byId("app").textContent).toContain("Please re-upload your army");
   });
 });

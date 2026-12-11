@@ -16,6 +16,7 @@ import { showErrorOverlay, isAppError } from "./error-overlay.js";
 import { installInfoModal } from "./context/chips.js";
 import { PHASES, subPhaseToIndex } from "./phases.js";
 import { router, navigate } from "./navigate.js";
+import { renderLibraryScreen } from "./screens/library.js";
 import { loadStoredArmy, prepareStoredArmy } from "./army.js";
 import { installToolLaunchers } from "./tools/launchers.js";
 
@@ -44,7 +45,8 @@ function guardArmy(fn) {
 }
 
 router
-  .on("/", () => renderSetupScreen())
+  .on("/", () => renderLibraryScreen())
+  .on("/army", () => renderSetupScreen())
   .on("/unit-assignment", () => guardArmy(renderUnitAssignmentScreen))
   .on("/spell-selection", () => guardArmy(renderSpellSelectionScreen))
   .on("/scenario-setup", () => guardArmy(renderScenarioSetupScreen))

@@ -49,8 +49,12 @@ let widgetId = null;
 const CANT_LOAD =
   "The spam check couldn't load: check your connection or content blocker.";
 
+/** Whether the check failed to load, until it's tried again */
+let failed = false;
+
 /** Say why Send can't work yet, on the screen if it's still showing */
 function cantLoad() {
+  failed = true;
   const status = document.getElementById("feedback-status");
   if (status) status.textContent = CANT_LOAD;
 }
@@ -58,6 +62,7 @@ function cantLoad() {
 /** Draw the Turnstile widget, loading its script the first time */
 function showTurnstile() {
   widgetId = null;
+  failed = false;
   const draw = () => {
     if (!document.getElementById("turnstile-box")) return; // left already
     if (widgetId) return; // drawn already
@@ -179,7 +184,9 @@ export function renderFeedbackScreen() {
       }
       const token = widgetId ? turnstile()?.getResponse(widgetId) : undefined;
       if (!token) {
-        status.textContent = "One moment: the spam check is still loading.";
+        status.textContent = failed
+          ? CANT_LOAD
+          : "One moment: the spam check is still loading.";
         return;
       }
       sending = true;

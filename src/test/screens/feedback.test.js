@@ -170,13 +170,19 @@ describe("Feedback screen", () => {
     document.querySelector(`script[src="${src}"]`)?.remove();
   });
 
-  it("a widget error says so too", () => {
+  it("a widget error says so too, and Send keeps saying so", async () => {
+    turnstile.getResponse.mockReturnValue(undefined);
     renderFeedbackScreen();
     const opts = turnstile.render.mock.calls[0][1];
     opts["error-callback"]();
-    expect(el("#feedback-status").textContent).toBe(
-      "The spam check couldn't load: check your connection or content blocker.",
-    );
+    const why =
+      "The spam check couldn't load: check your connection or content blocker.";
+    expect(el("#feedback-status").textContent).toBe(why);
+    type();
+    el("#feedback-send").click();
+    await settle();
+    expect(el("#feedback-status").textContent).toBe(why);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("one send at a time", async () => {

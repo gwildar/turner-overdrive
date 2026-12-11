@@ -522,6 +522,8 @@ export interface OwbCommand {
   active?: boolean;
   points?: number;
   magic?: { selected?: OwbItem[] };
+  /** What the model can be given: a Grail Monk's Blessed Triptych */
+  options?: OwbOption[];
 }
 
 /** Models that come with a unit (a Beast Pack's beasts) */

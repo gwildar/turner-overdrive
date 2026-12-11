@@ -303,7 +303,8 @@ function specialRulesOf({ unit, rulesText, stats, magicItems, ruleset }) {
  * @param {string[]} equipment
  */
 function armourSaveIsMounts(armourSave, mount, armour, equipment) {
-  if (mount?.as === undefined || !armourSave) return false;
+  // no save of its own (null or absent): the rider's save is their own
+  if (mount?.as == null || !armourSave) return false;
   const mountSave = clampSave(mount.as);
   if (
     parseInt(armourSave) !== mountSave ||

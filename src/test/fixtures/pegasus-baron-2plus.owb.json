@@ -1,0 +1,355 @@
+{
+  "name": "Barded Pegasus Baron",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "kingdom-of-bretonnia",
+  "id": "mmnsft",
+  "armyComposition": "bretonnian-exiles",
+  "compositionRule": "grand-melee-combined-arms",
+  "characters": [
+    {
+      "name_en": "Baron",
+      "name_cn": "男爵",
+      "name_de": "Baron",
+      "id": "baron.btqviewgfm",
+      "points": 100,
+      "command": [
+        {
+          "name_en": "General",
+          "name_cn": "主将",
+          "name_de": "General",
+          "name_fr": "Général",
+          "name_es": "General",
+          "points": 0,
+          "id": 0,
+          "active": true
+        }
+      ],
+      "armyComposition": {
+        "kingdom-of-bretonnia": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Baron or Prophetess per 1000 points",
+            "name_cn": "每1000分0-1男爵或女先知",
+            "name_de": "0-1 Baron oder Dame pro 1.000 Punkte",
+            "name_es": "",
+            "name_fr": "0-1 Baron ou Prophétesse par tranche de 1000 points"
+          }
+        },
+        "errantry-crusades": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Baron or Prophetess per 1000 points",
+            "name_cn": "每1000分0-1男爵或女先知",
+            "name_de": "0-1 Baron oder Dame pro 1.000 Punkte ",
+            "name_es": "",
+            "name_fr": "0-1 Baron ou Prophétesse par tranche de 1000 points"
+          }
+        },
+        "bretonnian-exiles": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Baron per 1000 points",
+            "name_cn": "每1000分0-1男爵",
+            "name_de": "0-1 Baron pro 1.000 Punkte",
+            "name_es": "",
+            "name_fr": "0-1 Baron par tranche de 1000 points"
+          }
+        },
+        "questing-host": {
+          "category": "characters",
+          "notes": {
+            "name_en": "0-1 Baron or Prophetess per 1000 points",
+            "name_cn": "0-1 Baron or Prophetess per 1000 points",
+            "name_de": "0-1 Baron or Prophetess per 1000 points",
+            "name_es": "0-1 Baron or Prophetess per 1000 points",
+            "name_fr": "0-1 Baron or Prophetess per 1000 points"
+          }
+        }
+      },
+      "equipment": [
+        {
+          "name_de": "Handwaffe",
+          "name_en": "Hand weapon",
+          "name_cn": "单手武器",
+          "name_fr": "Arme de base",
+          "points": 0,
+          "active": true,
+          "equippedDefault": true,
+          "id": 0
+        },
+        {
+          "name_de": "Morgenstern",
+          "name_en": "Morning star",
+          "name_cn": "晨星锤",
+          "name_fr": "Morgenstern",
+          "points": 3,
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_de": "Zweihandwaffe",
+          "name_en": "Great weapon",
+          "name_cn": "重型武器",
+          "name_fr": "Arme lourde",
+          "points": 4,
+          "id": 2,
+          "active": false
+        },
+        {
+          "name_de": "Lanze",
+          "name_en": "Lance",
+          "name_cn": "长枪",
+          "name_fr": "Lance de joute",
+          "points": 4,
+          "notes": {
+            "name_en": "if appropriately mounted",
+            "name_cn": "若处于骑乘状态",
+            "name_it": "if appropriately mounted",
+            "name_de": "sofern geeignet beritten",
+            "name_fr": "si monté"
+          },
+          "id": 3,
+          "active": false
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Heavy armour",
+          "name_cn": "重甲",
+          "name_de": "Schwere Rüstung",
+          "name_fr": "Armure lourde",
+          "points": 0,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_de": "Schild",
+          "name_en": "Shield",
+          "name_cn": "盾牌",
+          "name_fr": "Bouclier",
+          "points": 2,
+          "id": 0,
+          "active": false
+        },
+        {
+          "name_en": "The Questing Vow",
+          "name_cn": "探索誓言",
+          "name_de": "Questgelübde",
+          "name_fr": "Le Vœu de la Quête",
+          "points": 15,
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "The Grail Vow",
+          "name_cn": "圣杯誓言",
+          "name_de": "Gralsgelübde",
+          "name_fr": "Le Vœu du Graal",
+          "points": 20,
+          "armyComposition": ["kingdom-of-bretonnia", "errantry-crusades"],
+          "id": 2
+        },
+        {
+          "name_en": "The Exile's Vow (replaces the Knight's Vow)",
+          "name_cn": "放逐誓言(替代骑士誓言)",
+          "name_de": "Das Exilantengelübde",
+          "name_fr": "Le Vœu de l’Exilé (remplace le Vœu du Chevalier)",
+          "points": 0,
+          "armyComposition": ["bretonnian-exiles"],
+          "id": 3,
+          "active": true
+        },
+        {
+          "name_en": "The Crusader's Vow (replaces the Knight's Vow)",
+          "name_cn": "The Crusader's Vow(replaces the Knight's Vow)",
+          "name_de": "The Crusader's Vow (replaces the Knight's Vow)",
+          "name_fr": "Le Vœu du Croisé (remplace le Vœu du Chevalier)",
+          "points": 0,
+          "armyComposition": ["errantry-crusades"],
+          "id": 4
+        }
+      ],
+      "mounts": [
+        {
+          "name_de": "Zu Fuß",
+          "name_en": "On foot",
+          "name_cn": "步行",
+          "name_fr": "À Pied",
+          "points": 0,
+          "active": false,
+          "id": 0
+        },
+        {
+          "name_en": "Bretonnian Warhorse",
+          "name_cn": "巴托尼亚战马",
+          "name_de": "Bretonisches Schlachtross",
+          "name_fr": "Destrier Bretonnien",
+          "points": 16,
+          "id": 1,
+          "active": false
+        },
+        {
+          "name_en": "Barded Pegasus",
+          "name_cn": "披甲飞马",
+          "name_de": "Pegasus mit Rossharnisch",
+          "name_fr": "Pégase Caparaçonné",
+          "points": 30,
+          "id": 2,
+          "active": true
+        },
+        {
+          "name_en": "Royal Pegasus",
+          "name_cn": "皇家飞马",
+          "name_de": "Königspegasus",
+          "name_fr": "Pégase Royal",
+          "points": 70,
+          "id": 3,
+          "active": false
+        },
+        {
+          "name_de": "Hippogreif",
+          "name_en": "Hippogryph",
+          "name_cn": "角鹰",
+          "name_fr": "Hippogriffe",
+          "points": 120,
+          "options": [
+            {
+              "name_de": "Rossharnisch",
+              "name_en": "Barding",
+              "name_cn": "马铠",
+              "name_fr": "Caparaçon",
+              "points": 15
+            }
+          ],
+          "id": 4,
+          "active": false
+        }
+      ],
+      "items": [
+        {
+          "name_en": "Magic Items",
+          "name_cn": "魔法物品",
+          "name_de": "Magische Gegenstände",
+          "name_fr": "Objets Magiques",
+          "types": ["weapon", "armor", "talisman", "enchanted-item"],
+          "selected": [
+            {
+              "armyComposition": "bretonnian-exiles",
+              "name_de": "Grenzlandaxt",
+              "name_en": "Frontier Axe",
+              "name_cn": "戍边战斧",
+              "name_fr": "Hache Frontalière",
+              "name_it": "Frontier Axe",
+              "name_pl": "Topór Pogranicza",
+              "points": 30,
+              "type": "weapon",
+              "onePerArmy": true,
+              "name": "frontier axe",
+              "id": 5
+            },
+            {
+              "name_de": "Gromril-Vollhelm",
+              "name_en": "Gromril Great Helm",
+              "name_cn": "陨铁重盔",
+              "name_fr": "Grand Heaume de Gromril",
+              "name_it": "Gromril Great Helm",
+              "name_pl": "Wielki Hełm z Gromrilu",
+              "points": 40,
+              "type": "armor",
+              "onePerArmy": true,
+              "name": "gromril great helm",
+              "id": 9
+            },
+            {
+              "name_cn": "庇佑之盾*",
+              "name_de": "Glücksbringender Schild*",
+              "name_en": "Charmed Shield*",
+              "name_fr": "Bouclier Ensorcelé*",
+              "name_it": "Scudo Fortunato*",
+              "name_pl": "Urzekająca Tarcza*",
+              "points": 5,
+              "stackable": true,
+              "maximum": 1,
+              "type": "armor",
+              "onePerArmy": false,
+              "name": "charmed shield",
+              "id": 50
+            }
+          ],
+          "maxPoints": 75
+        },
+        {
+          "name_en": "Knightly Virtues",
+          "name_cn": "骑士美德",
+          "name_de": "Rittertugend",
+          "name_fr": "Vertus Chevaleresques",
+          "types": ["knightly-virtue"],
+          "selected": [
+            {
+              "name_de": "Tugend des ritterlichen Zorns",
+              "name_en": "Virtue of Knightly Temper",
+              "name_cn": "狂怒骑士的美德",
+              "name_fr": "Vertu du Tempérament Chevaleresque",
+              "name_it": "Virtue of Knightly Temper",
+              "points": 70,
+              "type": "knightly-virtue",
+              "onePerArmy": true,
+              "name": "virtue of knightly temper",
+              "id": 0
+            }
+          ],
+          "maxPoints": 0
+        },
+        {
+          "name_en": "Pledges of Honour",
+          "name_cn": "Pledges of Honour",
+          "name_de": "Pledges of Honour",
+          "name_fr": "Pledges of Honour",
+          "types": ["pledge-of-honour"],
+          "selected": [],
+          "maxPoints": 0,
+          "notes": {
+            "name_en": "Requires the Questing Vow"
+          },
+          "armyComposition": [
+            "kingdom-of-bretonnia",
+            "errantry-crusades",
+            "bretonnian-exiles"
+          ]
+        },
+        {
+          "name_en": "Pledges of Honour",
+          "name_cn": "Pledges of Honour",
+          "name_de": "Pledges of Honour",
+          "name_fr": "Pledges of Honour",
+          "types": ["pledge-of-honour"],
+          "selected": [],
+          "maxPoints": 0,
+          "armyComposition": "questing-host"
+        }
+      ],
+      "specialRules": {
+        "name_en": "Blessings of the Lady, Rallying Cry, The Knight's Vow",
+        "name_cn": "女神祝福, 集结战吼, 骑士誓言",
+        "name_de": "Segen der Herrin, Sammelruf, Rittertugend",
+        "name_fr": "Bénédiction de la Dame, Cri de Ralliement, Le Vœu du Chevalier"
+      },
+      "name_fr": "Baron",
+      "magic": {
+        "items": []
+      },
+      "generatedSpells": null
+    }
+  ],
+  "core": [],
+  "special": [],
+  "rare": [],
+  "mercenaries": [],
+  "allies": []
+}

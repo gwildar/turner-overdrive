@@ -88,6 +88,8 @@ function calculateUnitPoints(raw) {
     for (const cmd of raw.command) {
       if (cmd.active) {
         if (cmd.points) pts += cmd.points;
+        // what the model is given: a Grail Monk's Blessed Triptych
+        addActivePoints(cmd.options);
         if (Array.isArray(cmd.magic?.selected)) {
           for (const item of cmd.magic.selected) {
             pts += item.points || 0;

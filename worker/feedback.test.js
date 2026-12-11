@@ -206,6 +206,15 @@ describe("POST /api/feedback", () => {
     expect(env.EMAIL.send).not.toHaveBeenCalled();
   });
 
+  it("previews need only the Turnstile secret: they never send", async () => {
+    turnstile();
+    const res = await worker.fetch(
+      post(goodBody(), { host: "x-turner-overdrive.y.workers.dev" }),
+      makeEnv({ FEEDBACK_TO: undefined }),
+    );
+    expect(await res.json()).toEqual({ ok: true, preview: true });
+  });
+
   it("not set up", async () => {
     turnstile();
     for (const missing of ["TURNSTILE_SECRET", "FEEDBACK_TO"]) {

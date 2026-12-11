@@ -60,7 +60,9 @@ export default {
  */
 async function feedback(request, env) {
   if (request.method !== "POST") return refuse(405, "Use POST.");
-  if (!env.TURNSTILE_SECRET || !env.FEEDBACK_TO)
+  // previews never send, so they need no address
+  const live = new URL(request.url).hostname === LIVE_HOST;
+  if (!env.TURNSTILE_SECRET || (live && !env.FEEDBACK_TO))
     return refuse(503, "Feedback isn't set up yet.");
 
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
@@ -100,7 +102,7 @@ async function feedback(request, env) {
   const version = typeof body.version === "string" ? body.version : "unknown";
   const verdict = await label(env, message);
 
-  if (new URL(request.url).hostname !== LIVE_HOST)
+  if (!live || !env.FEEDBACK_TO)
     return Response.json({ ok: true, preview: true });
 
   await env.EMAIL.send({

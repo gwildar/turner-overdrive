@@ -201,7 +201,7 @@ describe("Unit Assignment Screen — navigation", () => {
     expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
   });
 
-  it("prev-btn navigates to setup screen when army has no casters", () => {
+  it("prev-btn navigates to the army when it has no casters", () => {
     const noCasterArmy = testArmy({
       name: "No Caster Army",
       armySlug: "test",
@@ -243,7 +243,7 @@ describe("Unit Assignment Screen — navigation", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderUnitAssignmentScreen(noCasterArmy);
     find(getApp(), "#prev-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/");
+    expect(Nav.navigate).toHaveBeenCalledWith("/army");
   });
 
   it("next-btn navigates to scenario setup", () => {

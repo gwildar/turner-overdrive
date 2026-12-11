@@ -18,6 +18,7 @@ import {
   moveArmy,
   toggleFolder,
   getEntry,
+  deleteEntry,
 } from "../../library.js";
 import { playArmy } from "../../screens/library.js";
 import { renderSetupScreen } from "../../screens/setup.js";
@@ -453,6 +454,71 @@ describe("Army library screen", () => {
       expect(armies).toHaveLength(1);
       expect(armies[0].points).toBe(2400);
       expect(getFirstTurn()).toBe("you");
+    });
+  });
+
+  describe("when something fails", () => {
+    const settle = () => new Promise((r) => setTimeout(r, 50));
+
+    it("a saved army that can't be loaded says so on the screen; nothing changes", async () => {
+      const a = await addArmy(woodElves);
+      await playArmy(a);
+      const bad = await addArmy({ hello: "world" });
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      await renderLibraryScreen();
+      find(getApp(), `[data-army-id="${bad.id}"] [data-play]`).click();
+      await settle();
+      expect(find(getApp(), "#library-error").textContent).toContain(
+        "couldn't be loaded",
+      );
+      expect(getActiveLibraryId()).toBe(a.id);
+      expect(Nav.navigate).not.toHaveBeenCalled();
+    });
+
+    it("offline, a saved army that can't be loaded says to try with a connection", async () => {
+      const bad = await addArmy({ hello: "world" });
+      vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+      await renderLibraryScreen();
+      find(getApp(), `[data-army-id="${bad.id}"] [data-play]`).click();
+      await settle();
+      expect(find(getApp(), "#library-error").textContent).toContain(
+        "Try again with a connection",
+      );
+    });
+
+    it("a menu action that fails says so on the screen", async () => {
+      const a = await addArmy(woodElves);
+      vi.spyOn(window, "prompt").mockReturnValue("Hunt");
+      await renderLibraryScreen();
+      await deleteEntry(a.id); // gone behind the screen's back
+      find(
+        getApp(),
+        `[data-army-id="${a.id}"] [data-menu] [data-rename]`,
+      ).click();
+      await settle();
+      expect(getApp().querySelector("#library-error")).toBeTruthy();
+    });
+
+    it("without the browser database, the upload box still shows and uploads still play", async () => {
+      vi.spyOn(indexedDB, "open").mockImplementation(() => {
+        throw new Error("IndexedDB unavailable");
+      });
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      await renderLibraryScreen();
+      expect(getApp().querySelector("#drop-zone")).toBeTruthy();
+      expect(find(getApp(), "#library-error").textContent).toContain(
+        "can't be saved",
+      );
+      await handleUpload(woodElves);
+      expect(loadStoredArmy()?.name).toBe("SBC Wild Hunt");
+      expect(getActiveLibraryId()).toBeNull();
+      expect(Nav.navigate).toHaveBeenCalledWith("/army");
+    });
+
+    it("a saved army with an odd name doesn't break the screen", async () => {
+      await addArmy({ ...woodElves, name: 123 });
+      await renderLibraryScreen();
+      expect(getApp().textContent).toContain("Unnamed army");
     });
   });
 });

@@ -231,11 +231,11 @@ describe("Spell Selection Screen — navigation", () => {
     vi.restoreAllMocks();
   });
 
-  it("has a prev-btn that navigates back to setup screen", () => {
+  it("has a prev-btn that navigates back to the army", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderSpellSelectionScreen(army);
     find(getApp(), "#prev-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/");
+    expect(Nav.navigate).toHaveBeenCalledWith("/army");
   });
 
   it("has a next-btn that navigates to unit assignment", () => {

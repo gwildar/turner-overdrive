@@ -31,7 +31,7 @@ export function renderSpellSelectionScreen(army) {
     bindSpellSelectors(army);
 
     byId("prev-btn").addEventListener("click", () => {
-      navigate("/");
+      navigate("/army");
     });
 
     byId("next-btn").addEventListener("click", () => {

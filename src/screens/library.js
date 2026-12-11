@@ -62,8 +62,9 @@ const activeId = () => (getArmySource() ? getActiveLibraryId() : null);
 
 /**
  * Make a saved army the one being played: its file in the active slot, a
- * fresh game. Callers confirm ending a game first.
- * @param {ArmyEntry} entry
+ * fresh game. Callers confirm ending a game first. An entry with no id is
+ * an upload the library couldn't save (no browser database).
+ * @param {{ id: string | null, file: any }} entry
  */
 export async function playArmy(entry) {
   const json = await convertArmyFile(entry.file);
@@ -85,7 +86,7 @@ export async function playArmy(entry) {
 async function mayEndGame() {
   if (!hasGameInProgress()) return true;
   const id = getActiveLibraryId();
-  const active = id ? await getEntry(id) : null;
+  const active = id ? await getEntry(id).catch(() => null) : null;
   const name =
     active?.type === "army" ? displayName(active) : "your current army";
   return confirm(`This ends your current game with ${name}.`);
@@ -99,7 +100,10 @@ async function mayEndGame() {
 export async function handleUpload(original) {
   // throws on a file that isn't an army list: nothing is saved
   parseArmyList(await convertArmyFile(original));
-  const existing = await findBySourceId(armyMeta(original).sourceId);
+  // without the browser database, the upload is played unsaved
+  const existing = await findBySourceId(armyMeta(original).sourceId).catch(
+    () => null,
+  );
   const replace =
     existing != null &&
     confirm(
@@ -111,9 +115,16 @@ export async function handleUpload(original) {
     await renderLibraryScreen();
     return;
   }
-  const entry = replace
-    ? await replaceArmy(existing.id, original)
-    : await addArmy(original);
+  /** @type {{ id: string | null, file: any }} */
+  let entry;
+  try {
+    entry = replace
+      ? await replaceArmy(existing.id, original)
+      : await addArmy(original);
+  } catch (err) {
+    console.warn("Army not saved to the library:", err);
+    entry = { id: null, file: original };
+  }
   if (!replacesActive && !(await mayEndGame())) {
     await renderLibraryScreen();
     return;
@@ -304,15 +315,47 @@ async function removeFolder(folder, entries) {
 const BUTTON =
   "px-3 py-1.5 rounded-lg border border-wh-border text-sm text-wh-muted hover:border-wh-accent hover:text-wh-accent transition-colors";
 
+/** A problem to show at the top of the library on its next render */
+let problem = "";
+
+/**
+ * Run a tap's work; if it fails, say so on the library rather than with
+ * the app's error overlay (a saved file that no longer loads, a failed
+ * save)
+ * @param {() => Promise<unknown>} work
+ * @param {string | (() => string)} message - (a function: worded when it
+ *   fails, online or not)
+ */
+async function guarded(work, message) {
+  try {
+    await work();
+  } catch (err) {
+    console.warn(message, err);
+    problem = typeof message === "function" ? message() : message;
+    await renderLibraryScreen();
+  }
+}
+
 /** The army library screen */
 export async function renderLibraryScreen() {
-  const entries = await listEntries();
+  /** @type {LibraryEntry[]} */
+  let entries = [];
+  try {
+    entries = await listEntries();
+  } catch (err) {
+    console.warn("Army library unavailable:", err);
+    problem ||=
+      "Saved armies aren't available in this browser: an army you upload can't be saved, but you can still play it.";
+  }
+  const shown = problem;
+  problem = "";
   const hasArmies = entries.some((e) => e.type === "army");
   const wasRecovered = sessionStorage.getItem("tow-recovered");
   sessionStorage.removeItem("tow-recovered");
   renderScreen(() => {
     getApp().innerHTML = homeShell(`
       ${wasRecovered ? `<p class="text-wh-red text-sm text-center mt-4 mb-2">Your saved army couldn't be loaded and has been cleared. Please re-upload your army.</p>` : ""}
+      ${shown ? `<p id="library-error" role="alert" class="text-wh-red text-sm mb-3">${escapeHtml(shown)}</p>` : ""}
       ${renderGameInProgress(entries)}
       ${
         entries.length
@@ -349,14 +392,24 @@ function bindList(entries) {
     const rowEl = /** @type {HTMLElement} */ (btn.closest("[data-army-id]"));
     const entry = byId.get(dataOf(rowEl, "armyId"));
     if (entry?.type === "army")
-      btn.addEventListener("click", () => openArmy(entry));
+      btn.addEventListener("click", () =>
+        guarded(
+          () => openArmy(entry),
+          () =>
+            navigator.onLine
+              ? `${displayName(entry)} couldn't be loaded. Delete it and upload its file again.`
+              : `${displayName(entry)} couldn't be loaded offline. Try again with a connection.`,
+        ),
+      );
   }
-  app.querySelector("#add-folder-btn")?.addEventListener("click", async () => {
-    const name = prompt("Folder name", "New folder")?.trim();
-    if (!name) return;
-    await addFolder(name);
-    await renderLibraryScreen();
-  });
+  app.querySelector("#add-folder-btn")?.addEventListener("click", () =>
+    guarded(async () => {
+      const name = prompt("Folder name", "New folder")?.trim();
+      if (!name) return;
+      await addFolder(name);
+      await renderLibraryScreen();
+    }, "The folder couldn't be saved."),
+  );
   for (const el of app.querySelectorAll("[data-army-id], [data-folder-id]")) {
     const rowEl = /** @type {HTMLElement} */ (el);
     const entry = byId.get(
@@ -369,10 +422,12 @@ function bindList(entries) {
      */
     const on = (sel, act) => {
       for (const btn of rowEl.querySelectorAll(`[data-menu] ${sel}`))
-        btn.addEventListener("click", async () => {
-          await act(/** @type {HTMLElement} */ (btn));
-          await renderLibraryScreen();
-        });
+        btn.addEventListener("click", () =>
+          guarded(async () => {
+            await act(/** @type {HTMLElement} */ (btn));
+            await renderLibraryScreen();
+          }, "That change couldn't be saved."),
+        );
     };
     on("[data-rename]", () => rename(entry));
     on("[data-delete]", () =>
@@ -384,9 +439,11 @@ function bindList(entries) {
   }
   for (const btn of app.querySelectorAll("[data-toggle-folder]")) {
     const rowEl = /** @type {HTMLElement} */ (btn.closest("[data-folder-id]"));
-    btn.addEventListener("click", async () => {
-      await toggleFolder(dataOf(rowEl, "folderId"));
-      await renderLibraryScreen();
-    });
+    btn.addEventListener("click", () =>
+      guarded(async () => {
+        await toggleFolder(dataOf(rowEl, "folderId"));
+        await renderLibraryScreen();
+      }, "That change couldn't be saved."),
+    );
   }
 }

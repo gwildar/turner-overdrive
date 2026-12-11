@@ -93,7 +93,8 @@ export function armyMeta(file) {
     : file.army;
   const points = bb ? file.pointsLimit : file.points;
   return {
-    name: file.name || "Unnamed army",
+    name:
+      typeof file.name === "string" && file.name ? file.name : "Unnamed army",
     faction: slug ? formatSlug(slug) : "Unknown Faction",
     points: typeof points === "number" ? points : null,
     format: bb ? "bb" : "owb",

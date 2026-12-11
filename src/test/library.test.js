@@ -48,6 +48,12 @@ describe("armyMeta", () => {
   });
 });
 
+describe("an odd file's name", () => {
+  it("a name that isn't text is Unnamed army", () => {
+    expect(armyMeta({ ...woodElves, name: 123 }).name).toBe("Unnamed army");
+  });
+});
+
 describe("the library", () => {
   it("lists armies in the order they were added", async () => {
     const a = await addArmy(woodElves);

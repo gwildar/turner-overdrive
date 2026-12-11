@@ -25,7 +25,7 @@ const goodBody = () => ({
   version: "5.28.0",
   turnstileToken: "tok",
   website: "",
-  openedAt: Date.now() - 10_000,
+  elapsedMs: 10_000,
 });
 
 /**
@@ -107,6 +107,19 @@ describe("POST /api/feedback", () => {
     );
   });
 
+  it.each([
+    ["GENUINE, not spam", "[Turner Overdrive] Feedback"],
+    ["Genuine (no abuse here)", "[Turner Overdrive] Feedback"],
+    ["I think this might be spam?", "[Turner Overdrive] Feedback"],
+    ["Spam.", "[Turner Overdrive] Feedback (probably junk)"],
+    [" ABUSE", "[Turner Overdrive] Feedback (probably junk)"],
+  ])("only the answer's first word counts: %s", async (response, subject) => {
+    turnstile();
+    const env = makeEnv({ AI: { run: vi.fn(async () => ({ response })) } });
+    await worker.fetch(post(goodBody()), env);
+    expect(sent(env).subject).toBe(subject);
+  });
+
   it("counts an AI failure as genuine", async () => {
     turnstile();
     const env = makeEnv({
@@ -161,8 +174,13 @@ describe("POST /api/feedback", () => {
 
   it.each([
     ["the honeypot is filled", { website: "spam.example" }],
-    ["it's sent under 3 s", { openedAt: Date.now() - 500 }],
-    ["openedAt isn't a number", { openedAt: "soon" }],
+    ["it's sent under 3 s", { elapsedMs: 500 }],
+    ["elapsedMs isn't a number", { elapsedMs: "soon" }],
+    // the device's clock doesn't matter: the app measures the time itself
+    [
+      "the old field, openedAt, is all it sends",
+      { elapsedMs: undefined, openedAt: Date.now() - 60_000 },
+    ],
   ])("a fake success when %s", async (_why, change) => {
     turnstile();
     const env = makeEnv();

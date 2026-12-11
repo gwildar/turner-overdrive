@@ -45,15 +45,26 @@ const turnstile = () => /** @type {any} */ (window).turnstile;
 /** @type {string | null} */
 let widgetId = null;
 
+const CANT_LOAD =
+  "The spam check couldn't load: check your connection or content blocker.";
+
+/** Say why Send can't work yet, on the screen if it's still showing */
+function cantLoad() {
+  const status = document.getElementById("feedback-status");
+  if (status) status.textContent = CANT_LOAD;
+}
+
 /** Draw the Turnstile widget, loading its script the first time */
 function showTurnstile() {
   widgetId = null;
   const draw = () => {
     if (!document.getElementById("turnstile-box")) return; // left already
+    if (widgetId) return; // drawn already
     widgetId =
       turnstile()?.render("#turnstile-box", {
         sitekey: turnstileSiteKey(location.hostname),
         theme: "dark",
+        "error-callback": cantLoad,
       }) ?? null;
   };
   if (turnstile()) return draw();
@@ -69,6 +80,15 @@ function showTurnstile() {
     document.head.appendChild(script);
   }
   script.addEventListener("load", draw, { once: true });
+  // blocked or offline: say so, and let the next try load it afresh
+  script.addEventListener(
+    "error",
+    (e) => {
+      /** @type {HTMLScriptElement} */ (e.target).remove();
+      cantLoad();
+    },
+    { once: true },
+  );
 }
 
 /** Keeps Send's label in step with the connection; one at a time */
@@ -112,7 +132,7 @@ export function renderFeedbackScreen() {
       </div>
     `;
 
-    const openedAt = Date.now();
+    const openedAt = performance.now();
     const box = /** @type {HTMLTextAreaElement} */ (byId("feedback-message"));
     const emailInput = /** @type {HTMLInputElement} */ (byId("feedback-email"));
     const honeypot = /** @type {HTMLInputElement} */ (byId("feedback-website"));
@@ -122,6 +142,8 @@ export function renderFeedbackScreen() {
 
     const showConnection = () => {
       if (!document.body.contains(send)) return;
+      // back online after Turnstile couldn't load: try it again
+      if (navigator.onLine && !widgetId) showTurnstile();
       send.disabled = sending || !navigator.onLine;
       send.textContent = navigator.onLine ? "Send" : "You're offline";
     };
@@ -130,6 +152,7 @@ export function renderFeedbackScreen() {
       window.removeEventListener("offline", connectionListener);
     }
     connectionListener = showConnection;
+    widgetId = null; // a new screen: its widget is drawn below
     window.addEventListener("online", showConnection);
     window.addEventListener("offline", showConnection);
     showConnection();
@@ -171,7 +194,7 @@ export function renderFeedbackScreen() {
             version,
             turnstileToken: token,
             website: honeypot.value,
-            openedAt,
+            elapsedMs: Math.round(performance.now() - openedAt),
           }),
         });
         /** @type {{ ok?: boolean, sent?: boolean, preview?: boolean, error?: string }} */
@@ -200,7 +223,5 @@ export function renderFeedbackScreen() {
       if (history.length > 1) history.back();
       else navigate("/");
     });
-
-    showTurnstile();
   });
 }

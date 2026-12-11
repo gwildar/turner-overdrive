@@ -101,7 +101,9 @@ describe("Feedback screen", () => {
       turnstileToken: "tok",
       website: "",
     });
-    expect(typeof body.openedAt).toBe("number");
+    // the time it measured itself: the device's clock may be wrong
+    expect(body.openedAt).toBeUndefined();
+    expect(body.elapsedMs).toBeGreaterThanOrEqual(0);
     expect(el("#feedback-status").textContent).toBe("Thanks, sent.");
     expect(el("#feedback-message").value).toBe("");
   });
@@ -149,6 +151,32 @@ describe("Feedback screen", () => {
       "One moment: the spam check is still loading.",
     );
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("when Turnstile can't load, says so, and tries again when back online", () => {
+    vi.stubGlobal("turnstile", undefined);
+    renderFeedbackScreen();
+    const src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    const script = document.querySelector(`script[src="${src}"]`);
+    expect(script).toBeTruthy();
+    script?.dispatchEvent(new Event("error"));
+    expect(el("#feedback-status").textContent).toBe(
+      "The spam check couldn't load: check your connection or content blocker.",
+    );
+    expect(document.querySelector(`script[src="${src}"]`)).toBeNull();
+    window.dispatchEvent(new Event("online"));
+    expect(document.querySelector(`script[src="${src}"]`)).toBeTruthy();
+    document.querySelector(`script[src="${src}"]`)?.remove();
+  });
+
+  it("a widget error says so too", () => {
+    renderFeedbackScreen();
+    const opts = turnstile.render.mock.calls[0][1];
+    opts["error-callback"]();
+    expect(el("#feedback-status").textContent).toBe(
+      "The spam check couldn't load: check your connection or content blocker.",
+    );
   });
 
   it("one send at a time", async () => {

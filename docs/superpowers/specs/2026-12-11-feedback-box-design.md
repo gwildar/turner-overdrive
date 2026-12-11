@@ -78,7 +78,7 @@ that fills up with spam.
   account. Fix its copy: "no account needed to report" isn't true of
   GitHub.
 - **What's sent:** `{ message, email, version, turnstileToken,
-honeypot, openedAt }`. `version` is `package.json`'s version, added
+honeypot, elapsedMs }`. `version` is `package.json`'s version, added
   by the app.
 - **After Send:**
   - success: "Thanks, sent." The form clears.
@@ -109,7 +109,7 @@ Screening runs in this order. Each step that refuses returns 400, or
 2. **Turnstile:** verify the token with Siteverify using the secret key.
    A failure is refused.
 3. **Honeypot and timing:** a hidden field must be empty, and at least
-   3 seconds must have passed since the screen opened (`openedAt`).
+   3 seconds must have passed since the screen opened (`elapsedMs`, measured by the app: a device clock may be wrong).
    Either failing gets a fake success (200, "Thanks, sent.") and sends
    nothing, so bots learn nothing.
 4. **Text rules:**

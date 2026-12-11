@@ -86,13 +86,10 @@ async function feedback(request, env) {
   if (!(await humanCheck(env.TURNSTILE_SECRET, body.turnstileToken, ip)))
     return refuse(400, "The spam check failed: please try again.");
 
-  // a bot: it fills the hidden field, or sends faster than anyone types
-  const openedAt = Number(body.openedAt);
-  if (
-    body.website ||
-    !Number.isFinite(openedAt) ||
-    Date.now() - openedAt < MIN_OPEN_MS
-  )
+  // a bot: it fills the hidden field, or sends faster than anyone types.
+  // The app measures the time itself: a device's clock may be wrong.
+  const elapsedMs = Number(body.elapsedMs);
+  if (body.website || !Number.isFinite(elapsedMs) || elapsedMs < MIN_OPEN_MS)
     return Response.json({ ok: true, sent: true });
 
   const reason = checkFeedback(body);
@@ -169,9 +166,10 @@ async function label(env, message) {
         timer = setTimeout(resolve, AI_TIMEOUT_MS);
       }),
     ]);
-    const text = String(answer?.response ?? "");
-    if (/abuse/i.test(text)) return "ABUSE";
-    if (/spam/i.test(text)) return "SPAM";
+    // the first word only: "GENUINE, not spam" is genuine
+    const first = /^\W*([a-z]+)/i.exec(String(answer?.response ?? ""));
+    const word = first?.[1]?.toUpperCase();
+    if (word === "SPAM" || word === "ABUSE") return word;
   } catch {
     // counts as genuine
   } finally {

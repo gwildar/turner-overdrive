@@ -8,7 +8,9 @@ export const MIN_LENGTH = 10;
 export const MAX_LENGTH = 2000;
 
 const LINK = /https?:\/\/|www\./i;
-const HTML = /<[a-z!/][^>]*>/i;
+// a tag (<b>, </b>, <br/>), one with attributes (<a href=), or <! — but
+// not stat talk like "S<T and T>S"
+const HTML = /<\/?[a-z][a-z0-9-]*\s*\/?>|<[a-z][a-z0-9-]*\s+[a-z-]+\s*=|<!/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**

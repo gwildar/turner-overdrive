@@ -29,7 +29,8 @@ const CHECK_EVERY_MS = 60 * 60 * 1000;
  * @param {string} path - location.pathname
  */
 export function isMidGamePath(path) {
-  return /^\/(game|opponent)\//.test(path);
+  // the feedback screen too: a reload would lose a message being typed
+  return /^\/(game|opponent)\//.test(path) || path === "/feedback";
 }
 
 export function setupAutoUpdate() {

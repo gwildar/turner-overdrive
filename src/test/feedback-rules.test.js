@@ -32,6 +32,11 @@ describe("feedback text rules", () => {
       "Text only, please: no HTML.",
     ));
 
+  it("stat talk with < and > isn't HTML", () =>
+    expect(
+      checkFeedback({ message: "if S<T and T>S it should wound on 5s" }),
+    ).toBeNull());
+
   it("a < that isn't a tag is fine", () =>
     expect(
       checkFeedback({ message: "Strength < 4 units are wrong" }),

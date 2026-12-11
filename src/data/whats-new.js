@@ -5,8 +5,12 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Green Knight Stays Asleep`,
-    text: `On Start of Turn, a Green Knight gets a "Stays asleep?" toggle. Turn it on and the placement reminder at Compulsory Moves is left out for that turn.`,
+    title: `Your Army Library`,
+    text: `Every army you upload is now saved on this device. The first screen lists them: tap one to play it, no hunting for files. Sort them into folders, and rename or delete them from the ⋯ menu. Uploading a list you already have offers to replace it.`,
+  },
+  {
+    title: `Upload Your Army Again`,
+    text: `This update clears the army you had loaded, and any game in progress. Upload your lists once more and they stay saved from then on.`,
   },
 ];
 
@@ -14,9 +18,4 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [
-  `War machine crew no longer show as a champion.`,
-  `A character who has joined a unit shoots with it: their weapons are on the unit's card on the Shooting and Stand &amp; Shoot panels, not a card of their own.`,
-  `Your Shoot step's Units panel is gone: shooting rules show only for units that shoot, The Newly Dead and Wisdom of the Old Ones are in the Magic panel, and a Mortis Engine's Wailing Dirge is on the Shooting panel.`,
-  `A rule with a toggle on Start of Turn Rolls or Command Abilities (Guardian of the Sacred Sites, Stupidity, Eternal Taskmaster…) isn't shown again under Units.`,
-];
+export const WHATS_NEW_FIXES = [];

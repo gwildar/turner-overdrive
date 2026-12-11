@@ -3,6 +3,13 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.28.0 (2026-12-11)
+
+### New
+
+- **Your Army Library**: Every army you upload is now saved on this device. The first screen lists them: tap one to play it, no hunting for files. Sort them into folders, and rename or delete them from the ⋯ menu. Uploading a list you already have offers to replace it.
+- **Upload Your Army Again**: This update clears the army you had loaded, and any game in progress. Upload your lists once more and they stay saved from then on.
+
 ## 5.27.2 (2026-12-11)
 
 ### Fixes

@@ -409,6 +409,30 @@ export function markShown(hostId, key) {
 }
 
 /**
+ * A panel shows this rule or item of the unit's its own way (a toggle on
+ * Start of Turn Rolls or Command Abilities): the step's chip for it,
+ * marked shown so the Units panel leaves it out; null off a chip step or
+ * if the step has no chip of that name
+ * @param {string} hostId - the unit it shows on (a joined character's
+ *   unit)
+ * @param {string} name - the rule's or item's name
+ * @returns {Chip | null}
+ */
+export function claimChip(hostId, name) {
+  const info = getStepInfo();
+  if (!info) return null;
+  const want = name.toLowerCase();
+  const chip = (info.get(hostId) ?? []).find(
+    (c) =>
+      c.name.toLowerCase() === want ||
+      c.name.replace(/\s*\(.*\)$/, "").toLowerCase() === want,
+  );
+  if (!chip) return null;
+  markShown(hostId, chip.key);
+  return chip;
+}
+
+/**
  * The unit's chips no panel has shown on their own yet
  * @param {Map<string, Chip[]>} info
  * @param {string} hostId

@@ -17,8 +17,10 @@ import {
   addFolder,
   moveArmy,
   toggleFolder,
+  getEntry,
 } from "../../library.js";
 import { playArmy } from "../../screens/library.js";
+import { renderSetupScreen } from "../../screens/setup.js";
 import cathay from "../fixtures/grand-cathay.bb.json";
 import lizardmen from "../fixtures/lizardmen.owb.json";
 import woodElves from "../fixtures/wood-elves.owb.json";
@@ -236,6 +238,168 @@ describe("Army library screen", () => {
       expect(section.classList.contains("hidden")).toBe(true);
       find(getApp(), "#add-army-btn").click();
       expect(section.classList.contains("hidden")).toBe(false);
+    });
+  });
+
+  describe("menus", () => {
+    const settle = () => new Promise((r) => setTimeout(r, 50));
+    /**
+     * Click a menu item in a row
+     * @param {string} rowSel
+     * @param {string} itemSel
+     */
+    const menu = async (rowSel, itemSel) => {
+      find(getApp(), `${rowSel} [data-menu] ${itemSel}`).click();
+      await settle();
+    };
+    /** @param {string} id */
+    const armySel = (id) => `[data-army-id="${id}"]`;
+    /** @param {string} id */
+    const folderSel = (id) => `[data-folder-id="${id}"]`;
+
+    it("+ Folder asks for a name and adds the folder", async () => {
+      await addArmy(woodElves);
+      vi.spyOn(window, "prompt").mockReturnValue("Club night");
+      await renderLibraryScreen();
+      find(getApp(), "#add-folder-btn").click();
+      await settle();
+      expect(getApp().textContent).toContain("Club night");
+      expect((await listEntries()).some((e) => e.type === "folder")).toBe(true);
+    });
+
+    it("Move to folder puts an army in a folder, and No folder takes it out", async () => {
+      const a = await addArmy(woodElves);
+      const f = await addFolder("Club night");
+      await renderLibraryScreen();
+      await menu(armySel(a.id), `[data-move-to="${f.id}"]`);
+      expect(/** @type {any} */ (await getEntry(a.id))?.folderId === f.id).toBe(
+        true,
+      );
+      await menu(armySel(a.id), `[data-move-to=""]`);
+      expect(/** @type {any} */ (await getEntry(a.id))?.folderId).toBeNull();
+    });
+
+    it("Rename an army: asks, prefilled, and shows the new name", async () => {
+      const a = await addArmy(woodElves);
+      const ask = vi.spyOn(window, "prompt").mockReturnValue("Hunt");
+      await renderLibraryScreen();
+      await menu(armySel(a.id), "[data-rename]");
+      expect(ask).toHaveBeenCalledWith("Rename", "SBC Wild Hunt");
+      expect(find(getApp(), armySel(a.id)).textContent).toContain("Hunt");
+    });
+
+    it("Rename a folder", async () => {
+      const f = await addFolder("Club night");
+      vi.spyOn(window, "prompt").mockReturnValue("Events");
+      await renderLibraryScreen();
+      await menu(folderSel(f.id), "[data-rename]");
+      expect((await getEntry(f.id))?.name).toBe("Events");
+    });
+
+    it.each([null, "  "])(
+      "a rename cancelled or blank (%j) changes nothing",
+      async (answer) => {
+        const a = await addArmy(woodElves);
+        vi.spyOn(window, "prompt").mockReturnValue(answer);
+        await renderLibraryScreen();
+        await menu(armySel(a.id), "[data-rename]");
+        expect(
+          /** @type {any} */ (await getEntry(a.id))?.customName,
+        ).toBeNull();
+      },
+    );
+
+    it("Delete an army that isn't in play: asks, then removes it", async () => {
+      const a = await addArmy(woodElves);
+      const b = await addArmy(lizardmen);
+      await playArmy(b);
+      const ask = vi.spyOn(window, "confirm").mockReturnValue(true);
+      await renderLibraryScreen();
+      await menu(armySel(a.id), "[data-delete]");
+      expect(ask).toHaveBeenCalledWith("Delete SBC Wild Hunt?");
+      expect(await getEntry(a.id)).toBeNull();
+    });
+
+    it("Delete the army in play mid-game: the game warning, then the army and game are cleared", async () => {
+      const a = await addArmy(woodElves);
+      await playArmy(a);
+      saveFirstTurn("you");
+      const ask = vi.spyOn(window, "confirm").mockReturnValue(true);
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      await renderLibraryScreen();
+      await menu(armySel(a.id), "[data-delete]");
+      expect(ask).toHaveBeenCalledWith(
+        "This ends your current game with SBC Wild Hunt.",
+      );
+      expect(await getEntry(a.id)).toBeNull();
+      expect(loadStoredArmy()).toBeNull();
+      expect(getFirstTurn()).toBeNull();
+      expect(getActiveLibraryId()).toBeNull();
+      renderSetupScreen();
+      expect(Nav.navigate).toHaveBeenCalledWith("/");
+    });
+
+    it("cancelling a delete keeps the army", async () => {
+      const a = await addArmy(woodElves);
+      vi.spyOn(window, "confirm").mockReturnValue(false);
+      await renderLibraryScreen();
+      await menu(armySel(a.id), "[data-delete]");
+      expect(await getEntry(a.id)).toBeTruthy();
+    });
+
+    it("Delete a folder and its armies", async () => {
+      const a = await addArmy(woodElves);
+      const f = await addFolder("Club night");
+      await moveArmy(a.id, f.id);
+      const ask = vi.spyOn(window, "confirm").mockReturnValue(true);
+      await renderLibraryScreen();
+      await menu(folderSel(f.id), "[data-delete]");
+      expect(ask).toHaveBeenNthCalledWith(1, "Delete Club night?");
+      expect(ask).toHaveBeenNthCalledWith(
+        2,
+        "Also delete its 1 army? Cancel keeps them.",
+      );
+      expect(await listEntries()).toEqual([]);
+    });
+
+    it("Delete a folder, keeping its armies at the top level", async () => {
+      const a = await addArmy(woodElves);
+      const f = await addFolder("Club night");
+      await moveArmy(a.id, f.id);
+      vi.spyOn(window, "confirm")
+        .mockReturnValueOnce(true)
+        .mockReturnValueOnce(false);
+      await renderLibraryScreen();
+      await menu(folderSel(f.id), "[data-delete]");
+      expect(await getEntry(f.id)).toBeNull();
+      expect(/** @type {any} */ (await getEntry(a.id))?.folderId).toBeNull();
+    });
+
+    it("deleting a folder with the army in play mid-game warns about the game first", async () => {
+      const a = await addArmy(woodElves);
+      await playArmy(a);
+      saveFirstTurn("you");
+      const f = await addFolder("Club night");
+      await moveArmy(a.id, f.id);
+      const ask = vi.spyOn(window, "confirm").mockReturnValue(true);
+      await renderLibraryScreen();
+      await menu(folderSel(f.id), "[data-delete]");
+      expect(ask).toHaveBeenNthCalledWith(
+        3,
+        "This ends your current game with SBC Wild Hunt.",
+      );
+      expect(getFirstTurn()).toBeNull();
+      expect(loadStoredArmy()).toBeNull();
+    });
+
+    it("deleting the last army leaves the upload box", async () => {
+      const a = await addArmy(woodElves);
+      vi.spyOn(window, "confirm").mockReturnValue(true);
+      await renderLibraryScreen();
+      await menu(armySel(a.id), "[data-delete]");
+      const section = find(getApp(), "#upload-section");
+      expect(section.classList.contains("hidden")).toBe(false);
+      expect(getApp().querySelector("#add-army-btn")).toBeNull();
     });
   });
 });

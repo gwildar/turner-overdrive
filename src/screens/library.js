@@ -19,6 +19,7 @@ import {
   getActiveLibraryId,
   hasGameInProgress,
   getArmySource,
+  clearArmy,
 } from "../state.js";
 import {
   listEntries,
@@ -26,6 +27,11 @@ import {
   addArmy,
   displayName,
   toggleFolder,
+  addFolder,
+  renameEntry,
+  deleteEntry,
+  deleteFolder,
+  moveArmy,
 } from "../library.js";
 import { dataOf } from "../dom.js";
 import { navigate } from "../navigate.js";
@@ -113,11 +119,12 @@ async function openArmy(entry) {
 }
 
 /**
- * An army's row: its name (tap to play), army and points
+ * An army's row: its name (tap to play), army and points, and its menu
  * @param {ArmyEntry} e
  * @param {boolean} inFolder
+ * @param {FolderEntry[]} folders - where it can move to
  */
-function armyRow(e, inFolder) {
+function armyRow(e, inFolder, folders) {
   const inPlay = e.id === activeId();
   return `
     <div data-army-id="${e.id}" class="flex items-center gap-2 p-2 rounded bg-wh-card ${inFolder ? "ml-5" : ""}">
@@ -126,22 +133,53 @@ function armyRow(e, inFolder) {
         <span class="block text-xs text-wh-muted">${escapeHtml(e.faction)}${e.points != null ? ` · ${e.points} pts` : ""}</span>
       </button>
       ${inPlay ? `<span class="text-[11px] px-1.5 py-0.5 rounded border border-wh-phase-movement text-wh-phase-movement">in play</span>` : ""}
+      ${rowMenu(`
+        ${folders
+          .filter((f) => f.id !== e.folderId)
+          .map((f) =>
+            menuItem(`data-move-to="${f.id}"`, `Move to ${escapeHtml(f.name)}`),
+          )
+          .join("")}
+        ${e.folderId ? menuItem(`data-move-to=""`, "No folder") : ""}
+        ${menuItem("data-rename", "Rename")}
+        ${menuItem("data-delete", "Delete", true)}`)}
     </div>`;
 }
 
 /**
- * A folder's row (tap to open or close it), then its armies when open
+ * A row's ⋯ menu
+ * @param {string} items
+ */
+const rowMenu = (items) => `
+      <details data-menu class="relative">
+        <summary class="list-none cursor-pointer px-2 text-wh-muted hover:text-wh-text" aria-label="More">\u22EF</summary>
+        <div class="absolute right-0 z-10 mt-1 min-w-[10rem] p-1 rounded-lg border border-wh-border bg-wh-surface shadow-lg">${items}</div>
+      </details>`;
+
+/**
+ * @param {string} attr - what the item does (data-rename…)
+ * @param {string} label
+ * @param {boolean} [danger]
+ */
+const menuItem = (attr, label, danger = false) =>
+  `<button type="button" ${attr} class="block w-full text-left px-2 py-1 rounded text-sm ${danger ? "text-wh-red" : "text-wh-text"} hover:bg-wh-card">${label}</button>`;
+
+/**
+ * A folder's row (tap to open or close it) and its menu, then its armies
+ * when open
  * @param {FolderEntry} f
  * @param {ArmyEntry[]} armies
+ * @param {FolderEntry[]} folders - where its armies can move to
  */
-function folderRows(f, armies) {
+function folderRows(f, armies, folders) {
   return `
     <div data-folder-id="${f.id}" class="flex items-center gap-2 p-2 rounded border border-wh-border">
       <button type="button" data-toggle-folder aria-expanded="${f.open}" class="flex-1 text-left text-sm font-semibold text-wh-accent">
         ${f.open ? "\u25BE" : "\u25B8"} ${escapeHtml(f.name)} <span class="text-wh-muted font-normal">(${armies.length})</span>
       </button>
+      ${rowMenu(`${menuItem("data-rename", "Rename")}${menuItem("data-delete", "Delete", true)}`)}
     </div>
-    ${f.open ? armies.map((a) => armyRow(a, true)).join("") : ""}`;
+    ${f.open ? armies.map((a) => armyRow(a, true, folders)).join("") : ""}`;
 }
 
 /**
@@ -166,8 +204,9 @@ function renderList(entries) {
         ? folderRows(
             e,
             armies.filter((a) => a.folderId === e.id),
+            folders,
           )
-        : armyRow(e, false),
+        : armyRow(e, false, folders),
     )
     .join("")}</div>`;
 }
@@ -188,6 +227,61 @@ function renderGameInProgress(entries) {
       </div>
       <button id="resume-btn" class="bg-wh-accent text-wh-bg px-4 py-2 rounded-lg font-semibold hover:bg-wh-accent-dim transition-colors">Resume</button>
     </div>`;
+}
+
+/**
+ * Rename an army (its name in the list) or a folder
+ * @param {LibraryEntry} entry
+ */
+async function rename(entry) {
+  const now = entry.type === "army" ? displayName(entry) : entry.name;
+  const name = prompt("Rename", now)?.trim();
+  if (name) await renameEntry(entry.id, name);
+}
+
+/** The army being played is gone: clear it and its game */
+function clearActive() {
+  clearArmy();
+  resetGame();
+  saveFirstTurn(null);
+  saveActiveLibraryId(null);
+}
+
+/**
+ * Delete a saved army: the one in play mid-game warns about the game
+ * @param {ArmyEntry} entry
+ */
+async function deleteArmy(entry) {
+  const active = entry.id === activeId();
+  const ok =
+    active && hasGameInProgress()
+      ? await mayEndGame()
+      : confirm(`Delete ${displayName(entry)}?`);
+  if (!ok) return;
+  await deleteEntry(entry.id);
+  if (active) clearActive();
+}
+
+/**
+ * Delete a folder, and its armies too or not
+ * @param {FolderEntry} folder
+ * @param {LibraryEntry[]} entries
+ */
+async function removeFolder(folder, entries) {
+  if (!confirm(`Delete ${folder.name}?`)) return;
+  const inside = entries.filter(
+    (e) => e.type === "army" && e.folderId === folder.id,
+  );
+  const n = inside.length;
+  const deleteArmies =
+    n > 0 &&
+    confirm(
+      `Also delete its ${n} ${n === 1 ? "army" : "armies"}? Cancel keeps them.`,
+    );
+  const losesActive = deleteArmies && inside.some((e) => e.id === activeId());
+  if (losesActive && hasGameInProgress() && !(await mayEndGame())) return;
+  await deleteFolder(folder.id, { deleteArmies });
+  if (losesActive) clearActive();
 }
 
 const BUTTON =
@@ -239,6 +333,37 @@ function bindList(entries) {
     const entry = byId.get(dataOf(rowEl, "armyId"));
     if (entry?.type === "army")
       btn.addEventListener("click", () => openArmy(entry));
+  }
+  app.querySelector("#add-folder-btn")?.addEventListener("click", async () => {
+    const name = prompt("Folder name", "New folder")?.trim();
+    if (!name) return;
+    await addFolder(name);
+    await renderLibraryScreen();
+  });
+  for (const el of app.querySelectorAll("[data-army-id], [data-folder-id]")) {
+    const rowEl = /** @type {HTMLElement} */ (el);
+    const entry = byId.get(
+      rowEl.dataset.armyId ?? rowEl.dataset.folderId ?? "",
+    );
+    if (!entry) continue;
+    /**
+     * @param {string} sel
+     * @param {(btn: HTMLElement) => Promise<unknown>} act
+     */
+    const on = (sel, act) => {
+      for (const btn of rowEl.querySelectorAll(`[data-menu] ${sel}`))
+        btn.addEventListener("click", async () => {
+          await act(/** @type {HTMLElement} */ (btn));
+          await renderLibraryScreen();
+        });
+    };
+    on("[data-rename]", () => rename(entry));
+    on("[data-delete]", () =>
+      entry.type === "army" ? deleteArmy(entry) : removeFolder(entry, entries),
+    );
+    on("[data-move-to]", (btn) =>
+      moveArmy(entry.id, dataOf(btn, "moveTo") || null),
+    );
   }
   for (const btn of app.querySelectorAll("[data-toggle-folder]")) {
     const rowEl = /** @type {HTMLElement} */ (btn.closest("[data-folder-id]"));

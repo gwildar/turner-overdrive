@@ -1074,7 +1074,7 @@ export function computeMR(magicItems, specialRules, mount) {
   for (const item of magicItems ?? []) {
     const val = parseInt(String(item?.mr), 10);
     if (isNaN(val)) continue;
-    if (item.mrStacks) stacked += val;
+    if (item.mrStacks) stacked += val * (item.count ?? 1);
     else values.push(val);
   }
   if (stacked) values.push(stacked);

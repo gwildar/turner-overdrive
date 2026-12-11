@@ -912,6 +912,7 @@ export const RANGED_WEAPONS = {
       "Multiple Wounds (D3+1)",
       'Shoots using the Bombardment special rule, a 3" blast template and the Stone Thrower Misfire table. The Multiple Wounds (D3+1) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
     ],
+    misfireTable: "stone-thrower",
     range: '12"-60"',
     noBS: true,
   },
@@ -927,6 +928,7 @@ export const RANGED_WEAPONS = {
       "Multiple Wounds (D3+1)",
       'This weapon shoots like a stone thrower, using the Bombardment special rule, a 3" blast template and the Stone Thrower Misfire table. The Multiple Wounds (D3+1) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
     ],
+    misfireTable: "stone-thrower",
     range: '12"-72"',
     noBS: true,
   },
@@ -1022,6 +1024,7 @@ export const RANGED_WEAPONS = {
       "Whirling Doom",
       "This weapon uses the Stone Thrower Misfire table.",
     ],
+    misfireTable: "stone-thrower",
     range: '36"',
   },
   "great throwing spears": {
@@ -1114,6 +1117,7 @@ export const RANGED_WEAPONS = {
       "Move or Shoot",
       "This weapon shoots like a stone thrower, using the Bombardment special rule, a 5\" blast template and the Stone Thrower Misfire table. When making a roll To Wound for this weapon, a roll of a natural 6 is always a success, even if the target's Toughness is so high that the weapon would not normally be able to wound it.",
     ],
+    misfireTable: "stone-thrower",
     range: '12"-72"',
     noBS: true,
   },
@@ -2329,6 +2333,27 @@ export const COMBAT_WEAPONS = {
 // ─── Misfire Tables ─────────────────────────────────────────────────
 /** @type {Record<string, import("../types").MisfireTable>} */
 export const MISFIRE_TABLES = {
+  "stone-thrower": {
+    name: "Stone Thrower Misfire Table",
+    rows: [
+      {
+        roll: "1",
+        result: "Destroyed",
+        effect: "The model is destroyed and removed from play.",
+      },
+      {
+        roll: "2-4",
+        result: "Malfunction",
+        effect:
+          "The crew loses one Wound. The model doesn't shoot this turn, and can't shoot again before the end of the next round.",
+      },
+      {
+        roll: "5-6",
+        result: "Twang",
+        effect: "The model doesn't shoot this turn.",
+      },
+    ],
+  },
   "black-powder": {
     name: "Black Powder Misfire Table",
     rows: [

@@ -9,6 +9,7 @@ import {
   getActiveLibraryId,
   saveFirstTurn,
   getFirstTurn,
+  saveArmySource,
 } from "../../state.js";
 import { loadStoredArmy } from "../../army.js";
 import {
@@ -329,8 +330,9 @@ describe("Army library screen", () => {
       vi.spyOn(Nav, "navigate").mockImplementation(() => {});
       await renderLibraryScreen();
       await menu(armySel(a.id), "[data-delete]");
+      expect(ask).toHaveBeenCalledOnce();
       expect(ask).toHaveBeenCalledWith(
-        "This ends your current game with SBC Wild Hunt.",
+        "Delete SBC Wild Hunt? This ends your current game.",
       );
       expect(await getEntry(a.id)).toBeNull();
       expect(loadStoredArmy()).toBeNull();
@@ -405,8 +407,7 @@ describe("Army library screen", () => {
   });
 
   describe("uploading a list you already have", () => {
-    const ASK =
-      "You already have SBC Wild Hunt. Replace it, or keep both? OK replaces it; Cancel keeps both.";
+    const ASK = "You already have SBC Wild Hunt. Replace it with this list?";
 
     it("Replace: one army, same place, folder and name", async () => {
       vi.spyOn(Nav, "navigate").mockImplementation(() => {});
@@ -432,9 +433,27 @@ describe("Army library screen", () => {
     it("Keep both: two armies", async () => {
       vi.spyOn(Nav, "navigate").mockImplementation(() => {});
       await handleUpload(woodElves);
-      vi.spyOn(window, "confirm").mockReturnValue(false);
+      const ask = vi
+        .spyOn(window, "confirm")
+        .mockReturnValueOnce(false)
+        .mockReturnValueOnce(true);
       await handleUpload(woodElves);
+      expect(ask).toHaveBeenNthCalledWith(2, "Keep both, as two armies?");
       expect(await listEntries()).toHaveLength(2);
+    });
+
+    it("Cancel twice backs out: nothing added, nothing played", async () => {
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      await handleUpload(woodElves);
+      const first = getActiveLibraryId();
+      vi.spyOn(Nav, "navigate").mockClear();
+      vi.spyOn(window, "confirm").mockReturnValue(false);
+      await handleUpload({ ...woodElves, points: 2000 });
+      const armies = /** @type {any[]} */ (await listEntries());
+      expect(armies).toHaveLength(1);
+      expect(armies[0].points).toBe(2400);
+      expect(getActiveLibraryId()).toBe(first);
+      expect(Nav.navigate).not.toHaveBeenCalled();
     });
 
     it("replacing the army in play mid-game warns; cancelling leaves everything", async () => {
@@ -519,6 +538,78 @@ describe("Army library screen", () => {
       await addArmy({ ...woodElves, name: 123 });
       await renderLibraryScreen();
       expect(getApp().textContent).toContain("Unnamed army");
+    });
+  });
+
+  describe("polish", () => {
+    const settle = () => new Promise((r) => setTimeout(r, 50));
+
+    it("a double tap on a menu item asks once", async () => {
+      const a = await addArmy(woodElves);
+      const ask = vi.spyOn(window, "prompt").mockReturnValue("Hunt");
+      await renderLibraryScreen();
+      const item = find(
+        getApp(),
+        `[data-army-id="${a.id}"] [data-menu] [data-rename]`,
+      );
+      item.click();
+      item.click();
+      await settle();
+      expect(ask).toHaveBeenCalledOnce();
+    });
+
+    it("the same file dropped twice quickly is saved once", async () => {
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      await Promise.all([handleUpload(woodElves), handleUpload(woodElves)]);
+      expect(await listEntries()).toHaveLength(1);
+    });
+
+    it("a library render that finishes after you've left / doesn't paint over the new screen", async () => {
+      await addArmy(woodElves);
+      const rendering = renderLibraryScreen();
+      history.pushState(null, "", "/army");
+      getApp().innerHTML = "<p>army screen</p>";
+      await rendering;
+      history.pushState(null, "", "/");
+      expect(getApp().textContent).toBe("army screen");
+    });
+
+    it("+ Add army scrolls the upload box into view", async () => {
+      await addArmy(woodElves);
+      const scroll = vi.fn();
+      Element.prototype.scrollIntoView = scroll;
+      await renderLibraryScreen();
+      find(getApp(), "#add-army-btn").click();
+      expect(scroll).toHaveBeenCalled();
+      expect(/** @type {any} */ (scroll.mock.contexts[0]).id).toBe(
+        "upload-section",
+      );
+      // @ts-ignore - jsdom has none
+      delete Element.prototype.scrollIntoView;
+    });
+
+    it("saving an army asks the browser to keep the library", async () => {
+      const persist = vi.fn(async () => true);
+      Object.defineProperty(navigator, "storage", {
+        value: { persist },
+        configurable: true,
+      });
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      await handleUpload(woodElves);
+      expect(persist).toHaveBeenCalled();
+      // @ts-ignore - jsdom has none
+      delete navigator.storage;
+    });
+
+    it("an army in play that no longer loads isn't shown in play", async () => {
+      const a = await addArmy(woodElves);
+      await playArmy(a);
+      saveFirstTurn("you");
+      saveArmySource({ hello: "world" });
+      await renderLibraryScreen();
+      expect(getApp().querySelector("#game-in-progress")).toBeNull();
+      expect(getApp().textContent).not.toContain("in play");
+      expect(getApp().textContent).toContain("couldn't be loaded");
     });
   });
 });

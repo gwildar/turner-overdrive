@@ -32,6 +32,9 @@ import {
   deleteEntry,
   deleteFolder,
   moveArmy,
+  armyMeta,
+  findBySourceId,
+  replaceArmy,
 } from "../library.js";
 import { dataOf } from "../dom.js";
 import { navigate } from "../navigate.js";
@@ -96,8 +99,22 @@ async function mayEndGame() {
 export async function handleUpload(original) {
   // throws on a file that isn't an army list: nothing is saved
   parseArmyList(await convertArmyFile(original));
-  const entry = await addArmy(original);
-  if (!(await mayEndGame())) {
+  const existing = await findBySourceId(armyMeta(original).sourceId);
+  const replace =
+    existing != null &&
+    confirm(
+      `You already have ${displayName(existing)}. Replace it, or keep both? OK replaces it; Cancel keeps both.`,
+    );
+  // the army in play, mid-game: nothing changes unless the game may end
+  const replacesActive = replace && existing.id === activeId();
+  if (replacesActive && !(await mayEndGame())) {
+    await renderLibraryScreen();
+    return;
+  }
+  const entry = replace
+    ? await replaceArmy(existing.id, original)
+    : await addArmy(original);
+  if (!replacesActive && !(await mayEndGame())) {
     await renderLibraryScreen();
     return;
   }

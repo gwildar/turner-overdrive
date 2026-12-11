@@ -402,4 +402,57 @@ describe("Army library screen", () => {
       expect(getApp().querySelector("#add-army-btn")).toBeNull();
     });
   });
+
+  describe("uploading a list you already have", () => {
+    const ASK =
+      "You already have SBC Wild Hunt. Replace it, or keep both? OK replaces it; Cancel keeps both.";
+
+    it("Replace: one army, same place, folder and name", async () => {
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      await handleUpload(woodElves);
+      const [first] = await listEntries();
+      const f = await addFolder("Club night");
+      await moveArmy(first.id, f.id);
+      const { renameEntry } = await import("../../library.js");
+      await renameEntry(first.id, "Hunt");
+      const ask = vi.spyOn(window, "confirm").mockReturnValue(true);
+      await handleUpload({ ...woodElves, points: 2000 });
+      expect(ask).toHaveBeenCalledWith(ASK.replace("SBC Wild Hunt", "Hunt"));
+      const armies = (await listEntries()).filter((e) => e.type === "army");
+      expect(armies).toHaveLength(1);
+      expect(armies[0]).toMatchObject({
+        id: first.id,
+        folderId: f.id,
+        customName: "Hunt",
+        points: 2000,
+      });
+    });
+
+    it("Keep both: two armies", async () => {
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      await handleUpload(woodElves);
+      vi.spyOn(window, "confirm").mockReturnValue(false);
+      await handleUpload(woodElves);
+      expect(await listEntries()).toHaveLength(2);
+    });
+
+    it("replacing the army in play mid-game warns; cancelling leaves everything", async () => {
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      await handleUpload(woodElves);
+      saveFirstTurn("you");
+      const ask = vi
+        .spyOn(window, "confirm")
+        .mockReturnValueOnce(true)
+        .mockReturnValueOnce(false);
+      await handleUpload({ ...woodElves, points: 2000 });
+      expect(ask).toHaveBeenNthCalledWith(
+        2,
+        "This ends your current game with SBC Wild Hunt.",
+      );
+      const armies = /** @type {any[]} */ (await listEntries());
+      expect(armies).toHaveLength(1);
+      expect(armies[0].points).toBe(2400);
+      expect(getFirstTurn()).toBe("you");
+    });
+  });
 });

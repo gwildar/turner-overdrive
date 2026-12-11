@@ -3,6 +3,19 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.29.0 (2026-12-11)
+
+### New
+
+- **Send Feedback**: Found a missing rule or a wrong stat? Tap "Send feedback →" at the foot of any screen and tell me, no GitHub account needed. Add your email if you'd like a reply.
+- **Skirmishers by Default**: A unit that can take Open Order or Skirmish now starts in Skirmish on the Formations screen.
+
+### Fixes
+
+- Options bought for a command model, like a Grail Monk's Blessed Triptych, now count towards a unit's points.
+- A rider's own armour save on a mount with none of its own (a Barded Pegasus) is no longer flagged as wasted armour.
+- The Charmed Shield shows one shield icon, not two.
+
 ## 5.28.0 (2026-12-11)
 
 ### New

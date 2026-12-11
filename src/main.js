@@ -25,6 +25,7 @@ import { renderGameScreen } from "./screens/game.js";
 import { renderFirstTurnScreen } from "./screens/first-turn.js";
 import { renderOpponentTurnScreen } from "./screens/opponent-turn.js";
 import { renderAboutScreen } from "./screens/about.js";
+import { renderFeedbackScreen } from "./screens/feedback.js";
 import { renderUnitAssignmentScreen } from "./screens/unit-assignment.js";
 import { renderDeploymentScreen } from "./screens/deployment.js";
 import { renderGameOverScreen } from "./screens/game-over.js";
@@ -53,6 +54,7 @@ router
   .on("/deployment", () => guardArmy(renderDeploymentScreen))
   .on("/first-turn", () => guardArmy(renderFirstTurnScreen))
   .on("/about", () => renderAboutScreen())
+  .on("/feedback", () => renderFeedbackScreen())
   .on("/game-over", () => guardArmy(renderGameOverScreen))
   .on("/game/:round/:phase/:subphase", ({ data }) => {
     guardArmy((army) => {

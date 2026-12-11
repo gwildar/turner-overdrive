@@ -16,6 +16,11 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
   {
+    // The Cloudflare Worker (wrangler.jsonc: main)
+    files: ["worker/**/*.js"],
+    languageOptions: { globals: globals.serviceworker },
+  },
+  {
     // Playwright tests run in Node, with page code run in the browser
     files: ["e2e/**/*.js", "playwright.config.js"],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },

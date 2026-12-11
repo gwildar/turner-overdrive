@@ -55,12 +55,12 @@ describe("Army library screen", () => {
       if (WHATS_NEW_FIXES.length) expect(notes).toContain("Fixes");
     });
 
-    it("links to report an issue, without the testers call-out", async () => {
+    it("links to send feedback, without the testers call-out", async () => {
       await renderLibraryScreen();
       const app = getApp();
       expect(app.textContent).not.toContain("Help improve coverage");
-      const link = app.querySelector('a[href$="/turner-overdrive/issues"]');
-      expect(link?.textContent).toContain("Report an issue");
+      const link = app.querySelector('a[href="/feedback"]');
+      expect(link?.textContent).toContain("Send feedback");
     });
 
     it("links to Old World Builder at its real address", async () => {

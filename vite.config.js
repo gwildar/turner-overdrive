@@ -62,11 +62,28 @@ export default defineConfig({
     sourcemap: true,
   },
   test: {
-    environment: "jsdom",
-    setupFiles: "./src/test/setup.js",
-    // e2e/ holds the Playwright tests (npm run test:e2e)
-    include: ["src/**/*.test.js"],
     // Node 25+ has its own localStorage, which hides jsdom's in the tests
     execArgv: ["--no-experimental-webstorage"],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "app",
+          environment: "jsdom",
+          setupFiles: "./src/test/setup.js",
+          // e2e/ holds the Playwright tests (npm run test:e2e)
+          include: ["src/**/*.test.js"],
+        },
+      },
+      {
+        // The Worker (worker/): Node, no DOM, its bindings faked per test
+        extends: true,
+        test: {
+          name: "worker",
+          environment: "node",
+          include: ["worker/**/*.test.js"],
+        },
+      },
+    ],
   },
 });

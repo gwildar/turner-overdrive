@@ -25,10 +25,12 @@ const unit = (rules, over = {}) =>
 beforeEach(() => localStorage.clear());
 
 describe("a unit's formation (rulebook, Formation Types)", () => {
-  it("may be any its rules allow, starting in the first (Lance, Close, Open, Skirmish)", () => {
+  it("may be any its rules allow, starting in Lance, Close Order, Skirmish, then Open Order", () => {
     const wardens = unit(["Skirmishers", "Open Order"]);
+    // the switch lists them in rulebook order…
     expect(formationsOf(wardens)).toEqual(["open-order", "skirmish"]);
-    expect(formationNow(wardens)).toBe("open-order");
+    // …but one that may skirmish starts as Skirmishers
+    expect(formationNow(wardens)).toBe("skirmish");
     expect(formationNow(unit(["Close Order", "Lance Formation"]))).toBe(
       "lance",
     );
@@ -36,9 +38,9 @@ describe("a unit's formation (rulebook, Formation Types)", () => {
 
   it("Skirmishers claim no Rank Bonus; Open Order does", () => {
     const wardens = unit(["Skirmishers", "Open Order"]);
-    expect(formationOf(wardens)?.formation).toBe("open-order");
-    saveFormationMode("u.1", "skirmish");
     expect(formationOf(wardens)).toBeNull();
+    saveFormationMode("u.1", "open-order");
+    expect(formationOf(wardens)?.formation).toBe("open-order");
   });
 
   it("Close Order's +1 combat result only in Close Order", () => {

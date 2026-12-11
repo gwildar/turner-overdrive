@@ -11,13 +11,19 @@ import { getFormationModes } from "../state.js";
 import { isCharacter } from "./characters.js";
 import { mountKind } from "../parsers/resolve.js";
 
-/** Formations in the order a unit starts in the first it has */
+/** Formations in rulebook order: the order the switch lists them */
 const FORMATIONS = /** @type {const} */ ([
   "lance",
   "close-order",
   "open-order",
   "skirmish",
 ]);
+
+/**
+ * The order a unit starts in the first it has: one that may skirmish
+ * starts as Skirmishers rather than in Open Order
+ */
+const STARTS_IN = ["lance", "close-order", "skirmish", "open-order"];
 
 /** @type {Record<string, string>} */
 export const FORMATION_NAMES = {
@@ -64,14 +70,16 @@ export function formationsOf(unit) {
 
 /**
  * The formation a unit is in: the one chosen (Formations screen or its
- * card), else the first it may adopt; null if its rules name none
+ * card), else the first it may adopt in STARTS_IN order; null if its
+ * rules name none
  * @param {import("../types").Unit} unit
  * @returns {string | null}
  */
 export function formationNow(unit) {
   const options = formationsOf(unit);
   const chosen = getFormationModes()[unit.id];
-  return options.includes(chosen) ? chosen : (options[0] ?? null);
+  if (options.includes(chosen)) return chosen;
+  return STARTS_IN.find((f) => options.includes(f)) ?? null;
 }
 
 /**

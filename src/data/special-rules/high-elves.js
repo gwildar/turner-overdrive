@@ -4,7 +4,7 @@ const RULES = [
     id: "arrows of isha",
     displayName: "Arrows of Isha",
     description: "Bows gain Armour Bane (1) and AP -1.",
-    phases: ["shoot"],
+    phases: [{ subPhaseId: "shoot", shootersOnly: true }],
     yourTurnOnly: true,
   },
   {

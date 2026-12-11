@@ -251,7 +251,7 @@ const RULES = [
     id: "ignores cover",
     displayName: "Ignores Cover",
     description: "Ignore To Hit modifiers from partial or full cover.",
-    phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true, shootersOnly: true }],
   },
   {
     id: "ponderous",

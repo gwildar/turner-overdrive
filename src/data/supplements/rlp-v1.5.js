@@ -821,7 +821,7 @@ const SUPPLEMENT = {
       aliases: ["guardians {renegade}"],
       description:
         "If a friendly Slann within 3\" suffers a hit in the Shooting phase, roll D6: on 2+ you may transfer the hit to this unit. May be joined by a character with Palanquin. Within a Slann's Command range, every model can issue and accept challenges as if a character. (Renegade Legacy Pack v1.5)",
-      phases: ["shoot", "choose-fight"],
+      phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     },
     {
       id: "palanquin",
@@ -833,6 +833,7 @@ const SUPPLEMENT = {
     },
     {
       id: "wisdom-of-the-old-ones",
+      magic: true,
       displayName: "Wisdom of the Old Ones",
       aliases: ["wisdom of the old ones"],
       description:

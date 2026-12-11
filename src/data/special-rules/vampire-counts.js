@@ -45,6 +45,8 @@ const RULES = [
   },
   {
     id: "the newly dead",
+    // about resurrecting the fallen: with the spells that do it
+    magic: "aura",
     displayName: "The Newly Dead",
     description:
       "When resurrecting the fallen, this unit may go beyond its starting size (not its maximum).",

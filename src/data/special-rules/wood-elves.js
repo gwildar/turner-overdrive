@@ -289,7 +289,7 @@ const RULES = [
     displayName: "Worthy of Kurnous",
     description:
       "Orion's Wild Hunt: re-roll rolls To Hit of a natural 1, in the Shooting and Combat phases, against the enemy character or monster nominated before the first turn. +100 VP if it is slain, has fled the battlefield or is fleeing when the game ends.",
-    phases: ["shoot", "choose-fight"],
+    phases: [{ subPhaseId: "shoot", shootersOnly: true }, "choose-fight"],
   },
   {
     id: "woodland ambush",

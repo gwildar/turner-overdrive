@@ -48,7 +48,15 @@ export default {
    */
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    if (pathname === "/api/feedback") return feedback(request, env);
+    if (pathname === "/api/feedback") {
+      try {
+        return await feedback(request, env);
+      } catch (err) {
+        // a missing binding, a failed send: the app shows this, text kept
+        console.error("Feedback failed:", err);
+        return refuse(500, "Couldn't send: please try again later.");
+      }
+    }
     if (pathname.startsWith("/api/")) return refuse(404, "Not found.");
     return env.ASSETS.fetch(request);
   },

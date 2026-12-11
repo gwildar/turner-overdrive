@@ -215,6 +215,29 @@ describe("POST /api/feedback", () => {
     expect(await res.json()).toEqual({ ok: true, preview: true });
   });
 
+  it.each([
+    ["a binding is missing", { FEEDBACK_LIMIT: undefined }],
+    [
+      "the email fails",
+      {
+        EMAIL: {
+          send: vi.fn(async () => {
+            throw new Error("quota");
+          }),
+        },
+      },
+    ],
+  ])("a readable error, not a crash, when %s", async (_why, change) => {
+    turnstile();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await worker.fetch(post(goodBody()), makeEnv(change));
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({
+      ok: false,
+      error: "Couldn't send: please try again later.",
+    });
+  });
+
   it("not set up", async () => {
     turnstile();
     for (const missing of ["TURNSTILE_SECRET", "FEEDBACK_TO"]) {

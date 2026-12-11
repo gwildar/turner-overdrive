@@ -19,9 +19,23 @@
   // PR previews on workers.dev (<branch>-turner-overdrive.<subdomain>.
   // workers.dev); the app itself stays off workers.dev
   "preview_urls": true,
-  // Branch previews (`wrangler preview`, run by Workers Builds for PRs)
-  // need this block; empty means the same assets and settings as above.
-  "previews": {},
+  // Branch previews (`wrangler preview`, run by Workers Builds for PRs).
+  // Assets come from the top level, but bindings don't carry over: each
+  // one the Worker reads is declared again. No send_email: previews check
+  // feedback but never send it. Secrets: `wrangler preview base-config
+  // secret put TURNSTILE_SECRET` (new previews) or `wrangler preview
+  // secret put` (one preview).
+  "previews": {
+    "ai": { "binding": "AI" },
+    // its own count, so preview tests don't use up the live site's
+    "ratelimits": [
+      {
+        "name": "FEEDBACK_LIMIT",
+        "namespace_id": "1002",
+        "simple": { "limit": 5, "period": 60 },
+      },
+    ],
+  },
   // Feedback (worker/index.js) is emailed to gwildar. The binding isn't
   // locked to an address so the address stays out of this public repo
   // (it's the FEEDBACK_TO secret); Email Routing only delivers to

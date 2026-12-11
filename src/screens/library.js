@@ -9,6 +9,7 @@ import {
   convertArmyFile,
   getCasters,
   parseArmyList,
+  loadStoredArmy,
 } from "../army.js";
 import { validateArmy } from "../army-validation.js";
 import {
@@ -68,6 +69,8 @@ const activeId = () => (getArmySource() ? getActiveLibraryId() : null);
  */
 export async function playArmy(entry) {
   const json = await convertArmyFile(entry.file);
+  // anything that throws does so before the slot or the game change
+  validateArmy(json, parseArmyList(json));
   const army = importArmy(json, entry.file);
   setCurrentWarnings(validateArmy(json, army));
   /** @type {import("../types").SpellSelections} */
@@ -98,19 +101,42 @@ async function mayEndGame() {
  * @param {any} original - the file as uploaded
  */
 export async function handleUpload(original) {
+  if (uploading) return; // a second drop while the first is saved
+  uploading = true;
+  try {
+    await saveAndPlay(original);
+  } finally {
+    uploading = false;
+  }
+}
+
+let uploading = false;
+
+/** Ask the browser to keep the library under storage pressure */
+function keepLibrary() {
+  navigator.storage?.persist?.().catch(() => {});
+}
+
+/** @param {any} original */
+async function saveAndPlay(original) {
   // throws on a file that isn't an army list: nothing is saved
   parseArmyList(await convertArmyFile(original));
   // without the browser database, the upload is played unsaved
   const existing = await findBySourceId(armyMeta(original).sourceId).catch(
     () => null,
   );
-  const replace =
-    existing != null &&
-    confirm(
-      `You already have ${displayName(existing)}. Replace it, or keep both? OK replaces it; Cancel keeps both.`,
+  let replace = false;
+  if (existing) {
+    replace = confirm(
+      `You already have ${displayName(existing)}. Replace it with this list?`,
     );
+    if (!replace && !confirm("Keep both, as two armies?")) {
+      await renderLibraryScreen();
+      return;
+    }
+  }
   // the army in play, mid-game: nothing changes unless the game may end
-  const replacesActive = replace && existing.id === activeId();
+  const replacesActive = replace && existing?.id === activeId();
   if (replacesActive && !(await mayEndGame())) {
     await renderLibraryScreen();
     return;
@@ -118,9 +144,11 @@ export async function handleUpload(original) {
   /** @type {{ id: string | null, file: any }} */
   let entry;
   try {
-    entry = replace
-      ? await replaceArmy(existing.id, original)
-      : await addArmy(original);
+    entry =
+      replace && existing
+        ? await replaceArmy(existing.id, original)
+        : await addArmy(original);
+    keepLibrary();
   } catch (err) {
     console.warn("Army not saved to the library:", err);
     entry = { id: null, file: original };
@@ -281,10 +309,11 @@ function clearActive() {
  */
 async function deleteArmy(entry) {
   const active = entry.id === activeId();
-  const ok =
+  const ok = confirm(
     active && hasGameInProgress()
-      ? await mayEndGame()
-      : confirm(`Delete ${displayName(entry)}?`);
+      ? `Delete ${displayName(entry)}? This ends your current game.`
+      : `Delete ${displayName(entry)}?`,
+  );
   if (!ok) return;
   await deleteEntry(entry.id);
   if (active) clearActive();
@@ -327,17 +356,27 @@ let problem = "";
  *   fails, online or not)
  */
 async function guarded(work, message) {
+  if (busy) return; // a double tap
+  busy = true;
   try {
     await work();
   } catch (err) {
     console.warn(message, err);
     problem = typeof message === "function" ? message() : message;
+    busy = false;
     await renderLibraryScreen();
+  } finally {
+    busy = false;
   }
 }
 
+let busy = false;
+
 /** The army library screen */
 export async function renderLibraryScreen() {
+  // an army in play that no longer loads is cleared, with its game
+  if (getArmySource() && !loadStoredArmy() && !getArmySource()) clearActive();
+  const path = location.pathname;
   /** @type {LibraryEntry[]} */
   let entries = [];
   try {
@@ -347,6 +386,8 @@ export async function renderLibraryScreen() {
     problem ||=
       "Saved armies aren't available in this browser: an army you upload can't be saved, but you can still play it.";
   }
+  // left for another screen while the library loaded
+  if (location.pathname !== path) return;
   const shown = problem;
   problem = "";
   const hasArmies = entries.some((e) => e.type === "army");
@@ -383,7 +424,9 @@ function bindList(entries) {
   const app = getApp();
   const byId = new Map(entries.map((e) => [e.id, e]));
   app.querySelector("#add-army-btn")?.addEventListener("click", () => {
-    app.querySelector("#upload-section")?.classList.toggle("hidden");
+    const box = app.querySelector("#upload-section");
+    if (box?.classList.toggle("hidden") === false)
+      box.scrollIntoView?.({ behavior: "smooth", block: "start" });
   });
   app.querySelector("#resume-btn")?.addEventListener("click", () => {
     navigate("/army");

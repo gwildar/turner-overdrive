@@ -58,8 +58,8 @@ async function withStore(mode, work) {
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error);
     });
-    const result = await work(tx.objectStore(STORE));
-    await done;
+    // both awaited together: a failed transaction is never left unhandled
+    const [result] = await Promise.all([work(tx.objectStore(STORE)), done]);
     return result;
   } finally {
     db.close();
@@ -248,11 +248,12 @@ export async function deleteFolder(id, { deleteArmies }) {
   const inside = (await listEntries()).filter(
     (e) => e.type === "army" && e.folderId === id,
   );
-  await withStore("readwrite", async (s) => {
+  // requests issued together: no awaiting inside the transaction
+  await withStore("readwrite", (s) => {
     for (const e of inside)
-      if (deleteArmies) await request(s.delete(e.id));
-      else await request(s.put({ ...e, folderId: null }));
-    await request(s.delete(id));
+      if (deleteArmies) s.delete(e.id);
+      else s.put({ ...e, folderId: null });
+    s.delete(id);
   });
 }
 

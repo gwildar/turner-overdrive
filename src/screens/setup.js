@@ -1,17 +1,9 @@
 import { WHATS_NEW, WHATS_NEW_FIXES } from "../data/whats-new.js";
 import { resumeGamePath } from "../resume.js";
 import { version } from "../../package.json";
-import {
-  importArmy,
-  convertArmyFile,
-  loadStoredArmy,
-  getCasters,
-} from "../army.js";
+import { loadStoredArmy, getCasters } from "../army.js";
 import { unitLabel } from "../utils/unit-name.js";
 import {
-  clearArmy,
-  saveSpellSelections,
-  resetGame,
   getFirstTurn,
   getSupplementVersion,
   saveSupplementVersion,
@@ -23,10 +15,9 @@ import {
 
 import { formatSlug } from "../helpers.js";
 import { navigate } from "../navigate.js";
-import { validateArmy } from "../army-validation.js";
 import { getApp, renderScreen } from "./_app.js";
 import { roleTags } from "../utils/roles.js";
-import { byId, dataOf } from "../dom.js";
+import { dataOf } from "../dom.js";
 
 /** @type {import("../types").ArmyWarning[]} */
 let currentWarnings = [];
@@ -38,13 +29,13 @@ export function setCurrentWarnings(w) {
   currentWarnings = w;
 }
 
-export function renderSetupScreen() {
-  renderScreen(() => {
-    const army = loadStoredArmy();
-    const wasRecovered = sessionStorage.getItem("tow-recovered");
-    sessionStorage.removeItem("tow-recovered");
-
-    getApp().innerHTML = `
+/**
+ * The start screens' frame: the header (title, About) and What's New
+ * around their main content
+ * @param {string} main
+ */
+export function homeShell(main) {
+  return `
       <div class="min-h-dvh flex flex-col">
         <header class="bg-wh-surface p-4 border-b border-wh-border">
           <div class="flex justify-between items-center max-w-2xl mx-auto">
@@ -54,25 +45,36 @@ export function renderSetupScreen() {
             </div>
           </div>
         </header>
-  
+
         <main class="flex-1 p-4 max-w-2xl mx-auto w-full">
-          ${wasRecovered ? `<p class="text-wh-red text-sm text-center mt-4 mb-2">Your saved army couldn't be loaded and has been cleared. Please re-upload your army.</p>` : ""}
           ${renderWhatsNew()}
-          ${army ? renderArmySummary(army, currentWarnings) : renderUploadSection()}
+          ${main}
         </main>
       </div>
-  
     `;
+}
 
-    if (army) {
-      bindArmyActions();
-    } else {
-      bindUpload();
-    }
+/** The header's About button */
+export function bindHomeShell() {
+  document.getElementById("about-btn")?.addEventListener("click", () => {
+    navigate("/about");
+  });
+}
 
-    document.getElementById("about-btn")?.addEventListener("click", () => {
-      navigate("/about");
-    });
+/**
+ * The army being played (/army): its units, warnings and rules version,
+ * and Start or Continue Game. Without one, the army library.
+ */
+export function renderSetupScreen() {
+  const army = loadStoredArmy();
+  if (!army) {
+    navigate("/");
+    return;
+  }
+  renderScreen(() => {
+    getApp().innerHTML = homeShell(renderArmySummary(army, currentWarnings));
+    bindArmyActions();
+    bindHomeShell();
 
     for (const select of document.querySelectorAll(
       "select[data-supplement-composition]",
@@ -116,7 +118,7 @@ function renderSupplementVersionPicker(army) {
     </label>`;
 }
 
-function renderWhatsNew() {
+export function renderWhatsNew() {
   /** @param {string} title */
   const heading = (title) =>
     `<p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">${title}</p>`;
@@ -139,46 +141,6 @@ function renderWhatsNew() {
         ${notes.join("")}
       </div>
     </details>
-  `;
-}
-
-function renderUploadSection() {
-  return `
-    <div class="mt-8">
-      <p class="text-base text-wh-muted text-center mb-4">Phase-by-phase rules companion for Warhammer: The Old World.<br />Import your army list to get started.</p>
-      <div id="drop-zone"
-        class="border-2 border-dashed border-wh-border rounded-xl p-12 text-center
-               hover:border-wh-accent transition-colors cursor-pointer">
-        <div class="text-4xl mb-4">&#128193;</div>
-        <p class="text-lg mb-2">Drop your army file here</p>
-        <p class="text-wh-muted text-sm mb-2"><span class="text-wh-accent font-mono">.owb.json</span> from Old World Builder, or <span class="text-wh-accent font-mono">.bb.json</span> from Battle Builder</p>
-        <p class="text-wh-muted text-sm mb-4">or click to browse</p>
-        <input type="file" id="file-input" accept=".json,.owb" class="hidden" />
-        <button id="browse-btn"
-          class="bg-wh-accent text-wh-bg px-6 py-2 rounded-lg font-semibold hover:bg-wh-accent-dim transition-colors">
-          Choose File
-        </button>
-      </div>
-      <p id="upload-error" class="text-wh-red text-sm mt-2 hidden"></p>
-
-      <div class="mt-8 p-4 bg-wh-surface rounded-lg border border-wh-border">
-        <h3 class="font-semibold text-wh-accent mb-2">How to get your army file</h3>
-        <p class="text-xs text-wh-muted mb-2 font-semibold uppercase tracking-wide">Old World Builder</p>
-        <ol class="text-sm text-wh-muted space-y-1 list-decimal list-inside">
-          <li>Go to <a href="https://old-world-builder.com" target="_blank" rel="noopener noreferrer" class="text-wh-accent hover:underline">Old World Builder</a> (old-world-builder.com)</li>
-          <li>Create or open your army list</li>
-          <li>Export as <span class="font-mono text-wh-text">.owb.json</span></li>
-          <li>Upload the file here</li>
-        </ol>
-        <p class="text-xs text-wh-muted mt-3 mb-2 font-semibold uppercase tracking-wide">Battle Builder</p>
-        <ol class="text-sm text-wh-muted space-y-1 list-decimal list-inside">
-          <li>Go to <a href="https://oldworldrankings.com/builder/" target="_blank" rel="noopener noreferrer" class="text-wh-accent hover:underline">Battle Builder</a> (oldworldrankings.com/builder)</li>
-          <li>Open your army list and export it as <span class="font-mono text-wh-text">.bb.json</span></li>
-          <li>Upload the file here</li>
-        </ol>
-      </div>
-
-    </div>
   `;
 }
 
@@ -249,10 +211,10 @@ export function renderArmySummary(army, warnings = []) {
                    hover:bg-wh-accent-dim transition-colors">
             ${getFirstTurn() ? "Continue Game" : "Start Game"}
           </button>
-          <button id="replace-army-btn"
+          <button id="back-to-armies-btn"
             class="bg-wh-card text-wh-muted px-4 py-3 rounded-lg border border-wh-border
                    hover:text-wh-text hover:border-wh-accent transition-colors">
-            Replace
+            Back to armies
           </button>
         </div>
       </div>
@@ -316,67 +278,6 @@ function renderUnitList(army) {
   return html;
 }
 
-function bindUpload() {
-  const dropZone = byId("drop-zone");
-  const fileInput = /** @type {HTMLInputElement} */ (byId("file-input"));
-  const browseBtn = byId("browse-btn");
-  const errorEl = byId("upload-error");
-
-  browseBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    fileInput.click();
-  });
-  dropZone.addEventListener("click", () => fileInput.click());
-
-  dropZone.addEventListener("dragover", (e) => {
-    e.preventDefault();
-    dropZone.classList.add("border-wh-accent", "bg-wh-card");
-  });
-  dropZone.addEventListener("dragleave", () => {
-    dropZone.classList.remove("border-wh-accent", "bg-wh-card");
-  });
-  dropZone.addEventListener("drop", (e) => {
-    e.preventDefault();
-    dropZone.classList.remove("border-wh-accent", "bg-wh-card");
-    const file = e.dataTransfer?.files[0];
-    if (file) handleFile(file, errorEl);
-  });
-
-  fileInput.addEventListener("change", () => {
-    const file = fileInput.files?.[0];
-    if (file) handleFile(file, errorEl);
-  });
-}
-
-/**
- * @param {File} file
- * @param {HTMLElement} errorEl
- */
-function handleFile(file, errorEl) {
-  const reader = new FileReader();
-  reader.onload = async () => {
-    try {
-      const original = JSON.parse(String(reader.result));
-      const json = await convertArmyFile(original);
-      const army = importArmy(json, original);
-      currentWarnings = validateArmy(json, army);
-      const casters = getCasters(army);
-      /** @type {import("../types").SpellSelections} */
-      const selections = {};
-      for (const c of casters) {
-        selections[c.id] = {};
-      }
-      saveSpellSelections(selections);
-      resetGame();
-      renderSetupScreen();
-    } catch (err) {
-      errorEl.textContent = `Failed to parse file: ${err instanceof Error ? err.message : String(err)}`;
-      errorEl.classList.remove("hidden");
-    }
-  };
-  reader.readAsText(file);
-}
-
 function bindArmyActions() {
   document.getElementById("start-game-btn")?.addEventListener("click", () => {
     const firstTurn = getFirstTurn();
@@ -389,11 +290,9 @@ function bindArmyActions() {
     }
   });
 
-  document.getElementById("replace-army-btn")?.addEventListener("click", () => {
-    clearArmy();
-    currentWarnings = [];
-    renderSetupScreen();
-  });
+  document
+    .getElementById("back-to-armies-btn")
+    ?.addEventListener("click", () => navigate("/"));
 
   document
     .getElementById("dismiss-warnings-btn")

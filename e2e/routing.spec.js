@@ -39,8 +39,8 @@ test("an unknown path, and Continue Game, return to the game", async ({
   await page.goto("/no/such/page");
   await expect(stepTitle(page)).toHaveText("Conjuration");
 
-  // reopening the app on the start screen
-  await page.goto("/");
+  // reopening the app on the army's screen
+  await page.goto("/army");
   await page.click("#start-game-btn");
   await expect(stepTitle(page)).toHaveText("Conjuration");
 });

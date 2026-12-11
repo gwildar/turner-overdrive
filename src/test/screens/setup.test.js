@@ -1,5 +1,4 @@
 import { find } from "../../dom.js";
-import { WHATS_NEW, WHATS_NEW_FIXES } from "../../data/whats-new.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   renderSetupScreen,
@@ -10,69 +9,28 @@ import { renderSpellSelectionScreen } from "../../screens/spell-selection-screen
 import { loadArmy, getApp } from "../helpers.js";
 import * as Nav from "../../navigate.js";
 import { displayUnitName } from "../../utils/unit-name.js";
-import { version } from "../../../package.json";
 import { saveFirstTurn } from "../../state.js";
 
 describe("Setup Screen", () => {
   describe("without army", () => {
-    it("the title has no version number (it's on the About page)", () => {
+    it("goes to the army library", () => {
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
       renderSetupScreen();
-      expect(find(getApp(), "h1").textContent.trim()).toBe("Turner Overdrive");
+      expect(Nav.navigate).toHaveBeenCalledWith("/");
+      vi.restoreAllMocks();
     });
+  });
 
-    it("the title sits on the left of the header", () => {
+  describe("Back to armies", () => {
+    it("goes to the army library", () => {
+      loadArmy("bretonnia");
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
       renderSetupScreen();
-      const h1 = find(getApp(), "h1");
-      expect(h1.previousElementSibling).toBeNull();
-      expect(h1.className).toContain("text-left");
-    });
-
-    it("labels What's New with the full current version", () => {
-      renderSetupScreen();
-      expect(getApp().textContent).toContain(`What's New — v${version}`);
-    });
-
-    it("shows this release's notes from data/whats-new.js", () => {
-      renderSetupScreen();
-      const notes = find(getApp(), "details").textContent;
-      for (const { title } of WHATS_NEW) expect(notes).toContain(title);
-      if (WHATS_NEW_FIXES.length) expect(notes).toContain("Fixes");
-    });
-
-    it("links to report an issue, without the testers call-out", () => {
-      renderSetupScreen();
-      const app = getApp();
-      expect(app.textContent).not.toContain("Help improve coverage");
-      const link = app.querySelector('a[href$="/turner-overdrive/issues"]');
-      expect(link?.textContent).toContain("Report an issue");
-    });
-
-    it("links to Old World Builder at its real address", () => {
-      renderSetupScreen();
-      const app = getApp();
-      expect(app.textContent).not.toContain("oldworldbuilder.com");
-      expect(
-        app.querySelector('a[href="https://old-world-builder.com"]'),
-      ).toBeTruthy();
-    });
-
-    it("shows upload section", () => {
-      renderSetupScreen();
-      const app = getApp();
-      expect(app.querySelector("#drop-zone")).toBeTruthy();
-      expect(app.querySelector("#file-input")).toBeTruthy();
-      expect(app.querySelector("#browse-btn")).toBeTruthy();
-    });
-
-    it("shows instructions", () => {
-      renderSetupScreen();
-      expect(getApp().textContent).toContain("Old World Builder");
-      expect(getApp().textContent).toContain(".owb.json");
-    });
-
-    it("shows app title", () => {
-      renderSetupScreen();
-      expect(getApp().textContent).toContain("Turner Overdrive");
+      const btn = find(getApp(), "#back-to-armies-btn");
+      expect(btn.textContent?.trim()).toBe("Back to armies");
+      btn.click();
+      expect(Nav.navigate).toHaveBeenCalledWith("/");
+      vi.restoreAllMocks();
     });
   });
 
@@ -113,9 +71,9 @@ describe("Setup Screen", () => {
       saveFirstTurn(null);
     });
 
-    it("shows Replace button", () => {
+    it("shows the Back to armies button", () => {
       renderSetupScreen();
-      expect(getApp().querySelector("#replace-army-btn")).toBeTruthy();
+      expect(getApp().querySelector("#back-to-armies-btn")).toBeTruthy();
     });
 
     it("lists unit names", () => {
@@ -273,11 +231,11 @@ describe("Spell Selection Screen — navigation", () => {
     vi.restoreAllMocks();
   });
 
-  it("has a prev-btn that navigates back to setup screen", () => {
+  it("has a prev-btn that navigates back to the army", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderSpellSelectionScreen(army);
     find(getApp(), "#prev-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/");
+    expect(Nav.navigate).toHaveBeenCalledWith("/army");
   });
 
   it("has a next-btn that navigates to unit assignment", () => {

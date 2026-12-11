@@ -8,8 +8,19 @@ import {
   clearArmy,
   saveActiveLore,
   saveSupplementVersion,
+  saveFirstTurn,
+  saveCharacterAssignments,
+  saveFormationWidth,
+  saveScenarioOptions,
+  saveSpellSelections,
+  saveActiveLibraryId,
+  getActiveLibraryId,
+  hasGameInProgress,
+  clearAll,
+  STORAGE_VERSION,
 } from "../state.js";
-import { renderSetupScreen } from "../screens/setup.js";
+import { addArmy, listEntries } from "../library.js";
+import { renderLibraryScreen } from "../screens/library.js";
 import lizardmenJson from "./fixtures/lizardmen.owb.json";
 import deRenegadeDraftJson from "./fixtures/de-renegade-draft.owb.json";
 
@@ -72,12 +83,54 @@ describe("army storage — raw file is stored and re-parsed on load", () => {
     expect(getArmySource()).toEqual(lizardmenJson);
   });
 
-  it("clears a stored army that no longer parses, and tells the user on the setup screen", () => {
+  it("clears a stored army that no longer parses, and tells the user on the army library", async () => {
     saveArmySource({ not: "an army" });
     expect(loadStoredArmy()).toBeNull();
     expect(getArmySource()).toBeNull();
 
-    renderSetupScreen();
+    await renderLibraryScreen();
     expect(byId("app").textContent).toContain("Please re-upload your army");
+  });
+});
+
+describe("the active library entry and a game in progress", () => {
+  it("no game is in progress right after importing an army", async () => {
+    const { loadArmy } = await import("./helpers.js");
+    loadArmy("dark-elves");
+    expect(hasGameInProgress()).toBe(false);
+  });
+
+  it.each([
+    ["a first turn", () => saveFirstTurn("you")],
+    [
+      "a character joined to a unit",
+      () => saveCharacterAssignments({ a: "b" }),
+    ],
+    ["a formation width", () => saveFormationWidth("u", 5)],
+    ["scenario options", () => saveScenarioOptions({})],
+    ["a spell chosen", () => saveSpellSelections({ u: { fireball: true } })],
+    ["a lore chosen", () => saveActiveLore("u", "lore-of-fire")],
+  ])("a game is in progress after %s", (_, set) => {
+    importArmy(lizardmenJson);
+    saveSpellSelections({ u: {} });
+    set();
+    expect(hasGameInProgress()).toBe(true);
+  });
+
+  it("remembers which library entry is being played; clearAll forgets", () => {
+    saveActiveLibraryId("army-1");
+    expect(getActiveLibraryId()).toBe("army-1");
+    clearAll();
+    expect(getActiveLibraryId()).toBeNull();
+  });
+
+  it("the storage version is 13", () => {
+    expect(STORAGE_VERSION).toBe("13");
+  });
+
+  it("a full wipe of saved games leaves the army library", async () => {
+    const entry = await addArmy(lizardmenJson);
+    clearAll();
+    expect((await listEntries()).map((e) => e.id)).toEqual([entry.id]);
   });
 });

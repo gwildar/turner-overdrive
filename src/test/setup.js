@@ -1,4 +1,6 @@
 import { defined } from "./typed.js";
+import "fake-indexeddb/auto";
+import { IDBFactory } from "fake-indexeddb";
 import { beforeEach } from "vitest";
 
 // jsdom does not implement HTMLDialogElement.show/showModal/close — polyfill them
@@ -26,4 +28,6 @@ beforeEach(() => {
   defined(document.getElementById("app")).innerHTML = "";
   // Clear localStorage
   localStorage.clear();
+  // A fresh saved-army library (IndexedDB) for each test
+  globalThis.indexedDB = new IDBFactory();
 });

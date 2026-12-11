@@ -3,6 +3,17 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.30.0 (2026-12-11)
+
+### New
+
+- **Stone Thrower Misfires**: A Field Trebuchet, Stone Thrower, Goblin-Hewer or Plagueclaw Catapult now brings the Stone Thrower Misfire table to the shooting screen.
+
+### Fixes
+
+- Two Obsidian Lodestones give Magic Resistance (-2), and three (-3).
+- A unit shows the best Magic Resistance of anyone in it, such as a joined Paladin's, while they're alive.
+
 ## 5.29.0 (2026-12-11)
 
 ### New

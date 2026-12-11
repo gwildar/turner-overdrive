@@ -200,7 +200,7 @@ describe("POST /api/feedback", () => {
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({
       ok: false,
-      error: "Links aren't allowed: please remove them",
+      error: "Links aren't allowed: please remove them.",
     });
     expect(env.AI.run).not.toHaveBeenCalled();
     expect(env.EMAIL.send).not.toHaveBeenCalled();

@@ -54,7 +54,7 @@ describe("Feedback screen", () => {
       "What's wrong, missing, or good?",
     );
     expect(text).toContain("Your email (optional, if you'd like a reply)");
-    expect(text).toContain("Text only: links are removed.");
+    expect(text).toContain("Text only: no links.");
     expect(text).toContain(
       "Sent to the developer by email. Checked for spam by Cloudflare, not stored.",
     );
@@ -78,7 +78,7 @@ describe("Feedback screen", () => {
     el("#feedback-send").click();
     await settle();
     expect(el("#feedback-status").textContent).toBe(
-      "Links aren't allowed: please remove them",
+      "Links aren't allowed: please remove them.",
     );
     expect(fetchMock).not.toHaveBeenCalled();
   });

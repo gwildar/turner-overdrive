@@ -62,7 +62,7 @@ that fills up with spam.
     `0 / 2000` count
   - an optional email field, "Your email (optional, if you'd like a
     reply)"
-  - a Send button, and the line "Text only: links are removed."
+  - a Send button, and the line "Text only: no links."
   - under it, the privacy line: "Sent to the developer by email.
     Checked for spam by Cloudflare, not stored."
   - Back returns to the previous screen (history back). With no
@@ -115,9 +115,8 @@ Screening runs in this order. Each step that refuses returns 400, or
 4. **Text rules:**
    - `message` is 10–2000 characters after trimming.
    - No `http://`, `https://`, `www.`, or anything that looks like
-     `<tag>`. The app's "links are removed" line is a promise, but the
-     Worker refuses rather than editing, and says why ("Links aren't
-     allowed: please remove them").
+     `<tag>`. The Worker refuses rather than editing, and says why
+     ("Links aren't allowed: please remove them.").
    - `email`, if given, must look like an address and be under 254
      characters.
 5. **Content check:** Workers AI with a small text model, asked whether

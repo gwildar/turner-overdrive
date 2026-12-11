@@ -23,7 +23,7 @@ describe("feedback text rules", () => {
     "go to www.example.com now",
   ])("refuses a link: %s", (message) =>
     expect(checkFeedback({ message })).toBe(
-      "Links aren't allowed: please remove them",
+      "Links aren't allowed: please remove them.",
     ),
   );
 

@@ -33,10 +33,10 @@ ratelimits), Turnstile.
 - **Copy, verbatim:**
   - Placeholder: "What's wrong, missing, or good?"
   - Email field: "Your email (optional, if you'd like a reply)"
-  - Under Send: "Text only: links are removed." and "Sent to the
+  - Under Send: "Text only: no links." and "Sent to the
     developer by email. Checked for spam by Cloudflare, not stored."
   - Results: "Thanks, sent." / "Preview: not sent." / "You're offline"
-    / "Links aren't allowed: please remove them"
+    / "Links aren't allowed: please remove them."
   - Footer link: "Send feedback →"
 - **Email:**
   - Subject: `[Turner Overdrive] Feedback`, or `[Turner Overdrive]
@@ -117,7 +117,7 @@ describe("feedback text rules", () => {
     "go to www.example.com now",
   ])("refuses a link: %s", (message) =>
     expect(checkFeedback({ message })).toBe(
-      "Links aren't allowed: please remove them",
+      "Links aren't allowed: please remove them.",
     ),
   );
   it("refuses HTML", () =>

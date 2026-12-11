@@ -126,7 +126,7 @@ export function renderFeedbackScreen() {
 
           <button id="feedback-send" class="w-full py-3 rounded-lg bg-wh-accent text-wh-bg font-bold disabled:opacity-50">Send</button>
           <p id="feedback-status" role="status" class="text-sm text-wh-text min-h-5"></p>
-          <p class="text-xs text-wh-muted">Text only: links are removed.</p>
+          <p class="text-xs text-wh-muted">Text only: no links.</p>
           <p class="text-xs text-wh-muted">Sent to the developer by email. Checked for spam by Cloudflare, not stored.</p>
         </main>
       </div>

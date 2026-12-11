@@ -5,12 +5,12 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Your Army Library`,
-    text: `Every army you upload is now saved on this device. The first screen lists them: tap one to play it, no hunting for files. Sort them into folders, and rename or delete them from the ⋯ menu. Uploading a list you already have offers to replace it.`,
+    title: `Send Feedback`,
+    text: `Found a missing rule or a wrong stat? Tap "Send feedback →" at the foot of any screen and tell me, no GitHub account needed. Add your email if you'd like a reply.`,
   },
   {
-    title: `Upload Your Army Again`,
-    text: `This update clears the army you had loaded, and any game in progress. Upload your lists once more and they stay saved from then on.`,
+    title: `Skirmishers by Default`,
+    text: `A unit that can take Open Order or Skirmish now starts in Skirmish on the Formations screen.`,
   },
 ];
 
@@ -18,4 +18,7 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [];
+export const WHATS_NEW_FIXES = [
+  `Options bought for a command model, like a Grail Monk's Blessed Triptych, now count towards a unit's points.`,
+  `A rider's own armour save on a mount with none of its own (a Barded Pegasus) is no longer flagged as wasted armour.`,
+];

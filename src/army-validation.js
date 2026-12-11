@@ -194,7 +194,7 @@ function checkExilesMissingVow(rawJson) {
 /** @type {Check} */
 function checkMountArmourSaveOverride(_rawJson, army) {
   return army.units.flatMap((u) =>
-    u.armourSaveFromMount && u.mount && u.mount.as !== undefined
+    u.armourSaveFromMount && u.mount && u.mount.as != null
       ? [
           {
             unitName: u.name,

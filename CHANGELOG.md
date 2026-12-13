@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.31.1 (2026-12-13)
+
+### Fixes
+
+- The app icon is now the wizard cat on a blue background, so its whiskers show on dark browser tabs and home screens.
+
 ## 5.31.0 (2026-12-13)
 
 ### New

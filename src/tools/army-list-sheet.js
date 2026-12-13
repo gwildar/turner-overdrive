@@ -7,6 +7,7 @@
 import { loadStoredArmy } from "../army.js";
 import { plainChip, renderChip, escapeAttr } from "../context/chips.js";
 import { LORES } from "../data/spells.js";
+import { RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { roleIcons } from "../utils/roles.js";
 
@@ -130,6 +131,33 @@ function kitLine(u) {
     ${items.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1">${items.join("")}</div>` : ""}`;
 }
 
+/**
+ * Each shooting weapon in its kit: range, S and AP, then its rules as chips.
+ * The long description strings in a weapon's rules are left out.
+ * @param {import("../types").Unit} u
+ */
+function weaponLines(u) {
+  const seen = new Set();
+  const lines = [];
+  for (const e of u.stats?.[0]?.equipment ?? []) {
+    const key = e
+      .replace(/\s*\{[^}]*\}/g, "")
+      .trim()
+      .toLowerCase();
+    const w = getWeapon(RANGED_WEAPONS, key);
+    if (!w || seen.has(w)) continue;
+    seen.add(w);
+    const rules = (w.rules ?? [])
+      .filter((r) => r.length <= 50)
+      .map((r) => chipOrText(r, u.name));
+    lines.push(`<div class="mt-1.5" data-weapon-line>
+      <div class="text-xs text-wh-text">${w.name} <span class="font-mono text-wh-muted">${w.range ?? "-"} · S ${w.s ?? "-"} · AP ${w.ap ?? "-"}</span></div>
+      ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-0.5">${rules.join("")}</div>` : ""}
+    </div>`);
+  }
+  return lines.join("");
+}
+
 /** @param {import("../types").Unit} u */
 function unitCard(u) {
   const name = u.customName ? u.name : displayUnitName(u.name, u.strength ?? 1);
@@ -148,6 +176,7 @@ function unitCard(u) {
         <span class="shrink-0 font-mono text-[11px] text-wh-muted">${u.points} pts</span>
       </div>
       ${kitLine(u)}
+      ${weaponLines(u)}
       ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5"><span class="text-[11px] text-wh-accent-dim">${u.mount ? `${name} rules` : "Special rules"}</span>${rules.join("")}</div>` : ""}
       ${mountRules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1.5" data-mount-rules><span class="text-[11px] text-wh-accent-dim">${u.mount?.name} rules</span>${mountRules.join("")}</div>` : ""}
       ${profileTable(profileLines(u))}

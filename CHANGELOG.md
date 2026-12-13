@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.30.1 (2026-12-13)
+
+### Fixes
+
+- The army list shows each shooting weapon's range, S and AP, with its rules as chips. A Bombard shows S8.
+
 ## 5.30.0 (2026-12-11)
 
 ### New

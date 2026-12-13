@@ -15,6 +15,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `The army list shows each shooting weapon's range, S and AP, with its rules as chips. A Bombard shows S8.`,
   `Two Obsidian Lodestones give Magic Resistance (-2), and three (-3).`,
   `A unit shows the best Magic Resistance of anyone in it, such as a joined Paladin's, while they're alive.`,
 ];

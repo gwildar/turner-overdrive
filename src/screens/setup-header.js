@@ -1,4 +1,5 @@
 import { confirmNewGame } from "./game-header.js";
+import { armyListButton } from "../tools/launchers.js";
 
 const SETUP_PHASES = [
   { id: "spells", label: "Select Spells", bg: "bg-wh-setup-spells" },
@@ -24,6 +25,7 @@ export function renderSetupHeader(army, currentPhaseId) {
           <span class="text-sm text-wh-accent hidden sm:inline">${army.name}</span>
         </div>
         <div class="flex items-center gap-3">
+          ${armyListButton()}
           <button id="setup-new-game-btn"
             class="text-xs text-wh-muted hover:text-wh-red border border-wh-border px-2 py-1 rounded transition-colors">
             New Game

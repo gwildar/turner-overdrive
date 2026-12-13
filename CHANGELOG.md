@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.31.0 (2026-12-13)
+
+### New
+
+- **Army List During Setup**: The 📜 army list button is now in the top bar of every setup screen, next to New Game.
+
 ## 5.30.1 (2026-12-13)
 
 ### Fixes

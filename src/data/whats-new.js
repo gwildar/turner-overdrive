@@ -15,5 +15,5 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `The app icon is now the wizard cat on a blue background, so its whiskers show on dark browser tabs and home screens.`,
+  `The app icon is now the wizard cat on a blue background, so its whiskers show on dark browser tabs and home screens. The cat also sits next to the title on the start screen.`,
 ];

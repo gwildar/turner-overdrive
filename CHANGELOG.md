@@ -7,7 +7,7 @@ also its GitHub Release's notes.
 
 ### Fixes
 
-- The app icon is now the wizard cat on a blue background, so its whiskers show on dark browser tabs and home screens.
+- The app icon is now the wizard cat on a blue background, so its whiskers show on dark browser tabs and home screens. The cat also sits next to the title on the start screen.
 
 ## 5.31.0 (2026-12-13)
 

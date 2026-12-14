@@ -735,6 +735,10 @@ export interface SpellSelectionMode {
   wizardingHat: boolean;
   /** Cursed Coven: only one spell. */
   maxSpells: number | null;
+  /** Spells items add beyond the Level of Wizardry. */
+  extraSpells: number;
+  /** Most spells it may know; set once its Level is known, null if unknown. */
+  spellLimit: number | null;
 }
 
 export interface Unit {

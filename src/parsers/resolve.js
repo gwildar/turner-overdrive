@@ -1155,6 +1155,31 @@ export const computeImpactHits = (mount, specialRules) =>
   mount?.impactHits || ruleValue(specialRules, "Impact Hits");
 
 /**
+ * Items that let a Wizard know one more spell than its Level of Wizardry
+ * (Lore Familiar and Arcane Familiar change which spells, not how many;
+ * Lady Elisse's and the Grand Cathay items change how many are signature
+ * spells, not the total)
+ */
+const EXTRA_SPELL_ITEMS = [
+  "tome of midnight",
+  "silvery wand",
+  "spell familiar",
+];
+
+/**
+ * How many spells a Wizard may know: its Level of Wizardry and what items
+ * add, one for a Wizarding Hat or the Cursed Coven; null when unknown
+ * @param {import("../types").SpellSelectionMode} mode
+ * @param {number | null | undefined} level
+ * @returns {number | null}
+ */
+export function spellLimitOf(mode, level) {
+  if (mode.wizardingHat) return 1;
+  if (mode.maxSpells != null) return mode.maxSpells;
+  return level ? level + mode.extraSpells : null;
+}
+
+/**
  * Derive spell selection behaviour from resolved magic items and special rules.
  * @param {import("../types").ResolvedMagicItem[]} magicItems
  * @param {import("../types").ResolvedRule[]} specialRules
@@ -1167,5 +1192,7 @@ export function deriveSpellSelectionMode(magicItems, specialRules) {
     multiLore: itemNames.includes("arcane familiar"),
     wizardingHat: itemNames.includes("wizarding hat"),
     maxSpells: specialRules.some((r) => r.id === "cursed coven") ? 1 : null,
+    extraSpells: itemNames.filter((n) => EXTRA_SPELL_ITEMS.includes(n)).length,
+    spellLimit: null,
   };
 }

@@ -1,6 +1,6 @@
 import { partial } from "./typed.js";
 import { describe, it, expect } from "vitest";
-import { deriveSpellSelectionMode } from "../parsers/resolve.js";
+import { deriveSpellSelectionMode, spellLimitOf } from "../parsers/resolve.js";
 
 describe("deriveSpellSelectionMode", () => {
   it("returns defaults when no relevant items or rules", () => {
@@ -9,6 +9,8 @@ describe("deriveSpellSelectionMode", () => {
       multiLore: false,
       wizardingHat: false,
       maxSpells: null,
+      extraSpells: 0,
+      spellLimit: null,
     });
   });
 
@@ -22,6 +24,8 @@ describe("deriveSpellSelectionMode", () => {
       multiLore: false,
       wizardingHat: false,
       maxSpells: null,
+      extraSpells: 0,
+      spellLimit: null,
     });
   });
 
@@ -35,6 +39,8 @@ describe("deriveSpellSelectionMode", () => {
       multiLore: true,
       wizardingHat: false,
       maxSpells: null,
+      extraSpells: 0,
+      spellLimit: null,
     });
   });
 
@@ -48,6 +54,8 @@ describe("deriveSpellSelectionMode", () => {
       multiLore: false,
       wizardingHat: false,
       maxSpells: 1,
+      extraSpells: 0,
+      spellLimit: null,
     });
   });
 
@@ -70,5 +78,40 @@ describe("deriveSpellSelectionMode", () => {
       [],
     );
     expect(result.multiLore).toBe(true);
+  });
+
+  it("counts items that add a spell", () => {
+    const result = deriveSpellSelectionMode(
+      [
+        partial({ name: "Silvery Wand", type: "arcane-item" }),
+        partial({ name: "Tome of Midnight", type: "arcane-item" }),
+      ],
+      [],
+    );
+    expect(result.extraSpells).toBe(2);
+  });
+});
+
+describe("spellLimitOf", () => {
+  const mode = (/** @type {object} */ over) => ({
+    ...deriveSpellSelectionMode([], []),
+    ...over,
+  });
+
+  it("is the Level of Wizardry", () => {
+    expect(spellLimitOf(mode({}), 3)).toBe(3);
+  });
+
+  it("adds what items give", () => {
+    expect(spellLimitOf(mode({ extraSpells: 1 }), 2)).toBe(3);
+  });
+
+  it("is 1 for the Cursed Coven and a Wizarding Hat", () => {
+    expect(spellLimitOf(mode({ maxSpells: 1 }), 2)).toBe(1);
+    expect(spellLimitOf(mode({ wizardingHat: true }), 1)).toBe(1);
+  });
+
+  it("is unknown without a Level", () => {
+    expect(spellLimitOf(mode({}), null)).toBeNull();
   });
 });

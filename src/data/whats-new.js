@@ -14,4 +14,6 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [];
+export const WHATS_NEW_FIXES = [
+  `The app icon's blue is darker, and the cat next to the title on the start screen is now in a circle.`,
+];

@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.32.1 (2026-12-14)
+
+### Fixes
+
+- The app icon's blue is darker, and the cat next to the title on the start screen is now in a circle.
+
 ## 5.32.0 (2026-12-14)
 
 ### New

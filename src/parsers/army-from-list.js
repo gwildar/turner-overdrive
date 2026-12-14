@@ -518,6 +518,32 @@ function withRuneStats(stats, mods) {
 }
 
 /**
+ * A unit's profiles with its items' characteristic changes (Virtue of the
+ * Ideal: the bearer's first line; Pledge of Annihilation: every model of the
+ * unit, not its mount), to a maximum of 10. Runes are applied separately.
+ * @param {import("../types").UnitProfile[]} stats
+ * @param {import("../types").ResolvedMagicItem[]} items
+ */
+function withItemStatMods(stats, items) {
+  let out = stats;
+  for (const item of items) {
+    if (item.rune || !item.statMods) continue;
+    const mods = Object.entries(item.statMods);
+    const wholeUnit = item.type === "pledge";
+    out = out.map((line, i) => {
+      if (wholeUnit ? line.Ld === "-" : i !== 0) return line;
+      const next = /** @type {any} */ ({ ...line });
+      for (const [stat, by] of mods) {
+        const n = parseInt(next[stat], 10);
+        if (!Number.isNaN(n)) next[stat] = `${Math.min(10, n + by)}`;
+      }
+      return next;
+    });
+  }
+  return out;
+}
+
+/**
  * A unit's profiles with its rules' characteristic changes (Celestial
  * Dragon Guard: +1 WS and Ld, to a maximum of 10); not a mount's line
  * @param {import("../types").UnitProfile[]} stats
@@ -732,7 +758,10 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     category: u.category,
     strength: u.strength,
     points: u.points,
-    stats: withRuneStats(withStatMods(stats, specialRules), runic.statMods),
+    stats: withRuneStats(
+      withItemStatMods(withStatMods(stats, specialRules), magicItems),
+      runic.statMods,
+    ),
     weapons: runic.weapons,
     shootingWeapons: runic.shootingWeapons,
     // its champion's runes: its weapon and characteristics

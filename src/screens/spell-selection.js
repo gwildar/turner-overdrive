@@ -394,9 +394,9 @@ function renderSpellCheckbox(
   const isChecked = unitSelections[spellKey];
 
   return `
-    <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer">
+    <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer has-disabled:opacity-40 has-disabled:cursor-not-allowed has-disabled:hover:bg-transparent">
       <input type="checkbox"
-        class="spell-checkbox accent-wh-purple"
+        class="spell-checkbox accent-wh-purple disabled:cursor-not-allowed"
         data-unit-id="${unitId}"
         data-spell-key="${spellKey}"
         ${hatPick ? "data-hat-pick" : ""}

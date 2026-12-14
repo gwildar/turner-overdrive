@@ -6,7 +6,7 @@
 export const WHATS_NEW = [
   {
     title: `Spell Limits on the Select Spells Screen`,
-    text: `A Wizard can now tick only as many spells as it knows: its Level of Wizardry, plus one for the Tome of Midnight, Silvery Wand or Spell Familiar. A Wizarding Hat or the Cursed Coven allows one. A counter by the name shows how many are chosen, and the other boxes are disabled until you untick one.`,
+    text: `A Wizard can now tick only as many spells as it knows: its Level of Wizardry, plus one for the Tome of Midnight, Silvery Wand or Spell Familiar. A Wizarding Hat or the Cursed Coven allows one. A counter by the name shows how many are chosen, and the other spells are greyed out until you untick one.`,
   },
 ];
 

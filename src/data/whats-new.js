@@ -5,8 +5,8 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Army List During Setup`,
-    text: `The 📜 army list button is now in the top bar of every setup screen, next to New Game.`,
+    title: `Virtues and Pledges Show in the Stat Line`,
+    text: `A Bretonnian model with the Virtue of the Ideal, or a unit with the Pledge of Annihilation, now shows the bonus in its stats on the combat screen.`,
   },
 ];
 
@@ -14,6 +14,4 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [
-  `The app icon is now the wizard cat on a blue background, so its whiskers show on dark browser tabs and home screens. The cat also sits next to the title on the start screen.`,
-];
+export const WHATS_NEW_FIXES = [];

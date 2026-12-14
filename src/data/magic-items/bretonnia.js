@@ -446,6 +446,7 @@ const ITEMS = [
     points: 45,
     effect:
       "Duke, Baron or Paladin only. +1 WS, +1 I, +1 A, +1 Ld. Cannot be General or join units.",
+    statMods: { WS: 1, I: 1, A: 1, Ld: 1 },
     phases: ["combat"],
   },
   {
@@ -636,6 +637,7 @@ const ITEMS = [
     points: 0,
     effect:
       "Knightly pledge (unit), 0-1 per army. +1 Weapon Skill. Should the unit destroy an enemy unit in combat, or run one down in a pursuit, it gains Hatred (all enemies) for the rest of the game. If it is able to declare a charge in its Declare Charges & Charge Reactions sub-phase, it must do so.",
+    statMods: { WS: 1 },
     phases: ["movement", "combat"],
     subPhases: ["declare-charges", "choose-fight"],
     yourTurnPhases: ["movement"],

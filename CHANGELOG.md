@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.32.0 (2026-12-14)
+
+### New
+
+- **Virtues and Pledges Show in the Stat Line**: A Bretonnian model with the Virtue of the Ideal, or a unit with the Pledge of Annihilation, now shows the bonus in its stats on the combat screen.
+
 ## 5.31.1 (2026-12-13)
 
 ### Fixes

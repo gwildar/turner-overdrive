@@ -18,6 +18,7 @@ import {
   CORE_RULESET,
   resolveStats,
   deriveSpellSelectionMode,
+  spellLimitOf,
   computeArmourSave,
   computeWard,
   computeRegen,
@@ -744,6 +745,11 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   if (hatWizard) lores.push(...HAT_LORES);
   else spellSelectionMode.wizardingHat = false;
   const isCaster = lores.length > 0;
+  if (isCaster)
+    spellSelectionMode.spellLimit = spellLimitOf(
+      spellSelectionMode,
+      hatWizard ? 1 : u.wizardLevel,
+    );
 
   /** @type {Omit<import("../types").Unit, "unitStrength">} */
   const unit = {

@@ -5,8 +5,8 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Virtues and Pledges Show in the Stat Line`,
-    text: `A Bretonnian model with the Virtue of the Ideal, or a unit with the Pledge of Annihilation, now shows the bonus in its stats on the combat screen.`,
+    title: `Spell Limits on the Select Spells Screen`,
+    text: `A Wizard can now tick only as many spells as it knows: its Level of Wizardry, plus one for the Tome of Midnight, Silvery Wand or Spell Familiar. A Wizarding Hat or the Cursed Coven allows one. A counter by the name shows how many are chosen, and the other spells are greyed out until you untick one.`,
   },
 ];
 
@@ -14,6 +14,4 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [
-  `The app icon's blue is darker, and the cat next to the title on the start screen is now in a circle.`,
-];
+export const WHATS_NEW_FIXES = [];

@@ -18,6 +18,19 @@ function wizardryBlock(caster) {
 }
 
 /**
+ * "2 / 3 spells" by a caster's name: red when over its limit (a saved
+ * selection from before the limit)
+ * @param {import("../types").Unit} caster
+ * @param {Record<string, boolean>} unitSelections
+ */
+function counterHtml(caster, unitSelections) {
+  const limit = caster.spellSelectionMode?.spellLimit;
+  if (!limit) return "";
+  const count = Object.values(unitSelections).filter(Boolean).length;
+  return `<span class="spell-count text-xs ml-auto ${count > limit ? "text-red-500" : "text-wh-muted"}" data-unit-id="${caster.id}" data-limit="${limit}">${count} / ${limit} spells</span>`;
+}
+
+/**
  * A badge by a caster's name: Lore Familiar, Arcane Familiar
  * @param {string} badge
  */
@@ -134,6 +147,7 @@ function renderCoreLoreCaster(caster, unitSelections) {
             <div class="flex items-center gap-2 mb-2">
               <span class="font-semibold text-wh-text">${caster.name}</span>
               ${canChoose ? badgeHtml("Lore Familiar") : ""}
+              ${counterHtml(caster, unitSelections)}
             </div>
 ${wizardryBlock(caster)}
 
@@ -164,6 +178,7 @@ ${indent}<div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0
 ${indent}  <div class="flex items-center gap-2 mb-2">
 ${indent}    <span class="font-semibold text-wh-text">${caster.name}</span>
 ${indent}    ${badgeHtml(badge)}
+${indent}    ${counterHtml(caster, unitSelections)}
 ${indent}  </div>
 ${wizardryBlock(caster)}`;
 
@@ -219,6 +234,7 @@ function renderHatCasterSection(caster, unitSelections) {
       <div class="flex items-center gap-2 mb-2">
         <span class="font-semibold text-wh-text">${caster.name}</span>
         ${badgeHtml("Wizarding Hat")}
+        ${counterHtml(caster, unitSelections)}
       </div>
 ${wizardryBlock(caster)}
       <div class="mb-3">
@@ -378,9 +394,9 @@ function renderSpellCheckbox(
   const isChecked = unitSelections[spellKey];
 
   return `
-    <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer">
+    <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer has-disabled:opacity-40 has-disabled:cursor-not-allowed has-disabled:hover:bg-transparent">
       <input type="checkbox"
-        class="spell-checkbox accent-wh-purple"
+        class="spell-checkbox accent-wh-purple disabled:cursor-not-allowed"
         data-unit-id="${unitId}"
         data-spell-key="${spellKey}"
         ${hatPick ? "data-hat-pick" : ""}
@@ -434,9 +450,30 @@ export function bindSpellSelectors(army) {
   bindSpellCheckboxes();
 }
 
+/**
+ * Update every caster's counter, and disable the unticked boxes of a caster
+ * at its limit (a Wizarding Hat's boxes stay: picking one replaces the other)
+ */
+function refreshSpellLimits() {
+  document.querySelectorAll(".spell-count").forEach((counter) => {
+    const unitId = dataOf(/** @type {HTMLElement} */ (counter), "unitId");
+    const limit = Number(/** @type {HTMLElement} */ (counter).dataset.limit);
+    const boxes = /** @type {HTMLInputElement[]} */ ([
+      ...document.querySelectorAll(`.spell-checkbox[data-unit-id="${unitId}"]`),
+    ]);
+    const count = boxes.filter((b) => b.checked).length;
+    counter.textContent = `${count} / ${limit} spells`;
+    counter.classList.toggle("text-red-500", count > limit);
+    counter.classList.toggle("text-wh-muted", count <= limit);
+    for (const b of boxes)
+      b.disabled =
+        count >= limit && !b.checked && !b.hasAttribute("data-hat-pick");
+  });
+}
+
 function bindSpellCheckboxes() {
   /** @type {NodeListOf<HTMLInputElement>} */ (
-    document.querySelectorAll(".spell-checkbox:not([disabled])")
+    document.querySelectorAll(".spell-checkbox")
   ).forEach((cb) => {
     cb.addEventListener("change", () => {
       const unitId = dataOf(cb, "unitId");
@@ -456,6 +493,8 @@ function bindSpellCheckboxes() {
           });
       selections[unitId][spellKey] = cb.checked;
       saveSpellSelections(selections);
+      refreshSpellLimits();
     });
   });
+  refreshSpellLimits();
 }

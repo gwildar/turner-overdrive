@@ -8,6 +8,11 @@ import { saveCharacterAssignments } from "../state.js";
 import { setStepInfo, stepInfo, resetCoverage } from "../context/chips.js";
 import { leadershipView } from "../context/combat-weapons.js";
 import { movementStatsView, reserveMoveView } from "../context/movement.js";
+import { chargeView } from "../context/charge.js";
+import { fleeView } from "../context/flee.js";
+import { randomMoverView } from "../context/random-mover.js";
+import { parseArmyList } from "../army.js";
+import squigs from "./fixtures/orc-and-goblin-squigs.owb.json";
 
 beforeEach(() => localStorage.clear());
 afterEach(() => setStepInfo(null));
@@ -102,5 +107,83 @@ describe("Reserve Move", () => {
     ]);
     expect(v.rows[0].pills[0]).toMatchObject({ label: "Move", value: '8"' });
     expect(v.intro).toContain("basic move (no march)");
+  });
+});
+
+describe("Max Declarable Charge", () => {
+  const view = () =>
+    exiles("declare-charges", "movement", (a) => chargeView(a));
+
+  it("puts the charge in a pill, and what changes it in chips", () => {
+    const row = rowNamed(view(), "Paladin");
+    expect(row.pills).toEqual([
+      expect.objectContaining({ label: "Charge", value: 'Fly 22" / 19"' }),
+    ]);
+    const names = row.chips.map((c) => c.name);
+    expect(names).toContain("Swiftstride");
+    expect(names).toContain("Impetuous");
+    // its must-not-miss text goes with the chip, in the unit's own band
+    expect(row.chips.find((c) => c.name === "Impetuous")?.inline).toBe(true);
+  });
+
+  it("explains the Fear test, and says who doesn't take it", () => {
+    const v = view();
+    expect(v.intro).toContain("takes a Leadership test first");
+    expect(rowNamed(v, "The Green Knight").lines).toContainEqual(
+      expect.objectContaining({ text: "No Fear test (Immune to Psychology)" }),
+    );
+  });
+
+  it("lists a unit's characters as joined, not as a line", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const baron = army.units.find((u) => u.name === "Baron")?.id ?? "";
+    const knights =
+      army.units.find((u) => u.name === "Knight of the Realm")?.id ?? "";
+    saveCharacterAssignments({ [baron]: knights });
+    resetCoverage();
+    setStepInfo(stepInfo(army, "declare-charges", "movement"));
+    const row = chargeView(army)?.rows.find((r) => r.unitId === knights);
+    expect(row?.joined.map((j) => j.name)).toEqual(["Baron"]);
+    expect(row?.lines.map((l) => l.text).join(" ")).not.toContain("Baron");
+  });
+
+  it("folds on the opponent's turn, its changes as lines", () => {
+    const army = loadArmy("bretonnian-exiles");
+    resetCoverage();
+    const v = chargeView(army, { folded: true });
+    expect(v?.fold).toBeTruthy();
+    expect(v?.intro).toBeUndefined();
+    const paladin = v?.rows.find((r) => r.name === "Paladin");
+    expect(paladin?.chips).toEqual([]);
+    expect(paladin?.lines.map((l) => l.text)).toContain('Swift +3"');
+  });
+});
+
+describe("Flee Rolls", () => {
+  it("one row per kind of roll: its dice, and who makes it", () => {
+    const v = exiles("compulsory-moves", "movement", (a) => fleeView(a));
+    expect(v.rows).toHaveLength(1);
+    expect(v.rows[0].name).toBe("Swiftstride");
+    expect(v.rows[0].pills[0]).toMatchObject({
+      label: "Flee",
+      value: "2D6 + D6 optional",
+    });
+    expect(v.rows[0].lines.map((l) => l.text).join(" | ")).toContain(
+      "Baron, Paladin, Outcast Wizard, Mounted Yeomen x6, Pegasus Knights x6",
+    );
+  });
+});
+
+describe("Random Movers", () => {
+  it("each mover's dice in a pill", () => {
+    const army = parseArmyList(/** @type {any} */ (squigs));
+    resetCoverage();
+    const v = randomMoverView(army);
+    expect(
+      v?.rows.map((r) => [
+        `${r.name}${r.count ? ` ${r.count}` : ""}`,
+        r.pills[0]?.value,
+      ]),
+    ).toContainEqual(["Squig Hoppers x5", '3D6"']);
   });
 });

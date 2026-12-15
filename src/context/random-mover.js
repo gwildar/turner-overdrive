@@ -1,50 +1,59 @@
-import { panel } from "./panel.js";
-import { stepUnitChips } from "./chips.js";
-import { unitLabel } from "../utils/unit-name.js";
+import { takeUnitChips } from "./chips.js";
+import { unitNameParts } from "../utils/unit-name.js";
 import { randomMovement } from "../helpers.js";
 import { roleIcons } from "../utils/roles.js";
+import { renderPanel } from "../widgets/render.js";
 
 /**
+ * Random Movers: each unit that moves by dice, its dice in the pill
  * @param {import("../types").Army} army
- * @returns {string}
+ * @returns {import("../types").PanelView | null}
  */
-export function renderRandomMoverContext(army) {
+export function randomMoverView(army) {
   const movers = army.units.flatMap((u) => {
     const move = randomMovement(u);
     return move ? [{ unit: u, move }] : [];
   });
-
-  if (movers.length === 0) return "";
-
-  return panel(
-    "movement",
-    "Random Movers",
-    `
-      <div class="space-y-1">
-        ${movers
-          .map(({ unit: u, move }) => {
-            const dice = move.dice.length
-              ? move.dice
-                  .map(
-                    (d) =>
-                      `<span class="rounded bg-wh-phase-movement/15 px-1.5 py-0.5 font-mono text-sm font-bold text-wh-phase-movement">${d}"</span>`,
-                  )
-                  .join('<span class="text-wh-muted text-xs">/</span>')
-              : '<span class="text-wh-muted text-xs">Random Movement</span>';
-            return `
-          <div class="text-sm py-1 px-2 rounded bg-wh-card">
-            <div class="flex justify-between items-center gap-2">
-              <div class="flex items-center gap-1">
-                <span class="text-wh-text">${unitLabel({ ...u, mount: u.mount?.mDice ? u.mount.name : null })}${roleIcons(u)}</span>
-              </div>
-              <span class="flex items-center gap-1 shrink-0" title="Roll for the maximum distance moved">${dice}</span>
-            </div>
-            ${move.dice.length > 1 ? '<p class="text-[11px] text-wh-muted mt-0.5">Different dice in the unit: roll each and use the lowest.</p>' : ""}
-            ${stepUnitChips(u.id)}
-          </div>
-        `;
-          })
-          .join("")}
-      </div>`,
-  );
+  if (movers.length === 0) return null;
+  return {
+    colour: "movement",
+    title: "Random Movers",
+    rows: movers.map(({ unit: u, move }) => ({
+      unitId: u.id,
+      ...unitNameParts({ ...u, mount: u.mount?.mDice ? u.mount.name : null }),
+      icons: roleIcons(u),
+      pills: move.dice.length
+        ? [
+            {
+              label: "Move",
+              value: move.dice.map((d) => `${d}"`).join(" / "),
+              tint: "movement",
+              title: "Roll for the maximum distance moved",
+            },
+          ]
+        : [],
+      lines: [
+        ...(move.dice.length
+          ? []
+          : [
+              { text: "Random Movement", tint: /** @type {const} */ ("muted") },
+            ]),
+        ...(move.dice.length > 1
+          ? [
+              {
+                text: "Different dice in the unit: roll each and use the lowest.",
+                tint: /** @type {const} */ ("muted"),
+              },
+            ]
+          : []),
+      ],
+      chips: takeUnitChips(u.id),
+      bands: [],
+      joined: [],
+    })),
+  };
 }
+
+/** @param {import("../types").Army} army */
+export const renderRandomMoverContext = (army) =>
+  renderPanel(randomMoverView(army));

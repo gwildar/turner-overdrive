@@ -1,4 +1,3 @@
-import { panel, fold } from "./panel.js";
 import { joinedCharacters, hasRuleWith } from "../utils/characters.js";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import {
@@ -7,16 +6,11 @@ import {
   extractFlyMovement,
   baseMovement,
 } from "../helpers.js";
-import { unitLabel, plainLabel } from "../utils/unit-name.js";
-import {
-  getStepInfo,
-  cover,
-  chipsForNames,
-  plainChip,
-  chipsHtml,
-} from "./chips.js";
-import { roleIcons } from "../utils/roles.js";
-import { unitEffectLines, movesUnit } from "./effects.js";
+import { plainLabel } from "../utils/unit-name.js";
+import { getStepInfo, cover, chipsForNames, plainChip } from "./chips.js";
+import { movesUnit } from "./effects.js";
+import { rowOf, joinedRow, effectsBands } from "./row-view.js";
+import { renderPanel } from "../widgets/render.js";
 
 // Build lookup: normalised rule name → chargeMod object
 const CHARGE_MOD_RULES = new Map();
@@ -102,23 +96,26 @@ function chargeFlags(unit, joined) {
   return flags;
 }
 
+/** A charge modifier's colour, as a tint */
+/** @type {Record<string, import("../types").Tint>} */
+const MOD_TINT = {
+  green: "movement",
+  orange: "combat",
+  red: "shooting",
+  amber: "accent",
+};
+
 /**
- * The charge's modifiers as tags (the opponent's turn): "Swift +3\""
+ * The charge's modifiers as lines (the opponent's turn, no chips):
+ * "Swift +3\""
  * @param {import("../types").ChargeMod[]} mods
+ * @returns {import("../types").Line[]}
  */
-function chargeTags(mods) {
-  const colors = {
-    green: "text-wh-phase-movement bg-wh-phase-movement/10",
-    orange: "text-orange-400 bg-orange-400/10",
-    red: "text-red-400 bg-red-400/10",
-    amber: "text-amber-300 bg-amber-300/10",
-  };
-  return mods
-    .map(
-      (m) =>
-        `<span class="${colors[m.color] || colors.orange} rounded px-1 text-xs font-mono">${m.tag}${m.range ? ` +${m.range}"` : ""}</span>`,
-    )
-    .join("");
+function chargeLines(mods) {
+  return mods.map((m) => ({
+    text: `${m.tag}${m.range ? ` +${m.range}"` : ""}`,
+    tint: MOD_TINT[m.color] ?? "combat",
+  }));
 }
 
 /**
@@ -127,10 +124,11 @@ function chargeTags(mods) {
  * at this step, as chips under its name
  * @param {import("../types").Unit} u
  * @param {import("../types").ChargeMod[]} mods
+ * @returns {import("../types").Chip[]}
  */
 function chargeChips(u, mods) {
   const info = getStepInfo();
-  if (!info) return "";
+  if (!info) return [];
   cover(u.id);
   const mine = info.get(u.id) ?? [];
   const named = chipsForNames(
@@ -139,7 +137,7 @@ function chargeChips(u, mods) {
     (name) => plainChip(name, u.name, plainLabel(u)),
   );
   const shown = new Set(named.map((c) => c.key));
-  return chipsHtml([...named, ...mine.filter((c) => !shown.has(c.key))]);
+  return [...named, ...mine.filter((c) => !shown.has(c.key))];
 }
 
 /**
@@ -191,59 +189,57 @@ export function fearImmunity(u) {
 }
 
 /** The Fear test before a charge (tow.whfb.app/special-rules/fear) */
-const FEAR_TEST_NOTE = `<p class="text-xs text-wh-muted mb-2">Charging an enemy that causes Fear and has a higher Unit Strength takes a Leadership test first: if it fails, the charge fails. Units marked <span class="text-orange-400/70">No Fear test</span> don't take it.</p>`;
+const FEAR_TEST_NOTE = `<p class="text-xs text-wh-muted">Charging an enemy that causes Fear and has a higher Unit Strength takes a Leadership test first: if it fails, the charge fails. Units marked <span class="text-orange-400/70">No Fear test</span> don't take it.</p>`;
 
 /**
- * One unit's line: its name and changes, then its fly and ground charge
+ * One unit's row: its charge (fly, then ground) in a pill, what changes it
+ * (chips on your turn, lines on the opponent's), why it takes no Fear test
  * @param {ReturnType<typeof chargeRowOf>} row
  * @param {import("../types").Army} army
+ * @param {{ fearNotes?: boolean }} [opts]
+ * @returns {import("../types").RowView}
  */
-function renderChargeRow(
+function chargeRow(
   { u, groundCharge, flyCharge, chargeMods, joined },
   army,
   { fearNotes = false } = {},
 ) {
   const immune = fearNotes ? fearImmunity(u) : null;
-  const fly =
-    flyCharge != null
-      ? `<span class="text-blue-400 text-xs mr-1">Fly</span><span class="text-blue-400 font-mono text-xs">${flyCharge}"</span>${groundCharge != null ? '<span class="text-wh-muted text-xs mx-1">/</span>' : ""}`
-      : "";
-  const ground =
-    groundCharge != null
-      ? `<span class="text-wh-phase-movement font-mono text-xs">${groundCharge}"</span>`
-      : "";
-  return `
-            <div class="text-sm py-1 px-2 rounded bg-wh-card">
-              <div class="flex justify-between items-center gap-2">
-                <div class="flex flex-wrap items-center gap-1">
-                  <span class="text-wh-text">${unitLabel(u)}${roleIcons(u)}</span>
-                  ${getStepInfo() ? "" : chargeTags(chargeMods)}
-                </div>
-                <div class="text-right shrink-0">
-                  ${fly}
-                  ${ground}
-                </div>
-              </div>
-              ${getStepInfo() ? chargeChips(u, chargeMods) : ""}
-              ${immune ? `<div class="text-[11px] text-orange-400/70 mt-0.5">No Fear test (${immune})</div>` : ""}
-              ${unitEffectLines(army, u.id, movesUnit)}
-              ${
-                joined.length > 0
-                  ? `<div class="text-wh-muted text-[10px] mt-0.5">${joined.map((c) => `${c.name}${roleIcons(c)}`).join(", ")}</div>`
-                  : ""
-              }
-            </div>
-        `;
+  const value = [
+    flyCharge != null ? `Fly ${flyCharge}"` : "",
+    groundCharge != null ? `${groundCharge}"` : "",
+  ]
+    .filter(Boolean)
+    .join(" / ");
+  const onChipStep = Boolean(getStepInfo());
+  return rowOf(u, {
+    pills: value ? [{ label: "Charge", value, tint: "movement" }] : [],
+    chips: chargeChips(u, chargeMods),
+    lines: [
+      ...(onChipStep ? [] : chargeLines(chargeMods)),
+      ...(immune
+        ? [
+            {
+              text: `No Fear test (${immune})`,
+              tint: /** @type {const} */ ("combat"),
+            },
+          ]
+        : []),
+    ],
+    bands: effectsBands(army, u.id, movesUnit),
+    joined: joined.map(joinedRow),
+  });
 }
 
 /**
  * Max Declarable Charge: each unit that can declare one, furthest first
  * (not joined characters, war machines or random movers; chariots can)
  * @param {import("../types").Army} army
- * @param {{ folded?: boolean }} [opts] - folded: closed until tapped
- * @returns {string}
+ * @param {{ folded?: boolean }} [opts] - folded: closed until tapped (the
+ *   opponent's turn)
+ * @returns {import("../types").PanelView | null}
  */
-export function renderChargeContext(army, { folded = false } = {}) {
+export function chargeView(army, { folded = false } = {}) {
   const { isJoined, joinedTo } = joinedCharacters(army);
   const rows = army.units
     .filter(
@@ -254,24 +250,20 @@ export function renderChargeContext(army, { folded = false } = {}) {
     )
     .map((u) => chargeRowOf(u, joinedTo(u.id)))
     .sort((a, b) => b.maxCharge - a.maxCharge);
-  if (rows.length === 0) return "";
-
-  return (
-    folded
-      ? (
-          /** @type {Parameters<typeof panel>[0]} */ c,
-          /** @type {string} */ t,
-          /** @type {string} */ b,
-        ) => fold(c, t, b, { summary: `${rows.length} units` })
-      : panel
-  )(
-    "phase",
-    "Max Declarable Charge",
-    `
-      ${folded ? "" : FEAR_TEST_NOTE}
-      <div class="space-y-1">
-        ${rows.map((row) => renderChargeRow(row, army, { fearNotes: !folded })).join("")}
-      </div>
-  `,
-  );
+  if (rows.length === 0) return null;
+  return {
+    colour: "phase",
+    title: "Max Declarable Charge",
+    ...(folded
+      ? { fold: { summary: `${rows.length} units` } }
+      : { intro: FEAR_TEST_NOTE }),
+    rows: rows.map((row) => chargeRow(row, army, { fearNotes: !folded })),
+  };
 }
+
+/**
+ * @param {import("../types").Army} army
+ * @param {{ folded?: boolean }} [opts]
+ */
+export const renderChargeContext = (army, opts) =>
+  renderPanel(chargeView(army, opts));

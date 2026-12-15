@@ -49,15 +49,12 @@ const FILES = codeFiles().map((file) => ({
  * (docs/superpowers/specs/2026-12-15-shared-blocks-design.md). Only shrinks.
  */
 const PANEL_MARKUP_PENDING = new Set([
-  "src/context/charge.js", // until Task 3
   "src/context/chips.js", // until Task 4
   "src/context/combat-weapons.js", // until Task 8
   "src/context/effects.js", // until Task 4
-  "src/context/flee.js", // until Task 3
   "src/context/items.js", // until Task 4
   "src/context/losses.js", // until Task 10
   "src/context/magic.js", // until Task 6
-  "src/context/random-mover.js", // until Task 3
   "src/context/shooting.js", // until Task 5
   "src/context/special-rules-context.js", // until Task 4
   "src/screens/deployment.js", // until Task 11

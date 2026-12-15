@@ -1410,13 +1410,14 @@ describe("Charge ranges with assigned characters", () => {
     expect(knightsCard.textContent).toContain('17"');
     expect(knightsCard.textContent).toContain("Virtue");
 
-    // Paladin name shown inside the host card, not as a standalone row
-    expect(knightsCard.textContent).toContain("Paladin");
-    const paladinCard = cards.find(
-      (c) =>
-        c.querySelector(".text-wh-text")?.textContent?.trim() === "Paladin",
+    // the Paladin named as joined to the host, not as a row of its own
+    expect(chargePanel.textContent?.replace(/\s+/g, " ")).toMatch(
+      /Knights Errant.*Joined: Paladin/,
     );
-    expect(paladinCard).toBeFalsy();
+    const paladinRow = findAll(chargePanel, "[data-row-name]").find((n) =>
+      n.textContent?.trim().startsWith("Paladin"),
+    );
+    expect(paladinRow).toBeFalsy();
   });
 
   it("unassigned character still shows its own charge card", () => {

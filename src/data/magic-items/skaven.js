@@ -32,6 +32,7 @@ const ITEMS = [
   },
   {
     name: "Death Globe",
+    singleUse: true,
     type: "weapon",
     points: 25,
     effect:
@@ -103,6 +104,7 @@ const ITEMS = [
   },
   {
     name: "Warpstone Tokens",
+    singleUse: true,
     type: "arcane-item",
     points: 15,
     effect:
@@ -114,6 +116,7 @@ const ITEMS = [
   // Enchanted Items
   {
     name: "Brass Orb",
+    singleUse: true,
     type: "enchanted-item",
     points: 50,
     effect:
@@ -122,6 +125,7 @@ const ITEMS = [
   },
   {
     name: "Skalm",
+    singleUse: true,
     type: "enchanted-item",
     points: 35,
     effect:
@@ -132,6 +136,7 @@ const ITEMS = [
   },
   {
     name: "Skavenbrew",
+    singleUse: true,
     type: "enchanted-item",
     points: 20,
     effect:
@@ -144,6 +149,7 @@ const ITEMS = [
   // Magic Standards
   {
     name: "Storm Banner",
+    singleUse: true,
     type: "banner",
     points: 65,
     effect:

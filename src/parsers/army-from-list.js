@@ -5,6 +5,7 @@
  */
 
 import { formatSlug, hasRule, normaliseRuleName } from "../helpers.js";
+import { itemTypeEntry } from "../data/item-types.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
@@ -136,16 +137,15 @@ function formatFaction(armySlug) {
   return formatSlug(armySlug);
 }
 
-/** Item types that are magic items; any other (a Gift of Khaine) is a rule */
-const MAGIC_ITEM_TYPES = new Set([
-  "weapon",
-  "armour",
-  "talisman",
-  "enchanted-item",
-  "banner",
-  "standard",
-  "virtue",
-]);
+/**
+ * Whether an item chosen in a list is also a rule of its name: its type
+ * says so, or the type is unknown (a Gift of Khaine)
+ * @param {string | null | undefined} type
+ */
+function readAsRule(type) {
+  const entry = itemTypeEntry(type);
+  return !entry || Boolean(entry.readAsRule);
+}
 
 /**
  * The unit's shooting weapons: its kit's, rules' (breath weapons), magic
@@ -275,8 +275,7 @@ function specialRulesOf({ unit, rulesText, stats, magicItems, ruleset }) {
 
   // Gifts and the like chosen as items are rules (Rune of Khaine)
   for (const item of unit.items)
-    if (!item.holder && !MAGIC_ITEM_TYPES.has(item.type ?? ""))
-      addNamed(item.name);
+    if (!item.holder && readAsRule(item.type)) addNamed(item.name);
 
   // Rules items grant (Alter Kindred aspects) or say their holder gains
   // (Antlers of the Great Hunt: Move Through Cover), then rules that grant

@@ -8,6 +8,7 @@
  */
 
 import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
+import { itemTypeEntry } from "../data/item-types.js";
 import { isMachineWeaponRule, normaliseRuleName, present } from "../helpers.js";
 import { findMount, isBigMount, longestKeyIn, mountedTW } from "./resolve.js";
 import { troopTypeEntry } from "../data/troop-types.js";
@@ -634,9 +635,7 @@ export function fightersOf(unit) {
 /** @param {import("../types").Unit} unit */
 function detectSingleUseItems(unit) {
   return (unit.magicItems || []).filter(
-    (item) =>
-      (item.type === "armour" || item.type === "talisman") &&
-      item.effect?.toLowerCase().includes("single use"),
+    (item) => item.singleUse && itemTypeEntry(item.type)?.singleUseOnCard,
   );
 }
 
@@ -691,7 +690,7 @@ function buildFilteredItems(u) {
       return false;
     // arcane items and bound-spell items are listed with the spells (or,
     // like the Lore Familiar, only matter when choosing spells)
-    if (item.type === "arcane-item" || item.boundSpell) return false;
+    if (itemTypeEntry(item.type)?.withSpells || item.boundSpell) return false;
     return true;
   });
   return { itemNames, bannerNames, bannerLabels, singleUseItems: suItems };

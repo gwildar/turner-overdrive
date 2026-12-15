@@ -267,6 +267,7 @@ const ITEMS = [
   },
   {
     name: "Charmed Shield",
+    singleUse: true,
     type: "armour",
     points: 5,
     effect:
@@ -310,6 +311,7 @@ const ITEMS = [
   },
   {
     name: "Paymaster's Coin",
+    singleUse: true,
     type: "talisman",
     points: 25,
     effect:
@@ -334,6 +336,7 @@ const ITEMS = [
   },
   {
     name: "Luckstone",
+    singleUse: true,
     type: "talisman",
     points: 15,
     effect:
@@ -345,6 +348,7 @@ const ITEMS = [
   // ─── Arcane Items ───────────────────────────────────────────────────
   {
     name: "Feedback Scroll",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -356,6 +360,7 @@ const ITEMS = [
   },
   {
     name: "Scroll of Transmogrification",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -414,6 +419,7 @@ const ITEMS = [
   },
   {
     name: "Dispel Scroll",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -425,6 +431,7 @@ const ITEMS = [
   },
   {
     name: "Power Scroll",
+    singleUse: true,
     type: "arcane-item",
     points: 20,
     effect:
@@ -443,6 +450,7 @@ const ITEMS = [
   },
   {
     name: "Earthing Rod",
+    singleUse: true,
     type: "arcane-item",
     points: 5,
     effect:
@@ -464,6 +472,7 @@ const ITEMS = [
   },
   {
     name: "Arch-Lightning Rod",
+    singleUse: true,
     type: "enchanted-item",
     points: 40,
     effect:
@@ -484,6 +493,7 @@ const ITEMS = [
   },
   {
     name: "Healing Potion",
+    singleUse: true,
     type: "enchanted-item",
     points: 35,
     effect:
@@ -505,6 +515,7 @@ const ITEMS = [
   },
   {
     name: "Potion of Fervour",
+    singleUse: true,
     type: "enchanted-item",
     points: 30,
     effect:
@@ -514,6 +525,7 @@ const ITEMS = [
   },
   {
     name: "Potion of Strength",
+    singleUse: true,
     type: "enchanted-item",
     points: 25,
     effect:
@@ -524,6 +536,7 @@ const ITEMS = [
   },
   {
     name: "Becalming Orb",
+    singleUse: true,
     type: "enchanted-item",
     points: 20,
     effect:
@@ -543,6 +556,7 @@ const ITEMS = [
   },
   {
     name: "Potion of Toughness",
+    singleUse: true,
     type: "enchanted-item",
     points: 20,
     effect:
@@ -553,6 +567,7 @@ const ITEMS = [
   },
   {
     name: "Potion of Speed",
+    singleUse: true,
     type: "enchanted-item",
     points: 10,
     effect:
@@ -563,6 +578,7 @@ const ITEMS = [
   },
   {
     name: "Potion of Foolhardiness",
+    singleUse: true,
     type: "enchanted-item",
     points: 5,
     effect:
@@ -792,6 +808,7 @@ const ITEMS = [
   },
   {
     name: "Collar of Shapesh",
+    singleUse: true,
     type: "talisman",
     points: 25,
     effect:
@@ -855,6 +872,7 @@ const ITEMS = [
   // ─── Tomb Kings of Khemri Arcane Items ──────────────────────────────
   {
     name: "Phâzerakt's Kanopi",
+    singleUse: true,
     type: "arcane-item",
     points: 40,
     effect:
@@ -864,6 +882,7 @@ const ITEMS = [
   },
   {
     name: "Enkhil's Kanopi",
+    singleUse: true,
     type: "arcane-item",
     points: 30,
     effect:

@@ -951,6 +951,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Itxi Grub",
+      singleUse: true,
       type: "arcane-item",
       points: 20,
       effect:

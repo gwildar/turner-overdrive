@@ -92,6 +92,7 @@ const ITEMS = [
   },
   {
     name: "Focus Familiar",
+    singleUse: true,
     type: "arcane-item",
     points: 10,
     effect:
@@ -102,6 +103,7 @@ const ITEMS = [
   },
   {
     name: "Black Dragon Egg",
+    singleUse: true,
     type: "enchanted-item",
     points: 35,
     effect:
@@ -119,6 +121,7 @@ const ITEMS = [
   },
   {
     name: "The Guiding Eye",
+    singleUse: true,
     type: "enchanted-item",
     points: 25,
     effect:
@@ -155,6 +158,7 @@ const ITEMS = [
   },
   {
     name: "Cold-Blooded Banner",
+    singleUse: true,
     type: "banner",
     points: 20,
     effect:

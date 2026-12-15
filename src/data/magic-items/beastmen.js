@@ -138,6 +138,7 @@ const ITEMS = [
   },
   {
     name: "Chalice of Dark Rain",
+    singleUse: true,
     type: "talisman",
     points: 50,
     effect:
@@ -162,6 +163,7 @@ const ITEMS = [
   },
   {
     name: "Dark Heart",
+    singleUse: true,
     type: "talisman",
     points: 25,
     effect:
@@ -189,6 +191,7 @@ const ITEMS = [
   },
   {
     name: "Blood of the Shadowgave",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -244,6 +247,7 @@ const ITEMS = [
   },
   {
     name: "Stone of Spite",
+    singleUse: true,
     type: "enchanted-item",
     points: 45,
     effect:
@@ -377,6 +381,7 @@ const ITEMS = [
   },
   {
     name: "Banner of the Warped Moon",
+    singleUse: true,
     type: "banner",
     points: 45,
     effect:

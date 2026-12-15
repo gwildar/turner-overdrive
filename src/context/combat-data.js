@@ -463,19 +463,36 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
 }
 
 /**
- * A unit's Magic Resistance: the best (most negative) of anyone in it,
- * while they live. A joined Paladin's Lodestones cover the knights he
- * leads. 0 for none.
+ * A unit's defences: T and W (a ridden monster's, combined), armour save,
+ * ward (with the Blessing), regeneration, Ld, Evasive and its big mount.
+ * Magic Resistance is the best (most negative) of anyone in it while they
+ * live: a joined Paladin's Lodestones cover the knights he leads.
  * @param {import("../types").Unit} unit
- * @param {import("../types").Unit[]} joined
+ * @param {import("../types").Unit[]} joined - characters in it
+ * @param {import("../types").Army} army
  */
-function unitMR(unit, joined) {
-  return Math.min(
+export function defenceOf(unit, joined, army) {
+  const stats = unit.stats?.[0];
+  const mount = unit.mount ?? null;
+  const isRiddenMonster = isBigMount(mount);
+  const tw = mountedTW(parseInt(stats?.T) || 0, parseInt(stats?.W) || 0, mount);
+  const mr = Math.min(
     0,
     ...[unit, ...joined.filter((c) => !casualtiesOf(c).destroyed)].map(
       (u) => parseInt(u.magicResistance ?? "0") || 0,
     ),
   );
+  return {
+    t: isRiddenMonster ? `${tw.t}` : stats?.T || "?",
+    w: isRiddenMonster ? `${tw.w}` : stats?.W || "?",
+    as: unit.armourSave ?? null,
+    ward: wardWithBlessing(army, unit),
+    regen: unit.regen ?? null,
+    mr: mr !== 0 ? `${mr}` : null,
+    ld: getUnitLd(unit),
+    hasEvasive: hasRule(unit, "evasive"),
+    mount: isRiddenMonster ? (mount?.name ?? null) : null,
+  };
 }
 
 /**
@@ -487,7 +504,7 @@ function unitMR(unit, joined) {
  * @param {import("../types").Army} army
  */
 function cardBasics(unit, joined, army) {
-  const mr = unitMR(unit, joined);
+  const defence = defenceOf(unit, joined, army);
   const { apMod, conditionalStrengthMods, grantedRules } = detectItemBonuses([
     unit,
     ...joined,
@@ -535,11 +552,11 @@ function cardBasics(unit, joined, army) {
             musician: Boolean(unit.hasMusician),
           },
       formation,
-      as: unit.armourSave ?? null,
-      mr: mr !== 0 ? `${mr}` : null,
-      ward: wardWithBlessing(army, unit),
+      as: defence.as,
+      mr: defence.mr,
+      ward: defence.ward,
       blessing: blessingOf(army, unit),
-      regen: unit.regen ?? null,
+      regen: defence.regen,
       singleUseItems: items.singleUseItems,
       itemNames: items.itemNames,
       bannerNames: [...items.bannerNames, ...joinedBanners.names],
@@ -679,52 +696,20 @@ export function buildDefensiveStatsEntries(army) {
 
   const { isJoined, joinedTo } = joinedCharacters(army);
 
-  /** @param {import("../types").Unit} u */
-  function extractStats(u) {
-    const stats = u.stats?.[0];
-    const mount = u.mount ?? null;
-    const isRiddenMonster = isBigMount(mount);
-    const baseT = parseInt(stats?.T) || 0;
-    const baseW = parseInt(stats?.W) || 0;
-    const tw = mountedTW(baseT, baseW, mount);
-    const t = isRiddenMonster ? `${tw.t}` : stats?.T || "?";
-    const w = isRiddenMonster ? `${tw.w}` : stats?.W || "?";
-    const as = u.armourSave ?? null;
-    const ward = wardWithBlessing(army, u);
-    const regen = u.regen ?? null;
-    const mr = u.magicResistance ?? null;
-    const ld = getUnitLd(u);
-    const hasEvasive = hasRule(u, "evasive");
-    return {
-      t,
-      w,
-      as,
-      ward,
-      regen,
-      mr,
-      ld,
-      hasEvasive,
-      mount: isRiddenMonster ? (mount?.name ?? null) : null,
-    };
-  }
-
   const entries = [];
   for (const u of army.units) {
     if (isCharacter(u) && isJoined(u.id)) continue;
-    const stats = extractStats(u);
     const joined = joinedTo(u.id);
+    const stats = defenceOf(u, joined, army);
     // as on the combat cards: casualties, and Warband's Ld with ranks
     const formation = formationOf(u, joined);
     const casualties = casualtiesOf(u);
-    const mr = unitMR(u, joined);
     entries.push({
       id: u.id,
       name: u.name,
       customName: u.customName,
       strength: (u.strength ?? 1) - (formation?.lost ?? 0),
       ...stats,
-      // the unit's row: the best MR of anyone in it
-      mr: mr !== 0 ? `${mr}` : null,
       ldWithRanks: warbandLd(u, stats.ld, formation),
       ranked: Boolean(formation),
       ldNum: parseInt(stats.ld) || 0,
@@ -732,7 +717,7 @@ export function buildDefensiveStatsEntries(army) {
       chars: joined.map((c) => ({
         id: c.id,
         name: c.name,
-        ...extractStats(c),
+        ...defenceOf(c, [], army),
         // a joined character flees with its unit
         casualties: casualtiesOf(c, {
           unitFleeing: Boolean(casualties.fleeing),

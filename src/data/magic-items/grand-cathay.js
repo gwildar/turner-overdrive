@@ -146,6 +146,7 @@ const ITEMS = [
   },
   {
     name: "Vermilion Quills",
+    singleUse: true,
     type: "talisman",
     points: 25,
     effect:
@@ -165,6 +166,7 @@ const ITEMS = [
   },
   {
     name: "Clockwork Compass",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -264,6 +266,7 @@ const ITEMS = [
   },
   {
     name: "The Fires of Nan-Gau",
+    singleUse: true,
     type: "enchanted-item",
     points: 20,
     effect: "Extremely Common. 0-1 per model. Single use. Breath weapon.",
@@ -289,6 +292,7 @@ const ITEMS = [
   },
   {
     name: "Icon of Heavenly Fury",
+    singleUse: true,
     type: "banner",
     points: 45,
     effect:

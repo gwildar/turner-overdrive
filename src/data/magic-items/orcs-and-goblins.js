@@ -72,6 +72,7 @@ const ITEMS = [
   },
   {
     name: "Wollopa's One Hit Wunda",
+    singleUse: true,
     type: "weapon",
     points: 15,
     effect:
@@ -291,6 +292,7 @@ const ITEMS = [
   },
   {
     name: "Fungus Wine",
+    singleUse: true,
     type: "enchanted-item",
     points: 10,
     extremely: true,

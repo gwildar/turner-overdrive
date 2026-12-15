@@ -234,6 +234,7 @@ const ITEMS = [
   },
   {
     name: "Ring of Fortune",
+    singleUse: true,
     type: "enchanted-item",
     points: 20,
     effect:
@@ -242,6 +243,7 @@ const ITEMS = [
   },
   {
     name: "Ring of Taal",
+    singleUse: true,
     type: "enchanted-item",
     points: 20,
     effect:
@@ -346,6 +348,7 @@ const ITEMS = [
   },
   {
     name: "The Gleaming Pennant",
+    singleUse: true,
     type: "banner",
     points: 15,
     effect:

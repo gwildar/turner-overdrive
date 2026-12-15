@@ -158,6 +158,7 @@ const ITEMS = [
   },
   {
     name: "Opal Amulet",
+    singleUse: true,
     type: "talisman",
     points: 20,
     effect:
@@ -166,6 +167,7 @@ const ITEMS = [
   },
   {
     name: "The Vortex Shard",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -177,6 +179,7 @@ const ITEMS = [
   },
   {
     name: "Sigil of Asuryan",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -188,6 +191,7 @@ const ITEMS = [
   },
   {
     name: "The Trickster's Pendant",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -216,6 +220,7 @@ const ITEMS = [
   },
   {
     name: "Staff of Solidity",
+    singleUse: true,
     type: "arcane-item",
     points: 15,
     effect:
@@ -303,6 +308,7 @@ const ITEMS = [
   },
   {
     name: "Gem of Courage",
+    singleUse: true,
     type: "enchanted-item",
     points: 15,
     effect:

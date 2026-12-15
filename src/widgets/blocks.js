@@ -84,6 +84,8 @@ function lookOf(/** @type {import("../types").Control} */ c) {
   if (c.look === "warn")
     return "border-amber-400/60 text-amber-300 bg-amber-400/10";
   if (c.look === "on") return "border-wh-magic/60 text-wh-magic bg-wh-magic/10";
+  if (c.look === "good")
+    return "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10";
   return "border-wh-red text-wh-red bg-wh-red/10";
 }
 
@@ -92,6 +94,8 @@ function lookOf(/** @type {import("../types").Control} */ c) {
  * @param {import("../types").Control} c
  */
 export function control(c) {
+  if (c.options)
+    return `<select ${hooks(c.data)} aria-label="${escapeAttr(c.label)}" class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-xs max-w-[12rem]">${c.options.map((o) => `<option value="${escapeAttr(o.value)}"${o.selected ? " selected" : ""}>${o.label}</option>`).join("")}</select>`;
   const btn = `<button type="button" ${hooks(c.data)}${c.pressed != null ? ` aria-pressed="${c.pressed}"` : ""}${c.title ? ` title="${escapeAttr(c.title)}"` : ""} class="px-2 h-6 rounded border text-[11px] ${lookOf(c)}">${c.label}</button>`;
   return c.note
     ? `<span class="inline-flex items-center gap-2">${btn}<span class="text-[10px] text-wh-muted">${c.note}</span></span>`
@@ -106,12 +110,30 @@ const STEP_BTN =
  * @param {import("../types").Counter} c
  */
 export function counter(c) {
+  if (c.pips) return pips(c, c.pips);
   if (!c.minus || !c.plus)
     return `<span class="inline-flex items-center gap-1 h-6">${c.label} <span class="font-mono text-wh-text">${c.value}${c.max != null ? `/${c.max}` : ""}</span></span>`;
   return `<span class="inline-flex items-center gap-1 h-6">${c.label}
     <button type="button" class="${STEP_BTN}" ${hooks(c.minus)}${c.aria ? ` aria-label="${escapeAttr(c.aria.minus)}"` : ""}>−</button>
     <span class="font-mono text-wh-text w-5 text-center" data-left>${c.value}</span>
     <button type="button" class="${STEP_BTN}" ${hooks(c.plus)}${c.aria ? ` aria-label="${escapeAttr(c.aria.plus)}"` : ""}>+</button></span>`;
+}
+
+/**
+ * A counter as pips: filled to what's left, a button for each above
+ * @param {import("../types").Counter} c
+ * @param {NonNullable<import("../types").Counter["pips"]>} p
+ */
+function pips(c, p) {
+  const max = c.max ?? c.value;
+  const dots = Array.from({ length: max }, (_, i) => {
+    const n = i + 1;
+    if (n <= c.value)
+      return `<span class="p-1" aria-hidden="true"><span class="block w-3.5 h-3.5 rounded-full bg-wh-accent"></span></span>`;
+    const said = escapeAttr(p.aria.replace("{n}", String(n)));
+    return `<button type="button" ${hooks({ ...p.hooks, [p.valueKey]: String(n) })}${c.value === 0 ? " disabled" : ""} class="group p-1 cursor-pointer disabled:cursor-default" aria-label="${said}" title="${said}"><span class="block w-3.5 h-3.5 rounded-full border-2 border-wh-muted group-enabled:group-hover:border-wh-accent transition-colors"></span></button>`;
+  }).join("");
+  return `<span class="inline-flex items-center gap-1">${c.label}<span class="flex items-center ml-1" role="group" aria-label="Wounds left">${dots}</span><span class="font-mono">${c.value}/${max}</span></span>`;
 }
 
 /**

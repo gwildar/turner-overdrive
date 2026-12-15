@@ -3,8 +3,20 @@
  * tested in widgets.test.js
  */
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { loadArmy } from "./helpers.js";
-import { saveCharacterAssignments } from "../state.js";
+import { loadArmy, startGame, getApp } from "./helpers.js";
+import {
+  saveCharacterAssignments,
+  savePhaseIndex,
+  saveCasualties,
+} from "../state.js";
+import { getAllSubPhases } from "../phases.js";
+import { renderGameScreen } from "../screens/game.js";
+import { unitsView } from "../context/chips.js";
+import { regrowBands } from "../context/losses.js";
+import { startOfTurnRollsView } from "../context/effects.js";
+import fs from "node:fs";
+import { bbToList } from "../parsers/from-battle-builder.js";
+import catalog from "../data/battle-builder-catalog.json";
 import { setStepInfo, stepInfo, resetCoverage } from "../context/chips.js";
 import { leadershipView } from "../context/combat-weapons.js";
 import { movementStatsView, reserveMoveView } from "../context/movement.js";
@@ -185,5 +197,97 @@ describe("Random Movers", () => {
         r.pills[0]?.value,
       ]),
     ).toContainEqual(["Squig Hoppers x5", '3D6"']);
+  });
+});
+
+describe("Units: the units no other panel showed", () => {
+  /**
+   * The Units panel's rows on a step of your turn: names and chip keys
+   * @param {string} fixture
+   * @param {string} step
+   */
+  function unitsRows(fixture, step) {
+    saveCharacterAssignments({});
+    const army = loadArmy(fixture);
+    startGame(army);
+    savePhaseIndex(getAllSubPhases().findIndex((s) => s.subPhase.id === step));
+    renderGameScreen(army);
+    const panel = [...getApp().querySelectorAll("main [data-panel]")].find(
+      (p) => p.querySelector("h3")?.textContent?.trim() === "Units",
+    );
+    return [...(panel?.querySelectorAll("[data-row]") ?? [])].map((r) => [
+      r
+        .querySelector("[data-row-name]")
+        ?.textContent?.replace(/\s+/g, " ")
+        .trim(),
+      [...r.querySelectorAll("[data-chips] [data-info]")].map(
+        (c) => c.getAttribute("data-info")?.split(":")[1],
+      ),
+    ]);
+  }
+
+  it("shows the same units and chips as before (Exiles, start of turn)", () => {
+    expect(unitsRows("bretonnian-exiles", "start-of-turn")).toEqual([
+      ["The Green Knight", ["aura of the fay"]],
+    ]);
+  });
+
+  it("shows the same units and chips as before (Trolls, command)", () => {
+    expect(unitsRows("trolls", "command")).toEqual([
+      ["Ser Krump Rockscoffa (Troll Hag) ✨", ["indiscriminate hunger"]],
+      ["Flappy Rockscoffa (Troll Hag) ✨", ["indiscriminate hunger"]],
+      ["Wazzock da Grand Vizzerler (Ogdruz) 👑✨", ["da troll calla"]],
+      ["Wazzock's Rockery (Troll Hag)", ["indiscriminate hunger"]],
+      ["Pebble (Bonegrinder Giant)", ["mercenaries"]],
+    ]);
+  });
+
+  it("has no pills: there's no number for the step", () => {
+    const army = loadArmy("trolls");
+    resetCoverage();
+    const info = stepInfo(army, "command", "strategy");
+    setStepInfo(info);
+    expect(unitsView(army, info)?.rows.flatMap((r) => r.pills)).toEqual([]);
+  });
+
+  it("a War Hydra's regrowing heads: a pip to tap per Wound lost", () => {
+    const army = parseArmyList(
+      bbToList(
+        JSON.parse(
+          fs.readFileSync(
+            "src/test/fixtures/dark-elves-monster-mash.bb.json",
+            "utf8",
+          ),
+        ),
+        catalog,
+      ),
+    );
+    startGame(army);
+    const hydra = army.units.find((u) => /hydra/i.test(u.name));
+    if (!hydra) throw new Error("no hydra");
+    saveCasualties(hydra.id, 2);
+    const [band] = regrowBands(hydra);
+    expect(band.kind).toBe("controls");
+    const counter = band.kind === "controls" ? band.counters?.[0] : undefined;
+    expect(counter?.label).toBe("Heads");
+    expect(counter?.pips?.hooks).toMatchObject({ regrowUnit: hydra.id });
+    expect(counter?.pips?.valueKey).toBe("wounds");
+  });
+});
+
+describe("Start of Turn Rolls", () => {
+  it("each roll's unit, its rule as a chip, and a button to record it", () => {
+    const army = loadArmy("trolls");
+    resetCoverage();
+    setStepInfo(stepInfo(army, "start-of-turn", "strategy"));
+    const v = startOfTurnRollsView(army);
+    expect(v?.rows.length).toBeGreaterThan(0);
+    for (const row of v?.rows ?? []) {
+      expect(row.chips).toHaveLength(1); // its rule, not the unit's others
+      const controls = row.bands.find((b) => b.kind === "controls");
+      expect(
+        controls?.kind === "controls" ? controls.controls[0].data : {},
+      ).toHaveProperty("effectToggle");
+    }
   });
 });

@@ -1633,17 +1633,19 @@ export interface Line {
 
 /**
  * A button on a row; data: its data-* hooks (camelCase keys). look, when
- * pressed: "warn" amber (Fleeing), "danger" red (Slain), "on" magic
- * (has the Blessing); "lost" struck through, "pending" dashed, whatever
- * pressed is
+ * pressed: "warn" amber (Fleeing), "danger" red (Slain, a failed test),
+ * "good" green (a test passed), "on" magic (has the Blessing); "lost"
+ * struck through, "pending" dashed, whatever pressed is
  */
 export interface Control {
   label: string;
   data: Record<string, string>;
   pressed?: boolean;
-  look?: "on" | "warn" | "danger" | "lost" | "pending";
+  look?: "on" | "good" | "warn" | "danger" | "lost" | "pending";
   title?: string;
   note?: string;
+  /** A choice: drawn as a dropdown, its value one of these */
+  options?: { value: string; label: string; selected?: boolean }[];
 }
 
 /**
@@ -1658,6 +1660,11 @@ export interface Counter {
   plus?: Record<string, string>;
   /** Said of its buttons: "One more lost (crew)" */
   aria?: { minus: string; plus: string };
+  /**
+   * One pip per Wound: filled up to value, a button for each above it
+   * (its hooks, and data-<valueKey> = that number); aria: "Regrow to {n} Wounds"
+   */
+  pips?: { hooks: Record<string, string>; valueKey: string; aria: string };
 }
 
 /** A weapon profile: its cells (I, A, WS, S, AP or BS, range…), name and rules */

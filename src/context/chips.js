@@ -10,7 +10,6 @@
  * The modal is installed once (installInfoModal, in main.js) and opens any
  * [data-info] chip from what renderChip registered for it.
  */
-import { panel } from "./panel.js";
 import { itemTypeEntry } from "../data/item-types.js";
 import { renderRulesTable } from "./rules-table.js";
 import {
@@ -21,7 +20,8 @@ import {
 import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
-import { unitLabel, plainLabel } from "../utils/unit-name.js";
+import { plainLabel, unitNameParts } from "../utils/unit-name.js";
+import { renderPanel } from "../widgets/render.js";
 import { isMachineWeaponRule, present } from "../helpers.js";
 import { findMagicItem } from "../data/magic-items.js";
 import { roleIcons } from "../utils/roles.js";
@@ -421,6 +421,18 @@ export function unitChips(info, hostId, { skip = () => false } = {}) {
 }
 
 /**
+ * A unit's chips no panel has shown yet (from this step's info); the unit
+ * is covered
+ * @param {Map<string, Chip[]>} info
+ * @param {string} hostId
+ * @returns {Chip[]}
+ */
+function unitChipList(info, hostId) {
+  covered.add(hostId);
+  return remainingChips(info, hostId);
+}
+
+/**
  * A unit's chips no panel has shown yet, as data; the unit is covered.
  * None off a chip step.
  * @param {string} hostId
@@ -449,34 +461,44 @@ export function stepUnitChips(hostId) {
  * @param {import("../types").Army} army
  * @param {Map<string, Chip[]>} info
  * @param {string} [title]
- * @param {{ extra?: (unit: import("../types").Unit) => string }} [opts] -
- *   extra: more for a unit's row (a War Hydra's Wounds lost on Command)
+ * @param {{ extraBands?: (unit: import("../types").Unit) => import("../types").Band[] }} [opts] -
+ *   more for a unit's row (a War Hydra's heads on Command)
+ * @returns {import("../types").PanelView | null}
  */
-export function renderUnitsPanel(
+export function unitsView(
   army,
   info,
   title = "Units",
-  { extra = () => "" } = {},
+  { extraBands = () => [] } = {},
 ) {
   const rest = army.units.filter(
     (u) => remainingChips(info, u.id).length && !covered.has(u.id),
   );
-  if (rest.length === 0) return "";
-  return panel(
-    "rules",
+  if (rest.length === 0) return null;
+  return {
+    colour: "rules",
     title,
-    `<div class="space-y-1">${rest
-      .map(
-        (u) => `
-      <div class="p-2 rounded bg-wh-card text-sm">
-        <span class="text-wh-text font-semibold">${unitLabel(u)}${roleIcons(u)}</span>
-        ${unitChips(info, u.id)}
-        ${extra(u)}
-      </div>`,
-      )
-      .join("")}</div>`,
-  );
+    rows: rest.map((u) => ({
+      unitId: u.id,
+      ...unitNameParts(u),
+      icons: roleIcons(u),
+      pills: [],
+      lines: [],
+      chips: unitChipList(info, u.id),
+      bands: extraBands(u),
+      joined: [],
+    })),
+  };
 }
+
+/**
+ * @param {import("../types").Army} army
+ * @param {Map<string, Chip[]>} info
+ * @param {string} [title]
+ * @param {Parameters<typeof unitsView>[3]} [opts]
+ */
+export const renderUnitsPanel = (army, info, title, opts) =>
+  renderPanel(unitsView(army, info, title, opts));
 
 /**
  * Chips for names a panel already has (a combat card's rules and items),

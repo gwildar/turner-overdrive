@@ -9,7 +9,9 @@ import { takeUnitChips } from "./chips.js";
 import { unitEffects } from "./effects.js";
 
 /**
- * A unit's row: name, count, role icons, its chips no panel showed yet
+ * A unit's row: name, count, role icons, and its chips no panel showed
+ * yet, unless the panel gives its own (then the unit isn't covered: the
+ * Units panel may still show the rest)
  * @param {import("../types").Unit} u
  * @param {Partial<import("../types").RowView>} [over]
  * @returns {import("../types").RowView}
@@ -21,7 +23,7 @@ export function rowOf(u, over = {}) {
     icons: roleIcons(u),
     pills: [],
     lines: [],
-    chips: takeUnitChips(u.id),
+    chips: over.chips ?? takeUnitChips(u.id),
     bands: [],
     joined: [],
     ...over,

@@ -280,7 +280,7 @@ describe("the gaps", () => {
     byId("info-sheet").remove();
   });
 
-  it("the Troll Hag's line names Motherly Love; Troll units show no 🧌 Ld", async () => {
+  it("in a Troll Horde, the Troll Hag's line names Oi! Dis Way!; Troll units show no 🧌 Ld", async () => {
     const { installInfoModal } = await import("../context/chips.js");
     installInfoModal();
     saveCharacterAssignments({});
@@ -291,6 +291,7 @@ describe("the gaps", () => {
     const links = findAll(getApp(), '[data-info="aid:troll"]');
     expect(links).toHaveLength(1);
     expect(links[0].textContent).toMatch(/\u{1F9CC} \S/u);
+    expect(links[0].textContent).not.toContain("Motherly Love");
     // no 🧌 with a number by any unit's Ld
     expect(
       findAll(getApp(), "[data-info]").some((b) =>

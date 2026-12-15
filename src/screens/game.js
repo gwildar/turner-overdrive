@@ -1,4 +1,4 @@
-import { setPanelPhase, panel } from "../context/panel.js";
+import { setPanelPhase } from "../context/panel.js";
 import { PHASES, getAllSubPhases } from "../phases.js";
 import {
   getPhaseIndex,
@@ -7,69 +7,16 @@ import {
   canGoBackToPreviousTurn,
   getStartTime,
   resetStartTime,
-  getScenarioOptions,
 } from "../state.js";
 import { replacePath } from "../navigate.js";
-import { PHASE_TEXT, hasRule } from "../helpers.js";
+import { PHASE_TEXT } from "../helpers.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
-import { renderMagicPanel } from "../context/magic.js";
-import { renderShootingContext } from "../context/shooting.js";
-import {
-  renderCombatWeaponsContext,
-  renderCombatLeadershipContext,
-} from "../context/combat-weapons.js";
-
 import { renderReminders, bindReminders } from "./reminders.js";
-import { renderChargeContext } from "../context/charge.js";
-import {
-  renderMovementStatsContext,
-  renderReserveMoveContext,
-} from "../context/movement.js";
-import { renderRandomMoverContext } from "../context/random-mover.js";
-import {
-  renderMagicItemsContext,
-  itemShownAt,
-  renderVirtuesContext,
-  renderPledgesContext,
-} from "../context/items.js";
-import {
-  renderSpecialRulesContext,
-  hasSpecialRulesForSubPhase,
-  hasStartOfTurnRules,
-} from "../context/special-rules-context.js";
 import { bindFormationControls } from "../context/formation.js";
-import {
-  stepInfo,
-  setStepInfo,
-  resetCoverage,
-  renderUnitsPanel,
-} from "../context/chips.js";
-
-/** Your turn: rules and items are chips on their units at every step */
-const CHIP_STEPS = [
-  "start-of-turn",
-  "command",
-  "conjuration",
-  "rally",
-  "declare-charges",
-  "compulsory-moves",
-  "remaining-moves",
-  "shoot",
-  "reserve-moves",
-  "choose-fight",
-  "scoring",
-];
-import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
-import { renderFleeContext } from "../context/flee.js";
-import { renderScoringUI, bindScoringEvents } from "./scoring.js";
-import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
+import { stepInfo, setStepInfo, resetCoverage } from "../context/chips.js";
+import { renderStepPanels, stepShown } from "../context/panels.js";
+import { bindScoringEvents } from "./scoring.js";
 import { getApp, renderScreen } from "./_app.js";
-import {
-  renderCommandAbilities,
-  renderStartOfTurnRolls,
-} from "../context/effects.js";
-import { COMMAND_BUFFS, itemBuffs } from "../data/buffs.js";
-import { renderRegrowWounds } from "../context/losses.js";
 import { navFooter } from "./nav-footer.js";
 import { goToStep } from "./turn-nav.js";
 
@@ -87,7 +34,7 @@ export function renderGameScreen(army) {
     const round = getRound();
     // a step this army skips (a saved game, another army's step, a link):
     // show the next one it has, and say so in the address bar
-    if (shouldSkipSubPhase(army, allSubPhases[phaseIdx].subPhase.id)) {
+    if (shouldSkipSubPhase(army, allSubPhases[phaseIdx].subPhase)) {
       const next = nextVisibleIdx(army, phaseIdx, 1);
       if (next >= 0) {
         phaseIdx = next;
@@ -175,186 +122,34 @@ export function renderGameScreen(army) {
   });
 }
 
-/** @typedef {(army: import("../types").Army) => string} StepRenderer */
-
-/** @type {Partial<Record<import("../types").SubPhaseId, StepRenderer[]>>} */
-const PHASE_CASTER_RENDERERS = {
-  shoot: [
-    (a) => renderMagicPanel(a, "shoot", ["magic-missile", "magical-vortex"]),
-  ],
-  "remaining-moves": [
-    (a) => renderMagicPanel(a, "remaining-moves", ["conveyance"]),
-  ],
-};
-
-/** @type {Partial<Record<import("../types").SubPhaseId, StepRenderer[]>>} */
-const PHASE_RENDERERS = {
-  rally: [
-    (a) =>
-      renderCombatLeadershipContext(a, "Rally Leadership", { rally: true }),
-  ],
-  "declare-charges": [renderChargeContext],
-  "compulsory-moves": [renderRandomMoverContext, renderFleeContext],
-  "remaining-moves": [renderMovementStatsContext],
-  "reserve-moves": [renderReserveMoveContext],
-  // Choose & Fight also covers Calculate Combat Result and Break Test
-  "choose-fight": [
-    // assailment spells are on the cards, under whoever casts them
-    // the General's and BSB's aids are on the cards (👑, 🚩)
-    renderCombatWeaponsContext,
-  ],
-};
-
 /**
+ * A step's panels (phases.js declares them), its chips first set so the
+ * panels show rules and items on their units
  * @param {import("../types").Army} army
  * @param {import("../types").Phase} phase
  * @param {import("../types").Step} subPhase
  * @returns {string}
  */
 function renderPhaseContext(army, phase, subPhase) {
-  let html = "";
-  // rules and items as chips on their units (the modal shows each)
-  const info = CHIP_STEPS.includes(subPhase.id)
-    ? stepInfo(army, subPhase.id, phase.id)
-    : null;
+  const info = stepInfo(army, subPhase.id, phase.id);
   setStepInfo(info);
   resetCoverage();
   setPanelPhase(phase.id);
-
-  if (subPhase.id === "start-of-turn" && getScenarioOptions().specialFeatures)
-    html += renderSpecialFeaturesTable();
-
-  if (subPhase.showCasters) {
-    const magic = renderMagicPanel(army, subPhase.id, ["enchantment", "hex"]);
-    const wizards = army.units.filter((u) => u.isCaster);
-    // Wizards with no spells chosen: say so, rather than an empty step
-    html +=
-      magic ||
-      (subPhase.id === "conjuration" && wizards.length
-        ? panel(
-            "magic",
-            "Magic",
-            `<p class="text-sm text-wh-muted">No spells chosen for ${wizards.map((w) => w.name).join(", ")}. <a href="/spell-selection" data-nav class="text-wh-accent hover:underline">Choose spells</a></p>`,
-          )
-        : "");
-  }
-  for (const renderer of PHASE_CASTER_RENDERERS[subPhase.id] || []) {
-    html += renderer(army);
-  }
-
-  if (subPhase.showShooting) html += renderShootingContext(army);
-
-  for (const renderer of PHASE_RENDERERS[subPhase.id] || []) {
-    html += renderer(army);
-  }
-  if (!info && subPhase.id !== "reserve-moves" && subPhase.id !== "scoring") {
-    html += renderMagicItemsContext(army, phase.id, subPhase.id);
-    html += renderVirtuesContext(army, phase.id, subPhase.id);
-  }
-
-  if (subPhase.id === "scoring") {
-    // running totals: losses and the VP they give away
-    html += renderArmyStatus(army);
-    html += renderLossesPanel(army);
-    html += renderPledgesContext(army);
-    html += renderScoringUI(army);
-  }
-  // abilities tested now whose effect lasts (Eternal Taskmaster…), and
-  // Start of Turn tests and rolls (Stupidity, Drunken…)
-  if (subPhase.id === "command") html += renderCommandAbilities(army);
-  if (subPhase.id === "start-of-turn") html += renderStartOfTurnRolls(army);
-  if (
-    subPhase.id === "command" &&
-    army.units.some((u) => hasRule(u, "rallying cry"))
-  )
-    html += renderCombatLeadershipContext(army, "Rally Leadership", {
-      rally: true,
-    });
-  // chip steps: units no panel showed get theirs here
-  html += info
-    ? renderUnitsPanel(army, info, "Units", {
-        // a War Hydra regrows Wounds on Command (If One Head Is Severed…):
-        // its Wounds, which set its Serrated Maws' attacks, can go back up
-        extra: (u) =>
-          subPhase.id === "command" && hasRule(u, "if one head is severed")
-            ? renderRegrowWounds(u)
-            : "",
-      })
-    : renderSpecialRulesContext(army, subPhase);
+  const html = renderStepPanels(army, subPhase, info);
   setStepInfo(null);
   setPanelPhase(null);
-
   return html;
 }
 
 /**
- * @param {import("../types").Army} army
- * @returns {boolean}
- */
-function hasReserveMove(army) {
-  return army.units.some((u) => hasRule(u, "reserve move"));
-}
-
-/**
- * @param {import("../types").Army} army
- * @returns {boolean}
- */
-function hasCommandContent(army) {
-  if (hasSpecialRulesForSubPhase(army, "command")) return true;
-  if (
-    army.units.some(
-      (u) =>
-        Object.keys(COMMAND_BUFFS).some((id) => hasRule(u, id)) ||
-        itemBuffs(u).length > 0,
-    )
-  )
-    return true;
-  if (army.units.some((u) => hasRule(u, "rallying cry"))) return true;
-  // an item used in Command (Orion's Horn of the Wild Hunt)
-  return hasItemsAt(army, "command");
-}
-
-/**
- * Whether a unit carries an item that matters at this step of the
- * Strategy phase, as the step's chips show it
- * @param {import("../types").Army} army
- * @param {"start-of-turn" | "command"} stepId
- */
-function hasItemsAt(army, stepId) {
-  return army.units.some((unit) =>
-    (unit.magicItems || []).some(
-      (item) => item && itemShownAt(item, "strategy", stepId),
-    ),
-  );
-}
-
-/**
- * @param {import("../types").Army} army
- * @returns {boolean}
- */
-function hasStartOfTurnContent(army) {
-  if (getScenarioOptions().specialFeatures) return true;
-  const round = getRound();
-  if (hasStartOfTurnRules(army, round)) return true;
-  return hasItemsAt(army, "start-of-turn");
-}
-
-/**
- * Whether a sub-phase should be skipped for this army (direction-independent).
+ * Whether a step should be skipped for this army (direction-independent).
  * Shared between getVisibleSubPhases and nextVisibleIdx.
  * @param {import("../types").Army} army
- * @param {import("../types").SubPhaseId} subPhaseId
+ * @param {import("../types").Step} step
  * @returns {boolean}
  */
-function shouldSkipSubPhase(army, subPhaseId) {
-  // nothing at the start of this army's turn (this round): no empty step,
-  // going forward or back
-  if (subPhaseId === "start-of-turn" && !hasStartOfTurnContent(army))
-    return true;
-  if (subPhaseId === "reserve-moves" && !hasReserveMove(army)) return true;
-  if (subPhaseId === "command" && !hasCommandContent(army)) return true;
-  if ((army.skipPhases || []).includes(subPhaseId)) return true;
-  return false;
+function shouldSkipSubPhase(army, step) {
+  return !stepShown(army, step);
 }
 
 /**
@@ -362,7 +157,7 @@ function shouldSkipSubPhase(army, subPhaseId) {
  */
 function getVisibleSubPhases(army) {
   return allSubPhases.filter(
-    ({ subPhase }) => !shouldSkipSubPhase(army, subPhase.id),
+    ({ subPhase }) => !shouldSkipSubPhase(army, subPhase),
   );
 }
 
@@ -384,8 +179,7 @@ export function firstVisibleSubPhaseIdx(army) {
 function nextVisibleIdx(army, from, direction) {
   let idx = from + direction;
   while (idx >= 0 && idx < allSubPhases.length) {
-    const id = allSubPhases[idx].subPhase.id;
-    if (shouldSkipSubPhase(army, id)) {
+    if (shouldSkipSubPhase(army, allSubPhases[idx].subPhase)) {
       idx += direction;
       continue;
     }

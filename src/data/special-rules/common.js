@@ -51,6 +51,7 @@ const RULES = [
   },
   {
     id: "rallying cry",
+    rallyLeadership: true,
     displayName: "Rallying Cry",
     description:
       "During Command sub-phase, a non-engaged character nominates a fleeing friendly unit within Command range to take a Rally test. If failed, the unit may still try again in the Rally sub-phase.",
@@ -289,6 +290,7 @@ const RULES = [
   },
   {
     id: "reserve move",
+    reserveMove: true,
     displayName: "Reserve Move",
     description:
       "After all shooting, if unit did not charge/march/flee, make a basic move (no march). Resolved at end of Shooting phase.",

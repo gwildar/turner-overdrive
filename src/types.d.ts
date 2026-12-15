@@ -147,6 +147,12 @@ export interface SpecialRule {
   mustNotMiss?: true;
   /** A mount with this rule is this kind (a Howdah) */
   mountKind?: MountKind;
+  /** Its units' Leadership shows for rallying on Command (Rallying Cry) */
+  rallyLeadership?: true;
+  /** Its units have a Reserve Moves step */
+  reserveMove?: true;
+  /** It regrows Wounds on Command (If One Head Is Severed) */
+  regrowsWounds?: true;
   /** What the rule does, read by code instead of its name */
   causesFear?: true;
   causesTerror?: true;
@@ -1479,10 +1485,47 @@ export interface Step {
   rules: string[];
   /** A rule shown above everything else on the step, always visible. */
   pinnedRule?: string;
-  /** Show casters' enchantments and hexes. */
-  showCasters?: boolean;
-  /** Show the shooting panel. */
-  showShooting?: boolean;
+  /** Your turn: the panels it shows, in order (src/context/panels.js) */
+  panels?: { id: PanelId; when?: PanelWhen }[];
+  /** Shown only when one of these holds (no empty step) */
+  shownWhen?: PanelWhen;
+}
+
+/** A panel a step can show: src/context/panels.js */
+export type PanelId =
+  | "special-features"
+  | "start-of-turn-rolls"
+  | "command-abilities"
+  | "spells"
+  | "missiles-and-vortices"
+  | "conveyance"
+  | "rally-leadership"
+  | "charge"
+  | "random-movers"
+  | "flee"
+  | "movement-stats"
+  | "shooting"
+  | "reserve-move"
+  | "combat-weapons"
+  | "army-status"
+  | "losses"
+  | "pledges"
+  | "scoring"
+  | "units"
+  | "units-regrowing-wounds";
+
+/** When a panel or step shows: when any of these holds */
+export interface PanelWhen {
+  /** a unit has a rule with this field (Rallying Cry: rallyLeadership) */
+  unitsWithField?: keyof SpecialRule;
+  /** a scenario option is on */
+  scenario?: "specialFeatures";
+  /** a unit has special rules at the step this round */
+  stepRules?: true;
+  /** a unit has a Command buff (its rule's or its item's) */
+  commandBuffs?: true;
+  /** a unit has an item used at the step */
+  items?: true;
 }
 
 /** A phase of the turn (Strategy, Movement…) and its steps. */

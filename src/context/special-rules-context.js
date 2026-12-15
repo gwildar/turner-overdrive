@@ -244,27 +244,16 @@ function groupByRule(entries) {
 }
 
 /**
- * Whether a step would show any special rules (steps with none are skipped)
+ * Whether one of your steps has special rules this round
  * @param {import("../types").Army} army
- * @param {string} subPhaseId
- * @returns {boolean}
- */
-export function hasSpecialRulesForSubPhase(army, subPhaseId) {
-  for (const { phase } of ruleEntries(army))
-    if (phase.subPhaseId === subPhaseId) return true;
-  return false;
-}
-
-/**
- * Whether your Start of Turn step has special rules this round
- * @param {import("../types").Army} army
+ * @param {string} stepId
  * @param {number} round
  * @returns {boolean}
  */
-export function hasStartOfTurnRules(army, round) {
+export function hasRulesAt(army, stepId, round) {
   for (const { phase } of ruleEntries(army))
     if (
-      phase.subPhaseId === "start-of-turn" &&
+      phase.subPhaseId === stepId &&
       !(phase.fromRound && round < phase.fromRound) &&
       !phase.opponentOnly
     )

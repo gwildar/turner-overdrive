@@ -14,7 +14,7 @@ import {
 const DE_V15 = getRuleset("de-renegade", "v1.5");
 const DE_DRAFT = getRuleset("de-renegade", "v1.5.2.2");
 import {
-  hasStartOfTurnRules,
+  hasRulesAt,
   renderSpecialRulesContext,
 } from "../context/special-rules-context.js";
 import { buildCombatEntries } from "../context/combat-data.js";
@@ -67,7 +67,7 @@ describe("War Hydra draft rules", () => {
 
   it("the Hydra's regrowing heads, and Goad Beast, are used on Command, not Start of Turn", () => {
     // nothing in this army acts at the Start of Turn
-    expect(hasStartOfTurnRules(army, 1)).toBe(false);
+    expect(hasRulesAt(army, "start-of-turn", 1)).toBe(false);
   });
 
   it("War Hydra stomp is D3+1 (renegade override, not legacy D3)", () => {

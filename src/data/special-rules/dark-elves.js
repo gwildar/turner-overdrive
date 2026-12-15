@@ -162,6 +162,7 @@ const RULES = [
     // the same id as the Renegade draft's, which replaces it when chosen:
     // a unit never has both
     id: "if one head is severed",
+    regrowsWounds: true,
     displayName: "If One Head Is Severed... Another Takes Its Place",
     aliases: [
       "if one head is severed... another takes its place",

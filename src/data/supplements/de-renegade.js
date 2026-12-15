@@ -750,6 +750,7 @@ const SUPPLEMENT = {
     },
     {
       id: "if one head is severed",
+      regrowsWounds: true,
       displayName: "If One Head is Severed\u2026Another Takes Its Place",
       aliases: [
         "If One Head is Severed\u2026Another Takes Its Place",

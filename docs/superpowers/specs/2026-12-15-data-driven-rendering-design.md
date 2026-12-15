@@ -100,15 +100,28 @@ Each is one or more PRs, merged when the checks pass.
   how "nothing a player sees changes" is checked, more thoroughly than
   screenshots. _(my call)_
 - Add the ratchet test, with today's allow-list.
-- Rules tables move to `src/data/rules-tables.js`: `MISFIRE_TABLES`, the
-  Miscast and Disastrous Miscast tables (from `context/miscast.js`), and any
-  other roll → result → effect table the code holds. Shape:
-  `{ name, dice: "D6" | "2D6", rows: [{ roll, result, effect }] }`.
-- One `renderRulesTable(table, { tint })` in `src/context/rules-table.js`
-  draws them all. The misfire and miscast panels call it.
-- The builder decides which of the other `<table>`s (scenario, special
-  rules) are rules tables in this sense. The scoring and army-list tables
-  are not.
+- **Every rules table has one shape and one renderer.** Today there are
+  three shapes and four renderers for the same thing (a roll, a result,
+  an effect):
+  - About 15 special-rule tables are a `table` on a rule's phase entry:
+    Giant Attacks, Bonegrinder Giant Attacks, and others for Beastmen,
+    Warriors of Chaos, Tomb Kings, Wood Elves, Dwarfs, Grand Cathay and
+    the supplements. They are drawn by `special-rules-context.js` and by
+    `tableHtml` in `chips.js`.
+  - The Misfire tables (`MISFIRE_TABLES` in `weapons.js`) are drawn by
+    `shooting.js`.
+  - The Miscast and Disastrous Miscast tables are written into the code
+    in `context/miscast.js`, with their own renderer.
+- **One shape:** `{ name?, dice: "D6" | "2D6" | …, rows: [{ roll, result,
+effect? }] }`. A table stays where it belongs: a special rule's table on
+  that rule, and the Misfire tables in `weapons.js`, shared by the weapons
+  that name them. The Miscast tables move from code into `src/data/`.
+  _(my call)_
+- **One renderer,** `renderRulesTable(table, { tint })` in
+  `src/context/rules-table.js`. Special rules, chips, misfires and miscasts
+  all call it.
+- The builder checks the remaining `<table>`s (scenario and so on) against
+  this shape. The scoring and army-list tables are not rules tables.
 
 ### 2. One table per category, one function per derived value
 

@@ -288,7 +288,9 @@ body {
   padding-right: env(safe-area-inset-right, 0px);
 }
 
-/* a gap of page between a panel's units (a joined character stays in its unit) */
-[data-card] + [data-card] {
+/* a gap of page between a panel's units (a joined character stays in its
+   unit), and before what follows them */
+[data-card] + [data-card],
+[data-card] + [data-after] {
   border-top: 12px solid var(--color-wh-bg);
 }

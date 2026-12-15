@@ -57,6 +57,17 @@ describe("the panel", () => {
     const html = renderPanel(view({ rows: [], after: "<table></table>" }));
     expect(html).toContain("<table></table>");
   });
+
+  it("sets what follows the units apart from the last one, as units are", () => {
+    const d = dom(renderPanel(view({ after: "<table></table>" })));
+    expect(d.querySelector("[data-after]")?.innerHTML).toContain("<table>");
+    expect(d.querySelector("[data-card] + [data-after]")).not.toBeNull();
+    // with no units, nothing to set it apart from
+    const alone = dom(
+      renderPanel(view({ rows: [], after: "<table></table>" })),
+    );
+    expect(alone.querySelector("[data-after]")).not.toBeNull();
+  });
 });
 
 describe("a unit row", () => {

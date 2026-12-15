@@ -54,7 +54,12 @@ export function renderPanel(view) {
   if (!view || (!view.rows.length && !view.after)) return "";
   const pad = (/** @type {string | undefined} */ html) =>
     html ? `<div class="px-3 pb-2">${html}</div>` : "";
-  const body = `${pad(view.intro)}${view.rows.map((r) => renderRow(r)).join("")}${pad(view.after)}`;
+  // what follows the units (a Miscast table) is set apart from the last
+  // one, as units are from each other (style.css)
+  const after = view.after
+    ? `<div data-after class="px-3 py-2">${view.after}</div>`
+    : "";
+  const body = `${pad(view.intro)}${view.rows.map((r) => renderRow(r)).join("")}${after}`;
   return view.fold
     ? fold(view.colour, view.title, body, { ...view.fold, flush: true })
     : panel(view.colour, view.title, body, { flush: true });

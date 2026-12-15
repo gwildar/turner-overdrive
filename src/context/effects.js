@@ -27,12 +27,12 @@ import {
   itemBuffs,
 } from "../data/buffs.js";
 import { hasRule } from "../helpers.js";
-import { panel } from "./panel.js";
-import { unitLabel, plainLabel } from "../utils/unit-name.js";
-import { roleIcons } from "../utils/roles.js";
+import { rowOf } from "./row-view.js";
+import { renderPanel } from "../widgets/render.js";
+import { plainLabel } from "../utils/unit-name.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
-import { plainChip, renderChip, claimChip } from "./chips.js";
+import { plainChip, claimChip } from "./chips.js";
 
 /** @typedef {import("../state.js").ActiveEffect} ActiveEffect */
 
@@ -131,10 +131,19 @@ export function effectLines(effects) {
  * @param {(e: ActiveEffect) => boolean} [only]
  */
 export function unitEffectLines(army, unitId, only) {
+  return effectLines(unitEffects(army, unitId, only));
+}
+
+/**
+ * Effects on a unit and the characters with it
+ * @param {import("../types").Army} army
+ * @param {string} unitId
+ * @param {(e: ActiveEffect) => boolean} [only]
+ * @returns {ActiveEffect[]}
+ */
+export function unitEffects(army, unitId, only) {
   const { joinedTo } = joinedCharacters(army);
-  return effectLines(
-    effectsOn([unitId, ...joinedTo(unitId).map((c) => c.id)], only),
-  );
+  return effectsOn([unitId, ...joinedTo(unitId).map((c) => c.id)], only);
 }
 
 /** Effects that change how a unit moves (their spell or ability says so) */
@@ -145,8 +154,8 @@ export const movesUnit = (/** @type {ActiveEffect} */ e) => Boolean(e.moves);
  * record the Leadership test (and the choice, or the unit it targets)
  * @param {import("../types").Army} army
  */
-export function renderCommandAbilities(army) {
-  return renderAbilities(
+export function commandAbilitiesView(army) {
+  return abilitiesView(
     army,
     COMMAND_BUFFS,
     "Command Abilities",
@@ -159,14 +168,22 @@ export function renderCommandAbilities(army) {
  * Start of Turn: tests and rolls whose result lasts (Stupidity, Drunken…)
  * @param {import("../types").Army} army
  */
-export function renderStartOfTurnRolls(army) {
-  return renderAbilities(
+export function startOfTurnRollsView(army) {
+  return abilitiesView(
     army,
     START_OF_TURN_ROLLS,
     "Start of Turn Rolls",
     "Record a failed test or the roll: the effect shows on the unit until it ends.",
   );
 }
+
+/** @param {import("../types").Army} army */
+export const renderCommandAbilities = (army) =>
+  renderPanel(commandAbilitiesView(army));
+
+/** @param {import("../types").Army} army */
+export const renderStartOfTurnRolls = (army) =>
+  renderPanel(startOfTurnRollsView(army));
 
 /**
  * A panel of abilities, each with a control to record its result
@@ -175,8 +192,9 @@ export function renderStartOfTurnRolls(army) {
  * @param {string} title
  * @param {string} intro
  * @param {(unit: import("../types").Unit) => [string, import("../data/buffs.js").Buff][]} [extra]
+ * @returns {import("../types").PanelView | null}
  */
-function renderAbilities(army, table, title, intro, extra = () => []) {
+function abilitiesView(army, table, title, intro, extra = () => []) {
   // a joined character's Stupidity is its unit's: one test, on the unit
   const { isJoined, joinedTo } = joinedCharacters(army);
   /** @param {import("../types").Unit} unit @param {string} id */
@@ -197,17 +215,16 @@ function renderAbilities(army, table, title, intro, extra = () => []) {
     // the unit's items that work the same way
     ...extra(unit).map(([id, buff]) => ({ unit, id, buff })),
   ]);
-  if (rows.length === 0) return "";
+  if (rows.length === 0) return null;
   const effects = activeEffects();
-  return panel(
-    "phase",
+  return {
+    colour: "phase",
     title,
-    `
-      <p class="text-xs text-wh-muted mb-2">${intro}</p>
-      <div class="space-y-1">
-        ${rows.map(({ unit, id, buff }) => abilityRow(army, unit, id, buff, effects, hostOf.get(unit.id) ?? unit.id)).join("")}
-      </div>`,
-  );
+    intro: `<p class="text-xs text-wh-muted">${intro}</p>`,
+    rows: rows.map(({ unit, id, buff }) =>
+      abilityRow(army, unit, id, buff, effects, hostOf.get(unit.id) ?? unit.id),
+    ),
+  };
 }
 
 /**
@@ -239,6 +256,7 @@ const isRoll = (/** @type {import("../data/buffs.js").Buff} */ b) =>
  * @param {import("../data/buffs.js").Buff} buff
  * @param {ActiveEffect[]} effects
  * @param {string} hostId - the unit its chips are on
+ * @returns {import("../types").RowView}
  */
 function abilityRow(army, unit, ruleId, buff, effects, hostId) {
   const name = findRule(ruleId)?.displayName ?? ruleId;
@@ -257,45 +275,77 @@ function abilityRow(army, unit, ruleId, buff, effects, hostId) {
     until: buff.until,
     ...(buff.moves ? { moves: true } : {}),
   };
+  /** @type {import("../types").Control} */
   let control;
   if (buff.target === "other") {
     // the unit it goes on
-    control = `<select data-effect-target='${escapeAttr(JSON.stringify({ ...base, name, effect: buff.effect }))}' aria-label="${escapeAttr(name)}: target unit"
-      class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-xs max-w-[12rem]">
-      <option value="">Not used</option>
-      ${army.units
-        .filter((u) => buff.targets !== "monster" || isMonster(u))
-        .map(
-          (u) =>
-            `<option value="${u.id}" ${current?.unitId === u.id ? "selected" : ""}>${plainLabel(u)}</option>`,
-        )
-        .join("")}
-    </select>`;
+    control = {
+      label: `${name}: target unit`,
+      data: {
+        effectTarget: JSON.stringify({ ...base, name, effect: buff.effect }),
+      },
+      options: [
+        { value: "", label: "Not used" },
+        ...army.units
+          .filter((u) => buff.targets !== "monster" || isMonster(u))
+          .map((u) => ({
+            value: u.id,
+            label: plainLabel(u),
+            selected: current?.unitId === u.id,
+          })),
+      ],
+    };
   } else if (buff.choices) {
-    control = `<select data-effect-choice='${escapeAttr(JSON.stringify({ ...base, name, unitId: unit.id, choices: buff.choices }))}' aria-label="${escapeAttr(name)}: bonus"
-      class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-xs max-w-[12rem]">
-      <option value="">${buff.test === "failed" || isRoll(buff) ? "No effect" : "Not passed"}</option>
-      ${buff.choices
-        .map(
-          ([choice], i) =>
-            `<option value="${i}" ${current?.name === `${name} (${choice})` ? "selected" : ""}>${choice}</option>`,
-        )
-        .join("")}
-    </select>`;
+    const choices = buff.choices;
+    control = {
+      label: `${name}: bonus`,
+      data: {
+        effectChoice: JSON.stringify({
+          ...base,
+          name,
+          unitId: unit.id,
+          choices,
+        }),
+      },
+      options: [
+        {
+          value: "",
+          label:
+            buff.test === "failed" || isRoll(buff) ? "No effect" : "Not passed",
+        },
+        ...choices.map(([choice], i) => ({
+          value: String(i),
+          label: choice,
+          selected: current?.name === `${name} (${choice})`,
+        })),
+      ],
+    };
   } else {
     const on = Boolean(current);
-    control = `<button type="button" data-effect-toggle='${escapeAttr(JSON.stringify({ ...base, name, unitId: unit.id, effect: buff.effect }))}' aria-pressed="${on}"
-      class="px-2 h-6 rounded border text-[11px] ${on ? (buff.test === "failed" ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10") : "border-wh-border text-wh-muted hover:border-wh-accent"}">${toggleLabel(buff.test, on, buff.asleep)}</button>`;
+    control = {
+      label: toggleLabel(buff.test, on, buff.asleep),
+      data: {
+        effectToggle: JSON.stringify({
+          ...base,
+          name,
+          unitId: unit.id,
+          effect: buff.effect,
+        }),
+      },
+      pressed: on,
+      look: buff.test === "failed" ? "danger" : "good",
+    };
   }
-  return `
-    <div class="p-2 rounded bg-wh-card text-sm">
-      <div class="flex justify-between items-center gap-2 flex-wrap">
-        <span class="text-wh-text">${unitLabel(unit)}${roleIcons(unit)}</span>
-        ${control}
-      </div>
-      <div class="flex flex-wrap gap-1 mt-1">${chip ? renderChip(chip) : name}</div>
-      ${current ? effectLines([current]) : ""}
-    </div>`;
+  return rowOf(unit, {
+    chips: chip ? [chip] : [],
+    lines: chip ? [] : [{ text: name }],
+    bands: [
+      { kind: "controls", controls: [control], lines: [] },
+      ...(current
+        ? [{ kind: /** @type {const} */ ("effects"), effects: [current] }]
+        : []),
+    ],
+  });
 }
 
 /**

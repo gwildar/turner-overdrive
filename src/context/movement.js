@@ -1,4 +1,3 @@
-import { panel } from "./panel.js";
 import {
   joinedCharacters,
   isCharacter,
@@ -9,39 +8,55 @@ import {
   extractFlyMovement,
   baseMovement,
 } from "../helpers.js";
-import { unitLabel, plainLabel } from "../utils/unit-name.js";
-import { getStepInfo, unitChips, stepUnitChips, ruleIcon } from "./chips.js";
+import { plainLabel } from "../utils/unit-name.js";
+import { ruleIcon } from "./chips.js";
 import { roleIcons } from "../utils/roles.js";
-import { unitEffectLines, movesUnit } from "./effects.js";
+import { movesUnit } from "./effects.js";
+import { rowOf, joinedRow, effectsBands } from "./row-view.js";
+import { renderPanel } from "../widgets/render.js";
 
 /**
+ * Movement: each unit's fly, Movement and march, fastest first (random
+ * movers move in Compulsory Moves, not here)
  * @param {import("../types").Army} army
- * @returns {string}
+ * @returns {import("../types").PanelView | null}
  */
-export function renderMovementStatsContext(army) {
+export function movementStatsView(army) {
   const { isJoined, joinedTo } = joinedCharacters(army);
-  // Random movers move in Compulsory Moves (see Random Movers), not here
   const rows = army.units
     .filter((u) => !(isCharacter(u) && isJoined(u.id)) && !randomMovement(u))
-    .map((u) => ({
-      u,
-      ...movementOf(u),
-      chars: joinedTo(u.id).map((c) => `${c.name}${roleIcons(c)}`),
-    }))
+    .map((u) => ({ u, ...movementOf(u) }))
     .filter(({ baseMv }) => baseMv != null)
     .sort((a, b) => (b.baseMv ?? 0) - (a.baseMv ?? 0));
-  if (rows.length === 0) return "";
-
-  return panel(
-    "movement",
-    "Movement",
-    `
-      <div class="space-y-1">
-        ${rows.map((row) => renderMovementRow(row, army)).join("")}
-      </div>
-  `,
-  );
+  if (rows.length === 0) return null;
+  return {
+    colour: "movement",
+    title: "Movement",
+    rows: rows.map(({ u, baseMv, march, flyMv }) =>
+      rowOf(u, {
+        // a musician's Quick Time, by the name
+        icons:
+          roleIcons(u) +
+          (u.hasMusician
+            ? ` ${ruleIcon("Quick Time", "\u{1F3BA}", 'Musician: Quick Time (+1 Ld to march within 8" of an enemy)', plainLabel(u))}`
+            : ""),
+        pills: [
+          {
+            label: "Move",
+            value: `${flyMv != null ? `Fly ${flyMv}" / ` : ""}${baseMv}" · ${march != null ? `March ${march}"` : "No march"}`,
+            tint: "movement",
+          },
+        ],
+        bands: effectsBands(army, u.id, movesUnit),
+        joined: joinedTo(u.id).map(joinedRow),
+      }),
+    ),
+  };
 }
+
+/** @param {import("../types").Army} army */
+export const renderMovementStatsContext = (army) =>
+  renderPanel(movementStatsView(army));
 
 /**
  * A unit's Movement, march and fly. A war machine moves at its crew's M and
@@ -102,49 +117,12 @@ function packMovement(u) {
 }
 
 /**
- * One unit's line: name (and a musician's Quick Time), joined characters,
- * then fly, Movement and march
- * @param {{ u: import("../types").Unit, baseMv: number | null, march: number | null, flyMv: number | null, chars: string[] }} row
- * @param {import("../types").Army} army
- */
-function renderMovementRow({ u, baseMv, march, flyMv, chars }, army) {
-  return `
-          <div class="text-sm py-1 px-2 rounded bg-wh-card">
-            <div class="flex justify-between items-start">
-              <div>
-                <div class="flex flex-wrap items-center gap-1">
-                  <span class="text-wh-text">${unitLabel(u)}${roleIcons(u)}</span>
-                  ${u.hasMusician ? `<span class="text-xs">${ruleIcon("Quick Time", "\u{1F3BA}", 'Musician: Quick Time (+1 Ld to march within 8" of an enemy)', plainLabel(u))}</span>` : ""}
-                </div>
-                ${chars.map((c) => `<div class="text-wh-muted text-xs">${c}</div>`).join("")}
-              </div>
-              <div class="text-right shrink-0 ml-2 whitespace-nowrap">
-                ${
-                  flyMv != null
-                    ? `<span class="text-blue-400 text-xs mr-1">Fly</span><span class="text-blue-400 font-mono text-xs">${flyMv}"</span><span class="text-wh-muted text-xs mx-1">/</span>`
-                    : ""
-                }
-                <span class="text-wh-phase-movement font-mono text-xs">${baseMv}"</span>
-                ${
-                  march != null
-                    ? `<span class="text-wh-muted font-mono text-xs ml-2">March ${march}"</span>`
-                    : `<span class="text-wh-muted text-xs ml-2">No march</span>`
-                }
-              </div>
-            </div>
-            ${stepUnitChips(u.id)}
-            ${unitEffectLines(army, u.id, movesUnit)}
-          </div>
-        `;
-}
-
-/**
  * Reserve Moves: the units that can make one, prominent, with how far, and
  * the rule (it's short)
  * @param {import("../types").Army} army
- * @returns {string}
+ * @returns {import("../types").PanelView | null}
  */
-export function renderReserveMoveContext(army) {
+export function reserveMoveView(army) {
   const { isJoined } = joinedCharacters(army);
   const units = army.units.filter(
     (u) =>
@@ -152,28 +130,21 @@ export function renderReserveMoveContext(army) {
       hasRuleWith(u, "reserveMove") &&
       baseMovement(u) != null,
   );
-  if (units.length === 0) return "";
-  const info = getStepInfo();
-  return panel(
-    "shooting",
-    "Reserve Move",
-    `
-      <p class="text-xs text-wh-muted mb-2">After all shooting, a unit that didn't charge, march or flee this turn may make a basic move (no march).</p>
-      <div class="space-y-1">
-        ${units
-          .map((u) => {
-            const mv = baseMovement(u);
-            return `
-          <div class="text-sm py-1.5 px-2 rounded bg-wh-card">
-            <div class="flex justify-between items-center gap-2">
-              <span class="text-wh-text font-semibold">${unitLabel(u)}${roleIcons(u)}</span>
-              <span class="shrink-0"><span class="text-wh-muted text-xs mr-1">may move</span><span class="text-wh-phase-movement font-mono">${mv}"</span></span>
-            </div>
-            ${info ? unitChips(info, u.id) : ""}
-          </div>`;
-          })
-          .join("")}
-      </div>
-  `,
-  );
+  if (units.length === 0) return null;
+  return {
+    colour: "shooting",
+    title: "Reserve Move",
+    intro: `<p class="text-xs text-wh-muted">After all shooting, a unit that didn't charge, march or flee this turn may make a basic move (no march).</p>`,
+    rows: units.map((u) =>
+      rowOf(u, {
+        pills: [
+          { label: "Move", value: `${baseMovement(u)}"`, tint: "movement" },
+        ],
+      }),
+    ),
+  };
 }
+
+/** @param {import("../types").Army} army */
+export const renderReserveMoveContext = (army) =>
+  renderPanel(reserveMoveView(army));

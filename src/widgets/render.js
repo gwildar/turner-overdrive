@@ -1,0 +1,58 @@
+/**
+ * The one renderer: a panel's description to its markup. Panels say what
+ * they show (PanelView); this decides how every one of them looks.
+ * (docs/superpowers/specs/2026-12-15-shared-blocks-design.md)
+ */
+import { panel, fold } from "../context/panel.js";
+import { pill, lines, chipStrip, band, BAND } from "./blocks.js";
+
+/**
+ * Whether a row shows anything beyond its name (a joined character's chips
+ * show on its unit: often it has nothing of its own)
+ * @param {import("../types").RowView} r
+ */
+const hasOwn = (r) =>
+  Boolean(
+    r.pills.length ||
+    r.lines.length ||
+    r.chips.length ||
+    r.bands.length ||
+    r.joined.length,
+  );
+
+/**
+ * A unit's bands: its head (name, icons, count, pills, lines, chips), its
+ * other bands, then each joined character's after a "Joined:" strip
+ * @param {import("../types").RowView} row
+ * @returns {string}
+ */
+export function renderRow(row) {
+  const name = `<span class="text-wh-text text-sm font-semibold whitespace-nowrap${row.struck ? " line-through opacity-60" : ""}" data-row-name>${row.name}${row.icons ? ` ${row.icons}` : ""}${row.count ? ` <span class="text-wh-muted font-normal">${row.count}</span>` : ""}</span>`;
+  const pills = row.pills.length
+    ? `<span class="flex gap-1 min-w-0 justify-end" data-row-pills>${row.pills.map(pill).join("")}</span>`
+    : "";
+  const head = `<div class="${BAND}" data-row="${row.unitId}"><div class="flex justify-between items-center gap-2">${name}${pills}</div>${lines(row.lines)}${chipStrip(row.chips)}</div>`;
+  const joined = row.joined
+    .map(
+      (c) =>
+        `<div class="${BAND} text-[11px] uppercase tracking-wide text-wh-muted">Joined: ${c.name}${c.icons ? ` ${c.icons}` : ""}</div>${hasOwn(c) ? renderRow(c) : ""}`,
+    )
+    .join("");
+  return head + row.bands.map(band).join("") + joined;
+}
+
+/**
+ * A panel: its title, a note, its units, and anything else it shows;
+ * nothing when it has nothing to show
+ * @param {import("../types").PanelView | null} view
+ * @returns {string}
+ */
+export function renderPanel(view) {
+  if (!view || (!view.rows.length && !view.after)) return "";
+  const pad = (/** @type {string | undefined} */ html) =>
+    html ? `<div class="px-3 pb-2">${html}</div>` : "";
+  const body = `${pad(view.intro)}${view.rows.map(renderRow).join("")}${pad(view.after)}`;
+  return view.fold
+    ? fold(view.colour, view.title, body, { ...view.fold, flush: true })
+    : panel(view.colour, view.title, body, { flush: true });
+}

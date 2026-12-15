@@ -9,8 +9,8 @@ import {
   joinedCharacters,
   hasRuleWith,
 } from "../utils/characters.js";
-import { unitLabel } from "../utils/unit-name.js";
-import { panel } from "./panel.js";
+import { plainLabel } from "../utils/unit-name.js";
+import { renderPanel } from "../widgets/render.js";
 
 /**
  * How a unit's Flee roll differs from 2D6, or null if it doesn't
@@ -30,56 +30,66 @@ export function fleeRoll(unit, joined = []) {
   return { swiftstride, resolute, rerollOnes };
 }
 
-const DIE =
-  "rounded bg-wh-phase-movement/15 px-1.5 py-0.5 font-mono text-sm font-bold text-wh-phase-movement";
-
 /**
+ * Flee Rolls: one row per kind of roll that differs from 2D6, its dice in
+ * the pill and the units that make it under
  * @param {import("../types").Army} army
- * @returns {string}
+ * @returns {import("../types").PanelView | null}
  */
-export function renderFleeContext(army) {
+export function fleeView(army) {
   const { isJoined, joinedTo } = joinedCharacters(army);
-  const rows = army.units
-    .filter((u) => !(isCharacter(u) && isJoined(u.id)))
-    .map((u) => ({ unit: u, roll: fleeRoll(u, joinedTo(u.id)) }))
-    .filter(({ roll }) => roll);
-  if (rows.length === 0) return "";
-
-  // one row per kind of roll, listing the units that make it
   /** @type {Map<string, { roll: NonNullable<ReturnType<typeof fleeRoll>>, names: string[] }>} */
   const groups = new Map();
-  for (const { unit, roll } of rows) {
+  for (const u of army.units) {
+    if (isCharacter(u) && isJoined(u.id)) continue;
+    const roll = fleeRoll(u, joinedTo(u.id));
     if (!roll) continue;
     const key = JSON.stringify(roll);
     let group = groups.get(key);
     if (!group) groups.set(key, (group = { roll, names: [] }));
-    group.names.push(unitLabel(unit));
+    group.names.push(plainLabel(u));
   }
-
-  return panel(
-    "movement",
-    "Flee Rolls",
-    `
-      <p class="text-xs text-wh-muted mb-2">These units roll their flee distance differently, or may roll extra dice:</p>
-      <div class="space-y-1">
-        ${[...groups.values()]
-          .map(({ roll, names }) => {
-            const notes = [
-              roll.swiftstride ? "Swiftstride: may roll an additional D6" : "",
-              roll.resolute ? "Resolute: \u22121 (minimum 1)" : "",
-              roll.rerollOnes ? "Re-roll natural 1s" : "",
-            ].filter(Boolean);
-            const dice = `<span class="${DIE}">2D6</span>${roll.swiftstride ? `<span class="text-wh-muted text-xs">+</span><span class="${DIE} border border-dashed border-wh-phase-movement bg-transparent opacity-80">D6</span><span class="text-wh-muted text-[10px]">optional</span>` : ""}${roll.resolute ? `<span class="font-mono text-sm text-wh-red">\u22121</span>` : ""}`;
-            return `
-          <div class="text-sm py-1.5 px-2 rounded bg-wh-card">
-            <div class="flex justify-between items-center gap-2">
-              <span class="text-[11px] text-wh-muted">${notes.join(" \u00B7 ")}</span>
-              <span class="flex items-center gap-1 shrink-0">${dice}</span>
-            </div>
-            <p class="text-wh-text mt-1">${names.join(", ")}</p>
-          </div>`;
-          })
-          .join("")}
-      </div>`,
-  );
+  if (groups.size === 0) return null;
+  return {
+    colour: "movement",
+    title: "Flee Rolls",
+    intro: `<p class="text-xs text-wh-muted">These units roll their flee distance differently, or may roll extra dice:</p>`,
+    rows: [...groups.entries()].map(([key, { roll, names }]) => ({
+      unitId: `flee:${key}`,
+      name: [
+        roll.swiftstride ? "Swiftstride" : "",
+        roll.resolute ? "Resolute" : "",
+        roll.rerollOnes ? "Re-roll 1s" : "",
+      ]
+        .filter(Boolean)
+        .join(" \u00B7 "),
+      icons: "",
+      pills: [
+        {
+          label: "Flee",
+          value: `2D6${roll.swiftstride ? " + D6 optional" : ""}${roll.resolute ? " \u22121" : ""}`,
+          tint: "movement",
+        },
+      ],
+      lines: [
+        { text: names.join(", ") },
+        {
+          text: [
+            roll.swiftstride ? "Swiftstride: may roll an additional D6" : "",
+            roll.resolute ? "Resolute: \u22121 (minimum 1)" : "",
+            roll.rerollOnes ? "Re-roll natural 1s" : "",
+          ]
+            .filter(Boolean)
+            .join(" \u00B7 "),
+          tint: "muted",
+        },
+      ],
+      chips: [],
+      bands: [],
+      joined: [],
+    })),
+  };
 }
+
+/** @param {import("../types").Army} army */
+export const renderFleeContext = (army) => renderPanel(fleeView(army));

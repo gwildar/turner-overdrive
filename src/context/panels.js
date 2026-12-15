@@ -23,11 +23,7 @@ import { renderRandomMoverContext } from "./random-mover.js";
 import { renderPledgesContext, itemShownAt } from "./items.js";
 import { hasRulesAt } from "./special-rules-context.js";
 import { renderUnitsPanel } from "./chips.js";
-import {
-  renderArmyStatus,
-  renderLossesPanel,
-  renderRegrowWounds,
-} from "./losses.js";
+import { renderArmyStatus, renderLossesPanel, regrowBands } from "./losses.js";
 import { renderFleeContext } from "./flee.js";
 import { renderScoringUI } from "../screens/scoring.js";
 import { renderSpecialFeaturesTable } from "./scenario-context.js";
@@ -82,8 +78,8 @@ export const PANELS = {
   // which set its Serrated Maws' attacks, can go back up
   "units-regrowing-wounds": (army, _step, info) =>
     renderUnitsPanel(army, info, "Units", {
-      extra: (u) =>
-        hasRuleWith(u, "regrowsWounds") ? renderRegrowWounds(u) : "",
+      extraBands: (u) =>
+        hasRuleWith(u, "regrowsWounds") ? regrowBands(u) : [],
     }),
 };
 

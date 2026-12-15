@@ -1,0 +1,199 @@
+/**
+ * The blocks every panel is drawn from: pills, chip strips, lines, buttons,
+ * counters, weapon lines and the bands that hold them. Nothing here knows
+ * a rule or an item: icons and colours come with the data.
+ * (docs/superpowers/specs/2026-12-15-shared-blocks-design.md)
+ */
+import { renderChip, chipsHtml, escapeAttr } from "../context/chips.js";
+import { effectLines } from "../context/effects.js";
+import { renderRulesTable } from "../context/rules-table.js";
+
+/** @typedef {import("../types").Tint} Tint */
+
+/** Text colours, spelled out so Tailwind keeps them */
+const TEXT = {
+  accent: "text-wh-accent",
+  movement: "text-wh-phase-movement",
+  combat: "text-wh-phase-combat",
+  shooting: "text-wh-phase-shooting",
+  magic: "text-wh-magic",
+  strategy: "text-wh-phase-strategy",
+  muted: "text-wh-muted",
+};
+
+/** A pill's border and ground, by tint */
+const PILL = {
+  accent: "border-wh-accent/40 bg-wh-accent/10",
+  movement: "border-wh-phase-movement/40 bg-wh-phase-movement/10",
+  combat: "border-wh-phase-combat/40 bg-wh-phase-combat/10",
+  shooting: "border-wh-phase-shooting/40 bg-wh-phase-shooting/10",
+  magic: "border-wh-magic/40 bg-wh-magic/10",
+  strategy: "border-wh-phase-strategy/40 bg-wh-phase-strategy/10",
+  muted: "border-wh-border",
+};
+
+/** @param {Tint | undefined} tint */
+export const textOf = (tint) => TEXT[tint ?? "muted"];
+
+/**
+ * A labelled value: "LD 8", or "LD 6 ▸ 7" when something changed it
+ * @param {import("../types").Pill} p
+ */
+export function pill(p) {
+  const value = p.was
+    ? `<span class="line-through opacity-60">${p.was}</span><span class="opacity-60 text-[9px] mx-0.5">▸</span>${p.value}`
+    : p.value;
+  return `<span class="shrink min-w-0 truncate rounded-full border px-2 py-px font-mono text-xs whitespace-nowrap ${PILL[p.tint]} ${TEXT[p.tint]}"${p.title ? ` title="${escapeAttr(p.title)}"` : ""}><span class="text-[9px] uppercase tracking-wide mr-1 opacity-80">${p.label}</span>${value}</span>`;
+}
+
+/**
+ * Chips, with the must-not-miss rules' text under them
+ * @param {import("../types").Chip[]} chips
+ */
+export const chipStrip = (chips) => chipsHtml(chips);
+
+/**
+ * Lines of text: an optional bold lead, then the text
+ * @param {import("../types").Line[]} ls
+ */
+export function lines(ls) {
+  return ls
+    .map(
+      (l) =>
+        `<p class="text-xs mt-1 ${l.tint ? TEXT[l.tint] : "text-wh-text"}">${l.icon ? `${l.icon} ` : ""}${l.lead ? `<span class="font-semibold">${l.lead}:</span> ` : ""}<span class="${l.lead ? "text-wh-text" : ""}">${l.text}</span></p>`,
+    )
+    .join("");
+}
+
+/** camelCase hooks as data-* attributes */
+const hooks = (/** @type {Record<string, string>} */ data) =>
+  Object.entries(data)
+    .map(
+      ([k, v]) =>
+        `data-${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}="${escapeAttr(v)}"`,
+    )
+    .join(" ");
+
+/** A button's look, pressed or not */
+function lookOf(/** @type {import("../types").Control} */ c) {
+  if (c.look === "lost") return "border-wh-border text-wh-muted line-through";
+  if (c.look === "pending")
+    return "border-dashed border-wh-border text-wh-muted";
+  if (!c.pressed)
+    return "border-wh-border text-wh-muted hover:border-wh-accent";
+  if (c.look === "warn")
+    return "border-amber-400/60 text-amber-300 bg-amber-400/10";
+  if (c.look === "on") return "border-wh-magic/60 text-wh-magic bg-wh-magic/10";
+  if (c.look === "good")
+    return "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10";
+  return "border-wh-red text-wh-red bg-wh-red/10";
+}
+
+/**
+ * A button, with its hooks; a note after it ("lost")
+ * @param {import("../types").Control} c
+ */
+export function control(c) {
+  if (c.options)
+    return `<select ${hooks(c.data)} aria-label="${escapeAttr(c.label)}" class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-xs max-w-[12rem]">${c.options.map((o) => `<option value="${escapeAttr(o.value)}"${o.selected ? " selected" : ""}>${o.label}</option>`).join("")}</select>`;
+  const btn = `<button type="button" ${hooks(c.data)}${c.pressed != null ? ` aria-pressed="${c.pressed}"` : ""}${c.title ? ` title="${escapeAttr(c.title)}"` : ""} class="px-2 h-6 rounded border text-[11px] ${lookOf(c)}">${c.label}</button>`;
+  return c.note
+    ? `<span class="inline-flex items-center gap-2">${btn}<span class="text-[10px] text-wh-muted">${c.note}</span></span>`
+    : btn;
+}
+
+const STEP_BTN =
+  "w-7 h-6 rounded bg-wh-surface border border-wh-border text-wh-text leading-none hover:border-wh-accent";
+
+/**
+ * A − left + counter, or, without hooks, what's left of the most
+ * @param {import("../types").Counter} c
+ */
+export function counter(c) {
+  if (c.pips) return pips(c, c.pips);
+  if (!c.minus || !c.plus)
+    return `<span class="inline-flex items-center gap-1 h-6">${c.label} <span class="font-mono text-wh-text">${c.value}${c.max != null ? `/${c.max}` : ""}</span></span>`;
+  return `<span class="inline-flex items-center gap-1 h-6">${c.label}
+    <button type="button" class="${STEP_BTN}" ${hooks(c.minus)}${c.aria ? ` aria-label="${escapeAttr(c.aria.minus)}"` : ""}>−</button>
+    <span class="font-mono text-wh-text w-5 text-center" data-left>${c.value}</span>
+    <button type="button" class="${STEP_BTN}" ${hooks(c.plus)}${c.aria ? ` aria-label="${escapeAttr(c.aria.plus)}"` : ""}>+</button></span>`;
+}
+
+/**
+ * A counter as pips: filled to what's left, a button for each above
+ * @param {import("../types").Counter} c
+ * @param {NonNullable<import("../types").Counter["pips"]>} p
+ */
+function pips(c, p) {
+  const max = c.max ?? c.value;
+  const dots = Array.from({ length: max }, (_, i) => {
+    const n = i + 1;
+    if (n <= c.value)
+      return `<span class="p-1" aria-hidden="true"><span class="block w-3.5 h-3.5 rounded-full bg-wh-accent"></span></span>`;
+    const said = escapeAttr(p.aria.replace("{n}", String(n)));
+    return `<button type="button" ${hooks({ ...p.hooks, [p.valueKey]: String(n) })}${c.value === 0 ? " disabled" : ""} class="group p-1 cursor-pointer disabled:cursor-default" aria-label="${said}" title="${said}"><span class="block w-3.5 h-3.5 rounded-full border-2 border-wh-muted group-enabled:group-hover:border-wh-accent transition-colors"></span></button>`;
+  }).join("");
+  return `<span class="inline-flex items-center gap-1">${c.label}<span class="flex items-center ml-1" role="group" aria-label="Wounds left">${dots}</span><span class="font-mono">${c.value}/${max}</span></span>`;
+}
+
+/**
+ * Weapon profiles: a label over a model's or mount's, cells, the name,
+ * its rules under it
+ * @param {import("../types").WeaponLine[]} ws
+ */
+export function weaponLines(ws) {
+  return ws
+    .map(
+      (w) =>
+        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5"><div class="flex flex-wrap gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join("")}<span class="font-sans text-wh-text">${w.name}</span></div>${w.chips.length ? `<div class="flex flex-wrap gap-x-3 gap-y-0.5">${w.chips.map((c) => renderChip(c, { faint: true })).join("")}</div>` : ""}</div>`,
+    )
+    .join("");
+}
+
+/**
+ * Entries in a list (spells, auras): a title, its detail, chips, buttons
+ * @param {import("../types").Entry[]} es
+ */
+function entries(es) {
+  return es
+    .map(
+      (e) =>
+        `<div class="py-1"><div class="flex justify-between items-center gap-2"><span class="text-sm text-wh-text">${e.title}</span><span class="flex gap-1 shrink-0">${e.controls.map(control).join("")}</span></div>${e.detail ? `<p class="text-xs text-wh-muted">${e.detail}</p>` : ""}${chipStrip(e.chips)}</div>`,
+    )
+    .join("");
+}
+
+/**
+ * A band's contents
+ * @param {import("../types").Band} b
+ */
+export function bandBody(b) {
+  switch (b.kind) {
+    case "lines":
+      return lines(b.lines);
+    case "chips":
+      return chipStrip(b.chips);
+    case "controls":
+      return `<div class="flex items-center gap-1.5 flex-wrap text-xs text-wh-muted">${(b.counters ?? []).map(counter).join("")}<span class="ml-auto flex gap-1 flex-wrap">${b.controls.map(control).join("")}</span></div>${lines(b.lines)}`;
+    case "weapons":
+      return weaponLines(b.weapons);
+    case "effects":
+      return effectLines(b.effects);
+    case "entries":
+      return entries(b.entries);
+    case "table":
+      return renderRulesTable(b.table);
+  }
+}
+
+/** A full-width band on a black line */
+export const BAND = "bg-wh-card border-t border-black px-3 py-2";
+
+/**
+ * A band, on its own black line; nothing if it's empty
+ * @param {import("../types").Band} b
+ */
+export function band(b) {
+  const body = bandBody(b);
+  return body.trim() ? `<div class="${BAND}">${body}</div>` : "";
+}

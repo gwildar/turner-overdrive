@@ -52,6 +52,28 @@ export function unitLabel({
 }
 
 /**
+ * A unit's name and model count apart, for a row ("Witch Elves", "x24"):
+ * as unitLabel, the count left out for one model or a merged row
+ * @param {{ name: string, strength?: number, merged?: boolean,
+ *   mount?: string | object | null, customName?: boolean }} unit
+ * @returns {{ name: string, count?: string }}
+ */
+export function unitNameParts({
+  name,
+  strength = 1,
+  merged = false,
+  mount = null,
+  customName = false,
+}) {
+  const shown = customName ? name : displayUnitName(name, strength);
+  const mountName = typeof mount === "string" && mount ? ` (${mount})` : "";
+  return {
+    name: `${shown}${mountName}`,
+    ...(!merged && strength > 1 ? { count: `x${strength}` } : {}),
+  };
+}
+
+/**
  * A unit's name as plain text, for lists of who has a rule ("Mounted
  * Yeomen x6", "Baron")
  * @param {{ name: string, strength?: number, customName?: boolean }} unit

@@ -290,7 +290,10 @@ describe("the gaps", () => {
     renderGameScreen(army);
     const links = findAll(getApp(), '[data-info="aid:troll"]');
     expect(links).toHaveLength(1);
-    expect(links[0].textContent).toMatch(/\u{1F9CC} \S/u);
+    expect(
+      links[0].closest("[data-row]")?.querySelector("[data-row-name]")
+        ?.textContent,
+    ).toContain("\u{1F9CC}");
     expect(links[0].textContent).not.toContain("Motherly Love");
     // no 🧌 with a number by any unit's Ld
     expect(

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { parseArmyList } from "../army.js";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import { resolveMagicItems, resolveSpecialRules } from "../parsers/resolve.js";
-import { renderPledgesContext } from "../context/items.js";
+import { renderPledgesContext, pledgesView } from "../context/items.js";
 import catalog from "../data/battle-builder-catalog.json";
 
 const B = "tow/kingdom-of-bretonnia";
@@ -94,6 +94,16 @@ describe("Questing Host", () => {
     expect(text).toContain("Pledge of Swift Rebuttal");
     expect(text).toMatch(/Paladin/);
     expect(text).toContain("100 Victory Points");
+  });
+
+  it("draws each pledge as a row: its effect, then who swore it", () => {
+    const row = pledgesView(army)?.rows.find(
+      (r) => r.name === "Pledge of Victory",
+    );
+    expect(row?.pills).toEqual([]);
+    expect(row?.lines.map((l) => l.text).join(" | ")).toMatch(
+      /100 Victory Points.* \| .*Paladin/,
+    );
   });
 
   it("other compositions don't get Questing Host rules", () => {

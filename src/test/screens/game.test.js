@@ -1410,13 +1410,14 @@ describe("Charge ranges with assigned characters", () => {
     expect(knightsCard.textContent).toContain('17"');
     expect(knightsCard.textContent).toContain("Virtue");
 
-    // Paladin name shown inside the host card, not as a standalone row
-    expect(knightsCard.textContent).toContain("Paladin");
-    const paladinCard = cards.find(
-      (c) =>
-        c.querySelector(".text-wh-text")?.textContent?.trim() === "Paladin",
+    // the Paladin named as joined to the host, not as a row of its own
+    expect(chargePanel.textContent?.replace(/\s+/g, " ")).toMatch(
+      /Knights Errant.*Joined: Paladin/,
     );
-    expect(paladinCard).toBeFalsy();
+    const paladinRow = findAll(chargePanel, "[data-row-name]").find((n) =>
+      n.textContent?.trim().startsWith("Paladin"),
+    );
+    expect(paladinRow).toBeFalsy();
   });
 
   it("unassigned character still shows its own charge card", () => {
@@ -1876,18 +1877,29 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     startGame(army);
     savePhaseIndex(subPhaseToIndex("strategy", "rally"));
     renderGameScreen(army);
-    const row = defined(
-      findAll(getApp(), "main .bg-wh-card").find((el) =>
-        /Pegasus Knights/.test(el.textContent ?? ""),
+    // the unit's row, then each character's after a Joined: strip
+    const panel = defined(
+      findAll(getApp(), "main [data-panel]").find((el) =>
+        /Rally Leadership/.test(el.textContent ?? ""),
       ),
     );
-    expect(row.textContent).toContain(general.name);
-    expect(row.textContent).toContain(bsb.name);
+    const text = (panel.textContent ?? "").replace(/\s+/g, " ");
+    expect(text).toMatch(
+      new RegExp(
+        `Pegasus Knights.*Joined: ${general.name}.*Joined: ${bsb.name}`,
+      ),
+    );
+    const joined = (/** @type {string} */ name) =>
+      findAll(panel, "[data-row]").find((r) =>
+        r.querySelector("[data-row-name]")?.textContent?.startsWith(name),
+      );
     expect(
-      row.querySelector('[data-info="aid:inspiring-presence"]'),
+      joined(general.name)?.querySelector(
+        '[data-info="aid:inspiring-presence"]',
+      ),
     ).toBeTruthy();
     expect(
-      row.querySelector('[data-info="aid:hold-your-ground"]'),
+      joined(bsb.name)?.querySelector('[data-info="aid:hold-your-ground"]'),
     ).toBeTruthy();
   });
 
@@ -1900,12 +1912,17 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
       /** @type {HTMLElement | null} */ (
         getApp().querySelector(`button[data-info="aid:${key}"]`)
       );
+    // the aid is a chip; its role's icon is by the name
     expect(link("inspiring-presence")?.textContent?.trim()).toBe(
-      "\u{1F451} Inspiring Presence",
+      "Inspiring Presence",
     );
     expect(link("hold-your-ground")?.textContent?.trim()).toBe(
-      "\u{1F6A9} Hold Your Ground",
+      "Hold Your Ground",
     );
+    const rowOf = (/** @type {string} */ key) =>
+      link(key)?.closest("[data-row]")?.querySelector("[data-row-name]");
+    expect(rowOf("inspiring-presence")?.textContent).toContain("\u{1F451}");
+    expect(rowOf("hold-your-ground")?.textContent).toContain("\u{1F6A9}");
     // one of each: none by the other units' Ld
     expect(
       getApp().querySelectorAll('[data-info="aid:inspiring-presence"]'),

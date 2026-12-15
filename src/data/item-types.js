@@ -22,8 +22,8 @@ export const ITEM_TYPES = {
   talisman: { icon: "\u{1F9FF}", singleUseOnCard: true },
   "arcane-item": { icon: "\u{1F52E}", withSpells: true, readAsRule: true },
   "enchanted-item": { icon: "\u{1F48D}" },
-  banner: { icon: "\u{1F6A9}" },
-  standard: { icon: "\u{1F6A9}" },
+  banner: { icon: "\u{1F3F3}\u{FE0F}" },
+  standard: { icon: "\u{1F3F3}\u{FE0F}" },
   virtue: { icon: "⚜️" },
   pledge: { icon: "\u{1F4DC}", readAsRule: true },
 };

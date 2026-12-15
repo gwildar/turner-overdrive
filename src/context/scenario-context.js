@@ -32,6 +32,5 @@ export function renderSpecialFeaturesTable() {
         </tbody>
       </table>
   `,
-    { titleGap: "mb-2" },
   );
 }

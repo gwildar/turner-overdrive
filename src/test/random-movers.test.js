@@ -54,8 +54,8 @@ describe("random movers", () => {
 
   it("shows the dice in the Random Movers panel", () => {
     const html = text(renderRandomMoverContext(greenskins));
-    expect(html).toMatch(/Squig Hoppers x5 3D6"/);
-    expect(html).toMatch(/Bigboss \(Giant Cave Squig\) 3D6"/);
+    expect(html).toMatch(/Squig Hoppers x5 Move 3D6"/);
+    expect(html).toMatch(/Bigboss \(Giant Cave Squig\) Move 3D6"/);
     expect(html).not.toContain("Orc Mob");
   });
 
@@ -97,8 +97,8 @@ describe("a real Orc & Goblin list with squigs", async () => {
 
   it("lists Squig Hoppers and the Mangler Squig at 3D6", () => {
     const html = text(renderRandomMoverContext(list));
-    expect(html).toMatch(/Squig Hoppers x5 3D6"/);
-    expect(html).toMatch(/Mangler Squig 3D6"/);
+    expect(html).toMatch(/Squig Hoppers x5 Move 3D6"/);
+    expect(html).toMatch(/Mangler Squig Move 3D6"/);
     expect(html).not.toContain("Herder");
   });
 
@@ -106,7 +106,7 @@ describe("a real Orc & Goblin list with squigs", async () => {
     const charge = text(renderChargeContext(list));
     const move = text(renderMovementStatsContext(list));
     expect(charge).toContain("Squig Herders");
-    expect(move).toMatch(/Oddnob (?:\S+ )?4" March 8"/);
+    expect(move).toMatch(/Oddnob (?:\S+ )?Move 4" · March 8"/);
     for (const html of [charge, move]) {
       expect(html).not.toMatch(/Hopper|Mangler/);
       expect(html).not.toContain("NaN");

@@ -1,0 +1,173 @@
+/**
+ * The shared blocks: one renderer draws every panel that lists units
+ * (docs/superpowers/specs/2026-12-15-shared-blocks-design.md)
+ */
+import { describe, it, expect } from "vitest";
+import { renderPanel, renderRow } from "../widgets/render.js";
+import { pill } from "../widgets/blocks.js";
+import { ITEM_TYPES } from "../data/item-types.js";
+
+/** @returns {import("../types").RowView} */
+const row = (/** @type {Partial<import("../types").RowView>} */ over = {}) => ({
+  unitId: "u1",
+  name: "Pegasus Knights",
+  count: "x6",
+  icons: "",
+  pills: [],
+  lines: [],
+  chips: [],
+  bands: [],
+  joined: [],
+  ...over,
+});
+
+/** @returns {import("../types").PanelView} */
+const view = (
+  /** @type {Partial<import("../types").PanelView>} */ over = {},
+) => ({
+  colour: "movement",
+  title: "Movement",
+  rows: [row()],
+  ...over,
+});
+
+/** @param {string} html */
+const dom = (html) => {
+  const div = document.createElement("div");
+  div.innerHTML = html;
+  return div;
+};
+
+describe("the panel", () => {
+  it("draws nothing for no view, or a view with nothing in it", () => {
+    expect(renderPanel(null)).toBe("");
+    expect(renderPanel(view({ rows: [] }))).toBe("");
+  });
+
+  it("is edge to edge: a background and a title, no border, corners or padding", () => {
+    const el = /** @type {HTMLElement} */ (
+      dom(renderPanel(view())).firstElementChild
+    );
+    expect(el.className).toContain("bg-wh-surface");
+    expect(el.className).not.toMatch(/rounded|border|\bp-4\b/);
+    expect(el.querySelector("h3")?.textContent).toBe("Movement");
+  });
+
+  it("draws a panel whose body isn't a unit list", () => {
+    const html = renderPanel(view({ rows: [], after: "<table></table>" }));
+    expect(html).toContain("<table></table>");
+  });
+});
+
+describe("a unit row", () => {
+  it("is a full-width band on a black line", () => {
+    const el = /** @type {HTMLElement} */ (
+      dom(renderRow(row())).firstElementChild
+    );
+    for (const c of ["bg-wh-card", "border-t", "border-black", "px-3", "py-2"])
+      expect(el.classList).toContain(c);
+  });
+
+  it("keeps the name on one line and lets the pills shrink", () => {
+    const d = dom(
+      renderRow(
+        row({
+          pills: [
+            {
+              label: "Move",
+              value: 'Fly 10" / 7" · March 14"',
+              tint: "movement",
+            },
+          ],
+        }),
+      ),
+    );
+    expect(d.querySelector("[data-row-name]")?.className).toContain(
+      "whitespace-nowrap",
+    );
+    expect(d.querySelector("[data-row-pills]")?.className).toContain("min-w-0");
+  });
+
+  it("shows a joined character after the unit, with no indent", () => {
+    const d = dom(
+      renderRow(
+        row({
+          name: "Knights of the Realm",
+          count: "x7",
+          joined: [
+            row({
+              unitId: "c1",
+              name: "Paladin",
+              count: "",
+              icons: "🚩",
+              pills: [{ label: "Ld", value: "8", tint: "accent" }],
+            }),
+          ],
+        }),
+      ),
+    );
+    const text = d.textContent?.replace(/\s+/g, " ") ?? "";
+    expect(text).toMatch(
+      /Knights of the Realm x7.*Joined: Paladin 🚩.*Paladin/,
+    );
+    const strip = [...d.querySelectorAll("*")].find((e) =>
+      e.textContent?.trim().startsWith("Joined:"),
+    );
+    expect(strip?.className).toContain("text-wh-muted");
+    expect(d.innerHTML).not.toMatch(/\b(pl|ml)-\d/);
+  });
+
+  it("names a joined character with nothing of its own only in the strip", () => {
+    const d = dom(
+      renderRow(
+        row({
+          joined: [
+            row({ unitId: "c1", name: "Paladin", count: "", icons: "🚩" }),
+          ],
+        }),
+      ),
+    );
+    expect(d.querySelectorAll("[data-row-name]")).toHaveLength(1);
+    expect(d.textContent).toContain("Joined: Paladin 🚩");
+  });
+
+  it("gives controls their hooks", () => {
+    const d = dom(
+      renderRow(
+        row({
+          bands: [
+            {
+              kind: "controls",
+              controls: [
+                {
+                  label: "Fleeing",
+                  data: { statusUnit: "u1", status: "fleeing" },
+                  pressed: true,
+                },
+              ],
+              lines: [],
+            },
+          ],
+        }),
+      ),
+    );
+    const btn = d.querySelector("button[data-status-unit]");
+    expect(btn?.getAttribute("data-status-unit")).toBe("u1");
+    expect(btn?.getAttribute("data-status")).toBe("fleeing");
+    expect(btn?.getAttribute("aria-pressed")).toBe("true");
+  });
+});
+
+describe("a pill", () => {
+  it("shows a changed value struck through, then the new one", () => {
+    const d = dom(pill({ label: "Ld", value: "7", was: "6", tint: "accent" }));
+    expect(d.querySelector(".line-through")?.textContent).toBe("6");
+    expect(d.textContent).toMatch(/Ld\s*6\s*▸\s*7/);
+  });
+});
+
+describe("banners", () => {
+  it("have the white flag; the red one is the BSB's", () => {
+    expect(ITEM_TYPES.banner.icon).toBe("🏳️");
+  });
+});

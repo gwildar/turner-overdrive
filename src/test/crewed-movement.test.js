@@ -45,7 +45,7 @@ describe("Movement of crewed units", () => {
     const text = movementText(skycutter);
     expect(text).toContain("Lothern Skycutter");
     expect(text).toContain('Fly 10"');
-    expect(text).toContain('2" March 4"');
+    expect(text).toContain('2" · March 4"');
   });
 
   it("a chariot with no beasts moves at its own M", () => {
@@ -53,7 +53,7 @@ describe("Movement of crewed units", () => {
       { Name: "Steam Tank", M: "4", troopType: ["HCh"] },
       { Name: "Engineer Commander (x1)", Ld: "8", troopType: ["HCh"] },
     ]);
-    expect(movementText(tank)).toContain('4" March 8"');
+    expect(movementText(tank)).toContain('4" · March 8"');
   });
 
   it("a monster with crew moves at the monster's M", () => {
@@ -61,7 +61,7 @@ describe("Movement of crewed units", () => {
       { Name: "Stegadon", M: "6", troopType: ["Be"] },
       { Name: "Skink Crew (x5)", Ld: "6", troopType: ["Be"] },
     ]);
-    expect(movementText(stegadon)).toContain('6" March 12"');
+    expect(movementText(stegadon)).toContain('6" · March 12"');
   });
 
   it("a war machine moves at its crew's M and can't march", () => {
@@ -70,6 +70,6 @@ describe("Movement of crewed units", () => {
       { Name: "Crew (x3)", M: "4", Ld: "7", troopType: ["WM"] },
     ]);
     const text = movementText(cannon);
-    expect(text).toContain('4" No march');
+    expect(text).toContain('4" · No march');
   });
 });

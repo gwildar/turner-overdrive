@@ -325,7 +325,7 @@ function groupChips(unitIds, shared = new Set(), specific = new Set()) {
   if (!info || unitIds.length === 0) return "";
   for (const id of unitIds) cover(id);
   // every unit the card stands for (one Glade Lord may carry a bow)
-  /** @type {import("./chips.js").Chip[]} */
+  /** @type {import("../types").Chip[]} */
   const chips = [];
   for (const id of unitIds)
     for (const c of remainingChips(info, id))

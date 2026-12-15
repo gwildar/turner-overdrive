@@ -1,4 +1,5 @@
 import { panel } from "./panel.js";
+import { renderPanel } from "../widgets/render.js";
 import { MAGIC_STEPS } from "./special-rules-context.js";
 import { itemTypeEntry } from "../data/item-types.js";
 import { TEMPLATE_SPELL_NAMES, spellTemplateSize } from "../data/spells.js";
@@ -166,9 +167,9 @@ export function renderVirtuesContext(army, phaseId, subPhaseId) {
  * Bretonnian Pledges of Honour sworn in this army, for the Scoring step:
  * most win or lose Victory Points at the end of the battle.
  * @param {import("../types").Army} army
- * @returns {string}
+ * @returns {import("../types").PanelView | null}
  */
-export function renderPledgesContext(army) {
+export function pledgesView(army) {
   /** @type {Map<string, { item: import("../types").ResolvedMagicItem, units: string[] }>} */
   const sworn = new Map();
   for (const unit of army.units)
@@ -178,21 +179,25 @@ export function renderPledgesContext(army) {
       if (!pledge) sworn.set(item.name, (pledge = { item, units: [] }));
       pledge.units.push(unit.name);
     }
-  if (sworn.size === 0) return "";
-  return panel(
-    "rules",
-    "Pledges of Honour",
-    `<div class="space-y-2">
-      ${[...sworn.values()]
-        .map(
-          ({ item, units }) => `
-        <div class="p-2 rounded bg-wh-card text-sm">
-          <span class="text-wh-accent font-semibold">${item.name}</span>
-          <p class="text-wh-muted text-xs mt-1">${item.effect}</p>
-          <p class="text-wh-text text-xs mt-1">${units.join(", ")}</p>
-        </div>`,
-        )
-        .join("")}
-    </div>`,
-  );
+  if (sworn.size === 0) return null;
+  return {
+    colour: "rules",
+    title: "Pledges of Honour",
+    rows: [...sworn.values()].map(({ item, units }) => ({
+      unitId: `pledge:${item.name}`,
+      name: item.name,
+      icons: "",
+      pills: [],
+      lines: [
+        { text: item.effect, tint: /** @type {const} */ ("muted") },
+        { text: units.join(", ") },
+      ],
+      chips: [],
+      bands: [],
+      joined: [],
+    })),
+  };
 }
+
+/** @param {import("../types").Army} army */
+export const renderPledgesContext = (army) => renderPanel(pledgesView(army));

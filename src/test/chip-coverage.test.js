@@ -423,7 +423,9 @@ it("Peasantry: no vow-bearer's Ld by the peasants; Levies show their rule on Ral
   // a vow-bearer's line names their vow, and says what peasants may use
   const vow = defined(getApp().querySelector('main [data-info^="aid:vow:"]'));
   expect(vow.textContent).toContain("Vow");
-  expect(vow.querySelector("svg")).toBeTruthy();
+  expect(
+    vow.closest("[data-row]")?.querySelector("[data-row-name] svg"),
+  ).toBeTruthy();
   expect(row.querySelector('[data-info^="aid:"]')).toBeNull(); // Levies
   expect(row.textContent).toContain("Levies");
   // and its sheet has the vow's own rule too

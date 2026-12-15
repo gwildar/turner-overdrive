@@ -44,7 +44,58 @@ const FILES = codeFiles().map((file) => ({
   text: fs.readFileSync(file, "utf8"),
 }));
 
+/**
+ * Files that still draw unit cards of their own, not through src/widgets/
+ * (docs/superpowers/specs/2026-12-15-shared-blocks-design.md). Only shrinks.
+ */
+const PANEL_MARKUP_PENDING = new Set([
+  "src/context/combat-weapons.js", // until Task 8
+  "src/context/losses.js", // until Task 10
+  "src/context/magic.js", // until Task 6
+  "src/context/shooting.js", // until Task 5
+  "src/screens/deployment.js", // until Task 11
+  "src/screens/unit-assignment.js", // until Task 11
+]);
+
+/**
+ * Renderers the app no longer calls, kept because tests check data through
+ * them (renderMagicItemsContext, renderVirtuesContext,
+ * renderSpecialRulesContext): their own cleanup
+ */
+const PANEL_MARKUP_UNUSED = new Set([
+  "src/context/items.js",
+  "src/context/special-rules-context.js",
+]);
+
+/** Screens with no unit list: setup forms (the design's non-goals) */
+const PANEL_MARKUP_OUTSIDE = new Set([
+  "src/screens/scenario-setup.js",
+  "src/screens/setup.js",
+]);
+
+/** A hand-drawn card: a div both rounded and on the card ground */
+const CARD = /<div class="[^"]*(rounded[^"]*bg-wh-card|bg-wh-card[^"]*rounded)/;
+
 describe("data drives the screens", () => {
+  it("only src/widgets/ draws unit cards", () => {
+    const found = FILES.filter(
+      ({ file, text }) =>
+        !file.startsWith("src/widgets/") &&
+        CARD.test(text) &&
+        !PANEL_MARKUP_PENDING.has(file) &&
+        !PANEL_MARKUP_UNUSED.has(file) &&
+        !PANEL_MARKUP_OUTSIDE.has(file),
+    ).map(({ file }) => file);
+    expect(found, "describe the panel; let src/widgets/ draw it").toEqual([]);
+  });
+
+  it("no pending file is already done", () => {
+    const done = [...PANEL_MARKUP_PENDING].filter(
+      (file) => !CARD.test(FILES.find((f) => f.file === file)?.text ?? ""),
+    );
+    expect(done, "take it off PANEL_MARKUP_PENDING").toEqual([]);
+  });
+
   it("code names no rule outside ALLOWED_RULE_NAMES", () => {
     const found = FILES.flatMap(({ file, text }) =>
       [...text.matchAll(/hasRule\([^,()]*,\s*"([^"]+)"/g)].map(

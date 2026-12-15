@@ -12,6 +12,7 @@ import {
   saveIsOpponentTurn,
 } from "../state.js";
 import { getCasters } from "../army.js";
+import { LORES } from "../data/spells.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 
 import darkElvesJson from "./fixtures/dark-elves.owb.json";
@@ -117,4 +118,18 @@ export function combatCardText(army, unitName, { opponent = false } = {}) {
     c.textContent?.includes(unitName),
   );
   return (card?.textContent ?? "").replace(/\s+/g, " ");
+}
+
+/** Every caster knows every spell of its lore, so the magic panels show */
+export function chooseAllSpells(/** @type {import("../types").Army} */ army) {
+  /** @type {Record<string, Record<string, boolean>>} */
+  const selections = {};
+  for (const c of getCasters(army)) {
+    const lore = c.activeLore ?? c.lores?.[0];
+    const spells = (lore && LORES[lore]?.spells) || [];
+    selections[c.id] = Object.fromEntries(
+      spells.map((s) => [`${lore}:${s.num}:${s.name}`, true]),
+    );
+  }
+  saveSpellSelections(/** @type {any} */ (selections));
 }

@@ -3,13 +3,13 @@
  * tested in widgets.test.js
  */
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { loadArmy, startGame, getApp } from "./helpers.js";
+import { loadArmy, startGame, getApp, chooseAllSpells } from "./helpers.js";
 import {
   saveCharacterAssignments,
   savePhaseIndex,
   saveCasualties,
 } from "../state.js";
-import { getAllSubPhases } from "../phases.js";
+import { getAllSubPhases, PHASES } from "../phases.js";
 import { renderGameScreen } from "../screens/game.js";
 import { unitsView } from "../context/chips.js";
 import { regrowBands } from "../context/losses.js";
@@ -23,6 +23,11 @@ import { movementStatsView, reserveMoveView } from "../context/movement.js";
 import { chargeView } from "../context/charge.js";
 import { fleeView } from "../context/flee.js";
 import { randomMoverView } from "../context/random-mover.js";
+import { shootingView } from "../context/shooting.js";
+import { magicView, opponentMagicView } from "../context/magic.js";
+import { opponentPhaseInfo } from "../context/chips.js";
+import { MISFIRE_TABLES } from "../data/weapons.js";
+import { spellCastControl } from "../context/effects.js";
 import { parseArmyList } from "../army.js";
 import squigs from "./fixtures/orc-and-goblin-squigs.owb.json";
 
@@ -289,5 +294,110 @@ describe("Start of Turn Rolls", () => {
         controls?.kind === "controls" ? controls.controls[0].data : {},
       ).toHaveProperty("effectToggle");
     }
+  });
+});
+
+describe("Shooting", () => {
+  const view = () => exiles("shoot", "shooting", (a) => shootingView(a));
+  /** @param {import("../types").RowView | undefined} row */
+  const weaponsOf = (row) =>
+    row?.bands.flatMap((b) => (b.kind === "weapons" ? b.weapons : [])) ?? [];
+
+  it("a Bombard's weapons are lines of cells: range, S, AP", () => {
+    const bombard = view()?.rows.find((r) => r.name === "Bombard");
+    const ws = weaponsOf(bombard);
+    expect(ws.map((w) => [w.name, w.cells.map((c) => c.text)])).toEqual([
+      ["Bombard", ['48"', "S8", "AP-3"]],
+      ["Grapeshot", ['12"', "S4", "AP-1"]],
+    ]);
+  });
+
+  it("the Bombard weapon's rules are chips on its line", () => {
+    const bombard = view()?.rows.find((r) => r.name === "Bombard");
+    expect(weaponsOf(bombard)[0].chips.map((c) => c.name)).toEqual(
+      expect.arrayContaining([
+        "Armour Bane (2)",
+        "Cannon Fire",
+        "Multiple Wounds (D3+1)",
+      ]),
+    );
+  });
+
+  it("the Bombard Misfire Table is a table band, rows as before", () => {
+    const row = view()?.rows.find((r) => r.name === "Bombard Misfire Table");
+    const band = row?.bands.find((b) => b.kind === "table");
+    expect(band?.kind === "table" ? band.table.rows : null).toEqual(
+      Object.values(MISFIRE_TABLES).find(
+        (t) => t.name === "Bombard Misfire Table",
+      )?.rows,
+    );
+  });
+
+  it("a Bowman's line starts with BS; Volley Fire is once, with the name", () => {
+    const bowmen = view()?.rows.find((r) => r.name === "Peasant Bowmen");
+    const [longbow] = weaponsOf(bowmen);
+    expect(longbow.cells[0].text).toBe("BS3");
+    expect(bowmen?.chips.filter((c) => c.name === "Volley Fire")).toHaveLength(
+      1,
+    );
+    expect(longbow.chips.map((c) => c.name)).not.toContain("Volley Fire");
+  });
+});
+
+describe("Magic", () => {
+  /** @param {string} step @param {import("../types").SpellType[]} types */
+  const wizard = (step, types) =>
+    exiles(step, step === "shoot" ? "shooting" : "strategy", (a) => {
+      chooseAllSpells(a);
+      return magicView(a, step, types);
+    })?.rows.find((r) => r.name === "Outcast Wizard");
+  /** @param {import("../types").RowView | undefined} row */
+  const spellsOf = (row) =>
+    row?.bands.flatMap((b) => (b.kind === "entries" ? b.entries : [])) ?? [];
+
+  it("a Wizard's Level is a pill; the casting bonus a line", () => {
+    const row = wizard("shoot", ["magic-missile", "magical-vortex"]);
+    expect(row?.pills).toEqual([{ label: "Lvl", value: "3", tint: "magic" }]);
+    expect(row?.lines[0]).toMatchObject({ text: "+2 to cast" });
+  });
+
+  it("each spell is an entry; a lasting one has today's cast button", () => {
+    const row = wizard("conjuration", ["enchantment", "hex"]);
+    const oaken = spellsOf(row).find((e) => e.title === "Oaken Shield");
+    expect(oaken?.controls).toHaveLength(1);
+    expect(JSON.parse(oaken?.controls[0].data.effectToggle ?? "{}")).toEqual({
+      source: "spell",
+      ownerId: row?.unitId,
+      name: "Oaken Shield",
+      effect: "the caster and their unit 5+ Ward.",
+      until: "next-start",
+      unitId: row?.unitId,
+    });
+    expect(oaken?.controls[0].label).toBe("Cast?");
+  });
+
+  it("a spell cast on another unit is a dropdown of units", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const wiz = army.units.find((u) => u.name === "Outcast Wizard");
+    if (!wiz) throw new Error("no wizard");
+    const c = spellCastControl(
+      army,
+      wiz,
+      { name: "Test", range: '12"' },
+      "turn",
+    );
+    expect(c.options?.[0]).toEqual({ value: "", label: "Not cast" });
+    expect(c.options).toHaveLength(army.units.length + 1);
+    expect(c.data).toHaveProperty("effectTarget");
+  });
+
+  it("your opponent's turn: a Wizard's dispel line; Magic Resistance a pill", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const phase = PHASES.find((p) => p.id === "strategy");
+    if (!phase) throw new Error("no phase");
+    const v = opponentMagicView(army, opponentPhaseInfo(army, phase));
+    const row = v?.rows.find((r) => r.name === "Outcast Wizard");
+    expect(row?.pills[0]).toEqual({ label: "Lvl", value: "3", tint: "magic" });
+    expect(row?.lines[0].text).toMatch(/^\+2 to dispel/);
   });
 });

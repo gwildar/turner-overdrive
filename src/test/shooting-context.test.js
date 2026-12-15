@@ -105,10 +105,17 @@ describe("a character who has joined a unit shoots with it", () => {
   function cards(html) {
     const root = document.createElement("div");
     root.innerHTML = html;
-    return findAll(root, ".bg-wh-card").map((c) => [
-      (c.firstElementChild?.textContent ?? "").trim(),
-      c.textContent.replace(/\s+/g, " "),
-    ]);
+    // a row: its head band ([data-row]) and the bands after it
+    /** @type {[string, string][]} */
+    const out = [];
+    for (const el of findAll(root, "section > *")) {
+      const name = el.querySelector("[data-row-name]");
+      if (el.hasAttribute("data-row") && name)
+        out.push([(name.textContent ?? "").trim(), ""]);
+      const last = out.at(-1);
+      if (last) last[1] += ` ${el.textContent}`.replace(/\s+/g, " ");
+    }
+    return out;
   }
 
   /** @param {[string, string][]} m @param {string} name */

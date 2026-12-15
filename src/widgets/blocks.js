@@ -7,6 +7,7 @@
 import { renderChip, chipsHtml, escapeAttr } from "../context/chips.js";
 import { effectLines } from "../context/effects.js";
 import { renderRulesTable } from "../context/rules-table.js";
+import { blastTemplateButton } from "../tools/launchers.js";
 
 /** @typedef {import("../types").Tint} Tint */
 
@@ -145,7 +146,7 @@ export function weaponLines(ws) {
   return ws
     .map(
       (w) =>
-        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5"><div class="flex flex-wrap gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join("")}<span class="font-sans text-wh-text">${w.name}</span></div>${w.chips.length ? `<div class="flex flex-wrap gap-x-3 gap-y-0.5">${w.chips.map((c) => renderChip(c, { faint: true })).join("")}</div>` : ""}</div>`,
+        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5"><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join("")}<span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}</div>${w.chips.length ? `<div class="flex flex-wrap gap-x-3 gap-y-0.5">${w.chips.map((c) => renderChip(c, { faint: true })).join("")}</div>` : ""}${w.notes ? lines(w.notes) : ""}</div>`,
     )
     .join("");
 }
@@ -158,7 +159,7 @@ function entries(es) {
   return es
     .map(
       (e) =>
-        `<div class="py-1"><div class="flex justify-between items-center gap-2"><span class="text-sm text-wh-text">${e.title}</span><span class="flex gap-1 shrink-0">${e.controls.map(control).join("")}</span></div>${e.detail ? `<p class="text-xs text-wh-muted">${e.detail}</p>` : ""}${chipStrip(e.chips)}</div>`,
+        `<div class="py-1"><div class="flex justify-between items-center gap-2"><span class="flex items-center gap-1.5 min-w-0 flex-wrap text-sm text-wh-text"><span${e.spellType ? ` class="spell-type-${e.spellType}"` : ""}>${e.icon ? `<span aria-hidden="true">${e.icon}</span> ` : ""}${e.title}</span>${e.template ? blastTemplateButton({ size: e.template.size }) : ""}</span><span class="flex gap-2 shrink-0 items-center">${e.controls.map(control).join("")}${(e.cells ?? []).map((c) => `<span class="font-mono text-xs ${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join("")}</span></div>${e.detail ? `<p class="text-xs text-wh-muted">${e.detail}</p>` : ""}${e.notes ? lines(e.notes) : ""}${chipStrip(e.chips)}</div>`,
     )
     .join("");
 }

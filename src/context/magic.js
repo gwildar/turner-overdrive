@@ -5,25 +5,19 @@
  * and arcane items; rules that affect Wizards around them; and the
  * Miscast table, folded away.
  */
-import { panel } from "./panel.js";
+import { renderPanel } from "../widgets/render.js";
+import { rowOf } from "./row-view.js";
 import { renderMiscastTable } from "./miscast.js";
 import { magicRulesAt } from "./special-rules-context.js";
-import {
-  castableSpells,
-  castingExtrasOf,
-  renderSpellLines,
-} from "./combat-spells.js";
+import { castableSpells, castingExtrasOf } from "./combat-spells.js";
 import { findRule } from "../data/special-rules.js";
 import { getSpellTypeLabel } from "../data/spells.js";
-import { chipsHtml, markShown } from "./chips.js";
+import { markShown } from "./chips.js";
 import { joinedCharacters } from "../utils/characters.js";
-import { unitLabel } from "../utils/unit-name.js";
 import { getCasters } from "../army.js";
-import { roleIcons } from "../utils/roles.js";
 import { spellCastControl } from "./effects.js";
 import { spellDuration } from "../data/buffs.js";
-import { wizardryLine } from "../utils/wizardry.js";
-import { defenceBadges } from "../utils/defence.js";
+import { wizardryText } from "../utils/wizardry.js";
 
 /**
  * A rule that grants a spell to choose or roll for (Jade Sentinel…), at
@@ -66,58 +60,139 @@ function aurasAt(army, stepId) {
 }
 
 /**
- * A caster's block: name and wizardry, then its spells (an enchantment
- * that lasts has a control to record it, and on whom)
+ * A spell as an entry: its type's colour, range and casting value, its
+ * effect, a Bound spell's item, and a control to record it
+ * @param {import("../types").CombatSpell} s
+ * @param {import("../types").Control | null} control
+ * @returns {import("../types").Entry}
+ */
+function spellEntry(s, control) {
+  /** @type {import("../types").Line[]} */
+  const notes = s.bound
+    ? [
+        {
+          text: `Bound \u00B7 ${s.bound.powerLevel != null ? `+${s.bound.powerLevel} to cast (Power Level)` : "+0 to cast"} \u00B7 ${s.bound.item}`,
+          tint: "muted",
+        },
+        ...(s.bound.note
+          ? [{ text: s.bound.note, tint: /** @type {const} */ ("muted") }]
+          : []),
+      ]
+    : [];
+  return {
+    title: s.name,
+    icon: "\u{1FA84}",
+    spellType: s.type,
+    ...(s.template ? { template: { size: s.template } } : {}),
+    cells: [
+      ...(s.range
+        ? [{ text: s.range, tint: /** @type {const} */ ("muted") }]
+        : []),
+      { text: s.cv, tint: "accent" },
+    ],
+    ...(s.effect ? { detail: s.effect } : {}),
+    ...(notes.length ? { notes } : {}),
+    chips: [],
+    controls: control ? [control] : [],
+  };
+}
+
+/**
+ * A caster's row: Level as a pill, what it gives as a line, then its
+ * spells (an enchantment that lasts has a control to record it, and on
+ * whom) and its casting rules and items
  * @param {import("../types").Army} army
  * @param {string} stepId
- * @param {{ unit: import("../types").Unit, spells: any[], extras: any[] }} block
+ * @param {{ unit: import("../types").Unit, spells: import("../types").CombatSpell[], extras: { name: string, text: string }[] }} block
+ * @returns {import("../types").RowView}
  */
-function renderCasterBlock(army, stepId, { unit, spells, extras }) {
-  const none =
-    spells.length > 0
-      ? ""
-      : `<p class="text-[11px] text-wh-muted">${castableSpells(unit, ALL_TYPES).length ? "No Enchantment or Hex spells to cast now." : `No spells chosen. <a href="/spell-selection" class="text-wh-accent hover:underline">Choose spells</a>`}</p>`;
+function casterRow(army, stepId, { unit, spells, extras }) {
+  const level = unit.wizardLevel;
+  const bonus = wizardryText(unit, { both: stepId === "conjuration" });
   /** @param {import("../types").CombatSpell} s */
   const control = (s) => {
     const until =
       s.type === "enchantment" ? spellDuration(s.effect ?? "") : null;
-    return until ? spellCastControl(army, unit, s, until) : "";
+    return until ? spellCastControl(army, unit, s, until) : null;
   };
-  return `
-          <div class="p-2 rounded bg-wh-card space-y-0.5">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-2">
-              <span class="font-semibold text-wh-text text-sm">${unit.name}</span>
-              ${wizardryLine(unit, { both: stepId === "conjuration" })}
-            </div>
-            ${none}
-            ${renderSpellLines(spells, extras, { control })}
-          </div>`;
+  /** @type {import("../types").Line[]} */
+  const lines = [
+    ...(bonus ? [{ text: bonus, tint: /** @type {const} */ ("magic") }] : []),
+    ...(spells.length
+      ? []
+      : [
+          {
+            text: castableSpells(unit, ALL_TYPES).length
+              ? "No Enchantment or Hex spells to cast now."
+              : `No spells chosen. <a href="/spell-selection" class="text-wh-accent hover:underline">Choose spells</a>`,
+            tint: /** @type {const} */ ("muted"),
+          },
+        ]),
+  ];
+  const entries = [
+    ...spells.map((s) => spellEntry(s, control(s))),
+    ...extras.map((e) => ({
+      title: e.name,
+      icon: "\u2726",
+      detail: e.text,
+      chips: [],
+      controls: [],
+    })),
+  ];
+  return rowOf(unit, {
+    chips: [],
+    pills: level
+      ? [
+          {
+            label: "Lvl",
+            value: String(level),
+            tint: /** @type {const} */ ("magic"),
+          },
+        ]
+      : [],
+    lines,
+    bands: entries.length ? [{ kind: "entries", entries }] : [],
+  });
 }
 
 /**
  * "Also affecting casting": the auras, with who has them
  * @param {ReturnType<typeof aurasAt>} around
+ * @returns {import("../types").RowView[]}
  */
-function renderAuras(around) {
-  if (!around.size) return "";
-  return `<div class="p-2 rounded bg-wh-card">
-          <div class="text-xs uppercase tracking-wide text-wh-muted mb-1">Also affecting casting</div>
-          ${[...around.entries()]
-            .map(
-              ([name, { text, units }]) =>
-                `<p class="text-[11px] leading-snug"><span class="text-wh-accent">${name}:</span> <span class="text-wh-muted">${text}</span> <span class="text-wh-text">(${units.join(", ")})</span></p>`,
-            )
-            .join("")}
-        </div>`;
+function aurasRows(around) {
+  if (!around.size) return [];
+  return [
+    {
+      unitId: "magic:auras",
+      name: "Also affecting casting",
+      icons: "",
+      pills: [],
+      lines: [],
+      chips: [],
+      bands: [
+        {
+          kind: "entries",
+          entries: [...around.entries()].map(([name, { text, units }]) => ({
+            title: name,
+            detail: `${text} (${units.join(", ")})`,
+            chips: [],
+            controls: [],
+          })),
+        },
+      ],
+      joined: [],
+    },
+  ];
 }
 
 /**
  * @param {import("../types").Army} army
  * @param {string} stepId
  * @param {import("../types").SpellType[]} types - the spells cast at this step
- * @returns {string}
+ * @returns {import("../types").PanelView | null}
  */
-export function renderMagicPanel(army, stepId, types) {
+export function magicView(army, stepId, types) {
   const blocks = army.units
     .map((unit) => ({
       unit,
@@ -134,22 +209,26 @@ export function renderMagicPanel(army, stepId, types) {
         (stepId === "conjuration" && unit.isCaster && unit.wizardLevel),
     );
   const around = aurasAt(army, stepId);
-  if (blocks.length === 0 && around.size === 0) return "";
-
-  const title =
-    types.length === 1 ? `Magic · ${getSpellTypeLabel(types[0])}` : "Magic";
-  return panel(
-    "magic",
-    title,
-    `
-      <div class="space-y-2">
-        ${blocks.map((block) => renderCasterBlock(army, stepId, block)).join("")}
-        ${renderAuras(around)}
-      </div>
-      ${blocks.length ? renderMiscastTable() : ""}
-  `,
-  );
+  if (blocks.length === 0 && around.size === 0) return null;
+  return {
+    colour: "magic",
+    title:
+      types.length === 1 ? `Magic · ${getSpellTypeLabel(types[0])}` : "Magic",
+    rows: [
+      ...blocks.map((block) => casterRow(army, stepId, block)),
+      ...aurasRows(around),
+    ],
+    ...(blocks.length ? { after: renderMiscastTable() } : {}),
+  };
 }
+
+/**
+ * @param {import("../types").Army} army
+ * @param {string} stepId
+ * @param {import("../types").SpellType[]} types
+ */
+export const renderMagicPanel = (army, stepId, types) =>
+  renderPanel(magicView(army, stepId, types));
 
 /**
  * Your opponent's turn: a Magic panel with your Wizards and every unit
@@ -160,9 +239,9 @@ export function renderMagicPanel(army, stepId, types) {
  * @param {Map<string, import("../types").Chip[]>} info - opponentPhaseInfo
  * @param {{ showMR?: boolean }} [opts] - showMR: each unit's Magic
  *   Resistance (when no Your Units rows show it)
- * @returns {string}
+ * @returns {import("../types").PanelView | null}
  */
-export function renderOpponentMagicPanel(army, info, { showMR = true } = {}) {
+export function opponentMagicView(army, info, { showMR = true } = {}) {
   const { joinedTo } = joinedCharacters(army);
   /** @type {Map<string, string>} */
   const hostOf = new Map();
@@ -182,31 +261,48 @@ export function renderOpponentMagicPanel(army, info, { showMR = true } = {}) {
       ({ unit, chips }) =>
         unit.isCaster || chips.length > 0 || (showMR && unit.magicResistance),
     );
-  if (rows.length === 0) return "";
+  if (rows.length === 0) return null;
   for (const { host, chips } of rows)
     for (const c of chips) markShown(host, c.key);
-  return panel(
-    "magic",
-    "Magic",
-    `
-      <div class="space-y-1">
-        ${rows
-          .map(
-            ({ unit, chips }) => `
-          <div class="p-2 rounded bg-wh-card text-sm">
-            <div class="flex justify-between items-center gap-2">
-              <span class="text-wh-text font-semibold">${unitLabel(unit)}${roleIcons(unit)}</span>
-              <span class="flex items-center gap-2 shrink-0">
-                ${showMR ? defenceBadges({ mr: unit.magicResistance }) : ""}
-              </span>
-            </div>
-            ${wizardryLine(unit, { dispel: true }) ? `<div>${wizardryLine(unit, { dispel: true })}</div>` : ""}
-            ${chipsHtml(chips)}
-          </div>`,
-          )
-          .join("")}
-      </div>
-      ${getCasters(army).length ? renderMiscastTable() : ""}
-  `,
-  );
+  return {
+    colour: "magic",
+    title: "Magic",
+    rows: rows.map(({ unit, chips }) => {
+      const dispel = wizardryText(unit, { dispel: true });
+      return rowOf(unit, {
+        chips,
+        pills: [
+          ...(unit.wizardLevel
+            ? [
+                {
+                  label: "Lvl",
+                  value: String(unit.wizardLevel),
+                  tint: /** @type {const} */ ("magic"),
+                },
+              ]
+            : []),
+          ...(showMR && unit.magicResistance
+            ? [
+                {
+                  label: "MR",
+                  value: String(unit.magicResistance),
+                  tint: /** @type {const} */ ("magic"),
+                  title: "Magic Resistance",
+                },
+              ]
+            : []),
+        ],
+        lines: dispel ? [{ text: dispel, tint: "magic" }] : [],
+      });
+    }),
+    ...(getCasters(army).length ? { after: renderMiscastTable() } : {}),
+  };
 }
+
+/**
+ * @param {import("../types").Army} army
+ * @param {Map<string, import("../types").Chip[]>} info
+ * @param {{ showMR?: boolean }} [opts]
+ */
+export const renderOpponentMagicPanel = (army, info, opts) =>
+  renderPanel(opponentMagicView(army, info, opts));

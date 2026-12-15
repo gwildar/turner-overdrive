@@ -1,20 +1,11 @@
 import { weaponHasRule } from "../helpers.js";
-import { panel } from "./panel.js";
+import { renderPanel } from "../widgets/render.js";
 import { mergeDuplicates } from "../utils/merge-duplicates.js";
-import { blastTemplateButton } from "../tools/launchers.js";
 import { usesBlastTemplate, weaponBlastSize } from "../tools/blast-template.js";
 import { getShootingUnits } from "../army.js";
 import { RANGED_WEAPONS, MISFIRE_TABLES, getWeapon } from "../data/weapons.js";
-import { renderRulesTable } from "./rules-table.js";
-import { unitLabel } from "../utils/unit-name.js";
-import {
-  getStepInfo,
-  cover,
-  plainChip,
-  renderChip,
-  chipsHtml,
-  remainingChips,
-} from "./chips.js";
+import { unitLabel, unitNameParts } from "../utils/unit-name.js";
+import { getStepInfo, cover, plainChip, remainingChips } from "./chips.js";
 import { roleIcons } from "../utils/roles.js";
 import { joinedCharacters } from "../utils/characters.js";
 
@@ -227,39 +218,77 @@ function shootingRows(army) {
 }
 
 /**
- * One weapon of a unit: BS, range, S, AP, rules and template shortcut
+ * One weapon of a unit: BS, range, S, AP as cells, its rules as chips (on
+ * your Shoot step) or a note, and its template button
  * @param {WeaponRow} r
  * @param {{ championBS: string | null, sharedRules?: Set<string>, specificRules?: Set<string> }} group
- * @returns {string}
+ * @returns {import("../types").WeaponLine}
  */
-function renderWeaponLine(r, group) {
+function weaponLine(r, group) {
   const w = r.weapon;
   // a breath weapon hits automatically: no BS to show
   const noBS = w.noBS || weaponHasRule(w, "breath weapon");
-  return `
-    <div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="text-wh-muted text-sm">${w.name}${r.crewName ? ` <span class="text-wh-muted/60 text-xs">(${r.crewName})</span>` : ""}</span>
-        ${r.bs && !noBS ? `<span class="text-wh-phase-shooting font-mono text-xs">BS${r.bs}</span>` : ""}
-        <span class="text-wh-phase-shooting font-mono text-xs">${w.range}</span>
-        ${w.s ? `<span class="text-wh-muted font-mono text-xs">${w.s === "W" ? "S = Wounds left" : `S${resolveStrength(w.s, r.unitS)}`}</span>` : ""}
-        ${w.ap && w.ap !== "—" ? `<span class="text-wh-muted font-mono text-xs">AP${w.ap}</span>` : ""}
-        ${usesBlastTemplate(w) ? blastTemplateButton({ size: weaponBlastSize(w) }) : ""}
-        ${group.championBS && !r.crewName && !noBS ? `<div class="text-xs text-wh-muted pl-1">Champion: <span class="text-wh-phase-shooting font-mono">BS${group.championBS}</span></div>` : ""}
-      </div>
-      ${w.rules?.length ? weaponRulesHtml(w.rules, group.sharedRules) : ""}
-      ${r.hasArrowsOfIsha && w.name.toLowerCase().includes("bow") ? '<p class="text-xs text-wh-accent mt-0.5">+Arrows of Isha: AP -1, Armour Bane (1)</p>' : ""}
-    </div>`;
+  /** @type {import("../types").WeaponLine["cells"]} */
+  const cells = [
+    ...(r.bs && !noBS
+      ? [{ text: `BS${r.bs}`, tint: /** @type {const} */ ("shooting") }]
+      : []),
+    { text: w.range, tint: "shooting" },
+    ...(w.s
+      ? [
+          {
+            text:
+              w.s === "W"
+                ? "S = Wounds left"
+                : `S${resolveStrength(w.s, r.unitS)}`,
+            tint: /** @type {const} */ ("muted"),
+          },
+        ]
+      : []),
+    ...(w.ap && w.ap !== "—"
+      ? [{ text: `AP${w.ap}`, tint: /** @type {const} */ ("muted") }]
+      : []),
+  ];
+  const { chips, text } = weaponRules(w.rules ?? [], group.sharedRules);
+  /** @type {import("../types").Line[]} */
+  const notes = [
+    ...(text.length
+      ? [{ text: text.join(" · "), tint: /** @type {const} */ ("muted") }]
+      : []),
+    ...(group.championBS && !r.crewName && !noBS
+      ? [
+          {
+            text: `Champion: BS${group.championBS}`,
+            tint: /** @type {const} */ ("shooting"),
+          },
+        ]
+      : []),
+    ...(r.hasArrowsOfIsha && w.name.toLowerCase().includes("bow")
+      ? [
+          {
+            text: "+Arrows of Isha: AP -1, Armour Bane (1)",
+            tint: /** @type {const} */ ("accent"),
+          },
+        ]
+      : []),
+  ];
+  return {
+    cells,
+    name: r.crewName ? `${w.name} (${r.crewName})` : w.name,
+    chips,
+    ...(notes.length ? { notes } : {}),
+    ...(usesBlastTemplate(w) ? { template: { size: weaponBlastSize(w) } } : {}),
+  };
 }
 
 /**
  * A weapon's rules: on your Shoot step, the ones the app knows are chips
  * that open their rule (Quick Shot, Volley Fire); the rest stay as text
  * @param {string[]} rules
+ * @returns {{ chips: import("../types").Chip[], text: string[] }}
  */
-function weaponRulesHtml(rules, shared = new Set()) {
-  if (!getStepInfo())
-    return `<p class="text-xs text-wh-muted mt-0.5">${rules.join(", ")}</p>`;
+function weaponRules(rules, shared = new Set()) {
+  if (!getStepInfo()) return { chips: [], text: rules };
   // rules every weapon shares are with the unit's name; just this one's here
   // "Breath Weapon. No armour saves." is a rule then a note: split them
   const own = rules
@@ -268,15 +297,16 @@ function weaponRulesHtml(rules, shared = new Set()) {
       const m = /^([^.]+?)\.\s+(.+)$/.exec(rule);
       return m && plainChip(m[1], "") ? [m[1], m[2]] : [rule];
     });
-  if (own.length === 0) return "";
-  return `<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5 text-xs text-wh-muted">${own
-    .map((rule) => {
-      const chip = plainChip(rule, "");
-      return chip
-        ? renderChip({ ...chip, name: rule }, { faint: true })
-        : `<span>${rule}</span>`;
-    })
-    .join("")}</div>`;
+  /** @type {import("../types").Chip[]} */
+  const chips = [];
+  /** @type {string[]} */
+  const text = [];
+  for (const rule of own) {
+    const chip = plainChip(rule, "");
+    if (chip) chips.push({ ...chip, name: rule });
+    else text.push(rule);
+  }
+  return { chips, text };
 }
 
 /**
@@ -319,10 +349,11 @@ function splitWeaponRules(weaponRows, unitChipNames) {
  * @param {string[]} unitIds
  * @param {Set<string>} [shared] - weapon rules shown with the unit's name
  * @param {Set<string>} [specific] - rules only some weapons have (lower case)
+ * @returns {import("../types").Chip[]}
  */
 function groupChips(unitIds, shared = new Set(), specific = new Set()) {
   const info = getStepInfo();
-  if (!info || unitIds.length === 0) return "";
+  if (!info || unitIds.length === 0) return [];
   for (const id of unitIds) cover(id);
   // every unit the card stands for (one Glade Lord may carry a bow)
   /** @type {import("../types").Chip[]} */
@@ -343,7 +374,7 @@ function groupChips(unitIds, shared = new Set(), specific = new Set()) {
     const chip = plainChip(rule, "");
     if (chip) chips.push({ ...chip, name: rule });
   }
-  return chipsHtml(chips);
+  return chips;
 }
 
 /**
@@ -362,9 +393,9 @@ const isBreath = (/** @type {{ rules?: string[] } | null} */ w) =>
  * weapons, which can't be used for it.
  * @param {import("../types").Army} army
  * @param {{ chargeReaction?: boolean }} [opts]
- * @returns {string}
+ * @returns {import("../types").PanelView | null}
  */
-export function renderShootingContext(army, { chargeReaction = false } = {}) {
+export function shootingView(army, { chargeReaction = false } = {}) {
   const rows = shootingRows(army);
   const { weaponRows, otherRows } = rows;
   let { groups } = rows;
@@ -380,9 +411,9 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
       if (weapons.length) usable.set(name, { ...g, weapons, others: [] });
     }
     groups = usable;
-    if (groups.size === 0) return "";
+    if (groups.size === 0) return null;
   }
-  if (groups.size === 0 && otherRows.length === 0) return "";
+  if (groups.size === 0 && otherRows.length === 0) return null;
 
   // weapon rules shown once with the unit's name (your Shoot step)
   const info = getStepInfo();
@@ -396,46 +427,104 @@ export function renderShootingContext(army, { chargeReaction = false } = {}) {
     group.sharedRules = split.shared;
     group.specificRules = split.specific;
   }
-  const unitCards = [...groups.values()].map(
-    (group) => `
-      <div class="p-2 rounded bg-wh-card">
-        <div class="text-sm font-semibold text-wh-text mb-1">
-          ${unitLabel({ name: group.name, strength: group.strength, merged: group.merged, customName: group.customName })}${group.unitIds.length === 1 || group.host ? roleIcons(army.units.find((u) => u.id === group.unitIds[0]) ?? {}) : ""}
-        </div>
-        <div class="space-y-1">${group.weapons.map((r) => renderWeaponLine(r, group)).join("")}</div>
-        ${group.others?.length ? `<p class="text-xs text-wh-muted mt-1">${group.others.map((r) => `${r.crewName ?? "Unit"}${r.bs ? ` BS${r.bs}` : ""}`).join(", ")}</p>` : ""}
-        <div class="mt-2">${groupChips(group.unitIds, group.sharedRules, group.specificRules)}</div>
-      </div>`,
-  );
-  const others = otherRows.length
-    ? `
-      <div class="p-2 rounded bg-wh-card">
-        <div class="text-sm font-semibold text-wh-text mb-1">Other</div>
-        <p class="text-xs text-wh-text">${otherRows.map((r) => unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, customName: r.customName }) + (r.bs ? ` BS${r.bs}` : "")).join(", ")}</p>
-      </div>`
-    : "";
+  /** @type {import("../types").RowView[]} */
+  const unitRows = [...groups.values()].map((group) => {
+    const unit =
+      group.unitIds.length === 1 || group.host
+        ? army.units.find((u) => u.id === group.unitIds[0])
+        : undefined;
+    return {
+      unitId: group.unitIds[0] ?? `shoot:${group.name}`,
+      ...unitNameParts({
+        name: group.name,
+        strength: group.strength,
+        merged: group.merged,
+        customName: group.customName,
+      }),
+      icons: unit ? roleIcons(unit) : "",
+      pills: [],
+      lines: group.others?.length
+        ? [
+            {
+              text: group.others
+                .map(
+                  (r) => `${r.crewName ?? "Unit"}${r.bs ? ` BS${r.bs}` : ""}`,
+                )
+                .join(", "),
+              tint: /** @type {const} */ ("muted"),
+            },
+          ]
+        : [],
+      chips: groupChips(group.unitIds, group.sharedRules, group.specificRules),
+      bands: [
+        {
+          kind: /** @type {const} */ ("weapons"),
+          weapons: group.weapons.map((r) => weaponLine(r, group)),
+        },
+      ],
+      joined: [],
+    };
+  });
 
   if (chargeReaction)
-    return panel(
-      "shooting",
-      "Stand & Shoot",
-      `<p class="text-xs text-wh-muted mb-2">Charge reaction: shoot at the charging unit before it moves. Not if it starts closer than its Movement, unless the weapon has Quick Shot. Fire &amp; Flee units then flee.</p>
-       <div class="space-y-2">${unitCards.join("")}</div>`,
-    );
+    return {
+      colour: "shooting",
+      title: "Stand & Shoot",
+      intro: `<p class="text-xs text-wh-muted">Charge reaction: shoot at the charging unit before it moves. Not if it starts closer than its Movement, unless the weapon has Quick Shot. Fire &amp; Flee units then flee.</p>`,
+      rows: unitRows,
+    };
 
-  return panel(
-    "shooting",
-    "Shooting Units",
-    `<div class="space-y-2">${unitCards.join("")}${others}</div>
-     ${renderMisfireTables(weaponRows)}`,
-  );
+  return {
+    colour: "shooting",
+    title: "Shooting Units",
+    rows: [
+      ...unitRows,
+      ...(otherRows.length
+        ? [
+            {
+              unitId: "shoot:other",
+              name: "Other",
+              icons: "",
+              pills: [],
+              lines: [
+                {
+                  text: otherRows
+                    .map(
+                      (r) =>
+                        unitLabel({
+                          name: r.unitName,
+                          strength: r.strength,
+                          merged: r.merged,
+                          customName: r.customName,
+                        }) + (r.bs ? ` BS${r.bs}` : ""),
+                    )
+                    .join(", "),
+                },
+              ],
+              chips: [],
+              bands: [],
+              joined: [],
+            },
+          ]
+        : []),
+      ...misfireRows(weaponRows),
+    ],
+  };
 }
 
 /**
- * @param {WeaponRow[]} weaponRows
- * @returns {string}
+ * @param {import("../types").Army} army
+ * @param {{ chargeReaction?: boolean }} [opts]
  */
-function renderMisfireTables(weaponRows) {
+export const renderShootingContext = (army, opts) =>
+  renderPanel(shootingView(army, opts));
+
+/**
+ * The misfire tables of the army's weapons, a row each
+ * @param {WeaponRow[]} weaponRows
+ * @returns {import("../types").RowView[]}
+ */
+function misfireRows(weaponRows) {
   const keys = [
     ...new Set(
       weaponRows.flatMap((r) =>
@@ -445,18 +534,20 @@ function renderMisfireTables(weaponRows) {
       ),
     ),
   ];
-  if (keys.length === 0) return "";
-
-  return keys
-    .map((key) => {
-      const table = MISFIRE_TABLES[key];
-      if (!table) return "";
-      return `
-      <div class="mt-3 pt-3 border-t border-wh-phase-shooting/20">
-        <h4 class="text-xs font-bold text-wh-phase-shooting mb-2">${table.name}</h4>
-        ${renderRulesTable(table, { tint: "text-wh-phase-shooting" })}
-      </div>
-    `;
-    })
-    .join("");
+  return keys.flatMap((key) => {
+    const table = MISFIRE_TABLES[key];
+    if (!table) return [];
+    return [
+      {
+        unitId: `misfire:${key}`,
+        name: table.name,
+        icons: "",
+        pills: [],
+        lines: [],
+        chips: [],
+        bands: [{ kind: /** @type {const} */ ("table"), table }],
+        joined: [],
+      },
+    ];
+  });
 }

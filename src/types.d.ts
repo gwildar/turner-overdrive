@@ -1673,12 +1673,26 @@ export interface WeaponLine {
   cells: { text: string; tint?: Tint }[];
   name: string;
   chips: Chip[];
+  /** Under it: rules with no chip, a champion's BS, an item's change */
+  notes?: Line[];
+  /** It shoots with a blast template: the button that opens it */
+  template?: { size: 3 | 5 | null };
 }
 
 /** One entry in a list on a row (a spell, an aura) */
 export interface Entry {
   title: string;
+  /** Before the title (a spell's 🪄) */
+  icon?: string;
+  /** A spell's type: its title in that type's colour */
+  spellType?: SpellType;
+  /** By the controls: a spell's range and casting value */
+  cells?: { text: string; tint?: Tint }[];
+  /** A spell cast with a blast template: the button that opens it */
+  template?: { size: 3 | 5 | null };
   detail?: string;
+  /** Under the detail: a Bound spell's item, its note */
+  notes?: Line[];
   chips: Chip[];
   controls: Control[];
 }

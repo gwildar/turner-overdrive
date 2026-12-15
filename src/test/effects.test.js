@@ -82,8 +82,8 @@ it("a self-only enchantment is cast with one tap; others pick a unit", () => {
         range: "Self",
       },
       "next-start",
-    ),
-  ).toContain("data-effect-toggle");
+    ).data,
+  ).toHaveProperty("effectToggle");
   expect(
     spellCastControl(
       army,
@@ -94,8 +94,8 @@ it("a self-only enchantment is cast with one tap; others pick a unit", () => {
         range: '18"',
       },
       "next-start",
-    ),
-  ).toContain("data-effect-target");
+    ).data,
+  ).toHaveProperty("effectTarget");
 });
 
 it("Eternal Taskmaster: recorded on Command, shown on its combat card, ended with ✕", () => {

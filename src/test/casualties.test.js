@@ -167,7 +167,7 @@ describe("Current Score", () => {
     updateScore(1, true, "opponent", 3);
     const html = text(renderArmyStatus(army));
     expect(html).toContain("Current Score");
-    expect(html).toMatch(/You 2 60 VP .*Opponent 4 120 VP/);
+    expect(html).toMatch(/You 2 · 60 VP .*Opp 4 · 120 VP/);
   });
 
   it("Losses is folded, with a count in its header", () => {
@@ -256,7 +256,7 @@ describe("opponent's Shooting: Your Units records losses", () => {
     const { renderDefensiveStatsContext } =
       await import("../context/combat-weapons.js");
     const html = renderDefensiveStatsContext(loadArmy("bretonnian-exiles"));
-    expect(html).toContain("data-casualty-row");
+    expect(html).toContain("data-casualty-unit");
     expect(text(html)).toMatch(/Bombard.*Machine − 3 \+ Crew 3\/3/);
   });
 });

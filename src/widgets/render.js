@@ -51,7 +51,7 @@ export function renderRow(row, ground = GROUND.unit) {
  * @returns {string}
  */
 export function renderPanel(view) {
-  if (!view || (!view.rows.length && !view.after)) return "";
+  if (!view || (!view.rows.length && !view.after && !view.more)) return "";
   const pad = (/** @type {string | undefined} */ html) =>
     html ? `<div class="px-3 pb-2">${html}</div>` : "";
   // what follows the units (a Miscast table) is set apart from the last
@@ -59,7 +59,11 @@ export function renderPanel(view) {
   const after = view.after
     ? `<div data-after class="px-3 py-2">${view.after}</div>`
     : "";
-  const body = `${pad(view.intro)}${view.rows.map((r) => renderRow(r)).join("")}${after}`;
+  // more rows, folded away (their summary in a band of its own)
+  const more = view.more
+    ? `<details class="group/sub" data-fold="${view.more.key}"${view.more.open ? " open" : ""}><summary class="${BAND} bg-wh-card cursor-pointer select-none list-none text-xs font-semibold text-wh-muted hover:text-wh-text flex items-baseline gap-1.5"><span class="transition-transform group-open/sub:rotate-90" aria-hidden="true">\u25B8</span>${view.more.summary}</summary>${view.more.rows.map((r) => renderRow(r)).join("")}</details>`
+    : "";
+  const body = `${pad(view.intro)}${view.rows.map((r) => renderRow(r)).join("")}${more}${after}`;
   return view.fold
     ? fold(view.colour, view.title, body, { ...view.fold, flush: true })
     : panel(view.colour, view.title, body, { flush: true });

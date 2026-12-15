@@ -1748,4 +1748,6 @@ export interface PanelView {
   after?: string;
   /** Drawn as a fold: closed until tapped */
   fold?: { summary?: string; key?: string; open?: boolean };
+  /** More rows, folded under a summary after the others (Losses' Unharmed) */
+  more?: { summary: string; key: string; open: boolean; rows: RowView[] };
 }

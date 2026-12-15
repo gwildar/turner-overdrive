@@ -1,11 +1,9 @@
 import { rulesOf } from "../utils/characters.js";
-import { panel } from "./panel.js";
 import { miscastBand } from "./miscast.js";
 import { spellEntry } from "./combat-spells.js";
-import { renderCasualtyControls, casualtyBand } from "./losses.js";
+import { casualtyBand } from "./losses.js";
 import {
   getStepInfo,
-  stepUnitChips,
   cover,
   chipsForNames,
   plainChip,
@@ -17,7 +15,7 @@ import {
 } from "./chips.js";
 import { normaliseRuleName } from "../helpers.js";
 import { findRule } from "../data/special-rules.js";
-import { unitLabel, plainLabel, unitNameParts } from "../utils/unit-name.js";
+import { plainLabel, unitNameParts } from "../utils/unit-name.js";
 import { joinedRow } from "./row-view.js";
 import { renderPanel } from "../widgets/render.js";
 import {
@@ -31,7 +29,7 @@ import {
   buildLeadershipAids,
 } from "./combat-data.js";
 import { roleTags, roleIcons } from "../utils/roles.js";
-import { activeEffects, effectLines } from "./effects.js";
+import { activeEffects } from "./effects.js";
 import { wizardryText } from "../utils/wizardry.js";
 import { defenceBadges } from "../utils/defence.js";
 import {
@@ -329,53 +327,6 @@ function collectCharWeaponRows(ch, apMod = 0) {
 }
 
 /**
- * "+2 ▸ +5": the base value struck through, then the value with ranks. Just
- * the value when ranks don't change it.
- * @param {string} base
- * @param {string} withRanks
- */
-function baseToModified(base, withRanks) {
-  if (withRanks === base) return base;
-  return `<span class="line-through opacity-60">${base}</span><span class="opacity-60 text-[9px] mx-0.5">▸</span>${withRanks}`;
-}
-
-const PILL =
-  "shrink-0 rounded-full border px-2 py-px font-mono text-xs whitespace-nowrap";
-const PILL_LABEL = "text-[9px] uppercase tracking-wide mr-1 opacity-80";
-
-/**
- * The Leadership pill: base, and with ranks (Warband) when they raise it
- * @param {string} ld
- * @param {string | null} [withRanks]
- * @param {string} [title]
- */
-function leadershipPill(ld, withRanks = null, title = "Leadership") {
-  return `<span class="${PILL} border-wh-accent/40 bg-wh-accent/10 text-wh-accent" title="${title}"><span class="${PILL_LABEL} text-wh-accent-dim">Ld</span>${baseToModified(ld, withRanks ?? ld)}</span>`;
-}
-
-/**
- * T, W and defences; on unit cards, combat result and Leadership pills on
- * the right
- * @param {{ t: any, ld?: string | null, as?: any, mr?: any, ward?: any, regen?: any }} p
- * @param {any} w - Wounds, as shown
- * @param {import("../types").CombatCard | null} [card] - a unit's card
- * @param {{ line?: boolean }} [opts] - line: the rule under it
- */
-function statRow(p, w, card = null, { line = true } = {}) {
-  const { t, ld, as: as_, mr, ward, regen } = p;
-  const ldTitle = card?.ldWithRanks
-    ? "Leadership (Warband: + Rank Bonus; not for Restraint or an Impetuous charge test)"
-    : "Leadership";
-  const ldPill = ld ? leadershipPill(ld, card?.ldWithRanks, ldTitle) : "";
-  return `<div class="flex items-center gap-2 flex-wrap mt-0.5 ${line ? "pb-1 border-b border-wh-border" : ""}">
-      <span class="text-wh-text font-mono text-sm">T:${t}</span>
-      <span class="text-wh-text font-mono text-sm">W:${w}</span>
-      ${defenceBadges({ as: as_, ward, regen, mr })}
-      <span class="ml-auto flex items-center gap-2">${ldPill}</span>
-    </div>`;
-}
-
-/**
  * @param {import("../types").CombatCard} r
  * @returns {string}
  */
@@ -566,24 +517,6 @@ let cardUnits = new Map();
 let effectsNow = [];
 /** @param {string[]} ids */
 const effectsFor = (ids) => effectsNow.filter((e) => ids.includes(e.unitId));
-
-/**
- * A name's role icons and vow helm. The General's and BSB's say what they
- * give (Inspiring Presence, Hold Your Ground) and open its rule, while
- * they can give it.
- * @param {import("../types").Unit | undefined} unit
- */
-function nameIcons(unit) {
-  const { others, chips } = nameParts(unit);
-  /** @param {(typeof chips)[number]} c */
-  const link = (c) => {
-    registerChip(c.chip);
-    return `<button type="button" data-info="${c.chip.key}" class="ml-1 text-xs font-semibold ${c.colour} whitespace-nowrap hover:brightness-125">${c.icon} ${c.chip.name}</button>`;
-  };
-  const roles = chips.filter((c) => c.role);
-  const rest = chips.filter((c) => !c.role);
-  return roles.map(link).join("") + others + rest.map(link).join("");
-}
 
 /**
  * A unit's role icons, and the aids it lends (the General's, the BSB's, a
@@ -1536,69 +1469,95 @@ export function lookOutSirBadge(los) {
 }
 
 /**
+ * Your Units, in their Strategy and Shooting: each unit's Ld, defences and
+ * loss controls (a war machine loses the machine's Wounds), its joined
+ * characters after it with theirs and Look Out, Sir!
  * @param {import("../types").Army} army
- * @returns {string}
+ * @param {{ intro?: string }} [opts]
+ * @returns {import("../types").PanelView | null}
  */
-export function renderDefensiveStatsContext(
+export function defensiveView(
   army,
   { intro = "Record casualties from their shooting and magic here." } = {},
 ) {
   const rows = buildDefensiveStatsEntries(army);
-  if (rows.length === 0) return "";
+  if (rows.length === 0) return null;
   // the Ld aids by each row (👑, 🚩, a vow's helm, 🧌), as on the cards
   prepareRender(army);
   /** @param {string | undefined} id */
   const unitOf = (id) => (id ? cardUnits.get(id) : undefined);
-
-  // shot at: a war machine loses the machine's Wounds, not the crew's
+  /** @param {string} id - role icons, as every panel's rows have them */
+  const iconsOf = (id) => {
+    const unit = unitOf(id);
+    return unit ? roleIcons(unit) : "";
+  };
   /**
+   * shot at: a war machine loses the machine's Wounds, not the crew's
    * @param {string} w
    * @param {import("../types").Casualties | undefined} c
    */
   const machineWounds = (w, c) =>
     c?.kind === "wounds" && c.lost ? woundsFraction(c.max - c.lost, c.max) : w;
-
-  return panel(
-    "phase",
-    "Your Units",
-    `
-      <p class="text-xs text-wh-muted mb-2">${intro}</p>
-      <div class="space-y-1">
-        ${rows
-          .map(
-            (r) => `
-          <div class="p-2 rounded bg-wh-card">
-            <div class="${r.casualties?.destroyed ? "opacity-60" : ""}">
-            <div class="flex items-center gap-2 flex-wrap text-sm">
-              <span class="text-wh-text font-semibold">${unitLabel(r)}${nameIcons(unitOf(r.id))}</span>
-              <span class="text-wh-muted font-mono text-xs">T:${r.t}</span>
-              <span class="text-wh-muted font-mono text-xs">W:${machineWounds(r.w, r.casualties)}</span>
-              ${defenceBadges(r)}
-              ${r.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}
-              <span class="ml-auto flex items-center gap-2">${leadershipPill(r.ld, r.ldWithRanks, r.ldWithRanks ? "Leadership (Warband: + Rank Bonus)" : "Leadership")}</span>
-            </div>
-            ${r.id ? effectLines(effectsFor([r.id, ...(r.chars ?? []).map((c) => c.id)])) : ""}
-            ${r.id ? stepUnitChips(r.id) : ""}
-            ${r.casualties && r.id ? renderCasualtyControls(r.id, r.casualties, { context: "shooting" }) : ""}
-            </div>
-            ${(r.chars || [])
-              .map(
-                (c) => `
-              <div class="text-sm mt-3">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-wh-muted font-semibold">${c.name}${c.mount ? ` (${c.mount})` : ""}${nameIcons(unitOf(c.id))}</span>
-                  ${statRow(c, machineWounds(c.w, c.casualties), null, { line: false })}
-                  ${c.casualties?.destroyed ? "" : lookOutSirBadge(c.lookOutSir)}
-                </div>
-                ${c.casualties && c.id ? renderCasualtyControls(c.id, c.casualties, { character: true, context: "shooting" }) : ""}
-              </div>`,
-              )
-              .join("")}
-          </div>
-        `,
-          )
-          .join("")}
-      </div>
-  `,
-  );
+  /**
+   * @param {import("../types").DefensiveStats} p
+   * @param {import("../types").Casualties | undefined} c
+   * @param {string} [extra]
+   * @returns {import("../types").Line}
+   */
+  const defences = (p, c, extra = "") => ({
+    text: `<span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${p.t}</span><span class="font-mono text-sm">W:${machineWounds(p.w, c)}</span>${defenceBadges(p)}${p.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}${extra}</span>`,
+  });
+  return {
+    colour: "phase",
+    title: "Your Units",
+    intro: `<p class="text-xs text-wh-muted pt-2">${intro}</p>`,
+    rows: rows.map((r) => ({
+      unitId: r.id,
+      ...unitNameParts(r),
+      icons: iconsOf(r.id),
+      pills: [ldPill(r.ld, r.ldWithRanks)],
+      // the aids it lends on lines of their own, as on the combat cards
+      lines: [defences(r, r.casualties), ...aidLinesOf(r.id)],
+      chips: takeUnitChips(r.id),
+      bands: [
+        ...effectsBand([r.id, ...(r.chars ?? []).map((c) => c.id)]),
+        ...(r.casualties
+          ? [casualtyBand(r.id, r.casualties, { context: "shooting" })]
+          : []),
+      ],
+      joined: (r.chars || []).map((c) => ({
+        unitId: c.id,
+        name: `${c.name}${c.mount ? ` (${c.mount})` : ""}`,
+        icons: iconsOf(c.id),
+        pills: c.ld ? [ldPill(c.ld)] : [],
+        lines: [
+          defences(
+            c,
+            c.casualties,
+            c.casualties?.destroyed ? "" : lookOutSirBadge(c.lookOutSir),
+          ),
+          ...aidLinesOf(c.id),
+        ],
+        chips: [],
+        bands: c.casualties
+          ? [
+              casualtyBand(c.id, c.casualties, {
+                character: true,
+                context: "shooting",
+              }),
+            ]
+          : [],
+        joined: [],
+        ...(c.casualties?.destroyed ? { struck: true } : {}),
+      })),
+      ...(r.casualties?.destroyed ? { struck: true } : {}),
+    })),
+  };
 }
+
+/**
+ * @param {import("../types").Army} army
+ * @param {{ intro?: string }} [opts]
+ */
+export const renderDefensiveStatsContext = (army, opts) =>
+  renderPanel(defensiveView(army, opts));

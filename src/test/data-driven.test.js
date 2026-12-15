@@ -49,8 +49,6 @@ const FILES = codeFiles().map((file) => ({
  * (docs/superpowers/specs/2026-12-15-shared-blocks-design.md). Only shrinks.
  */
 const PANEL_MARKUP_PENDING = new Set([
-  "src/context/combat-weapons.js", // Your Units (renderDefensiveStatsContext): until Task 10
-  "src/context/losses.js", // until Task 10
   "src/screens/deployment.js", // until Task 11
   "src/screens/unit-assignment.js", // until Task 11
 ]);

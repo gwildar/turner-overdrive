@@ -58,6 +58,27 @@ describe("the panel", () => {
     expect(html).toContain("<table></table>");
   });
 
+  it("folds more rows away under a summary, edge to edge like the rest", () => {
+    const d = dom(
+      renderPanel(
+        view({
+          more: {
+            summary: "Unharmed (1)",
+            key: "unharmed",
+            open: false,
+            rows: [row({ unitId: "u9", name: "Bombard" })],
+          },
+        }),
+      ),
+    );
+    const fold = d.querySelector('details[data-fold="unharmed"]');
+    expect(fold?.querySelector("summary")?.textContent).toContain(
+      "Unharmed (1)",
+    );
+    expect(fold?.querySelector('[data-card="u9"]')).not.toBeNull();
+    expect(fold?.hasAttribute("open")).toBe(false);
+  });
+
   it("sets what follows the units apart from the last one, as units are", () => {
     const d = dom(renderPanel(view({ after: "<table></table>" })));
     expect(d.querySelector("[data-after]")?.innerHTML).toContain("<table>");

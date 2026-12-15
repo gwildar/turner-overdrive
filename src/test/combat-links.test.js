@@ -40,7 +40,8 @@ const chipNames = (el) =>
 /** @param {HTMLElement} el @param {string} text */
 const link = (el, text) =>
   defined(
-    findAll(el, "[data-info]").find((b) => b.textContent.trim() === text),
+    // after any icon (🏳️ a banner)
+    findAll(el, "[data-info]").find((b) => b.textContent.trim().endsWith(text)),
   );
 
 describe("combat card links", () => {

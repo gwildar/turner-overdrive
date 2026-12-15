@@ -856,14 +856,18 @@ function defenceLine(p, w, us = null) {
 
 /**
  * A unit's command group: its champions, standard and musician, each
- * opening its rule; a lost standard struck through
+ * opening its rule; then its banners, each an item chip with what it does
+ * (a character's banner too). A lost Standard strikes through the Standard
+ * and its banners.
  * @param {import("../types").CombatCard} card
  * @param {string} owner
  * @returns {import("../types").Line | null}
  */
 function commandLineOf(card, owner) {
   const c = card.command;
-  if (!c || (!c.champions.length && !c.standard && !c.musician)) return null;
+  const lost = Boolean(
+    card.command?.standard?.lost ?? card.casualties?.standardLost,
+  );
   /**
    * @param {string} rule
    * @param {string} label
@@ -875,44 +879,33 @@ function commandLineOf(card, owner) {
     registerChip(chip);
     return `<button type="button" data-info="${escapeAttr(chip.key)}" class="text-wh-text underline decoration-dotted underline-offset-3 hover:brightness-125 ${extra}">${label}</button>`;
   };
+  const banners = (card.bannerNames || []).map((name) => {
+    const chip = plainChip(name, owner);
+    const label = card.bannerLabels?.[name];
+    return `${chip ? renderChip(chip, { struck: lost }) : name}${label ? ` <span class="text-[10px] text-wh-accent-dim">${label}</span>` : ""}`;
+  });
+  const parts = [
+    ...(c?.champions ?? []).map((n) => link("Champion", `\u{1F3C6} ${n}`)),
+    ...(c?.standard
+      ? [
+          link(
+            "Standard Bearer",
+            "\u2691 Standard",
+            lost ? "line-through opacity-60" : "",
+          ),
+        ]
+      : []),
+    // in combat, a musician's rule is Onwards to Victory!
+    ...(c?.musician ? [link("Onwards to Victory!", "\u{1F3BA} Musician")] : []),
+    ...banners,
+  ];
+  if (!parts.length) return null;
   return {
     lead: "Command",
     tint: "muted",
     // data-command: for finding it
-    text: `<span data-command>${[
-      ...c.champions.map((n) => link("Champion", `\u{1F3C6} ${n}`)),
-      ...(c.standard
-        ? [
-            link(
-              "Standard Bearer",
-              "⚑ Standard",
-              c.standard.lost ? "line-through opacity-60" : "",
-            ),
-          ]
-        : []),
-      // in combat, a musician's rule is Onwards to Victory!
-      ...(c.musician
-        ? [link("Onwards to Victory!", "\u{1F3BA} Musician")]
-        : []),
-    ].join(" · ")}</span>`,
+    text: `<span data-command>${parts.join(" \u00B7 ")}</span>`,
   };
-}
-
-/**
- * A card's banners: each a line opening it, with what it does
- * @param {import("../types").CombatCard} r
- * @param {string} owner
- * @returns {import("../types").Line[]}
- */
-function bannerLines(r, owner) {
-  return (r.bannerNames || []).map((name) => {
-    const label = r.bannerLabels?.[name];
-    return {
-      lead: "Banner",
-      tint: "accent",
-      text: `${ruleLinkFor(name, name, r.unitId ?? "", owner)}${label ? ` <span class="text-[10px] text-wh-accent-dim">${label}</span>` : ""}`,
-    };
-  });
 }
 
 /**
@@ -1371,7 +1364,6 @@ export function cardRow(r) {
       defenceLine(r, woundsLabel(r.w, r.casualties), r.unitStrength),
       ...(command ? [command] : []),
       ...aidLinesOf(r.unitId ?? ""),
-      ...bannerLines(r, owner),
       ...singleUseLines(r.singleUseItems),
     ],
     chips: [],

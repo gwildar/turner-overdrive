@@ -132,7 +132,7 @@ describe("Army of Infamy rules on existing panels", () => {
 
   it("Troll Horde: a Troll Mob may use an Orc Shaman's Ld (Oi! Dis Way!)", async () => {
     const { renderCombatWeaponsContext } =
-      await import("../context/combat-weapons.js");
+      await import("../context/combat-card.js");
     const a = army("orc-and-goblin-tribes", "troll-horde", [
       "orc-weirdnob",
       "stone-troll-mobs",
@@ -150,7 +150,7 @@ describe("Army of Infamy rules on existing panels", () => {
 
   it("Slayer Host: a Daemon Slayer General has no Inspiring Presence (Worst Among Equals)", async () => {
     const { renderCombatWeaponsContext } =
-      await import("../context/combat-weapons.js");
+      await import("../context/combat-card.js");
     const slayers = army("dwarfen-mountain-holds", "slayer-host", [
       ["daemon-slayer", { "daemon-slayer-command": "general" }],
       "slayers",

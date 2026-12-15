@@ -1,7 +1,7 @@
 import { partial, defined } from "./typed.js";
 import { PHASES } from "../phases.js";
 import { stepInfo, opponentPhaseInfo, setStepInfo } from "../context/chips.js";
-import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
+import { renderCombatWeaponsContext } from "../context/combat-card.js";
 import { byId } from "../dom.js";
 import { importArmy } from "../army.js";
 import {

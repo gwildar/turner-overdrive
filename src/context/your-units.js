@@ -1,0 +1,131 @@
+/**
+ * Your Units, in your opponent's turn: each unit's Ld, defences and loss
+ * controls, with Look Out, Sir! for its characters
+ */
+import { unitNameParts } from "../utils/unit-name.js";
+import { casualtyBand } from "./losses.js";
+import { takeUnitChips } from "./chips.js";
+import { renderPanel } from "../widgets/render.js";
+import { buildDefensiveStatsEntries } from "./combat-data.js";
+import { roleTags } from "../utils/roles.js";
+import { defenceBadges } from "../utils/defence.js";
+import {
+  aidLinesOf,
+  cardContext,
+  effectsBand,
+  ldPill,
+  woundsFraction,
+} from "./card-context.js";
+
+/**
+ * Look Out, Sir! on a joined character's line: 2+ (⟳ a re-roll), or
+ * greyed out with why not
+ * @param {import("../types").LookOutSir | null | undefined} los
+ * @returns {string}
+ */
+export function lookOutSirBadge(los) {
+  if (!los) return "";
+  if (!los.can)
+    return `<span class="text-wh-muted opacity-60 font-mono text-xs line-through" title="Look Out, Sir!: ${los.reason}" data-look-out-sir="no">\u{1F64B}LOS</span><span class="text-wh-muted text-xs">${los.reason}</span>`;
+  const reroll = los.reroll
+    ? los.reroll === "once-per-turn"
+      ? " \u27F3 once per turn"
+      : " \u27F3"
+    : "";
+  const title = `Look Out, Sir!: a hit from their shooting or magic goes to the unit on a 2+${los.reroll ? ` (re-roll a failure${los.reroll === "once-per-turn" ? ", once per turn" : ""})` : ""}. Needs ${los.need}+ rank and file.`;
+  return `<span class="text-amber-400 font-mono text-xs" title="${title}" data-look-out-sir="yes">\u{1F64B}LOS:2+${reroll}</span>`;
+}
+
+/**
+ * Your Units, in their Strategy and Shooting: each unit's Ld, defences and
+ * loss controls (a war machine loses the machine's Wounds), its joined
+ * characters after it with theirs and Look Out, Sir!
+ * @param {import("../types").Army} army
+ * @param {{ intro?: string }} [opts]
+ * @returns {import("../types").PanelView | null}
+ */
+export function defensiveView(
+  army,
+  { intro = "Record casualties from their shooting and magic here." } = {},
+) {
+  const rows = buildDefensiveStatsEntries(army);
+  if (rows.length === 0) return null;
+  // the Ld aids by each row (👑, 🚩, a vow's helm, 🧌), as on the cards
+  const ctx = cardContext(army);
+  /** @param {string | undefined} id */
+  const unitOf = (id) => (id ? ctx.units.get(id) : undefined);
+  /** @param {string} id - role icons, as every panel's rows have them */
+  const iconsOf = (id) => {
+    const unit = unitOf(id);
+    return unit ? roleTags(unit) : "";
+  };
+  /**
+   * shot at: a war machine loses the machine's Wounds, not the crew's
+   * @param {string} w
+   * @param {import("../types").Casualties | undefined} c
+   */
+  const machineWounds = (w, c) =>
+    c?.kind === "wounds" && c.lost ? woundsFraction(c.max - c.lost, c.max) : w;
+  /**
+   * @param {import("../types").DefensiveStats} p
+   * @param {import("../types").Casualties | undefined} c
+   * @param {string} [extra]
+   * @returns {import("../types").Line}
+   */
+  const defences = (p, c, extra = "") => ({
+    text: `<span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${p.t}</span><span class="font-mono text-sm">W:${machineWounds(p.w, c)}</span>${defenceBadges(p)}${p.hasEvasive ? '<span class="text-green-400 font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}${extra}</span>`,
+  });
+  return {
+    colour: "phase",
+    title: "Your Units",
+    intro: `<p class="text-xs text-wh-muted pt-2">${intro}</p>`,
+    rows: rows.map((r) => ({
+      unitId: r.id,
+      ...unitNameParts(r),
+      icons: iconsOf(r.id),
+      pills: [ldPill(r.ld, r.ldWithRanks)],
+      // the aids it lends on lines of their own, as on the combat cards
+      lines: [defences(r, r.casualties), ...aidLinesOf(ctx, r.id)],
+      chips: takeUnitChips(r.id),
+      bands: [
+        ...effectsBand(ctx, [r.id, ...(r.chars ?? []).map((c) => c.id)]),
+        ...(r.casualties
+          ? [casualtyBand(r.id, r.casualties, { context: "shooting" })]
+          : []),
+      ],
+      joined: (r.chars || []).map((c) => ({
+        unitId: c.id,
+        name: `${c.name}${c.mount ? ` (${c.mount})` : ""}`,
+        icons: iconsOf(c.id),
+        pills: c.ld ? [ldPill(c.ld)] : [],
+        lines: [
+          defences(
+            c,
+            c.casualties,
+            c.casualties?.destroyed ? "" : lookOutSirBadge(c.lookOutSir),
+          ),
+          ...aidLinesOf(ctx, c.id),
+        ],
+        chips: [],
+        bands: c.casualties
+          ? [
+              casualtyBand(c.id, c.casualties, {
+                character: true,
+                context: "shooting",
+              }),
+            ]
+          : [],
+        joined: [],
+        ...(c.casualties?.destroyed ? { struck: true } : {}),
+      })),
+      ...(r.casualties?.destroyed ? { struck: true } : {}),
+    })),
+  };
+}
+
+/**
+ * @param {import("../types").Army} army
+ * @param {{ intro?: string }} [opts]
+ */
+export const renderDefensiveStatsContext = (army, opts) =>
+  renderPanel(defensiveView(army, opts));

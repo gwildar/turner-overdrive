@@ -2,7 +2,7 @@ import { defined, testUnit } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { computeUnitStrength } from "../parsers/resolve.js";
 import { loadArmy } from "./helpers.js";
-import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
+import { renderCombatWeaponsContext } from "../context/combat-card.js";
 import { staticCombatResult } from "../context/combat-data.js";
 import { saveCharacterAssignments } from "../state.js";
 import { renderArmySummary } from "../screens/setup.js";

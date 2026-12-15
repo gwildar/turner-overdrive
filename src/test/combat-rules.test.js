@@ -2,10 +2,8 @@ import { defined, partial, testArmy } from "./typed.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy, withCombatProfiles } from "./helpers.js";
-import {
-  renderCombatWeaponsContext,
-  leadershipView,
-} from "../context/combat-weapons.js";
+import { renderCombatWeaponsContext } from "../context/combat-card.js";
+import { leadershipView } from "../context/leadership-panel.js";
 import { saveCharacterAssignments } from "../state.js";
 import { buildCombatEntries } from "../context/combat-data.js";
 import { getCasters } from "../army.js";

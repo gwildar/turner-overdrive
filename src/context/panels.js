@@ -10,10 +10,8 @@ import { COMMAND_BUFFS, itemBuffs } from "../data/buffs.js";
 import { renderPanel } from "../widgets/render.js";
 import { renderMagicPanel } from "./magic.js";
 import { renderShootingContext } from "./shooting.js";
-import {
-  renderCombatWeaponsContext,
-  renderCombatLeadershipContext,
-} from "./combat-weapons.js";
+import { renderCombatWeaponsContext } from "./combat-card.js";
+import { renderCombatLeadershipContext } from "./leadership-panel.js";
 import { renderChargeContext } from "./charge.js";
 import {
   renderMovementStatsContext,

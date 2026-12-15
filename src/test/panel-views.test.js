@@ -19,12 +19,9 @@ import fs from "node:fs";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { setStepInfo, stepInfo, resetCoverage } from "../context/chips.js";
-import {
-  leadershipView,
-  combatView,
-  blessingControl,
-  defensiveView,
-} from "../context/combat-weapons.js";
+import { leadershipView } from "../context/leadership-panel.js";
+import { combatView, blessingControl } from "../context/combat-card.js";
+import { defensiveView } from "../context/your-units.js";
 import { lossesView, armyStatusView, regrowBands } from "../context/losses.js";
 import { movementStatsView, reserveMoveView } from "../context/movement.js";
 import { chargeView } from "../context/charge.js";

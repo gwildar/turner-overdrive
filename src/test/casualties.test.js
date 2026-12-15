@@ -247,7 +247,7 @@ describe("items against enemy magic", () => {
 describe("opponent's Shooting: Your Units records losses", () => {
   it("each unit's defences with its loss controls (a war machine: the machine)", async () => {
     const { renderDefensiveStatsContext } =
-      await import("../context/combat-weapons.js");
+      await import("../context/your-units.js");
     const html = renderDefensiveStatsContext(loadArmy("bretonnian-exiles"));
     expect(html).toContain("data-casualty-unit");
     expect(text(html)).toMatch(/Bombard.*Machine − 3 \+ Crew 3\/3/);

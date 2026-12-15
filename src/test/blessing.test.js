@@ -2,7 +2,7 @@ import { defined, testArmy, testUnit } from "./typed.js";
 import { find } from "../dom.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { buildCombatEntries } from "../context/combat-data.js";
-import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
+import { renderCombatWeaponsContext } from "../context/combat-card.js";
 import {
   hasPrayed,
   wardWithBlessing,

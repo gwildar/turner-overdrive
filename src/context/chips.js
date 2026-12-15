@@ -410,23 +410,6 @@ export function resetCoverage() {
 }
 
 /**
- * A unit's chips (and the must-not-miss rules' text), for under its name
- * @param {Map<string, Chip[]>} info - from stepInfo
- * @param {string} hostId
- * @param {{ skip?: (chip: Chip) => boolean }} [opts] - chips the panel
- *   already shows another way
- */
-export function unitChips(info, hostId, { skip = () => false } = {}) {
-  covered.add(hostId);
-  const chips = remainingChips(info, hostId).filter((c) => !skip(c));
-  if (chips.length === 0) return "";
-  const inline = chips.filter((c) => c.inline && c.text);
-  return `
-    <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1" data-chips>${chips.map((c) => renderChip(c)).join("")}</div>
-    ${inline.map(inlineLine).join("")}`;
-}
-
-/**
  * A unit's chips no panel has shown yet (from this step's info); the unit
  * is covered
  * @param {Map<string, Chip[]>} info
@@ -451,15 +434,6 @@ export function takeUnitChips(hostId, { skip = () => false } = {}) {
   if (!info) return [];
   covered.add(hostId);
   return remainingChips(info, hostId).filter((c) => !skip(c));
-}
-
-/**
- * A unit's chips on a chip step (nothing on other steps)
- * @param {string} hostId
- */
-export function stepUnitChips(hostId) {
-  const info = getStepInfo();
-  return info ? unitChips(info, hostId) : "";
 }
 
 /**
@@ -528,9 +502,31 @@ export function chipsForNames(available, names, fallback = () => null) {
     .filter(present);
 }
 
+/**
+ * A weapon's rules split: those the app knows as chips that open them (named
+ * as written: "Armour Bane (1)"), the rest as text ("Charge turn only")
+ * @param {string[]} rules
+ * @returns {{ chips: Chip[], rest: string[] }}
+ */
+export function splitRules(rules) {
+  /** @type {Chip[]} */
+  const chips = [];
+  /** @type {string[]} */
+  const rest = [];
+  for (const rule of rules) {
+    const chip = plainChip(rule, "");
+    if (chip) chips.push({ ...chip, name: rule });
+    else rest.push(rule);
+  }
+  return { chips, rest };
+}
+
 /** @param {string} s */
 export const escapeAttr = (s) =>
-  s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 /**
  * The modal: a sheet from the bottom of the screen with a chip's rule or

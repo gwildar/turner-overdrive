@@ -1,8 +1,7 @@
 import { testArmy, testUnit, partial } from "./typed.js";
+import { rulesAtText, itemsAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderMagicPanel } from "../context/magic.js";
-import { renderSpecialRulesContext } from "../context/special-rules-context.js";
-import { renderMagicItemsContext } from "../context/items.js";
 import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
 import { resolveSpecialRules, resolveMagicItems } from "../parsers/resolve.js";
 import { saveSpellSelections, saveCharacterAssignments } from "../state.js";
@@ -45,13 +44,13 @@ describe("Magic panel on your casting steps", () => {
   it("casting rules and arcane items leave Special Rules and Magic Items", () => {
     const army = testArmy({ units: [wizard()] });
     expect(
-      renderSpecialRulesContext(army, {
+      rulesAtText(army, {
         id: "conjuration",
       }),
     ).not.toContain("Hekarti");
-    expect(
-      renderMagicItemsContext(army, "strategy", "conjuration"),
-    ).not.toContain("Power Scroll");
+    expect(itemsAtText(army, "strategy", "conjuration")).not.toContain(
+      "Power Scroll",
+    );
   });
 
   it("no spells to cast at this step: no block for them", () => {

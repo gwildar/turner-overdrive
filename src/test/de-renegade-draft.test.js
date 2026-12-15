@@ -1,4 +1,5 @@
 import { defined } from "./typed.js";
+import { rulesAtText } from "./rules-text.js";
 import { saveSpellSelections } from "../state.js";
 import { renderMagicPanel } from "../context/magic.js";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
@@ -13,10 +14,7 @@ import {
 
 const DE_V15 = getRuleset("de-renegade", "v1.5");
 const DE_DRAFT = getRuleset("de-renegade", "v1.5.2.2");
-import {
-  hasRulesAt,
-  renderSpecialRulesContext,
-} from "../context/special-rules-context.js";
+import { hasRulesAt } from "../context/special-rules-context.js";
 import { buildCombatEntries } from "../context/combat-data.js";
 import {
   saveRound,
@@ -59,7 +57,7 @@ describe("War Hydra draft rules", () => {
   it("War Hydra 'if one head is severed' shows in start-of-turn context", () => {
     startGame(army);
     saveRound(1);
-    const html = renderSpecialRulesContext(army, {
+    const html = rulesAtText(army, {
       id: "command",
     });
     expect(html).toContain("If One Head is Severed");
@@ -86,7 +84,7 @@ describe("Immune to Psychology phase display", () => {
   });
 
   it("shows Immune to Psychology at Choose & Fight", () => {
-    const html = renderSpecialRulesContext(army, {
+    const html = rulesAtText(army, {
       id: "choose-fight",
     });
     expect(html).toContain("Immune to Psychology");
@@ -119,7 +117,7 @@ describe("Black Dragon Terror injection", () => {
   it("Dreadlord on Black Dragon shows Terror in declare-charges context", () => {
     startGame(army);
     saveRound(1);
-    const html = renderSpecialRulesContext(army, {
+    const html = rulesAtText(army, {
       id: "declare-charges",
     });
     expect(html).toContain("Terror");
@@ -136,7 +134,7 @@ describe("Behemoth troop type rule injection", () => {
   });
 
   it("War Hydra shows Lumbering in remaining-moves context", () => {
-    const html = renderSpecialRulesContext(army, {
+    const html = rulesAtText(army, {
       id: "remaining-moves",
     });
     expect(html).toContain("Lumbering");

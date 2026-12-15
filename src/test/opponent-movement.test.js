@@ -1,10 +1,8 @@
 import { testArmy } from "./typed.js";
+import { itemsAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderShootingContext } from "../context/shooting.js";
-import {
-  renderMagicItemsContext,
-  renderVirtuesContext,
-} from "../context/items.js";
+import {} from "../context/items.js";
 import {
   renderDefensiveStatsContext,
   renderCombatLeadershipContext,
@@ -35,23 +33,23 @@ describe("Your opponent's Movement phase", () => {
 
   it("charging items and virtues only on your turn", () => {
     const army = loadArmy("bretonnian-exiles");
-    expect(text(renderMagicItemsContext(army, "movement", null))).not.toContain(
+    expect(text(itemsAtText(army, "movement", null))).not.toContain(
       "Banner of Chalons",
     );
-    expect(text(renderVirtuesContext(army, "movement", null))).not.toContain(
-      "Impetuous Knight",
-    );
-    // still on your Declare Charges step
     expect(
-      text(renderMagicItemsContext(army, "movement", "declare-charges")),
-    ).toContain("Banner of Chalons");
+      text(itemsAtText(army, "movement", null, { virtues: true })),
+    ).not.toContain("Impetuous Knight");
+    // still on your Declare Charges step
+    expect(text(itemsAtText(army, "movement", "declare-charges"))).toContain(
+      "Banner of Chalons",
+    );
   });
 
   it("an item that charges and fights: not in their Movement, still in combat", () => {
     const [blade] = resolveMagicItems(["Berserker Blade"]);
     const army = testArmy({ units: [{ name: "Hero", magicItems: [blade] }] });
-    expect(renderMagicItemsContext(army, "movement", null)).toBe("");
-    expect(text(renderMagicItemsContext(army, "combat", null))).toContain(
+    expect(itemsAtText(army, "movement", null)).toBe("");
+    expect(text(itemsAtText(army, "combat", null))).toContain(
       "Berserker Blade",
     );
   });

@@ -18,7 +18,6 @@ import {
   getIsOpponentTurn,
   getScenarioOptions,
 } from "../state.js";
-import { bandBody } from "../widgets/blocks.js";
 
 /** Strategic Locations: VP for each location held at the end of a turn */
 const STRATEGIC_LOCATION_VP = 30;
@@ -145,15 +144,6 @@ export function casualtyBand(
     lines: vp ? [{ text: vp }] : [],
   };
 }
-
-/**
- * The casualty row as markup, for panels not yet drawn from descriptions
- * @param {string} unitId
- * @param {import("../types").Casualties} c
- * @param {Parameters<typeof casualtyBand>[2]} [opts]
- */
-export const renderCasualtyControls = (unitId, c, opts) =>
-  `<div class="mt-1 mb-2" data-casualty-row>${bandBody(casualtyBand(unitId, c, opts))}</div>`;
 
 /**
  * Strategic locations (or objectives) held: yours this turn, and each

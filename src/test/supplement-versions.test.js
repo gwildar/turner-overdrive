@@ -1,4 +1,5 @@
 import { defined, testArmy, findAll } from "./typed.js";
+import { rulesAtText } from "./rules-text.js";
 import { find } from "../dom.js";
 import { describe, it, expect, afterEach } from "vitest";
 import {
@@ -19,7 +20,6 @@ import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
 import { getSupplementVersion, saveSupplementVersion } from "../state.js";
 import { parseArmyList, importArmy, loadStoredArmy } from "../army.js";
 import { renderSetupScreen } from "../screens/setup.js";
-import { renderSpecialRulesContext } from "../context/special-rules-context.js";
 import { getApp } from "./helpers.js";
 import deRenegadeJson from "./fixtures/de-renegade-draft.owb.json";
 import deRenegadeListJson from "./fixtures/de-renegade.owb.json";
@@ -308,12 +308,10 @@ describe("Vampire Counts Renegade: v1.5 vs the v1.5.3.1 draft", () => {
           },
         ],
       });
-    expect(renderSpecialRulesContext(army(draft), { id: "shoot" })).toMatch(
+    expect(rulesAtText(army(draft), { id: "shoot" })).toMatch(
       /modifier in brackets/,
     );
-    expect(renderSpecialRulesContext(army(v15), { id: "shoot" })).toMatch(
-      /Ld test at -2/,
-    );
+    expect(rulesAtText(army(v15), { id: "shoot" })).toMatch(/Ld test at -2/);
   });
 
   it("Carrion Feeders lower Weapon Skill on the draft, Initiative officially", () => {
@@ -351,12 +349,12 @@ describe("Daemons of Chaos: core fixes and the v1.5.2.1 draft", () => {
           { name: "D", specialRules: resolveSpecialRules("Daemonic", rs) },
         ],
       });
-    expect(
-      renderSpecialRulesContext(army(draft), { id: "start-of-turn" }),
-    ).toContain("Chaotic Surge");
-    expect(
-      renderSpecialRulesContext(army(v15), { id: "start-of-turn" }),
-    ).not.toContain("Chaotic Surge");
+    expect(rulesAtText(army(draft), { id: "start-of-turn" })).toContain(
+      "Chaotic Surge",
+    );
+    expect(rulesAtText(army(v15), { id: "start-of-turn" })).not.toContain(
+      "Chaotic Surge",
+    );
   });
 
   it("the draft's Bloodthirster has Impact Hits (D3+1) and no Furious Charge", () => {

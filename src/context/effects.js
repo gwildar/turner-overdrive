@@ -32,7 +32,7 @@ import { renderPanel } from "../widgets/render.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
-import { plainChip, claimChip } from "./chips.js";
+import { plainChip, claimChip, escapeAttr } from "./chips.js";
 
 /** @typedef {import("../state.js").ActiveEffect} ActiveEffect */
 
@@ -125,16 +125,6 @@ export function effectLines(effects) {
 }
 
 /**
- * Effects on a unit and the characters with it, for a row or card
- * @param {import("../types").Army} army
- * @param {string} unitId
- * @param {(e: ActiveEffect) => boolean} [only]
- */
-export function unitEffectLines(army, unitId, only) {
-  return effectLines(unitEffects(army, unitId, only));
-}
-
-/**
  * Effects on a unit and the characters with it
  * @param {import("../types").Army} army
  * @param {string} unitId
@@ -154,7 +144,7 @@ export const movesUnit = (/** @type {ActiveEffect} */ e) => Boolean(e.moves);
  * record the Leadership test (and the choice, or the unit it targets)
  * @param {import("../types").Army} army
  */
-export function commandAbilitiesView(army) {
+function commandAbilitiesView(army) {
   return abilitiesView(
     army,
     COMMAND_BUFFS,
@@ -467,9 +457,3 @@ export function bindEffectControls(rerender) {
     }),
   );
 }
-
-const escapeAttr = (/** @type {string} */ s) =>
-  String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");

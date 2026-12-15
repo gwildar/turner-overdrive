@@ -142,38 +142,23 @@ describe("blast template tool", () => {
 });
 
 describe("template shortcuts for spells and bound spells", async () => {
-  const { spellTemplateSize, TEMPLATE_SPELL_NAMES } =
-    await import("../data/spells.js");
-  const { renderMagicItemsContext } = await import("../context/items.js");
   const { renderMagicPanel } = await import("../context/magic.js");
   const { resolveMagicItems } = await import("../parsers/resolve.js");
   const { saveSpellSelections } = await import("../state.js");
 
-  it("knows which spells place a template, and which size", () => {
-    expect(spellTemplateSize("Doombolt")).toBe(3);
-    expect(spellTemplateSize("Fiery Convocation")).toBe(5);
-    expect(spellTemplateSize("Fist of Gork (or Mork)")).toBe(5);
+  it("knows which spells place a template, and which size", async () => {
+    const { LORES } = await import("../data/spells.js");
+    /** @param {string} name */
+    const size = (name) =>
+      Object.values(LORES)
+        .flatMap((l) => l.spells || [])
+        .find((s) => s.name === name)?.template ?? null;
+    expect(size("Doombolt")).toBe(3);
+    expect(size("Fiery Convocation")).toBe(5);
+    expect(size("Fist of Gork (or Mork)")).toBe(5);
     // vortexes are judged by eye; ordinary spells have none
-    expect(spellTemplateSize("Pillar of Fire")).toBe(null);
-    expect(spellTemplateSize("Word of Pain")).toBe(null);
-    expect(TEMPLATE_SPELL_NAMES).toContain("Acidic Bile");
-  });
-
-  it("shows a 3\" shortcut on the Ring of Doom's bound Doombolt", () => {
-    // a bound spell shown with the Shooting phase's items
-    const ring = {
-      name: "Ring of Doom",
-      type: "enchanted-item",
-      boundSpell: { spell: "Doombolt", powerLevel: 2 },
-      phases: ["shooting"],
-      yourTurnOnly: true,
-    };
-    const html = renderMagicItemsContext(
-      /** @type {any} */ ({ units: [{ name: "Shade", magicItems: [ring] }] }),
-      "shooting",
-      "shoot",
-    );
-    expect(html).toContain('data-blast-template="3"');
+    expect(size("Pillar of Fire")).toBe(null);
+    expect(size("Word of Pain")).toBe(null);
   });
 
   it('shows a 3" shortcut next to Doombolt in the casting panel', () => {

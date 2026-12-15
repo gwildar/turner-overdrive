@@ -1101,35 +1101,6 @@ export const LORES = {
 // (e.g. "lore of naggaroth" → "naggaroth", not "naggaroth-renegade").
 // The lore remap system in from-owb.js then converts base keys to the correct
 // supplement variant for the army's chosen supplement version.
-/**
- * The blast template a spell uses (3 or 5), by spell name, or null.
- * Magical vortexes are left out: they move about and are judged by eye.
- * @param {string} name
- * @returns {3 | 5 | null}
- */
-export function spellTemplateSize(name) {
-  for (const lore of Object.values(LORES))
-    for (const spell of lore.spells || [])
-      if (
-        spell.name === name &&
-        spell.template &&
-        spell.type !== "magical-vortex"
-      )
-        return spell.template;
-  return null;
-}
-
-/** Spells using a blast template, for finding them in item text */
-export const TEMPLATE_SPELL_NAMES = [
-  ...new Set(
-    Object.values(LORES).flatMap((lore) =>
-      (lore.spells || [])
-        .filter((s) => s.template && s.type !== "magical-vortex")
-        .map((s) => s.name),
-    ),
-  ),
-];
-
 /** A lore's name in lower case → its key ("lore of the wilds" → "the-wilds") */
 /** @type {Record<string, string>} */
 export const LORE_NAME_TO_KEY = {};

@@ -44,16 +44,6 @@ const FILES = codeFiles().map((file) => ({
   text: fs.readFileSync(file, "utf8"),
 }));
 
-/**
- * Renderers the app no longer calls, kept because tests check data through
- * them (renderMagicItemsContext, renderVirtuesContext,
- * renderSpecialRulesContext): their own cleanup
- */
-const PANEL_MARKUP_UNUSED = new Set([
-  "src/context/items.js",
-  "src/context/special-rules-context.js",
-]);
-
 /** Screens with no unit list: setup forms (the design's non-goals) */
 const PANEL_MARKUP_OUTSIDE = new Set([
   "src/screens/scenario-setup.js",
@@ -69,7 +59,6 @@ describe("data drives the screens", () => {
       ({ file, text }) =>
         !file.startsWith("src/widgets/") &&
         CARD.test(text) &&
-        !PANEL_MARKUP_UNUSED.has(file) &&
         !PANEL_MARKUP_OUTSIDE.has(file),
     ).map(({ file }) => file);
     expect(found, "describe the panel; let src/widgets/ draw it").toEqual([]);

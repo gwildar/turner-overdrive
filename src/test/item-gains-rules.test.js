@@ -1,8 +1,8 @@
 import { defined } from "./typed.js";
+import { rulesAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 import { parseArmyList } from "../army.js";
-import { renderSpecialRulesContext } from "../context/special-rules-context.js";
 import { findRule } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { startGame } from "./helpers.js";
@@ -29,7 +29,7 @@ describe("rules an item says its holder gains", () => {
     });
     const army = parseArmyList(list);
     startGame(army);
-    const html = renderSpecialRulesContext(army, {
+    const html = rulesAtText(army, {
       id: "remaining-moves",
     });
     expect(html).toContain("Move Through Cover");

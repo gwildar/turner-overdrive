@@ -8,7 +8,6 @@ import { itemTypeEntry } from "../data/item-types.js";
 import { getKnownSpells } from "./caster.js";
 import { spellEffect } from "../data/spell-effects.js";
 import { findRule } from "../data/special-rules.js";
-import { blastTemplateButton } from "../tools/launchers.js";
 
 /**
  * A spell by name, from any lore
@@ -142,49 +141,6 @@ export function castingExtrasOf(model, stepId) {
     )
     .map((i) => ({ name: i.name, text: i.effect ?? "" }));
   return [...rules, ...items];
-}
-
-/**
- * Spells, then casting rules and arcane items, as lines
- * @param {import("../types").CombatSpell[]} spells
- * @param {{ name: string, text: string }[]} [extras]
- * @returns {string}
- * @param {{ control?: (spell: any) => string }} [opts] - control: a
- *   control beside each spell (recording a lasting enchantment as cast)
- */
-export function renderSpellLines(
-  spells,
-  extras = [],
-  { control = () => "" } = {},
-) {
-  const spellLines = spells.map((s) => {
-    const bound = s.bound
-      ? `<span class="text-wh-muted text-[10px]">Bound \u00B7 ${s.bound.powerLevel != null ? `+${s.bound.powerLevel} to cast (Power Level)` : "+0 to cast"} \u00B7 ${s.bound.item}</span>`
-      : "";
-    // each spell a little apart from the one above
-    return `
-      <div class="mt-1.5 first:mt-0">
-        <div class="flex justify-between items-center gap-2 text-xs">
-          <span class="flex items-center gap-1.5 min-w-0 flex-wrap">
-            <span class="spell-type-${s.type}"><span aria-hidden="true">\u{1FA84}</span> ${s.name}</span>
-            ${s.template ? blastTemplateButton({ size: s.template }) : ""}
-            ${bound}
-          </span>
-          <span class="flex gap-2 shrink-0 items-center">
-            ${control(s)}
-            ${s.range ? `<span class="text-wh-muted font-mono">${s.range}</span>` : ""}
-            <span class="text-wh-accent font-mono">${s.cv}</span>
-          </span>
-        </div>
-        ${s.effect ? `<p class="text-[11px] text-wh-muted leading-snug">${s.effect}</p>` : ""}
-        ${s.bound?.note ? `<p class="text-[11px] text-wh-muted/80 leading-snug italic">${s.bound.note}</p>` : ""}
-      </div>`;
-  });
-  const extraLines = extras.map(
-    (e) => `
-        <p class="text-[11px] leading-snug"><span class="text-wh-accent">\u2726 ${e.name}:</span> <span class="text-wh-muted">${e.text}</span></p>`,
-  );
-  return [...spellLines, ...extraLines].join("");
 }
 
 /**

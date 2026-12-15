@@ -401,24 +401,6 @@ function detachmentProfiles(unit) {
 }
 
 /**
- * Banners carried by characters who've joined a unit, with their labels
- * @param {import("../types").Unit[]} chars
- */
-function joinedCharacterBanners(chars) {
-  const banners = chars.flatMap((char) =>
-    (char.magicItems || []).filter(
-      (i) => i.type === "banner" || i.type === "standard",
-    ),
-  );
-  return {
-    names: banners.map((i) => i.name),
-    labels: Object.fromEntries(
-      banners.flatMap((i) => (i.label ? [[i.name, i.label]] : [])),
-    ),
-  };
-}
-
-/**
  * The combat profile of a character who has joined a unit: their own
  * stats, weapons, mount and items, shown on the unit's card.
  * @param {import("../types").Unit} char
@@ -434,7 +416,8 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
   const rider = fighters.find((f) => f.role === "rider");
   const mount = fighters.find((f) => f.role === "mount");
   const mountRidden = isBigMount(char.mount ?? null);
-  const { itemNames, singleUseItems, combatRules } = kitOf(char);
+  const { itemNames, bannerNames, bannerLabels, singleUseItems, combatRules } =
+    kitOf(char);
   return {
     name: char.name,
     points: char.points,
@@ -463,6 +446,9 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     crewTags: buildCrewTags(char, grantedRules),
     combatRules,
     itemNames,
+    // a BSB's banner: on its own Command line, not its unit's
+    bannerNames,
+    bannerLabels,
     singleUseItems,
     spells: combatSpellsOf(char),
     castingExtras: castingExtrasOf(char, "choose-fight"),
@@ -519,7 +505,6 @@ function cardBasics(unit, joined, army) {
     ...joined,
   ]);
   const items = kitOf(unit);
-  const joinedBanners = joinedCharacterBanners(joined);
   const formation = formationOf(unit, joined);
   const ld = unitLdLabel(unit);
   // casualties so far: models and Unit Strength now (a single model's
@@ -568,8 +553,8 @@ function cardBasics(unit, joined, army) {
       regen: defence.regen,
       singleUseItems: items.singleUseItems,
       itemNames: items.itemNames,
-      bannerNames: [...items.bannerNames, ...joinedBanners.names],
-      bannerLabels: { ...items.bannerLabels, ...joinedBanners.labels },
+      bannerNames: items.bannerNames,
+      bannerLabels: items.bannerLabels,
       // not a rule that's only while companions are left, once they're gone
       // (Spectral Hounds after Orion's last Hound)
       combatRules: casualties.companions?.left

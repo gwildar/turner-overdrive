@@ -1121,6 +1121,9 @@ export interface JoinedCharacterProfile {
   crewTags: WeaponTags;
   combatRules: string[];
   itemNames: string[];
+  /** Its banners (a BSB's), for its own Command line */
+  bannerNames?: string[];
+  bannerLabels?: Record<string, string>;
   singleUseItems: ResolvedMagicItem[];
   /** Assailment spells this character can cast */
   spells?: CombatSpell[];

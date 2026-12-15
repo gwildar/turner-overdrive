@@ -270,6 +270,11 @@ function hatSpells(loreKey, caster, unitSelections) {
   `;
 }
 
+/** A spell's row: faded while the limit disables it (signature spells too) */
+const SPELL_LABEL =
+  "flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer has-disabled:opacity-40 has-disabled:cursor-not-allowed has-disabled:hover:bg-transparent";
+const SPELL_BOX = "spell-checkbox accent-wh-purple disabled:cursor-not-allowed";
+
 /**
  * A signature spell's checkbox
  * @param {{ loreKey: string, spell: import("../types").Spell }} sig
@@ -279,8 +284,8 @@ function hatSpells(loreKey, caster, unitSelections) {
 function signatureCheckbox({ loreKey, spell }, unitId, unitSelections) {
   const spellKey = `${loreKey}:${spell.num}:${spell.name}`;
   return `
-            <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer">
-              <input type="checkbox" class="spell-checkbox accent-wh-purple"
+            <label class="${SPELL_LABEL}">
+              <input type="checkbox" class="${SPELL_BOX}"
                 data-unit-id="${unitId}" data-spell-key="${spellKey}"
                 ${unitSelections[spellKey] ? "checked" : ""} />
               <span class="font-mono text-xs text-wh-muted w-4">S</span>
@@ -388,9 +393,9 @@ function renderSpellCheckbox(
   const isChecked = unitSelections[spellKey];
 
   return `
-    <label class="flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer has-disabled:opacity-40 has-disabled:cursor-not-allowed has-disabled:hover:bg-transparent">
+    <label class="${SPELL_LABEL}">
       <input type="checkbox"
-        class="spell-checkbox accent-wh-purple disabled:cursor-not-allowed"
+        class="${SPELL_BOX}"
         data-unit-id="${unitId}"
         data-spell-key="${spellKey}"
         ${hatPick ? "data-hat-pick" : ""}

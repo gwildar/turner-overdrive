@@ -51,7 +51,6 @@ const FILES = codeFiles().map((file) => ({
 const PANEL_MARKUP_PENDING = new Set([
   "src/context/combat-weapons.js", // until Task 8
   "src/context/losses.js", // until Task 10
-  "src/context/magic.js", // until Task 6
   "src/screens/deployment.js", // until Task 11
   "src/screens/unit-assignment.js", // until Task 11
 ]);

@@ -54,7 +54,19 @@ const channellingDice = (level) => CHANNELLING[level] ?? null;
  *   both: casting and dispelling (your Conjuration: you may dispel their
  *   Remains in Play spells and vortices)
  */
-export function wizardryLine(
+export function wizardryLine(unit, opts = {}) {
+  const level = unit?.wizardLevel;
+  if (!level) return "";
+  return `<span class="text-[11px] text-wh-magic font-normal">${[`Level ${level}`, wizardryText(unit, opts)].join(" \u00B7 ")}</span>`;
+}
+
+/**
+ * What a Wizard's Level gives, as text, without the Level itself ("+2 to
+ * cast · Channelling 2D3"); "" when the level isn't known
+ * @param {{ wizardLevel?: number | null }} unit
+ * @param {{ dispel?: boolean, channelling?: boolean, both?: boolean }} [opts] - as wizardryLine
+ */
+export function wizardryText(
   unit,
   { dispel = false, channelling = false, both = false } = {},
 ) {
@@ -65,7 +77,6 @@ export function wizardryLine(
     return `${range}\u2033${note ? ` (${note})` : ""}`;
   };
   const parts = [
-    `Level ${level}`,
     both
       ? `+${castingBonus(level)} to cast and dispel · ${rangeText()} dispel range`
       : dispel
@@ -74,5 +85,5 @@ export function wizardryLine(
   ];
   if (channelling && getScenarioOptions().channelling)
     parts.push(`Channelling ${channellingDice(level)}`);
-  return `<span class="text-[11px] text-wh-magic font-normal">${parts.join(" \u00B7 ")}</span>`;
+  return parts.join(" \u00B7 ");
 }

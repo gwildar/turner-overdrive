@@ -7,7 +7,7 @@ import { getRound, getScenarioOptions } from "../state.js";
 import { hasRule } from "../helpers.js";
 import { hasRuleWith } from "../utils/characters.js";
 import { COMMAND_BUFFS, itemBuffs } from "../data/buffs.js";
-import { panel } from "./panel.js";
+import { renderPanel } from "../widgets/render.js";
 import { renderMagicPanel } from "./magic.js";
 import { renderShootingContext } from "./shooting.js";
 import {
@@ -48,11 +48,12 @@ export const PANELS = {
     const magic = renderMagicPanel(army, step.id, ["enchantment", "hex"]);
     const wizards = army.units.filter((u) => u.isCaster);
     if (magic || !wizards.length) return magic;
-    return panel(
-      "magic",
-      "Magic",
-      `<p class="text-sm text-wh-muted">No spells chosen for ${wizards.map((w) => w.name).join(", ")}. <a href="/spell-selection" data-nav class="text-wh-accent hover:underline">Choose spells</a></p>`,
-    );
+    return renderPanel({
+      colour: "magic",
+      title: "Magic",
+      rows: [],
+      after: `<p class="text-sm text-wh-muted">No spells chosen for ${wizards.map((w) => w.name).join(", ")}. <a href="/spell-selection" data-nav class="text-wh-accent hover:underline">Choose spells</a></p>`,
+    });
   },
   "missiles-and-vortices": (army, step) =>
     renderMagicPanel(army, step.id, ["magic-missile", "magical-vortex"]),

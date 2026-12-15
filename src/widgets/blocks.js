@@ -159,7 +159,7 @@ function entries(es) {
   return es
     .map(
       (e) =>
-        `<div class="py-1"><div class="flex justify-between items-center gap-2"><span class="text-sm text-wh-text">${e.title}</span><span class="flex gap-1 shrink-0">${e.controls.map(control).join("")}</span></div>${e.detail ? `<p class="text-xs text-wh-muted">${e.detail}</p>` : ""}${chipStrip(e.chips)}</div>`,
+        `<div class="py-1"><div class="flex justify-between items-center gap-2"><span class="flex items-center gap-1.5 min-w-0 flex-wrap text-sm text-wh-text"><span${e.spellType ? ` class="spell-type-${e.spellType}"` : ""}>${e.icon ? `<span aria-hidden="true">${e.icon}</span> ` : ""}${e.title}</span>${e.template ? blastTemplateButton({ size: e.template.size }) : ""}</span><span class="flex gap-2 shrink-0 items-center">${e.controls.map(control).join("")}${(e.cells ?? []).map((c) => `<span class="font-mono text-xs ${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join("")}</span></div>${e.detail ? `<p class="text-xs text-wh-muted">${e.detail}</p>` : ""}${e.notes ? lines(e.notes) : ""}${chipStrip(e.chips)}</div>`,
     )
     .join("");
 }

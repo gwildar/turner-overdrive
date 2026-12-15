@@ -12,8 +12,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import path from "node:path";
-import { importArmy, getCasters, convertArmyFile } from "../army.js";
-import { LORES } from "../data/spells.js";
+import { importArmy, convertArmyFile } from "../army.js";
 import { PHASES, getAllSubPhases } from "../phases.js";
 import { installInfoModal } from "../context/chips.js";
 import { renderGameScreen } from "../screens/game.js";
@@ -22,10 +21,9 @@ import {
   savePhaseIndex,
   saveRound,
   saveIsOpponentTurn,
-  saveSpellSelections,
   saveCharacterAssignments,
 } from "../state.js";
-import { getApp, startGame } from "./helpers.js";
+import { getApp, startGame, chooseAllSpells } from "./helpers.js";
 
 const ARMIES = [
   "bretonnian-exiles",
@@ -52,20 +50,6 @@ async function load(/** @type {string} */ name) {
   return importArmy(
     file.endsWith(".bb.json") ? await convertArmyFile(json) : json,
   );
-}
-
-/** Every caster knows every spell of its lore, so the magic panels show */
-function chooseAllSpells(/** @type {import("../types").Army} */ army) {
-  /** @type {Record<string, Record<string, boolean>>} */
-  const selections = {};
-  for (const c of getCasters(army)) {
-    const lore = c.activeLore ?? c.lores?.[0];
-    const spells = (lore && LORES[lore]?.spells) || [];
-    selections[c.id] = Object.fromEntries(
-      spells.map((s) => [`${lore}:${s.num}:${s.name}`, true]),
-    );
-  }
-  saveSpellSelections(/** @type {any} */ (selections));
 }
 
 const TEXT_DIR = path.resolve(".superpowers/step-snapshots");

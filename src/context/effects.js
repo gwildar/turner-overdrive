@@ -354,6 +354,7 @@ function abilityRow(army, unit, ruleId, buff, effects, hostId) {
  * @param {import("../types").Unit} caster
  * @param {{ name: string, effect?: string | null, range?: string | null }} spell
  * @param {"turn" | "next-start" | "dispelled"} until
+ * @returns {import("../types").Control}
  */
 export function spellCastControl(army, caster, spell, until) {
   const effects = activeEffects();
@@ -373,19 +374,25 @@ export function spellCastControl(army, caster, spell, until) {
   const onSelf = /^self$/i.test(spell.range ?? "");
   if (onSelf) {
     const on = Boolean(current);
-    return `<button type="button" data-effect-toggle='${escapeAttr(JSON.stringify({ ...base, unitId: caster.id }))}' aria-pressed="${on}"
-      class="px-2 h-6 rounded border text-[11px] ${on ? "border-wh-magic text-wh-magic bg-wh-magic/10" : "border-wh-border text-wh-muted hover:border-wh-magic"}">${on ? "Cast ✓" : "Cast?"}</button>`;
+    return {
+      label: on ? "Cast ✓" : "Cast?",
+      data: { effectToggle: JSON.stringify({ ...base, unitId: caster.id }) },
+      pressed: on,
+      look: "on",
+    };
   }
-  return `<select data-effect-target='${escapeAttr(JSON.stringify(base))}' aria-label="${escapeAttr(spell.name)}: cast on"
-    class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-[11px] max-w-[11rem]">
-    <option value="">Not cast</option>
-    ${army.units
-      .map(
-        (u) =>
-          `<option value="${u.id}" ${current?.unitId === u.id ? "selected" : ""}>Cast on ${plainLabel(u)}</option>`,
-      )
-      .join("")}
-  </select>`;
+  return {
+    label: `${spell.name}: cast on`,
+    data: { effectTarget: JSON.stringify(base) },
+    options: [
+      { value: "", label: "Not cast" },
+      ...army.units.map((u) => ({
+        value: u.id,
+        label: `Cast on ${plainLabel(u)}`,
+        selected: current?.unitId === u.id,
+      })),
+    ],
+  };
 }
 
 /**

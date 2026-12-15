@@ -1,4 +1,4 @@
-import { formatDuration } from "../helpers.js";
+import { formatDuration } from "../utils/format.js";
 
 /**
  * What a row's score cells are drawn from

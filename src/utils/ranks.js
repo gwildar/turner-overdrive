@@ -7,7 +7,7 @@
  * that many). Horde raises the maximum by one (p. 171). Skirmishers (p. 185)
  * and Disrupted units claim no Rank Bonus.
  */
-import { hasRule } from "../helpers.js";
+import { hasRule } from "./rules.js";
 import { troopTypeEntry, troopTypeIn } from "../data/troop-types.js";
 import { isCharacter } from "./characters.js";
 import { formationNow, formationsOf } from "./formations.js";

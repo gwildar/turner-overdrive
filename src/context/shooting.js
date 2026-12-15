@@ -1,4 +1,4 @@
-import { weaponHasRule } from "../helpers.js";
+import { weaponHasRule } from "../utils/rules.js";
 import { renderPanel } from "../widgets/render.js";
 import { mergeDuplicates } from "../utils/merge-duplicates.js";
 import { usesBlastTemplate, weaponBlastSize } from "../tools/blast-template.js";

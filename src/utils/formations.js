@@ -6,7 +6,7 @@
  * rider takes its mount's, and anyone else is a Skirmisher (p.205).
  */
 import { findRule } from "../data/special-rules.js";
-import { normaliseRuleName } from "../helpers.js";
+import { normaliseRuleName } from "./rules.js";
 import { getFormationModes } from "../state.js";
 import { isCharacter } from "./characters.js";
 import { mountKind } from "../parsers/resolve.js";

@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import { parseArmyList } from "../army.js";
-import { hasRule } from "../helpers.js";
+import { hasRule } from "../utils/rules.js";
 import fs from "node:fs";
 import { getAllSubPhases, PHASES } from "../phases.js";
 import { savePhaseIndex, saveIsOpponentTurn } from "../state.js";

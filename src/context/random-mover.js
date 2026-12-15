@@ -1,6 +1,6 @@
 import { takeUnitChips } from "./chips.js";
 import { unitNameParts } from "../utils/unit-name.js";
-import { randomMovement } from "../helpers.js";
+import { randomMovement } from "../utils/movement.js";
 import { roleTags } from "../utils/roles.js";
 import { renderPanel } from "../widgets/render.js";
 

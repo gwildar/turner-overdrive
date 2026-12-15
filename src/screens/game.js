@@ -9,7 +9,7 @@ import {
   resetStartTime,
 } from "../state.js";
 import { replacePath } from "../navigate.js";
-import { PHASE_TEXT } from "../helpers.js";
+import { PHASE_TEXT } from "./game-header.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderReminders, bindReminders } from "./reminders.js";
 import { bindFormationControls } from "../context/formation.js";

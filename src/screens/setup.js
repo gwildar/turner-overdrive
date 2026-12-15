@@ -13,7 +13,7 @@ import {
   findSupplementVersion,
 } from "../data/supplements/index.js";
 
-import { formatSlug } from "../helpers.js";
+import { formatSlug } from "../utils/format.js";
 import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
 import { roleTags } from "../utils/roles.js";

@@ -2,10 +2,10 @@ import { joinedCharacters, hasRuleWith } from "../utils/characters.js";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import {
   randomMovement,
-  normaliseRuleName,
   extractFlyMovement,
   baseMovement,
-} from "../helpers.js";
+} from "../utils/movement.js";
+import { normaliseRuleName } from "../utils/rules.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { getStepInfo, cover, chipsForNames, plainChip } from "./chips.js";
 import { movesUnit } from "./effects.js";

@@ -3,7 +3,8 @@ import { CORE_MAGIC_ITEMS } from "../data/magic-items.js";
 import { ruleParamValues } from "../utils/rule-params.js";
 import { troopTypeEntry, CHARACTER_MARKERS } from "../data/troop-types.js";
 import { CORE_RULES, findRule } from "../data/special-rules.js";
-import { normaliseRuleName, weaponHasRule, present } from "../helpers.js";
+import { normaliseRuleName, weaponHasRule } from "../utils/rules.js";
+import { present } from "../utils/present.js";
 import {
   findSupplementVersion,
   SUPPLEMENT_VERSIONS,

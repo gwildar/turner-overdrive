@@ -4,7 +4,7 @@
  */
 import { PHASES } from "../phases.js";
 import { getRound, getScenarioOptions } from "../state.js";
-import { hasRule } from "../helpers.js";
+import { hasRule } from "../utils/rules.js";
 import { hasRuleWith } from "../utils/characters.js";
 import { COMMAND_BUFFS, itemBuffs } from "../data/buffs.js";
 import { renderPanel } from "../widgets/render.js";

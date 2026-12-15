@@ -26,7 +26,7 @@ import {
   START_OF_TURN_ROLLS,
   itemBuffs,
 } from "../data/buffs.js";
-import { hasRule } from "../helpers.js";
+import { hasRule } from "../utils/rules.js";
 import { rowOf } from "./row-view.js";
 import { renderPanel } from "../widgets/render.js";
 import { plainLabel } from "../utils/unit-name.js";

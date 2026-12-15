@@ -3,7 +3,7 @@
  * units whose roll differs: Swiftstride (+D6 if it chooses, p. 178),
  * Resolute (-1, minimum 1) and re-rolls of natural 1s.
  */
-import { hasRule } from "../helpers.js";
+import { hasRule } from "../utils/rules.js";
 import {
   isCharacter,
   joinedCharacters,

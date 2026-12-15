@@ -9,7 +9,7 @@
  *   for (const e of await listEntries()) …
  */
 import { isBattleBuilderList } from "./parsers/from-battle-builder.js";
-import { formatSlug } from "./helpers.js";
+import { formatSlug } from "./utils/format.js";
 
 const DB_NAME = "turner-overdrive";
 /** Changed only when records change shape: a change wipes the library */

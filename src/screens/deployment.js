@@ -1,4 +1,4 @@
-import { isRule } from "../helpers.js";
+import { isRule } from "../utils/rules.js";
 import {
   ARMY_COMPOSITIONS,
   ARMY_SLUG_DEPLOYMENT_CARDS,

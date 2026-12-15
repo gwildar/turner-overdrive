@@ -6,7 +6,7 @@
 import { describe, it, expect } from "vitest";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
-import { weaponHasRule } from "../helpers.js";
+import { weaponHasRule } from "../utils/rules.js";
 import { findRule } from "../data/special-rules.js";
 import fs from "node:fs";
 import { LORES } from "../data/spells.js";

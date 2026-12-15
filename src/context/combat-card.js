@@ -14,7 +14,7 @@ import {
   registerChip,
   escapeAttr,
 } from "./chips.js";
-import { normaliseRuleName } from "../helpers.js";
+import { normaliseRuleName } from "../utils/rules.js";
 import { plainLabel, unitNameParts } from "../utils/unit-name.js";
 import { renderPanel } from "../widgets/render.js";
 import { buildCombatEntries } from "./combat-data.js";

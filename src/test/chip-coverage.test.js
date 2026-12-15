@@ -4,7 +4,7 @@ import { FORMATION_RULES } from "../utils/formations.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect } from "vitest";
 import { renderGameScreen } from "../screens/game.js";
-import { hasRule } from "../helpers.js";
+import { hasRule } from "../utils/rules.js";
 import { stepInfo, opponentPhaseInfo } from "../context/chips.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
 import { PHASES } from "../phases.js";
@@ -345,7 +345,7 @@ it("the rule sheet lists every unit with the rule, by unit name", () => {
 });
 
 it("Kingdom of Bretonnia: small words stay lower-case", async () => {
-  const { formatSlug } = await import("../helpers.js");
+  const { formatSlug } = await import("../utils/format.js");
   expect(formatSlug("kingdom-of-bretonnia")).toBe("Kingdom of Bretonnia");
   expect(formatSlug("the-empire-of-man")).toBe("The Empire of Man");
 });

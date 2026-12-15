@@ -1,8 +1,26 @@
 import { blastTemplateButton, armyListButton } from "../tools/launchers.js";
 import { PHASES } from "../phases.js";
-import { PHASE_BG } from "../helpers.js";
 import { resetGame, saveFirstTurn } from "../state.js";
 import { navigate } from "../navigate.js";
+
+// Phase colour maps — full class names so Tailwind can detect them at build time
+/** @type {Record<string, string>} */
+export const PHASE_BG = {
+  "wh-phase-strategy": "bg-wh-phase-strategy",
+  "wh-phase-movement": "bg-wh-phase-movement",
+  "wh-phase-shooting": "bg-wh-phase-shooting",
+  "wh-phase-combat": "bg-wh-phase-combat",
+  "wh-phase-scoring": "bg-wh-phase-scoring",
+};
+
+/** @type {Record<string, string>} */
+export const PHASE_TEXT = {
+  "wh-phase-strategy": "text-wh-phase-strategy",
+  "wh-phase-movement": "text-wh-phase-movement",
+  "wh-phase-shooting": "text-wh-phase-shooting",
+  "wh-phase-combat": "text-wh-phase-combat",
+  "wh-phase-scoring": "text-wh-phase-scoring",
+};
 
 /**
  * Renders the shared game/opponent-turn header.

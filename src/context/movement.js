@@ -7,7 +7,7 @@ import {
   randomMovement,
   extractFlyMovement,
   baseMovement,
-} from "../helpers.js";
+} from "../utils/movement.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { ruleIcon } from "./chips.js";
 import { roleTags } from "../utils/roles.js";

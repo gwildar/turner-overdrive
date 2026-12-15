@@ -4,7 +4,7 @@ import {
   rulesOf,
   hasRuleWith,
 } from "../utils/characters.js";
-import { hasRule, normaliseRuleName } from "../helpers.js";
+import { hasRule, normaliseRuleName } from "../utils/rules.js";
 import { isBigMount, mountedTW, companionsOf } from "../parsers/resolve.js";
 import {
   HAND_WEAPON,

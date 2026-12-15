@@ -9,7 +9,8 @@
 
 import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
 import { itemTypeEntry } from "../data/item-types.js";
-import { isMachineWeaponRule, normaliseRuleName, present } from "../helpers.js";
+import { isMachineWeaponRule, normaliseRuleName } from "../utils/rules.js";
+import { present } from "../utils/present.js";
 import { findMount, isBigMount, longestKeyIn, mountedTW } from "./resolve.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { findRule } from "../data/special-rules.js";

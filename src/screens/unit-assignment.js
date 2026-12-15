@@ -18,7 +18,7 @@ import {
   formationNow,
   formationsOf,
 } from "../utils/formations.js";
-import { hasRule } from "../helpers.js";
+import { hasRule } from "../utils/rules.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getCasters } from "../army.js";

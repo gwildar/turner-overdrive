@@ -18,7 +18,7 @@ import {
   companionsOf,
   companionUS,
 } from "../parsers/resolve.js";
-import { hasRule } from "../helpers.js";
+import { hasRule } from "../utils/rules.js";
 
 /**
  * A single model's starting Wounds (a ridden monster's with its mount's)

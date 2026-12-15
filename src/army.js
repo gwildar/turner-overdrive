@@ -1,4 +1,4 @@
-import { canShoot } from "./helpers.js";
+import { canShoot } from "./utils/rules.js";
 import { checkOwbList, fromOwb } from "./parsers/from-owb.js";
 import {
   isBattleBuilderList,

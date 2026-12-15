@@ -3,7 +3,7 @@
  * miss. They slide in in the phase colour, glow, then fade away (see
  * .priority-reminder in style.css).
  */
-import { hasRule } from "../helpers.js";
+import { hasRule } from "../utils/rules.js";
 
 /**
  * Reminders by step. `when` (optional) decides whether the army needs it.

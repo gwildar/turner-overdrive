@@ -1,5 +1,5 @@
 import { getRound } from "../state.js";
-import { canShoot, normaliseRuleName } from "../helpers.js";
+import { canShoot, normaliseRuleName } from "../utils/rules.js";
 import { getRuleset } from "../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
 import { activeEffects } from "./effects.js";

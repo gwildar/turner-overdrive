@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { parseArmyList } from "../army.js";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
-import { randomMovement } from "../helpers.js";
+import { randomMovement } from "../utils/movement.js";
 import { isDiceMovement } from "../parsers/resolve.js";
 import { renderRandomMoverContext } from "../context/random-mover.js";
 import { renderChargeContext } from "../context/charge.js";

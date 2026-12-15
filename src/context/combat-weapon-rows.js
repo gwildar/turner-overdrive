@@ -9,7 +9,7 @@ import {
   escapeAttr,
   splitRules,
 } from "./chips.js";
-import { normaliseRuleName } from "../helpers.js";
+import { normaliseRuleName } from "../utils/rules.js";
 import {
   HAND_WEAPON,
   buildMountWeaponTags,

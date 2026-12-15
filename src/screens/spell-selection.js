@@ -4,7 +4,7 @@ import {
   saveSpellSelections,
   saveActiveLore,
 } from "../state.js";
-import { formatSlug } from "../helpers.js";
+import { formatSlug } from "../utils/format.js";
 import { wizardryLine } from "../utils/wizardry.js";
 import { dataOf } from "../dom.js";
 

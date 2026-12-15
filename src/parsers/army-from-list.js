@@ -4,7 +4,8 @@
  * rules, items, mount, saves, lores.
  */
 
-import { formatSlug, hasRule, normaliseRuleName } from "../helpers.js";
+import { formatSlug } from "../utils/format.js";
+import { hasRule, normaliseRuleName } from "../utils/rules.js";
 import { itemTypeEntry } from "../data/item-types.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";

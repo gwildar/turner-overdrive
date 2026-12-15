@@ -8,7 +8,7 @@
  */
 import { findRule } from "../data/special-rules.js";
 import { joinsRanks } from "./ranks.js";
-import { present } from "../helpers.js";
+import { present } from "./present.js";
 
 /** Rank and file models a unit needs, without rules that change it */
 const LOOK_OUT_SIR_MODELS = 5;

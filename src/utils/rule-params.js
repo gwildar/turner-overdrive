@@ -4,7 +4,7 @@
  * Resistance rule has `param: "mr"`. No rule is named here.
  */
 import { findRule } from "../data/special-rules.js";
-import { normaliseRuleName } from "../helpers.js";
+import { normaliseRuleName } from "./rules.js";
 
 /**
  * The bracketed numbers of the rules whose parameter is `param`

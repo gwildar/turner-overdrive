@@ -3,7 +3,8 @@ import { getCharacterAssignments } from "../state.js";
 import { casualtiesOf } from "../context/casualties.js";
 import { findRule } from "../data/special-rules.js";
 import { troopTypeEntry } from "../data/troop-types.js";
-import { normaliseRuleName, present } from "../helpers.js";
+import { normaliseRuleName } from "./rules.js";
+import { present } from "./present.js";
 import { troopTypeOf } from "./ranks.js";
 
 /** Army list categories that hold characters */

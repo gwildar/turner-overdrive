@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { isRule, hasRule } from "../helpers.js";
+import { isRule, hasRule } from "../utils/rules.js";
 import { renderDeploymentScreen } from "../screens/deployment.js";
 import { getApp } from "../screens/_app.js";
 

@@ -10,20 +10,21 @@ import path from "node:path";
 
 /** Rules still checked by name. Each goes when its behaviour is a field. */
 const ALLOWED_RULE_NAMES = new Set([
-  "close order",
-  "evasive",
-  "fear",
-  "horde",
-  "impetuous",
-  "large target",
-  "peasantry",
-  "random movement",
-  "reserve move",
-  "resolute",
-  "skirmishers",
-  "swiftstride",
-  "terror",
-  "warband",
+  // each a rule checked for its own effect, not a behaviour other rules share
+  "close order", // the formation that rules out Skirmish-only joining
+  "evasive", // the defence table's own column
+  "fear", // Terror includes Fear: the opponent's list adds it
+  "horde", // its own rank bonus
+  "impetuous", // the field hasRuleWith reads is named for the rule
+  "large target", // its own line on the combat card
+  "peasantry", // its own Leadership table (ldFromRules)
+  "random movement", // its own move roll
+  "reserve move", // the Reserve Moves panel explains it, so no chip
+  "resolute", // its own Flee roll
+  "skirmishers", // a list option of that name (army validation)
+  "swiftstride", // its own charge and Flee rolls
+  "terror", // Terror includes Fear
+  "warband", // its own Leadership with ranks
 ]);
 
 /** @returns {string[]} the code files the ratchet reads */

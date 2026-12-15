@@ -6,7 +6,7 @@ import { joinedRow } from "./row-view.js";
 import { ruleIcon, takeUnitChips } from "./chips.js";
 import { plainLabel, unitNameParts } from "../utils/unit-name.js";
 import { renderPanel } from "../widgets/render.js";
-import { buildCombatLeadershipData } from "./combat-data.js";
+import { buildCombatLeadershipData } from "./leadership-data.js";
 import { cardContext, nameParts } from "./card-context.js";
 
 /**

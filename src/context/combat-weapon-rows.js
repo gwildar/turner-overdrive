@@ -10,8 +10,8 @@ import {
   splitRules,
 } from "./chips.js";
 import { normaliseRuleName } from "../utils/rules.js";
+import { HAND_WEAPON } from "../parsers/profiles.js";
 import {
-  HAND_WEAPON,
   buildMountWeaponTags,
   weaponPoisonTags,
   mergeTagParts,

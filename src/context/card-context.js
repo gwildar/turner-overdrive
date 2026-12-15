@@ -7,7 +7,7 @@ import { rulesOf } from "../utils/characters.js";
 import { registerChip, ruleIcon } from "./chips.js";
 import { findRule } from "../data/special-rules.js";
 import { plainLabel } from "../utils/unit-name.js";
-import { buildLeadershipAids } from "./combat-data.js";
+import { buildLeadershipAids } from "./leadership-data.js";
 import { roleTags } from "../utils/roles.js";
 import { activeEffects } from "./effects.js";
 
@@ -138,7 +138,7 @@ export function nameParts(ctx, unit) {
 
 /**
  * @param {import("../types").Army} army
- * @param {ReturnType<typeof import("./combat-data.js").buildCombatLeadershipData>} [lead]
+ * @param {ReturnType<typeof import("./leadership-data.js").buildCombatLeadershipData>} [lead]
  * @returns {CardContext}
  */
 export function cardContext(army, lead) {

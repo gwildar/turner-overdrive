@@ -637,7 +637,7 @@ it("breath weapons: the Breath Weapon chip, and their notes in full", async () =
 });
 
 it("Peasantry: the Exile's Vow lends no Ld (it replaces the Knight's Vow); a Grail Vow names itself", async () => {
-  const { buildLeadershipAids } = await import("../context/combat-data.js");
+  const { buildLeadershipAids } = await import("../context/leadership-data.js");
   const exiles = loadArmy("bretonnian-exiles");
   const lenders = buildLeadershipAids(exiles).vow.lenders;
   const lends = (/** @type {RegExp} */ name) =>

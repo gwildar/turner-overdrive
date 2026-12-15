@@ -7,6 +7,17 @@ export const PHASES = [
     subPhases: [
       {
         id: "start-of-turn",
+        // shown when there's something to do (no empty first step)
+        shownWhen: {
+          scenario: "specialFeatures",
+          stepRules: true,
+          items: true,
+        },
+        panels: [
+          { id: "special-features", when: { scenario: "specialFeatures" } },
+          { id: "start-of-turn-rolls" },
+          { id: "units" },
+        ],
         name: "Start of Turn",
         rules: [
           "Units with special actions triggered at the start of a turn perform them now, in an order chosen by the active player.",
@@ -17,6 +28,20 @@ export const PHASES = [
       },
       {
         id: "command",
+        shownWhen: {
+          stepRules: true,
+          commandBuffs: true,
+          unitsWithField: "rallyLeadership",
+          items: true,
+        },
+        panels: [
+          { id: "command-abilities" },
+          {
+            id: "rally-leadership",
+            when: { unitsWithField: "rallyLeadership" },
+          },
+          { id: "units-regrowing-wounds" },
+        ],
         name: "Command",
         rules: [
           "Characters with Command sub-phase special rules activate them now.",
@@ -27,6 +52,7 @@ export const PHASES = [
       },
       {
         id: "conjuration",
+        panels: [{ id: "spells" }, { id: "units" }],
         name: "Conjuration",
         rules: [
           "Wizards cast Enchantment spells (buffs for friendly units) and Hex spells (debuffs on enemies).",
@@ -34,10 +60,10 @@ export const PHASES = [
           "Repeat for all Wizards in the army.",
           "Enchantment and Hex spells only \u2014 Magic Missiles and Magical Vortexes are cast in the Shooting phase.",
         ],
-        showCasters: true,
       },
       {
         id: "rally",
+        panels: [{ id: "rally-leadership" }, { id: "units" }],
         name: "Rally Fleeing Troops",
         rules: [
           "Test each fleeing unit against its Leadership (roll 2D6, must roll equal to or under Ld).",
@@ -56,6 +82,7 @@ export const PHASES = [
     subPhases: [
       {
         id: "declare-charges",
+        panels: [{ id: "charge" }, { id: "units" }],
         name: "Declare Charges & Charge Reactions",
         rules: [
           "Declare charging units one at a time, specifying the enemy charge target.",
@@ -70,6 +97,7 @@ export const PHASES = [
       },
       {
         id: "compulsory-moves",
+        panels: [{ id: "random-movers" }, { id: "flee" }, { id: "units" }],
         name: "Compulsory Moves",
         pinnedRule:
           "A unit that failed to rally keeps fleeing: it moves its flee distance straight ahead, the way it is facing, continuing along its previous path (not away from the nearest enemy).",
@@ -80,6 +108,11 @@ export const PHASES = [
       },
       {
         id: "remaining-moves",
+        panels: [
+          { id: "conveyance" },
+          { id: "movement-stats" },
+          { id: "units" },
+        ],
         name: "Remaining Moves",
         rules: [
           "Move units that haven\u2019t yet moved this phase.",
@@ -99,6 +132,11 @@ export const PHASES = [
     subPhases: [
       {
         id: "shoot",
+        panels: [
+          { id: "missiles-and-vortices" },
+          { id: "shooting" },
+          { id: "units" },
+        ],
         name: "Resolve Shooting",
         rules: [
           "Select a shooting unit, check range and line of sight, declare target.",
@@ -111,10 +149,11 @@ export const PHASES = [
           "A unit that loses more than 25% of the models it had at the start of the phase must take a Panic test (Ld on 2D6).",
           "Failed Panic test: if more than half the unit\u2019s models from the start of the battle remain, it Falls Back in Good Order; otherwise it flees.",
         ],
-        showShooting: true,
       },
       {
         id: "reserve-moves",
+        shownWhen: { unitsWithField: "reserveMove" },
+        panels: [{ id: "reserve-move" }, { id: "units" }],
         name: "Reserve Moves",
         rules: [
           "Units with the Reserve Move special rule that didn\u2019t charge, march or flee this turn may move now.",
@@ -130,6 +169,7 @@ export const PHASES = [
     subPhases: [
       {
         id: "choose-fight",
+        panels: [{ id: "combat-weapons" }, { id: "units" }],
         name: "Choose & Fight Combat",
         rules: [
           "Active player picks a combat to resolve.",
@@ -168,6 +208,13 @@ export const PHASES = [
     subPhases: [
       {
         id: "scoring",
+        panels: [
+          { id: "army-status" },
+          { id: "losses" },
+          { id: "pledges" },
+          { id: "scoring" },
+          { id: "units" },
+        ],
         name: "Scoring",
         rules: ["Score objectives"],
       },

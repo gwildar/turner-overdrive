@@ -1,10 +1,13 @@
 import { panel } from "./panel.js";
-import { joinedCharacters, isCharacter } from "../utils/characters.js";
+import {
+  joinedCharacters,
+  isCharacter,
+  hasRuleWith,
+} from "../utils/characters.js";
 import {
   randomMovement,
   extractFlyMovement,
   baseMovement,
-  hasRule,
 } from "../helpers.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import { getStepInfo, unitChips, stepUnitChips, ruleIcon } from "./chips.js";
@@ -146,7 +149,7 @@ export function renderReserveMoveContext(army) {
   const units = army.units.filter(
     (u) =>
       !(isCharacter(u) && isJoined(u.id)) &&
-      hasRule(u, "reserve move") &&
+      hasRuleWith(u, "reserveMove") &&
       baseMovement(u) != null,
   );
   if (units.length === 0) return "";

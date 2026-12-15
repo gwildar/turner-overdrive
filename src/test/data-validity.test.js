@@ -1,12 +1,11 @@
 import { defined, testArmy } from "./typed.js";
+import { rulesAtText, itemsAtText } from "./rules-text.js";
 import { describe, it, expect } from "vitest";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { SUPPLEMENT_ITEMS } from "../data/supplements/index.js";
 import { PHASES } from "../phases.js";
-import { renderMagicItemsContext } from "../context/items.js";
 import { CORE_RULES } from "../data/special-rules.js";
 import { SUPPLEMENT_RULES } from "../data/supplements/index.js";
-import { renderSpecialRulesContext } from "../context/special-rules-context.js";
 import { UNIT_STATS } from "../data/units.js";
 import { SUPPLEMENT_UNITS } from "../data/supplements/index.js";
 import { resolveUnitEntry } from "../parsers/resolve.js";
@@ -72,11 +71,7 @@ describe("magic items appear on the steps where they matter", () => {
   // subPhases / opponentOnly only filter your own steps.
   it("Spelleater Axe shows as a weapon at your Choose & Fight", () => {
     expect(
-      renderMagicItemsContext(
-        armyWith("Spelleater Axe"),
-        "combat",
-        "choose-fight",
-      ),
+      itemsAtText(armyWith("Spelleater Axe"), "combat", "choose-fight"),
     ).toContain("Spelleater Axe");
   });
 
@@ -85,18 +80,18 @@ describe("magic items appear on the steps where they matter", () => {
   )(
     "Spelleater Axe's Magic Resistance shows in the opponent's %s phase",
     (phase) => {
-      expect(
-        renderMagicItemsContext(armyWith("Spelleater Axe"), phase, null),
-      ).toContain("Spelleater Axe");
+      expect(itemsAtText(armyWith("Spelleater Axe"), phase, null)).toContain(
+        "Spelleater Axe",
+      );
     },
   );
 
   it.each(/** @type {import("../types").PhaseId[]} */ (["shooting", "combat"]))(
     "Spellshield (ward vs spells) shows in the opponent's %s phase",
     (phase) => {
-      expect(
-        renderMagicItemsContext(armyWith("Spellshield"), phase, null),
-      ).toContain("Spellshield");
+      expect(itemsAtText(armyWith("Spellshield"), phase, null)).toContain(
+        "Spellshield",
+      );
     },
   );
 
@@ -106,9 +101,9 @@ describe("magic items appear on the steps where they matter", () => {
       ["combat", "choose-fight"],
     ]),
   )("Spellshield does not show on your own %s / %s step", (phase, step) => {
-    expect(
-      renderMagicItemsContext(armyWith("Spellshield"), phase, step),
-    ).not.toContain("Spellshield");
+    expect(itemsAtText(armyWith("Spellshield"), phase, step)).not.toContain(
+      "Spellshield",
+    );
   });
 });
 
@@ -130,7 +125,7 @@ describe("special rule data", () => {
     const army = testArmy({
       units: [{ name: "Flamespyre Phoenix", specialRules: [rule] }],
     });
-    expect(renderSpecialRulesContext(army, { id: "choose-fight" })).toContain(
+    expect(rulesAtText(army, { id: "choose-fight" })).toContain(
       "From The Ashes",
     );
   });

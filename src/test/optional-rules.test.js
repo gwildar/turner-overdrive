@@ -1,8 +1,8 @@
 import { defined } from "./typed.js";
+import { rulesAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy, startGame } from "./helpers.js";
 import { saveCharacterAssignments, saveRound } from "../state.js";
-import { renderSpecialRulesContext } from "../context/special-rules-context.js";
 
 describe("optional rules parsed from unit options", () => {
   let army;
@@ -30,7 +30,7 @@ describe("optional rules parsed from unit options", () => {
     startGame(army);
     // Round 2 so fromRound: 2 filter passes
     saveRound(2);
-    const html = renderSpecialRulesContext(army, {
+    const html = rulesAtText(army, {
       id: "start-of-turn",
     });
     expect(html).toContain("Ambushers");
@@ -39,12 +39,12 @@ describe("optional rules parsed from unit options", () => {
 
   it("The Terrors Below appears in the Command sub-phase, with From Beneath the Sands", () => {
     startGame(army);
-    const html = renderSpecialRulesContext(army, {
+    const html = rulesAtText(army, {
       id: "command",
     });
     expect(html).toContain("The Terrors Below");
     expect(html).toContain("Tomb Scorpion");
-    const compulsory = renderSpecialRulesContext(army, {
+    const compulsory = rulesAtText(army, {
       id: "compulsory-moves",
     });
     expect(compulsory).not.toContain("The Terrors Below");
@@ -55,7 +55,7 @@ describe("From Beneath the Sands shows on your turn command sub-phase", () => {
   it("renders in command sub-phase for army with High Priest", () => {
     const army = loadArmy("mc-skeleton-horde");
     startGame(army);
-    const html = renderSpecialRulesContext(army, { id: "command" });
+    const html = rulesAtText(army, { id: "command" });
     expect(html).toContain("From Beneath the Sands");
   });
 });
@@ -95,7 +95,7 @@ describe("Bretonnian Exiles: The Exile's Vow", () => {
 
   it("Stubborn appears at Choose & Fight for Baron", () => {
     startGame(army);
-    const html = renderSpecialRulesContext(army, { id: "choose-fight" });
+    const html = rulesAtText(army, { id: "choose-fight" });
     expect(html).toContain("Stubborn");
     expect(html).toContain("Baron");
   });

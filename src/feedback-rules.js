@@ -4,7 +4,7 @@
  * because a request needn't come from the app).
  */
 
-export const MIN_LENGTH = 10;
+const MIN_LENGTH = 10;
 export const MAX_LENGTH = 2000;
 
 const LINK = /https?:\/\/|www\./i;

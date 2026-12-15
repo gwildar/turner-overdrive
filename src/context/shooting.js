@@ -5,7 +5,13 @@ import { usesBlastTemplate, weaponBlastSize } from "../tools/blast-template.js";
 import { getShootingUnits } from "../army.js";
 import { RANGED_WEAPONS, MISFIRE_TABLES, getWeapon } from "../data/weapons.js";
 import { unitLabel, unitNameParts } from "../utils/unit-name.js";
-import { getStepInfo, cover, plainChip, remainingChips } from "./chips.js";
+import {
+  getStepInfo,
+  cover,
+  plainChip,
+  remainingChips,
+  splitRules,
+} from "./chips.js";
 import { roleIcons } from "../utils/roles.js";
 import { joinedCharacters } from "../utils/characters.js";
 
@@ -297,16 +303,8 @@ function weaponRules(rules, shared = new Set()) {
       const m = /^([^.]+?)\.\s+(.+)$/.exec(rule);
       return m && plainChip(m[1], "") ? [m[1], m[2]] : [rule];
     });
-  /** @type {import("../types").Chip[]} */
-  const chips = [];
-  /** @type {string[]} */
-  const text = [];
-  for (const rule of own) {
-    const chip = plainChip(rule, "");
-    if (chip) chips.push({ ...chip, name: rule });
-    else text.push(rule);
-  }
-  return { chips, text };
+  const { chips, rest } = splitRules(own);
+  return { chips, text: rest };
 }
 
 /**

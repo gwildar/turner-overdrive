@@ -12,6 +12,7 @@ import {
   ruleIcon,
   takeUnitChips,
   escapeAttr,
+  splitRules,
 } from "./chips.js";
 import { normaliseRuleName } from "../helpers.js";
 import { findRule } from "../data/special-rules.js";
@@ -633,16 +634,8 @@ function weaponRules(rules) {
     .split(/[,.]\s+(?![^()]*\))/)
     .map((p) => p.trim().replace(/\.$/, ""))
     .filter(Boolean);
-  /** @type {import("../types").Chip[]} */
-  const chips = [];
-  /** @type {string[]} */
-  const notes = [];
-  for (const part of parts) {
-    const chip = plainChip(part, "");
-    if (chip) chips.push({ ...chip, name: part });
-    else notes.push(part);
-  }
-  return { chips, notes };
+  const { chips, rest } = splitRules(parts);
+  return { chips, notes: rest };
 }
 
 /**
@@ -1301,7 +1294,7 @@ const effectsBand = (ids) => {
  * @param {import("../types").CombatCard} r
  * @returns {import("../types").RowView}
  */
-export function cardRow(r) {
+function cardRow(r) {
   const rows = collectWeaponRows(r);
   const linked = linkedNames(rows, r.bannerNames);
   const owner = plainLabel({

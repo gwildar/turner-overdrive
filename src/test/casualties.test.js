@@ -1,11 +1,8 @@
 import { defined, testArmy, testUnit } from "./typed.js";
+import { itemsAtText, casualtyControlsHtml } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { casualtiesOf, armyLosses } from "../context/casualties.js";
-import {
-  renderArmyStatus,
-  renderLossesPanel,
-  renderCasualtyControls,
-} from "../context/losses.js";
+import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { buildCombatEntries } from "../context/combat-data.js";
 import {
   saveCasualties,
@@ -127,7 +124,7 @@ describe("the army's running totals", () => {
     saveUnitStatus(yeomen.id, "standardLost", true);
     expect(armyLosses(army).bonuses).toEqual([]);
     // and no Standard lost button for it
-    const row = renderCasualtyControls(yeomen.id, casualtiesOf(yeomen));
+    const row = casualtyControlsHtml(yeomen.id, casualtiesOf(yeomen));
     expect(row).not.toContain("Standard lost");
   });
 
@@ -221,15 +218,14 @@ describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", 
 
 describe("war machines: what can be hit now", () => {
   it("combat cards edit only the crew; their Shooting only the machine", async () => {
-    const { renderCasualtyControls } = await import("../context/losses.js");
     const b = defined(
       loadArmy("bretonnian-exiles").units.find((u) => u.name === "Bombard"),
     );
     const c = casualtiesOf(b);
-    const combat = renderCasualtyControls(b.id, c, { context: "combat" });
+    const combat = casualtyControlsHtml(b.id, c, { context: "combat" });
     expect(combat).toContain("One more lost (crew)");
     expect(combat).not.toContain('aria-label="One more lost"');
-    const shooting = renderCasualtyControls(b.id, c, { context: "shooting" });
+    const shooting = casualtyControlsHtml(b.id, c, { context: "shooting" });
     expect(shooting).toContain('aria-label="One more lost"');
     expect(shooting).not.toContain("(crew)");
   });
@@ -237,17 +233,14 @@ describe("war machines: what can be hit now", () => {
 
 describe("items against enemy magic", () => {
   it("the Obsidian Lodestone: your opponent's turn, not your Conjuration", async () => {
-    const { renderMagicItemsContext } = await import("../context/items.js");
     const { resolveMagicItems } = await import("../parsers/resolve.js");
     const army = testArmy({
       units: [
         { name: "Hero", magicItems: resolveMagicItems(["Obsidian Lodestone"]) },
       ],
     });
-    expect(renderMagicItemsContext(army, "strategy", "conjuration")).toBe("");
-    expect(renderMagicItemsContext(army, "strategy", null)).toContain(
-      "Obsidian Lodestone",
-    );
+    expect(itemsAtText(army, "strategy", "conjuration")).toBe("");
+    expect(itemsAtText(army, "strategy", null)).toContain("Obsidian Lodestone");
   });
 });
 
@@ -265,7 +258,7 @@ describe("the casualty row counts down", () => {
   it("shows what's left of the start; − loses one, + takes one back", () => {
     saveCasualties("u.1", 3);
     const u = unit();
-    const html = renderCasualtyControls(u.id, casualtiesOf(u));
+    const html = casualtyControlsHtml(u.id, casualtiesOf(u));
     expect(text(html)).toMatch(/Models − 17 \+/);
     const div = document.createElement("div");
     div.innerHTML = html;
@@ -278,7 +271,7 @@ describe("the casualty row counts down", () => {
   it("a single model counts its Wounds down", () => {
     saveCasualties("u.1", 1);
     const hero = unit({ strength: 1, unitStrength: 1, stats: [{ W: "3" }] });
-    expect(text(renderCasualtyControls(hero.id, casualtiesOf(hero)))).toMatch(
+    expect(text(casualtyControlsHtml(hero.id, casualtiesOf(hero)))).toMatch(
       /Wounds − 2 \+/,
     );
   });

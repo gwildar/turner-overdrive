@@ -1,45 +1,6 @@
-import { panel } from "./panel.js";
 import { renderPanel } from "../widgets/render.js";
 import { MAGIC_STEPS } from "./special-rules-context.js";
 import { itemTypeEntry } from "../data/item-types.js";
-import { TEMPLATE_SPELL_NAMES, spellTemplateSize } from "../data/spells.js";
-import { blastTemplateButton } from "../tools/launchers.js";
-
-/**
- * Template shortcuts for a bound spell that uses one (Ring of Doom → Doombolt)
- * @param {import("../types").ResolvedMagicItem} item
- * @returns {string}
- */
-function boundSpellTemplateButtons(item) {
-  const spell = item.boundSpell?.spell ?? item.boundSpell?.name;
-  return TEMPLATE_SPELL_NAMES.filter((name) => name === spell)
-    .map((name) => blastTemplateButton({ size: spellTemplateSize(name) }))
-    .join("");
-}
-
-/**
- * The army's items that matter now, each with the units that carry it.
- * `subPhaseId` is your step, or null in the opponent's turn. Items say when
- * they apply (phases, steps, your turn or theirs); `include` narrows further.
- * @param {import("../types").Army} army
- * @param {import("../types").PhaseId} phaseId
- * @param {string | null} subPhaseId
- * @param {(item: any) => boolean} include
- * @returns {{ item: any, units: string[] }[]}
- */
-function itemsInPlay(army, phaseId, subPhaseId, include) {
-  const grouped = new Map();
-  for (const unit of army.units) {
-    for (const item of unit.magicItems || []) {
-      if (!item || !include(item)) continue;
-      if (!itemShownAt(item, phaseId, subPhaseId)) continue;
-      if (!grouped.has(item.name)) grouped.set(item.name, { item, units: [] });
-      const { units } = grouped.get(item.name);
-      if (!units.includes(unit.name)) units.push(unit.name);
-    }
-  }
-  return [...grouped.values()];
-}
 
 /**
  * Whether an item matters at a step of your turn (subPhaseId), or in a
@@ -91,75 +52,6 @@ function relevantToShooting(item, subPhaseId) {
     );
   return (
     item.type === "weapon" || item.type === "banner" || Boolean(item.boundSpell)
-  );
-}
-
-/**
- * @param {import("../types").Army} army
- * @param {import("../types").PhaseId} phaseId
- * @param {string | null} subPhaseId
- * @returns {string}
- */
-export function renderMagicItemsContext(army, phaseId, subPhaseId) {
-  const entries = itemsInPlay(
-    army,
-    phaseId,
-    subPhaseId,
-    (item) =>
-      item.type !== "virtue" &&
-      (phaseId !== "shooting" || relevantToShooting(item, subPhaseId)),
-  );
-  if (entries.length === 0) return "";
-  return panel(
-    "magic",
-    "Magic Items",
-    `<div class="space-y-2">
-      ${entries
-        .map(
-          ({ item, units }) => `
-        <div class="p-2 rounded bg-wh-card text-sm">
-          <span class="text-wh-accent font-semibold">${item.name}</span>
-          <span class="text-xs text-wh-muted ml-1">${item.type}</span>
-          ${boundSpellTemplateButtons(item)}
-          <p class="text-wh-muted text-xs mt-1">${item.effect}</p>
-          <p class="text-wh-text text-xs mt-1">${units.join(", ")}</p>
-        </div>`,
-        )
-        .join("")}
-    </div>`,
-  );
-}
-
-/**
- * Bretonnian Virtues (kept apart from magic items)
- * @param {import("../types").Army} army
- * @param {import("../types").PhaseId} phaseId
- * @param {string | null} subPhaseId
- * @returns {string}
- */
-export function renderVirtuesContext(army, phaseId, subPhaseId) {
-  const entries = itemsInPlay(
-    army,
-    phaseId,
-    subPhaseId,
-    (item) => item.type === "virtue",
-  );
-  if (entries.length === 0) return "";
-  return panel(
-    "virtues",
-    "Virtues",
-    `<div class="space-y-2">
-      ${entries
-        .map(
-          ({ item, units }) => `
-        <div class="p-2 rounded bg-wh-card text-sm">
-          <span class="text-wh-accent font-semibold">${item.name}</span>
-          <p class="text-wh-muted text-xs mt-1">${item.effect}</p>
-          <p class="text-wh-text text-xs mt-1">${units.join(", ")}</p>
-        </div>`,
-        )
-        .join("")}
-    </div>`,
   );
 }
 

@@ -90,8 +90,7 @@ vi.mock("../data/special-rules.js", () => ({
 }));
 
 // Import after mock is set up
-const { renderSpecialRulesContext } =
-  await import("../context/special-rules-context.js");
+const { rulesAtText } = await import("./rules-text.js");
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -112,7 +111,7 @@ beforeEach(() => saveRound(1));
 
 describe("simple format: phases as array of strings", () => {
   it("renders in the matching sub-phase", () => {
-    const html = renderSpecialRulesContext(makeArmy(SIMPLE_RULE), {
+    const html = rulesAtText(makeArmy(SIMPLE_RULE), {
       id: "choose-fight",
     });
     expect(html).toContain("Test Simple");
@@ -120,7 +119,7 @@ describe("simple format: phases as array of strings", () => {
   });
 
   it("does not render in a non-matching sub-phase", () => {
-    const html = renderSpecialRulesContext(makeArmy(SIMPLE_RULE), {
+    const html = rulesAtText(makeArmy(SIMPLE_RULE), {
       id: "shoot",
     });
     expect(html).not.toContain("Test Simple");
@@ -128,8 +127,8 @@ describe("simple format: phases as array of strings", () => {
 });
 
 describe("simple format: yourTurnOnly at top level", () => {
-  it("renderSpecialRulesContext shows it (no yourTurnOnly filter)", () => {
-    const html = renderSpecialRulesContext(makeArmy(YOUR_TURN_RULE), {
+  it("rulesAtText shows it (no yourTurnOnly filter)", () => {
+    const html = rulesAtText(makeArmy(YOUR_TURN_RULE), {
       id: "command",
     });
     expect(html).toContain("Your Turn Rule");
@@ -137,8 +136,8 @@ describe("simple format: yourTurnOnly at top level", () => {
 });
 
 describe("simple format: opponentOnly at top level", () => {
-  it("renderSpecialRulesContext suppresses opponentOnly", () => {
-    const html = renderSpecialRulesContext(makeArmy(OPPONENT_RULE), {
+  it("rulesAtText suppresses opponentOnly", () => {
+    const html = rulesAtText(makeArmy(OPPONENT_RULE), {
       id: "declare-charges",
     });
     expect(html).not.toContain("Opponent Rule");
@@ -148,7 +147,7 @@ describe("simple format: opponentOnly at top level", () => {
 describe("simple format: fromRound at top level", () => {
   it("does not render before fromRound", () => {
     saveRound(1);
-    const html = renderSpecialRulesContext(makeArmy(FROM_ROUND_RULE), {
+    const html = rulesAtText(makeArmy(FROM_ROUND_RULE), {
       id: "start-of-turn",
     });
     expect(html).not.toContain("From Round 2");
@@ -156,7 +155,7 @@ describe("simple format: fromRound at top level", () => {
 
   it("renders from fromRound onwards", () => {
     saveRound(2);
-    const html = renderSpecialRulesContext(makeArmy(FROM_ROUND_RULE), {
+    const html = rulesAtText(makeArmy(FROM_ROUND_RULE), {
       id: "start-of-turn",
     });
     expect(html).toContain("From Round 2");
@@ -165,11 +164,11 @@ describe("simple format: fromRound at top level", () => {
 
 describe("complex object format still works", () => {
   it("renders correct description per sub-phase", () => {
-    const html1 = renderSpecialRulesContext(makeArmy(COMPLEX_RULE), {
+    const html1 = rulesAtText(makeArmy(COMPLEX_RULE), {
       id: "declare-charges",
     });
     expect(html1).toContain("On declare.");
-    const html2 = renderSpecialRulesContext(makeArmy(COMPLEX_RULE), {
+    const html2 = rulesAtText(makeArmy(COMPLEX_RULE), {
       id: "choose-fight",
     });
     expect(html2).toContain("On fight.");
@@ -178,7 +177,7 @@ describe("complex object format still works", () => {
 
 describe("table field renders D6 table", () => {
   it("renders roll values as <td> cells", () => {
-    const html = renderSpecialRulesContext(makeArmy(TABLE_RULE), {
+    const html = rulesAtText(makeArmy(TABLE_RULE), {
       id: "choose-fight",
     });
     expect(html).toContain("<td");
@@ -187,7 +186,7 @@ describe("table field renders D6 table", () => {
   });
 
   it("renders result and effect text", () => {
-    const html = renderSpecialRulesContext(makeArmy(TABLE_RULE), {
+    const html = rulesAtText(makeArmy(TABLE_RULE), {
       id: "choose-fight",
     });
     expect(html).toContain("Miss");
@@ -195,7 +194,7 @@ describe("table field renders D6 table", () => {
   });
 
   it("description still renders when table is present", () => {
-    const html = renderSpecialRulesContext(makeArmy(TABLE_RULE), {
+    const html = rulesAtText(makeArmy(TABLE_RULE), {
       id: "choose-fight",
     });
     expect(html).toContain("Roll a D6:");

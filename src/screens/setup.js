@@ -118,7 +118,7 @@ function renderSupplementVersionPicker(army) {
     </label>`;
 }
 
-export function renderWhatsNew() {
+function renderWhatsNew() {
   /** @param {string} title */
   const heading = (title) =>
     `<p class="text-wh-text font-semibold text-xs uppercase tracking-wider mb-1">${title}</p>`;

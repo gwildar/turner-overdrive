@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { casualtyControlsHtml } from "./rules-text.js";
 import { defined } from "./typed.js";
 import fs from "node:fs";
 import { parseArmyList } from "../army.js";
@@ -711,7 +712,6 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
   it("his Hounds die apart from him: Unit Strength, their row and his losses follow", async () => {
     const { casualtiesOf } = await import("../context/casualties.js");
     const { buildCombatEntries } = await import("../context/combat-data.js");
-    const { renderCasualtyControls } = await import("../context/losses.js");
     const { saveCasualties } = await import("../state.js");
     localStorage.clear();
     const army = parseArmyList(
@@ -732,7 +732,7 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
     });
     expect(card().unitStrength).toBe(5);
     // a stepper for the Hounds beside his Wounds
-    const html = renderCasualtyControls(o.id, casualtiesOf(o), {
+    const html = casualtyControlsHtml(o.id, casualtiesOf(o), {
       character: true,
     });
     expect(html).toContain("Hounds");

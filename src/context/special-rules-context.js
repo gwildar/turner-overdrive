@@ -1,6 +1,4 @@
-import { panel } from "./panel.js";
 import { getRound } from "../state.js";
-import { renderRulesTable } from "./rules-table.js";
 import { canShoot, normaliseRuleName } from "../helpers.js";
 import { getRuleset } from "../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
@@ -150,44 +148,6 @@ function buildUnitRules(unit) {
 }
 
 /**
- * A panel of rules, each with the units that have it
- * @param {Record<string, RuleGroup>} grouped
- * @param {string} title
- * @param {{ colour?: "rules" | "magic", extra?: string }} [opts] - extra:
- *   more content under the rules (the Magic panel's Miscast table)
- * @returns {string}
- */
-function renderRulesBlock(
-  grouped,
-  title,
-  { colour = "rules", extra = "" } = {},
-) {
-  const entries = Object.values(grouped);
-  if (entries.length === 0 && !extra) return "";
-  return panel(
-    colour,
-    title,
-    `
-      <div class="space-y-2">
-        ${entries
-          .map(
-            (g) => `
-  <div class="p-2 rounded bg-wh-card text-sm">
-    <span class="text-xs bg-wh-accent/20 text-wh-accent px-1.5 py-0.5 rounded">${g.ruleName}</span>
-    <p class="text-wh-muted text-xs mt-1">${g.description}</p>
-    ${g.table ? renderRulesTable(g.table) : ""}
-    <p class="text-wh-text text-xs mt-1">${g.units.join(", ")}</p>
-  </div>
-`,
-          )
-          .join("")}
-      </div>
-      ${extra}
-  `,
-  );
-}
-
-/**
  * Find the rule entries for a rule name. The unit's own resolved rule wins —
  * it was resolved with the army's supplement version, and a passive one has
  * no reminders. Names the unit didn't resolve (weapons, weapon rules, troop
@@ -222,28 +182,6 @@ function* ruleEntries(army) {
 }
 
 /**
- * Entries grouped by rule and text, listing the units that have each
- * @param {Iterable<{ unit: import("../types").Unit, rule: RuleWithEntries, phase: PhaseEntry }>} entries
- * @returns {Record<string, RuleGroup>}
- */
-function groupByRule(entries) {
-  /** @type {Record<string, RuleGroup>} */
-  const grouped = {};
-  for (const { unit, rule, phase } of entries) {
-    const key = `${rule.displayName}||${phase.description}`;
-    grouped[key] ??= {
-      ruleName: rule.displayName,
-      description: phase.description,
-      table: phase.table ?? null,
-      units: [],
-    };
-    if (!grouped[key].units.includes(unit.name))
-      grouped[key].units.push(unit.name);
-  }
-  return grouped;
-}
-
-/**
  * Whether one of your steps has special rules this round
  * @param {import("../types").Army} army
  * @param {string} stepId
@@ -259,19 +197,6 @@ export function hasRulesAt(army, stepId, round) {
     )
       return true;
   return false;
-}
-
-/**
- * Special rules for one of your steps
- * @param {import("../types").Army} army
- * @param {{ id: string }} subPhase
- * @returns {string}
- */
-export function renderSpecialRulesContext(army, subPhase) {
-  const entries = yourRulesAt(army, subPhase.id).filter(
-    ({ rule }) => !inMagicPanel(rule, subPhase.id),
-  );
-  return renderRulesBlock(groupByRule(entries), "Special Rules This Step");
 }
 
 /**

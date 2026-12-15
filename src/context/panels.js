@@ -96,7 +96,7 @@ const phaseOf = (step) =>
  * @param {Step} step
  * @param {PanelWhen} when
  */
-export function whenHolds(army, step, when) {
+function whenHolds(army, step, when) {
   if (when.scenario && getScenarioOptions()[when.scenario]) return true;
   const field = when.unitsWithField;
   if (field && army.units.some((u) => hasRuleWith(u, field))) return true;

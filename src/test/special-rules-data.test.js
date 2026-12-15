@@ -1,7 +1,7 @@
 import { testArmy } from "./typed.js";
+import { rulesAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { findRule } from "../data/special-rules.js";
-import { renderSpecialRulesContext } from "../context/special-rules-context.js";
 import { opponentPhaseInfo } from "../context/chips.js";
 
 /** The rules your opponent's turn shows for a phase, as chip names */
@@ -30,13 +30,13 @@ function makeVeteranArmy() {
 describe("weapon rules appear in special rules section — bretonnian-exiles", () => {
   it("Volley Fire appears at shoot sub-phase (Peasant Bowmen have Longbows)", () => {
     const army = loadArmy("bretonnian-exiles");
-    const html = renderSpecialRulesContext(army, { id: "shoot" });
+    const html = rulesAtText(army, { id: "shoot" });
     expect(html).toContain("Volley Fire");
   });
 
   it("Quick Shot appears at shoot sub-phase (Yeomen Guard have Shortbows)", () => {
     const army = loadArmy("bretonnian-exiles");
-    const html = renderSpecialRulesContext(army, { id: "shoot" });
+    const html = rulesAtText(army, { id: "shoot" });
     expect(html).toContain("Quick Shot");
   });
 });
@@ -53,14 +53,14 @@ describe("Cumbersome — appears in special rules at shoot sub-phase", () => {
         },
       ],
     });
-    const html = renderSpecialRulesContext(army, { id: "shoot" });
+    const html = rulesAtText(army, { id: "shoot" });
     expect(html).toContain("Cumbersome");
   });
 });
 
 describe("Veteran rule — shoot phase visibility", () => {
   it("does not appear on your shoot sub-phase", () => {
-    const html = renderSpecialRulesContext(makeVeteranArmy(), { id: "shoot" });
+    const html = rulesAtText(makeVeteranArmy(), { id: "shoot" });
     expect(html).not.toContain("Veteran");
   });
 
@@ -118,7 +118,7 @@ describe("rule reminders added from the tow.whfb.app crawl", () => {
       ],
     });
   const shows = (owbText, step) =>
-    renderSpecialRulesContext(armyWithRule(owbText), { id: step });
+    rulesAtText(armyWithRule(owbText), { id: step });
 
   it.each([
     // the combat result, Break test and pursuit happen at Choose & Fight
@@ -150,7 +150,7 @@ describe("Shooting: firing rules on your turn, defensive rules on your opponent'
     });
   const shooting = PHASES.find((p) => p.id === "shooting");
   const yourShoot = (owbText) =>
-    renderSpecialRulesContext(armyWithRule(owbText), { id: "shoot" });
+    rulesAtText(armyWithRule(owbText), { id: "shoot" });
   const opponentShooting = (owbText) =>
     opponentRules(armyWithRule(owbText), shooting);
 
@@ -170,7 +170,7 @@ describe("Shooting: firing rules on your turn, defensive rules on your opponent'
 
   it("Reserve Move: your Reserve Moves step only", () => {
     const army = armyWithRule("Reserve Move");
-    expect(renderSpecialRulesContext(army, { id: "reserve-moves" })).toContain(
+    expect(rulesAtText(army, { id: "reserve-moves" })).toContain(
       "Reserve Move",
     );
     expect(opponentShooting("Reserve Move")).toBe("");
@@ -193,7 +193,7 @@ describe("rules units use that had no app entry (tow.whfb.app crawl)", () => {
       ],
     });
   const shows = (owbText, step) =>
-    renderSpecialRulesContext(armyWithRule(owbText), { id: step });
+    rulesAtText(armyWithRule(owbText), { id: step });
 
   it.each([
     ["Ensorcelled Weapons", "choose-fight", "Magical Attacks and AP -1"],

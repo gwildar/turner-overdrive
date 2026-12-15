@@ -1154,23 +1154,26 @@ const SUPPLEMENT = {
           description:
             "Reign of Chaos: roll D6 for the army (the first round counts as Eye of the Storm until your first turn). Lasts until your next Start of Turn.",
           yourTurnOnly: true,
-          table: [
-            {
-              D6: "1",
-              Result:
-                "Chaotic Ebb: 5+ Ward vs non-magical attacks; Daemonic Instability Banished on a natural 11 or 12",
-            },
-            {
-              D6: "2-5",
-              Result:
-                "Eye of the Storm: 5+ Ward; Regeneration allowed vs Magical Attacks despite Warp-spawned",
-            },
-            {
-              D6: "6",
-              Result:
-                "Chaotic Surge: 5+ Ward (4+ vs non-magical), Regeneration vs Magical Attacks, Immune to Psychology; Reality Blinks on a natural 2 or 3",
-            },
-          ],
+          table: {
+            dice: "D6",
+            rows: [
+              {
+                roll: "1",
+                result:
+                  "Chaotic Ebb: 5+ Ward vs non-magical attacks; Daemonic Instability Banished on a natural 11 or 12",
+              },
+              {
+                roll: "2-5",
+                result:
+                  "Eye of the Storm: 5+ Ward; Regeneration allowed vs Magical Attacks despite Warp-spawned",
+              },
+              {
+                roll: "6",
+                result:
+                  "Chaotic Surge: 5+ Ward (4+ vs non-magical), Regeneration vs Magical Attacks, Immune to Psychology; Reality Blinks on a natural 2 or 3",
+              },
+            ],
+          },
         },
         {
           subPhaseId: "choose-fight",

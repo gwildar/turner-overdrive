@@ -678,20 +678,23 @@ const SUPPLEMENT = {
           subPhaseId: "command",
           description:
             "During the Command sub‑phase, the model may make a Leadership test (using its own unmodified Leadership). If successful, until the next Start‑of‑Turn, the model and one friendly Death Hag, Khainite Assassin, Witch Elf unit, or Har Ganeth Executioner unit within its Command range each gain one of the following benefits.",
-          table: [
-            {
-              Blessing: "Fury of Khaine",
-              Effect: "The Extra Attacks (1) special rule",
-            },
-            {
-              Blessing: "Strength of Khaine",
-              Effect: "the Cleaving Blow special rule",
-            },
-            {
-              Blessing: "Bloodshield of Khaine",
-              Effect: "a 5+ Ward save against any wounds suffered",
-            },
-          ],
+          table: {
+            resultLabel: "Blessing",
+            rows: [
+              {
+                result: "Fury of Khaine",
+                effect: "The Extra Attacks (1) special rule",
+              },
+              {
+                result: "Strength of Khaine",
+                effect: "the Cleaving Blow special rule",
+              },
+              {
+                result: "Bloodshield of Khaine",
+                effect: "a 5+ Ward save against any wounds suffered",
+              },
+            ],
+          },
         },
       ],
       yourTurnOnly: true,

@@ -189,20 +189,26 @@ const RULES = [
         description:
           "Fly over one enemy unit not in combat; after moving, roll D6 on the Bombing Run table.",
         yourTurnOnly: true,
-        table: [
-          { D6: "1", Result: "Premature Detonation: this model loses 1 Wound" },
-          { D6: "2", Result: "Dud: the enemy unit loses 1 Wound" },
-          {
-            D6: "3-4",
-            Result:
-              'Direct Hit: large (5") template over the unit\'s centre, scatters D6"; S4 AP -1 hits',
-          },
-          {
-            D6: "5-6",
-            Result:
-              'Bombs Away: two small (3") templates over the unit, each scatters D6"; S4 AP -1 hits',
-          },
-        ],
+        table: {
+          dice: "D6",
+          rows: [
+            {
+              roll: "1",
+              result: "Premature Detonation: this model loses 1 Wound",
+            },
+            { roll: "2", result: "Dud: the enemy unit loses 1 Wound" },
+            {
+              roll: "3-4",
+              result:
+                'Direct Hit: large (5") template over the unit\'s centre, scatters D6"; S4 AP -1 hits',
+            },
+            {
+              roll: "5-6",
+              result:
+                'Bombs Away: two small (3") templates over the unit, each scatters D6"; S4 AP -1 hits',
+            },
+          ],
+        },
       },
     ],
   },

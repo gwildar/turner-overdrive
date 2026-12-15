@@ -281,32 +281,35 @@ const RULES = [
         subPhaseId: "remaining-moves",
         yourTurnOnly: true,
         description: "Roll a D6 to determine the bombing run result:",
-        table: [
-          {
-            roll: "1",
-            result: "Premature Detonation",
-            effect:
-              "The release mechanism jams and a bomb explodes prematurely. This model loses a single Wound.",
-          },
-          {
-            roll: "2",
-            result: "Dud",
-            effect:
-              "A solitary bomb is released but fails to detonate, landing on an enemy model. The enemy unit loses a single Wound.",
-          },
-          {
-            roll: "3-4",
-            result: "Direct Hit",
-            effect:
-              'Place a large (5") blast template over the centre of the enemy unit; it scatters D6". Any model underneath risks a Strength 5 hit, AP -2.',
-          },
-          {
-            roll: "5-6",
-            result: "Bombs Away",
-            effect:
-              'Place two small (3") blast templates over the enemy unit; each scatters D6". Any model underneath risks a Strength 5 hit, AP -2.',
-          },
-        ],
+        table: {
+          dice: "D6",
+          rows: [
+            {
+              roll: "1",
+              result: "Premature Detonation",
+              effect:
+                "The release mechanism jams and a bomb explodes prematurely. This model loses a single Wound.",
+            },
+            {
+              roll: "2",
+              result: "Dud",
+              effect:
+                "A solitary bomb is released but fails to detonate, landing on an enemy model. The enemy unit loses a single Wound.",
+            },
+            {
+              roll: "3-4",
+              result: "Direct Hit",
+              effect:
+                'Place a large (5") blast template over the centre of the enemy unit; it scatters D6". Any model underneath risks a Strength 5 hit, AP -2.',
+            },
+            {
+              roll: "5-6",
+              result: "Bombs Away",
+              effect:
+                'Place two small (3") blast templates over the enemy unit; each scatters D6". Any model underneath risks a Strength 5 hit, AP -2.',
+            },
+          ],
+        },
       },
     ],
   },

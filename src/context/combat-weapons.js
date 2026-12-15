@@ -507,13 +507,17 @@ function combatResultBadges(card) {
     name: `${name}: +${withRanks}`,
     kind: "summary",
     text: "Counted on the card, before the fight:",
-    table: [
-      ...parts.map(([what, n]) => ({ Bonus: what, Points: `+${n}` })),
-      {
-        Bonus: "<strong>Total</strong>",
-        Points: `<strong>+${withRanks}</strong>`,
-      },
-    ],
+    table: {
+      resultLabel: "Bonus",
+      effectLabel: "Points",
+      rows: [
+        ...parts.map(([what, n]) => ({ result: what, effect: `+${n}` })),
+        {
+          result: "<strong>Total</strong>",
+          effect: `<strong>+${withRanks}</strong>`,
+        },
+      ],
+    },
     note: `<p class="text-wh-muted">Add in the fight:</p>
       <ul class="list-disc ml-5 text-wh-muted">
         <li>each unsaved wound caused (a Stand &amp; Shoot reaction's too)</li>

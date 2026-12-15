@@ -4,6 +4,7 @@ import { blastTemplateButton } from "../tools/launchers.js";
 import { usesBlastTemplate, weaponBlastSize } from "../tools/blast-template.js";
 import { getShootingUnits } from "../army.js";
 import { RANGED_WEAPONS, MISFIRE_TABLES, getWeapon } from "../data/weapons.js";
+import { renderRulesTable } from "./rules-table.js";
 import { unitLabel } from "../utils/unit-name.js";
 import {
   getStepInfo,
@@ -454,28 +455,7 @@ function renderMisfireTables(weaponRows) {
       return `
       <div class="mt-3 pt-3 border-t border-wh-phase-shooting/20">
         <h4 class="text-xs font-bold text-wh-phase-shooting mb-2">${table.name}</h4>
-        <table class="w-full text-xs">
-          <thead>
-            <tr class="text-left text-wh-muted">
-              <th class="pb-1 pr-2 font-medium w-8">D6</th>
-              <th class="pb-1 pr-2 font-medium">Result</th>
-              <th class="pb-1 font-medium">Effect</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${table.rows
-              .map(
-                (r) => `
-              <tr>
-                <td class="py-0.5 pr-2 font-mono text-wh-phase-shooting align-top">${r.roll}</td>
-                <td class="py-0.5 pr-2 font-semibold text-wh-text align-top whitespace-nowrap">${r.result}</td>
-                <td class="py-0.5 text-wh-muted">${r.effect}</td>
-              </tr>
-            `,
-              )
-              .join("")}
-          </tbody>
-        </table>
+        ${renderRulesTable(table, { tint: "text-wh-phase-shooting" })}
       </div>
     `;
     })

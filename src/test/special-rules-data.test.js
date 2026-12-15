@@ -92,16 +92,17 @@ describe("Gaze of the Gods rule data", () => {
   });
 
   it("has a D6 table with 6 entries", () => {
-    expect(phase?.table).toHaveLength(6);
+    expect(phase?.table?.dice).toBe("D6");
+    expect(phase?.table?.rows).toHaveLength(6);
   });
 
   it("table covers rolls 1 through 6", () => {
-    const rolls = phase?.table?.map((entry) => entry.roll);
+    const rolls = phase?.table?.rows.map((entry) => entry.roll);
     expect(rolls).toEqual(["1", "2", "3", "4", "5", "6"]);
   });
 
   it("all table entries have result and effect", () => {
-    for (const entry of phase?.table ?? []) {
+    for (const entry of phase?.table?.rows ?? []) {
       expect(entry.result).toBeTruthy();
       expect(entry.effect).toBeTruthy();
     }

@@ -91,7 +91,22 @@ export interface RulePhase {
   /** Left out while this Start of Turn roll is recorded on the unit: the
    *  Green Knight that stays asleep needs no placing. */
   unlessRecorded?: string;
-  table?: Record<string, string>[];
+  table?: RulesTable;
+}
+
+/**
+ * A rules table: a roll, its result and that result's effect (a Giant's
+ * attacks, a misfire, a miscast). Drawn by renderRulesTable.
+ */
+export interface RulesTable {
+  name?: string;
+  /** Heads the roll column ("D6", "2D6"); none: no roll column */
+  dice?: string;
+  /** The result column's heading; "Result" by default */
+  resultLabel?: string;
+  /** The effect column's heading; "Effect" by default */
+  effectLabel?: string;
+  rows: { roll?: string; result: string; effect?: string }[];
 }
 
 /**
@@ -341,10 +356,8 @@ export interface RangedWeapon {
   altProfiles?: string[];
 }
 
-export interface MisfireTable {
-  name: string;
-  rows: { roll: string; result: string; effect: string }[];
-}
+/** A misfire table: a rules table with its name and dice */
+export type MisfireTable = RulesTable & { name: string; dice: string };
 
 // ─── Unit profiles (src/data/units/, supplements) ───────────────────────────
 

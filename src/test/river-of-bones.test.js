@@ -88,7 +88,7 @@ describe("River of Bones: army special rules", () => {
         (p) => typeof p === "object" && p.subPhaseId === "command",
       ),
     );
-    expect(defined(command.table).map((row) => row.Bonus)).toEqual([
+    expect(defined(command.table).rows.map((row) => row.result)).toEqual([
       "Hasty Advance",
       "Finest Warriors",
       "Swiftest Swords",

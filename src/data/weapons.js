@@ -2335,6 +2335,7 @@ export const COMBAT_WEAPONS = {
 export const MISFIRE_TABLES = {
   "stone-thrower": {
     name: "Stone Thrower Misfire Table",
+    dice: "D6",
     rows: [
       {
         roll: "1",
@@ -2356,6 +2357,7 @@ export const MISFIRE_TABLES = {
   },
   "black-powder": {
     name: "Black Powder Misfire Table",
+    dice: "D6",
     rows: [
       {
         roll: "1",
@@ -2378,6 +2380,7 @@ export const MISFIRE_TABLES = {
   },
   bombard: {
     name: "Bombard Misfire Table",
+    dice: "D6",
     rows: [
       {
         roll: "1",
@@ -2406,6 +2409,7 @@ export const MISFIRE_TABLES = {
   },
   ironblaster: {
     name: "Ironblaster Misfire Table",
+    dice: "D6",
     rows: [
       {
         roll: "1",

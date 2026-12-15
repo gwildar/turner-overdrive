@@ -62,10 +62,13 @@ const TABLE_RULE = {
     {
       subPhaseId: "choose-fight",
       description: "Roll a D6:",
-      table: [
-        { roll: "1", result: "Miss", effect: "Nothing happens." },
-        { roll: "2-6", result: "Hit", effect: "Deal 1 wound." },
-      ],
+      table: {
+        dice: "D6",
+        rows: [
+          { roll: "1", result: "Miss", effect: "Nothing happens." },
+          { roll: "2-6", result: "Hit", effect: "Deal 1 wound." },
+        ],
+      },
     },
   ],
 };

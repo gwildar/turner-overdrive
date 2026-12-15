@@ -59,6 +59,7 @@ describe("Deployment screen", () => {
           id: "scouts-unit",
           name: "Shadow Warriors",
           category: "core",
+          strength: 10,
           specialRules: resolveSpecialRules("Scouts"),
           magicItems: [],
         },
@@ -78,6 +79,7 @@ describe("Deployment screen", () => {
           id: "vanguard-unit",
           name: "Outriders",
           category: "core",
+          strength: 10,
           specialRules: resolveSpecialRules("Vanguard"),
           magicItems: [],
         },
@@ -97,6 +99,7 @@ describe("Deployment screen", () => {
           id: "ambush-unit",
           name: "Night Goblins",
           category: "core",
+          strength: 10,
           specialRules: resolveSpecialRules("Ambush"),
           magicItems: [],
         },
@@ -116,6 +119,7 @@ describe("Deployment screen", () => {
           id: "scouts-unit",
           name: "Shadow Warriors",
           category: "core",
+          strength: 10,
           specialRules: resolveSpecialRules("Scouts"),
           magicItems: [],
         },
@@ -123,6 +127,7 @@ describe("Deployment screen", () => {
           id: "normal-unit",
           name: "Spearmen",
           category: "core",
+          strength: 10,
           specialRules: resolveSpecialRules("Killing Blow"),
           magicItems: [],
         },
@@ -141,6 +146,7 @@ describe("Deployment screen", () => {
           id: "ambushers-unit",
           name: "Forest Goblins",
           category: "core",
+          strength: 10,
           specialRules: resolveSpecialRules("Ambushers"),
           magicItems: [],
         },
@@ -160,6 +166,7 @@ describe("Deployment screen", () => {
           id: "paren-unit",
           name: "Light Cavalry",
           category: "core",
+          strength: 10,
           specialRules: resolveSpecialRules("Scouts (Cavalry)"),
           magicItems: [],
         },
@@ -167,7 +174,8 @@ describe("Deployment screen", () => {
     });
     renderDeploymentScreen(armyWithParenRule);
     expect(getApp().textContent).toContain("Deployment Rules");
-    expect(getApp().textContent).toContain("Light Cavalry");
+    // named as every panel names it, plural for a unit of 10
+    expect(getApp().textContent).toMatch(/Light Cavalr\w* x10/);
   });
 
   it("Next button saves deployment time", () => {
@@ -216,6 +224,7 @@ describe("Deployment screen — rule descriptions", () => {
           id: "u1",
           name: "Test Unit",
           category: "core",
+          strength: 10,
           specialRules: resolveSpecialRules(displayName),
           magicItems: [],
         },
@@ -242,5 +251,20 @@ describe("Deployment screen — rule descriptions", () => {
     expect(getApp().textContent).toContain(
       "enemy General suffers a single S3 hit",
     );
+  });
+});
+
+describe("Deployment's unit lists", () => {
+  it("are shared panels: flat rows on dark grey lines, no rounded cards", () => {
+    renderDeploymentScreen(loadArmy("wood-elves"));
+    const rows = [...getApp().querySelectorAll("main [data-card]")];
+    expect(rows.length).toBeGreaterThan(0);
+    for (const card of rows) {
+      const head = defined(card.querySelector("[data-row]"));
+      expect(head.className).toContain("bg-wh-card");
+      expect(head.className).toContain("border-wh-line");
+      expect(card.innerHTML).not.toMatch(/\brounded\b/);
+    }
+    expect(getApp().textContent).toContain("Glade Rider");
   });
 });

@@ -45,15 +45,6 @@ const FILES = codeFiles().map((file) => ({
 }));
 
 /**
- * Files that still draw unit cards of their own, not through src/widgets/
- * (docs/superpowers/specs/2026-12-15-shared-blocks-design.md). Only shrinks.
- */
-const PANEL_MARKUP_PENDING = new Set([
-  "src/screens/deployment.js", // until Task 11
-  "src/screens/unit-assignment.js", // until Task 11
-]);
-
-/**
  * Renderers the app no longer calls, kept because tests check data through
  * them (renderMagicItemsContext, renderVirtuesContext,
  * renderSpecialRulesContext): their own cleanup
@@ -78,18 +69,10 @@ describe("data drives the screens", () => {
       ({ file, text }) =>
         !file.startsWith("src/widgets/") &&
         CARD.test(text) &&
-        !PANEL_MARKUP_PENDING.has(file) &&
         !PANEL_MARKUP_UNUSED.has(file) &&
         !PANEL_MARKUP_OUTSIDE.has(file),
     ).map(({ file }) => file);
     expect(found, "describe the panel; let src/widgets/ draw it").toEqual([]);
-  });
-
-  it("no pending file is already done", () => {
-    const done = [...PANEL_MARKUP_PENDING].filter(
-      (file) => !CARD.test(FILES.find((f) => f.file === file)?.text ?? ""),
-    );
-    expect(done, "take it off PANEL_MARKUP_PENDING").toEqual([]);
   });
 
   it("code names no rule outside ALLOWED_RULE_NAMES", () => {

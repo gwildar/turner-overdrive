@@ -9,11 +9,13 @@ test("Formations: width sets the Rank Bonus; casualties and Disrupted update the
 
   // Formations screen: the Yeomen Guard (Horde) at the widest width keeping +3
   await page.goto("/unit-assignment");
-  const yeomen = page.locator(".unit-card", { hasText: "Yeomen Guard" });
+  const yeomen = page.locator("#units-list section > [data-card]", {
+    hasText: "Yeomen Guard",
+  });
   await yeomen.getByRole("button", { name: /widest at best bonus/ }).click();
   await expect(
     page
-      .locator(".unit-card", { hasText: "Yeomen Guard" })
+      .locator("#units-list section > [data-card]", { hasText: "Yeomen Guard" })
       .locator("[data-formation-summary]"),
   ).toHaveText(/9 wide × 4 ranks · Rank Bonus \+3/);
 
@@ -47,7 +49,9 @@ test("Lance: Grail Knights start in a Lance (+1), Blunted reforms them into Clos
   const noErrors = failOnPageErrors(page);
   await importList(page, "bretonnia.owb.json");
   await page.goto("/unit-assignment");
-  const grail = page.locator(".unit-card", { hasText: "Grail Knights" });
+  const grail = page.locator("#units-list section > [data-card]", {
+    hasText: "Grail Knights",
+  });
   await expect(grail.locator("[data-formation-summary]")).toHaveText(
     /Lance 1·2·3·2 · Rank Bonus \+0.*Lance \+1/,
   );

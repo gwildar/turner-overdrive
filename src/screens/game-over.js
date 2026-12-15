@@ -6,7 +6,6 @@ import {
   getTimings,
   getDeploymentTime,
   resetGame,
-  saveFirstTurn,
   getScenarioOptions,
 } from "../state.js";
 
@@ -201,7 +200,6 @@ function bindGameOverActions() {
 
   document.getElementById("new-game-btn")?.addEventListener("click", () => {
     resetGame();
-    saveFirstTurn(null);
     navigate("/");
   });
 }

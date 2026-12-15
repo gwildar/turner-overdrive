@@ -1,6 +1,6 @@
 import { partial, defined, findAll } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { computePoisonedAttacks } from "../parsers/resolve.js";
+import { computePoisonedAttacks } from "../parsers/weapons.js";
 import { byId } from "../dom.js";
 import { renderGameScreen } from "../screens/game.js";
 import { plainChip, installInfoModal } from "../context/chips.js";

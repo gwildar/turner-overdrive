@@ -1,45 +1,74 @@
+/**
+ * Every key saved in the browser, by what it belongs to: clearing an army
+ * or starting a new game clears by scope, so a key added here is cleared
+ * with the rest of its scope
+ */
+export const KEY_SCOPES = {
+  /** The army being played and its setup: cleared with the army */
+  army: {
+    armySource: "tow-army-source",
+    // A Battle Builder list converted at import: used if the catalog can't
+    // be loaded to convert the stored original afresh (see army.js)
+    armySourceConverted: "tow-army-source-converted",
+    spellSelections: "tow-spell-selections",
+    activeLores: "tow-active-lores",
+    assignments: "tow-character-assignments",
+    // Models wide per unit, set on the Formations screen: { [unitId]: width }
+    formations: "tow-formations",
+    // Formation per unit that may form a Lance: { [unitId]: "lance" | "ranks" }
+    formationModes: "tow-formation-modes",
+  },
+  /** What happened to the army's units this game: cleared with either */
+  units: {
+    // Losses per unit this game: models for a unit, Wounds for a single
+    // model (character, monster…): { [unitId]: count }
+    casualties: "tow-casualties",
+    // Per unit this game: { [unitId]: { fleeing, destroyed, standardLost } }
+    unitStatus: "tow-unit-status",
+    // Units Disrupted in the current combat phase: { phase, unitIds }
+    disrupted: "tow-disrupted",
+    // Lances blunted this game, and the width they reformed at: { [unitId]: width }
+    blunted: "tow-blunted",
+    // Bretonnia: { prayed: boolean, lost: unitId[], gained: unitId[] } (the
+    // Blessings of the Lady; gained: Exiles' Reclaimed Glory)
+    blessing: "tow-blessing",
+    // abilities and spells in effect (Eternal Taskmaster, Oaken Shield…)
+    effects: "tow-active-effects",
+  },
+  /** The game: where it is, its score and its scenario; cleared by a new game */
+  game: {
+    phaseIndex: "tow-phase-index",
+    round: "tow-round",
+    opponentTurn: "tow-opponent-turn",
+    firstTurn: "tow-first-turn",
+    scores: "tow-scores",
+    timings: "tow-timings",
+    startTime: "tow-start-time",
+    deploymentTime: "tow-deployment-time",
+    scenario: "tow-scenario",
+  },
+  /** This device's settings, kept whatever army or game */
+  device: {
+    // (the key keeps its old name: renaming it would wipe saved games)
+    storageVersion: "tow-schema-version",
+    supplementVersions: "tow-supplement-versions",
+    // Blast template tool: formation, base and template last used
+    templateTool: "tow-template-tool",
+    // The saved army (library entry, in IndexedDB) being played
+    activeLibraryId: "tow-active-library-id",
+  },
+};
+
 const KEYS = {
-  armySource: "tow-army-source",
-  // A Battle Builder list converted at import: used if the catalog can't
-  // be loaded to convert the stored original afresh (see army.js)
-  armySourceConverted: "tow-army-source-converted",
-  spellSelections: "tow-spell-selections",
-  phaseIndex: "tow-phase-index",
-  round: "tow-round",
-  opponentTurn: "tow-opponent-turn",
-  firstTurn: "tow-first-turn",
-  scores: "tow-scores",
-  timings: "tow-timings",
-  startTime: "tow-start-time",
-  assignments: "tow-character-assignments",
-  // Models wide per unit, set on the Formations screen: { [unitId]: width }
-  formations: "tow-formations",
-  // Losses per unit this game: models for a unit, Wounds for a single
-  // model (character, monster…): { [unitId]: count }
-  casualties: "tow-casualties",
-  // abilities and spells in effect (Eternal Taskmaster, Oaken Shield…)
-  effects: "tow-active-effects",
-  // Per unit this game: { [unitId]: { fleeing, destroyed, standardLost } }
-  unitStatus: "tow-unit-status",
-  // Units Disrupted in the current combat phase: { phase, unitIds }
-  disrupted: "tow-disrupted",
-  // Formation per unit that may form a Lance: { [unitId]: "lance" | "ranks" }
-  formationModes: "tow-formation-modes",
-  // Lances blunted this game, and the width they reformed at: { [unitId]: width }
-  blunted: "tow-blunted",
-  // Bretonnia: { prayed: boolean, lost: unitId[], gained: unitId[] } (the
-  // Blessings of the Lady; gained: Exiles' Reclaimed Glory)
-  blessing: "tow-blessing",
-  activeLores: "tow-active-lores",
-  // (the key keeps its old name: renaming it would wipe saved games)
-  storageVersion: "tow-schema-version",
-  deploymentTime: "tow-deployment-time",
-  scenario: "tow-scenario",
-  supplementVersions: "tow-supplement-versions",
-  // Blast template tool: formation, base and template last used
-  templateTool: "tow-template-tool",
-  // The saved army (library entry, in IndexedDB) being played
-  activeLibraryId: "tow-active-library-id",
+  ...KEY_SCOPES.army,
+  ...KEY_SCOPES.units,
+  ...KEY_SCOPES.game,
+  ...KEY_SCOPES.device,
+};
+
+/** @param {Record<string, string>} keys */
+const removeAll = (keys) => {
+  for (const key of Object.values(keys)) localStorage.removeItem(key);
 };
 
 const DEFAULT_SCENARIO = {
@@ -160,20 +189,10 @@ export function hasGameInProgress() {
   );
 }
 
+/** Forget the army: its list, its setup, and its units' state */
 export function clearArmy() {
-  localStorage.removeItem(KEYS.armySource);
-  localStorage.removeItem(KEYS.armySourceConverted);
-  localStorage.removeItem(KEYS.spellSelections);
-  localStorage.removeItem(KEYS.assignments);
-  localStorage.removeItem(KEYS.activeLores);
-  localStorage.removeItem(KEYS.formations);
-  localStorage.removeItem(KEYS.formationModes);
-  localStorage.removeItem(KEYS.casualties);
-  localStorage.removeItem(KEYS.unitStatus);
-  localStorage.removeItem(KEYS.disrupted);
-  localStorage.removeItem(KEYS.blunted);
-  localStorage.removeItem(KEYS.blessing);
-  localStorage.removeItem(KEYS.effects);
+  removeAll(KEY_SCOPES.army);
+  removeAll(KEY_SCOPES.units);
 }
 
 // Core lore chosen per caster on the spell selection screen: { [unitId]: loreKey }.
@@ -446,22 +465,10 @@ export function saveScenarioOptions(opts) {
   save(KEYS.scenario, opts);
 }
 
-// Reset game (keeps army)
+/** A new game with the same army: back to round 1, nobody gone first */
 export function resetGame() {
-  save(KEYS.phaseIndex, 0);
-  save(KEYS.round, 1);
-  save(KEYS.opponentTurn, false);
-  save(KEYS.scores, {});
-  save(KEYS.timings, {});
-  save(KEYS.startTime, null);
-  save(KEYS.deploymentTime, null);
-  localStorage.removeItem(KEYS.scenario);
-  localStorage.removeItem(KEYS.casualties);
-  localStorage.removeItem(KEYS.unitStatus);
-  localStorage.removeItem(KEYS.disrupted);
-  localStorage.removeItem(KEYS.blunted);
-  localStorage.removeItem(KEYS.blessing);
-  localStorage.removeItem(KEYS.effects);
+  removeAll(KEY_SCOPES.game);
+  removeAll(KEY_SCOPES.units);
 }
 
 // ─── Unit status: fleeing, destroyed, standard lost ─────────────────────────

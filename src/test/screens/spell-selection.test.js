@@ -8,10 +8,8 @@ import {
 import { saveSpellSelections } from "../../state.js";
 import { loadArmy } from "../helpers.js";
 import { getCasters, loadStoredArmy } from "../../army.js";
-import {
-  deriveSpellSelectionMode,
-  resolveMagicItems,
-} from "../../parsers/resolve.js";
+import { deriveSpellSelectionMode } from "../../parsers/spell-limits.js";
+import { resolveMagicItems } from "../../parsers/resolve.js";
 
 /** A Wizard's spell mode with these items, as the app derives it */
 const modeOf = (/** @type {string[]} */ ...items) =>

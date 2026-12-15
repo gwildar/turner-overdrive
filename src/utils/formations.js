@@ -9,7 +9,7 @@ import { findRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "./rules.js";
 import { getFormationModes } from "../state.js";
 import { isCharacter } from "./characters.js";
-import { mountKind } from "../parsers/resolve.js";
+import { mountKind } from "../parsers/mounts.js";
 
 /** Formations in rulebook order: the order the switch lists them */
 const FORMATIONS = /** @type {const} */ ([

@@ -1,6 +1,6 @@
 /** A model whose only weapons work on the charge keeps its hand weapon */
 import { describe, it, expect } from "vitest";
-import { resolveWeapons } from "../parsers/resolve.js";
+import { resolveWeapons } from "../parsers/weapons.js";
 import { COMBAT_WEAPONS } from "../data/weapons.js";
 
 const names = (/** @type {string[]} */ kit) =>

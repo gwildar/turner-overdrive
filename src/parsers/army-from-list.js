@@ -13,29 +13,34 @@ import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import {
   resolveWeapons,
   resolveShootingWeapons,
+  resolveMagicShootingWeapons,
+  computePoisonedAttacks,
+} from "./weapons.js";
+import {
   resolveMagicItems,
   resolveSpecialRules,
-  resolveMount,
-  resolveMagicShootingWeapons,
   getRuleset,
   CORE_RULESET,
   resolveStats,
-  deriveSpellSelectionMode,
-  spellLimitOf,
-  computeArmourSave,
-  computeWard,
-  computeRegen,
-  computeMR,
-  computePoisonedAttacks,
+  itemKey,
+} from "./resolve.js";
+import {
+  resolveMount,
   computeStomp,
   computeImpactHits,
   mountKind,
   findMount,
-  computeUnitStrength,
+} from "./mounts.js";
+import { deriveSpellSelectionMode, spellLimitOf } from "./spell-limits.js";
+import {
+  computeArmourSave,
+  computeWard,
+  computeRegen,
+  computeMR,
   armourBaseOf,
   clampSave,
-  itemKey,
-} from "./resolve.js";
+} from "./defences.js";
+import { computeUnitStrength } from "./unit-strength.js";
 import {
   ARMY_COMPOSITIONS,
   ARMY_PHASE_CONFIG,

@@ -6,7 +6,7 @@ import { unitNameParts } from "../utils/unit-name.js";
 import { casualtyBand } from "./losses.js";
 import { takeUnitChips } from "./chips.js";
 import { renderPanel } from "../widgets/render.js";
-import { buildDefensiveStatsEntries } from "./combat-data.js";
+import { buildDefensiveStatsEntries } from "./your-units-data.js";
 import { roleTags } from "../utils/roles.js";
 import { defenceBadges } from "../utils/defence.js";
 import {

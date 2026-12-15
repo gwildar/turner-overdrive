@@ -12,11 +12,8 @@ import {
   saveSupplementVersion,
 } from "../state.js";
 import { loadArmy, startGame } from "./helpers.js";
-import {
-  findMount,
-  getRuleset,
-  resolveSpecialRules,
-} from "../parsers/resolve.js";
+import { findMount } from "../parsers/mounts.js";
+import { getRuleset, resolveSpecialRules } from "../parsers/resolve.js";
 import { joinBlockers } from "../utils/characters.js";
 import { defined, testUnit } from "./typed.js";
 

@@ -14,7 +14,7 @@
  */
 import { hasRuleWith } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
-import { computeWard } from "../parsers/resolve.js";
+import { computeWard } from "../parsers/defences.js";
 import { getPrayed, getBlessingLost, getBlessingGained } from "../state.js";
 
 export const BLESSING_WARD = "6+ (5+ vs S5+)";

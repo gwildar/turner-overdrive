@@ -3,10 +3,8 @@ import { describe, it, expect, beforeEach } from "vitest";
 import fs from "fs";
 import { parseArmyList } from "../army.js";
 import { bbToList } from "../parsers/from-battle-builder.js";
-import {
-  resolveMagicItems,
-  resolveMagicShootingWeapons,
-} from "../parsers/resolve.js";
+import { resolveMagicItems } from "../parsers/resolve.js";
+import { resolveMagicShootingWeapons } from "../parsers/weapons.js";
 import { renderShootingContext } from "../context/shooting.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { loadArmy } from "./helpers.js";

@@ -1,0 +1,59 @@
+/**
+ * Your Units' rows: each unit's Ld and defences, its losses, and its joined characters with Look Out, Sir!
+ */
+import { isCharacter, joinedCharacters } from "../utils/characters.js";
+
+import { formationOf } from "./formation.js";
+import { casualtiesOf } from "./casualties.js";
+import { lookOutSir } from "../utils/look-out-sir.js";
+import { defenceOf, ownRows, warbandLd } from "./combat-data.js";
+
+/**
+ * @param {import("../types").Army} army
+ * @returns {import("../types").DefensiveRow[]}
+ */
+export function buildDefensiveStatsEntries(army) {
+  if (army.units.length === 0) return [];
+
+  const { isJoined, joinedTo } = joinedCharacters(army);
+
+  const entries = [];
+  for (const u of army.units) {
+    if (isCharacter(u) && isJoined(u.id)) continue;
+    const joined = joinedTo(u.id);
+    const stats = defenceOf(u, joined, army);
+    // as on the combat cards: casualties, and Warband's Ld with ranks
+    const formation = formationOf(u, joined);
+    const casualties = casualtiesOf(u);
+    entries.push({
+      id: u.id,
+      name: u.name,
+      customName: u.customName,
+      strength: (u.strength ?? 1) - (formation?.lost ?? 0),
+      ...stats,
+      ldWithRanks: warbandLd(u, stats.ld, formation),
+      ranked: Boolean(formation),
+      ldNum: parseInt(stats.ld) || 0,
+      casualties,
+      chars: joined.map((c) => ({
+        id: c.id,
+        name: c.name,
+        ...defenceOf(c, [], army),
+        // a joined character flees with its unit
+        casualties: casualtiesOf(c, {
+          unitFleeing: Boolean(casualties.fleeing),
+        }),
+        // champions count as rank and file; a single model's Wounds don't
+        lookOutSir: casualties.destroyed
+          ? null
+          : lookOutSir(
+              c,
+              u,
+              casualties.kind === "models" ? casualties.left : 1,
+            ),
+      })),
+    });
+  }
+  // every unit records its own losses: never merged
+  return ownRows(entries).sort((a, b) => b.ldNum - a.ldNum);
+}

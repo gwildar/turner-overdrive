@@ -3,8 +3,8 @@ import {
   getRuleset,
   resolveStats,
   resolveMagicItems,
-  resolveMagicShootingWeapons,
 } from "../parsers/resolve.js";
+import { resolveMagicShootingWeapons } from "../parsers/weapons.js";
 
 describe("Renegade units with their own army-list id", () => {
   const de = (v) => getRuleset("de-renegade", v);

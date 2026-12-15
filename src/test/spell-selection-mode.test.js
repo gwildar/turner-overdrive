@@ -4,8 +4,8 @@ import path from "node:path";
 import {
   deriveSpellSelectionMode,
   spellLimitOf,
-  resolveMagicItems,
-} from "../parsers/resolve.js";
+} from "../parsers/spell-limits.js";
+import { resolveMagicItems } from "../parsers/resolve.js";
 import { findRule } from "../data/special-rules.js";
 import { importArmy, convertArmyFile } from "../army.js";
 

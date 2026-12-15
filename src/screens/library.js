@@ -15,7 +15,6 @@ import { validateArmy } from "../army-validation.js";
 import {
   saveSpellSelections,
   resetGame,
-  saveFirstTurn,
   saveActiveLibraryId,
   getActiveLibraryId,
   hasGameInProgress,
@@ -78,7 +77,6 @@ export async function playArmy(entry) {
   for (const c of getCasters(army)) selections[c.id] = {};
   saveSpellSelections(selections);
   resetGame();
-  saveFirstTurn(null);
   saveActiveLibraryId(entry.id);
 }
 
@@ -299,7 +297,6 @@ async function rename(entry) {
 function clearActive() {
   clearArmy();
   resetGame();
-  saveFirstTurn(null);
   saveActiveLibraryId(null);
 }
 

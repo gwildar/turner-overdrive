@@ -1,6 +1,6 @@
 import { partial } from "./typed.js";
 import { describe, it, expect } from "vitest";
-import { computeWard } from "../parsers/resolve.js";
+import { computeWard } from "../parsers/defences.js";
 import { CORE_RULES } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import {

@@ -340,6 +340,7 @@ const ITEMS = [
     points: 20,
     effect:
       "Enemy units may not choose Stand & Shoot as a charge reaction against this unit.",
+    label: "No Stand & Shoot against it",
     phases: ["movement"],
     subPhases: ["declare-charges"],
     yourTurnOnly: true,

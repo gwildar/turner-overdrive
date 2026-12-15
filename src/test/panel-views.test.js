@@ -507,17 +507,25 @@ describe("Combat cards", () => {
     return d.querySelector("[data-command]");
   };
 
-  it("a banner is an item chip on the Command line, with what it does; no Banner strip", () => {
-    const command = commandOf(rowOf("Paladin"));
-    const banner = command?.querySelector('[data-info="item:Errantry Banner"]');
+  it("a banner is an item chip on the banner strip, with what it does", () => {
+    const d = document.createElement("div");
+    d.innerHTML = renderPanel(view());
+    const card = [...d.querySelectorAll("section > [data-card]")].find((c) =>
+      c.querySelector("[data-row-name]")?.textContent?.startsWith("Paladin"),
+    );
+    const banner = card?.querySelector(
+      '[data-banners] [data-info="item:Errantry Banner"]',
+    );
     expect(banner?.textContent?.replace(/\s+/g, " ").trim()).toBe(
       "\u{1F3F3}\uFE0F Errantry Banner",
     );
-    expect(command?.textContent).toContain("+1S on charge");
-    expect(renderPanel(view())).not.toMatch(/Banner:/);
+    expect(card?.querySelector("[data-banners]")?.textContent).toContain(
+      "+1S on charge",
+    );
+    expect(commandOf(rowOf("Paladin"))).toBeNull();
   });
 
-  it("a lost Standard strikes through the Standard and its banner", () => {
+  it("a lost Standard strikes through the Standard", () => {
     const army = loadArmy("bretonnian-exiles");
     const pegasus = army.units.find((u) => u.name.startsWith("Pegasus"));
     saveUnitStatus(pegasus?.id ?? "", "standardLost", true);
@@ -530,37 +538,6 @@ describe("Combat cards", () => {
       .filter((b) => b.className.includes("line-through"))
       .map((b) => b.textContent ?? "");
     expect(struck.some((t) => t.includes("Standard"))).toBe(true);
-    expect(struck.some((t) => t.includes("Banner of Ch"))).toBe(true);
-  });
-
-  it("a joined BSB's banner is on its own Command line, not its unit's", () => {
-    const army = loadArmy("bretonnian-exiles");
-    const paladin = army.units.find((u) => u.name.startsWith("Paladin"));
-    const pegasus = army.units.find((u) => u.name.startsWith("Pegasus"));
-    saveCharacterAssignments({ [paladin?.id ?? ""]: pegasus?.id ?? "" });
-    // the unit's Standard lost: not the BSB's banner
-    saveUnitStatus(pegasus?.id ?? "", "standardLost", true);
-    resetCoverage();
-    setStepInfo(stepInfo(army, "choose-fight", "combat"));
-    const host = combatView(army)?.rows.find((r) =>
-      r.name.startsWith("Pegasus"),
-    );
-    const own = commandOf(
-      host?.joined.find((c) => c.name.startsWith("Paladin")),
-    );
-    const banner = own?.querySelector('[data-info="item:Errantry Banner"]');
-    expect(banner).toBeTruthy();
-    expect(banner?.className).not.toContain("line-through");
-    expect(
-      commandOf(host)?.querySelector('[data-info="item:Errantry Banner"]'),
-    ).toBeNull();
-    // once: not again among its rules
-    const d = document.createElement("div");
-    d.innerHTML = renderPanel(combatView(army));
-    expect(
-      d.querySelectorAll('[data-joined] [data-info="item:Errantry Banner"]'),
-    ).toHaveLength(1);
-    saveCharacterAssignments({});
   });
 });
 
@@ -618,7 +595,7 @@ describe("The Blessing of the Lady control", () => {
       expect.arrayContaining(["Slain", "Standard lost"]),
     );
     expect(controlsOf("Damsel").controls.map((c) => c.label)).toContain(
-      "\u271D Blessing of the Lady",
+      "\u271D Blessing",
     );
   });
 });

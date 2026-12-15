@@ -164,7 +164,7 @@ export function weaponLines(ws) {
   return ws
     .map(
       (w) =>
-        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5" data-weapon><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join(" ")} <span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}${w.chips.map((c) => `<span class="font-sans">${renderChip(c, { faint: true })}</span>`).join("")}${(w.notes ?? []).map(inlineNote).join("")}</div></div>`,
+        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5" data-weapon><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join(" ")} <span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}${w.chips.map((c) => `<span class="font-sans">${renderChip(c, { faint: true, inLine: true })}</span>`).join("")}${(w.notes ?? []).map(inlineNote).join("")}</div></div>`,
     )
     .join("");
 }
@@ -214,7 +214,11 @@ export function bandBody(b) {
 export const BAND = "border-t border-wh-line px-3 py-2";
 
 /** A band's ground: a unit's, or a joined character's (a shade lighter) */
-export const GROUND = { unit: "bg-wh-card", joined: "bg-wh-joined" };
+export const GROUND = {
+  unit: "bg-wh-card",
+  joined: "bg-wh-joined",
+  banner: "bg-wh-banner",
+};
 
 /**
  * A band, on its own black line; nothing if it's empty
@@ -222,5 +226,9 @@ export const GROUND = { unit: "bg-wh-card", joined: "bg-wh-joined" };
  */
 export function band(b, ground = GROUND.unit) {
   const body = bandBody(b);
-  return body.trim() ? `<div class="${ground} ${BAND}">${body}</div>` : "";
+  // a band may have a ground of its own (the banners' strip)
+  const own = b.kind === "lines" && b.ground ? GROUND[b.ground] : ground;
+  const hook =
+    b.kind === "lines" && b.ground === "banner" ? " data-banners" : "";
+  return body.trim() ? `<div class="${own} ${BAND}"${hook}>${body}</div>` : "";
 }

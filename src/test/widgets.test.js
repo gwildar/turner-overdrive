@@ -267,6 +267,11 @@ describe("a weapon line", () => {
     expect(weapon.textContent?.replace(/\s+/g, " ")).toMatch(
       /S6 AP-2 Lance.*Armour Bane \(1\).*Charge turn only/,
     );
+    // one type size along the row: its rule and note as its name
+    expect(weapon.innerHTML).not.toContain("text-[11px]");
+    expect(defined(weapon.querySelector("[data-info]")).className).toContain(
+      "text-xs",
+    );
   });
 });
 

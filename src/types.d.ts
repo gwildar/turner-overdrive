@@ -1708,7 +1708,8 @@ export interface Entry {
 
 /** A band under a unit's head band, on its own black line */
 export type Band =
-  | { kind: "lines"; lines: Line[] }
+  /** ground "banner": the magic banners' strip */
+  | { kind: "lines"; lines: Line[]; ground?: "banner" }
   | { kind: "chips"; chips: Chip[] }
   | {
       kind: "controls";

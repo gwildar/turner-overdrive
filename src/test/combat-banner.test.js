@@ -4,13 +4,13 @@ import { loadArmy } from "./helpers.js";
 import { saveCharacterAssignments } from "../state.js";
 
 describe("banner highlight in combat card", () => {
-  it("puts the banner on the Command line, as an item chip that opens it", () => {
+  it("puts the banner on the banner strip, as an item chip that opens it", () => {
     // bretonnia-charge fixture: Pegasus Knights have Totem of Wrath (type: banner)
     const army = loadArmy("bretonnia-charge");
     const d = document.createElement("div");
     d.innerHTML = renderCombatWeaponsContext(army);
     const banner = d.querySelector(
-      '[data-command] [data-info="item:Totem of Wrath"]',
+      '[data-banners] [data-info="item:Totem of Wrath"]',
     );
     expect(banner?.textContent).toBe("\u{1F3F3}\uFE0F Totem of Wrath");
     expect(d.textContent).not.toContain("Banner:");

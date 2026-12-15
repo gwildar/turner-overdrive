@@ -269,3 +269,44 @@ describe("a weapon line", () => {
     );
   });
 });
+
+describe("a joined character's strip", () => {
+  it("keeps its name on one line; the pill shrinks", () => {
+    const d = dom(
+      renderRow(
+        row({
+          joined: [
+            row({
+              unitId: "c1",
+              name: "Duke (Barded Warhorse)",
+              count: "",
+              pills: [{ label: "Ld", value: "9", tint: "accent" }],
+            }),
+          ],
+        }),
+      ),
+    );
+    const strip = defined(d.querySelector("[data-joined] [data-row='c1']"));
+    const name = defined(strip.querySelector("[data-row-name]"));
+    expect(name.closest(".whitespace-nowrap")).not.toBeNull();
+    expect(strip.querySelector("[data-row-pills]")?.className).toContain(
+      "min-w-0",
+    );
+  });
+});
+
+describe("an html band", () => {
+  it("draws its markup in a div, never inside a <p>", () => {
+    const d = dom(
+      renderRow(
+        row({
+          bands: [{ kind: "html", html: "<div data-drawing>dots</div>" }],
+        }),
+      ),
+    );
+    expect(defined(d.querySelector("[data-drawing]")).closest("p")).toBeNull();
+    expect(
+      [...d.querySelectorAll("p")].filter((p) => !p.textContent),
+    ).toHaveLength(0);
+  });
+});

@@ -370,3 +370,17 @@ describe("Formations' unit lists", () => {
     ).toBeTruthy();
   });
 });
+
+describe("Formations' markup", () => {
+  it("draws the formation and Add character outside any <p>", () => {
+    renderUnitAssignmentScreen(loadArmy("bretonnia"));
+    for (const el of findAll(
+      getApp(),
+      "[data-formation-summary], [data-add-char-to]",
+    ))
+      expect(el.closest("p")).toBeNull();
+    expect(
+      findAll(getApp(), "#units-list p").filter((p) => !p.textContent?.trim()),
+    ).toHaveLength(0);
+  });
+});

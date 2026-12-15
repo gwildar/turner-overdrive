@@ -89,8 +89,9 @@ a 1px black line:
 2. **Controls**: Wounds or Models −/+, Fleeing, Slain or Destroyed,
    Standard lost, and the **Blessing toggle**; then the formation line.
 3. **Weapons**: one line per weapon profile (`I A WS S AP name`) with its
-   chips under it; a model's or mount's name as a small label above its
-   profiles.
+   chips and notes after its name in the same row, wrapping only when
+   there's no room (changed during stage 4, at gwildar's request); a
+   model's or mount's name as a small label above its profiles.
 4. **Rules**: the chip strip, plus notes such as Terror's.
 
 **A unit with a character in it** (option "B"). No indent. After the unit's

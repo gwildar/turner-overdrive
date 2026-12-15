@@ -30,7 +30,7 @@ const MISCAST_ROWS = [
     roll: "10–12",
     result: "Power Drain",
     effect:
-      "Spell casts, but you cannot attempt to cast any more spells for the remainder of the current turn.",
+      "The spell is cast, but the Wizard's side can't cast again this turn.",
   },
 ];
 

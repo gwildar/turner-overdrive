@@ -2,9 +2,15 @@
  * The safety net for the data-driven refactor: what every step of the turn
  * shows (yours and the opponent's, with each chip's info sheet), for ten
  * armies. A change here must be deliberate and explained.
+ *
+ * The snapshot holds a fingerprint of each step, not its text: the text
+ * includes rules wording, which stays out of the repo. The full text of
+ * each run is written to .superpowers/step-snapshots/ (ignored by git) to
+ * diff when a fingerprint changes.
  */
 import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { importArmy, getCasters, convertArmyFile } from "../army.js";
 import { LORES } from "../data/spells.js";
@@ -62,6 +68,26 @@ function chooseAllSpells(/** @type {import("../types").Army} */ army) {
   saveSpellSelections(/** @type {any} */ (selections));
 }
 
+const TEXT_DIR = path.resolve(".superpowers/step-snapshots");
+
+/**
+ * Each step's fingerprint, for the snapshot; its full text, to the
+ * ignored text folder
+ * @param {string} file
+ * @param {string[]} steps - "## step id" then the step's capture
+ */
+function fingerprints(file, steps) {
+  fs.mkdirSync(TEXT_DIR, { recursive: true });
+  fs.writeFileSync(path.join(TEXT_DIR, `${file}.txt`), steps.join("\n\n"));
+  return steps
+    .map((step) => {
+      const [title] = step.split("\n", 1);
+      const hash = crypto.createHash("sha256").update(step).digest("hex");
+      return `${title} ${hash.slice(0, 16)}`;
+    })
+    .join("\n");
+}
+
 /** Whitespace runs don't count */
 const normalise = (/** @type {string} */ s) => s.replace(/\s+/g, " ").trim();
 
@@ -103,7 +129,7 @@ describe.each(ARMIES)("%s", (name) => {
       renderGameScreen(army);
       return `## ${phase.id} / ${subPhase.id}\n${capture()}`;
     });
-    expect(steps.join("\n\n")).toMatchSnapshot();
+    expect(fingerprints(`${name} - your turn`, steps)).toMatchSnapshot();
   });
 
   it("the opponent's turn", async () => {
@@ -114,6 +140,6 @@ describe.each(ARMIES)("%s", (name) => {
       renderOpponentTurnScreen(army);
       return `## ${phase.id}\n${capture()}`;
     });
-    expect(phases.join("\n\n")).toMatchSnapshot();
+    expect(fingerprints(`${name} - opponent`, phases)).toMatchSnapshot();
   });
 });

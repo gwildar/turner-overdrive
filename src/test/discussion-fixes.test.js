@@ -15,9 +15,9 @@ describe("Troll Vomit (discussion #22)", () => {
     const d = document.createElement("div");
     d.innerHTML = renderCombatWeaponsContext(army);
     const card = defined(
-      findAll(d, ".bg-wh-card").find((c) => /Stone Troll/.test(c.textContent)),
+      findAll(d, "[data-card]").find((c) => /Stone Troll/.test(c.textContent)),
     );
-    const rows = findAll(card, "tbody").map((t) =>
+    const rows = findAll(card, "[data-weapon]").map((t) =>
       t.textContent.replace(/\s+/g, " ").trim(),
     );
     expect(rows.some((r) => /^I\d A3 WS3 .*Hand Weapon/.test(r))).toBe(true);
@@ -105,9 +105,9 @@ describe("weapons that take one of a monster's attacks", () => {
     const d = document.createElement("div");
     d.innerHTML = renderCombatWeaponsContext(army);
     const card = defined(
-      findAll(d, ".bg-wh-card").find((c) => c.textContent.includes(name)),
+      findAll(d, "[data-card]").find((c) => c.textContent.includes(name)),
     );
-    return findAll(card, "tbody").map((t) =>
+    return findAll(card, "[data-weapon]").map((t) =>
       t.textContent.replace(/\s+/g, " ").trim(),
     );
   };

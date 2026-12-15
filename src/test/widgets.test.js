@@ -60,11 +60,17 @@ describe("the panel", () => {
 });
 
 describe("a unit row", () => {
-  it("is a full-width band on a black line", () => {
+  it("is a full-width band on a dark grey line", () => {
     const el = /** @type {HTMLElement} */ (
-      dom(renderRow(row())).firstElementChild
+      dom(renderRow(row())).querySelector("[data-row]")
     );
-    for (const c of ["bg-wh-card", "border-t", "border-black", "px-3", "py-2"])
+    for (const c of [
+      "bg-wh-card",
+      "border-t",
+      "border-wh-line",
+      "px-3",
+      "py-2",
+    ])
       expect(el.classList).toContain(c);
   });
 
@@ -108,13 +114,39 @@ describe("a unit row", () => {
     );
     const text = d.textContent?.replace(/\s+/g, " ") ?? "";
     expect(text).toMatch(
-      /Knights of the Realm x7.*Joined: Paladin 🚩.*Paladin/,
+      /Knights of the Realm x7.*\u21B3 Joined: Paladin 🚩.*Paladin/,
     );
-    const strip = [...d.querySelectorAll("*")].find((e) =>
-      e.textContent?.trim().startsWith("Joined:"),
-    );
+    const strip = d.querySelector("[data-joined]")?.firstElementChild;
     expect(strip?.className).toContain("text-wh-muted");
     expect(d.innerHTML).not.toMatch(/\b(pl|ml)-\d/);
+  });
+
+  it("shades a joined character inside its unit, its strip a step lighter", () => {
+    const d = dom(
+      renderRow(
+        row({
+          joined: [
+            row({
+              unitId: "c1",
+              name: "Paladin",
+              count: "",
+              pills: [{ label: "Ld", value: "8", tint: "accent" }],
+            }),
+          ],
+        }),
+      ),
+    );
+    const joined = d.querySelector("[data-joined]");
+    expect(joined?.querySelector("[data-row='c1']")).not.toBeNull();
+    const strip = joined?.firstElementChild;
+    expect(strip?.textContent).toMatch(/^\u21B3 Joined: Paladin/);
+    expect(strip?.className).toContain("bg-wh-joined-head");
+    expect(joined?.querySelector("[data-row='c1']")?.className).toContain(
+      "bg-wh-joined",
+    );
+    // a unit's lines dark grey, not black
+    expect(d.innerHTML).not.toContain("border-black");
+    expect(d.innerHTML).toContain("border-wh-line");
   });
 
   it("names a joined character with nothing of its own only in the strip", () => {

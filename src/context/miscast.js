@@ -22,3 +22,12 @@ export function renderMiscastTable({ compact = false } = {}) {
     cls: compact ? "mt-1" : "mt-3 pt-3 border-t border-wh-border/50",
   });
 }
+
+/**
+ * The Miscast table as a band, folded away (under a caster's spells)
+ * @returns {import("../types").Band}
+ */
+export function miscastBand() {
+  const table = activeTable();
+  return { kind: "fold", summary: `${table.name} (${table.dice})`, table };
+}

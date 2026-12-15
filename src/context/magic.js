@@ -9,7 +9,11 @@ import { renderPanel } from "../widgets/render.js";
 import { rowOf } from "./row-view.js";
 import { renderMiscastTable } from "./miscast.js";
 import { magicRulesAt } from "./special-rules-context.js";
-import { castableSpells, castingExtrasOf } from "./combat-spells.js";
+import {
+  castableSpells,
+  castingExtrasOf,
+  spellEntry,
+} from "./combat-spells.js";
 import { findRule } from "../data/special-rules.js";
 import { getSpellTypeLabel } from "../data/spells.js";
 import { markShown } from "./chips.js";
@@ -57,44 +61,6 @@ function aurasAt(army, stepId) {
     if (!units.includes(unit.name)) units.push(unit.name);
   }
   return around;
-}
-
-/**
- * A spell as an entry: its type's colour, range and casting value, its
- * effect, a Bound spell's item, and a control to record it
- * @param {import("../types").CombatSpell} s
- * @param {import("../types").Control | null} control
- * @returns {import("../types").Entry}
- */
-function spellEntry(s, control) {
-  /** @type {import("../types").Line[]} */
-  const notes = s.bound
-    ? [
-        {
-          text: `Bound \u00B7 ${s.bound.powerLevel != null ? `+${s.bound.powerLevel} to cast (Power Level)` : "+0 to cast"} \u00B7 ${s.bound.item}`,
-          tint: "muted",
-        },
-        ...(s.bound.note
-          ? [{ text: s.bound.note, tint: /** @type {const} */ ("muted") }]
-          : []),
-      ]
-    : [];
-  return {
-    title: s.name,
-    icon: "\u{1FA84}",
-    spellType: s.type,
-    ...(s.template ? { template: { size: s.template } } : {}),
-    cells: [
-      ...(s.range
-        ? [{ text: s.range, tint: /** @type {const} */ ("muted") }]
-        : []),
-      { text: s.cv, tint: "accent" },
-    ],
-    ...(s.effect ? { detail: s.effect } : {}),
-    ...(notes.length ? { notes } : {}),
-    chips: [],
-    controls: control ? [control] : [],
-  };
 }
 
 /**

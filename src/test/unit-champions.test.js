@@ -19,7 +19,7 @@ describe("Unit Champions", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const yeomenCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find(
+      findAll(combatPanel, "[data-card]").find(
         (el) =>
           el.textContent.toLowerCase().includes("yeoman guard") ||
           el.textContent.toLowerCase().includes("yeomen guard"),

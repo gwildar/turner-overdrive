@@ -1621,6 +1621,10 @@ export interface Pill {
   was?: string;
   tint: Tint;
   title?: string;
+  /** Tapped, it opens this chip (the combat result's sum) */
+  info?: string;
+  /** Its data-* hooks (camelCase keys) */
+  data?: Record<string, string>;
 }
 
 /** A line of text on a row: an optional bold lead ("Hold Your Ground:") */
@@ -1629,6 +1633,8 @@ export interface Line {
   text: string;
   tint?: Tint;
   icon?: string;
+  /** Tapped, it opens this chip (the General's Inspiring Presence) */
+  info?: string;
 }
 
 /**
@@ -1707,10 +1713,12 @@ export type Band =
       controls: Control[];
       lines: Line[];
     }
-  | { kind: "weapons"; weapons: WeaponLine[] }
+  | { kind: "weapons"; weapons: WeaponLine[]; lines?: Line[] }
   | { kind: "effects"; effects: import("./state.js").ActiveEffect[] }
   | { kind: "entries"; entries: Entry[] }
-  | { kind: "table"; table: RulesTable };
+  | { kind: "table"; table: RulesTable }
+  /** A table folded away until tapped (a Wizard's Miscast table) */
+  | { kind: "fold"; summary: string; table: RulesTable };
 
 /** One unit on a panel: its head band, its other bands, its joined characters */
 export interface RowView {

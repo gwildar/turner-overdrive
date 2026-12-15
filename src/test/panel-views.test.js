@@ -18,7 +18,7 @@ import fs from "node:fs";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { setStepInfo, stepInfo, resetCoverage } from "../context/chips.js";
-import { leadershipView } from "../context/combat-weapons.js";
+import { leadershipView, combatView } from "../context/combat-weapons.js";
 import { movementStatsView, reserveMoveView } from "../context/movement.js";
 import { chargeView } from "../context/charge.js";
 import { fleeView } from "../context/flee.js";
@@ -399,5 +399,97 @@ describe("Magic", () => {
     const row = v?.rows.find((r) => r.name === "Outcast Wizard");
     expect(row?.pills[0]).toEqual({ label: "Lvl", value: "3", tint: "magic" });
     expect(row?.lines[0].text).toMatch(/^\+2 to dispel/);
+  });
+});
+
+describe("Combat cards", () => {
+  const view = () => exiles("choose-fight", "combat", (a) => combatView(a));
+  /** @param {string} name */
+  const rowOf = (name) => view()?.rows.find((r) => r.name.startsWith(name));
+  const strip = (/** @type {string} */ h) =>
+    h
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  /** @param {import("../types").RowView | undefined} row */
+  const weaponsOf = (row) =>
+    row?.bands.flatMap((b) => (b.kind === "weapons" ? b.weapons : [])) ?? [];
+
+  it("CR and Ld are pills", () => {
+    expect(rowOf("Paladin")?.pills.map((p) => [p.label, p.value])).toEqual([
+      ["CR", "+1"],
+      ["Ld", "8"],
+    ]);
+  });
+
+  it("the head: a defence line, and Hold Your Ground as a lead and text", () => {
+    const lines = rowOf("Paladin")?.lines ?? [];
+    expect(strip(lines[0].text)).toMatch(/T:4 W:3 .*AS:3\+.*MR:-2/);
+    expect(lines.find((l) => l.lead === "Hold Your Ground")?.text).toMatch(
+      /re-roll Break tests/,
+    );
+  });
+
+  it("bands in order: controls, weapons, then rules", () => {
+    const kinds = rowOf("Paladin")?.bands.map((b) => b.kind) ?? [];
+    const at = (/** @type {import("../types").Band["kind"]} */ k) =>
+      kinds.indexOf(k);
+    expect(at("controls")).toBeGreaterThanOrEqual(0);
+    expect(at("controls")).toBeLessThan(at("weapons"));
+    expect(at("weapons")).toBeLessThan(at("chips"));
+  });
+
+  it("controls: Wounds with today's hooks, Slain, Standard lost, the formation", () => {
+    const row = rowOf("Paladin");
+    const band = row?.bands.find((b) => b.kind === "controls");
+    if (band?.kind !== "controls") throw new Error("no controls");
+    expect(band.counters?.[0]).toMatchObject({
+      label: "Wounds",
+      value: 3,
+      minus: { casualtyUnit: row?.unitId, delta: "1", max: "3" },
+    });
+    const status = band.controls.map((c) => [c.label, c.data.status]);
+    expect(status).toEqual(
+      expect.arrayContaining([
+        ["Slain", "destroyed"],
+        ["Standard lost", "standardLost"],
+      ]),
+    );
+    expect(band.lines.map((l) => strip(l.text)).join(" ")).toMatch(/Skirmish/);
+  });
+
+  it("weapon lines: I, A, WS, S, AP; a mount's line named", () => {
+    const ws = weaponsOf(rowOf("The Green Knight"));
+    const rapid = ws.find((w) => strip(w.name) === "Rapid Strikes");
+    expect(rapid?.cells.map((c) => c.text)).toEqual([
+      "I6",
+      "A4+D6",
+      "WS7",
+      "S4",
+      "AP-1",
+    ]);
+    expect(rapid?.chips.map((c) => c.name)).toContain("Magical Attacks");
+    const steed = ws.find((w) => strip(w.name) === "The Shadow Steed");
+    expect(steed?.cells.map((c) => c.text)).toEqual([
+      "I4",
+      "A1",
+      "WS4",
+      "S4",
+      "-",
+    ]);
+  });
+
+  it("Terror's note is in the last band, the rules", () => {
+    const bands = rowOf("The Green Knight")?.bands ?? [];
+    const last = bands.at(-1);
+    expect(last?.kind).toBe("chips");
+    expect(
+      last?.kind === "chips" ? last.chips.map((c) => c.name) : [],
+    ).toContain("Terror");
+  });
+
+  it("two identical units are two rows, each with its count", () => {
+    const bowmen = view()?.rows.filter((r) => r.name === "Peasant Bowmen");
+    expect(bowmen?.map((r) => r.count)).toEqual(["x12", "x12"]);
   });
 });

@@ -1,0 +1,46 @@
+/**
+ * How many spells a Wizard picks, and how (by Level of Wizardry, or set by an item or rule)
+ */
+import { findRule } from "../data/special-rules.js";
+import { present } from "../utils/present.js";
+
+/**
+ * How many spells a Wizard may know: its Level of Wizardry and what items
+ * add, one for a Wizarding Hat or the Cursed Coven; null when unknown
+ * @param {import("../types").SpellSelectionMode} mode
+ * @param {number | null | undefined} level
+ * @returns {number | null}
+ */
+export function spellLimitOf(mode, level) {
+  if (mode.wizardingHat) return 1;
+  if (mode.maxSpells != null) return mode.maxSpells;
+  return level ? level + mode.extraSpells : null;
+}
+
+/**
+ * How a Wizard chooses spells, from what its items and rules say
+ * (`spells`): free choice, every lore, a Wizarding Hat's one spell, a
+ * fixed count, spells beyond its Level
+ * @param {import("../types").ResolvedMagicItem[]} magicItems
+ * @param {import("../types").ResolvedRule[]} specialRules
+ * @returns {import("../types").SpellSelectionMode}
+ */
+export function deriveSpellSelectionMode(magicItems, specialRules) {
+  const effects = [
+    ...magicItems.map((i) => i.spells),
+    ...specialRules.map(
+      (r) => r.spells ?? findRule(r.id ?? r.displayName ?? "")?.spells,
+    ),
+  ].filter(present);
+  const counts = effects.flatMap((e) => (e.count ? [e.count] : []));
+  return {
+    canChoose: effects.some((e) => e.free),
+    multiLore: effects.some((e) => e.allLores),
+    wizardingHat: effects.some((e) => e.hat),
+    maxSpells: counts.length ? Math.min(...counts) : null,
+    extraSpells: effects.reduce((n, e) => n + (e.extra ?? 0), 0),
+    spellLimit: null,
+    badge: effects.find((e) => e.badge)?.badge ?? null,
+    note: effects.find((e) => e.note)?.note ?? null,
+  };
+}

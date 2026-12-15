@@ -2,10 +2,8 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { defined } from "./typed.js";
 import renegade from "./fixtures/de-renegade.owb.json";
 import { parseArmyList } from "../army.js";
-import {
-  deriveSpellSelectionMode,
-  resolveMagicItems,
-} from "../parsers/resolve.js";
+import { deriveSpellSelectionMode } from "../parsers/spell-limits.js";
+import { resolveMagicItems } from "../parsers/resolve.js";
 import {
   renderSpellSelection,
   bindSpellSelectors,

@@ -5,7 +5,8 @@ import {
   hasRuleWith,
 } from "../utils/characters.js";
 import { hasRule, normaliseRuleName } from "../utils/rules.js";
-import { isBigMount, mountedTW, companionsOf } from "../parsers/resolve.js";
+import { isBigMount, mountedTW } from "../parsers/mounts.js";
+import { companionsOf } from "../parsers/unit-strength.js";
 import {
   HAND_WEAPON,
   findMagicWeapon,

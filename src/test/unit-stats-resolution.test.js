@@ -1,7 +1,8 @@
 import { defined, partial } from "./typed.js";
 // src/test/unit-stats-resolution.test.js
 import { describe, it, expect } from "vitest";
-import { resolveUnitEntry, findMount } from "../parsers/resolve.js";
+import { resolveUnitEntry } from "../parsers/resolve.js";
+import { findMount } from "../parsers/mounts.js";
 
 describe("resolveUnitEntry", () => {
   it("returns array unchanged for non-crewed units", () => {

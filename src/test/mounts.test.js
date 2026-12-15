@@ -2,12 +2,9 @@ import { testUnit } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import {
-  findMount,
-  getRuleset,
-  mountedTW,
-  computeUnitStrength,
-} from "../parsers/resolve.js";
+import { findMount, mountedTW } from "../parsers/mounts.js";
+import { getRuleset } from "../parsers/resolve.js";
+import { computeUnitStrength } from "../parsers/unit-strength.js";
 
 // Mount rules: tow.whfb.app/characters — split profile (cavalry / ridden
 // monster / chariot mount) and Howdah.

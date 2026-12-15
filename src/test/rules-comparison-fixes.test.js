@@ -5,10 +5,10 @@ import fs from "node:fs";
 import { parseArmyList } from "../army.js";
 import {
   resolveWeapons,
-  resolveStats,
-  computeArmourSave,
   resolveMagicShootingWeapons,
-} from "../parsers/resolve.js";
+} from "../parsers/weapons.js";
+import { resolveStats } from "../parsers/resolve.js";
+import { computeArmourSave } from "../parsers/defences.js";
 import { fightersOf, findMagicWeapon } from "../parsers/profiles.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";

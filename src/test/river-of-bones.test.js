@@ -1,11 +1,10 @@
 import { defined } from "./typed.js";
 import { describe, it, expect } from "vitest";
+import { resolveMagicItems, resolveSpecialRules } from "../parsers/resolve.js";
 import {
-  resolveMagicItems,
-  resolveSpecialRules,
   resolveMagicShootingWeapons,
   resolveWeapons,
-} from "../parsers/resolve.js";
+} from "../parsers/weapons.js";
 import { parseArmyList } from "../army.js";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";

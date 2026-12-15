@@ -6,12 +6,11 @@ import {
   getRuleset,
   CORE_RULESET,
   resolveSpecialRules,
-  resolveShootingWeapons,
-  resolveWeapons,
-  findMount,
   resolveStats,
-  computeWard,
 } from "../parsers/resolve.js";
+import { resolveShootingWeapons, resolveWeapons } from "../parsers/weapons.js";
+import { findMount } from "../parsers/mounts.js";
+import { computeWard } from "../parsers/defences.js";
 import {
   SUPPLEMENT_VERSIONS,
   findSupplementVersion,

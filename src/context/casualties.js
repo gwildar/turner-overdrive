@@ -12,12 +12,8 @@
  */
 import { getCasualties, getUnitStatuses } from "../state.js";
 import { joinedCharacters } from "../utils/characters.js";
-import {
-  isBigMount,
-  mountedTW,
-  companionsOf,
-  companionUS,
-} from "../parsers/resolve.js";
+import { isBigMount, mountedTW } from "../parsers/mounts.js";
+import { companionsOf, companionUS } from "../parsers/unit-strength.js";
 import { hasRule } from "../utils/rules.js";
 
 /**

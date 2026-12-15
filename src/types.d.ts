@@ -1714,6 +1714,8 @@ export type Band =
       lines: Line[];
     }
   | { kind: "weapons"; weapons: WeaponLine[]; lines?: Line[] }
+  /** A screen's own markup, drawn as it is (block-level is fine) */
+  | { kind: "html"; html: string }
   | { kind: "effects"; effects: import("./state.js").ActiveEffect[] }
   | { kind: "entries"; entries: Entry[] }
   | { kind: "table"; table: RulesTable }

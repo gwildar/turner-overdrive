@@ -155,7 +155,7 @@ function pips(c, p) {
 
 /**
  * Weapon profiles: a label over a model's or mount's, cells, the name,
- * its rules under it
+ * its rules and notes after its name, in the same row
  * @param {import("../types").WeaponLine[]} ws
  */
 export function weaponLines(ws) {
@@ -194,6 +194,9 @@ export function bandBody(b) {
       return chipStrip(b.chips);
     case "controls":
       return `<div class="flex items-center gap-1.5 flex-wrap text-xs text-wh-muted">${(b.counters ?? []).map(counter).join("")}<span class="ml-auto flex gap-1 flex-wrap">${b.controls.map(control).join("")}</span></div>${lines(b.lines)}`;
+    case "html":
+      // a screen's own drawing (Formations' block of dots), as it is
+      return `<div>${b.html}</div>`;
     case "weapons":
       return weaponLines(b.weapons) + (b.lines ? lines(b.lines) : "");
     case "effects":

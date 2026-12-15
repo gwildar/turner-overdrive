@@ -384,15 +384,10 @@ function unitRow(unit, assignedChars, addCharacter) {
     ],
     bands: [
       ...(addCharacter
-        ? [
-            {
-              kind: /** @type {const} */ ("lines"),
-              lines: [{ text: addCharacter }],
-            },
-          ]
+        ? [{ kind: /** @type {const} */ ("html"), html: addCharacter }]
         : []),
       ...(drawing
-        ? [{ kind: /** @type {const} */ ("lines"), lines: [{ text: drawing }] }]
+        ? [{ kind: /** @type {const} */ ("html"), html: drawing }]
         : []),
     ],
     joined: assignedChars.map(assignedRow),

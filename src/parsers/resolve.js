@@ -3,7 +3,7 @@ import { CORE_MAGIC_ITEMS } from "../data/magic-items.js";
 import { ruleParamValues } from "../utils/rule-params.js";
 import { troopTypeEntry, CHARACTER_MARKERS } from "../data/troop-types.js";
 import { CORE_RULES, findRule } from "../data/special-rules.js";
-import { normaliseRuleName } from "../helpers.js";
+import { normaliseRuleName, weaponHasRule } from "../helpers.js";
 import {
   findSupplementVersion,
   SUPPLEMENT_VERSIONS,
@@ -164,7 +164,12 @@ const MOUNT_KEY_OVERRIDES = {
  */
 function mountKindOf(troopType, rules) {
   if (troopType === "LCh" || troopType === "HCh") return "chariot";
-  if ((rules || []).some((r) => /^howdah\b/i.test(r))) return "howdah";
+  if (
+    (rules || []).some(
+      (r) => findRule(normaliseRuleName(r))?.mountKind === "howdah",
+    )
+  )
+    return "howdah";
   if (troopType === "MCr" || troopType === "Be") return "monster";
   return "cavalry";
 }
@@ -427,7 +432,9 @@ export function findMount(name, ruleset = CORE_RULESET) {
     profiles.find((p) => p.M && p.M !== "-" && !isNaN(parseInt(p.M, 10))) ??
     profile;
 
-  const armourBaneRule = profile.rules?.find((r) => /^Armour Bane/i.test(r));
+  const armourBaneRule = profile.rules?.find((r) =>
+    weaponHasRule({ rules: [r] }, "armour bane"),
+  );
   const armourBane = armourBaneRule
     ? parseInt(armourBaneRule.match(/\((\d+)/)?.[1] ?? "0", 10)
     : null;
@@ -593,7 +600,7 @@ export function resolveWeapons(
   // only work on the turn it charges (a lance) has its hand weapon for the
   // other rounds: Old World Builder lists some lords with just "Lance"
   /** @param {{ rules: string[] }} w */
-  const chargeOnly = (w) => w.rules.some((r) => /charge turn only/i.test(r));
+  const chargeOnly = (w) => weaponHasRule(w, "charge turn only");
   if (weapons.length === 0 || weapons.every(chargeOnly)) {
     weapons.unshift({
       name: "Hand Weapon",

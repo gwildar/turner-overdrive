@@ -138,6 +138,35 @@ export interface SpecialRule {
   /** What the rule's bracketed number is: "Magic Resistance (-2)" is a
    *  Magic Resistance (mr) of -2; "Armoured Hide (1)" improves armour by 1 */
   param?: "mr" | "armouredHide";
+  /** Its chip's icon, so it doesn't stand out by colour alone (red and
+   *  orange look alike to many colour-blind players) */
+  icon?: string;
+  /** Its chip's colour, a Tailwind text class (Terror red) */
+  tint?: string;
+  /** Easy to forget and costly: its text shows under the chips too */
+  mustNotMiss?: true;
+  /** A mount with this rule is this kind (a Howdah) */
+  mountKind?: MountKind;
+  /** What the rule does, read by code instead of its name */
+  causesFear?: true;
+  causesTerror?: true;
+  immuneToPsychology?: true;
+  /** A unit that includes one such model must test to charge */
+  impetuous?: true;
+  /** The model's attacks are Magical Attacks */
+  magicalAttacks?: true;
+  /** A vow listed with the combat card's items (The Grail Vow) */
+  combatVow?: true;
+  /** A mount's charge rule the rider's combat card shows */
+  mountChargeRule?: true;
+  /** The unit re-rolls natural 1s on Flee rolls */
+  fleeRerollOnes?: true;
+  /** Its models pray for the Blessing of the Lady */
+  prayedBlessing?: true;
+  /** A model that never loses the Blessing */
+  keepsBlessing?: true;
+  /** The rule's ward save holds only with the Blessing */
+  wardNeedsBlessing?: true;
   /**
    * About spells, dispelling or miscasts: shown in the Magic panel. true: a
    * caster's own rule (under that unit); "aura": affects Wizards around it.
@@ -244,6 +273,8 @@ export interface WeaponProfile {
 
 export interface MagicItem {
   name: string;
+  /** Its bearer's unit re-rolls natural 1s on Flee rolls */
+  fleeRerollOnes?: true;
   /** Who its bearer may join (the Virtue of Empathy: peasants) */
   joinRules?: JoinRules;
   /** Other names lists use for it ("Blessings of the Oak") */

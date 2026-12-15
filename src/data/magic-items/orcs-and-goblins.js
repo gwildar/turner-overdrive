@@ -363,6 +363,7 @@ const ITEMS = [
   },
   {
     name: "Da Banner of Da Nomadz",
+    fleeRerollOnes: true,
     type: "banner",
     points: 25,
     effect:

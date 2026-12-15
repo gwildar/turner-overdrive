@@ -10,17 +10,13 @@ import path from "node:path";
 
 /** Rules still checked by name. Each goes when its behaviour is a field. */
 const ALLOWED_RULE_NAMES = new Set([
-  "blessings of the lady",
   "close order",
   "evasive",
   "fear",
   "horde",
   "if one head is severed",
-  "immune to psychology",
   "impetuous",
   "large target",
-  "magical attacks",
-  "open order",
   "peasantry",
   "rallying cry",
   "random movement",
@@ -29,19 +25,13 @@ const ALLOWED_RULE_NAMES = new Set([
   "skirmishers",
   "swiftstride",
   "terror",
-  "the grail vow",
   "warband",
-  "warriors of faith",
 ]);
 
 /** Places that still read an item's or spell's effect text: `file: code` */
 const EFFECT_TEXT_ALLOWED = new Set([
-  "src/context/items.js: /bound spell/i.test(item.effect",
-  "src/context/items.js: item.effect.includes(",
-  "src/context/charge.js: /\\bImpetuous\\b/.test(i?.effect",
   "src/context/effects.js: /movement|move|fly|charge/i.test(e.effect",
   "src/context/effects.js: /the caster and their unit|the caster's unit/i.test(spell.effect",
-  "src/context/combat-data.js: item.effect?.includes(",
 ]);
 
 /** @returns {string[]} the code files the ratchet reads */

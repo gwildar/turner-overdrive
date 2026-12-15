@@ -10,6 +10,7 @@ const RULES = [
   },
   {
     id: "blessings of the lady",
+    prayedBlessing: true,
     displayName: "Blessings of the Lady",
     description:
       "6+ Ward save (5+ vs S5+). Lost if the unit flees or a character refuses a challenge.",
@@ -17,6 +18,7 @@ const RULES = [
   },
   {
     id: "finest warhorses",
+    fleeRerollOnes: true,
     displayName: "Finest Warhorses",
     phases: [
       {
@@ -61,6 +63,9 @@ const RULES = [
   },
   {
     id: "the grail vow",
+    magicalAttacks: true,
+    combatVow: true,
+    keepsBlessing: true,
     displayName: "The Grail Vow",
     joinRules: {
       joinsNot: ["peasantry"],
@@ -74,6 +79,7 @@ const RULES = [
   },
   {
     id: "the questing vow",
+    combatVow: true,
     displayName: "The Questing Vow",
     joinRules: {
       joinsNot: ["peasantry"],
@@ -269,6 +275,7 @@ const RULES = [
   },
   {
     id: "warriors of faith",
+    wardNeedsBlessing: true,
     displayName: "Warriors of Faith",
     ward: "5+",
     description:

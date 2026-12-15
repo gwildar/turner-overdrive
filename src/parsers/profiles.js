@@ -639,8 +639,6 @@ function detectSingleUseItems(unit) {
   );
 }
 
-const COMBAT_VOWS = ["the grail vow", "the questing vow"];
-
 /** @param {import("../types").Unit} unit */
 function buildItemNames(unit) {
   const names = (unit.magicItems || []).map((item) => item.name);
@@ -648,7 +646,7 @@ function buildItemNames(unit) {
     const lower = rule.displayName?.toLowerCase();
     if (
       lower &&
-      COMBAT_VOWS.includes(lower) &&
+      findRule(rule.id ?? rule.displayName ?? "")?.combatVow &&
       !names.some((n) => n.toLowerCase() === lower)
     ) {
       names.push(rule.displayName);
@@ -715,8 +713,6 @@ const actsInCombat = (rule) =>
     (p) => (typeof p === "string" ? p : p.subPhaseId) === "choose-fight",
   );
 
-const MOUNT_CHARGE_RULES = ["Counter Charge", "Furious Charge", "First Charge"];
-
 /**
  * @param {import("../types").Unit} unit
  * @returns {string[]}
@@ -763,9 +759,9 @@ function extractCombatRules(unit) {
   // Charge rules the mount brings (e.g. a Bretonnian Warhorse's Counter Charge
   // and First Charge). Strike First is labelled because it only affects the mount.
   const mountRules = unit.mount?.rules ?? [];
-  for (const name of MOUNT_CHARGE_RULES) {
+  for (const name of mountRules) {
     if (
-      mountRules.includes(name) &&
+      findRule(normaliseRuleName(name))?.mountChargeRule &&
       !results.some((r) => r.toLowerCase().includes(name.toLowerCase()))
     ) {
       results.push(name);

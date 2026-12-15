@@ -423,6 +423,7 @@ const ITEMS = [
   },
   {
     name: "A Resplendence of Luminescents",
+    grantsRules: ["Magical Attacks"],
     type: "enchanted-item",
     points: 10,
     effect:

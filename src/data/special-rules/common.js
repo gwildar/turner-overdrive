@@ -17,6 +17,7 @@ const RULES = [
   },
   {
     id: "stupidity",
+    mustNotMiss: true,
     displayName: "Stupidity",
     description:
       "Unless fleeing or in combat, test Ld. If failed: cannot move, shoot, cast, or dispel until next Start of Turn. Must Hold if charged.",
@@ -58,6 +59,9 @@ const RULES = [
   },
   {
     id: "frenzy",
+    icon: "\u{1F92A}",
+    tint: "text-pink-400",
+    mustNotMiss: true,
     displayName: "Frenzy",
     phases: [
       {
@@ -74,6 +78,8 @@ const RULES = [
   },
   {
     id: "impetuous",
+    mustNotMiss: true,
+    impetuous: true,
     displayName: "Impetuous",
     description:
       "If able to charge, must take Ld test. If failed, must declare a charge.",
@@ -82,6 +88,7 @@ const RULES = [
   },
   {
     id: "counter charge",
+    mountChargeRule: true,
     displayName: "Counter Charge",
     description:
       "Charge reaction vs cavalry/chariots/monsters charging front arc. Pivot to face, move D3+1\" toward charger. Both units count as having charged. Cannot use if distance < charger's M.",
@@ -121,6 +128,8 @@ const RULES = [
   },
   {
     id: "swiftstride",
+    icon: "\u{1F4A8}",
+    tint: "text-wh-phase-movement",
     displayName: "Swiftstride",
     chargeMod: { range: 3, tag: "Swift", color: "green", order: 1 },
     phases: [
@@ -333,6 +342,7 @@ const RULES = [
   },
   {
     id: "furious charge",
+    mountChargeRule: true,
     displayName: "Furious Charge",
     description:
       '+1 Attack during a turn in which the model charged 3" or more.',
@@ -340,6 +350,7 @@ const RULES = [
   },
   {
     id: "first charge",
+    mountChargeRule: true,
     displayName: "First Charge",
     description:
       "If the unit's first charge of the game is successful, the charge target becomes Disrupted until end of Combat phase.",
@@ -375,6 +386,9 @@ const RULES = [
   },
   {
     id: "fear",
+    icon: "\u{1F628}",
+    tint: "text-orange-400",
+    causesFear: true,
     displayName: "Fear",
     phases: [
       {
@@ -392,6 +406,11 @@ const RULES = [
   },
   {
     id: "terror",
+    icon: "\u{1F480}",
+    tint: "text-wh-red",
+    mustNotMiss: true,
+    causesFear: true,
+    causesTerror: true,
     displayName: "Terror",
     description:
       "Also causes Fear. When it declares a charge, the target takes a Leadership test; if failed, it must Flee (a unit that can't Flee doesn't test). If the winning side of a combat includes a Terror-causing unit, each losing unit has -1 Leadership on its Break test. Immune to Terror.",
@@ -566,6 +585,8 @@ const RULES = [
   },
   {
     id: "ethereal",
+    icon: "\u{1F47B}",
+    tint: "text-slate-100",
     displayName: "Ethereal",
     joining: "both",
     passive: true,
@@ -599,6 +620,7 @@ const RULES = [
   },
   {
     id: "magical attacks",
+    magicalAttacks: true,
     displayName: "Magical Attacks",
     passive: true,
     phases: [],
@@ -607,6 +629,7 @@ const RULES = [
   },
   {
     id: "immune to psychology",
+    immuneToPsychology: true,
     displayName: "Immune to Psychology",
     phases: [
       {
@@ -765,6 +788,7 @@ const RULES = [
   {
     id: "howdah",
     displayName: "Howdah",
+    mountKind: "howdah",
     passive: true,
     phases: [],
     description:

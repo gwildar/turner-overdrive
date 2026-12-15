@@ -29,28 +29,6 @@ import { dataOf } from "../dom.js";
 
 /** Rules whose chips stand out: Terror in red, Fear orange, Swiftstride
  * green, Ethereal ghost-white, Frenzy pink */
-/** @type {Record<string, string>} */
-const RULE_TINTS = {
-  terror: "text-wh-red",
-  // half way to Terror
-  fear: "text-orange-400",
-  swiftstride: "text-wh-phase-movement",
-  ethereal: "text-slate-100",
-  frenzy: "text-pink-400",
-};
-
-/**
- * An icon before the name, so they don't stand out by colour alone (red
- * and orange look alike to many colour-blind players)
- * @type {Record<string, string>}
- */
-const RULE_ICONS = {
-  terror: "\u{1F480}",
-  fear: "\u{1F628}",
-  swiftstride: "\u{1F4A8}",
-  ethereal: "\u{1F47B}",
-  frenzy: "\u{1F92A}",
-};
 
 /** @param {string} key - a chip's key */
 const ruleIdOf = (key) => (key.startsWith("rule:") ? key.split(":")[1] : "");
@@ -62,13 +40,11 @@ const ruleIdOf = (key) => (key.startsWith("rule:") ? key.split(":")[1] : "");
  */
 function inlineLine(c) {
   const id = ruleIdOf(c.key);
-  const icon = RULE_ICONS[id] ? `${RULE_ICONS[id]} ` : "";
-  const bar = id === "terror" ? "border-wh-red" : "border-wh-phase-combat";
+  const rule = findRule(id);
+  const icon = rule?.icon ? `${rule.icon} ` : "";
+  const bar = rule?.causesTerror ? "border-wh-red" : "border-wh-phase-combat";
   return `<p class="text-[11px] text-wh-text/90 leading-snug mt-1 border-l-2 ${bar} pl-2" data-must-not-miss="${escapeAttr(id)}"><span class="font-semibold">${icon}${c.name}:</span> ${c.text}</p>`;
 }
-
-/** Rules whose text shows under the chips too: easy to forget, costly */
-const MUST_NOT_MISS = new Set(["impetuous", "terror", "frenzy", "stupidity"]);
 
 /** @type {Map<string, { title: string, kind: string, body: string, units: string[] }>} */
 /**
@@ -219,7 +195,7 @@ function collectInfo(army, rules, itemShown) {
       text: phase.description ?? rule.description ?? "",
       table: phase.table ?? null,
       units: [],
-      inline: rule.id != null && MUST_NOT_MISS.has(rule.id),
+      inline: Boolean(rule.mustNotMiss),
       magic: Boolean(rule.magic),
     });
   }
@@ -276,18 +252,16 @@ export function registerChip(chip) {
  */
 export function renderChip(chip, { faint = false } = {}) {
   registerChip(chip);
-  const ruleId = chip.kind === "rule" ? ruleIdOf(chip.key) : "";
+  const rule = chip.kind === "rule" ? findRule(ruleIdOf(chip.key)) : null;
   const glyph =
-    chip.kind === "item"
-      ? itemTypeEntry(chip.itemType)?.icon
-      : RULE_ICONS[ruleId];
+    chip.kind === "item" ? itemTypeEntry(chip.itemType)?.icon : rule?.icon;
   const icon = glyph ? `${glyph} ` : "";
   // quiet: a word with a dotted underline; colour only where it matters
   // (Terror, Swiftstride, magic items); a weapon's rules fainter still
   const look =
     chip.kind === "item"
       ? "text-purple-300"
-      : (RULE_TINTS[ruleId] ?? (faint ? "text-wh-muted/75" : "text-wh-muted"));
+      : (rule?.tint ?? (faint ? "text-wh-muted/75" : "text-wh-muted"));
   return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${look}">${icon}${chip.name}</button>`;
 }
 
@@ -349,7 +323,7 @@ export function plainChip(name, owner, label = owner, weapon = "") {
       table: null,
       units: [owner],
       labels: [label],
-      inline: MUST_NOT_MISS.has(rule.id),
+      inline: Boolean(rule.mustNotMiss),
     };
   }
   const item = findMagicItem(base);

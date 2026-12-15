@@ -292,6 +292,7 @@ const ITEMS = [
   },
   {
     name: "Blood of Caledor",
+    grantsRules: ["Impetuous"],
     type: "enchanted-item",
     points: 15,
     effect:

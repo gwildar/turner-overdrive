@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { fleeRoll, renderFleeContext } from "../context/flee.js";
 import { saveCharacterAssignments } from "../state.js";
 import { loadArmy } from "./helpers.js";
+import { MAGIC_ITEMS } from "../data/magic-items.js";
 
 const rule = (id) => ({ id, displayName: id });
 const unit = (rules, over = {}) =>
@@ -32,8 +33,13 @@ describe("fleeRoll: how a Flee roll differs from 2D6", () => {
       fleeRoll(unit(["swiftstride", "finest warhorses"]))?.rerollOnes,
     ).toBe(true);
     expect(
-      fleeRoll(unit([], { magicItems: [{ name: "Da Banner of Da Nomadz" }] }))
-        ?.rerollOnes,
+      fleeRoll(
+        unit([], {
+          magicItems: MAGIC_ITEMS.filter(
+            (i) => i.name === "Da Banner of Da Nomadz",
+          ),
+        }),
+      )?.rerollOnes,
     ).toBe(true);
   });
 

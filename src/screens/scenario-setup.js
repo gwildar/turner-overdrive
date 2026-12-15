@@ -4,6 +4,7 @@ import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId, dataOf } from "../dom.js";
+import { screenFrame, screenTitle } from "../widgets/screen.js";
 
 const CONDITIONS = [
   {
@@ -117,21 +118,19 @@ export function renderScenarioSetupScreen(army) {
     const opts = getScenarioOptions();
 
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        ${renderSetupHeader(army, "scenario")}
-        <main class="flex-1 p-4 max-w-4xl mx-auto w-full">
-          <div class="mb-4">
-            <h2 class="text-2xl font-bold text-wh-text">Scenario Setup</h2>
-            <p class="text-sm text-wh-muted mt-1">Select any secondary objectives and rules options for this game.</p>
-          </div>
+      ${screenFrame({
+        header: renderSetupHeader(army, "scenario"),
+        main: `
+          ${screenTitle("Scenario Setup", "Select any secondary objectives and rules options for this game.")}
           ${CONDITIONS.map((c) => renderCard(c, opts)).join("")}
           <div class="mt-6 mb-3">
             <h3 class="text-lg font-bold text-wh-text">Game Options</h3>
           </div>
           ${GAME_OPTIONS.map((o) => renderCard(o, opts)).join("")}
-        </main>
-        ${navFooter()}
-      </div>
+        `,
+        mainClass: "flex-1 p-4 max-w-4xl mx-auto w-full",
+        footer: navFooter(),
+      })}
     `;
 
     // Track current count in memory so count buttons work without re-rendering

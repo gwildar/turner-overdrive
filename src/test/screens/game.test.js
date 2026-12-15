@@ -2024,11 +2024,11 @@ describe("Magic items on combat cards", () => {
     const helm = items.find((b) =>
       /Gromril Great Helm/.test(b.textContent ?? ""),
     );
-    expect(helm?.className).toContain("text-purple-300");
+    expect(helm?.className).toContain("text-wh-item");
     expect(helm?.textContent).toMatch(/^🛡️ Gromril Great Helm/u);
     // a magic weapon's name in its weapon row, too
     const axe = items.find((b) => /^Frontier Axe$/.test(b.textContent ?? ""));
-    expect(axe?.className).toContain("text-purple-300");
+    expect(axe?.className).toContain("text-wh-item");
   });
 });
 

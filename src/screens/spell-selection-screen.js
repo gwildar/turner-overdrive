@@ -5,6 +5,7 @@ import { renderSpellSelection, bindSpellSelectors } from "./spell-selection.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId } from "../dom.js";
+import { screenFrame, screenTitle } from "../widgets/screen.js";
 
 /**
  * @param {import("../types").Army} army
@@ -14,17 +15,14 @@ export function renderSpellSelectionScreen(army) {
     const casters = getCasters(army);
 
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        ${renderSetupHeader(army, "spells")}
-        <main class="flex-1 p-4 max-w-2xl mx-auto w-full">
-          <div class="mb-4">
-            <h2 class="text-2xl font-bold text-wh-text">Select Spells</h2>
-            <p class="text-sm text-wh-muted mt-1">Choose each Wizard's spells for this game.</p>
-          </div>
+      ${screenFrame({
+        header: renderSetupHeader(army, "spells"),
+        main: `
+          ${screenTitle("Select Spells", "Choose each Wizard's spells for this game.")}
           ${renderSpellSelection(casters)}
-        </main>
-        ${navFooter()}
-      </div>
+        `,
+        footer: navFooter(),
+      })}
     `;
 
     bindSetupHeaderEvents();

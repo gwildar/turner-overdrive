@@ -29,6 +29,7 @@ import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { goToStep } from "./turn-nav.js";
+import { screenFrame } from "../widgets/screen.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -47,11 +48,14 @@ export function renderOpponentTurnScreen(army) {
     const isLast = opPhaseIdx === PHASES.length - 1;
 
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        ${renderGameHeader({ army, round, activePhaseIndex: opPhaseIdx, isOpponentTurn: true })}
-  
-        <!-- Main content -->
-        <main class="flex-1 overflow-y-auto p-4">
+      ${screenFrame({
+        header: renderGameHeader({
+          army,
+          round,
+          activePhaseIndex: opPhaseIdx,
+          isOpponentTurn: true,
+        }),
+        main: `
           <div class="max-w-2xl mx-auto">
             <!-- Phase heading -->
             <div class="mb-4">
@@ -63,18 +67,17 @@ export function renderOpponentTurnScreen(army) {
             <!-- Contextual army info -->
             ${renderOpponentPhaseContext(army, phase)}
           </div>
-        </main>
-  
-        <!-- Footer nav -->
-        ${navFooter({
+        `,
+        mainClass: "flex-1 overflow-y-auto p-4",
+        footer: navFooter({
           back:
             isFirst && canGoBackToPreviousTurn()
               ? "&#8592; Your Turn"
               : "&#8592; Previous",
           backDisabled: isFirst && !canGoBackToPreviousTurn(),
           next: isLast ? "End Turn &#10226;" : "Next &#8594;",
-        })}
-      </div>
+        }),
+      })}
     `;
 
     bindOpponentTurnActions(army);

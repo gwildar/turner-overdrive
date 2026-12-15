@@ -99,7 +99,7 @@ function lookOf(/** @type {import("../types").Control} */ c) {
   if (!c.pressed)
     return "border-wh-border text-wh-muted hover:border-wh-accent";
   if (c.look === "warn")
-    return "border-amber-400/60 text-amber-300 bg-amber-400/10";
+    return "border-wh-warn/60 text-wh-warn-text bg-wh-warn/10";
   if (c.look === "on") return "border-wh-magic/60 text-wh-magic bg-wh-magic/10";
   if (c.look === "good")
     return "border-wh-phase-movement text-wh-phase-movement bg-wh-phase-movement/10";
@@ -119,6 +119,7 @@ export function control(c) {
     : btn;
 }
 
+/** A counter's − and + */
 const STEP_BTN =
   "w-7 h-6 rounded bg-wh-surface border border-wh-border text-wh-text leading-none hover:border-wh-accent";
 
@@ -132,7 +133,7 @@ export function counter(c) {
     return `<span class="inline-flex items-center gap-1 h-6">${c.label} <span class="font-mono text-wh-text">${c.value}${c.max != null ? `/${c.max}` : ""}</span></span>`;
   return `<span class="inline-flex items-center gap-1 h-6">${c.label}
     <button type="button" class="${STEP_BTN}" ${hooks(c.minus)}${c.aria ? ` aria-label="${escapeAttr(c.aria.minus)}"` : ""}>−</button>
-    <span class="font-mono text-wh-text w-5 text-center" data-left>${c.value}</span>
+    <span class="font-mono text-wh-text w-5 text-center" data-counter-value>${c.value}</span>
     <button type="button" class="${STEP_BTN}" ${hooks(c.plus)}${c.aria ? ` aria-label="${escapeAttr(c.aria.plus)}"` : ""}>+</button></span>`;
 }
 

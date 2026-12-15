@@ -85,7 +85,7 @@ describe("spell limit", () => {
       document.querySelector(".spell-count")
     );
     expect(counter.textContent).toBe("2 / 1 spells");
-    expect(counter.className).toContain("text-red-500");
+    expect(counter.className).toContain("text-wh-red");
     expect(boxes().filter((b) => b.checked)).toHaveLength(2);
   });
 });

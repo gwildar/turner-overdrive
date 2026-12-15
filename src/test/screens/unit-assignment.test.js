@@ -333,7 +333,7 @@ describe("Formations: a Cauldron of Blood in the Witch Elves' ranks", () => {
     saveFormationWidth(witchElves.id, 3);
     renderUnitAssignmentScreen(army);
     find(card(), '[data-width-unit][data-delta="-1"]').click();
-    expect(find(card(), "[data-formation-width]").textContent).toBe("3");
+    expect(find(card(), "[data-counter-value]").textContent).toBe("3");
     expect(getFormations()[witchElves.id]).toBe(3);
   });
 });

@@ -18,6 +18,7 @@ import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
 import { roleTags } from "../utils/roles.js";
 import { dataOf } from "../dom.js";
+import { screenFrame } from "../widgets/screen.js";
 
 /** @type {import("../types").ArmyWarning[]} */
 let currentWarnings = [];
@@ -36,8 +37,8 @@ export function setCurrentWarnings(w) {
  */
 export function homeShell(main) {
   return `
-      <div class="min-h-dvh flex flex-col">
-        <header class="bg-wh-surface p-4 border-b border-wh-border">
+      ${screenFrame({
+        header: `        <header class="bg-wh-surface p-4 border-b border-wh-border">
           <div class="flex justify-between items-center max-w-2xl mx-auto">
             <h1 class="flex items-center gap-2 text-xl font-bold text-wh-accent text-left whitespace-nowrap"><img src="/logo-96.png" alt="" width="32" height="32" class="w-8 h-8 rounded-full" />Turner Overdrive</h1>
             <div class="flex items-center gap-2">
@@ -45,12 +46,12 @@ export function homeShell(main) {
             </div>
           </div>
         </header>
-
-        <main class="flex-1 p-4 max-w-2xl mx-auto w-full">
+`,
+        main: `
           ${renderWhatsNew()}
           ${main}
-        </main>
-      </div>
+        `,
+      })}
     `;
 }
 
@@ -159,16 +160,16 @@ function renderWarningPanel(warnings) {
     .map(
       ([name, messages]) => `
       <div class="mb-2 last:mb-0">
-        <div class="font-semibold text-sm text-amber-200">${name}</div>
+        <div class="font-semibold text-sm text-wh-warn-text">${name}</div>
         ${messages.map((m) => `<div class="text-sm text-wh-muted ml-2">• ${m}</div>`).join("")}
       </div>`,
     )
     .join("");
   const count = warnings.length;
   return `
-    <div id="validation-warnings" class="mb-4 p-3 rounded-lg border border-amber-400/40 bg-amber-400/10">
+    <div id="validation-warnings" class="mb-4 p-3 rounded-lg border border-wh-warn/40 bg-wh-warn/10">
       <div class="flex justify-between items-start">
-        <span class="text-amber-400 text-sm font-semibold">&#9888; ${count} warning${count !== 1 ? "s" : ""} — check before playing</span>
+        <span class="text-wh-warn text-sm font-semibold">&#9888; ${count} warning${count !== 1 ? "s" : ""} — check before playing</span>
         <button id="dismiss-warnings-btn" class="text-wh-muted hover:text-wh-text transition-colors text-sm ml-3 leading-none">&#215;</button>
       </div>
       <div class="mt-2">${unitHtml}</div>

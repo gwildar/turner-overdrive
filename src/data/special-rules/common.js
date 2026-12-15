@@ -61,7 +61,7 @@ const RULES = [
   {
     id: "frenzy",
     icon: "\u{1F92A}",
-    tint: "text-pink-400",
+    tint: "text-wh-frenzy",
     mustNotMiss: true,
     displayName: "Frenzy",
     phases: [
@@ -389,7 +389,7 @@ const RULES = [
   {
     id: "fear",
     icon: "\u{1F628}",
-    tint: "text-orange-400",
+    tint: "text-wh-fear",
     causesFear: true,
     displayName: "Fear",
     phases: [
@@ -484,7 +484,7 @@ const RULES = [
     id: "poisoned attacks",
     displayName: "Poisoned Attacks",
     icon: "\u2620\uFE0F",
-    tint: "text-green-400",
+    tint: "text-wh-poison",
     description:
       "Natural 6 To Hit: +2 To Wound modifier. Cannot use if To Hit needs 7+ or hits automatically.",
     phases: [
@@ -590,7 +590,7 @@ const RULES = [
   {
     id: "ethereal",
     icon: "\u{1F47B}",
-    tint: "text-slate-100",
+    tint: "text-wh-ethereal",
     displayName: "Ethereal",
     joining: "both",
     passive: true,
@@ -627,7 +627,7 @@ const RULES = [
     magicalAttacks: true,
     displayName: "Magical Attacks",
     icon: "\u2728",
-    tint: "text-violet-400",
+    tint: "text-wh-magical",
     passive: true,
     phases: [],
     description:

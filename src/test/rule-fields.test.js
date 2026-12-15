@@ -139,12 +139,12 @@ describe("chip presentation from rule data", () => {
   it("tints", () => {
     expect(byId("tint")).toEqual({
       terror: "text-wh-red",
-      fear: "text-orange-400",
+      fear: "text-wh-fear",
       swiftstride: "text-wh-phase-movement",
-      ethereal: "text-slate-100",
-      frenzy: "text-pink-400",
-      "magical attacks": "text-violet-400",
-      "poisoned attacks": "text-green-400",
+      ethereal: "text-wh-ethereal",
+      frenzy: "text-wh-frenzy",
+      "magical attacks": "text-wh-magical",
+      "poisoned attacks": "text-wh-poison",
     });
   });
 

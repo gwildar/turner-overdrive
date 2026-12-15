@@ -19,6 +19,7 @@ import { bindScoringEvents } from "./scoring.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { goToStep } from "./turn-nav.js";
+import { screenFrame } from "../widgets/screen.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -55,11 +56,14 @@ export function renderGameScreen(army) {
     const activePhaseIndex = PHASES.findIndex((p) => p.id === phase.id);
 
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        ${renderGameHeader({ army, round, activePhaseIndex, isOpponentTurn: false })}
-  
-        <!-- Main content -->
-        <main class="flex-1 overflow-y-auto p-4">
+      ${screenFrame({
+        header: renderGameHeader({
+          army,
+          round,
+          activePhaseIndex,
+          isOpponentTurn: false,
+        }),
+        main: `
           <div class="max-w-2xl mx-auto">
             <!-- Phase & sub-phase heading -->
             <div class="mb-4">
@@ -104,18 +108,17 @@ export function renderGameScreen(army) {
             ${renderPhaseContext(army, phase, subPhase)}
   
           </div>
-        </main>
-  
-        <!-- Footer nav -->
-        ${navFooter({
+        `,
+        mainClass: "flex-1 overflow-y-auto p-4",
+        footer: navFooter({
           back:
             isFirst && canGoBackToPreviousTurn()
               ? "&#8592; Opponent Turn"
               : "&#8592; Previous",
           backDisabled: isFirst && !canGoBackToPreviousTurn(),
           next: isLast ? "End Turn &#10226;" : "Next &#8594;",
-        })}
-      </div>
+        }),
+      })}
     `;
 
     bindGameActions(army);

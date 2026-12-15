@@ -3,6 +3,19 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.34.0 (2026-12-15)
+
+### New
+
+- **One Look for Every Unit**: Every panel that lists units now draws them the same way: each unit edge to edge with its stats on the right, its buttons in one row, and a gap before the next. A character who has joined a unit sits under it on a lighter shade, below a "↳ Joined" strip with its name and Leadership.
+- **Banners on the Command Line**: A unit's champion, standard, musician and magic banners share one Command line, and a lost Standard strikes through its banner too. A Battle Standard Bearer's banner is on its own Command line, even when it has joined a unit.
+- **Fleeing Loses the Blessing**: Marking a Bretonnian unit that prayed as fleeing now removes its Blessing of the Lady.
+
+### Fixes
+
+- Signature spells (such as the Lore of the Lady's) are now greyed out with the rest when a Wizard reaches its spell limit.
+- A weapon's rules, such as a Lance's Armour Bane, now sit on the weapon's own line.
+
 ## 5.33.0 (2026-12-14)
 
 ### New

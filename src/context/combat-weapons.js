@@ -13,11 +13,14 @@ import {
   renderChip,
   registerChip,
   ruleIcon,
+  takeUnitChips,
   escapeAttr,
 } from "./chips.js";
 import { normaliseRuleName } from "../helpers.js";
 import { findRule } from "../data/special-rules.js";
-import { unitLabel, plainLabel } from "../utils/unit-name.js";
+import { unitLabel, plainLabel, unitNameParts } from "../utils/unit-name.js";
+import { joinedRow } from "./row-view.js";
+import { renderPanel } from "../widgets/render.js";
 import {
   HAND_WEAPON,
   buildMountWeaponTags,
@@ -569,18 +572,6 @@ function commandLine(card, owner) {
     ...(c.musician ? [link("Onwards to Victory!", "\u{1F3BA} Musician")] : []),
   ];
   return `<div class="text-xs text-wh-muted mt-1" data-command>Command: ${parts.join(" \u00B7 ")}</div>`;
-}
-
-/**
- * A unit's Leadership to rally: a musician's Steadying Rhythm adds +1 (to
- * 10). Warband doesn't help: it never applies whilst fleeing.
- * @param {import("../types").LeadershipRow} r
- */
-function rallyLeadership(r) {
-  const ld = parseInt(r.ld);
-  const withMusician =
-    r.hasMusician && ld < 10 ? String(Math.min(10, ld + 1)) : null;
-  return `<span class="flex items-center gap-2 shrink-0">${r.hasMusician ? `<span class="text-sm">${ruleIcon("Steadying Rhythm", "\u{1F3BA}", "Musician: Steadying Rhythm (+1 Ld to rally)", plainLabel(r))}</span>` : ""}${leadershipPill(r.ld, withMusician, withMusician ? "Leadership to rally (musician's Steadying Rhythm: +1)" : "Leadership")}</span>`;
 }
 
 /**
@@ -1152,49 +1143,79 @@ const effectsFor = (ids) => effectsNow.filter((e) => ids.includes(e.unitId));
  * @param {import("../types").Unit | undefined} unit
  */
 function nameIcons(unit) {
-  if (!unit) return "";
-  const { general, bsb } = aids;
-  /**
-   * @param {import("../types").Chip} chip
-   * @param {string} icon
-   * @param {string} colour
-   */
-  const link = (chip, icon, colour) => {
-    registerChip(chip);
-    return `<button type="button" data-info="${chip.key}" class="ml-1 text-xs font-semibold ${colour} whitespace-nowrap hover:brightness-125">${icon} ${chip.name}</button>`;
+  const { others, chips } = nameParts(unit);
+  /** @param {(typeof chips)[number]} c */
+  const link = (c) => {
+    registerChip(c.chip);
+    return `<button type="button" data-info="${c.chip.key}" class="ml-1 text-xs font-semibold ${c.colour} whitespace-nowrap hover:brightness-125">${c.icon} ${c.chip.name}</button>`;
   };
+  const roles = chips.filter((c) => c.role);
+  const rest = chips.filter((c) => !c.role);
+  return roles.map(link).join("") + others + rest.map(link).join("");
+}
+
+/**
+ * A unit's role icons, and the aids it lends (the General's, the BSB's, a
+ * vow, a Troll's) as chips
+ * @param {import("../types").Unit | undefined} unit
+ * @returns {{ icons: string, others: string, chips: { chip: import("../types").Chip, icon: string, colour: string, role: boolean }[] }}
+ *   icons: every role icon (for a row, whose chips carry none); others:
+ *   the icons no aid chip stands for
+ */
+function nameParts(unit) {
+  if (!unit) return { icons: "", others: "", chips: [] };
+  const { general, bsb } = aids;
   const isGeneral = general?.id === unit.id;
   const isBSB = bsb?.id === unit.id;
   const vowChip = aids.vow.lenders.get(unit.id);
-  return (
-    (isGeneral ? link(general.chip, "\u{1F451}", "text-wh-accent") : "") +
-    (isBSB ? link(bsb.chip, "\u{1F6A9}", "text-wh-red") : "") +
+  /** @type {{ chip: import("../types").Chip, icon: string, colour: string, role: boolean }[]} */
+  const chips = [];
+  if (isGeneral)
+    chips.push({
+      chip: general.chip,
+      icon: "\u{1F451}",
+      colour: "text-wh-accent",
+      role: true,
+    });
+  if (isBSB)
+    chips.push({
+      chip: bsb.chip,
+      icon: "\u{1F6A9}",
+      colour: "text-wh-red",
+      role: true,
+    });
+  if (vowChip)
+    chips.push({
+      chip: vowChip,
+      icon: HELM,
+      colour: "text-wh-accent",
+      role: false,
+    });
+  if (aids.troll?.id === unit.id)
+    chips.push({
+      chip: aids.troll.chip,
+      icon: "\u{1F9CC}",
+      colour: "text-wh-text",
+      role: false,
+    });
+  const others =
     roleIcons({
       ...unit,
       isGeneral: unit.isGeneral && !isGeneral,
       isBSB: unit.isBSB && !isBSB,
-    }) +
-    (vowChip ? link(vowChip, HELM, "text-wh-accent") : vowIcon(unit)) +
-    (aids.troll?.id === unit.id
-      ? link(aids.troll.chip, "\u{1F9CC}", "text-wh-text")
-      : "")
-  );
-}
-
-/**
- * The characters who've joined a unit, after its name, each with their
- * role and aid (a joined General's Inspiring Presence)
- * @param {string[] | undefined} ids
- */
-function joinedNames(ids) {
-  return (ids ?? [])
-    .map((id) => cardUnits.get(id))
-    .filter((c) => c !== undefined)
-    .map(
-      (c) =>
-        `<span class="text-wh-muted"> + ${plainLabel(c)}</span>${nameIcons(c)}`,
-    )
-    .join("");
+    }) + (vowChip ? "" : vowIcon(unit));
+  return {
+    // a vow's helm and the Troll aid's 🧌 mark their lenders, as 👑 and
+    // 🚩 do theirs
+    icons:
+      roleIcons(unit) +
+      (vowChip
+        ? ` <span class="text-wh-accent">${HELM}</span>`
+        : vowIcon(unit)) +
+      (aids.troll?.id === unit.id ? " \u{1F9CC}" : ""),
+    others,
+    chips,
+  };
 }
 
 /**
@@ -1305,42 +1326,87 @@ export function renderCombatWeaponsContext(army) {
 /**
  * @param {import("../types").Army} army
  * @param {string} [title]
+ * @returns {import("../types").PanelView | null}
  * @param {{ rally?: boolean }} [opts] - rally: a Rally list (a musician
  *   adds +1)
  */
-export function renderCombatLeadershipContext(
+export function leadershipView(
   army,
   title = "Break Test",
   { rally = false } = {},
 ) {
   const lead = buildCombatLeadershipData(army);
   const { rows } = lead;
-  if (rows.length === 0) return "";
+  if (rows.length === 0) return null;
   // the General's and BSB's aids by each Ld, as on the combat cards
   prepareRender(army, lead);
-
-  return panel(
-    "phase",
+  return {
+    colour: "phase",
     title,
-    `
-      <div class="space-y-1">
-        ${rows
-          .map(
-            (r) => `
-          <div class="p-2 rounded bg-wh-card">
-            <div class="flex justify-between items-center gap-2">
-              <span class="text-wh-text text-sm">${unitLabel(r)}${nameIcons(cardUnits.get(r.id))}${joinedNames(r.charIds)}</span>
-              <span class="flex items-center gap-2 shrink-0">${rally ? rallyLeadership(r) : `<span class="text-wh-muted font-mono text-xs">Ld${r.ld}${r.ldAlt ? `<span class="text-wh-muted/60">/${r.ldAlt}</span>` : ""}</span>`}</span>
-            </div>
-            ${r.id ? stepUnitChips(r.id) : ""}
-          </div>
-        `,
-          )
-          .join("")}
-      </div>
-  `,
-  );
+    rows: rows.map((r) => {
+      const unit = cardUnits.get(r.id);
+      const { icons, chips: aidChips } = nameParts(unit);
+      const ld = parseInt(r.ld);
+      const withMusician =
+        rally && r.hasMusician && ld < 10 ? String(Math.min(10, ld + 1)) : null;
+      const musician =
+        rally && r.hasMusician
+          ? ` ${ruleIcon("Steadying Rhythm", "\u{1F3BA}", "Musician: Steadying Rhythm (+1 Ld to rally)", plainLabel(r))}`
+          : "";
+      const aidKeys = new Set(aidChips.map((c) => c.chip.key));
+      return {
+        unitId: r.id,
+        ...unitNameParts(r),
+        icons: icons + musician,
+        pills: [
+          withMusician
+            ? {
+                label: "Ld",
+                value: withMusician,
+                was: r.ld,
+                tint: "accent",
+                title: "Leadership to rally (musician's Steadying Rhythm: +1)",
+              }
+            : {
+                label: "Ld",
+                value: `${r.ld}${!rally && r.ldAlt ? `/${r.ldAlt}` : ""}`,
+                tint: "accent",
+                title: "Leadership",
+              },
+        ],
+        lines: [],
+        chips: [
+          ...aidChips.map((c) => c.chip),
+          ...(r.id
+            ? takeUnitChips(r.id, { skip: (c) => aidKeys.has(c.key) })
+            : []),
+        ],
+        bands: [],
+        joined: (r.charIds ?? [])
+          .map((id) => cardUnits.get(id))
+          .filter((c) => c !== undefined)
+          .map((c) => {
+            // a joined General's or BSB's aid shows with them
+            const parts = nameParts(c);
+            return {
+              ...joinedRow(c),
+              icons: parts.icons,
+              chips: parts.chips.map((a) => a.chip),
+            };
+          }),
+      };
+    }),
+  };
 }
+
+/**
+ * Leadership: Rally (with a musician's +1) or Break Test
+ * @param {import("../types").Army} army
+ * @param {string} [title]
+ * @param {{ rally?: boolean }} [opts]
+ */
+export const renderCombatLeadershipContext = (army, title, opts) =>
+  renderPanel(leadershipView(army, title, opts));
 
 /**
  * Look Out, Sir! on a joined character's line: 2+ (⟳ a re-roll), or

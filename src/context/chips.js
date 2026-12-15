@@ -421,6 +421,21 @@ export function unitChips(info, hostId, { skip = () => false } = {}) {
 }
 
 /**
+ * A unit's chips no panel has shown yet, as data; the unit is covered.
+ * None off a chip step.
+ * @param {string} hostId
+ * @param {{ skip?: (chip: Chip) => boolean }} [opts] - chips the panel
+ *   already shows another way
+ * @returns {Chip[]}
+ */
+export function takeUnitChips(hostId, { skip = () => false } = {}) {
+  const info = getStepInfo();
+  if (!info) return [];
+  covered.add(hostId);
+  return remainingChips(info, hostId).filter((c) => !skip(c));
+}
+
+/**
  * A unit's chips on a chip step (nothing on other steps)
  * @param {string} hostId
  */

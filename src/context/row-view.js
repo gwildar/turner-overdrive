@@ -1,0 +1,51 @@
+/**
+ * The parts every panel's unit row starts from (a RowView): its name and
+ * count, role icons, and its chips at this step. Panels add their pills,
+ * lines and bands. (docs/superpowers/specs/2026-12-15-shared-blocks-design.md)
+ */
+import { unitNameParts } from "../utils/unit-name.js";
+import { roleIcons } from "../utils/roles.js";
+import { takeUnitChips } from "./chips.js";
+import { unitEffects } from "./effects.js";
+
+/**
+ * A unit's row: name, count, role icons, its chips no panel showed yet
+ * @param {import("../types").Unit} u
+ * @param {Partial<import("../types").RowView>} [over]
+ * @returns {import("../types").RowView}
+ */
+export function rowOf(u, over = {}) {
+  return {
+    unitId: u.id,
+    ...unitNameParts(u),
+    icons: roleIcons(u),
+    pills: [],
+    lines: [],
+    chips: takeUnitChips(u.id),
+    bands: [],
+    joined: [],
+    ...over,
+  };
+}
+
+/**
+ * A character with a unit, named on the unit's row (its chips show on the
+ * unit's)
+ * @param {import("../types").Unit} c
+ * @returns {import("../types").RowView}
+ */
+export function joinedRow(c) {
+  return rowOf(c, { chips: [] });
+}
+
+/**
+ * The effects on a unit and its characters, as a band (none: no band)
+ * @param {import("../types").Army} army
+ * @param {string} unitId
+ * @param {(e: import("../state.js").ActiveEffect) => boolean} [only]
+ * @returns {import("../types").Band[]}
+ */
+export function effectsBands(army, unitId, only) {
+  const effects = unitEffects(army, unitId, only);
+  return effects.length ? [{ kind: "effects", effects }] : [];
+}

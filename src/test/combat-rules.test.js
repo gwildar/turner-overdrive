@@ -4,7 +4,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy, withCombatProfiles } from "./helpers.js";
 import {
   renderCombatWeaponsContext,
-  renderCombatLeadershipContext,
+  leadershipView,
 } from "../context/combat-weapons.js";
 import { saveCharacterAssignments } from "../state.js";
 import { buildCombatEntries } from "../context/combat-data.js";
@@ -256,39 +256,36 @@ describe("perModel items in slots — points scale with unit size", () => {
   });
 });
 
-describe("renderCombatLeadershipContext — character assignment grouping", () => {
-  it("character assigned to unit shows no separate Ld row for the character", () => {
+describe("leadershipView — character assignment grouping", () => {
+  /** The Exiles' Baron, Knights of the Realm, and the Leadership rows */
+  function leadership(/** @type {boolean} */ assign) {
     const army = loadArmy("bretonnian-exiles");
     const baron = defined(army.units.find((u) => u.name === "Baron"));
     const knights = defined(
       army.units.find((u) => u.name === "Knight of the Realm"),
     );
-    expect(baron).toBeDefined();
-    expect(knights).toBeDefined();
-    saveCharacterAssignments({ [baron.id]: knights.id });
-    const html = renderCombatLeadershipContext(army);
-    // Baron must not appear as its own unit row (text-wh-text span contains the unit name)
-    expect(html).not.toContain('<span class="text-wh-text">Baron</span>');
+    saveCharacterAssignments(assign ? { [baron.id]: knights.id } : {});
+    const rows = defined(leadershipView(army)).rows;
+    return {
+      baronRow: rows.find((r) => r.unitId === baron.id),
+      knightsRow: defined(rows.find((r) => r.unitId === knights.id)),
+    };
+  }
+
+  it("character assigned to unit shows no separate Ld row for the character", () => {
+    const { baronRow, knightsRow } = leadership(true);
+    expect(baronRow).toBeUndefined();
+    expect(knightsRow.joined.map((j) => j.name)).toEqual(["Baron"]);
   });
 
   it("unit shows Baron's Ld 9 (higher than Knights Ld 8) when assigned", () => {
-    const army = loadArmy("bretonnian-exiles");
-    const baron = defined(army.units.find((u) => u.name === "Baron"));
-    const knights = defined(
-      army.units.find((u) => u.name === "Knight of the Realm"),
-    );
-    saveCharacterAssignments({ [baron.id]: knights.id });
-    const html = renderCombatLeadershipContext(army);
-    expect(html).toContain("Knights of the Realm");
-    expect(html).toContain("Ld9");
+    expect(leadership(true).knightsRow.pills[0].value).toBe("9");
   });
 
   it("unassigned character shows as its own row", () => {
-    const army = loadArmy("bretonnian-exiles");
-    saveCharacterAssignments({});
-    const html = renderCombatLeadershipContext(army);
-    expect(html).toContain("Baron");
-    expect(html).toContain("Ld9");
+    const { baronRow, knightsRow } = leadership(false);
+    expect(baronRow?.pills[0].value).toBe("9");
+    expect(knightsRow.pills[0].value).toBe("8");
   });
 });
 

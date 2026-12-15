@@ -10,14 +10,14 @@ exports[`bretonnian-exiles > the opponent's turn 1`] = `
 
 exports[`bretonnian-exiles > your turn 1`] = `
 "## strategy / start-of-turn ba4b2648de8cf687
-## strategy / command b57e957c6307a97a
+## strategy / command 8b1c532e0712ffa2
 ## strategy / conjuration c642ac42017edc73
-## strategy / rally c924ed9a13d3f2da
+## strategy / rally 0d9fce7ab24e9273
 ## movement / declare-charges fbb53e02ea4b8388
 ## movement / compulsory-moves 30d3dcc9d6bcfcbf
-## movement / remaining-moves 64ec0b38f9bfa9f6
+## movement / remaining-moves 842551aebb098cd8
 ## shooting / shoot cae339db5a86964d
-## shooting / reserve-moves 4dd24f106ea74496
+## shooting / reserve-moves f99c487fd0f6b8ce
 ## combat / choose-fight fb55dc7b0d698d0b
 ## scoring / scoring 880165f1feb5759a"
 `;
@@ -34,10 +34,10 @@ exports[`de-renegade > your turn 1`] = `
 "## strategy / start-of-turn 2d4f84d2f7f6ae95
 ## strategy / command a4d8689536ffd628
 ## strategy / conjuration 48e082adea222422
-## strategy / rally 52858483cd2f7392
+## strategy / rally d3248eca6c59b722
 ## movement / declare-charges 25d2cb28323d3e2d
 ## movement / compulsory-moves f4cce8aa8cb68ebc
-## movement / remaining-moves 45982cf6d96f31f0
+## movement / remaining-moves 868390cb2dfcc521
 ## shooting / shoot 73723074b28f1d9d
 ## shooting / reserve-moves 583557bba69904b2
 ## combat / choose-fight 0176c892a0b5adef
@@ -53,13 +53,13 @@ exports[`dwarfs-runes > the opponent's turn 1`] = `
 `;
 
 exports[`dwarfs-runes > your turn 1`] = `
-"## strategy / start-of-turn bbb0b08a9946f33d
-## strategy / command 070d461d35503a2b
+"## strategy / start-of-turn 3ab39d4051284851
+## strategy / command 3b65ef07ac00d5f8
 ## strategy / conjuration c744b14467e61d76
-## strategy / rally 5194433241a848a2
+## strategy / rally 21a94e746b01b22a
 ## movement / declare-charges c42ee045a1fccaca
 ## movement / compulsory-moves 7bdfc6e626c973b7
-## movement / remaining-moves f4ff1a88ba2046e4
+## movement / remaining-moves a92f69edd04d0cc6
 ## shooting / shoot 736e8641d747f4ef
 ## shooting / reserve-moves 7756417e4d7d749f
 ## combat / choose-fight d26df624ec4f3109
@@ -75,13 +75,13 @@ exports[`empire-grand-army > the opponent's turn 1`] = `
 `;
 
 exports[`empire-grand-army > your turn 1`] = `
-"## strategy / start-of-turn ff8143cec52118e6
-## strategy / command 0c8c1621e3fcb763
+"## strategy / start-of-turn ccd0762eed7da4a8
+## strategy / command 4ec323c163de7f0a
 ## strategy / conjuration 25d551f484087bae
-## strategy / rally 104b443895481e6e
+## strategy / rally 026cf066e927b877
 ## movement / declare-charges 7504fa027edea451
 ## movement / compulsory-moves 01b1aa90c232acf4
-## movement / remaining-moves 0c47161e20e9ee8c
+## movement / remaining-moves de579a22f501247f
 ## shooting / shoot 0b4497fe5843da21
 ## shooting / reserve-moves f5110ce096ad4347
 ## combat / choose-fight 0d7160d615b5e015
@@ -100,10 +100,10 @@ exports[`high-elf-realms > your turn 1`] = `
 "## strategy / start-of-turn a59e832bcb8a0b9f
 ## strategy / command a5627ec446899ce6
 ## strategy / conjuration 65d23c25613e122b
-## strategy / rally 9f8685203feb633c
+## strategy / rally d21d895268793780
 ## movement / declare-charges 040b8d7813439bd2
 ## movement / compulsory-moves 0994d9385616aa2e
-## movement / remaining-moves 41bb29a639268857
+## movement / remaining-moves bf0ef1cdc46cb385
 ## shooting / shoot 00bff3a6f5514c7c
 ## shooting / reserve-moves 13328737f7381342
 ## combat / choose-fight f9dcd65c44c417f0
@@ -119,13 +119,13 @@ exports[`lizardmen > the opponent's turn 1`] = `
 `;
 
 exports[`lizardmen > your turn 1`] = `
-"## strategy / start-of-turn 8b3ad769f9ea12cc
-## strategy / command ac4c7acf74367a2a
+"## strategy / start-of-turn e709f07822aff1e6
+## strategy / command a99580fbd22dde2f
 ## strategy / conjuration 4f4a524ca3277c41
-## strategy / rally 2d2830b7fbdcfcf1
+## strategy / rally 18c379ece4ab7664
 ## movement / declare-charges 6fb1b14409573b11
 ## movement / compulsory-moves 1e38e623140e197f
-## movement / remaining-moves 5b8548f3a466b2da
+## movement / remaining-moves 8e1acb9feecb4194
 ## shooting / shoot a154e48ca2a4cbd3
 ## shooting / reserve-moves bf18ee9ede751277
 ## combat / choose-fight 5292838ae586278a
@@ -144,10 +144,10 @@ exports[`ogre-kingdoms > your turn 1`] = `
 "## strategy / start-of-turn 8928d14a860bd360
 ## strategy / command 387647db82e2500f
 ## strategy / conjuration beb7a26e31e3e2ba
-## strategy / rally 8754232c2333d110
+## strategy / rally d528bb6e220a3c05
 ## movement / declare-charges 330183601c7a24d0
 ## movement / compulsory-moves 9aa9b40d4605ab0c
-## movement / remaining-moves 4f43fba1ce664ec7
+## movement / remaining-moves dffe6f11dcfd29ab
 ## shooting / shoot 169978c15fb243e7
 ## shooting / reserve-moves 032731dc8e141ef6
 ## combat / choose-fight 4ba189983b7aad73
@@ -166,10 +166,10 @@ exports[`trolls > your turn 1`] = `
 "## strategy / start-of-turn a261fc17fea3d027
 ## strategy / command 1b06bfc0598dffcf
 ## strategy / conjuration e908178f079f47fc
-## strategy / rally fd094fa36c47cd39
+## strategy / rally 8d7f1b76c5714e68
 ## movement / declare-charges d2b69e43a8857d90
 ## movement / compulsory-moves 97a4e9e5472a851b
-## movement / remaining-moves 14924c9557a3574b
+## movement / remaining-moves 2b28ccdfc83b5e41
 ## shooting / shoot 45641664970f9881
 ## shooting / reserve-moves 14967468e35741d0
 ## combat / choose-fight 377a4643a454e1f7
@@ -185,13 +185,13 @@ exports[`warriors-of-chaos > the opponent's turn 1`] = `
 `;
 
 exports[`warriors-of-chaos > your turn 1`] = `
-"## strategy / start-of-turn adcd950208d84a41
-## strategy / command 9932415f13785cba
+"## strategy / start-of-turn 0e22a3d14b12b258
+## strategy / command 1c6c9eb5c3d9f25d
 ## strategy / conjuration c3552f4925b3cd56
-## strategy / rally 87a082225a2a7077
+## strategy / rally 62d4aea20326586a
 ## movement / declare-charges e5b5dbaa0e4e278e
 ## movement / compulsory-moves 4fa4f31ba1a0ef5f
-## movement / remaining-moves 9bde14c39db408a3
+## movement / remaining-moves aa5fc6e3e8f2514f
 ## shooting / shoot 4195448cf2a3df2b
 ## shooting / reserve-moves 6e2078271740b6a2
 ## combat / choose-fight b05e539af6b05cb6
@@ -208,14 +208,14 @@ exports[`wood-elves > the opponent's turn 1`] = `
 
 exports[`wood-elves > your turn 1`] = `
 "## strategy / start-of-turn dd5a905b51ae2fa6
-## strategy / command 75a73dd3d9330897
+## strategy / command 7c1e1c283dae1a80
 ## strategy / conjuration 65f2beb7cd7c73ce
-## strategy / rally 3260a25c44c27293
+## strategy / rally aa17406edfb664e4
 ## movement / declare-charges d7b849ebf8446a1e
 ## movement / compulsory-moves b4cc3df12dbe8ad0
-## movement / remaining-moves 739fd7e6dd639adc
+## movement / remaining-moves fb6a0231e4020c93
 ## shooting / shoot 28478294302ae060
-## shooting / reserve-moves d6c50b612fd8bbe6
+## shooting / reserve-moves 0847438955fff903
 ## combat / choose-fight 363a10cd68adeb2e
 ## scoring / scoring c1d29f29c512f71e"
 `;

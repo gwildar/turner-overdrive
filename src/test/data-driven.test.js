@@ -57,7 +57,6 @@ const PANEL_MARKUP_PENDING = new Set([
   "src/context/items.js", // until Task 4
   "src/context/losses.js", // until Task 10
   "src/context/magic.js", // until Task 6
-  "src/context/movement.js", // until Task 2
   "src/context/random-mover.js", // until Task 3
   "src/context/shooting.js", // until Task 5
   "src/context/special-rules-context.js", // until Task 4

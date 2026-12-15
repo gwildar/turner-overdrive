@@ -131,10 +131,19 @@ export function effectLines(effects) {
  * @param {(e: ActiveEffect) => boolean} [only]
  */
 export function unitEffectLines(army, unitId, only) {
+  return effectLines(unitEffects(army, unitId, only));
+}
+
+/**
+ * Effects on a unit and the characters with it
+ * @param {import("../types").Army} army
+ * @param {string} unitId
+ * @param {(e: ActiveEffect) => boolean} [only]
+ * @returns {ActiveEffect[]}
+ */
+export function unitEffects(army, unitId, only) {
   const { joinedTo } = joinedCharacters(army);
-  return effectLines(
-    effectsOn([unitId, ...joinedTo(unitId).map((c) => c.id)], only),
-  );
+  return effectsOn([unitId, ...joinedTo(unitId).map((c) => c.id)], only);
 }
 
 /** Effects that change how a unit moves (their spell or ability says so) */

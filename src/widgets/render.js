@@ -7,6 +7,20 @@ import { panel, fold } from "../context/panel.js";
 import { pill, lines, chipStrip, band, BAND } from "./blocks.js";
 
 /**
+ * Whether a row shows anything beyond its name (a joined character's chips
+ * show on its unit: often it has nothing of its own)
+ * @param {import("../types").RowView} r
+ */
+const hasOwn = (r) =>
+  Boolean(
+    r.pills.length ||
+    r.lines.length ||
+    r.chips.length ||
+    r.bands.length ||
+    r.joined.length,
+  );
+
+/**
  * A unit's bands: its head (name, icons, count, pills, lines, chips), its
  * other bands, then each joined character's after a "Joined:" strip
  * @param {import("../types").RowView} row
@@ -21,7 +35,7 @@ export function renderRow(row) {
   const joined = row.joined
     .map(
       (c) =>
-        `<div class="${BAND} text-[11px] uppercase tracking-wide text-wh-muted">Joined: ${c.name}${c.icons ? ` ${c.icons}` : ""}</div>${renderRow(c)}`,
+        `<div class="${BAND} text-[11px] uppercase tracking-wide text-wh-muted">Joined: ${c.name}${c.icons ? ` ${c.icons}` : ""}</div>${hasOwn(c) ? renderRow(c) : ""}`,
     )
     .join("");
   return head + row.bands.map(band).join("") + joined;

@@ -95,7 +95,13 @@ describe("a unit row", () => {
           name: "Knights of the Realm",
           count: "x7",
           joined: [
-            row({ unitId: "c1", name: "Paladin", count: "", icons: "🚩" }),
+            row({
+              unitId: "c1",
+              name: "Paladin",
+              count: "",
+              icons: "🚩",
+              pills: [{ label: "Ld", value: "8", tint: "accent" }],
+            }),
           ],
         }),
       ),
@@ -109,6 +115,20 @@ describe("a unit row", () => {
     );
     expect(strip?.className).toContain("text-wh-muted");
     expect(d.innerHTML).not.toMatch(/\b(pl|ml)-\d/);
+  });
+
+  it("names a joined character with nothing of its own only in the strip", () => {
+    const d = dom(
+      renderRow(
+        row({
+          joined: [
+            row({ unitId: "c1", name: "Paladin", count: "", icons: "🚩" }),
+          ],
+        }),
+      ),
+    );
+    expect(d.querySelectorAll("[data-row-name]")).toHaveLength(1);
+    expect(d.textContent).toContain("Joined: Paladin 🚩");
   });
 
   it("gives controls their hooks", () => {

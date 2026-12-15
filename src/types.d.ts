@@ -153,6 +153,8 @@ export interface SpecialRule {
   reserveMove?: true;
   /** It regrows Wounds on Command (If One Head Is Severed) */
   regrowsWounds?: true;
+  /** How it changes its Wizard's spells (Cursed Coven) */
+  spells?: SpellsEffect;
   /** What the rule does, read by code instead of its name */
   causesFear?: true;
   causesTerror?: true;
@@ -279,6 +281,10 @@ export interface WeaponProfile {
 
 export interface MagicItem {
   name: string;
+  /** Its Command buff changes how a unit moves (Storm Banner) */
+  moves?: true;
+  /** How it changes its Wizard's spells (Lore Familiar) */
+  spells?: SpellsEffect;
   /** Its bearer's unit re-rolls natural 1s on Flee rolls */
   fleeRerollOnes?: true;
   /** Who its bearer may join (the Virtue of Empathy: peasants) */
@@ -779,6 +785,26 @@ export interface Detachment {
   specialRules: ResolvedRule[];
 }
 
+/** How an item or rule changes the spells its Wizard knows */
+export interface SpellsEffect {
+  /** Spells known beyond the Level of Wizardry (Tome of Midnight) */
+  extra?: number;
+  /** Spells known in all, whatever the Level (Cursed Coven) */
+  count?: number;
+  /** Spells chosen freely, not rolled (Lore Familiar) */
+  free?: true;
+  /** Spells from every lore it has at once (Arcane Familiar) */
+  allLores?: true;
+  /** Makes a non-Wizard a Level 1 Wizard of one lore (Wizarding Hat) */
+  hat?: true;
+  /** Its lores, in place of the list's (Cursed Coven) */
+  lores?: string[];
+  /** A badge by the Wizard's name */
+  badge?: string;
+  /** A line above the spells */
+  note?: string;
+}
+
 export interface SpellSelectionMode {
   /** Lore Familiar: choose spells freely. */
   canChoose: boolean;
@@ -792,6 +818,10 @@ export interface SpellSelectionMode {
   extraSpells: number;
   /** Most spells it may know; set once its Level is known, null if unknown. */
   spellLimit: number | null;
+  /** A badge by the Wizard's name (Lore Familiar) */
+  badge: string | null;
+  /** A line above its spells (Cursed Coven) */
+  note: string | null;
 }
 
 export interface Unit {

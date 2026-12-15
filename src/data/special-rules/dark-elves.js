@@ -64,6 +64,11 @@ const RULES = [
   },
   {
     id: "cursed coven",
+    spells: {
+      count: 1,
+      lores: ["dark-magic", "daemonology"],
+      note: "Cursed Coven: choose 1 spell from the selected lore.",
+    },
     displayName: "Cursed Coven",
     passive: true,
     description:

@@ -391,6 +391,7 @@ const ITEMS = [
   },
   {
     name: "Lore Familiar",
+    spells: { free: true, badge: "Lore Familiar" },
     type: "arcane-item",
     points: 30,
     effect:
@@ -443,6 +444,7 @@ const ITEMS = [
   },
   {
     name: "Arcane Familiar",
+    spells: { allLores: true, badge: "Arcane Familiar" },
     type: "arcane-item",
     points: 15,
     effect:
@@ -463,6 +465,7 @@ const ITEMS = [
   // ─── Enchanted Items ────────────────────────────────────────────────
   {
     name: "Wizarding Hat",
+    spells: { hat: true, badge: "Wizarding Hat" },
     type: "enchanted-item",
     points: 45,
     effect:
@@ -473,6 +476,7 @@ const ITEMS = [
   },
   {
     name: "Arch-Lightning Rod",
+    moves: true,
     singleUse: true,
     type: "enchanted-item",
     points: 40,

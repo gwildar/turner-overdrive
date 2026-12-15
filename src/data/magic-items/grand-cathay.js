@@ -292,6 +292,7 @@ const ITEMS = [
   },
   {
     name: "Icon of Heavenly Fury",
+    moves: true,
     singleUse: true,
     type: "banner",
     points: 45,

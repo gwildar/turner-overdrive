@@ -31,8 +31,8 @@ function counterHtml(caster, unitSelections) {
 }
 
 /**
- * A badge by a caster's name: Lore Familiar, Arcane Familiar
- * @param {string} badge
+ * A badge by a caster's name, as its item says (Lore Familiar)
+ * @param {string | null | undefined} badge
  */
 const badgeHtml = (badge) =>
   badge
@@ -67,14 +67,8 @@ function renderCaster(caster, unitSelections) {
   const { canChoose, multiLore, wizardingHat } =
     caster.spellSelectionMode ?? {};
   if (wizardingHat) return renderHatCasterSection(caster, unitSelections);
-  if (multiLore)
-    return renderAllLoresCasterSection(
-      caster,
-      unitSelections,
-      "Arcane Familiar",
-    );
-  if (canChoose && caster.lores.length === 2)
-    return renderAllLoresCasterSection(caster, unitSelections, "Lore Familiar");
+  if (multiLore || (canChoose && caster.lores.length === 2))
+    return renderAllLoresCasterSection(caster, unitSelections);
   return renderCoreLoreCaster(caster, unitSelections);
 }
 
@@ -114,7 +108,7 @@ ${wizardryBlock(caster)}
  * @param {Record<string, boolean>} unitSelections
  */
 function renderCoreLoreCaster(caster, unitSelections) {
-  const { canChoose, maxSpells } = caster.spellSelectionMode ?? {};
+  const { canChoose, badge, note } = caster.spellSelectionMode ?? {};
   const coreLoreKey =
     caster.activeLore || (caster.lores.length > 0 ? caster.lores[0] : null);
   const loreChoice =
@@ -146,7 +140,7 @@ function renderCoreLoreCaster(caster, unitSelections) {
           <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
             <div class="flex items-center gap-2 mb-2">
               <span class="font-semibold text-wh-text">${caster.name}</span>
-              ${canChoose ? badgeHtml("Lore Familiar") : ""}
+              ${canChoose ? badgeHtml(badge) : ""}
               ${counterHtml(caster, unitSelections)}
             </div>
 ${wizardryBlock(caster)}
@@ -154,7 +148,7 @@ ${wizardryBlock(caster)}
             <!-- Core lore selector -->
             ${loreChoice}
 
-            ${maxSpells === 1 ? '<p class="text-xs text-wh-muted mb-2">Cursed Coven: choose 1 spell from the selected lore.</p>' : ""}
+            ${note ? `<p class="text-xs text-wh-muted mb-2">${note}</p>` : ""}
             <div class="spell-list" data-unit-id="${caster.id}" data-lore="${coreLoreKey || ""}">
               ${coreLoreKey ? renderCasterSpells(coreLoreKey, caster, unitSelections, caster.factionLores) : '<p class="text-sm text-wh-muted">Select a lore above</p>'}
             </div>
@@ -165,10 +159,10 @@ ${wizardryBlock(caster)}
 /**
  * A caster choosing from every lore it has
  * @param {import("../types").Unit} caster
+ * (its item's badge says why: an Arcane Familiar)
  * @param {Record<string, boolean>} unitSelections
- * @param {string} badge - why it may: Arcane Familiar, Lore Familiar
  */
-function renderAllLoresCasterSection(caster, unitSelections, badge) {
+function renderAllLoresCasterSection(caster, unitSelections) {
   const renderableLores = caster.lores.filter(
     (loreKey) => !LORES[loreKey]?.bound,
   );
@@ -177,7 +171,7 @@ function renderAllLoresCasterSection(caster, unitSelections, badge) {
 ${indent}<div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
 ${indent}  <div class="flex items-center gap-2 mb-2">
 ${indent}    <span class="font-semibold text-wh-text">${caster.name}</span>
-${indent}    ${badgeHtml(badge)}
+${indent}    ${badgeHtml(caster.spellSelectionMode?.badge)}
 ${indent}    ${counterHtml(caster, unitSelections)}
 ${indent}  </div>
 ${wizardryBlock(caster)}`;
@@ -233,7 +227,7 @@ function renderHatCasterSection(caster, unitSelections) {
     <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
       <div class="flex items-center gap-2 mb-2">
         <span class="font-semibold text-wh-text">${caster.name}</span>
-        ${badgeHtml("Wizarding Hat")}
+        ${badgeHtml(caster.spellSelectionMode?.badge)}
         ${counterHtml(caster, unitSelections)}
       </div>
 ${wizardryBlock(caster)}

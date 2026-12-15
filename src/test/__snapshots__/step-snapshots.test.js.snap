@@ -9,7 +9,7 @@ exports[`bretonnian-exiles > the opponent's turn 1`] = `
 `;
 
 exports[`bretonnian-exiles > your turn 1`] = `
-"## strategy / start-of-turn 4c7fedc052abd7f4
+"## strategy / start-of-turn 5b5ad5ae82f7a579
 ## strategy / command b04be20f0d61cdf1
 ## strategy / conjuration 4ba1e873eb0866fc
 ## strategy / rally ab3803c5ab4c0d6e
@@ -31,7 +31,7 @@ exports[`de-renegade > the opponent's turn 1`] = `
 `;
 
 exports[`de-renegade > your turn 1`] = `
-"## strategy / start-of-turn 048c4a9dc12c3ba8
+"## strategy / start-of-turn e50b7223aaf2f16a
 ## strategy / command dd8b61937488044a
 ## strategy / conjuration d8c15b16b1196136
 ## strategy / rally 5f59c076d5cd4559
@@ -77,7 +77,7 @@ exports[`empire-grand-army > the opponent's turn 1`] = `
 exports[`empire-grand-army > your turn 1`] = `
 "## strategy / start-of-turn 1eb58e08a0a1625e
 ## strategy / command 30514dbd10080c74
-## strategy / conjuration 5147f54de2ff229c
+## strategy / conjuration ea78c9c2d7e5f7ef
 ## strategy / rally 213874f0b5dc0ac8
 ## movement / declare-charges 6de4bda136721def
 ## movement / compulsory-moves fe7b4a372b8cc084
@@ -119,9 +119,9 @@ exports[`lizardmen > the opponent's turn 1`] = `
 `;
 
 exports[`lizardmen > your turn 1`] = `
-"## strategy / start-of-turn ac724c9ab567597a
-## strategy / command 97ec40cd54f1d153
-## strategy / conjuration bf598fdb5929bf60
+"## strategy / start-of-turn 4eeec3af5283e7d2
+## strategy / command d0f171d0112f7846
+## strategy / conjuration ee618df57e42ed56
 ## strategy / rally cde3005428afbd2a
 ## movement / declare-charges 8fb56d30002bb33d
 ## movement / compulsory-moves 167a27330be591bf
@@ -163,7 +163,7 @@ exports[`trolls > the opponent's turn 1`] = `
 `;
 
 exports[`trolls > your turn 1`] = `
-"## strategy / start-of-turn 821018673cf70834
+"## strategy / start-of-turn 20b2080da9817c49
 ## strategy / command 464a15ff1c9b4771
 ## strategy / conjuration 4f7ab33edbea9bbb
 ## strategy / rally 137f0cfc91407413

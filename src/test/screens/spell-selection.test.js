@@ -8,6 +8,14 @@ import {
 import { saveSpellSelections } from "../../state.js";
 import { loadArmy } from "../helpers.js";
 import { getCasters, loadStoredArmy } from "../../army.js";
+import {
+  deriveSpellSelectionMode,
+  resolveMagicItems,
+} from "../../parsers/resolve.js";
+
+/** A Wizard's spell mode with these items, as the app derives it */
+const modeOf = (/** @type {string[]} */ ...items) =>
+  deriveSpellSelectionMode(resolveMagicItems(items), []);
 
 beforeEach(() => {
   saveSpellSelections({});
@@ -20,7 +28,7 @@ describe("renderSpellSelection — Arcane Familiar (multiLore)", () => {
     lores: ["elementalism", "dark-magic"],
     factionLores: [],
     activeLore: null,
-    spellSelectionMode: { canChoose: false, multiLore: true, maxSpells: null },
+    spellSelectionMode: modeOf("Arcane Familiar"),
   });
 
   it("shows Arcane Familiar badge", () => {
@@ -57,7 +65,7 @@ describe("renderSpellSelection — Lore Familiar with multiple lores (Ogdruz)", 
     lores: ["elementalism", "troll-magic"],
     factionLores: [],
     activeLore: null,
-    spellSelectionMode: { canChoose: true, multiLore: false, maxSpells: null },
+    spellSelectionMode: modeOf("Lore Familiar"),
   });
 
   it("shows Lore Familiar badge", () => {
@@ -90,7 +98,7 @@ describe("renderSpellSelection — Lore Familiar with single lore", () => {
     lores: ["elementalism"],
     factionLores: [],
     activeLore: "elementalism",
-    spellSelectionMode: { canChoose: true, multiLore: false, maxSpells: null },
+    spellSelectionMode: modeOf("Lore Familiar"),
   });
 
   it("shows Lore Familiar badge", () => {
@@ -112,7 +120,7 @@ describe("renderSpellSelection — multi-lore with no renderable lores", () => {
     lores: [],
     factionLores: [],
     activeLore: null,
-    spellSelectionMode: { canChoose: false, multiLore: true, maxSpells: null },
+    spellSelectionMode: modeOf("Arcane Familiar"),
   });
 
   it("renders the section with a no-spells message", () => {
@@ -189,7 +197,7 @@ describe("renderSpellSelection — signature spells grouped by lore", () => {
     lores: ["elementalism"],
     factionLores: ["athel-loren"],
     activeLore: "elementalism",
-    spellSelectionMode: { canChoose: false, multiLore: false, maxSpells: null },
+    spellSelectionMode: modeOf(),
   });
 
   it("gives each lore its own heading, the core lore first", () => {

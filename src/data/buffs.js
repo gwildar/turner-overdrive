@@ -14,7 +14,8 @@
  *
  * @typedef {{ target: "self" | "other" | "area",
  *   until: "turn" | "next-start" | "moves",
- *   effect?: string, choices?: [string, string][],
+ *   effect?: string, moves?: true,
+ *   choices?: ([string, string] | [string, string, { moves?: true }])[],
  *   test?: "failed" | "used", asleep?: boolean, targets?: "monster" }} Buff
  * targets: "monster" - only monstrous creatures and behemoths (and models
  *         riding one) may be picked
@@ -49,6 +50,7 @@ export const COMMAND_BUFFS = {
     effect: "Regeneration (5+)",
   },
   "spectral coach": {
+    moves: true,
     target: "self",
     until: "next-start",
     effect: "Incorporeal: Ethereal and Fly (10); no Impact Hits",
@@ -57,7 +59,7 @@ export const COMMAND_BUFFS = {
     target: "self",
     until: "next-start",
     choices: [
-      ["Forward to Glory!", "+D3 Movement"],
+      ["Forward to Glory!", "+D3 Movement", { moves: true }],
       ["My Worthy Champions!", "+1 Weapon Skill"],
       ["Strike like the Cobra!", "+D3 Initiative"],
     ],
@@ -66,7 +68,7 @@ export const COMMAND_BUFFS = {
     target: "self",
     until: "next-start",
     choices: [
-      ["Hasty Advance", "+1 Movement (max 10)"],
+      ["Hasty Advance", "+1 Movement (max 10)", { moves: true }],
       [
         "Finest Warriors",
         "Re-roll To Hit rolls of a natural 1 in the Combat phase of your turn",
@@ -92,7 +94,7 @@ export const COMMAND_BUFFS = {
     choices: [
       ["Battle Howl", "Terror and +1 Strength"],
       ["Winter's Fury", "Flaming Attacks; re-roll To Wound rolls of 1"],
-      ["Wolf's Speed", '+D3" Movement'],
+      ["Wolf's Speed", '+D3" Movement', { moves: true }],
     ],
   },
   "discipline of the dragon": {
@@ -107,6 +109,7 @@ export const COMMAND_BUFFS = {
       [
         "Fury of the Falling Blade",
         '+1 Movement; re-roll Charge, Flee and Pursuit, Cathayan units within 12"',
+        { moves: true },
       ],
     ],
   },
@@ -138,6 +141,7 @@ export const COMMAND_BUFFS = {
       "Entrenched: behind partial cover and defending a low linear obstacle",
   },
   "primeval roar": {
+    moves: true,
     target: "area",
     until: "turn",
     effect: 'Furious Charge for friendly Lizardmen units within 7"',
@@ -156,6 +160,7 @@ export const COMMAND_BUFFS = {
     effect: "+D3 Initiative (max 10)",
   },
   "relentless march": {
+    moves: true,
     target: "other",
     until: "turn",
     effect: "+D3 Movement (max 10)",
@@ -174,6 +179,7 @@ export const COMMAND_BUFFS = {
  */
 export const START_OF_TURN_ROLLS = {
   stupidity: {
+    moves: true,
     target: "self",
     until: "next-start",
     test: "failed",
@@ -186,6 +192,7 @@ export const START_OF_TURN_ROLLS = {
     effect: "The mount has Frenzy (not the rider; no +1 Attack for the rider)",
   },
   "spirit of galrauch": {
+    moves: true,
     target: "self",
     until: "next-start",
     test: "failed",
@@ -200,6 +207,7 @@ export const START_OF_TURN_ROLLS = {
       "Attacks the nearest friendly unit this turn instead of the nearest enemy",
   },
   "guardian of the sacred sites": {
+    moves: true,
     target: "self",
     until: "turn",
     test: "failed",
@@ -210,7 +218,7 @@ export const START_OF_TURN_ROLLS = {
     target: "self",
     until: "next-start",
     choices: [
-      ["Unsteady (1)", "Random Movement, Movement D6+2"],
+      ["Unsteady (1)", "Random Movement, Movement D6+2", { moves: true }],
       ["Belligerent Drunks (6)", "Frenzy"],
     ],
   },
@@ -250,6 +258,7 @@ export function itemBuffs(unit) {
         target: "self",
         until: "next-start",
         test: "used",
+        moves: i.moves,
         effect: i.effect
           .replace(/^\s*single use\.\s*/i, "")
           .replace(/^[^.]*?\bduring the command sub-phase,?\s*/i, "")

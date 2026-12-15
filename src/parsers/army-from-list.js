@@ -363,7 +363,8 @@ function withValue(rules, name, value) {
 }
 
 /**
- * The unit's lores: a Cursed Coven's or Vortex of Souls', else its list's;
+ * The unit's lores: a rule's that names them (Cursed Coven, Vortex of
+ * Souls), else its list's;
  * a bound-spell engine's (Engine of the Gods, Solar Engine); each as the
  * chosen rules version names it ("naggaroth" → "naggaroth-renegade")
  * @param {import("../types").ListUnit} unit
@@ -372,13 +373,12 @@ function withValue(rules, name, value) {
  * @param {Record<string, string>} loreRemaps
  */
 function loresOf(unit, specialRules, kitText, loreRemaps) {
-  /** @param {string} id */
-  const has = (id) => specialRules.some((r) => r.id === id);
-  const lores = has("vortex of souls")
-    ? ["vortex-of-souls"]
-    : has("cursed coven")
-      ? ["dark-magic", "daemonology"]
-      : [...unit.lores];
+  const ruleLores = specialRules
+    .map(
+      (r) => (r.spells ?? findRule(r.id ?? r.displayName ?? "")?.spells)?.lores,
+    )
+    .find(Boolean);
+  const lores = ruleLores ? [...ruleLores] : [...unit.lores];
   const text = kitText.toLowerCase();
   for (const [name, lore] of [
     ["engine of the gods", "engine-of-the-gods"],

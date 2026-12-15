@@ -149,6 +149,7 @@ const ITEMS = [
   // Magic Standards
   {
     name: "Storm Banner",
+    moves: true,
     singleUse: true,
     type: "banner",
     points: 65,

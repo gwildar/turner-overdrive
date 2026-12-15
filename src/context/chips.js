@@ -55,15 +55,7 @@ function inlineLine(c) {
 /** @type {Map<string, SheetEntry>} */
 const registry = new Map();
 
-/**
- * @typedef {{ key: string, name: string, kind: "rule" | "item" | "summary", text: string,
- *   table: import("../types").RulesTable | null, units: string[], inline: boolean,
- *   note?: string,
- *   magic?: boolean, labels?: string[],
- *   itemType?: import("../types").MagicItemType }} Chip
- * units: who has it, as panels match it (model names); labels: the same
- * units as the sheet names them ("Mounted Yeomen x6")
- */
+/** @typedef {import("../types").Chip} Chip */
 
 /**
  * Each unit's rules and items at a step of your turn, by the unit they

@@ -157,7 +157,7 @@ export function renderMagicPanel(army, stepId, types) {
  * Lodestones, Untutored Arcanist…), as chips, and the Miscast table folded
  * away. Those chips aren't repeated under the unit elsewhere.
  * @param {import("../types").Army} army
- * @param {Map<string, import("./chips.js").Chip[]>} info - opponentPhaseInfo
+ * @param {Map<string, import("../types").Chip[]>} info - opponentPhaseInfo
  * @param {{ showMR?: boolean }} [opts] - showMR: each unit's Magic
  *   Resistance (when no Your Units rows show it)
  * @returns {string}

@@ -501,7 +501,7 @@ function combatResultBadges(card) {
   const withRanks = cr.total + ranks + lance;
   if (withRanks <= 0 && !cr.musician) return "";
   const name = card.unitName;
-  /** @type {import("./chips.js").Chip} */
+  /** @type {import("../types").Chip} */
   const chip = {
     key: `cr:${card.unitId ?? name}`,
     name: `${name}: +${withRanks}`,
@@ -1155,7 +1155,7 @@ function nameIcons(unit) {
   if (!unit) return "";
   const { general, bsb } = aids;
   /**
-   * @param {import("./chips.js").Chip} chip
+   * @param {import("../types").Chip} chip
    * @param {string} icon
    * @param {string} colour
    */
@@ -1216,7 +1216,7 @@ function prepareRender(army, lead) {
  */
 function aidLines(id) {
   /**
-   * @param {import("./chips.js").Chip} chip
+   * @param {import("../types").Chip} chip
    * @param {string} icon
    * @param {string} colour
    * @param {string} text
@@ -1295,12 +1295,10 @@ export function renderCombatWeaponsContext(army) {
   };
   const rows = buildCombatEntries(army);
   if (rows.length === 0) return "";
-  // no frame: the cards are boxes of their own, and get the width
   return panel(
     "combat",
     "Combat Units",
     `<div class="space-y-2">${rows.map(renderCombatCard).join("")}</div>`,
-    { bare: true },
   );
 }
 

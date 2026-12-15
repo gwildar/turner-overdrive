@@ -55,30 +55,18 @@ const panelName = (border) =>
  *   colour of the phase being shown ("rules" too, when there is one)
  * @param {string} title
  * @param {string} body - the panel's contents (HTML)
- * @param {{ titleGap?: "mb-1" | "mb-2" | "mb-3", bare?: boolean }} [opts] - bare:
- *   no frame, just the title over the body
+ * @param {{ flush?: boolean }} [opts] - flush: the body runs to the edges
+ *   (unit rows); otherwise it keeps a small inset (notes, tables)
  */
-export function panel(
-  colour,
-  title,
-  body,
-  { titleGap = "mb-3", bare = true } = {},
-) {
+export function panel(colour, title, body, { flush = false } = {}) {
   const [border, text] = coloursFor(colour);
-  // bare: the title over the body, no frame (cards that are their own
-  // boxes get the full width)
-  if (bare)
-    return `
-    <section class="mb-4" data-panel="${panelName(border)}">
-      <h3 class="text-sm font-bold ${text} ${titleGap}">${title}</h3>
-      ${body}
-    </section>
-  `;
+  // edge to edge: no border, corners or margin; the background and the
+  // title in the phase's colour mark the panel
   return `
-    <div class="bg-wh-surface rounded-lg border ${border} p-4 mb-4">
-      <h3 class="text-sm font-bold ${text} ${titleGap}">${title}</h3>
-      ${body}
-    </div>
+    <section class="bg-wh-surface mb-3" data-panel="${panelName(border)}">
+      <h3 class="text-sm font-bold ${text} px-3 py-2">${title}</h3>
+      ${flush ? body : `<div class="px-3 pb-3">${body}</div>`}
+    </section>
   `;
 }
 
@@ -88,23 +76,23 @@ export function panel(
  * @param {keyof typeof PANEL_COLOURS | "phase"} colour
  * @param {string} title
  * @param {string} body
- * @param {{ summary?: string, key?: string, open?: boolean }} [opts] -
- *   key: data-fold, for folds kept open across re-renders
+ * @param {{ summary?: string, key?: string, open?: boolean, flush?: boolean }} [opts] -
+ *   key: data-fold, for folds kept open across re-renders; flush: as panel()
  */
 export function fold(
   colour,
   title,
   body,
-  { summary = "", key = "", open = false } = {},
+  { summary = "", key = "", open = false, flush = false } = {},
 ) {
   const [border, text] = coloursFor(colour);
   return `
-    <details class="group mb-4" data-panel="${panelName(border)}" ${key ? `data-fold="${key}"` : ""} ${open ? "open" : ""}>
-      <summary class="cursor-pointer select-none list-none flex justify-between items-baseline gap-2">
+    <details class="group bg-wh-surface mb-3" data-panel="${panelName(border)}" ${key ? `data-fold="${key}"` : ""} ${open ? "open" : ""}>
+      <summary class="cursor-pointer select-none list-none flex justify-between items-baseline gap-2 px-3 py-2">
         <h3 class="text-sm font-bold ${text} flex items-baseline gap-1.5"><span class="text-xs transition-transform group-open:rotate-90" aria-hidden="true">\u25B8</span>${title}</h3>
         ${summary ? `<span class="text-xs text-wh-muted">${summary}</span>` : ""}
       </summary>
-      <div class="mt-3">${body}</div>
+      ${flush ? body : `<div class="px-3 pb-3">${body}</div>`}
     </details>
   `;
 }

@@ -22,8 +22,8 @@ describe("the item-type table", () => {
       talisman: "\u{1F9FF}",
       "arcane-item": "\u{1F52E}",
       "enchanted-item": "\u{1F48D}",
-      banner: "\u{1F6A9}",
-      standard: "\u{1F6A9}",
+      banner: "\u{1F3F3}\u{FE0F}",
+      standard: "\u{1F3F3}\u{FE0F}",
       virtue: "⚜️",
       pledge: "\u{1F4DC}",
     });

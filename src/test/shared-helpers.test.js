@@ -50,7 +50,7 @@ describe("panel", () => {
   it("puts its contents under a coloured title, named for its colour", () => {
     const html = panel("combat", "Combat Units", "<p>body</p>");
     expect(html).toContain('data-panel="combat"');
-    expect(html).toContain('text-wh-phase-combat mb-3">Combat Units</h3>');
+    expect(html).toContain('text-wh-phase-combat px-3 py-2">Combat Units</h3>');
     expect(html).toContain("<p>body</p>");
   });
 });

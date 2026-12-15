@@ -9,7 +9,7 @@ import { plainChip, renderChip, escapeAttr } from "../context/chips.js";
 import { LORES } from "../data/spells.js";
 import { RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
 import { displayUnitName } from "../utils/unit-name.js";
-import { roleIcons } from "../utils/roles.js";
+import { roleTags } from "../utils/roles.js";
 
 /** The list's sections, in army-list order */
 const SECTIONS = [
@@ -172,7 +172,7 @@ function unitCard(u) {
   return `
     <article class="rounded-lg bg-wh-card p-3" data-army-list-unit="${escapeAttr(name.toLowerCase())}">
       <div class="flex justify-between items-baseline gap-2">
-        <h3 class="text-sm font-semibold text-wh-text">${name}${(u.strength ?? 1) > 1 ? ` <span class="font-normal text-wh-muted">x${u.strength}</span>` : ""}${roleIcons(u)}</h3>
+        <h3 class="text-sm font-semibold text-wh-text">${name}${(u.strength ?? 1) > 1 ? ` <span class="font-normal text-wh-muted">x${u.strength}</span>` : ""}${roleTags(u)}</h3>
         <span class="shrink-0 font-mono text-[11px] text-wh-muted">${u.points} pts</span>
       </div>
       ${kitLine(u)}

@@ -24,7 +24,7 @@ import { plainLabel, unitNameParts } from "../utils/unit-name.js";
 import { renderPanel } from "../widgets/render.js";
 import { isMachineWeaponRule, present } from "../helpers.js";
 import { findMagicItem } from "../data/magic-items.js";
-import { roleIcons } from "../utils/roles.js";
+import { roleTags } from "../utils/roles.js";
 import { dataOf } from "../dom.js";
 
 /** Rules whose chips stand out: Terror in red, Fear orange, Swiftstride
@@ -461,7 +461,7 @@ export function unitsView(
     rows: rest.map((u) => ({
       unitId: u.id,
       ...unitNameParts(u),
-      icons: roleIcons(u),
+      icons: roleTags(u),
       pills: [],
       lines: [],
       chips: unitChipList(info, u.id),

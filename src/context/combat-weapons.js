@@ -29,7 +29,7 @@ import {
   buildDefensiveStatsEntries,
   buildLeadershipAids,
 } from "./combat-data.js";
-import { roleTags, roleIcons } from "../utils/roles.js";
+import { roleTags } from "../utils/roles.js";
 import { activeEffects } from "./effects.js";
 import { wizardryText } from "../utils/wizardry.js";
 import { defenceBadges } from "../utils/defence.js";
@@ -564,7 +564,7 @@ function nameParts(unit) {
       role: false,
     });
   const others =
-    roleIcons({
+    roleTags({
       ...unit,
       isGeneral: unit.isGeneral && !isGeneral,
       isBSB: unit.isBSB && !isBSB,
@@ -573,7 +573,7 @@ function nameParts(unit) {
     // a vow's helm and the Troll aid's 🧌 mark their lenders, as 👑 and
     // 🚩 do theirs
     icons:
-      roleIcons(unit) +
+      roleTags(unit) +
       (vowChip
         ? ` <span class="text-wh-accent">${HELM}</span>`
         : vowIcon(unit)) +
@@ -1521,7 +1521,7 @@ export function defensiveView(
   /** @param {string} id - role icons, as every panel's rows have them */
   const iconsOf = (id) => {
     const unit = unitOf(id);
-    return unit ? roleIcons(unit) : "";
+    return unit ? roleTags(unit) : "";
   };
   /**
    * shot at: a war machine loses the machine's Wounds, not the crew's

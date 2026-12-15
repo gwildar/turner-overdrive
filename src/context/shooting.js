@@ -12,7 +12,7 @@ import {
   remainingChips,
   splitRules,
 } from "./chips.js";
-import { roleIcons } from "../utils/roles.js";
+import { roleTags } from "../utils/roles.js";
 import { joinedCharacters } from "../utils/characters.js";
 
 /**
@@ -439,7 +439,7 @@ export function shootingView(army, { chargeReaction = false } = {}) {
         merged: group.merged,
         customName: group.customName,
       }),
-      icons: unit ? roleIcons(unit) : "",
+      icons: unit ? roleTags(unit) : "",
       pills: [],
       lines: group.others?.length
         ? [

@@ -1,7 +1,7 @@
 import { takeUnitChips } from "./chips.js";
 import { unitNameParts } from "../utils/unit-name.js";
 import { randomMovement } from "../helpers.js";
-import { roleIcons } from "../utils/roles.js";
+import { roleTags } from "../utils/roles.js";
 import { renderPanel } from "../widgets/render.js";
 
 /**
@@ -21,7 +21,7 @@ export function randomMoverView(army) {
     rows: movers.map(({ unit: u, move }) => ({
       unitId: u.id,
       ...unitNameParts({ ...u, mount: u.mount?.mDice ? u.mount.name : null }),
-      icons: roleIcons(u),
+      icons: roleTags(u),
       pills: move.dice.length
         ? [
             {

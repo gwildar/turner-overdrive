@@ -338,13 +338,13 @@ describe("Level of Wizardry", () => {
   });
 
   it("only models with a Level of Wizardry are marked as Wizards", async () => {
-    const { roleIcons } = await import("../utils/roles.js");
+    const { roleTags } = await import("../utils/roles.js");
     const lm = loadArmy("lizardmen");
     const bastiladon = defined(lm.units.find((u) => u.name === "Bastiladon"));
     expect(bastiladon.isCaster).toBe(true);
-    expect(roleIcons(bastiladon)).not.toContain("Wizard");
+    expect(roleTags(bastiladon)).not.toContain("Wizard");
     expect(
-      roleIcons(defined(lm.units.find((u) => u.name === "Skink Priest"))),
+      roleTags(defined(lm.units.find((u) => u.name === "Skink Priest"))),
     ).toContain("Wizard");
   });
 

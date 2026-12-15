@@ -4,13 +4,13 @@
  * Resolute (-1, minimum 1) and re-rolls of natural 1s.
  */
 import { hasRule } from "../helpers.js";
-import { isCharacter, joinedCharacters } from "../utils/characters.js";
+import {
+  isCharacter,
+  joinedCharacters,
+  hasRuleWith,
+} from "../utils/characters.js";
 import { unitLabel } from "../utils/unit-name.js";
 import { panel } from "./panel.js";
-
-/** Rules and items that let a unit re-roll natural 1s on Flee rolls */
-const REROLL_ONES_RULES = ["finest warhorses"];
-const REROLL_ONES_ITEMS = ["Da Banner of Da Nomadz"];
 
 /**
  * How a unit's Flee roll differs from 2D6, or null if it doesn't
@@ -24,10 +24,8 @@ export function fleeRoll(unit, joined = []) {
   const swiftstride = everyone.every((m) => hasRule(m, "swiftstride"));
   const resolute = hasRule(unit, "resolute");
   const rerollOnes =
-    REROLL_ONES_RULES.some((id) => hasRule(unit, id)) ||
-    everyone.some((m) =>
-      (m.magicItems || []).some((i) => REROLL_ONES_ITEMS.includes(i?.name)),
-    );
+    hasRuleWith(unit, "fleeRerollOnes") ||
+    everyone.some((m) => (m.magicItems || []).some((i) => i?.fleeRerollOnes));
   if (!swiftstride && !resolute && !rerollOnes) return null;
   return { swiftstride, resolute, rerollOnes };
 }

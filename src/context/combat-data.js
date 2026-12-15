@@ -1,4 +1,9 @@
-import { isCharacter, joinedCharacters, rulesOf } from "../utils/characters.js";
+import {
+  isCharacter,
+  joinedCharacters,
+  rulesOf,
+  hasRuleWith,
+} from "../utils/characters.js";
 import { hasRule, normaliseRuleName } from "../helpers.js";
 import { isBigMount, mountedTW, companionsOf } from "../parsers/resolve.js";
 import {
@@ -39,15 +44,19 @@ import {
   characterFormation,
 } from "../utils/formations.js";
 
-/** @param {import("../types").Unit} unit */
+/**
+ * Whether the rider's attacks are magical: a magic combat weapon, or a rule
+ * that makes them so (Magical Attacks, which items grant; The Grail Vow)
+ * @param {import("../types").Unit} unit
+ */
 function hasRiderMagicalAttacks(unit) {
-  for (const item of unit.magicItems || []) {
-    if (item.championOnly) continue;
-    if (item.type === "weapon" && item.phases?.includes("combat")) return true;
-    if (item.type !== "weapon" && item.effect?.includes("Magical Attacks"))
-      return true;
-  }
-  return hasRule(unit, "magical attacks") || hasRule(unit, "the grail vow");
+  const weapon = (unit.magicItems || []).some(
+    (item) =>
+      !item.championOnly &&
+      item.type === "weapon" &&
+      item.phases?.includes("combat"),
+  );
+  return weapon || hasRuleWith(unit, "magicalAttacks");
 }
 
 /**

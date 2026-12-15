@@ -1,8 +1,9 @@
+import { formationsOf } from "./formations.js";
 import { getCharacterAssignments } from "../state.js";
 import { casualtiesOf } from "../context/casualties.js";
 import { findRule } from "../data/special-rules.js";
 import { troopTypeEntry } from "../data/troop-types.js";
-import { hasRule, normaliseRuleName, present } from "../helpers.js";
+import { normaliseRuleName, present } from "../helpers.js";
 import { troopTypeOf } from "./ranks.js";
 
 /** Army list categories that hold characters */
@@ -81,6 +82,16 @@ export function rulesOf(u) {
   const replaced = new Set(all.flatMap((r) => r.joinRules?.replaces ?? []));
   const kept = all.filter((r) => !(r.id && replaced.has(r.id)));
   return [...new Map(kept.map((r) => [r.id ?? r.displayName, r])).values()];
+}
+
+/**
+ * Whether any of a unit's rules has `field` set: what a rule does, read
+ * from its data ("causesFear"), not its name
+ * @param {import("../types").Unit} u
+ * @param {keyof import("../types").SpecialRule} field
+ */
+export function hasRuleWith(u, field) {
+  return rulesOf(u).some((r) => Boolean(r[field]));
 }
 
 /**
@@ -209,10 +220,11 @@ export function joinBlockers(char, unit) {
       reasons.push(name(charOwn[0]));
   }
   // Skirmishers: only a character of the same troop type (rulebook p.185)
+  const formations = formationsOf(unit);
   const skirmishOnly =
-    hasRule(unit, "skirmishers") &&
-    !hasRule(unit, "close order") &&
-    !hasRule(unit, "open order");
+    formations.includes("skirmish") &&
+    !formations.includes("close-order") &&
+    !formations.includes("open-order");
   if (skirmishOnly && modelTroopType(char) !== modelTroopType(unit))
     reasons.push("Skirmishers of another troop type");
   return [...new Set(reasons)];

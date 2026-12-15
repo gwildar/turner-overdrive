@@ -156,7 +156,7 @@ exports[`ogre-kingdoms > your turn 1`] = `
 
 exports[`trolls > the opponent's turn 1`] = `
 "## strategy 6a6ff463c51ed905
-## movement 9b87b2df80563341
+## movement 807aec46428c43e0
 ## shooting 2361c2fa81cc062c
 ## combat 3077003202a8432e
 ## scoring e82b1e3793f27a20"
@@ -167,7 +167,7 @@ exports[`trolls > your turn 1`] = `
 ## strategy / command 464a15ff1c9b4771
 ## strategy / conjuration 4f7ab33edbea9bbb
 ## strategy / rally 137f0cfc91407413
-## movement / declare-charges fb21bbc1995bc7a1
+## movement / declare-charges 54ac545fb8e2f082
 ## movement / compulsory-moves 97a4e9e5472a851b
 ## movement / remaining-moves 7e16054796cdad04
 ## shooting / shoot 3546567d2cf48d10

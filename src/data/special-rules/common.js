@@ -74,6 +74,7 @@ const RULES = [
   },
   {
     id: "impetuous",
+    impetuous: true,
     displayName: "Impetuous",
     description:
       "If able to charge, must take Ld test. If failed, must declare a charge.",
@@ -82,6 +83,7 @@ const RULES = [
   },
   {
     id: "counter charge",
+    mountChargeRule: true,
     displayName: "Counter Charge",
     description:
       "Charge reaction vs cavalry/chariots/monsters charging front arc. Pivot to face, move D3+1\" toward charger. Both units count as having charged. Cannot use if distance < charger's M.",
@@ -333,6 +335,7 @@ const RULES = [
   },
   {
     id: "furious charge",
+    mountChargeRule: true,
     displayName: "Furious Charge",
     description:
       '+1 Attack during a turn in which the model charged 3" or more.',
@@ -340,6 +343,7 @@ const RULES = [
   },
   {
     id: "first charge",
+    mountChargeRule: true,
     displayName: "First Charge",
     description:
       "If the unit's first charge of the game is successful, the charge target becomes Disrupted until end of Combat phase.",
@@ -375,6 +379,7 @@ const RULES = [
   },
   {
     id: "fear",
+    causesFear: true,
     displayName: "Fear",
     phases: [
       {
@@ -392,6 +397,8 @@ const RULES = [
   },
   {
     id: "terror",
+    causesFear: true,
+    causesTerror: true,
     displayName: "Terror",
     description:
       "Also causes Fear. When it declares a charge, the target takes a Leadership test; if failed, it must Flee (a unit that can't Flee doesn't test). If the winning side of a combat includes a Terror-causing unit, each losing unit has -1 Leadership on its Break test. Immune to Terror.",
@@ -599,6 +606,7 @@ const RULES = [
   },
   {
     id: "magical attacks",
+    magicalAttacks: true,
     displayName: "Magical Attacks",
     passive: true,
     phases: [],
@@ -607,6 +615,7 @@ const RULES = [
   },
   {
     id: "immune to psychology",
+    immuneToPsychology: true,
     displayName: "Immune to Psychology",
     phases: [
       {

@@ -121,6 +121,7 @@ const ITEMS = [
   },
   {
     name: "Berserker Blade",
+    grantsRules: ["Impetuous"],
     type: "weapon",
     points: 20,
     effect: "Extra Attacks (+1), Impetuous, Magical Attacks.",
@@ -1068,6 +1069,7 @@ const ITEMS = [
   },
   {
     name: "The Crown of Fury",
+    grantsRules: ["Impetuous"],
     // shown with the holder's special rules
     gainsRules: ["furious charge", "impetuous"],
     type: "enchanted-item",

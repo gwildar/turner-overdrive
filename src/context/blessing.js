@@ -12,7 +12,8 @@
  * killing an enemy character in a challenge. Once lost, it can't be
  * regained that way.
  */
-import { hasRule, isRule } from "../helpers.js";
+import { hasRuleWith } from "../utils/characters.js";
+import { findRule } from "../data/special-rules.js";
 import { computeWard } from "../parsers/resolve.js";
 import { getPrayed, getBlessingLost, getBlessingGained } from "../state.js";
 
@@ -24,8 +25,7 @@ export const BLESSING_WARD = "6+ (5+ vs S5+)";
  */
 export function canPray(army) {
   return (
-    !isExiles(army) &&
-    army.units.some((u) => hasRule(u, "blessings of the lady"))
+    !isExiles(army) && army.units.some((u) => hasRuleWith(u, "prayedBlessing"))
   );
 }
 
@@ -65,7 +65,7 @@ export function isBlessed(army, unit) {
  */
 export function prayedForBlessing(unit) {
   return (
-    hasRule(unit, "blessings of the lady") && !hasRule(unit, "the grail vow")
+    hasRuleWith(unit, "prayedBlessing") && !hasRuleWith(unit, "keepsBlessing")
   );
 }
 
@@ -80,11 +80,11 @@ export function wardWithBlessing(army, unit) {
   if (!prayedForBlessing(unit)) return own;
   if (!isBlessed(army, unit))
     // without the Blessing, Warriors of Faith (Questing Host) gives nothing
-    return hasRule(unit, "warriors of faith")
+    return hasRuleWith(unit, "wardNeedsBlessing")
       ? computeWard(
           unit.magicItems || [],
           (unit.specialRules || []).filter(
-            (r) => !isRule(r, "warriors of faith"),
+            (r) => !findRule(r.id ?? r.displayName ?? "")?.wardNeedsBlessing,
           ),
         )
       : own;

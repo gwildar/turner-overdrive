@@ -1,12 +1,11 @@
 import { panel, fold } from "./panel.js";
-import { joinedCharacters } from "../utils/characters.js";
+import { joinedCharacters, hasRuleWith } from "../utils/characters.js";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import {
   randomMovement,
   normaliseRuleName,
   extractFlyMovement,
   baseMovement,
-  hasRule,
 } from "../helpers.js";
 import { unitLabel, plainLabel } from "../utils/unit-name.js";
 import {
@@ -80,14 +79,11 @@ function detectChargeMods(unit, mountData) {
  * @returns {import("../types").ChargeMod[]}
  */
 function chargeFlags(unit, joined) {
-  const impetuous =
-    hasRule(unit, "impetuous") ||
-    [unit, ...joined].some((m) =>
-      (m.magicItems || []).some((i) => /\bImpetuous\b/.test(i?.effect ?? "")),
-    );
+  // a unit that includes one or more Impetuous models (items grant it)
+  const impetuous = [unit, ...joined].some((m) => hasRuleWith(m, "impetuous"));
   /** @type {import("../types").ChargeMod[]} */
   const flags = [];
-  if (hasRule(unit, "terror"))
+  if (hasRuleWith(unit, "causesTerror"))
     flags.push({
       range: 0,
       tag: "Terror",
@@ -188,9 +184,9 @@ function chargeRowOf(u, joined) {
  * @returns {string | null}
  */
 export function fearImmunity(u) {
-  if (hasRule(u, "immune to psychology")) return "Immune to Psychology";
-  if (hasRule(u, "terror")) return "causes Terror";
-  if (hasRule(u, "fear")) return "causes Fear";
+  if (hasRuleWith(u, "immuneToPsychology")) return "Immune to Psychology";
+  if (hasRuleWith(u, "causesTerror")) return "causes Terror";
+  if (hasRuleWith(u, "causesFear")) return "causes Fear";
   return null;
 }
 

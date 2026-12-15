@@ -272,6 +272,7 @@ const ITEMS = [
   },
   {
     name: "Order of the Knights of Morr",
+    grantsRules: ["Magical Attacks"],
     type: "virtue",
     points: 15,
     effect:

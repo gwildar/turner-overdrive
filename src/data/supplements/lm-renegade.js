@@ -943,6 +943,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Venom of the Firefly Frog",
+      grantsRules: ["Magical Attacks"],
       type: "enchanted-item",
       points: 15,
       effect:

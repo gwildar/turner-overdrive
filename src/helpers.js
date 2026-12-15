@@ -89,6 +89,22 @@ export function normaliseRuleName(name) {
 }
 
 /**
+ * Whether a weapon has the rule `id` ("breath weapon", "charge turn
+ * only"), however its rules are written: "Armour Bane (1, Cold One only)",
+ * "Fight In Extra Rank. Charge turn only."
+ * @param {{ rules?: string[] } | null | undefined} weapon
+ * @param {string} id - lower case
+ */
+export function weaponHasRule(weapon, id) {
+  return (weapon?.rules ?? []).some((rule) =>
+    String(rule)
+      .replace(/\([^)]*\)/g, "")
+      .split(/[.,]/)
+      .some((part) => normaliseRuleName(part).toLowerCase() === id),
+  );
+}
+
+/**
  * Whether a resolved special rule is the rule `id` ("terror", "random
  * movement"): by its id, its aliases, or its name without a parameter
  * ("Stomp Attacks (D3)" is "stomp attacks").

@@ -1,3 +1,4 @@
+import { weaponHasRule } from "../helpers.js";
 import { panel } from "./panel.js";
 import { mergeDuplicates } from "../utils/merge-duplicates.js";
 import { blastTemplateButton } from "../tools/launchers.js";
@@ -234,8 +235,7 @@ function shootingRows(army) {
 function renderWeaponLine(r, group) {
   const w = r.weapon;
   // a breath weapon hits automatically: no BS to show
-  const noBS =
-    w.noBS || (w.rules ?? []).some((rule) => /^Breath Weapon\b/.test(rule));
+  const noBS = w.noBS || weaponHasRule(w, "breath weapon");
   return `
     <div>
       <div class="flex items-center gap-2 flex-wrap">
@@ -350,12 +350,11 @@ function groupChips(unitIds, shared = new Set(), specific = new Set()) {
  * A weapon that can't be used to Stand & Shoot
  * @param {{ rules?: string[] } | null} weapon
  */
-const isCumbersome = (weapon) =>
-  (weapon?.rules || []).some((r) => /^cumbersome\b/i.test(r));
+const isCumbersome = (weapon) => weaponHasRule(weapon, "cumbersome");
 
 /** A breath weapon (Flaming Breath…): never a Stand & Shoot weapon */
 const isBreath = (/** @type {{ rules?: string[] } | null} */ w) =>
-  (w?.rules || []).some((r) => /^breath weapon/i.test(r));
+  weaponHasRule(w, "breath weapon");
 
 /**
  * Your shooting units and their weapons. As a charge reaction (your

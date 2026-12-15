@@ -2,20 +2,14 @@ import { navigate } from "../navigate.js";
 import { getApp, renderScreen, inAppLink, ISSUES_URL } from "./_app.js";
 import { version } from "../../package.json";
 import { byId } from "../dom.js";
+import { screenFrame, backHeader } from "../widgets/screen.js";
 
 export function renderAboutScreen() {
   renderScreen(() => {
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        <header class="p-4 border-b border-wh-border">
-          <div class="flex justify-between items-center max-w-2xl mx-auto">
-            <button id="back-btn" class="text-sm text-wh-muted hover:text-wh-accent transition-colors">&larr; Back</button>
-            <h1 class="text-2xl font-bold text-wh-accent text-center">About</h1>
-            <div></div>
-          </div>
-        </header>
-  
-        <main class="flex-1 p-4 max-w-2xl mx-auto w-full space-y-6">
+      ${screenFrame({
+        header: backHeader("About"),
+        main: `
           <div class="bg-wh-surface rounded-lg border border-wh-border p-4 space-y-3">
             <div class="flex items-baseline justify-between gap-2">
               <h2 class="text-lg font-bold text-wh-text">Turner Overdrive</h2>
@@ -97,8 +91,9 @@ export function renderAboutScreen() {
               status intended. All Rights Reserved to their respective owners.
             </p>
           </div>
-        </main>
-      </div>
+        `,
+        mainClass: "flex-1 p-4 max-w-2xl mx-auto w-full space-y-6",
+      })}
     `;
 
     byId("back-btn").addEventListener("click", () => {

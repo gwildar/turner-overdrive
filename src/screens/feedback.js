@@ -9,6 +9,7 @@ import { getApp, renderScreen } from "./_app.js";
 import { byId } from "../dom.js";
 import { version } from "../../package.json";
 import { checkFeedback, MAX_LENGTH } from "../feedback-rules.js";
+import { screenFrame, backHeader } from "../widgets/screen.js";
 
 /**
  * Turnstile's public site key for turner-overdrive.fun and its previews
@@ -104,16 +105,9 @@ let connectionListener = null;
 export function renderFeedbackScreen() {
   renderScreen(() => {
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        <header class="p-4 border-b border-wh-border">
-          <div class="flex justify-between items-center max-w-2xl mx-auto">
-            <button id="back-btn" class="text-sm text-wh-muted hover:text-wh-accent transition-colors">&larr; Back</button>
-            <h1 class="text-2xl font-bold text-wh-accent text-center">Send feedback</h1>
-            <div></div>
-          </div>
-        </header>
-
-        <main data-no-feedback-link class="flex-1 p-4 max-w-2xl mx-auto w-full space-y-3">
+      ${screenFrame({
+        header: backHeader("Send feedback"),
+        main: `
           <textarea id="feedback-message" rows="8" maxlength="${MAX_LENGTH}"
             placeholder="What's wrong, missing, or good?"
             class="w-full p-3 rounded-lg bg-wh-surface border border-wh-border text-wh-text placeholder:text-wh-muted focus:outline-none focus:border-wh-accent"></textarea>
@@ -134,8 +128,10 @@ export function renderFeedbackScreen() {
           <p id="feedback-status" role="status" class="text-sm text-wh-text min-h-5"></p>
           <p class="text-xs text-wh-muted">Text only: no links.</p>
           <p class="text-xs text-wh-muted">Sent to the developer by email. Checked for spam by Cloudflare, not stored.</p>
-        </main>
-      </div>
+        `,
+        mainClass: "flex-1 p-4 max-w-2xl mx-auto w-full space-y-3",
+        mainAttrs: "data-no-feedback-link",
+      })}
     `;
 
     const openedAt = performance.now();

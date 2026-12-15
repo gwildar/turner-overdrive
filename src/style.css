@@ -20,7 +20,6 @@
   --font-display: "IM Fell English SC", Georgia, serif;
   --color-wh-red: #dc2626;
   --color-wh-green: #22c55e;
-  --color-wh-blue: #3b82f6;
   --color-wh-purple: #a855f7;
   --color-wh-phase-strategy: #2dd4bf;
   --color-wh-phase-movement: #22c55e;
@@ -34,6 +33,22 @@
   --color-wh-setup-scenario: #22c55e;
   --color-wh-setup-deploy: #f97316;
   --color-wh-setup-first-turn: #ec4899;
+  /* defences: armour, ward (and Magic Resistance), regeneration */
+  --color-wh-armour: var(--color-blue-400);
+  --color-wh-ward: var(--color-purple-400);
+  --color-wh-regen: var(--color-green-400);
+  /* a magic item's chip; the Virtues panel */
+  --color-wh-item: var(--color-purple-300);
+  --color-wh-virtue: var(--color-blue-400);
+  /* a warning (validation, Look Out, Sir!): its line, and its text */
+  --color-wh-warn: var(--color-amber-400);
+  --color-wh-warn-text: var(--color-amber-300);
+  /* rules that colour their chip (special-rules data: tint) */
+  --color-wh-frenzy: var(--color-pink-400);
+  --color-wh-fear: var(--color-orange-400);
+  --color-wh-poison: var(--color-green-400);
+  --color-wh-ethereal: var(--color-slate-100);
+  --color-wh-magical: var(--color-violet-400);
 }
 
 /* Step titles and panel headings; small uppercase labels stay in the sans */

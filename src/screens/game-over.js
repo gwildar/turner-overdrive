@@ -16,6 +16,7 @@ import { renderScoreTable } from "./scoring-table.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { bindFormationControls } from "../context/formation.js";
 import { panel } from "../context/panel.js";
+import { screenFrame } from "../widgets/screen.js";
 
 /**
  * @param {import("../types").Army} army
@@ -51,14 +52,14 @@ export function renderGameOverScreen(army) {
     });
 
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        <header class="bg-wh-surface border-b border-wh-border p-3">
+      ${screenFrame({
+        header: `        <header class="bg-wh-surface border-b border-wh-border p-3">
           <div class="flex items-center justify-between">
             <h1 class="text-lg font-bold text-wh-text mx-auto">Game Over</h1>
           </div>
         </header>
-  
-        <main class="flex-1 overflow-y-auto p-4">
+`,
+        main: `
           <div class="max-w-2xl mx-auto">
             ${army ? `<div class="mb-6">${renderArmyStatus(army, { final: true })}${renderLossesPanel(army)}</div>` : ""}
             ${noObjectives ? "" : renderTotals(totalYou, totalOpponent)}
@@ -66,8 +67,9 @@ export function renderGameOverScreen(army) {
 
             ${renderScenarioScoring(scenarioOpts, army)}
           </div>
-        </main>
-  
+        `,
+        mainClass: "flex-1 overflow-y-auto p-4",
+        footer: `  
         <footer class="sticky bottom-0 bg-wh-surface border-t border-wh-border p-3">
           <div class="max-w-2xl mx-auto flex gap-3">
             <button id="back-btn-footer"
@@ -80,7 +82,8 @@ export function renderGameOverScreen(army) {
             </button>
           </div>
         </footer>
-      </div>
+`,
+      })}
     `;
 
     bindGameOverActions();

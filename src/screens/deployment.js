@@ -11,6 +11,7 @@ import { navFooter } from "./nav-footer.js";
 import { byId } from "../dom.js";
 import { renderPanel } from "../widgets/render.js";
 import { rowOf } from "../context/row-view.js";
+import { screenFrame, screenTitle } from "../widgets/screen.js";
 
 const DEPLOYMENT_RULE_IDS = [
   "scouts",
@@ -158,20 +159,18 @@ export function renderDeploymentScreen(army) {
       resetStartTime();
     }
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        ${renderSetupHeader(army, "deploy")}
-        <main class="flex-1 p-4 max-w-4xl mx-auto w-full">
-          <div class="mb-4">
-            <h2 class="text-2xl font-bold text-wh-text">Deployment</h2>
-            <p class="text-sm text-wh-muted mt-1">The order of deployment, and your units with deployment rules.</p>
-          </div>
+      ${screenFrame({
+        header: renderSetupHeader(army, "deploy"),
+        main: `
+          ${screenTitle("Deployment", "The order of deployment, and your units with deployment rules.")}
           ${renderDeploymentCards(army)}
           ${renderExplainer()}
           ${renderDeploymentUnits(army)}
           ${renderPostDeploymentUnits(army)}
-        </main>
-        ${navFooter()}
-      </div>
+        `,
+        mainClass: "flex-1 p-4 max-w-4xl mx-auto w-full",
+        footer: navFooter(),
+      })}
     `;
 
     byId("prev-btn").addEventListener("click", () => {

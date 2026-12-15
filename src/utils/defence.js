@@ -7,16 +7,16 @@
 export function defenceBadges({ as, ward, regen, mr }) {
   return [
     as
-      ? `<span class="text-blue-400 font-mono text-xs">\u{1F6E1}️AS:${as}</span>`
+      ? `<span class="text-wh-armour font-mono text-xs">\u{1F6E1}️AS:${as}</span>`
       : "",
     ward
-      ? `<span class="text-purple-400 font-mono text-xs">\u{1F9FF}Ward:${ward}</span>`
+      ? `<span class="text-wh-ward font-mono text-xs">\u{1F9FF}Ward:${ward}</span>`
       : "",
     regen
-      ? `<span class="text-green-400 font-mono text-xs">\u{1F49A}Regen:${regen}</span>`
+      ? `<span class="text-wh-regen font-mono text-xs">\u{1F49A}Regen:${regen}</span>`
       : "",
     mr
-      ? `<span class="text-purple-400 font-mono text-xs" title="Magic Resistance">✨MR:${mr}</span>`
+      ? `<span class="text-wh-ward font-mono text-xs" title="Magic Resistance">✨MR:${mr}</span>`
       : "",
   ].join("");
 }

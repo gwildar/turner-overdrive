@@ -330,7 +330,7 @@ export function ruleLinkFor(rule, label, hostId, owner, weapon = "") {
   if (!chip) return label;
   registerChip(chip);
   // a magic item (a magic weapon's name, a banner) in the magic purple
-  const look = chip.kind === "item" ? " text-purple-300" : "";
+  const look = chip.kind === "item" ? " text-wh-item" : "";
   return `<button type="button" data-info="${escapeAttr(chip.key)}" class="underline decoration-dotted underline-offset-3 hover:brightness-125${look}">${label}</button>`;
 }
 

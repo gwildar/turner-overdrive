@@ -316,7 +316,7 @@ function singleUseLines(items = []) {
         })
       : `<span class="text-wh-accent">\u{1F6E1} ${item.name}</span>`;
     return {
-      text: `${name}${item.singleUseWard ? ` <span class="text-purple-400 font-mono">\u{1F9FF}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span>`,
+      text: `${name}${item.singleUseWard ? ` <span class="text-wh-ward font-mono">\u{1F9FF}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span>`,
     };
   });
 }

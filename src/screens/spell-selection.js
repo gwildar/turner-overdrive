@@ -27,7 +27,7 @@ function counterHtml(caster, unitSelections) {
   const limit = caster.spellSelectionMode?.spellLimit;
   if (!limit) return "";
   const count = Object.values(unitSelections).filter(Boolean).length;
-  return `<span class="spell-count text-xs ml-auto ${count > limit ? "text-red-500" : "text-wh-muted"}" data-unit-id="${caster.id}" data-limit="${limit}">${count} / ${limit} spells</span>`;
+  return `<span class="spell-count text-xs ml-auto ${count > limit ? "text-wh-red" : "text-wh-muted"}" data-unit-id="${caster.id}" data-limit="${limit}">${count} / ${limit} spells</span>`;
 }
 
 /**
@@ -462,7 +462,7 @@ function refreshSpellLimits() {
     ]);
     const count = boxes.filter((b) => b.checked).length;
     counter.textContent = `${count} / ${limit} spells`;
-    counter.classList.toggle("text-red-500", count > limit);
+    counter.classList.toggle("text-wh-red", count > limit);
     counter.classList.toggle("text-wh-muted", count <= limit);
     for (const b of boxes)
       b.disabled =

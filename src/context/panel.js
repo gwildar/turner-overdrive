@@ -10,7 +10,7 @@ const PANEL_COLOURS = {
   shooting: ["border-wh-phase-shooting/30", "text-wh-phase-shooting"],
   combat: ["border-wh-phase-combat/30", "text-wh-phase-combat"],
   magic: ["border-wh-magic/30", "text-wh-magic"],
-  virtues: ["border-blue-400/30", "text-blue-400"],
+  virtues: ["border-wh-virtue/30", "text-wh-virtue"],
   rules: ["border-wh-accent/20", "text-wh-accent"],
   scoring: ["border-wh-phase-scoring/30", "text-wh-phase-scoring"],
 };

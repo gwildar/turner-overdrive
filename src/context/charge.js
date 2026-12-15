@@ -189,7 +189,7 @@ export function fearImmunity(u) {
 }
 
 /** The Fear test before a charge (tow.whfb.app/special-rules/fear) */
-const FEAR_TEST_NOTE = `<p class="text-xs text-wh-muted">Charging an enemy that causes Fear and has a higher Unit Strength takes a Leadership test first: if it fails, the charge fails. Units marked <span class="text-orange-400/70">No Fear test</span> don't take it.</p>`;
+const FEAR_TEST_NOTE = `<p class="text-xs text-wh-muted">Charging an enemy that causes Fear and has a higher Unit Strength takes a Leadership test first: if it fails, the charge fails. Units marked <span class="text-wh-fear/70">No Fear test</span> don't take it.</p>`;
 
 /**
  * One unit's row: its charge (fly, then ground) in a pill, what changes it

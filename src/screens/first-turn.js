@@ -7,6 +7,7 @@ import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId } from "../dom.js";
+import { screenFrame } from "../widgets/screen.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -20,17 +21,16 @@ export function renderFirstTurnScreen(army) {
     const prayable = canPray(army);
     const praying = prayable && hasPrayed(army);
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        ${renderSetupHeader(army, "first-turn")}
-  
-        <main class="flex-1 flex items-center justify-center p-4">
+      ${screenFrame({
+        header: renderSetupHeader(army, "first-turn"),
+        main: `
           <div class="max-w-md w-full text-center">
             <h2 class="text-2xl font-bold text-wh-text mb-2">Who goes first?</h2>
             <p class="text-wh-muted text-sm mb-8">${army.name} — Round 1</p>
             ${
               prayable
-                ? `<label class="flex items-start gap-3 text-left p-3 mb-6 rounded-lg border ${praying ? "border-purple-400/60 bg-purple-400/10" : "border-wh-border bg-wh-surface"} cursor-pointer">
-              <input id="pray-toggle" type="checkbox" class="mt-1 accent-purple-400" ${praying ? "checked" : ""}>
+                ? `<label class="flex items-start gap-3 text-left p-3 mb-6 rounded-lg border ${praying ? "border-wh-ward/60 bg-wh-ward/10" : "border-wh-border bg-wh-surface"} cursor-pointer">
+              <input id="pray-toggle" type="checkbox" class="mt-1 accent-wh-ward" ${praying ? "checked" : ""}>
               <span>
                 <span class="block font-semibold text-wh-text">Kneel and pray for the Blessings of the Lady</span>
                 <span class="block text-xs text-wh-muted mt-0.5">Instead of rolling off: your opponent takes the first turn, and your knights gain a 6+ Ward save (5+ against Strength 5+).</span>
@@ -49,9 +49,10 @@ export function renderFirstTurnScreen(army) {
               </button>
             </div>
           </div>
-        </main>
-        ${navFooter({ next: null })}
-      </div>
+        `,
+        mainClass: "flex-1 flex items-center justify-center p-4",
+        footer: navFooter({ next: null }),
+      })}
     `;
 
     document.getElementById("pray-toggle")?.addEventListener("change", (e) => {

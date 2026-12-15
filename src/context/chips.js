@@ -258,7 +258,7 @@ export function renderChip(
   // (Terror, Swiftstride, magic items); a weapon's rules fainter still
   const look =
     chip.kind === "item"
-      ? "text-purple-300"
+      ? "text-wh-item"
       : (rule?.tint ?? (faint ? "text-wh-muted/75" : "text-wh-muted"));
   return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${inLine ? "text-xs" : "text-[11px]"} ${look}${struck ? " line-through opacity-60" : ""}">${icon}${chip.name}</button>`;
 }

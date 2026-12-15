@@ -26,7 +26,9 @@ import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId, dataOf } from "../dom.js";
 import { renderPanel } from "../widgets/render.js";
+import { counter } from "../widgets/blocks.js";
 import { rowOf } from "../context/row-view.js";
+import { screenFrame, screenTitle } from "../widgets/screen.js";
 
 /**
  * A unit's magic items, as a muted line
@@ -131,9 +133,6 @@ function assignedRow(char) {
 }
 
 const CHIP = "text-[10px] rounded-full border px-1.5 py-px";
-const STEP_BTN =
-  "w-7 h-7 rounded bg-wh-card border border-wh-border text-wh-text leading-none hover:border-wh-accent";
-
 /**
  * The block as dots, one per model, rank by rank: the front rank (joined
  * characters in the middle of it) bright, ranks that count marked, ranks
@@ -313,12 +312,13 @@ function renderFormation(unit, f) {
   return `
     <div class="mt-2 space-y-1.5">
       ${renderModeSwitch(unit)}
-      <div class="flex items-center gap-2 text-xs text-wh-muted">
-        Models wide
-        <button type="button" class="${STEP_BTN}" data-width-unit="${unit.id}" data-delta="-1" aria-label="Narrower">−</button>
-        <span class="font-mono text-wh-text w-6 text-center" data-formation-width>${f.width}</span>
-        <button type="button" class="${STEP_BTN}" data-width-unit="${unit.id}" data-delta="1" aria-label="Wider">+</button>
-      </div>
+      <div class="text-xs text-wh-muted">${counter({
+        label: "Models wide",
+        value: f.width,
+        minus: { widthUnit: unit.id, delta: "-1" },
+        plus: { widthUnit: unit.id, delta: "1" },
+        aria: { minus: "Narrower", plus: "Wider" },
+      })}</div>
       ${renderFormationDots(f)}
       <div class="text-xs font-mono text-wh-muted" data-formation-summary>${f.width} wide × ${f.ranks} rank${f.ranks === 1 ? "" : "s"}${note} · <span class="text-wh-phase-combat font-semibold">Rank Bonus +${f.bonus}</span> (max +${f.max})${f.block ? ` · ${f.block.name} fills ${f.block.files * f.block.ranks} places` : ""}</div>
       <div class="flex gap-1.5 flex-wrap">
@@ -412,13 +412,10 @@ export function renderUnitAssignmentScreen(army) {
       regularUnits.find((u) => u.id === assignments[charId]) ?? null;
 
     getApp().innerHTML = `
-      <div class="min-h-dvh flex flex-col">
-        ${renderSetupHeader(army, "characters")}
-        <main class="flex-1 p-4 max-w-2xl mx-auto w-full">
-          <div class="mb-4">
-            <h2 class="text-2xl font-bold text-wh-text">Formations</h2>
-            <p class="text-xs text-wh-muted mt-0.5">How wide each unit is deployed, for its Rank Bonus, and which characters join it.</p>
-          </div>
+      ${screenFrame({
+        header: renderSetupHeader(army, "characters"),
+        main: `
+          ${screenTitle("Formations", "How wide each unit is deployed, for its Rank Bonus, and which characters join it.")}
           <div id="solo-chars">${renderPanel({
             colour: "phase",
             title: "Characters on their own",
@@ -435,9 +432,9 @@ export function renderUnitAssignmentScreen(army) {
               ),
             ),
           })}</div>
-        </main>
-        ${navFooter()}
-      </div>
+        `,
+        footer: navFooter(),
+      })}
     `;
 
     bindFormationsScreen(army);

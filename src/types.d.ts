@@ -1673,6 +1673,10 @@ export interface WeaponLine {
   cells: { text: string; tint?: Tint }[];
   name: string;
   chips: Chip[];
+  /** Under it: rules with no chip, a champion's BS, an item's change */
+  notes?: Line[];
+  /** It shoots with a blast template: the button that opens it */
+  template?: { size: 3 | 5 | null };
 }
 
 /** One entry in a list on a row (a spell, an aura) */

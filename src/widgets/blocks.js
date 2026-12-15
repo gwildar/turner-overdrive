@@ -7,6 +7,7 @@
 import { renderChip, chipsHtml, escapeAttr } from "../context/chips.js";
 import { effectLines } from "../context/effects.js";
 import { renderRulesTable } from "../context/rules-table.js";
+import { blastTemplateButton } from "../tools/launchers.js";
 
 /** @typedef {import("../types").Tint} Tint */
 
@@ -145,7 +146,7 @@ export function weaponLines(ws) {
   return ws
     .map(
       (w) =>
-        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5"><div class="flex flex-wrap gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join("")}<span class="font-sans text-wh-text">${w.name}</span></div>${w.chips.length ? `<div class="flex flex-wrap gap-x-3 gap-y-0.5">${w.chips.map((c) => renderChip(c, { faint: true })).join("")}</div>` : ""}</div>`,
+        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5"><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join("")}<span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}</div>${w.chips.length ? `<div class="flex flex-wrap gap-x-3 gap-y-0.5">${w.chips.map((c) => renderChip(c, { faint: true })).join("")}</div>` : ""}${w.notes ? lines(w.notes) : ""}</div>`,
     )
     .join("");
 }

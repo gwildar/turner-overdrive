@@ -23,6 +23,8 @@ import { movementStatsView, reserveMoveView } from "../context/movement.js";
 import { chargeView } from "../context/charge.js";
 import { fleeView } from "../context/flee.js";
 import { randomMoverView } from "../context/random-mover.js";
+import { shootingView } from "../context/shooting.js";
+import { MISFIRE_TABLES } from "../data/weapons.js";
 import { parseArmyList } from "../army.js";
 import squigs from "./fixtures/orc-and-goblin-squigs.owb.json";
 
@@ -289,5 +291,52 @@ describe("Start of Turn Rolls", () => {
         controls?.kind === "controls" ? controls.controls[0].data : {},
       ).toHaveProperty("effectToggle");
     }
+  });
+});
+
+describe("Shooting", () => {
+  const view = () => exiles("shoot", "shooting", (a) => shootingView(a));
+  /** @param {import("../types").RowView | undefined} row */
+  const weaponsOf = (row) =>
+    row?.bands.flatMap((b) => (b.kind === "weapons" ? b.weapons : [])) ?? [];
+
+  it("a Bombard's weapons are lines of cells: range, S, AP", () => {
+    const bombard = view()?.rows.find((r) => r.name === "Bombard");
+    const ws = weaponsOf(bombard);
+    expect(ws.map((w) => [w.name, w.cells.map((c) => c.text)])).toEqual([
+      ["Bombard", ['48"', "S8", "AP-3"]],
+      ["Grapeshot", ['12"', "S4", "AP-1"]],
+    ]);
+  });
+
+  it("the Bombard weapon's rules are chips on its line", () => {
+    const bombard = view()?.rows.find((r) => r.name === "Bombard");
+    expect(weaponsOf(bombard)[0].chips.map((c) => c.name)).toEqual(
+      expect.arrayContaining([
+        "Armour Bane (2)",
+        "Cannon Fire",
+        "Multiple Wounds (D3+1)",
+      ]),
+    );
+  });
+
+  it("the Bombard Misfire Table is a table band, rows as before", () => {
+    const row = view()?.rows.find((r) => r.name === "Bombard Misfire Table");
+    const band = row?.bands.find((b) => b.kind === "table");
+    expect(band?.kind === "table" ? band.table.rows : null).toEqual(
+      Object.values(MISFIRE_TABLES).find(
+        (t) => t.name === "Bombard Misfire Table",
+      )?.rows,
+    );
+  });
+
+  it("a Bowman's line starts with BS; Volley Fire is once, with the name", () => {
+    const bowmen = view()?.rows.find((r) => r.name === "Peasant Bowmen");
+    const [longbow] = weaponsOf(bowmen);
+    expect(longbow.cells[0].text).toBe("BS3");
+    expect(bowmen?.chips.filter((c) => c.name === "Volley Fire")).toHaveLength(
+      1,
+    );
+    expect(longbow.chips.map((c) => c.name)).not.toContain("Volley Fire");
   });
 });

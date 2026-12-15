@@ -10,6 +10,8 @@
   --color-wh-line: #17140f;
   --color-wh-joined: #2e2923;
   --color-wh-joined-head: #353029;
+  /* a magic banner's strip: the card with a little of magic's purple */
+  --color-wh-banner: #342635;
   --color-wh-text: #ede4d3;
   --color-wh-muted: #a89d89;
   --color-wh-accent: #c8a24a;

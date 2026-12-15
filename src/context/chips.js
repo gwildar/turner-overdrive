@@ -241,10 +241,14 @@ export function registerChip(chip) {
 /**
  * One chip, registered for the modal
  * @param {Chip} chip
- * @param {{ faint?: boolean, struck?: boolean }} [opts] - faint: a weapon's
- *   rules; struck: lost (a banner with its Standard)
+ * @param {{ faint?: boolean, struck?: boolean, inLine?: boolean }} [opts] -
+ *   faint: a weapon's rules; struck: lost (a banner with its Standard);
+ *   inLine: in a line of text (a weapon's, a banner's), at its size
  */
-export function renderChip(chip, { faint = false, struck = false } = {}) {
+export function renderChip(
+  chip,
+  { faint = false, struck = false, inLine = false } = {},
+) {
   registerChip(chip);
   const rule = chip.kind === "rule" ? findRule(ruleIdOf(chip.key)) : null;
   const glyph =
@@ -256,12 +260,12 @@ export function renderChip(chip, { faint = false, struck = false } = {}) {
     chip.kind === "item"
       ? "text-purple-300"
       : (rule?.tint ?? (faint ? "text-wh-muted/75" : "text-wh-muted"));
-  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${look}${struck ? " line-through opacity-60" : ""}">${icon}${chip.name}</button>`;
+  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${inLine ? "text-xs" : "text-[11px]"} ${look}${struck ? " line-through opacity-60" : ""}">${icon}${chip.name}</button>`;
 }
 
 /** A tappable rule or item, drawn as a quiet underlined word */
 const CHIP_CLASS =
-  "inline-flex items-center text-[11px] leading-tight underline decoration-dotted underline-offset-3 hover:text-wh-text";
+  "inline-flex items-center leading-tight underline decoration-dotted underline-offset-3 hover:text-wh-text";
 
 /** The step being rendered (your turn, a chip step), for its panels */
 /** @type {Map<string, Chip[]> | null} */

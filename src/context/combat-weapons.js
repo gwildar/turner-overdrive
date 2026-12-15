@@ -789,11 +789,9 @@ function defenceLine(p, w, us = null) {
 
 /**
  * A unit's command group: its champions, standard and musician, each
- * opening its rule; then its banners, each an item chip with what it does
- * (a character's banner too). A lost Standard strikes through the Standard
- * and its banners.
- * @param {Pick<import("../types").CombatCard, "bannerNames" | "bannerLabels"> & Partial<Pick<import("../types").CombatCard, "command" | "casualties">>} card
- *   - a unit's card, or a joined character's banners
+ * opening its rule (its banners are on a strip of their own). A lost
+ * Standard strikes through the Standard.
+ * @param {import("../types").CombatCard} card
  * @param {string} owner
  * @returns {import("../types").Line | null}
  */
@@ -813,11 +811,6 @@ function commandLineOf(card, owner) {
     registerChip(chip);
     return `<button type="button" data-info="${escapeAttr(chip.key)}" class="text-wh-text underline decoration-dotted underline-offset-3 hover:brightness-125 ${extra}">${label}</button>`;
   };
-  const banners = (card.bannerNames || []).map((name) => {
-    const chip = plainChip(name, owner);
-    const label = card.bannerLabels?.[name];
-    return `${chip ? renderChip(chip, { struck: lost }) : name}${label ? ` <span class="text-[10px] text-wh-accent-dim">${label}</span>` : ""}`;
-  });
   const parts = [
     ...(c?.champions ?? []).map((n) => link("Champion", `\u{1F3C6} ${n}`)),
     ...(c?.standard
@@ -831,7 +824,6 @@ function commandLineOf(card, owner) {
       : []),
     // in combat, a musician's rule is Onwards to Victory!
     ...(c?.musician ? [link("Onwards to Victory!", "\u{1F3BA} Musician")] : []),
-    ...banners,
   ];
   if (!parts.length) return null;
   return {
@@ -840,6 +832,50 @@ function commandLineOf(card, owner) {
     // data-command: for finding it
     text: `<span data-command>${parts.join(" \u00B7 ")}</span>`,
   };
+}
+
+/**
+ * Magic banners on a strip of their own: one line each, its chip then what
+ * it does (its label, else its effect, cut short: tapped, the whole of it).
+ * The unit's own first, struck through when its Standard is lost; then
+ * those its joined characters carry (a BSB's), with the bearer.
+ * @param {import("../types").CombatCard} card
+ * @param {string} owner
+ * @returns {import("../types").Band[]}
+ */
+function bannerBand(card, owner) {
+  const lost = Boolean(
+    card.command?.standard?.lost ?? card.casualties?.standardLost,
+  );
+  /**
+   * @param {string} name
+   * @param {string} by - whose chip it is
+   * @param {Record<string, string> | undefined} labels
+   * @param {boolean} struck
+   * @param {string} [bearer]
+   * @returns {import("../types").Line}
+   */
+  const line = (name, by, labels, struck, bearer = "") => {
+    const chip = plainChip(name, by);
+    if (chip) registerChip(chip);
+    const what = labels?.[name] ?? chip?.text ?? "";
+    return {
+      text: `<span class="flex items-baseline gap-2 whitespace-nowrap" data-banner><span class="shrink-0">${chip ? renderChip(chip, { struck, inLine: true }) : name}</span> ${bearer ? `<span class="shrink-0 text-wh-accent-dim">\u{1F6A9} ${bearer}</span> ` : ""}<span class="min-w-0 overflow-hidden text-ellipsis text-wh-muted">${what}</span></span>`,
+    };
+  };
+  const lines = [
+    ...(card.bannerNames || []).map((n) =>
+      line(n, owner, card.bannerLabels, lost),
+    ),
+    ...(card.assignedCharProfiles || []).flatMap((ch) =>
+      (ch.bannerNames || []).map((n) =>
+        line(n, ch.name, ch.bannerLabels, false, ch.name),
+      ),
+    ),
+  ];
+  return lines.length
+    ? [{ kind: "lines", lines, ground: /** @type {const} */ ("banner") }]
+    : [];
 }
 
 /**
@@ -946,7 +982,7 @@ export function blessingControl(blessing, unitId) {
   if (!blessing || !unitId) return null;
   const action = blessing.has ? "lose" : blessing.lost ? "restore" : "gain";
   return {
-    label: "✝ Blessing of the Lady",
+    label: "✝ Blessing",
     data: { blessingUnit: unitId, blessingAction: action },
     pressed: blessing.has,
     look: blessing.has ? "on" : blessing.lost ? "lost" : "pending",
@@ -1189,7 +1225,7 @@ function footerBands(r, linked) {
  */
 export function charRow(ch, apMod, hostId) {
   const rows = collectCharWeaponRows(ch, apMod);
-  // its banners are on its Command line: not again among its rules
+  // its banners are on its unit's banner strip: not among its rules
   const linked = linkedNames(rows, ch.bannerNames);
   const hits = impactStompLine(ch.impactHits, null, ch.troopHits, {
     hostId,
@@ -1204,16 +1240,6 @@ export function charRow(ch, apMod, hostId) {
     pills: ch.ld ? [ldPill(ch.ld)] : [],
     lines: [
       defenceLine(ch, woundsLabel(ch.w, ch.casualties)),
-      // a BSB's banner, on its own Command line
-      ...[
-        commandLineOf(
-          {
-            bannerNames: ch.bannerNames ?? [],
-            bannerLabels: ch.bannerLabels ?? {},
-          },
-          ch.name,
-        ),
-      ].filter((l) => l !== null),
       ...aidLinesOf(ch.id ?? ""),
       ...singleUseLines(ch.singleUseItems),
     ],
@@ -1313,6 +1339,7 @@ export function cardRow(r) {
     ],
     chips: [],
     bands: [
+      ...bannerBand(r, owner),
       ...effectsBand([r.unitId ?? ""]),
       ...controlsBand(r.unitId, r.casualties, r.blessing, {
         formation: formationParts(r),

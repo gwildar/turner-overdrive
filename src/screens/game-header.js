@@ -1,6 +1,6 @@
 import { blastTemplateButton, armyListButton } from "../tools/launchers.js";
 import { PHASES } from "../phases.js";
-import { resetGame, saveFirstTurn } from "../state.js";
+import { resetGame } from "../state.js";
 import { navigate } from "../navigate.js";
 
 // Phase colour maps — full class names so Tailwind can detect them at build time
@@ -79,7 +79,6 @@ export function renderGameHeader({
 export function confirmNewGame() {
   if (confirm("Start a new game? This will reset the round counter.")) {
     resetGame();
-    saveFirstTurn(null);
     navigate("/");
   }
 }

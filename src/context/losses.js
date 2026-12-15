@@ -4,21 +4,20 @@
  * Destroyed, Standard lost; the VP it gives away), and the Scoring step's
  * running totals. Bound by bindFormationControls (src/context/formation.js).
  */
-import { panel, fold, subFold } from "./panel.js";
+import { renderPanel } from "../widgets/render.js";
+import { rowOf } from "./row-view.js";
 import {
   armyLosses,
   casualtiesOf,
   crewKey,
   companionsKey,
 } from "./casualties.js";
-import { unitLabel } from "../utils/unit-name.js";
 import {
   getScores,
   getRound,
   getIsOpponentTurn,
   getScenarioOptions,
 } from "../state.js";
-import { roleTags } from "../utils/roles.js";
 import { bandBody } from "../widgets/blocks.js";
 
 /** Strategic Locations: VP for each location held at the end of a turn */
@@ -194,53 +193,110 @@ function locationsHeld() {
 }
 
 /**
- * The Scoring step's running totals: points still on the table, VP
- * conceded (as if the game ended now), bonuses, locations held
+ * The Scoring step's running totals as rows: points still on the table,
+ * VP conceded (as if the game ended now), locations held, bonuses
  * @param {import("../types").Army} army
  * @param {{ final?: boolean }} [opts] - final: the game is over
+ * @returns {import("../types").PanelView}
  */
-export function renderArmyStatus(army, { final = false } = {}) {
+export function armyStatusView(army, { final = false } = {}) {
   const { totalPoints, pointsLeft, conceded, bonuses } = armyLosses(army);
-  const pct = totalPoints ? Math.round((pointsLeft / totalPoints) * 100) : 100;
   const held = locationsHeld();
-  return panel(
-    "scoring",
-    final ? "Final Score" : "Current Score",
-    `
-      <div class="grid grid-cols-2 gap-2">
-        <div class="p-2 rounded bg-wh-card">
-          <div class="font-mono text-xl text-wh-text">${pointsLeft.toLocaleString()}<span class="text-sm text-wh-muted"> / ${totalPoints.toLocaleString()}</span></div>
-          <div class="text-[10px] uppercase tracking-wide text-wh-muted">points on the table</div>
-        </div>
-        <div class="p-2 rounded bg-wh-card">
-          <div class="font-mono text-xl ${conceded ? "text-wh-red" : "text-wh-text"}" data-vp-conceded>${conceded.toLocaleString()}</div>
-          <div class="text-[10px] uppercase tracking-wide text-wh-muted">VP conceded${final ? "" : ", if the game ended now"}</div>
-        </div>
-      </div>
-      <div class="h-1.5 rounded bg-wh-border overflow-hidden mt-2" aria-hidden="true"><div class="h-full bg-wh-accent" style="width:${pct}%"></div></div>
-      ${
-        held
-          ? `<div class="p-2 rounded bg-wh-card mt-2 text-sm" data-locations>
-        <div class="text-[10px] uppercase tracking-wide text-wh-muted mb-1">${held.label} held</div>
-        <div class="grid grid-cols-2 gap-2 font-mono">
-          <span><span class="text-wh-muted text-xs">You</span> <span class="text-wh-text">${held.total}</span>${held.vpEach ? ` <span class="text-wh-accent text-xs">${held.total * held.vpEach} VP</span>` : ""}${final ? "" : ` <span class="text-wh-muted text-xs">(${held.now} now)</span>`}</span>
-          <span><span class="text-wh-muted text-xs">Opponent</span> <span class="text-wh-text">${held.opponentTotal}</span>${held.vpEach ? ` <span class="text-wh-accent text-xs">${held.opponentTotal * held.vpEach} VP</span>` : ""}</span>
-        </div>
-      </div>`
-          : ""
-      }
-      ${
-        bonuses.length
-          ? `<div class="mt-2 space-y-0.5">${bonuses
-              .map(
-                (b) =>
-                  `<div class="flex justify-between text-xs"><span class="text-wh-muted">${b.label}</span><span class="font-mono text-wh-red">+${b.vp}</span></div>`,
-              )
-              .join("")}</div>`
-          : ""
-      }
-  `,
-  );
+  /**
+   * @param {string} id
+   * @param {string} name
+   * @param {import("../types").Pill[]} pills
+   * @param {import("../types").Line[]} [lines]
+   * @returns {import("../types").RowView}
+   */
+  const row = (id, name, pills, lines = []) => ({
+    unitId: `status:${id}`,
+    name,
+    icons: "",
+    pills,
+    lines,
+    chips: [],
+    bands: [],
+    joined: [],
+  });
+  return {
+    colour: "scoring",
+    title: final ? "Final Score" : "Current Score",
+    rows: [
+      row("points", "Points on the table", [
+        {
+          label: "Pts",
+          value: `${pointsLeft.toLocaleString()} / ${totalPoints.toLocaleString()}`,
+          tint: "accent",
+        },
+      ]),
+      row(
+        "vp",
+        "VP conceded",
+        [
+          {
+            label: "VP",
+            value: conceded.toLocaleString(),
+            tint: conceded ? "shooting" : "muted",
+            data: { vpConceded: "" },
+          },
+        ],
+        final ? [] : [{ text: "if the game ended now", tint: "muted" }],
+      ),
+      ...(held
+        ? [
+            row(
+              "held",
+              `${held.label} held`,
+              [
+                {
+                  label: "You",
+                  value: `${held.total}${held.vpEach ? ` · ${held.total * held.vpEach} VP` : ""}`,
+                  tint: "accent",
+                  // for finding it
+                  data: { locations: "" },
+                },
+                {
+                  label: "Opp",
+                  value: `${held.opponentTotal}${held.vpEach ? ` · ${held.opponentTotal * held.vpEach} VP` : ""}`,
+                  tint: "muted",
+                },
+              ],
+              final ? [] : [{ text: `${held.now} held now`, tint: "muted" }],
+            ),
+          ]
+        : []),
+      ...bonuses.map((b, n) =>
+        row(`bonus:${n}`, b.label, [
+          { label: "VP", value: `+${b.vp}`, tint: "shooting" },
+        ]),
+      ),
+    ],
+  };
+}
+
+/** @param {import("../types").Army} army @param {{ final?: boolean }} [opts] */
+export const renderArmyStatus = (army, opts) =>
+  renderPanel(armyStatusView(army, opts));
+
+/**
+ * A unit on the Losses panel: what's left, and its casualty controls
+ * @param {{ unit: import("../types").Unit, c: import("../types").Casualties }} r
+ * @param {"combat" | "shooting" | "any"} context
+ * @returns {import("../types").RowView}
+ */
+function lossRow({ unit, c }, context) {
+  return rowOf(unit, {
+    chips: [],
+    lines: [
+      {
+        text: `${c.crew ? `machine ${c.max - c.lost}/${c.max} · crew ${c.crew.left}/${c.crew.max} W` : `${c.left}/${c.max} ${c.kind === "models" ? "models" : "W"}${c.companions ? ` · ${c.companions.label.toLowerCase()} ${c.companions.left}/${c.companions.max}` : ""}`} · ${c.points}pts`,
+        tint: "muted",
+      },
+    ],
+    bands: [casualtyBand(unit.id, c, { context })],
+    ...(c.destroyed ? { struck: true } : {}),
+  });
 }
 
 /**
@@ -249,51 +305,47 @@ export function renderArmyStatus(army, { final = false } = {}) {
  * @param {import("../types").Army} army
  * @param {string} [title]
  * @param {"combat" | "shooting" | "any"} [context] - what can be hit now
+ * @returns {import("../types").PanelView}
  */
-export function renderLossesPanel(army, title = "Losses", context = "any") {
+export function lossesView(army, title = "Losses", context = "any") {
   const { rows } = armyLosses(army);
   /** @param {import("../types").Casualties} c */
   const hurt = (c) => c.lost > 0 || c.fleeing || c.destroyed || c.standardLost;
-  /**
-   * @param {{ unit: import("../types").Unit, c: import("../types").Casualties }} r
-   */
-  const row = ({ unit, c }) => `
-    <div class="p-2 rounded bg-wh-card ${c.destroyed ? "opacity-60" : ""}">
-      <div class="flex justify-between items-baseline gap-2 text-sm">
-        <span class="text-wh-text">${unitLabel({ name: unit.name, strength: unit.strength, customName: unit.customName })}${roleTags({ isGeneral: unit.isGeneral, isBSB: unit.isBSB })}</span>
-        <span class="font-mono text-xs text-wh-muted shrink-0">${c.crew ? `machine ${c.max - c.lost}/${c.max} · crew ${c.crew.left}/${c.crew.max} W` : `${c.left}/${c.max} ${c.kind === "models" ? "models" : "W"}${c.companions ? ` · ${c.companions.label.toLowerCase()} ${c.companions.left}/${c.companions.max}` : ""}`} · ${c.points}pts</span>
-      </div>
-      ${renderCasualtyControls(unit.id, c, { context })}
-    </div>`;
   const damaged = rows.filter((r) => hurt(r.c));
   const unharmed = rows.filter((r) => !hurt(r.c));
   const conceded = damaged.reduce((sum, r) => sum + r.c.vp, 0);
-  return fold(
-    "scoring",
+  return {
+    colour: "scoring",
     title,
-    `<div class="space-y-2" data-losses>
-        ${damaged.length ? damaged.map(row).join("") : `<p class="text-xs text-wh-muted">No losses yet.</p>`}
-        ${
-          unharmed.length
-            ? subFold(
-                `Unharmed (${unharmed.length})`,
-                `<div class="space-y-2">${unharmed.map(row).join("")}</div>`,
-                {
-                  key: "unharmed",
-                  open: openFolds.has("unharmed"),
-                  cls: "mt-1",
-                },
-              )
-            : ""
-        }
-      </div>`,
-    {
+    fold: {
       key: "losses",
       open: openFolds.has("losses"),
       summary: `${damaged.length} unit${damaged.length === 1 ? "" : "s"} hit${conceded ? ` · <span class="text-wh-red font-mono">${conceded} VP</span>` : ""}`,
     },
-  );
+    ...(damaged.length
+      ? {}
+      : { intro: `<p class="text-xs text-wh-muted pt-2">No losses yet.</p>` }),
+    rows: damaged.map((r) => lossRow(r, context)),
+    ...(unharmed.length
+      ? {
+          more: {
+            summary: `Unharmed (${unharmed.length})`,
+            key: "unharmed",
+            open: openFolds.has("unharmed"),
+            rows: unharmed.map((r) => lossRow(r, context)),
+          },
+        }
+      : {}),
+  };
 }
+
+/**
+ * @param {import("../types").Army} army
+ * @param {string} [title]
+ * @param {"combat" | "shooting" | "any"} [context]
+ */
+export const renderLossesPanel = (army, title, context) =>
+  renderPanel(lossesView(army, title, context));
 
 /** Folded sections left open (Losses, Unharmed): kept across re-renders */
 const openFolds = new Set();

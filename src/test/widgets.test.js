@@ -6,6 +6,8 @@ import { describe, it, expect } from "vitest";
 import { renderPanel, renderRow } from "../widgets/render.js";
 import { pill } from "../widgets/blocks.js";
 import { ITEM_TYPES } from "../data/item-types.js";
+import { defined } from "./typed.js";
+import { plainChip } from "../context/chips.js";
 
 /** @returns {import("../types").RowView} */
 const row = (/** @type {Partial<import("../types").RowView>} */ over = {}) => ({
@@ -58,6 +60,27 @@ describe("the panel", () => {
     expect(html).toContain("<table></table>");
   });
 
+  it("folds more rows away under a summary, edge to edge like the rest", () => {
+    const d = dom(
+      renderPanel(
+        view({
+          more: {
+            summary: "Unharmed (1)",
+            key: "unharmed",
+            open: false,
+            rows: [row({ unitId: "u9", name: "Bombard" })],
+          },
+        }),
+      ),
+    );
+    const fold = d.querySelector('details[data-fold="unharmed"]');
+    expect(fold?.querySelector("summary")?.textContent).toContain(
+      "Unharmed (1)",
+    );
+    expect(fold?.querySelector('[data-card="u9"]')).not.toBeNull();
+    expect(fold?.hasAttribute("open")).toBe(false);
+  });
+
   it("sets what follows the units apart from the last one, as units are", () => {
     const d = dom(renderPanel(view({ after: "<table></table>" })));
     expect(d.querySelector("[data-after]")?.innerHTML).toContain("<table>");
@@ -105,7 +128,7 @@ describe("a unit row", () => {
     expect(d.querySelector("[data-row-pills]")?.className).toContain("min-w-0");
   });
 
-  it("shows a joined character after the unit, with no indent", () => {
+  it("shows a joined character after the unit, named once, with no indent", () => {
     const d = dom(
       renderRow(
         row({
@@ -124,11 +147,11 @@ describe("a unit row", () => {
       ),
     );
     const text = d.textContent?.replace(/\s+/g, " ") ?? "";
-    expect(text).toMatch(
-      /Knights of the Realm x7.*\u21B3 Joined: Paladin 🚩.*Paladin/,
-    );
-    const strip = d.querySelector("[data-joined]")?.firstElementChild;
-    expect(strip?.className).toContain("text-wh-muted");
+    expect(text).toMatch(/Knights of the Realm x7.*\u21B3 Joined: Paladin 🚩/);
+    // the strip is its head: its name once, its Ld beside it
+    expect(text.match(/Paladin/g)).toHaveLength(1);
+    const strip = defined(d.querySelector("[data-joined] [data-row='c1']"));
+    expect(strip.querySelector("[data-row-pills]")?.textContent).toContain("8");
     expect(d.innerHTML).not.toMatch(/\b(pl|ml)-\d/);
   });
 
@@ -142,19 +165,20 @@ describe("a unit row", () => {
               name: "Paladin",
               count: "",
               pills: [{ label: "Ld", value: "8", tint: "accent" }],
+              lines: [{ text: "T:4 W:3" }],
             }),
           ],
         }),
       ),
     );
-    const joined = d.querySelector("[data-joined]");
-    expect(joined?.querySelector("[data-row='c1']")).not.toBeNull();
-    const strip = joined?.firstElementChild;
-    expect(strip?.textContent).toMatch(/^\u21B3 Joined: Paladin/);
-    expect(strip?.className).toContain("bg-wh-joined-head");
-    expect(joined?.querySelector("[data-row='c1']")?.className).toContain(
-      "bg-wh-joined",
-    );
+    const joined = defined(d.querySelector("[data-joined]"));
+    const strip = defined(joined.querySelector("[data-row='c1']"));
+    expect(strip.textContent).toMatch(/^\u21B3 Joined: Paladin/);
+    expect(strip.className).toContain("bg-wh-joined-head");
+    // its own lines below, on the joined ground
+    const own = defined(strip.nextElementSibling);
+    expect(own.textContent).toContain("T:4 W:3");
+    expect(own.className).toMatch(/\bbg-wh-joined\b/);
     // a unit's lines dark grey, not black
     expect(d.innerHTML).not.toContain("border-black");
     expect(d.innerHTML).toContain("border-wh-line");
@@ -170,7 +194,8 @@ describe("a unit row", () => {
         }),
       ),
     );
-    expect(d.querySelectorAll("[data-row-name]")).toHaveLength(1);
+    expect(d.querySelectorAll("[data-joined] [data-row-name]")).toHaveLength(1);
+    expect(d.querySelector("[data-joined]")?.children).toHaveLength(1);
     expect(d.textContent).toContain("Joined: Paladin 🚩");
   });
 
@@ -212,5 +237,35 @@ describe("a pill", () => {
 describe("banners", () => {
   it("have the white flag; the red one is the BSB's", () => {
     expect(ITEM_TYPES.banner.icon).toBe("🏳️");
+  });
+});
+
+describe("a weapon line", () => {
+  it("keeps its rules and notes in its one row, after its name", () => {
+    const d = dom(
+      renderRow(
+        row({
+          bands: [
+            {
+              kind: "weapons",
+              weapons: [
+                {
+                  cells: [{ text: "S6" }, { text: "AP-2" }],
+                  name: "Lance",
+                  chips: [defined(plainChip("Armour Bane (1)", "Paladin"))],
+                  notes: [{ text: "Charge turn only", tint: "muted" }],
+                },
+              ],
+            },
+          ],
+        }),
+      ),
+    );
+    const weapon = defined(d.querySelector("[data-weapon]"));
+    // one row: the stats, the name, its rule, its note
+    expect(weapon.children).toHaveLength(1);
+    expect(weapon.textContent?.replace(/\s+/g, " ")).toMatch(
+      /S6 AP-2 Lance.*Armour Bane \(1\).*Charge turn only/,
+    );
   });
 });

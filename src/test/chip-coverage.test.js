@@ -518,10 +518,10 @@ it("the opponent's Strategy: Your Units have T, W, saves, Ld aids and losses", (
   const units = defined(
     defined(
       findAll(getApp(), "main h3").find((h) => h.textContent === "Your Units"),
-    ).closest("div"),
+    ).closest("section"),
   );
   expect(units.textContent).toContain("T:");
-  expect(units.querySelector("[data-casualty-row]")).toBeTruthy();
+  expect(units.querySelector("[data-casualty-unit]")).toBeTruthy();
   // Inspiring Presence and Hold Your Ground, by the General and BSB
   expect(
     units.querySelector('[data-info="aid:inspiring-presence"]'),

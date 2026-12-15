@@ -1417,8 +1417,10 @@ describe("Charge ranges with assigned characters", () => {
     expect(chargePanel.textContent?.replace(/\s+/g, " ")).toMatch(
       /Knights Errant.*Joined: Paladin/,
     );
-    const paladinRow = findAll(chargePanel, "[data-row-name]").find((n) =>
-      n.textContent?.trim().startsWith("Paladin"),
+    const paladinRow = findAll(chargePanel, "[data-row-name]").find(
+      (n) =>
+        n.textContent?.trim().startsWith("Paladin") &&
+        !n.closest("[data-joined]"),
     );
     expect(paladinRow).toBeFalsy();
   });
@@ -1891,9 +1893,9 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
       ),
     );
     const joined = (/** @type {string} */ name) =>
-      findAll(panel, "[data-row]").find((r) =>
-        r.querySelector("[data-row-name]")?.textContent?.startsWith(name),
-      );
+      findAll(panel, "[data-joined] [data-row-name]")
+        .find((n) => n.textContent?.startsWith(name))
+        ?.closest("[data-card]");
     expect(
       joined(general.name)?.querySelector(
         '[data-info="aid:inspiring-presence"]',

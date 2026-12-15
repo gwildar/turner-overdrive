@@ -14,7 +14,6 @@ import {
 import { getAllSubPhases, PHASES } from "../phases.js";
 import { renderGameScreen } from "../screens/game.js";
 import { unitsView } from "../context/chips.js";
-import { regrowBands } from "../context/losses.js";
 import { startOfTurnRollsView } from "../context/effects.js";
 import fs from "node:fs";
 import { bbToList } from "../parsers/from-battle-builder.js";
@@ -24,7 +23,9 @@ import {
   leadershipView,
   combatView,
   blessingControl,
+  defensiveView,
 } from "../context/combat-weapons.js";
+import { lossesView, armyStatusView, regrowBands } from "../context/losses.js";
 import { movementStatsView, reserveMoveView } from "../context/movement.js";
 import { chargeView } from "../context/charge.js";
 import { fleeView } from "../context/flee.js";
@@ -557,7 +558,7 @@ describe("The Blessing of the Lady control", () => {
       blessingControl({ has: false, lost: false, earned: false }, "u1"),
     ).toMatchObject({
       look: "pending",
-      note: "not yet earned (Reclaimed Glory)",
+      note: "not yet earned",
       data: { blessingAction: "gain" },
     });
   });
@@ -589,5 +590,76 @@ describe("The Blessing of the Lady control", () => {
     expect(controlsOf("Damsel").controls.map((c) => c.label)).toContain(
       "\u271D Blessing of the Lady",
     );
+  });
+});
+
+describe("Your Units (their shooting and magic)", () => {
+  const view = () => exiles("shooting", "shooting", (a) => defensiveView(a));
+
+  it("a row per unit: Ld pill, defences, and its loss controls", () => {
+    const row = rowNamed(view(), "Yeomen Guard");
+    expect(row.count).toBe("x33");
+    expect(row.pills.map((p) => p.label)).toEqual(["Ld"]);
+    expect(row.lines[0].text).toMatch(/T:3/);
+    const controls = row.bands.find((b) => b.kind === "controls");
+    if (controls?.kind !== "controls") throw new Error("no controls");
+    expect(controls.counters?.[0]).toMatchObject({
+      label: "Models",
+      minus: { casualtyUnit: row.unitId },
+    });
+  });
+
+  it("a war machine loses the machine's Wounds here", () => {
+    const row = rowNamed(view(), "Bombard");
+    const controls = row.bands.find((b) => b.kind === "controls");
+    if (controls?.kind !== "controls") throw new Error("no controls");
+    expect((controls.counters ?? []).map((c) => c.label)).toContain("Machine");
+  });
+});
+
+describe("Losses", () => {
+  it("damaged units as rows with their controls and VP; the rest folded under Unharmed", () => {
+    localStorage.clear();
+    const army = loadArmy("bretonnian-exiles");
+    const yeomen = army.units.find((u) => u.name === "Yeoman Guard");
+    saveUnitStatus(yeomen?.id ?? "", "destroyed", true);
+    const view = lossesView(army);
+    expect(view.fold?.key).toBe("losses");
+    expect(view.fold?.summary).toMatch(/^1 unit hit/);
+    expect(view.rows.map((r) => r.name)).toEqual(["Yeomen Guard"]);
+    const controls = view.rows[0].bands.find((b) => b.kind === "controls");
+    if (controls?.kind !== "controls") throw new Error("no controls");
+    expect(controls.lines?.[0]?.text).toMatch(/VP conceded/);
+    expect(view.rows[0].struck).toBe(true);
+    expect(view.more?.summary).toMatch(/Unharmed \(\d+\)/);
+  });
+
+  it("no losses yet: a note, and every unit under Unharmed", () => {
+    localStorage.clear();
+    const view = lossesView(loadArmy("bretonnian-exiles"));
+    expect(view.rows).toEqual([]);
+    expect(view.intro).toMatch(/No losses yet/);
+  });
+});
+
+describe("Army Status", () => {
+  it("its totals as rows with pills: points on the table, VP conceded", () => {
+    localStorage.clear();
+    const view = armyStatusView(loadArmy("bretonnian-exiles"));
+    expect(view.title).toBe("Current Score");
+    const vp = view.rows.find((r) => r.name === "VP conceded");
+    expect(vp?.pills[0]).toMatchObject({ label: "VP", value: "0" });
+    expect(
+      view.rows.find((r) => r.name === "Points on the table")?.pills[0].label,
+    ).toBe("Pts");
+  });
+});
+
+describe("the opponent's Movement", () => {
+  it("shows your charges folded away", () => {
+    const view = exiles("charge", "movement", (a) =>
+      chargeView(a, { folded: true }),
+    );
+    expect(view.fold).toBeDefined();
   });
 });

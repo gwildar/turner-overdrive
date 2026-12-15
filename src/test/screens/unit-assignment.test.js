@@ -7,6 +7,7 @@ import {
   saveCharacterAssignments,
   saveFormationWidth,
   saveSupplementVersion,
+  getCharacterAssignments,
 } from "../../state.js";
 import { getApp, loadArmy } from "../helpers.js";
 import * as Nav from "../../navigate.js";
@@ -35,12 +36,12 @@ describe("Unit assignment screen", () => {
     );
     select.value = char.id;
     select.dispatchEvent(new Event("change"));
-    const card = find(getApp(), `[data-unit-id="${unit.id}"]`);
+    const card = find(getApp(), `[data-card="${unit.id}"]`);
     expect(
-      card.querySelector(`[data-assigned-char="${char.id}"]`),
+      card.querySelector(`[data-joined] [data-card="${char.id}"]`),
     ).toBeTruthy();
     expect(
-      getApp().querySelector(`#solo-chars [data-char-id="${char.id}"]`),
+      getApp().querySelector(`#solo-chars [data-card="${char.id}"]`),
     ).toBeNull();
   });
 
@@ -58,13 +59,13 @@ describe("Unit assignment screen", () => {
     select.value = char.id;
     select.dispatchEvent(new Event("change"));
     expect(
-      find(getApp(), `[data-unit-id="${first.id}"]`).querySelector(
-        `[data-assigned-char="${char.id}"]`,
+      find(getApp(), `[data-card="${first.id}"]`).querySelector(
+        `[data-joined] [data-card="${char.id}"]`,
       ),
     ).toBeNull();
     expect(
-      find(getApp(), `[data-unit-id="${second.id}"]`).querySelector(
-        `[data-assigned-char="${char.id}"]`,
+      find(getApp(), `[data-card="${second.id}"]`).querySelector(
+        `[data-joined] [data-card="${char.id}"]`,
       ),
     ).toBeTruthy();
   });
@@ -75,16 +76,16 @@ describe("Unit assignment screen", () => {
     saveCharacterAssignments({ [char.id]: unit.id });
     renderUnitAssignmentScreen(army);
     /** @type {HTMLElement} */ (
-      getApp().querySelector(`.remove-char-btn[data-char-id="${char.id}"]`)
+      getApp().querySelector(`[data-remove-char="${char.id}"]`)
     ).click();
     expect(
-      getApp().querySelector(`#solo-chars [data-char-id="${char.id}"]`),
+      getApp().querySelector(`#solo-chars [data-card="${char.id}"]`),
     ).toBeTruthy();
   });
 
   it("renders a card for each character unit", () => {
     renderUnitAssignmentScreen(army);
-    const charCards = getApp().querySelectorAll("#solo-chars [data-char-id]");
+    const charCards = getApp().querySelectorAll("#solo-chars [data-card]");
     const charUnits = army.units.filter((u) =>
       ["characters", "lords", "heroes"].includes(u.category),
     );
@@ -93,7 +94,9 @@ describe("Unit assignment screen", () => {
 
   it("renders a card for each non-character unit", () => {
     renderUnitAssignmentScreen(army);
-    const dropZones = getApp().querySelectorAll("[data-unit-id]");
+    const dropZones = getApp().querySelectorAll(
+      "#units-list section > [data-card]",
+    );
     const regularUnits = army.units.filter(
       (u) => !["characters", "lords", "heroes"].includes(u.category),
     );
@@ -108,7 +111,7 @@ describe("Unit assignment screen", () => {
     );
     if (!charWithItems) return;
     renderUnitAssignmentScreen(army);
-    const card = find(getApp(), `[data-char-id="${charWithItems.id}"]`);
+    const card = find(getApp(), `[data-card="${charWithItems.id}"]`);
     expect(card.textContent).toContain(charWithItems.magicItems[0].name);
   });
 
@@ -128,9 +131,9 @@ describe("Unit assignment screen", () => {
     renderUnitAssignmentScreen(army);
     const solo = find(getApp(), "#solo-chars");
     expect(solo.querySelector(`[data-char-id="${char.id}"]`)).toBeNull();
-    const unitZone = find(getApp(), `[data-unit-id="${unit.id}"]`);
+    const unitZone = find(getApp(), `[data-card="${unit.id}"]`);
     expect(
-      unitZone.querySelector(`[data-assigned-char="${char.id}"]`),
+      unitZone.querySelector(`[data-joined] [data-card="${char.id}"]`),
     ).toBeTruthy();
   });
 
@@ -158,29 +161,32 @@ describe("Unit assignment screen", () => {
     expect(getApp().querySelector("footer #next-btn")).toBeTruthy();
   });
 
-  it("shows GENERAL tag on the general's character card", () => {
+  it("shows 👑 on on the general's character card", () => {
     renderUnitAssignmentScreen(army);
-    const cards = findAll(getApp(), "#solo-chars [data-char-id]");
-    const generalCard = cards.find((c) => c.textContent.includes("GENERAL"));
+    const cards = findAll(getApp(), "#solo-chars [data-card]");
+    const generalCard = cards.find((c) => c.textContent.includes("\u{1F451}"));
     expect(generalCard).toBeTruthy();
   });
 
-  it("shows BSB tag on the BSB character card", () => {
+  it("shows 🚩 on on the BSB character card", () => {
     renderUnitAssignmentScreen(army);
-    const cards = findAll(getApp(), "#solo-chars [data-char-id]");
-    const bsbCard = cards.find((c) => c.textContent.includes("BSB"));
+    const cards = findAll(getApp(), "#solo-chars [data-card]");
+    const bsbCard = cards.find((c) => c.textContent.includes("\u{1F6A9}"));
     expect(bsbCard).toBeTruthy();
   });
 
-  it("shows GENERAL tag on assigned char row after assignment", () => {
+  it("shows 👑 on on assigned char row after assignment", () => {
     const general = army.units.find((u) => u.isGeneral);
     const unit = army.units.find(
       (u) => !["characters", "lords", "heroes"].includes(u.category),
     );
     saveCharacterAssignments({ [general.id]: unit.id });
     renderUnitAssignmentScreen(army);
-    const assignedRow = find(getApp(), `[data-assigned-char="${general.id}"]`);
-    expect(assignedRow.textContent).toContain("GENERAL");
+    const assignedRow = find(
+      getApp(),
+      `[data-joined] [data-card="${general.id}"]`,
+    );
+    expect(assignedRow.textContent).toContain("\u{1F451}");
   });
 });
 
@@ -272,7 +278,7 @@ describe("Formations: a Cauldron of Blood in the Witch Elves' ranks", () => {
   });
   afterEach(() => saveSupplementVersion("de-renegade", "v1.5"));
 
-  const card = () => find(getApp(), `[data-unit-id="${witchElves.id}"]`);
+  const card = () => find(getApp(), `[data-card="${witchElves.id}"]`);
 
   it("draws the Cauldron as one block in the ranks", () => {
     renderUnitAssignmentScreen(army);
@@ -329,5 +335,38 @@ describe("Formations: a Cauldron of Blood in the Witch Elves' ranks", () => {
     find(card(), '[data-width-unit][data-delta="-1"]').click();
     expect(find(card(), "[data-formation-width]").textContent).toBe("3");
     expect(getFormations()[witchElves.id]).toBe(3);
+  });
+});
+
+describe("Formations' unit lists", () => {
+  it("are shared panels: flat rows, a joined character under its unit", () => {
+    const army = loadArmy("bretonnia");
+    const char = defined(army.units.find((u) => u.category === "characters"));
+    const unit = defined(army.units.find((u) => u.category !== "characters"));
+    saveCharacterAssignments({ [char.id]: unit.id });
+    renderUnitAssignmentScreen(army);
+    const card = find(getApp(), `#units-list [data-card="${unit.id}"]`);
+    expect(defined(card.querySelector("[data-row]")).className).toContain(
+      "border-wh-line",
+    );
+    expect(
+      card.querySelector(`[data-joined] [data-card="${char.id}"]`),
+    ).toBeTruthy();
+    expect(getApp().querySelector("main div.rounded.bg-wh-card")).toBeNull();
+  });
+
+  it("Remove takes a character out of its unit", () => {
+    const army = loadArmy("bretonnia");
+    const char = defined(army.units.find((u) => u.category === "characters"));
+    const unit = defined(army.units.find((u) => u.category !== "characters"));
+    saveCharacterAssignments({ [char.id]: unit.id });
+    renderUnitAssignmentScreen(army);
+    /** @type {HTMLElement} */ (
+      find(getApp(), `[data-remove-char="${char.id}"]`)
+    ).click();
+    expect(getCharacterAssignments()[char.id]).toBeUndefined();
+    expect(
+      getApp().querySelector(`#solo-chars [data-card="${char.id}"]`),
+    ).toBeTruthy();
   });
 });

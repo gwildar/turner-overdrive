@@ -20,43 +20,33 @@ import {
 } from "../utils/formations.js";
 import { hasRule } from "../helpers.js";
 import { navigate } from "../navigate.js";
-import { displayUnitName } from "../utils/unit-name.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getCasters } from "../army.js";
 import { getApp, renderScreen } from "./_app.js";
-import { roleTags } from "../utils/roles.js";
 import { navFooter } from "./nav-footer.js";
 import { byId, dataOf } from "../dom.js";
+import { renderPanel } from "../widgets/render.js";
+import { rowOf } from "../context/row-view.js";
 
 /**
+ * A unit's magic items, as a muted line
  * @param {import("../types").Unit} unit
- * @returns {string}
+ * @returns {import("../types").Line[]}
  */
-function renderMagicItemNames(unit) {
-  if (!unit.magicItems?.length) return "";
-  const names = unit.magicItems.map((i) => i.name).join(", ");
-  return `<div class="text-wh-muted text-[10px] mt-0.5">${names}</div>`;
+function itemLines(unit) {
+  if (!unit.magicItems?.length) return [];
+  return [
+    { text: unit.magicItems.map((i) => i.name).join(", "), tint: "muted" },
+  ];
 }
 
 /**
+ * A character on its own
  * @param {import("../types").Unit} char
- * @returns {string}
+ * @returns {import("../types").RowView}
  */
-function renderCharTags(char) {
-  return roleTags(char);
-}
-
-/**
- * @param {import("../types").Unit} char
- * @returns {string}
- */
-function renderCharCard(char) {
-  return `
-    <div class="p-2 rounded bg-wh-card border border-wh-border" data-char-id="${char.id}">
-      <div class="text-sm font-semibold text-wh-text">${char.name}${renderCharTags(char)}</div>
-      ${renderMagicItemNames(char)}
-    </div>
-  `;
+function charRow(char) {
+  return rowOf(char, { chips: [], lines: itemLines(char) });
 }
 
 /**
@@ -114,18 +104,30 @@ function renderAddCharacter(unit, characters, unitOf) {
 }
 
 /**
+ * A character with a unit, under it: Remove sends it off on its own
  * @param {import("../types").Unit} char
- * @returns {string}
+ * @returns {import("../types").RowView}
  */
-function renderAssignedChar(char) {
-  return `
-    <div class="flex items-center justify-between gap-2 mt-1.5 pl-2 pr-1 py-1 rounded bg-wh-card text-sm text-wh-accent"
-      data-assigned-char="${char.id}">
-      <span>${char.name}${renderCharTags(char)}</span>
-      <button type="button" class="remove-char-btn shrink-0 inline-flex items-center gap-1 h-8 px-3 rounded border border-wh-border text-xs text-wh-muted hover:border-wh-red hover:text-wh-red"
-        data-char-id="${char.id}" aria-label="Remove ${char.name} from this unit">✕ Remove</button>
-    </div>
-  `;
+function assignedRow(char) {
+  return rowOf(char, {
+    chips: [],
+    lines: itemLines(char),
+    bands: [
+      {
+        kind: "controls",
+        counters: [],
+        controls: [
+          {
+            label: "\u2715 Remove",
+            data: { removeChar: char.id },
+            title: `Remove ${char.name} from this unit`,
+            look: "danger",
+          },
+        ],
+        lines: [],
+      },
+    ],
+  });
 }
 
 const CHIP = "text-[10px] rounded-full border px-1.5 py-px";
@@ -354,35 +356,47 @@ function renderRankChips(unit) {
 }
 
 /**
+ * A unit's row: its troop type and rank rules, items, "+ Add character",
+ * its formation (the switch, width, the block as dots, its Rank Bonus),
+ * then the characters with it
  * @param {import("../types").Unit} unit
  * @param {import("../types").Unit[]} assignedChars
  * @param {string} addCharacter - the unit's "+ Add character" control
- * @returns {string}
+ * @returns {import("../types").RowView}
  */
-function renderUnitCard(unit, assignedChars, addCharacter) {
+function unitRow(unit, assignedChars, addCharacter) {
   const formation = formationOf(unit, assignedChars, { atStart: true });
-  return `
-    <div class="p-2 rounded border border-wh-border bg-wh-surface mb-2 unit-card"
-      data-unit-id="${unit.id}">
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span class="text-sm font-semibold text-wh-text">${displayUnitName(unit.name, unit.strength)}</span>
-        ${formation ? renderRankChips(unit) : ""}
-      </div>
-      ${renderMagicItemNames(unit)}
-      <div class="assigned-chars">
-        ${assignedChars.map(renderAssignedChar).join("")}
-      </div>
-      ${addCharacter}
-      ${
-        formation
-          ? renderFormation(unit, formation)
-          : // no ranks to count (Skirmishers): what it may switch to
-            renderModeSwitch(unit)
-            ? `<div class="mt-2 space-y-1.5">${renderModeSwitch(unit)}<div class="text-xs font-mono text-wh-muted">${FORMATION_NAMES[formationNow(unit) ?? ""] ?? ""} · no Rank Bonus</div></div>`
-            : ""
-      }
-    </div>
-  `;
+  const chips = formation ? renderRankChips(unit) : "";
+  // the formation is this screen's own drawing: a band of its own
+  const drawing = formation
+    ? renderFormation(unit, formation)
+    : // no ranks to count (Skirmishers): what it may switch to
+      renderModeSwitch(unit)
+      ? `<div class="space-y-1.5">${renderModeSwitch(unit)}<div class="text-xs font-mono text-wh-muted">${FORMATION_NAMES[formationNow(unit) ?? ""] ?? ""} · no Rank Bonus</div></div>`
+      : "";
+  return rowOf(unit, {
+    chips: [],
+    lines: [
+      ...(chips
+        ? [{ text: `<span class="flex gap-1.5 flex-wrap">${chips}</span>` }]
+        : []),
+      ...itemLines(unit),
+    ],
+    bands: [
+      ...(addCharacter
+        ? [
+            {
+              kind: /** @type {const} */ ("lines"),
+              lines: [{ text: addCharacter }],
+            },
+          ]
+        : []),
+      ...(drawing
+        ? [{ kind: /** @type {const} */ ("lines"), lines: [{ text: drawing }] }]
+        : []),
+    ],
+    joined: assignedChars.map(assignedRow),
+  });
 }
 
 /**
@@ -410,26 +424,22 @@ export function renderUnitAssignmentScreen(army) {
             <h2 class="text-2xl font-bold text-wh-text">Formations</h2>
             <p class="text-xs text-wh-muted mt-0.5">How wide each unit is deployed, for its Rank Bonus, and which characters join it.</p>
           </div>
-          ${
-            unassignedChars.length
-              ? `<h3 class="text-xs font-bold text-wh-muted mb-2 uppercase tracking-wide">Characters on their own</h3>
-          <div id="solo-chars" class="grid gap-2 mb-4">
-            ${unassignedChars.map(renderCharCard).join("")}
-          </div>`
-              : ""
-          }
-          <h3 class="text-xs font-bold text-wh-muted mb-2 uppercase tracking-wide">Units</h3>
-          <div id="units-list">
-            ${regularUnits
-              .map((unit) =>
-                renderUnitCard(
-                  unit,
-                  joinedTo(unit.id),
-                  renderAddCharacter(unit, characters, unitOf),
-                ),
-              )
-              .join("")}
-          </div>
+          <div id="solo-chars">${renderPanel({
+            colour: "phase",
+            title: "Characters on their own",
+            rows: unassignedChars.map(charRow),
+          })}</div>
+          <div id="units-list">${renderPanel({
+            colour: "phase",
+            title: "Units",
+            rows: regularUnits.map((unit) =>
+              unitRow(
+                unit,
+                joinedTo(unit.id),
+                renderAddCharacter(unit, characters, unitOf),
+              ),
+            ),
+          })}</div>
         </main>
         ${navFooter()}
       </div>
@@ -509,11 +519,11 @@ function bindFormationsScreen(army) {
   });
 
   /** @type {NodeListOf<HTMLElement>} */ (
-    document.querySelectorAll(".remove-char-btn")
+    document.querySelectorAll("[data-remove-char]")
   ).forEach((btn) => {
     btn.addEventListener("click", () => {
       const assignments = getCharacterAssignments();
-      delete assignments[dataOf(btn, "charId")];
+      delete assignments[dataOf(btn, "removeChar")];
       saveCharacterAssignments(assignments);
       renderUnitAssignmentScreen(army);
     });

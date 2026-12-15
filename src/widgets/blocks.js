@@ -70,6 +70,18 @@ export function lines(ls) {
     .join("");
 }
 
+/**
+ * A line as a span, in a row with others (a weapon's "Charge turn only")
+ * @param {import("../types").Line} l
+ */
+function inlineNote(l) {
+  const body = `${l.icon ? `${l.icon} ` : ""}${l.lead ? `<span class="font-semibold">${l.lead}:</span> ` : ""}${l.text}`;
+  const look = `font-sans text-xs ${l.tint ? TEXT[l.tint] : "text-wh-text"}`;
+  return l.info
+    ? `<button type="button" data-info="${escapeAttr(l.info)}" class="${look} hover:brightness-125">${body}</button>`
+    : `<span class="${look}">${body}</span>`;
+}
+
 /** camelCase hooks as data-* attributes */
 const hooks = (/** @type {Record<string, string>} */ data) =>
   Object.entries(data)
@@ -147,10 +159,12 @@ function pips(c, p) {
  * @param {import("../types").WeaponLine[]} ws
  */
 export function weaponLines(ws) {
+  // its rules and notes follow its name in the one row, wrapping only
+  // when there's no room
   return ws
     .map(
       (w) =>
-        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5" data-weapon><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join(" ")} <span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}</div>${w.chips.length ? `<div class="flex flex-wrap gap-x-3 gap-y-0.5">${w.chips.map((c) => renderChip(c, { faint: true })).join("")}</div>` : ""}${w.notes ? lines(w.notes) : ""}</div>`,
+        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5" data-weapon><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join(" ")} <span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}${w.chips.map((c) => `<span class="font-sans">${renderChip(c, { faint: true })}</span>`).join("")}${(w.notes ?? []).map(inlineNote).join("")}</div></div>`,
     )
     .join("");
 }

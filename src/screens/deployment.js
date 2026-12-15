@@ -9,6 +9,8 @@ import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId } from "../dom.js";
+import { renderPanel } from "../widgets/render.js";
+import { rowOf } from "../context/row-view.js";
 
 const DEPLOYMENT_RULE_IDS = [
   "scouts",
@@ -72,27 +74,20 @@ function renderExplainer() {
 }
 
 /**
+ * A unit's row: each of these rules of its, named, with what it says
  * @param {import("../types").Unit} unit
- * @returns {string}
+ * @param {import("../types").ResolvedRule[]} rules
+ * @returns {import("../types").RowView}
  */
-function renderUnitCard(unit) {
-  const rules = getDeploymentRules(unit);
-  return `
-    <div class="p-2 rounded border border-wh-border bg-wh-card mb-2">
-      <div class="text-sm font-semibold text-wh-text">${unit.name}</div>
-      ${rules
-        .map((r) => {
-          const desc = ruleDescription(r);
-          return `
-          <div class="mt-1">
-            <span class="text-xs text-wh-accent font-semibold">${r.displayName}</span>
-            ${desc ? `<div class="text-xs text-wh-muted mt-0.5">${desc}</div>` : ""}
-          </div>
-        `;
-        })
-        .join("")}
-    </div>
-  `;
+function deploymentRow(unit, rules) {
+  return rowOf(unit, {
+    chips: [],
+    lines: rules.map((r) => ({
+      lead: r.displayName,
+      text: ruleDescription(r),
+      tint: /** @type {const} */ ("accent"),
+    })),
+  });
 }
 
 /**
@@ -125,51 +120,33 @@ function renderDeploymentCards(army) {
 }
 
 /**
+ * Units with a deployment rule (Scouts, Vanguard, Ambushers…)
  * @param {import("../types").Army} army
  * @returns {string}
  */
 function renderDeploymentUnits(army) {
-  const units = army.units.filter((u) => getDeploymentRules(u).length > 0);
-  if (units.length === 0) return "";
-  return `
-    <div>
-      <h3 class="text-xs font-bold text-wh-muted mb-2 uppercase tracking-wide">Deployment Rules</h3>
-      ${units.map(renderUnitCard).join("")}
-    </div>
-  `;
+  return renderPanel({
+    colour: "phase",
+    title: "Deployment Rules",
+    rows: army.units
+      .filter((u) => getDeploymentRules(u).length > 0)
+      .map((u) => deploymentRow(u, getDeploymentRules(u))),
+  });
 }
 
 /**
+ * Units with a rule for after deployment (The Arrow of Kurnous)
  * @param {import("../types").Army} army
  * @returns {string}
  */
 function renderPostDeploymentUnits(army) {
-  const units = army.units.filter((u) => getPostDeploymentRules(u).length > 0);
-  if (units.length === 0) return "";
-  const cardsHtml = units
-    .map((unit) => {
-      const rules = getPostDeploymentRules(unit);
-      return rules
-        .map((r) => {
-          const desc = ruleDescription(r);
-          return `
-          <div class="p-2 rounded border border-wh-border bg-wh-card mb-2">
-            <div class="text-sm font-semibold text-wh-text">${unit.name}</div>
-            <div class="mt-1">
-              <span class="text-xs text-wh-accent font-semibold">${r.displayName}</span>
-              ${desc ? `<div class="text-xs text-wh-muted mt-0.5">${desc}</div>` : ""}
-            </div>
-          </div>`;
-        })
-        .join("");
-    })
-    .join("");
-  return `
-    <div class="mt-4">
-      <h3 class="text-xs font-bold text-wh-muted mb-2 uppercase tracking-wide">After Deployment</h3>
-      ${cardsHtml}
-    </div>
-  `;
+  return renderPanel({
+    colour: "phase",
+    title: "After Deployment",
+    rows: army.units
+      .filter((u) => getPostDeploymentRules(u).length > 0)
+      .map((u) => deploymentRow(u, getPostDeploymentRules(u))),
+  });
 }
 
 /**

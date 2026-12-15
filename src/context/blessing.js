@@ -70,6 +70,17 @@ export function prayedForBlessing(unit) {
 }
 
 /**
+ * Whether marking a unit Fleeing takes its Blessing away: it has the
+ * Blessing now, from praying (Exiles: earned), and can lose it (not a
+ * Grail Vow)
+ * @param {import("../types").Army} army
+ * @param {import("../types").Unit} unit
+ */
+export function fleeingLosesBlessing(army, unit) {
+  return prayedForBlessing(unit) && isBlessed(army, unit);
+}
+
+/**
  * A unit's ward save, with the Blessing when it has it now
  * @param {import("../types").Army} army
  * @param {import("../types").Unit} unit

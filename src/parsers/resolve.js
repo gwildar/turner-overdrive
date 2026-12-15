@@ -573,6 +573,7 @@ export function resolveWeapons(
             attacks: null,
             reservedAttacks: null,
             choiceOf: weapon.name,
+            ...(weapon.chargeOnly ? { chargeOnly: true } : {}),
           });
         continue;
       }
@@ -585,6 +586,7 @@ export function resolveWeapons(
           magical: false,
           attacks: weapon.attacks || null,
           reservedAttacks: weapon.reservedAttacks || null,
+          ...(weapon.chargeOnly ? { chargeOnly: true } : {}),
           ...(weapon.attacksFrom ? { attacksFrom: weapon.attacksFrom } : {}),
           ...(weapon.bonusAttacks ? { bonusAttacks: weapon.bonusAttacks } : {}),
           ...(weapon.optionalAttacks
@@ -599,8 +601,8 @@ export function resolveWeapons(
   // Default to hand weapon if nothing matched; and a model whose weapons
   // only work on the turn it charges (a lance) has its hand weapon for the
   // other rounds: Old World Builder lists some lords with just "Lance"
-  /** @param {{ rules: string[] }} w */
-  const chargeOnly = (w) => weaponHasRule(w, "charge turn only");
+  /** @param {{ chargeOnly?: boolean }} w */
+  const chargeOnly = (w) => Boolean(w.chargeOnly);
   if (weapons.length === 0 || weapons.every(chargeOnly)) {
     weapons.unshift({
       name: "Hand Weapon",

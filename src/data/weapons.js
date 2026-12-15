@@ -1416,12 +1416,14 @@ export const COMBAT_WEAPONS = {
   },
   lance: {
     name: "Lance",
+    chargeOnly: true,
     s: "S+2",
     ap: "-2",
     rules: ["Armour Bane (1). Charge turn only."],
   },
   "cavalry spear": {
     name: "Cavalry Spear",
+    chargeOnly: true,
     s: "S+1",
     ap: "-1",
     rules: ["Fight In Extra Rank. Charge turn only."],
@@ -1436,6 +1438,7 @@ export const COMBAT_WEAPONS = {
   },
   "throwing spear": {
     name: "Throwing Spear",
+    chargeOnly: true,
     s: "S",
     ap: "—",
     rules: [
@@ -1803,6 +1806,7 @@ export const COMBAT_WEAPONS = {
   // ─── Grand Cathay Combat ─────────────────────────────────────────────
   "cathayan lance": {
     name: "Cathayan Lance",
+    chargeOnly: true,
     s: "S+1",
     ap: "-1",
     rules: [

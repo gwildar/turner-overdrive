@@ -358,6 +358,8 @@ export interface MagicItem {
 // ─── Weapons (src/data/weapons.js) ──────────────────────────────────────────
 
 export interface CombatWeapon {
+  /** Used only on the turn its wielder charged (a lance) */
+  chargeOnly?: boolean;
   name: string;
   /** "S", "S+1", "S-1" or a fixed value such as "4". */
   s: string;
@@ -683,6 +685,8 @@ export type ResolvedMagicItem = MagicItem & {
 /** A combat weapon resolved for a unit. */
 export interface ResolvedWeapon {
   name: string;
+  /** Used only on the turn its wielder charged (a lance) */
+  chargeOnly?: boolean;
   s: string;
   ap: string;
   rules: string[];

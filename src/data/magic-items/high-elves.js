@@ -212,6 +212,7 @@ const ITEMS = [
   },
   {
     name: "Silvery Wand",
+    spells: { extra: 1 },
     type: "arcane-item",
     points: 15,
     effect:

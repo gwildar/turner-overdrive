@@ -69,6 +69,7 @@ const RULES = [
   },
   {
     id: "vortex of souls",
+    spells: { lores: ["vortex-of-souls"] },
     displayName: "Vortex of Souls",
     passive: true,
     description:

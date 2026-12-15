@@ -99,6 +99,7 @@ const ITEMS = [
   },
   {
     name: "Spell Familiar",
+    spells: { extra: 1 },
     type: "arcane-item",
     points: 15,
     effect:

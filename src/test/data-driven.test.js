@@ -26,12 +26,6 @@ const ALLOWED_RULE_NAMES = new Set([
   "warband",
 ]);
 
-/** Places that still read an item's or spell's effect text: `file: code` */
-const EFFECT_TEXT_ALLOWED = new Set([
-  "src/context/effects.js: /movement|move|fly|charge/i.test(e.effect",
-  "src/context/effects.js: /the caster and their unit|the caster's unit/i.test(spell.effect",
-]);
-
 /** @returns {string[]} the code files the ratchet reads */
 function codeFiles(/** @type {string} */ dir = "src") {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -62,12 +56,12 @@ describe("data drives the screens", () => {
     ).toEqual([]);
   });
 
-  it("code reads no effect text outside EFFECT_TEXT_ALLOWED", () => {
+  it("code reads no item's or spell's effect text", () => {
     const pattern =
       /\/(?:[^/\n\\]|\\.)+\/[a-z]*\.test\([\w?.]*\.effect|[\w?.]*\.effect\??\.(?:toLowerCase\(\)\.)?includes\(/g;
     const found = FILES.flatMap(({ file, text }) =>
       [...text.matchAll(pattern)].map((m) => `${file}: ${m[0]}`),
-    ).filter((f) => !EFFECT_TEXT_ALLOWED.has(f));
+    );
     expect(
       found,
       "give the item or spell a field instead of reading its effect text",
@@ -79,10 +73,6 @@ describe("data drives the screens", () => {
     const stale = [...ALLOWED_RULE_NAMES].filter(
       (n) => !all.includes(`"${n}"`),
     );
-    const staleEffect = [...EFFECT_TEXT_ALLOWED].filter((entry) => {
-      const [file, code] = entry.split(/: (.*)/s);
-      return !fs.readFileSync(file, "utf8").includes(code);
-    });
-    expect([...stale, ...staleEffect]).toEqual([]);
+    expect(stale).toEqual([]);
   });
 });

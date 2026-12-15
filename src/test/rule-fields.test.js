@@ -9,6 +9,9 @@ import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { weaponHasRule } from "../helpers.js";
 import { findRule } from "../data/special-rules.js";
 import fs from "node:fs";
+import { LORES } from "../data/spells.js";
+import { spellEffect, spellMoves } from "../data/spell-effects.js";
+import { COMMAND_BUFFS, START_OF_TURN_ROLLS } from "../data/buffs.js";
 
 /** @param {string} field */
 const rulesWith = (field) =>
@@ -172,5 +175,51 @@ describe("item behaviour from fields, not effect text", () => {
     expect(findRule("howdah")?.mountKind).toBe("howdah");
     const resolve = fs.readFileSync("src/parsers/resolve.js", "utf8");
     expect(resolve).not.toMatch(/\/\^howdah/i);
+  });
+});
+
+describe("spells and abilities that change how a unit moves say so", () => {
+  const MOVES = /movement|move|fly|charge/i;
+
+  it("spellMoves: every lore spell whose effect is about moving", () => {
+    const wrong = Object.values(LORES)
+      .flatMap((lore) => lore.spells ?? [])
+      .filter(
+        (s) => spellMoves(s.name) !== MOVES.test(spellEffect(s.name) ?? ""),
+      )
+      .map((s) => s.name);
+    expect(wrong).toEqual([]);
+  });
+
+  it("buffs and their choices: moves on exactly those about moving", () => {
+    const wrong = Object.entries({
+      ...COMMAND_BUFFS,
+      ...START_OF_TURN_ROLLS,
+    }).flatMap(([id, b]) => [
+      ...(b.effect && Boolean(b.moves) !== MOVES.test(b.effect) ? [id] : []),
+      ...(b.choices ?? [])
+        .filter((c) => Boolean(c[2]?.moves) !== MOVES.test(c[1]))
+        .map((c) => `${id}: ${c[0]}`),
+    ]);
+    expect(wrong).toEqual([]);
+  });
+
+  it("items whose Command buff is about moving", () => {
+    expect(itemsWith("moves")).toEqual(
+      ["Arch-Lightning Rod", "Icon of Heavenly Fury", "Storm Banner"].sort(),
+    );
+  });
+
+  it("a spell on the caster and their unit has range Self", () => {
+    const wrong = Object.values(LORES)
+      .flatMap((lore) => lore.spells ?? [])
+      .filter(
+        (s) =>
+          /the caster and their unit|the caster's unit/i.test(
+            spellEffect(s.name) ?? "",
+          ) && !/^self$/i.test(s.range ?? ""),
+      )
+      .map((s) => s.name);
+    expect(wrong).toEqual([]);
   });
 });

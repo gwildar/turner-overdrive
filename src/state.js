@@ -679,7 +679,8 @@ export function saveSupplementVersion(composition, versionId) {
  * @typedef {{ id: string, source: "ability" | "spell", name: string,
  *   effect: string, ownerId: string, unitId: string,
  *   until: "turn" | "next-start" | "dispelled" | "moves",
- *   round: number }} ActiveEffect
+ *   round: number, moves?: true }} ActiveEffect - moves: it changes how
+ *   the unit moves (shown on the Movement and Charge panels)
  */
 
 /** @returns {ActiveEffect[]} */

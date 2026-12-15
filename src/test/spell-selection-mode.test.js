@@ -1,94 +1,136 @@
-import { partial } from "./typed.js";
 import { describe, it, expect } from "vitest";
-import { deriveSpellSelectionMode, spellLimitOf } from "../parsers/resolve.js";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  deriveSpellSelectionMode,
+  spellLimitOf,
+  resolveMagicItems,
+} from "../parsers/resolve.js";
+import { findRule } from "../data/special-rules.js";
+import { importArmy, convertArmyFile } from "../army.js";
 
-describe("deriveSpellSelectionMode", () => {
-  it("returns defaults when no relevant items or rules", () => {
-    expect(deriveSpellSelectionMode([], [])).toEqual({
-      canChoose: false,
-      multiLore: false,
-      wizardingHat: false,
-      maxSpells: null,
-      extraSpells: 0,
-      spellLimit: null,
-    });
+/** The mode from real items and rules, by name */
+const modeOf = (
+  /** @type {string[]} */ items,
+  /** @type {string[]} */ rules = [],
+) =>
+  deriveSpellSelectionMode(
+    resolveMagicItems(items),
+    rules.map((id) => /** @type {any} */ ({ ...findRule(id), id })),
+  );
+
+const NONE = {
+  canChoose: false,
+  multiLore: false,
+  wizardingHat: false,
+  maxSpells: null,
+  extraSpells: 0,
+  spellLimit: null,
+  badge: null,
+  note: null,
+};
+
+describe("deriveSpellSelectionMode: from the items' and rules' spells", () => {
+  it("nothing that changes spells", () => {
+    expect(deriveSpellSelectionMode([], [])).toEqual(NONE);
+    expect(modeOf(["Ruby Ring of Ruin"])).toEqual(NONE);
   });
 
-  it("sets canChoose for Lore Familiar", () => {
-    const result = deriveSpellSelectionMode(
-      [partial({ name: "Lore Familiar", type: "arcane-item" })],
-      [],
-    );
-    expect(result).toEqual({
+  it("Lore Familiar: choose spells freely", () => {
+    expect(modeOf(["Lore Familiar"])).toEqual({
+      ...NONE,
       canChoose: true,
-      multiLore: false,
-      wizardingHat: false,
-      maxSpells: null,
-      extraSpells: 0,
-      spellLimit: null,
+      badge: "Lore Familiar",
     });
   });
 
-  it("sets multiLore for Arcane Familiar", () => {
-    const result = deriveSpellSelectionMode(
-      [partial({ name: "Arcane Familiar", type: "arcane-item" })],
-      [],
-    );
-    expect(result).toEqual({
-      canChoose: false,
+  it("Arcane Familiar: from every lore", () => {
+    expect(modeOf(["Arcane Familiar"])).toEqual({
+      ...NONE,
       multiLore: true,
-      wizardingHat: false,
-      maxSpells: null,
-      extraSpells: 0,
-      spellLimit: null,
+      badge: "Arcane Familiar",
     });
   });
 
-  it("sets maxSpells to 1 for Cursed Coven", () => {
-    const result = deriveSpellSelectionMode(
-      [],
-      [partial({ id: "cursed coven", displayName: "Cursed Coven" })],
-    );
-    expect(result).toEqual({
-      canChoose: false,
-      multiLore: false,
-      wizardingHat: false,
+  it("Wizarding Hat: one spell", () => {
+    expect(modeOf(["Wizarding Hat"])).toEqual({
+      ...NONE,
+      wizardingHat: true,
+      badge: "Wizarding Hat",
+    });
+  });
+
+  it("Cursed Coven: one spell, said above them", () => {
+    expect(modeOf([], ["cursed coven"])).toEqual({
+      ...NONE,
       maxSpells: 1,
-      extraSpells: 0,
-      spellLimit: null,
+      note: "Cursed Coven: choose 1 spell from the selected lore.",
     });
   });
 
-  it("combines flags when multiple items are present", () => {
-    const result = deriveSpellSelectionMode(
-      [
-        partial({ name: "Lore Familiar", type: "arcane-item" }),
-        partial({ name: "Arcane Familiar", type: "arcane-item" }),
-      ],
-      [],
-    );
-    expect(result.canChoose).toBe(true);
-    expect(result.multiLore).toBe(true);
-    expect(result.maxSpells).toBeNull();
+  it("items that add a spell add up", () => {
+    expect(modeOf(["Silvery Wand", "Tome of Midnight"]).extraSpells).toBe(2);
+    expect(modeOf(["Spell Familiar"]).extraSpells).toBe(1);
   });
 
-  it("is case-insensitive for item names", () => {
-    const result = deriveSpellSelectionMode(
-      [partial({ name: "arcane familiar", type: "arcane-item" })],
-      [],
+  it("no code names an item or rule that changes spells", () => {
+    const code = [
+      "src/parsers/resolve.js",
+      "src/parsers/army-from-list.js",
+      "src/screens/spell-selection.js",
+    ]
+      .map((f) =>
+        fs
+          .readFileSync(f, "utf8")
+          .replace(/\/\*[\s\S]*?\*\//g, "")
+          .replace(/\/\/.*$/gm, ""),
+      )
+      .join("\n");
+    expect(code).not.toMatch(
+      /familiar|wizarding hat|cursed coven|vortex of souls|tome of midnight|silvery wand/i,
     );
-    expect(result.multiLore).toBe(true);
   });
+});
 
-  it("counts items that add a spell", () => {
-    const result = deriveSpellSelectionMode(
-      [
-        partial({ name: "Silvery Wand", type: "arcane-item" }),
-        partial({ name: "Tome of Midnight", type: "arcane-item" }),
-      ],
-      [],
-    );
-    expect(result.extraSpells).toBe(2);
+describe("every test army's Wizards choose spells as before", () => {
+  it("limit, lores and mode", async () => {
+    const dir = "src/test/fixtures";
+    const lines = [];
+    for (const f of fs
+      .readdirSync(dir)
+      .filter((f) => /\.(owb|bb)\.json$/.test(f))
+      .sort()) {
+      const json = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+      let army;
+      try {
+        army = importArmy(
+          f.endsWith(".bb.json") ? await convertArmyFile(json) : json,
+        );
+      } catch {
+        continue; // not a list this version reads
+      }
+      for (const u of army.units.filter((u) => u.isCaster)) {
+        const m = /** @type {import("../types").SpellSelectionMode} */ (
+          u.spellSelectionMode
+        );
+        lines.push(
+          [
+            f,
+            u.name,
+            `limit ${m.spellLimit}`,
+            u.lores.join(","),
+            m.canChoose && "choose",
+            m.multiLore && "all lores",
+            m.wizardingHat && "hat",
+            m.maxSpells != null && `max ${m.maxSpells}`,
+            m.extraSpells && `+${m.extraSpells}`,
+          ]
+            .filter(Boolean)
+            .join(" | "),
+        );
+      }
+    }
+    expect(lines).toMatchSnapshot();
   });
 });
 

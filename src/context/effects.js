@@ -8,6 +8,7 @@
  *   turn)
  * - "dispelled": Remains in Play, until you end it
  */
+import { spellMoves } from "../data/spell-effects.js";
 import {
   getActiveEffects,
   saveActiveEffects,
@@ -136,9 +137,8 @@ export function unitEffectLines(army, unitId, only) {
   );
 }
 
-/** Effects that change how far a unit moves */
-export const movesUnit = (/** @type {ActiveEffect} */ e) =>
-  /movement|move|fly|charge/i.test(e.effect);
+/** Effects that change how a unit moves (their spell or ability says so) */
+export const movesUnit = (/** @type {ActiveEffect} */ e) => Boolean(e.moves);
 
 /**
  * The Command step: each ability that lasts beyond it, with a control to
@@ -255,6 +255,7 @@ function abilityRow(army, unit, ruleId, buff, effects, hostId) {
     source: "ability",
     ownerId: unit.id,
     until: buff.until,
+    ...(buff.moves ? { moves: true } : {}),
   };
   let control;
   if (buff.target === "other") {
@@ -316,10 +317,10 @@ export function spellCastControl(army, caster, spell, until) {
     name: spell.name,
     effect: shortEffect(spell.effect ?? ""),
     until,
+    ...(spellMoves(spell.name) ? { moves: true } : {}),
   };
-  const onSelf =
-    /^self$/i.test(spell.range ?? "") ||
-    /the caster and their unit|the caster's unit/i.test(spell.effect ?? "");
+  // on the caster and their unit
+  const onSelf = /^self$/i.test(spell.range ?? "");
   if (onSelf) {
     const on = Boolean(current);
     return `<button type="button" data-effect-toggle='${escapeAttr(JSON.stringify({ ...base, unitId: caster.id }))}' aria-pressed="${on}"
@@ -395,6 +396,7 @@ export function bindEffectControls(rerender) {
           until: e.until,
           name: `${e.name} (${choice[0]})`,
           effect: choice[1],
+          ...(choice[2]?.moves ? { moves: true } : {}),
         });
       rerender();
     }),

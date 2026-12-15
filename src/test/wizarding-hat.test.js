@@ -2,7 +2,10 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { defined } from "./typed.js";
 import renegade from "./fixtures/de-renegade.owb.json";
 import { parseArmyList } from "../army.js";
-import { deriveSpellSelectionMode } from "../parsers/resolve.js";
+import {
+  deriveSpellSelectionMode,
+  resolveMagicItems,
+} from "../parsers/resolve.js";
 import {
   renderSpellSelection,
   bindSpellSelectors,
@@ -22,7 +25,7 @@ const hatUnits = () =>
 describe("Wizarding Hat", () => {
   it("sets the wizardingHat spell selection mode", () => {
     const mode = deriveSpellSelectionMode(
-      [{ name: "Wizarding Hat" }].map((i) => /** @type {any} */ (i)),
+      resolveMagicItems(["Wizarding Hat"]),
       [],
     );
     expect(mode.wizardingHat).toBe(true);

@@ -3,7 +3,7 @@ import { CORE_MAGIC_ITEMS } from "../data/magic-items.js";
 import { ruleParamValues } from "../utils/rule-params.js";
 import { troopTypeEntry, CHARACTER_MARKERS } from "../data/troop-types.js";
 import { CORE_RULES, findRule } from "../data/special-rules.js";
-import { normaliseRuleName, weaponHasRule } from "../helpers.js";
+import { normaliseRuleName, weaponHasRule, present } from "../helpers.js";
 import {
   findSupplementVersion,
   SUPPLEMENT_VERSIONS,
@@ -1122,18 +1122,6 @@ export const computeImpactHits = (mount, specialRules) =>
   mount?.impactHits || ruleValue(specialRules, "Impact Hits");
 
 /**
- * Items that let a Wizard know one more spell than its Level of Wizardry
- * (Lore Familiar and Arcane Familiar change which spells, not how many;
- * Lady Elisse's and the Grand Cathay items change how many are signature
- * spells, not the total)
- */
-const EXTRA_SPELL_ITEMS = [
-  "tome of midnight",
-  "silvery wand",
-  "spell familiar",
-];
-
-/**
  * How many spells a Wizard may know: its Level of Wizardry and what items
  * add, one for a Wizarding Hat or the Cursed Coven; null when unknown
  * @param {import("../types").SpellSelectionMode} mode
@@ -1147,19 +1135,29 @@ export function spellLimitOf(mode, level) {
 }
 
 /**
- * Derive spell selection behaviour from resolved magic items and special rules.
+ * How a Wizard chooses spells, from what its items and rules say
+ * (`spells`): free choice, every lore, a Wizarding Hat's one spell, a
+ * fixed count, spells beyond its Level
  * @param {import("../types").ResolvedMagicItem[]} magicItems
  * @param {import("../types").ResolvedRule[]} specialRules
  * @returns {import("../types").SpellSelectionMode}
  */
 export function deriveSpellSelectionMode(magicItems, specialRules) {
-  const itemNames = magicItems.map((i) => i.name.toLowerCase());
+  const effects = [
+    ...magicItems.map((i) => i.spells),
+    ...specialRules.map(
+      (r) => r.spells ?? findRule(r.id ?? r.displayName ?? "")?.spells,
+    ),
+  ].filter(present);
+  const counts = effects.flatMap((e) => (e.count ? [e.count] : []));
   return {
-    canChoose: itemNames.includes("lore familiar"),
-    multiLore: itemNames.includes("arcane familiar"),
-    wizardingHat: itemNames.includes("wizarding hat"),
-    maxSpells: specialRules.some((r) => r.id === "cursed coven") ? 1 : null,
-    extraSpells: itemNames.filter((n) => EXTRA_SPELL_ITEMS.includes(n)).length,
+    canChoose: effects.some((e) => e.free),
+    multiLore: effects.some((e) => e.allLores),
+    wizardingHat: effects.some((e) => e.hat),
+    maxSpells: counts.length ? Math.min(...counts) : null,
+    extraSpells: effects.reduce((n, e) => n + (e.extra ?? 0), 0),
     spellLimit: null,
+    badge: effects.find((e) => e.badge)?.badge ?? null,
+    note: effects.find((e) => e.note)?.note ?? null,
   };
 }

@@ -934,6 +934,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Storm Banner",
+      moves: true,
       type: "banner",
       points: 75,
       singleUse: true,

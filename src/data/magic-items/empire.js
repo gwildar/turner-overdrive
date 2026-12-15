@@ -208,6 +208,7 @@ const ITEMS = [
   },
   {
     name: "Tome of Midnight",
+    spells: { extra: 1 },
     type: "arcane-item",
     points: 30,
     effect:

@@ -742,6 +742,11 @@ const SUPPLEMENT = {
     {
       // Draft: PL2 requires US5+ with Master (not US10+ as in core)
       id: "cursed coven",
+      spells: {
+        count: 1,
+        lores: ["dark-magic", "daemonology"],
+        note: "Cursed Coven: choose 1 spell from the selected lore.",
+      },
       displayName: "Cursed Coven",
       passive: true,
       description:

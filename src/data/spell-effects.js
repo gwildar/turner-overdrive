@@ -255,3 +255,37 @@ const SPELL_EFFECTS = {
 export function spellEffect(name) {
   return SPELL_EFFECTS[name] ?? null;
 }
+
+/**
+ * Spells that change how a unit moves: their effect shows on the
+ * Movement and Charge panels
+ */
+const MOVING_SPELLS = new Set([
+  "'Ere We Go!",
+  "Arcane Urgency",
+  "Black Horror",
+  "Call of the Wild",
+  "Crawling Mists",
+  "Earthen Ramparts",
+  "Great Bastion",
+  "Hellish Vigour",
+  "Hidden Pathways",
+  "Khsar's Incantation of the Desert Wind",
+  "Miasmic Mirage",
+  "Monsoon",
+  "Phantasmagoria",
+  "Plague Wind (Nurgle)",
+  "Raise Dead",
+  "Shimmering Dragon",
+  "Spectral Steed",
+  "Spirits of Wind & Shadow",
+  "Steed of Shadows",
+  "Travel Mystical Pathway",
+  "Walk Between Worlds",
+]);
+
+/**
+ * Whether a spell changes how a unit moves
+ * @param {string} name
+ */
+export const spellMoves = (name) => MOVING_SPELLS.has(name);

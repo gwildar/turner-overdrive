@@ -526,6 +526,7 @@ const RULES = [
   {
     id: "armoured hide",
     displayName: "Armoured Hide",
+    param: "armouredHide",
     passive: true,
     phases: [],
     description:
@@ -623,6 +624,7 @@ const RULES = [
   {
     id: "magic resistance",
     displayName: "Magic Resistance",
+    param: "mr",
     description:
       "Enemy casting rolls targeting this unit suffer -X penalty. Does not stack (use highest).",
     phases: [],

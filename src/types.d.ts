@@ -135,6 +135,9 @@ export interface JoinRules {
 }
 
 export interface SpecialRule {
+  /** What the rule's bracketed number is: "Magic Resistance (-2)" is a
+   *  Magic Resistance (mr) of -2; "Armoured Hide (1)" improves armour by 1 */
+  param?: "mr" | "armouredHide";
   /**
    * About spells, dispelling or miscasts: shown in the Magic panel. true: a
    * caster's own rule (under that unit); "aura": affects Wizards around it.

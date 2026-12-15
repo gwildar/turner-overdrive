@@ -1,5 +1,6 @@
 import { COMBAT_WEAPONS, RANGED_WEAPONS } from "../data/weapons.js";
 import { CORE_MAGIC_ITEMS } from "../data/magic-items.js";
+import { ruleParamValues } from "../utils/rule-params.js";
 import { troopTypeEntry, CHARACTER_MARKERS } from "../data/troop-types.js";
 import { CORE_RULES, findRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "../helpers.js";
@@ -911,17 +912,13 @@ export function computeArmourSave(
     if (rule.armourMod && baseAS !== null) modifier += rule.armourMod;
   }
 
-  // Armoured Hide from special rules — use displayName regex (rule may be unrecognised)
-  for (const rule of specialRules) {
-    const match = (rule.displayName || "").match(/Armoured Hide\s*\((\d+)\)/i);
-    if (match) {
-      if (baseAS === null) {
-        // No armour: Armoured Hide alone gives a base save of 7-X
-        baseAS = 7 - parseInt(match[1]);
-      } else {
-        modifier -= parseInt(match[1]);
-      }
-    }
+  // Armoured Hide (X): no armour, a base save of 7-X; else X better
+  for (const x of ruleParamValues(
+    specialRules.map((r) => r.displayName || ""),
+    "armouredHide",
+  )) {
+    if (baseAS === null) baseAS = 7 - x;
+    else modifier -= x;
   }
 
   // Ridden monster, chariot or howdah: use the mount's armour value if it's
@@ -943,17 +940,6 @@ export function computeArmourSave(
 
   return baseAS === null ? null : `${clampSave(baseAS + modifier)}+`;
 }
-
-/**
- * Extract a number from a rule string like "Magic Resistance (-1)"
- * @param {string | null} str
- * @returns {number | null}
- */
-const extractNumber = (str) => {
-  if (str === null) return null;
-  const match = str.match(/\(([-+]?\d+(?:\.\d+)?)\)/);
-  return match ? parseInt(match[1], 10) : null;
-};
 
 /**
  * Base value of a ward string: "5+" → 5, "5+ (4+ vs S5+)" → 5. Lower is better.
@@ -1032,24 +1018,18 @@ export function computeMR(magicItems, specialRules, mount) {
   /** @type {number[]} */
   const values = [];
 
-  // 1. From mount rules (if a mount is present)
-  for (const rule of mount?.rules ?? []) {
-    if (typeof rule === "string" && rule.includes("Magic Resistance")) {
-      const val = extractNumber(rule);
-      if (val !== null) values.push(val);
-    }
-  }
+  // 1. From its mount's rules and its own ("Magic Resistance (-1)")
+  values.push(
+    ...ruleParamValues(
+      [
+        ...(mount?.rules ?? []).filter((r) => typeof r === "string"),
+        ...(specialRules ?? []).map((r) => r.displayName || r.id || ""),
+      ],
+      "mr",
+    ),
+  );
 
-  // 2. From special rules
-  for (const rule of specialRules ?? []) {
-    const name = rule.displayName || rule.id || "";
-    if (name.includes("Magic Resistance")) {
-      const val = extractNumber(name);
-      if (val !== null) values.push(val);
-    }
-  }
-
-  // 3. From magic items (stacking ones added together)
+  // 2. From magic items (stacking ones added together)
   let stacked = 0;
   for (const item of magicItems ?? []) {
     const val = parseInt(String(item?.mr), 10);

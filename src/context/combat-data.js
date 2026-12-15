@@ -839,8 +839,8 @@ export function buildLeadershipAids(
       }),
   );
 
-  // Troll units may use the Ld of a Troll Hag (Motherly Love) or Ogdruz
-  // (Da Troll Calla); in a Troll Horde (Oi! Dis Way!), of Shamans too
+  // Troll units may use the Ld of Ogdruz (Da Troll Calla); in a Troll
+  // Horde (Oi! Dis Way!), of Shamans and Troll Hags too
   const lenders = army.units.flatMap((u) => {
     const lends = ruleField(u, "lendsLdTo");
     return lends ? [{ unit: u, keyword: lends.value }] : [];

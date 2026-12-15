@@ -134,11 +134,33 @@ const RULES = [
   {
     id: "motherly love",
     displayName: "Motherly Love",
-    lendsLdTo: "troll",
-    passive: true,
-    phases: ["command", "rally", "choose-fight"],
-    description:
-      "Friendly Troll units within Command range may use this model's Leadership for Leadership tests and may re-roll failed Regeneration saves.",
+    phases: [
+      {
+        subPhaseId: "choose-fight",
+        description:
+          "Instead of normal attacks, nominate an enemy unit she's fighting and roll a D6:",
+        table: [
+          {
+            roll: "1-2",
+            result: "Smother",
+            effect:
+              '5" blast centred on the target unit: each model under it (friend or foe, not her) is hit with her Strength, AP -2.',
+          },
+          {
+            roll: "3-4",
+            result: "Mother",
+            effect:
+              "One model in the target's fighting rank suffers D3+1 wounds, no armour or Regeneration saves.",
+          },
+          {
+            roll: "5-6",
+            result: "Mither",
+            effect:
+              "The target unit suffers D6+1 hits with her Strength, no armour saves, and -1 Leadership until the end of the turn.",
+          },
+        ],
+      },
+    ],
   },
   {
     id: "protect da boss",
@@ -262,8 +284,9 @@ const RULES = [
   {
     id: "oi! dis way!",
     displayName: "Oi! Dis Way!",
-    // Orc and Goblin Shamans
+    // Orc and Goblin Shamans, and Troll Hags
     ldFromUnits: [
+      "troll-hag",
       "orc-weirdboy",
       "orc-weirdnob",
       "goblin-oddgit",

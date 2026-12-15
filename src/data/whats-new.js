@@ -5,8 +5,16 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Spell Limits on the Select Spells Screen`,
-    text: `A Wizard can now tick only as many spells as it knows: its Level of Wizardry, plus one for the Tome of Midnight, Silvery Wand or Spell Familiar. A Wizarding Hat or the Cursed Coven allows one. A counter by the name shows how many are chosen, and the other spells are greyed out until you untick one.`,
+    title: `One Look for Every Unit`,
+    text: `Every panel that lists units now draws them the same way: each unit edge to edge with its stats on the right, its buttons in one row, and a gap before the next. A character who has joined a unit sits under it on a lighter shade, below a "↳ Joined" strip with its name and Leadership.`,
+  },
+  {
+    title: `Banners on the Command Line`,
+    text: `A unit's champion, standard, musician and magic banners share one Command line, and a lost Standard strikes through its banner too. A Battle Standard Bearer's banner is on its own Command line, even when it has joined a unit.`,
+  },
+  {
+    title: `Fleeing Loses the Blessing`,
+    text: `Marking a Bretonnian unit that prayed as fleeing now removes its Blessing of the Lady.`,
   },
 ];
 
@@ -14,4 +22,7 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [];
+export const WHATS_NEW_FIXES = [
+  `Signature spells (such as the Lore of the Lady's) are now greyed out with the rest when a Wizard reaches its spell limit.`,
+  `A weapon's rules, such as a Lance's Armour Bane, now sit on the weapon's own line.`,
+];

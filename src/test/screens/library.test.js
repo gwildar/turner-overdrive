@@ -222,8 +222,11 @@ describe("Army library screen", () => {
       await renderLibraryScreen();
       expect(getApp().querySelector(`[data-army-id="${a.id}"]`)).toBeNull();
       find(getApp(), `[data-folder-id="${f.id}"] [data-toggle-folder]`).click();
-      await settle();
-      expect(getApp().querySelector(`[data-army-id="${a.id}"]`)).toBeTruthy();
+      // the folder opens once IndexedDB has saved it: wait for that, not a
+      // fixed time (a busy machine takes longer)
+      await vi.waitFor(() =>
+        expect(getApp().querySelector(`[data-army-id="${a.id}"]`)).toBeTruthy(),
+      );
     });
 
     it("names are shown as text, not HTML", async () => {

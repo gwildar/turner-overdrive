@@ -7,20 +7,6 @@ import { panel, fold } from "../context/panel.js";
 import { pill, lines, chipStrip, band, BAND, GROUND } from "./blocks.js";
 
 /**
- * Whether a row shows anything beyond its name (a joined character's chips
- * show on its unit: often it has nothing of its own)
- * @param {import("../types").RowView} r
- */
-const hasOwn = (r) =>
-  Boolean(
-    r.pills.length ||
-    r.lines.length ||
-    r.chips.length ||
-    r.bands.length ||
-    r.joined.length,
-  );
-
-/**
  * A unit's bands: its head (name, icons, count, pills, lines, chips), its
  * other bands, then each joined character's after a "↳ Joined:" strip,
  * shaded a step lighter than its unit (the strip a step more)
@@ -34,14 +20,29 @@ export function renderRow(row, ground = GROUND.unit) {
     ? `<span class="flex gap-1 min-w-0 justify-end" data-row-pills>${row.pills.map(pill).join("")}</span>`
     : "";
   const head = `<div class="${ground} ${BAND}" data-row="${row.unitId}"><div class="flex justify-between items-center gap-2">${name}${pills}</div>${lines(row.lines)}${chipStrip(row.chips)}</div>`;
-  const joined = row.joined
-    .map(
-      (c) =>
-        `<div data-joined><div class="bg-wh-joined-head ${BAND} text-[11px] uppercase tracking-wide text-wh-muted">\u21B3 Joined: ${c.name}${c.icons ? ` ${c.icons}` : ""}</div>${hasOwn(c) ? renderRow(c, GROUND.joined) : ""}</div>`,
-    )
-    .join("");
+  const joined = row.joined.map(joinedRow).join("");
   // one element per card, for finding it (no look of its own)
   return `<div data-card="${row.unitId}">${head}${row.bands.map((b) => band(b, ground)).join("")}${joined}</div>`;
+}
+
+/**
+ * A character with the unit: its strip ("↳ Joined: Duke 👑", its pills on
+ * the right) is its head, so its name shows once; what else it has
+ * follows on the joined ground
+ * @param {import("../types").RowView} c
+ */
+function joinedRow(c) {
+  const name = `<span${c.struck ? ' class="line-through opacity-60"' : ""} data-row-name>${c.name}${c.icons ? ` ${c.icons}` : ""}${c.count ? ` ${c.count}` : ""}</span>`;
+  const pills = c.pills.length
+    ? `<span class="flex gap-1 min-w-0 justify-end normal-case tracking-normal" data-row-pills>${c.pills.map(pill).join("")}</span>`
+    : "";
+  const strip = `<div class="bg-wh-joined-head ${BAND}" data-row="${c.unitId}"><div class="flex justify-between items-center gap-2 text-[11px] uppercase tracking-wide text-wh-muted"><span>\u21B3 Joined: ${name}</span>${pills}</div></div>`;
+  const own =
+    c.lines.length || c.chips.length
+      ? `<div class="${GROUND.joined} ${BAND}">${lines(c.lines)}${chipStrip(c.chips)}</div>`
+      : "";
+  const bands = c.bands.map((b) => band(b, GROUND.joined)).join("");
+  return `<div data-joined><div data-card="${c.unitId}">${strip}${own}${bands}</div></div>`;
 }
 
 /**

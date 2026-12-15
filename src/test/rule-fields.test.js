@@ -7,6 +7,7 @@ import { describe, it, expect } from "vitest";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { weaponHasRule } from "../helpers.js";
+import { findRule } from "../data/special-rules.js";
 import fs from "node:fs";
 
 /** @param {string} field */
@@ -148,5 +149,28 @@ describe("chip presentation from rule data", () => {
   it("chips.js keeps no maps of rule ids", () => {
     const chips = fs.readFileSync("src/context/chips.js", "utf8");
     expect(chips).not.toMatch(/RULE_TINTS|RULE_ICONS|MUST_NOT_MISS|"terror"/);
+  });
+});
+
+describe("item behaviour from fields, not effect text", () => {
+  it("an item whose effect gives a bound spell has boundSpell (not one that only mentions them)", () => {
+    const mentionsOnly = [
+      "Daemon Heart",
+      "Icon of Sorcery*",
+      "The Pariah Stone",
+    ];
+    const missing = MAGIC_ITEMS.filter(
+      (i) =>
+        /bound spell/i.test(i.effect ?? "") &&
+        !i.boundSpell &&
+        !mentionsOnly.includes(i.name),
+    ).map((i) => i.name);
+    expect(missing).toEqual([]);
+  });
+
+  it("a howdah is a mount kind its rule names", () => {
+    expect(findRule("howdah")?.mountKind).toBe("howdah");
+    const resolve = fs.readFileSync("src/parsers/resolve.js", "utf8");
+    expect(resolve).not.toMatch(/\/\^howdah/i);
   });
 });

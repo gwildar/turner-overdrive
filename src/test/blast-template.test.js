@@ -160,11 +160,11 @@ describe("template shortcuts for spells and bound spells", async () => {
   });
 
   it("shows a 3\" shortcut on the Ring of Doom's bound Doombolt", () => {
+    // a bound spell shown with the Shooting phase's items
     const ring = {
       name: "Ring of Doom",
       type: "enchanted-item",
-      effect:
-        "The bearer can cast Doombolt (Dark Magic) as a Bound spell, with a Power Level of 2.",
+      boundSpell: { spell: "Doombolt", powerLevel: 2 },
       phases: ["shooting"],
       yourTurnOnly: true,
     };

@@ -145,6 +145,8 @@ export interface SpecialRule {
   tint?: string;
   /** Easy to forget and costly: its text shows under the chips too */
   mustNotMiss?: true;
+  /** A mount with this rule is this kind (a Howdah) */
+  mountKind?: MountKind;
   /** What the rule does, read by code instead of its name */
   causesFear?: true;
   causesTerror?: true;

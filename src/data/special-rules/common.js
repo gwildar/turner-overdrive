@@ -788,6 +788,7 @@ const RULES = [
   {
     id: "howdah",
     displayName: "Howdah",
+    mountKind: "howdah",
     passive: true,
     phases: [],
     description:

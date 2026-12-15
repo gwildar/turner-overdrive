@@ -10,8 +10,8 @@ import { blastTemplateButton } from "../tools/launchers.js";
  * @returns {string}
  */
 function boundSpellTemplateButtons(item) {
-  if (!/bound spell/i.test(item.effect ?? "")) return "";
-  return TEMPLATE_SPELL_NAMES.filter((name) => item.effect.includes(name))
+  const spell = item.boundSpell?.spell ?? item.boundSpell?.name;
+  return TEMPLATE_SPELL_NAMES.filter((name) => name === spell)
     .map((name) => blastTemplateButton({ size: spellTemplateSize(name) }))
     .join("");
 }
@@ -89,9 +89,7 @@ function relevantToShooting(item, subPhaseId) {
       !item.mr
     );
   return (
-    item.type === "weapon" ||
-    item.type === "banner" ||
-    effect.includes("bound spell")
+    item.type === "weapon" || item.type === "banner" || Boolean(item.boundSpell)
   );
 }
 

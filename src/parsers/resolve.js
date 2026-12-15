@@ -164,7 +164,12 @@ const MOUNT_KEY_OVERRIDES = {
  */
 function mountKindOf(troopType, rules) {
   if (troopType === "LCh" || troopType === "HCh") return "chariot";
-  if ((rules || []).some((r) => /^howdah\b/i.test(r))) return "howdah";
+  if (
+    (rules || []).some(
+      (r) => findRule(normaliseRuleName(r))?.mountKind === "howdah",
+    )
+  )
+    return "howdah";
   if (troopType === "MCr" || troopType === "Be") return "monster";
   return "cavalry";
 }

@@ -859,6 +859,11 @@ const SUPPLEMENT = {
       points: 35,
       effect:
         "Necromancers and Wights only. Bound spell, Power Level 1. Roll D6 each use: on a 1 it crumbles and can't be used again.",
+      boundSpell: {
+        name: "Hand of Dust",
+        powerLevel: 1,
+        note: "Roll a D6 each use: on a 1 it crumbles.",
+      },
       phases: ["strategy"],
       subPhases: ["conjuration"],
     },

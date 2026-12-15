@@ -30,8 +30,6 @@ const ALLOWED_RULE_NAMES = new Set([
 
 /** Places that still read an item's or spell's effect text: `file: code` */
 const EFFECT_TEXT_ALLOWED = new Set([
-  "src/context/items.js: /bound spell/i.test(item.effect",
-  "src/context/items.js: item.effect.includes(",
   "src/context/effects.js: /movement|move|fly|charge/i.test(e.effect",
   "src/context/effects.js: /the caster and their unit|the caster's unit/i.test(spell.effect",
 ]);

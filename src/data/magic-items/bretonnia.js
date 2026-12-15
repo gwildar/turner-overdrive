@@ -100,6 +100,7 @@ const ITEMS = [
   },
   {
     name: "Grail Pendant",
+    singleUse: true,
     type: "talisman",
     points: 40,
     effect:
@@ -134,6 +135,7 @@ const ITEMS = [
   },
   {
     name: "Flamestrike Wand",
+    singleUse: true,
     type: "arcane-item",
     points: 15,
     effect:
@@ -168,6 +170,7 @@ const ITEMS = [
   },
   {
     name: "Wyrmbreath Vial",
+    singleUse: true,
     type: "enchanted-item",
     points: 20,
     effect:
@@ -343,6 +346,7 @@ const ITEMS = [
   },
   {
     name: "Falcon-horn of Fredemund",
+    singleUse: true,
     type: "enchanted-item",
     points: 40,
     effect:
@@ -372,6 +376,7 @@ const ITEMS = [
   },
   {
     name: "Silver Mirror",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -383,6 +388,7 @@ const ITEMS = [
   },
   {
     name: "Sacrament of the Lady",
+    singleUse: true,
     type: "arcane-item",
     points: 30,
     effect: "Single use. Add +2 to a single Casting roll.",

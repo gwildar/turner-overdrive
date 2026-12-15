@@ -203,6 +203,7 @@ const ITEMS = [
   },
   {
     name: "Rune of Stone",
+    singleUse: true,
     type: "armour",
     points: 5,
     effect:
@@ -249,6 +250,7 @@ const ITEMS = [
   },
   {
     name: "Rune of Spellbreaking",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "talisman",
@@ -260,6 +262,7 @@ const ITEMS = [
   },
   {
     name: "Rune of Warding",
+    singleUse: true,
     type: "talisman",
     points: 20,
     effect:
@@ -268,6 +271,7 @@ const ITEMS = [
   },
   {
     name: "Rune of Luck",
+    singleUse: true,
     type: "talisman",
     points: 15,
     effect:
@@ -360,6 +364,7 @@ const ITEMS = [
   // Engineering Runes
   {
     name: "Master Rune of Immolation",
+    singleUse: true,
     type: "enchanted-item",
     points: 30,
     effect:
@@ -384,6 +389,7 @@ const ITEMS = [
   },
   {
     name: "Rune of Forging",
+    singleUse: true,
     type: "enchanted-item",
     points: 15,
     effect: "Single use. May re-roll one misfire result on the Artillery dice.",

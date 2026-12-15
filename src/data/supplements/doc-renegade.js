@@ -1380,6 +1380,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Siren Song",
+      singleUse: true,
       type: "enchanted-item",
       points: 30,
       effect:

@@ -4,6 +4,7 @@
  * shown under the model that casts them.
  */
 import { LORES } from "../data/spells.js";
+import { itemTypeEntry } from "../data/item-types.js";
 import { getKnownSpells } from "./caster.js";
 import { spellEffect } from "../data/spell-effects.js";
 import { findRule } from "../data/special-rules.js";
@@ -133,7 +134,7 @@ export function castingExtrasOf(model, stepId) {
     // list-building items (Lore Familiar) are passive: not listed
     .filter(
       (i) =>
-        i?.type === "arcane-item" &&
+        Boolean(itemTypeEntry(i?.type)?.withSpells) &&
         !i.boundSpell &&
         // dispel items help on your opponent's turn, not your casting
         !i.opponentOnly &&

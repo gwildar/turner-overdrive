@@ -172,6 +172,7 @@ const ITEMS = [
   },
   {
     name: "Orion's Favour",
+    singleUse: true,
     type: "talisman",
     points: 25,
     effect:
@@ -229,6 +230,7 @@ const ITEMS = [
   },
   {
     name: "Sigil of the Mage Queen",
+    singleUse: true,
     type: "arcane-item",
     points: 25,
     effect: "Single use. The bearer may apply a +2 modifier to a Casting roll.",
@@ -278,6 +280,7 @@ const ITEMS = [
   },
   {
     name: "Hail of Doom Arrow",
+    singleUse: true,
     type: "enchanted-item",
     points: 35,
     effect:
@@ -294,6 +297,7 @@ const ITEMS = [
   },
   {
     name: "Moonstone of the Hidden Ways",
+    singleUse: true,
     type: "enchanted-item",
     points: 30,
     effect:
@@ -346,6 +350,7 @@ const ITEMS = [
   },
   {
     name: "Wailing Arrow",
+    singleUse: true,
     type: "enchanted-item",
     points: 20,
     effect:
@@ -372,6 +377,7 @@ const ITEMS = [
   },
   {
     name: "Blight-Tipped Arrows",
+    singleUse: true,
     type: "enchanted-item",
     points: 15,
     effect:

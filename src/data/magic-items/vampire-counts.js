@@ -61,6 +61,7 @@ const ITEMS = [
   },
   {
     name: "Von Carstein Ring",
+    singleUse: true,
     type: "talisman",
     points: 40,
     effect:

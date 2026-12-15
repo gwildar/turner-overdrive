@@ -41,7 +41,6 @@ const EFFECT_TEXT_ALLOWED = new Set([
   "src/context/charge.js: /\\bImpetuous\\b/.test(i?.effect",
   "src/context/effects.js: /movement|move|fly|charge/i.test(e.effect",
   "src/context/effects.js: /the caster and their unit|the caster's unit/i.test(spell.effect",
-  "src/parsers/profiles.js: item.effect?.toLowerCase().includes(",
   "src/context/combat-data.js: item.effect?.includes(",
 ]);
 

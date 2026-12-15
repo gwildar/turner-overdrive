@@ -75,6 +75,7 @@ const ITEMS = [
   },
   {
     name: "Daemon Flask",
+    singleUse: true,
     type: "arcane-item",
     points: 50,
     effect:
@@ -84,6 +85,7 @@ const ITEMS = [
   },
   {
     name: "Vial of Lammasu Blood",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -95,6 +97,7 @@ const ITEMS = [
   },
   {
     name: "Scroll of Binding",
+    singleUse: true,
     type: "arcane-item",
     points: 30,
     effect:
@@ -112,6 +115,7 @@ const ITEMS = [
   },
   {
     name: "Breath of Hashut",
+    singleUse: true,
     type: "enchanted-item",
     points: 25,
     effect:

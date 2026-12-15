@@ -278,6 +278,7 @@ const ITEMS = [
   },
   {
     name: "Aura of Pain",
+    singleUse: true,
     type: "enchanted-item",
     points: 30,
     effect:
@@ -325,6 +326,7 @@ const ITEMS = [
   },
   {
     name: "Favour of the Gods",
+    singleUse: true,
     type: "enchanted-item",
     points: 5,
     effect:
@@ -551,6 +553,7 @@ const ITEMS = [
   },
   {
     name: `Siren Song`,
+    singleUse: true,
     type: "enchanted-item",
     points: 30,
     effect: `Single use. At the start of your opponent's Declare Charges & Charge Reactions sub-phase, nominate a single enemy unit that is able to declare a charge against this model (or its unit). That enemy unit must make a Leadership test Leadership Tests. If this test is passed, the unit may act as normal. However, if this test is failed, it must declare a charge against this model (or its unit).`,

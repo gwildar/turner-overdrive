@@ -163,6 +163,7 @@ const ITEMS = [
   },
   {
     name: "Hellheart",
+    singleUse: true,
     type: "arcane-item",
     points: 20,
     effect:
@@ -190,6 +191,7 @@ const ITEMS = [
   },
   {
     name: "Fistful of Laurels",
+    singleUse: true,
     type: "enchanted-item",
     points: 15,
     extremely: true,

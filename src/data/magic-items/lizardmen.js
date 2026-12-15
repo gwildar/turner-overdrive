@@ -85,6 +85,7 @@ const ITEMS = [
   },
   {
     name: "Cube of Darkness",
+    singleUse: true,
     // against enemy spells: your opponent's turn
     opponentOnly: true,
     type: "arcane-item",
@@ -96,6 +97,7 @@ const ITEMS = [
   },
   {
     name: "Itxi Grub",
+    singleUse: true,
     type: "arcane-item",
     points: 30,
     effect:

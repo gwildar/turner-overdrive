@@ -1,5 +1,6 @@
 import { panel } from "./panel.js";
 import { MAGIC_STEPS } from "./special-rules-context.js";
+import { itemTypeEntry } from "../data/item-types.js";
 import { TEMPLATE_SPELL_NAMES, spellTemplateSize } from "../data/spells.js";
 import { blastTemplateButton } from "../tools/launchers.js";
 
@@ -59,7 +60,7 @@ export function itemShownAt(item, phaseId, subPhaseId) {
   // your casting steps list a caster's arcane items with its spells
   if (
     subPhaseId &&
-    item.type === "arcane-item" &&
+    itemTypeEntry(item.type)?.withSpells &&
     [.../** @type {string[]} */ (MAGIC_STEPS), "choose-fight"].includes(
       subPhaseId,
     )

@@ -11,6 +11,7 @@
  * [data-info] chip from what renderChip registered for it.
  */
 import { panel } from "./panel.js";
+import { itemTypeEntry } from "../data/item-types.js";
 import { renderRulesTable } from "./rules-table.js";
 import {
   yourRulesAt,
@@ -236,7 +237,7 @@ function collectInfo(army, rules, itemShown) {
         inline: false,
         // against spells: Dispel Scroll, Oaken Stave, Lodestones
         magic:
-          item.type === "arcane-item" ||
+          Boolean(itemTypeEntry(item.type)?.withSpells) ||
           Boolean(item.boundSpell) ||
           item.mr != null,
       });
@@ -277,7 +278,9 @@ export function renderChip(chip, { faint = false } = {}) {
   registerChip(chip);
   const ruleId = chip.kind === "rule" ? ruleIdOf(chip.key) : "";
   const glyph =
-    chip.kind === "item" ? ITEM_ICONS[chip.itemType ?? ""] : RULE_ICONS[ruleId];
+    chip.kind === "item"
+      ? itemTypeEntry(chip.itemType)?.icon
+      : RULE_ICONS[ruleId];
   const icon = glyph ? `${glyph} ` : "";
   // quiet: a word with a dotted underline; colour only where it matters
   // (Terror, Swiftstride, magic items); a weapon's rules fainter still
@@ -287,23 +290,6 @@ export function renderChip(chip, { faint = false } = {}) {
       : (RULE_TINTS[ruleId] ?? (faint ? "text-wh-muted/75" : "text-wh-muted"));
   return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${look}">${icon}${chip.name}</button>`;
 }
-
-/**
- * Magic items, in the magic purple, by kind (✨ is Magical Attacks, so the
- * kind, not one sparkle)
- * @type {Record<string, string>}
- */
-const ITEM_ICONS = {
-  weapon: "\u2694\uFE0F",
-  armour: "\u{1F6E1}\uFE0F",
-  talisman: "\u{1F9FF}",
-  "arcane-item": "\u{1F52E}",
-  "enchanted-item": "\u{1F48D}",
-  banner: "\u{1F6A9}",
-  standard: "\u{1F6A9}",
-  virtue: "\u269C\uFE0F",
-  pledge: "\u{1F4DC}",
-};
 
 /** A tappable rule or item, drawn as a quiet underlined word */
 const CHIP_CLASS =

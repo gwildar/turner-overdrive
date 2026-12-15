@@ -558,7 +558,7 @@ describe("The Blessing of the Lady control", () => {
       blessingControl({ has: false, lost: false, earned: false }, "u1"),
     ).toMatchObject({
       look: "pending",
-      note: "not yet earned (Reclaimed Glory)",
+      note: "not yet earned",
       data: { blessingAction: "gain" },
     });
   });

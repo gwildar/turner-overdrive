@@ -957,7 +957,7 @@ export function blessingControl(blessing, unitId) {
     ...(blessing.lost
       ? { note: "lost" }
       : !blessing.has
-        ? { note: "not yet earned (Reclaimed Glory)" }
+        ? { note: "not yet earned" }
         : {}),
   };
 }

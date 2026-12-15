@@ -7,6 +7,7 @@ import { renderPanel, renderRow } from "../widgets/render.js";
 import { pill } from "../widgets/blocks.js";
 import { ITEM_TYPES } from "../data/item-types.js";
 import { defined } from "./typed.js";
+import { plainChip } from "../context/chips.js";
 
 /** @returns {import("../types").RowView} */
 const row = (/** @type {Partial<import("../types").RowView>} */ over = {}) => ({
@@ -236,5 +237,35 @@ describe("a pill", () => {
 describe("banners", () => {
   it("have the white flag; the red one is the BSB's", () => {
     expect(ITEM_TYPES.banner.icon).toBe("🏳️");
+  });
+});
+
+describe("a weapon line", () => {
+  it("keeps its rules and notes in its one row, after its name", () => {
+    const d = dom(
+      renderRow(
+        row({
+          bands: [
+            {
+              kind: "weapons",
+              weapons: [
+                {
+                  cells: [{ text: "S6" }, { text: "AP-2" }],
+                  name: "Lance",
+                  chips: [defined(plainChip("Armour Bane (1)", "Paladin"))],
+                  notes: [{ text: "Charge turn only", tint: "muted" }],
+                },
+              ],
+            },
+          ],
+        }),
+      ),
+    );
+    const weapon = defined(d.querySelector("[data-weapon]"));
+    // one row: the stats, the name, its rule, its note
+    expect(weapon.children).toHaveLength(1);
+    expect(weapon.textContent?.replace(/\s+/g, " ")).toMatch(
+      /S6 AP-2 Lance.*Armour Bane \(1\).*Charge turn only/,
+    );
   });
 });

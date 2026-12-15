@@ -111,3 +111,42 @@ describe("weaponHasRule: a weapon's rule by name, as hasRule reads a unit's", ()
     );
   });
 });
+
+describe("chip presentation from rule data", () => {
+  /** @param {"icon" | "tint" | "mustNotMiss"} field */
+  const byId = (field) =>
+    Object.fromEntries(
+      SPECIAL_RULES.filter((r) => r[field]).map((r) => [r.id, r[field]]),
+    );
+
+  it("icons: so they don't stand out by colour alone", () => {
+    expect(byId("icon")).toEqual({
+      terror: "\u{1F480}",
+      fear: "\u{1F628}",
+      swiftstride: "\u{1F4A8}",
+      ethereal: "\u{1F47B}",
+      frenzy: "\u{1F92A}",
+    });
+  });
+
+  it("tints", () => {
+    expect(byId("tint")).toEqual({
+      terror: "text-wh-red",
+      fear: "text-orange-400",
+      swiftstride: "text-wh-phase-movement",
+      ethereal: "text-slate-100",
+      frenzy: "text-pink-400",
+    });
+  });
+
+  it("must-not-miss rules", () => {
+    expect(Object.keys(byId("mustNotMiss")).sort()).toEqual(
+      ["frenzy", "impetuous", "stupidity", "terror"].sort(),
+    );
+  });
+
+  it("chips.js keeps no maps of rule ids", () => {
+    const chips = fs.readFileSync("src/context/chips.js", "utf8");
+    expect(chips).not.toMatch(/RULE_TINTS|RULE_ICONS|MUST_NOT_MISS|"terror"/);
+  });
+});

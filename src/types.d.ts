@@ -138,6 +138,13 @@ export interface SpecialRule {
   /** What the rule's bracketed number is: "Magic Resistance (-2)" is a
    *  Magic Resistance (mr) of -2; "Armoured Hide (1)" improves armour by 1 */
   param?: "mr" | "armouredHide";
+  /** Its chip's icon, so it doesn't stand out by colour alone (red and
+   *  orange look alike to many colour-blind players) */
+  icon?: string;
+  /** Its chip's colour, a Tailwind text class (Terror red) */
+  tint?: string;
+  /** Easy to forget and costly: its text shows under the chips too */
+  mustNotMiss?: true;
   /** What the rule does, read by code instead of its name */
   causesFear?: true;
   causesTerror?: true;

@@ -17,6 +17,7 @@ const RULES = [
   },
   {
     id: "stupidity",
+    mustNotMiss: true,
     displayName: "Stupidity",
     description:
       "Unless fleeing or in combat, test Ld. If failed: cannot move, shoot, cast, or dispel until next Start of Turn. Must Hold if charged.",
@@ -58,6 +59,9 @@ const RULES = [
   },
   {
     id: "frenzy",
+    icon: "\u{1F92A}",
+    tint: "text-pink-400",
+    mustNotMiss: true,
     displayName: "Frenzy",
     phases: [
       {
@@ -74,6 +78,7 @@ const RULES = [
   },
   {
     id: "impetuous",
+    mustNotMiss: true,
     impetuous: true,
     displayName: "Impetuous",
     description:
@@ -123,6 +128,8 @@ const RULES = [
   },
   {
     id: "swiftstride",
+    icon: "\u{1F4A8}",
+    tint: "text-wh-phase-movement",
     displayName: "Swiftstride",
     chargeMod: { range: 3, tag: "Swift", color: "green", order: 1 },
     phases: [
@@ -379,6 +386,8 @@ const RULES = [
   },
   {
     id: "fear",
+    icon: "\u{1F628}",
+    tint: "text-orange-400",
     causesFear: true,
     displayName: "Fear",
     phases: [
@@ -397,6 +406,9 @@ const RULES = [
   },
   {
     id: "terror",
+    icon: "\u{1F480}",
+    tint: "text-wh-red",
+    mustNotMiss: true,
     causesFear: true,
     causesTerror: true,
     displayName: "Terror",
@@ -573,6 +585,8 @@ const RULES = [
   },
   {
     id: "ethereal",
+    icon: "\u{1F47B}",
+    tint: "text-slate-100",
     displayName: "Ethereal",
     joining: "both",
     passive: true,

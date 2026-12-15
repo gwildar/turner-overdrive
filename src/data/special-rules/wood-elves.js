@@ -78,12 +78,15 @@ const RULES = [
         subPhaseId: "choose-fight",
         description:
           "When this unit's combat is chosen, pick one Dance for the whole unit, lasting this Combat phase.",
-        table: [
-          { Dance: "Whirling Death", Effect: "Weapons' AP improved by 2" },
-          { Dance: "Storm of Blades", Effect: "Extra Attacks (+1)" },
-          { Dance: "The Shadows Coil", Effect: "4+ Ward save" },
-          { Dance: "Woven Mist", Effect: "Enemies attacking it: -1 To Hit" },
-        ],
+        table: {
+          resultLabel: "Dance",
+          rows: [
+            { result: "Whirling Death", effect: "Weapons' AP improved by 2" },
+            { result: "Storm of Blades", effect: "Extra Attacks (+1)" },
+            { result: "The Shadows Coil", effect: "4+ Ward save" },
+            { result: "Woven Mist", effect: "Enemies attacking it: -1 To Hit" },
+          ],
+        },
       },
     ],
   },

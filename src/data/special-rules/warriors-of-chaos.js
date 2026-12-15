@@ -59,11 +59,14 @@ const RULES = [
         subPhaseId: "choose-fight",
         description:
           "When this unit's combat is chosen, roll D6 for its mutation, lasting this Combat phase.",
-        table: [
-          { D6: "1-2", Result: "Venomous Fangs: Poisoned Attacks" },
-          { D6: "3-4", Result: "Razor Talons: all attacks AP -2" },
-          { D6: "5-6", Result: "Decapitating Claws: Killing Blow" },
-        ],
+        table: {
+          dice: "D6",
+          rows: [
+            { roll: "1-2", result: "Venomous Fangs: Poisoned Attacks" },
+            { roll: "3-4", result: "Razor Talons: all attacks AP -2" },
+            { roll: "5-6", result: "Decapitating Claws: Killing Blow" },
+          ],
+        },
       },
     ],
   },
@@ -85,20 +88,23 @@ const RULES = [
         subPhaseId: "choose-fight",
         description:
           "When this unit's combat is chosen, pick a Transfiguration lasting until your next Start of Turn.",
-        table: [
-          {
-            Transfiguration: "Enlarged Claws",
-            Effect: "Weapons' AP improved by 1 and Armour Bane (2)",
-          },
-          {
-            Transfiguration: "Barbed Protrusions",
-            Effect: "Extra Attacks (+1)",
-          },
-          {
-            Transfiguration: "Toughened Flesh",
-            Effect: "+1 Toughness and armour value improved by 2",
-          },
-        ],
+        table: {
+          resultLabel: "Transfiguration",
+          rows: [
+            {
+              result: "Enlarged Claws",
+              effect: "Weapons' AP improved by 1 and Armour Bane (2)",
+            },
+            {
+              result: "Barbed Protrusions",
+              effect: "Extra Attacks (+1)",
+            },
+            {
+              result: "Toughened Flesh",
+              effect: "+1 Toughness and armour value improved by 2",
+            },
+          ],
+        },
       },
     ],
   },

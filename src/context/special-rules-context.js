@@ -1,5 +1,6 @@
 import { panel } from "./panel.js";
 import { getRound } from "../state.js";
+import { renderRulesTable } from "./rules-table.js";
 import { canShoot, normaliseRuleName } from "../helpers.js";
 import { getRuleset } from "../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
@@ -13,7 +14,7 @@ const companionsLeft = (unit) => (casualtiesOf(unit).companions?.left ?? 0) > 0;
 
 /**
  * A rule's text for a step, with the units that have it.
- * @typedef {{ ruleName: string, description: string, table: any, units: string[] }} RuleGroup
+ * @typedef {{ ruleName: string, description: string, table: import("../types").RulesTable | null, units: string[] }} RuleGroup
  */
 
 /**
@@ -174,37 +175,7 @@ function renderRulesBlock(
   <div class="p-2 rounded bg-wh-card text-sm">
     <span class="text-xs bg-wh-accent/20 text-wh-accent px-1.5 py-0.5 rounded">${g.ruleName}</span>
     <p class="text-wh-muted text-xs mt-1">${g.description}</p>
-    ${
-      g.table
-        ? `
-      <table class="w-full text-xs mt-2 border border-wh-border">
-      <thead>
-        <tr class="text-left text-wh">
-          ${Object.keys(g.table[0] || {})
-            .map((key) => `<th class="p-2 border border-wh-border">${key}</th>`)
-            .join("")}
-        </tr>
-      </thead>
-      <tbody>
-        ${g.table
-          .map(
-            (/** @type {Record<string, string>} */ row) => `
-            <tr>
-              ${Object.values(row)
-                .map(
-                  (val) =>
-                    `<td class="p-2 text-wh-muted align-top border border-wh-border">${val}</td>`,
-                )
-                .join("")}
-            </tr>
-          `,
-          )
-          .join("")}
-      </tbody>
-    </table>
-  `
-        : ""
-    }
+    ${g.table ? renderRulesTable(g.table) : ""}
     <p class="text-wh-text text-xs mt-1">${g.units.join(", ")}</p>
   </div>
 `,

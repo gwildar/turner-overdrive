@@ -297,21 +297,24 @@ const RULES = [
         description:
           "Leadership test (the Herald's own Ld). If passed, choose one bonus for the Herald, its mount and any unit it has joined, until your next Start of Turn sub-phase. A unit can't have both My Will Be Done and Honour Thy King at once.",
         yourTurnOnly: true,
-        table: [
-          {
-            Bonus: "Hasty Advance",
-            Effect: "+1 Movement (to a maximum of 10)",
-          },
-          {
-            Bonus: "Finest Warriors",
-            Effect:
-              "In the Combat phase of your turn, re-roll To Hit rolls of a natural 1",
-          },
-          {
-            Bonus: "Swiftest Swords",
-            Effect: "+D3 Initiative (to a maximum of 10)",
-          },
-        ],
+        table: {
+          resultLabel: "Bonus",
+          rows: [
+            {
+              result: "Hasty Advance",
+              effect: "+1 Movement (to a maximum of 10)",
+            },
+            {
+              result: "Finest Warriors",
+              effect:
+                "In the Combat phase of your turn, re-roll To Hit rolls of a natural 1",
+            },
+            {
+              result: "Swiftest Swords",
+              effect: "+D3 Initiative (to a maximum of 10)",
+            },
+          ],
+        },
       },
       {
         subPhaseId: "choose-fight",

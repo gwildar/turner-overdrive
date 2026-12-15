@@ -69,34 +69,37 @@ const RULES = [
       {
         subPhaseId: "choose-fight",
         description: "Instead of normal attacks, roll a D6:",
-        table: [
-          {
-            roll: "1",
-            result: "'Eadbutt",
-            effect: "D6+1 wounds, no armour or regeneration saves.",
-          },
-          {
-            roll: "2",
-            result: "Belly Flop",
-            effect: '5" blast, Strength, AP -2.',
-          },
-          {
-            roll: "3-4",
-            result: "Mighty Swing",
-            effect: "2D6 attacks, S+2, AP -3.",
-          },
-          {
-            roll: "5",
-            result: "Grind its Bones",
-            effect:
-              "Each base-contact infantry model tests Strength or is removed as a casualty; repeat on 4+.",
-          },
-          {
-            roll: "6",
-            result: "Crush Underfoot",
-            effect: "All base-contact models suffer D6 hits at S+3, AP -3.",
-          },
-        ],
+        table: {
+          dice: "D6",
+          rows: [
+            {
+              roll: "1",
+              result: "'Eadbutt",
+              effect: "D6+1 wounds, no armour or regeneration saves.",
+            },
+            {
+              roll: "2",
+              result: "Belly Flop",
+              effect: '5" blast, Strength, AP -2.',
+            },
+            {
+              roll: "3-4",
+              result: "Mighty Swing",
+              effect: "2D6 attacks, S+2, AP -3.",
+            },
+            {
+              roll: "5",
+              result: "Grind its Bones",
+              effect:
+                "Each base-contact infantry model tests Strength or is removed as a casualty; repeat on 4+.",
+            },
+            {
+              roll: "6",
+              result: "Crush Underfoot",
+              effect: "All base-contact models suffer D6 hits at S+3, AP -3.",
+            },
+          ],
+        },
       },
     ],
   },
@@ -139,26 +142,29 @@ const RULES = [
         subPhaseId: "choose-fight",
         description:
           "Instead of normal attacks, nominate an enemy unit she's fighting and roll a D6:",
-        table: [
-          {
-            roll: "1-2",
-            result: "Smother",
-            effect:
-              '5" blast centred on the target unit: each model under it (friend or foe, not her) is hit with her Strength, AP -2.',
-          },
-          {
-            roll: "3-4",
-            result: "Mother",
-            effect:
-              "One model in the target's fighting rank suffers D3+1 wounds, no armour or Regeneration saves.",
-          },
-          {
-            roll: "5-6",
-            result: "Mither",
-            effect:
-              "The target unit suffers D6+1 hits with her Strength, no armour saves, and -1 Leadership until the end of the turn.",
-          },
-        ],
+        table: {
+          dice: "D6",
+          rows: [
+            {
+              roll: "1-2",
+              result: "Smother",
+              effect:
+                '5" blast centred on the target unit: each model under it (friend or foe, not her) is hit with her Strength, AP -2.',
+            },
+            {
+              roll: "3-4",
+              result: "Mother",
+              effect:
+                "One model in the target's fighting rank suffers D3+1 wounds, no armour or Regeneration saves.",
+            },
+            {
+              roll: "5-6",
+              result: "Mither",
+              effect:
+                "The target unit suffers D6+1 hits with her Strength, no armour saves, and -1 Leadership until the end of the turn.",
+            },
+          ],
+        },
       },
     ],
   },

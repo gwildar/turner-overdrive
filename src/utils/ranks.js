@@ -8,25 +8,9 @@
  * and Disrupted units claim no Rank Bonus.
  */
 import { hasRule } from "../helpers.js";
+import { troopTypeEntry, troopTypeIn } from "../data/troop-types.js";
 import { isCharacter } from "./characters.js";
 import { formationNow, formationsOf } from "./formations.js";
-
-/** Models a rank needs to count, and the maximum Rank Bonus, by troop type */
-/** @type {Record<string, { perRank: number, max: number }>} */
-const TROOP_RANKS = {
-  RI: { perRank: 5, max: 2 }, // Regular Infantry
-  HI: { perRank: 4, max: 2 }, // Heavy Infantry
-  MI: { perRank: 3, max: 2 }, // Monstrous Infantry
-  LC: { perRank: 5, max: 1 }, // Light Cavalry
-  HC: { perRank: 4, max: 1 }, // Heavy Cavalry
-  MCa: { perRank: 3, max: 1 }, // Monstrous Cavalry
-  WB: { perRank: 5, max: 1 }, // War Beasts
-  LCh: { perRank: 3, max: 1 }, // Light Chariots
-  // Swarms, Heavy Chariots, monsters and war machines: no Rank Bonus
-};
-
-/** Character markers in a troopType list, not the troop type itself */
-const CHARACTER_MARKERS = new Set(["Ch", "NCh"]);
 
 /**
  * A model's troop type ("RI", "HC"…), ignoring the character marker
@@ -35,7 +19,7 @@ const CHARACTER_MARKERS = new Set(["Ch", "NCh"]);
  */
 export function troopTypeOf(unit) {
   const types = unit.stats?.[0]?.troopType ?? [];
-  return types.find((t) => !CHARACTER_MARKERS.has(t)) ?? null;
+  return troopTypeIn(types);
 }
 
 const INFANTRY = new Set(["RI", "HI", "MI"]);
@@ -75,7 +59,7 @@ export function rankRules(unit) {
   if (isCharacter(unit)) return null;
   // Skirmishers claim no Rank Bonus (p.185)
   if (formationNow(unit) === "skirmish") return null;
-  const table = TROOP_RANKS[troopTypeOf(unit) ?? ""];
+  const table = troopTypeEntry(troopTypeOf(unit))?.rankBonus;
   if (!table) return null;
   const horde = hasRule(unit, "horde");
   return {

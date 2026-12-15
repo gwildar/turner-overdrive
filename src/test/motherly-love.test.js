@@ -40,7 +40,7 @@ describe("the Troll Hag (rulebook p.38-39)", () => {
       (p) => typeof p === "object" && p.subPhaseId === "choose-fight",
     );
     expect(
-      fight?.table?.map((/** @type {any} */ r) => [r.roll, r.result]),
+      fight?.table?.rows.map((/** @type {any} */ r) => [r.roll, r.result]),
     ).toEqual([
       ["1-2", "Smother"],
       ["3-4", "Mother"],

@@ -796,33 +796,36 @@ const RULES = [
       {
         subPhaseId: "choose-fight",
         description: "Instead of normal attacks, roll a D6:",
-        table: [
-          {
-            roll: "1",
-            result: "'Eadbutt",
-            effect: "D3+1 wounds, no armour or regeneration saves.",
-          },
-          {
-            roll: "2",
-            result: "Belly Flop",
-            effect: '3" blast, Strength, AP -2.',
-          },
-          {
-            roll: "3-4",
-            result: "Mighty Swing",
-            effect: "D6+1 attacks, S+1, AP -2.",
-          },
-          {
-            roll: "5",
-            result: "Thump with Club",
-            effect: "One model, S+4, AP -4, Multiple Wounds (D6).",
-          },
-          {
-            roll: "6",
-            result: "Jump Up and Down",
-            effect: "D6+1 hits, no armour saves allowed.",
-          },
-        ],
+        table: {
+          dice: "D6",
+          rows: [
+            {
+              roll: "1",
+              result: "'Eadbutt",
+              effect: "D3+1 wounds, no armour or regeneration saves.",
+            },
+            {
+              roll: "2",
+              result: "Belly Flop",
+              effect: '3" blast, Strength, AP -2.',
+            },
+            {
+              roll: "3-4",
+              result: "Mighty Swing",
+              effect: "D6+1 attacks, S+1, AP -2.",
+            },
+            {
+              roll: "5",
+              result: "Thump with Club",
+              effect: "One model, S+4, AP -4, Multiple Wounds (D6).",
+            },
+            {
+              roll: "6",
+              result: "Jump Up and Down",
+              effect: "D6+1 hits, no armour saves allowed.",
+            },
+          ],
+        },
       },
     ],
   },
@@ -945,22 +948,31 @@ const RULES = [
         subPhaseId: "deployment",
         description:
           "Narrative play: after sharing muster lists, roll 2D6 three times (plus any bought rolls) for each Champion or Chieftain of Ruin.",
-        table: [
-          { "2D6": "2", Result: "Curse of Ambition: Stupidity (or -1 Ld)" },
-          { "2D6": "3", Result: "Flare of Anger: Impetuous (or -1 Ld for it)" },
-          { "2D6": "4", Result: "Deadly Precision: weapons' AP +D3 in combat" },
-          { "2D6": "5", Result: "Grisly Fortitude: +1 Wounds" },
-          { "2D6": "6", Result: "Dark Executioner: +1 WS" },
-          { "2D6": "7", Result: "Daemonic Swiftness: +1 Initiative" },
-          { "2D6": "8", Result: "Unchecked Fury: Hatred (all enemies)" },
-          { "2D6": "9", Result: "Iron Fortitude: +1 Toughness (max 7)" },
-          { "2D6": "10", Result: "Strength of Chaos: +1 Strength" },
-          { "2D6": "11", Result: "Ruinous Blessings: Regeneration (5+)" },
-          {
-            "2D6": "12",
-            Result: "Champion of the Gods: +D3 Attacks (max 7), +1 Ld",
-          },
-        ],
+        table: {
+          dice: "2D6",
+          rows: [
+            { roll: "2", result: "Curse of Ambition: Stupidity (or -1 Ld)" },
+            {
+              roll: "3",
+              result: "Flare of Anger: Impetuous (or -1 Ld for it)",
+            },
+            {
+              roll: "4",
+              result: "Deadly Precision: weapons' AP +D3 in combat",
+            },
+            { roll: "5", result: "Grisly Fortitude: +1 Wounds" },
+            { roll: "6", result: "Dark Executioner: +1 WS" },
+            { roll: "7", result: "Daemonic Swiftness: +1 Initiative" },
+            { roll: "8", result: "Unchecked Fury: Hatred (all enemies)" },
+            { roll: "9", result: "Iron Fortitude: +1 Toughness (max 7)" },
+            { roll: "10", result: "Strength of Chaos: +1 Strength" },
+            { roll: "11", result: "Ruinous Blessings: Regeneration (5+)" },
+            {
+              roll: "12",
+              result: "Champion of the Gods: +D3 Attacks (max 7), +1 Ld",
+            },
+          ],
+        },
       },
     ],
   },
@@ -1008,43 +1020,46 @@ const RULES = [
         yourTurnOnly: true,
         description:
           "May roll on the Gaze of the Gods table. Applies to the Champion only, not any mount:",
-        table: [
-          {
-            roll: "1",
-            result: "Damned by Chaos",
-            effect:
-              "Gains Stupidity for the remainder of the game. If already affected, suffers -1 Leadership (minimum 2).",
-          },
-          {
-            roll: "2",
-            result: "Unnatural Quickness",
-            effect:
-              "+1 Initiative until the next Start of Turn sub-phase (maximum 10).",
-          },
-          {
-            roll: "3",
-            result: "Iron Skin",
-            effect:
-              "+1 Toughness until the next Start of Turn sub-phase (maximum 10).",
-          },
-          {
-            roll: "4",
-            result: "Murderous Mutation",
-            effect:
-              "+1 Weapon Skill for the remainder of the game (maximum 10).",
-          },
-          {
-            roll: "5",
-            result: "Dark Fury",
-            effect: "+1 Attacks for the remainder of the game (maximum 10).",
-          },
-          {
-            roll: "6",
-            result: "Apotheosis",
-            effect:
-              "+1 Strength and +1 Leadership for the remainder of the game (maximum 10).",
-          },
-        ],
+        table: {
+          dice: "D6",
+          rows: [
+            {
+              roll: "1",
+              result: "Damned by Chaos",
+              effect:
+                "Gains Stupidity for the remainder of the game. If already affected, suffers -1 Leadership (minimum 2).",
+            },
+            {
+              roll: "2",
+              result: "Unnatural Quickness",
+              effect:
+                "+1 Initiative until the next Start of Turn sub-phase (maximum 10).",
+            },
+            {
+              roll: "3",
+              result: "Iron Skin",
+              effect:
+                "+1 Toughness until the next Start of Turn sub-phase (maximum 10).",
+            },
+            {
+              roll: "4",
+              result: "Murderous Mutation",
+              effect:
+                "+1 Weapon Skill for the remainder of the game (maximum 10).",
+            },
+            {
+              roll: "5",
+              result: "Dark Fury",
+              effect: "+1 Attacks for the remainder of the game (maximum 10).",
+            },
+            {
+              roll: "6",
+              result: "Apotheosis",
+              effect:
+                "+1 Strength and +1 Leadership for the remainder of the game (maximum 10).",
+            },
+          ],
+        },
       },
     ],
   },

@@ -11,6 +11,7 @@
  * [data-info] chip from what renderChip registered for it.
  */
 import { panel } from "./panel.js";
+import { renderRulesTable } from "./rules-table.js";
 import {
   yourRulesAt,
   inMagicPanel,
@@ -79,7 +80,7 @@ const registry = new Map();
 
 /**
  * @typedef {{ key: string, name: string, kind: "rule" | "item" | "summary", text: string,
- *   table: Record<string, string>[] | null, units: string[], inline: boolean,
+ *   table: import("../types").RulesTable | null, units: string[], inline: boolean,
  *   note?: string,
  *   magic?: boolean, labels?: string[],
  *   itemType?: import("../types").MagicItemType }} Chip
@@ -263,7 +264,7 @@ export function registerChip(chip) {
   registry.set(chip.key, {
     title: chip.name,
     kind: chip.kind,
-    body: `<p>${chip.text}</p>${chip.table ? tableHtml(chip.table) : ""}${chip.note ? `<div class="mt-3">${chip.note}</div>` : ""}`,
+    body: `<p>${chip.text}</p>${chip.table ? renderRulesTable(chip.table) : ""}${chip.note ? `<div class="mt-3">${chip.note}</div>` : ""}`,
     units,
   });
 }
@@ -530,25 +531,6 @@ export function chipsForNames(available, names, fallback = () => null) {
       return chip ? { ...chip, name } : fallback(name);
     })
     .filter(present);
-}
-
-/** @param {Record<string, string>[]} rows */
-function tableHtml(rows) {
-  const keys = Object.keys(rows[0] || {});
-  return `<table class="w-full text-xs mt-2 border border-wh-border">
-    <thead><tr>${keys.map((k) => `<th class="p-1.5 border border-wh-border text-left">${k}</th>`).join("")}</tr></thead>
-    <tbody>${rows
-      .map(
-        (r) =>
-          `<tr>${Object.values(r)
-            .map(
-              (v) =>
-                `<td class="p-1.5 border border-wh-border align-top text-wh-muted">${v}</td>`,
-            )
-            .join("")}</tr>`,
-      )
-      .join("")}</tbody>
-  </table>`;
 }
 
 /** @param {string} s */

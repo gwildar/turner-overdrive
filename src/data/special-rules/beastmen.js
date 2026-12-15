@@ -73,14 +73,17 @@ const RULES = [
         description:
           "Roll D6 for each unit not Frenzied, not in combat and not fleeing. Lasts until its next Start of Turn.",
         yourTurnOnly: true,
-        table: [
-          { D6: "1", Result: "Unsteady: Random Movement, Movement D6+2" },
-          { D6: "2-5", Result: "Sobering Up: no effect" },
-          {
-            D6: "6",
-            Result: "Belligerent Drunks: Frenzy (even if lost earlier)",
-          },
-        ],
+        table: {
+          dice: "D6",
+          rows: [
+            { roll: "1", result: "Unsteady: Random Movement, Movement D6+2" },
+            { roll: "2-5", result: "Sobering Up: no effect" },
+            {
+              roll: "6",
+              result: "Belligerent Drunks: Frenzy (even if lost earlier)",
+            },
+          ],
+        },
       },
     ],
   },
@@ -199,11 +202,14 @@ const RULES = [
         subPhaseId: "choose-fight",
         description:
           "When this unit's combat is chosen, roll D6 for its blessing, lasting this Combat phase.",
-        table: [
-          { D6: "1-2", Result: "Stinging Barbs: Poisoned Attacks" },
-          { D6: "3-4", Result: "Scything Talons: all attacks AP -2" },
-          { D6: "5-6", Result: "Chitinous Hide: +1 Toughness" },
-        ],
+        table: {
+          dice: "D6",
+          rows: [
+            { roll: "1-2", result: "Stinging Barbs: Poisoned Attacks" },
+            { roll: "3-4", result: "Scything Talons: all attacks AP -2" },
+            { roll: "5-6", result: "Chitinous Hide: +1 Toughness" },
+          ],
+        },
       },
     ],
   },

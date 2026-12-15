@@ -10,6 +10,7 @@ import {
   saveFormationWidth,
   saveFormationMode,
 } from "../state.js";
+import { troopTypeEntry } from "../data/troop-types.js";
 import { formationOf } from "../context/formation.js";
 import { troopTypeOf, blockRanks, firstBonus } from "../utils/ranks.js";
 import {
@@ -126,18 +127,6 @@ function renderAssignedChar(char) {
     </div>
   `;
 }
-
-/** @type {Record<string, string>} */
-const TROOP_TYPE_NAMES = {
-  RI: "Regular Infantry",
-  HI: "Heavy Infantry",
-  MI: "Monstrous Infantry",
-  LC: "Light Cavalry",
-  HC: "Heavy Cavalry",
-  MCa: "Monstrous Cavalry",
-  WB: "War Beasts",
-  LCh: "Light Chariot",
-};
 
 const CHIP = "text-[10px] rounded-full border px-1.5 py-px";
 const STEP_BTN =
@@ -348,7 +337,9 @@ function renderFormation(unit, f) {
  */
 function renderRankChips(unit) {
   const troopType = troopTypeOf(unit);
-  const type = troopType ? TROOP_TYPE_NAMES[troopType] : null;
+  // the type matters here for its ranks: named for those that have them
+  const entry = troopTypeEntry(troopType);
+  const type = entry?.rankBonus ? entry.name : null;
   return [
     type
       ? `<span class="${CHIP} border-wh-border text-wh-muted">${type}</span>`

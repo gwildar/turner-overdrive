@@ -64,6 +64,14 @@ describe("spell limit", () => {
     expect(all.some((b) => b.disabled)).toBe(false);
   });
 
+  it("fades every spell it disables, signature spells too", () => {
+    show(renderSpellSelection([wizard(1)]));
+    // a signature spell (S) and a numbered one
+    const labels = boxes().map((b) => defined(b.closest("label")).className);
+    expect(labels.length).toBeGreaterThan(3);
+    for (const c of labels) expect(c).toContain("has-disabled:opacity-40");
+  });
+
   it("keeps a saved selection over the limit and shows it red", () => {
     const html0 = renderSpellSelection([wizard(1)]);
     show(html0);

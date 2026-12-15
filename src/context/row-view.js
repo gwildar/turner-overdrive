@@ -4,7 +4,7 @@
  * lines and bands. (docs/superpowers/specs/2026-12-15-shared-blocks-design.md)
  */
 import { unitNameParts } from "../utils/unit-name.js";
-import { roleIcons } from "../utils/roles.js";
+import { roleTags } from "../utils/roles.js";
 import { takeUnitChips } from "./chips.js";
 import { unitEffects } from "./effects.js";
 
@@ -20,7 +20,7 @@ export function rowOf(u, over = {}) {
   return {
     unitId: u.id,
     ...unitNameParts(u),
-    icons: roleIcons(u),
+    icons: roleTags(u),
     pills: [],
     lines: [],
     chips: over.chips ?? takeUnitChips(u.id),

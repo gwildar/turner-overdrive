@@ -246,9 +246,12 @@ describe("Units: the units no other panel showed", () => {
 
   it("shows the same units and chips as before (Trolls, command)", () => {
     expect(unitsRows("trolls", "command")).toEqual([
-      ["Ser Krump Rockscoffa (Troll Hag) ✨", ["indiscriminate hunger"]],
-      ["Flappy Rockscoffa (Troll Hag) ✨", ["indiscriminate hunger"]],
-      ["Wazzock da Grand Vizzerler (Ogdruz) 👑✨", ["da troll calla"]],
+      ["Ser Krump Rockscoffa (Troll Hag) ✨ WIZARD", ["indiscriminate hunger"]],
+      ["Flappy Rockscoffa (Troll Hag) ✨ WIZARD", ["indiscriminate hunger"]],
+      [
+        "Wazzock da Grand Vizzerler (Ogdruz) 👑 GENERAL✨ WIZARD",
+        ["da troll calla"],
+      ],
       ["Wazzock's Rockery (Troll Hag)", ["indiscriminate hunger"]],
       ["Pebble (Bonegrinder Giant)", ["mercenaries"]],
     ]);

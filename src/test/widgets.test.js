@@ -122,9 +122,9 @@ describe("a unit row", () => {
         }),
       ),
     );
-    expect(d.querySelector("[data-row-name]")?.className).toContain(
-      "whitespace-nowrap",
-    );
+    expect(
+      d.querySelector("[data-row-name]")?.firstElementChild?.className,
+    ).toContain("whitespace-nowrap");
     expect(d.querySelector("[data-row-pills]")?.className).toContain("min-w-0");
   });
 

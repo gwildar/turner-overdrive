@@ -10,7 +10,7 @@ import {
 } from "../helpers.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { ruleIcon } from "./chips.js";
-import { roleIcons } from "../utils/roles.js";
+import { roleTags } from "../utils/roles.js";
 import { movesUnit } from "./effects.js";
 import { rowOf, joinedRow, effectsBands } from "./row-view.js";
 import { renderPanel } from "../widgets/render.js";
@@ -36,7 +36,7 @@ export function movementStatsView(army) {
       rowOf(u, {
         // a musician's Quick Time, by the name
         icons:
-          roleIcons(u) +
+          roleTags(u) +
           (u.hasMusician
             ? ` ${ruleIcon("Quick Time", "\u{1F3BA}", 'Musician: Quick Time (+1 Ld to march within 8" of an enemy)', plainLabel(u))}`
             : ""),

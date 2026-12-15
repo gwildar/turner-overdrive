@@ -15,7 +15,9 @@ import { pill, lines, chipStrip, band, BAND, GROUND } from "./blocks.js";
  * @returns {string}
  */
 export function renderRow(row, ground = GROUND.unit) {
-  const name = `<span class="text-wh-text text-sm font-semibold whitespace-nowrap${row.struck ? " line-through opacity-60" : ""}" data-row-name>${row.name}${row.icons ? ` ${row.icons}` : ""}${row.count ? ` <span class="text-wh-muted font-normal">${row.count}</span>` : ""}</span>`;
+  // the name and count on one line; its tags after them, wrapping under
+  // when there's no room ("👑 GENERAL ✨ WIZARD" after a long name)
+  const name = `<span class="flex flex-wrap items-baseline gap-x-1 min-w-0 text-wh-text text-sm font-semibold${row.struck ? " line-through opacity-60" : ""}" data-row-name><span class="whitespace-nowrap">${row.name}${row.count ? ` <span class="text-wh-muted font-normal">${row.count}</span>` : ""}</span>${row.icons ? ` ${row.icons}` : ""}</span>`;
   const pills = row.pills.length
     ? `<span class="flex gap-1 min-w-0 justify-end" data-row-pills>${row.pills.map(pill).join("")}</span>`
     : "";
@@ -32,11 +34,11 @@ export function renderRow(row, ground = GROUND.unit) {
  * @param {import("../types").RowView} c
  */
 function joinedRow(c) {
-  const name = `<span${c.struck ? ' class="line-through opacity-60"' : ""} data-row-name>${c.name}${c.icons ? ` ${c.icons}` : ""}${c.count ? ` ${c.count}` : ""}</span>`;
+  const name = `<span class="whitespace-nowrap${c.struck ? " line-through opacity-60" : ""}" data-row-name>${c.name}</span>${c.icons ? ` ${c.icons}` : ""}${c.count ? ` <span>${c.count}</span>` : ""}`;
   const pills = c.pills.length
     ? `<span class="flex gap-1 min-w-0 justify-end normal-case tracking-normal" data-row-pills>${c.pills.map(pill).join("")}</span>`
     : "";
-  const strip = `<div class="bg-wh-joined-head ${BAND}" data-row="${c.unitId}"><div class="flex justify-between items-center gap-2 text-[11px] uppercase tracking-wide text-wh-muted"><span class="whitespace-nowrap">\u21B3 Joined: ${name}</span>${pills}</div></div>`;
+  const strip = `<div class="bg-wh-joined-head ${BAND}" data-row="${c.unitId}"><div class="flex justify-between items-center gap-2 text-[11px] uppercase tracking-wide text-wh-muted"><span class="flex flex-wrap items-baseline gap-x-1 min-w-0"><span class="whitespace-nowrap">\u21B3 Joined:</span> ${name}</span>${pills}</div></div>`;
   const own =
     c.lines.length || c.chips.length
       ? `<div class="${GROUND.joined} ${BAND}">${lines(c.lines)}${chipStrip(c.chips)}</div>`

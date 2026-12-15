@@ -130,6 +130,9 @@ describe("chip presentation from rule data", () => {
       swiftstride: "\u{1F4A8}",
       ethereal: "\u{1F47B}",
       frenzy: "\u{1F92A}",
+      // under a weapon, beside its other rules
+      "magical attacks": "\u2728",
+      "poisoned attacks": "\u2620\uFE0F",
     });
   });
 
@@ -140,6 +143,8 @@ describe("chip presentation from rule data", () => {
       swiftstride: "text-wh-phase-movement",
       ethereal: "text-slate-100",
       frenzy: "text-pink-400",
+      "magical attacks": "text-violet-400",
+      "poisoned attacks": "text-green-400",
     });
   });
 

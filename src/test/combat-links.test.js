@@ -28,7 +28,7 @@ function fight(fixture, before = (/** @type {any} */ army) => army) {
 /** @param {string} name */
 const card = (name) =>
   defined(
-    findAll(getApp(), "main .bg-wh-card").find((el) =>
+    findAll(getApp(), "main [data-card]").find((el) =>
       el.querySelector(".font-semibold")?.textContent?.startsWith(name),
     ),
   );
@@ -40,7 +40,8 @@ const chipNames = (el) =>
 /** @param {HTMLElement} el @param {string} text */
 const link = (el, text) =>
   defined(
-    findAll(el, "[data-info]").find((b) => b.textContent.trim() === text),
+    // after any icon (🏳️ a banner)
+    findAll(el, "[data-info]").find((b) => b.textContent.trim().endsWith(text)),
   );
 
 describe("combat card links", () => {
@@ -63,33 +64,32 @@ describe("combat card links", () => {
     expect(chipNames(elves)).not.toContain("Banner of Har Ganeth");
   });
 
-  it("Poisoned and Magical Attacks are links with their icon, not chips", () => {
+  /** @param {HTMLElement} el @param {string} text */
+  const attack = (el, text) =>
+    defined(
+      findAll(el, "[data-weapon] [data-info]").find((b) =>
+        b.textContent.includes(text),
+      ),
+    );
+
+  it("Poisoned and Magical Attacks open from under their weapon, with their icon, not in the rules", () => {
     const elves = card("Witch Elves");
-    const poison = link(elves, "Poisoned Attacks");
-    expect(poison.parentElement?.textContent).toContain("☠");
+    const poison = attack(elves, "Poisoned Attacks");
+    expect(poison.textContent).toContain("☠");
     expect(chipNames(elves)).not.toContain("Poisoned Attacks");
     poison.click();
     expect(byId("info-sheet").textContent).toContain("Poisoned Attacks");
     const master = card("Dark Elf Master");
-    const magic = link(master, "Magical Attacks");
-    expect(magic.parentElement?.textContent).toContain("✨");
+    expect(attack(master, "Magical Attacks").textContent).toContain("✨");
     expect(chipNames(master)).not.toContain("Magical Attacks");
-    // the icons no longer sit by the weapon's name
-    const nameCell = defined(link(master, "Spelleater Axe").closest("td"));
-    expect(nameCell.textContent).not.toContain("✨");
-  });
-
-  it("a weapon's attack rules sit inline in the same 10px line as its rules", () => {
-    const master = card("Dark Elf Master");
-    const magic = defined(master.querySelector("[data-attack-rules]"));
-    expect(magic.tagName).toBe("SPAN");
-    expect(magic.className).toContain("text-[10px]");
-    expect(magic.parentElement?.tagName).toBe("DIV");
+    // not by the weapon's name
+    const name = defined(link(master, "Spelleater Axe").parentElement);
+    expect(name.textContent).not.toContain("✨");
   });
 
   it("a crew's weapons show their Poisoned Attacks; a magic weapon doesn't, and the rules leave it out", () => {
     const hag = card("Death Hag");
-    const rows = findAll(hag, "tbody.text-xs");
+    const rows = findAll(hag, "[data-weapon]");
     const hammer = defined(
       rows.find((r) => r.textContent.includes("Meteor Hammer")),
     );
@@ -110,10 +110,11 @@ it("a slain character in a unit fades; the unit doesn't", () => {
     saveUnitStatus(id("Dark Elf Master"), "destroyed", true);
   });
   const elves = card("Witch Elves");
-  const master = defined(elves.querySelector(".joined-section"));
+  const master = defined(elves.querySelector("[data-joined] [data-row-name]"));
   expect(master.textContent).toContain("Dark Elf Master");
   expect(master.className).toContain("opacity-60");
-  expect(elves.className).not.toContain("opacity-60");
+  const own = defined(elves.querySelector("[data-row-name]"));
+  expect(own.className).not.toContain("opacity-60");
 });
 
 describe("Stomp links", () => {
@@ -145,4 +146,14 @@ describe("Stomp links", () => {
       if (shown) expect(shown).toBe(value);
     }
   });
+});
+
+it("a weapon's attack rule shows only its name, not whose it is", () => {
+  fight("de-renegade");
+  const warlocks = card("Doomfire Warlocks");
+  const poison = findAll(warlocks, "[data-weapon] [data-info]").filter((b) =>
+    b.textContent.includes("Poisoned Attacks"),
+  );
+  expect(poison.length).toBeGreaterThan(0);
+  for (const b of poison) expect(b.textContent).not.toContain("only");
 });

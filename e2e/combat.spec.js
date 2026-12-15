@@ -28,7 +28,7 @@ test("Choose & Fight: units, General and BSB aids, Leadership and combat result"
   await page.keyboard.press("Escape");
 
   // a Leadership pill on every unit card
-  const cards = page.locator("main .bg-wh-card:has([title='Leadership'])");
+  const cards = page.locator("main [data-card]:has([title='Leadership'])");
   expect(await cards.count()).toBeGreaterThan(5);
   // a command group line on units that have one
   await expect(

@@ -16,6 +16,7 @@ import { LORES } from "../data/spells.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 
 import darkElvesJson from "./fixtures/dark-elves.owb.json";
+import deRenegadeJson from "./fixtures/de-renegade.owb.json";
 import lizardmenJson from "./fixtures/lizardmen.owb.json";
 import bretonniaJson from "./fixtures/bretonnia.owb.json";
 import bretonniaChargeJson from "./fixtures/bretonnia-charge.owb.json";
@@ -36,6 +37,7 @@ import tsnJuneJson from "./fixtures/tsn-june.owb.json";
 export function loadArmy(fixture) {
   const jsonMap = {
     "dark-elves": darkElvesJson,
+    "de-renegade": deRenegadeJson,
     lizardmen: lizardmenJson,
     bretonnia: bretonniaJson,
     "bretonnia-charge": bretonniaChargeJson,
@@ -114,7 +116,7 @@ export function combatCardText(army, unitName, { opponent = false } = {}) {
   const div = document.createElement("div");
   div.innerHTML = renderCombatWeaponsContext(army);
   setStepInfo(null);
-  const card = [...div.querySelectorAll(".bg-wh-card")].find((c) =>
+  const card = [...div.querySelectorAll("[data-card]")].find((c) =>
     c.textContent?.includes(unitName),
   );
   return (card?.textContent ?? "").replace(/\s+/g, " ");

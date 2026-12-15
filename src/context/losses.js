@@ -19,22 +19,10 @@ import {
   getScenarioOptions,
 } from "../state.js";
 import { roleTags } from "../utils/roles.js";
+import { bandBody } from "../widgets/blocks.js";
 
 /** Strategic Locations: VP for each location held at the end of a turn */
 const STRATEGIC_LOCATION_VP = 30;
-
-const STEP_BTN =
-  "w-7 h-6 rounded bg-wh-surface border border-wh-border text-wh-text leading-none hover:border-wh-accent";
-
-/**
- * @param {string} attr
- * @param {string} label
- * @param {boolean} pressed
- * @param {string} [tone] - pressed colour
- */
-const toggle = (attr, label, pressed, tone = "red") =>
-  `<button type="button" ${attr} aria-pressed="${pressed}"
-    class="px-2 h-6 rounded border text-[11px] ${pressed ? (tone === "amber" ? "border-amber-400/60 text-amber-300 bg-amber-400/10" : "border-wh-red text-wh-red bg-wh-red/10") : "border-wh-border text-wh-muted hover:border-wh-accent"}">${label}</button>`;
 
 /**
  * What a unit's losses give away now, or how far it is from half
@@ -56,75 +44,117 @@ function vpLine(c) {
 
 /**
  * The casualty row: models (or Wounds) left, counting down from the
- * start, and Fleeing / Destroyed /
- * Standard lost. A joined character: its Wounds and Slain only (it flees
- * with its unit). context: "combat" or "shooting" lets a war machine lose
- * only its crew's or only the machine's Wounds; "any" both.
+ * start, and Fleeing / Destroyed / Standard lost, and what the losses give
+ * away. A joined character: its Wounds and Slain only (it flees with its
+ * unit). context: "combat" or "shooting" lets a war machine lose only its
+ * crew's or only the machine's Wounds; "any" both.
  * @param {string} unitId
  * @param {import("../types").Casualties} c
  * @param {{ character?: boolean, context?: "combat" | "shooting" | "any" }} [opts]
+ * @returns {Extract<import("../types").Band, { kind: "controls" }>}
  */
-export function renderCasualtyControls(
+export function casualtyBand(
   unitId,
   c,
   { character = false, context = "any" } = {},
 ) {
-  const line = vpLine(c);
   /**
    * a stepper counting down from the start: what's left (− loses one, +
-   * takes one back); the deltas are in losses
+   * takes one back)
    * @param {string} label
    * @param {string} key - the unit's id, or its crew's
    * @param {number} lost
    * @param {number} max
+   * @returns {import("../types").Counter}
    */
   const stepper = (label, key, lost, max) => {
     const crew = label === "Crew" ? " (crew)" : "";
-    return `
-      <span class="inline-flex items-center gap-1 h-6">${label}
-      <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="1" data-max="${max}" aria-label="One more lost${crew}">\u2212</button>
-      <span class="font-mono text-wh-text w-5 text-center" data-left>${max - lost}</span>
-      <button type="button" class="${STEP_BTN}" data-casualty-unit="${key}" data-delta="-1" data-max="${max}" aria-label="One fewer lost${crew}">+</button></span>`;
+    const hook = (/** @type {string} */ delta) => ({
+      casualtyUnit: key,
+      delta,
+      max: String(max),
+    });
+    return {
+      label,
+      value: max - lost,
+      max,
+      minus: hook("1"),
+      plus: hook("-1"),
+      aria: { minus: `One more lost${crew}`, plus: `One fewer lost${crew}` },
+    };
   };
-  // a war machine: the machine's Wounds (shooting, magic) and the crew's
-  // (combat)
   // only the crew can be hit in combat, only the machine when shot at:
   // the other is shown, not edited
   /** @param {string} label @param {number} left @param {number} max */
-  const fixed = (label, left, max) =>
-    `<span class="inline-flex items-center gap-1 h-6">${label} <span class="font-mono text-wh-text">${left}/${max}</span></span>`;
-  const steppers = c.crew
-    ? (context === "combat"
-        ? fixed("Machine", c.max - c.lost, c.max)
-        : stepper("Machine", unitId, c.lost, c.max)) +
-      (context === "shooting"
-        ? fixed("Crew", c.crew.left, c.crew.max)
-        : stepper("Crew", crewKey(unitId), c.crew.lost, c.crew.max))
-    : stepper(
-        c.kind === "models" ? "Models" : "Wounds",
-        unitId,
-        c.lost,
-        c.max,
-      ) +
-      (c.companions
-        ? stepper(
-            c.companions.label,
-            companionsKey(unitId),
-            c.companions.lost,
-            c.companions.max,
-          )
-        : "");
-  return `
-    <div class="flex items-center gap-1.5 flex-wrap mt-1 mb-2 text-xs text-wh-muted" data-casualty-row>
-      ${steppers}
-      <span class="ml-auto flex gap-1 flex-wrap">
-        ${character ? "" : toggle(`data-status-unit="${unitId}" data-status="fleeing"`, "Fleeing", c.fleeing, "amber")}
-        ${toggle(`data-status-unit="${unitId}" data-status="destroyed"`, character || c.kind === "wounds" ? "Slain" : "Destroyed", c.destroyed)}
-        ${c.hasStandard ? toggle(`data-status-unit="${unitId}" data-status="standardLost"`, "Standard lost", c.standardLost) : ""}
-      </span>
-    </div>
-    ${line ? `<div class="text-[11px] mt-0.5">${line}</div>` : ""}`;
+  const fixed = (label, left, max) => ({ label, value: left, max });
+  const counters = c.crew
+    ? [
+        context === "combat"
+          ? fixed("Machine", c.max - c.lost, c.max)
+          : stepper("Machine", unitId, c.lost, c.max),
+        context === "shooting"
+          ? fixed("Crew", c.crew.left, c.crew.max)
+          : stepper("Crew", crewKey(unitId), c.crew.lost, c.crew.max),
+      ]
+    : [
+        stepper(
+          c.kind === "models" ? "Models" : "Wounds",
+          unitId,
+          c.lost,
+          c.max,
+        ),
+        ...(c.companions
+          ? [
+              stepper(
+                c.companions.label,
+                companionsKey(unitId),
+                c.companions.lost,
+                c.companions.max,
+              ),
+            ]
+          : []),
+      ];
+  /**
+   * @param {string} status
+   * @param {string} label
+   * @param {boolean} pressed
+   * @param {"warn" | "danger"} look
+   * @returns {import("../types").Control}
+   */
+  const toggle = (status, label, pressed, look) => ({
+    label,
+    data: { statusUnit: unitId, status },
+    pressed,
+    look,
+  });
+  const vp = vpLine(c);
+  return {
+    kind: "controls",
+    counters,
+    controls: [
+      ...(character ? [] : [toggle("fleeing", "Fleeing", c.fleeing, "warn")]),
+      toggle(
+        "destroyed",
+        character || c.kind === "wounds" ? "Slain" : "Destroyed",
+        c.destroyed,
+        "danger",
+      ),
+      ...(c.hasStandard
+        ? [toggle("standardLost", "Standard lost", c.standardLost, "danger")]
+        : []),
+    ],
+    lines: vp ? [{ text: vp }] : [],
+  };
 }
+
+/**
+ * The casualty row as markup, for panels not yet drawn from descriptions
+ * @param {string} unitId
+ * @param {import("../types").Casualties} c
+ * @param {Parameters<typeof casualtyBand>[2]} [opts]
+ */
+export const renderCasualtyControls = (unitId, c, opts) =>
+  `<div class="mt-1 mb-2" data-casualty-row>${bandBody(casualtyBand(unitId, c, opts))}</div>`;
 
 /**
  * Strategic locations (or objectives) held: yours this turn, and each

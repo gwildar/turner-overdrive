@@ -483,6 +483,8 @@ const RULES = [
   {
     id: "poisoned attacks",
     displayName: "Poisoned Attacks",
+    icon: "\u2620\uFE0F",
+    tint: "text-green-400",
     description:
       "Natural 6 To Hit: +2 To Wound modifier. Cannot use if To Hit needs 7+ or hits automatically.",
     phases: [
@@ -624,6 +626,8 @@ const RULES = [
     id: "magical attacks",
     magicalAttacks: true,
     displayName: "Magical Attacks",
+    icon: "\u2728",
+    tint: "text-violet-400",
     passive: true,
     phases: [],
     description:

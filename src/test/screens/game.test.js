@@ -294,7 +294,7 @@ describe("Combat phase with Bretonnia charge army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const baronCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Baron Guy de Bastille"),
       ),
     );
@@ -307,7 +307,7 @@ describe("Combat phase with Bretonnia charge army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const dukeCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Duke Gerard"),
       ),
     );
@@ -329,7 +329,7 @@ describe("Combat phase with Dark Elves", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightsCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Cold One Knight"),
       ),
     );
@@ -342,7 +342,7 @@ describe("Combat phase with Dark Elves", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightsCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Cold One Knight"),
       ),
     );
@@ -354,12 +354,12 @@ describe("Combat phase with Dark Elves", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightsCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Cold One Knight"),
       ),
     );
     expect(knightsCard).toBeTruthy();
-    const weaponLines = findAll(knightsCard, ".text-xs");
+    const weaponLines = findAll(knightsCard, "[data-weapon]");
     const champLine = defined(
       weaponLines.find((el) => el.textContent.includes("Spelleater Axe")),
     );
@@ -374,7 +374,7 @@ describe("Combat phase with Dark Elves", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightsCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Cold One Knight"),
       ),
     );
@@ -387,7 +387,7 @@ describe("Combat phase with Dark Elves", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const dreadlordCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Dark Elf Dreadlord"),
       ),
     );
@@ -400,7 +400,7 @@ describe("Combat phase with Dark Elves", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const masterCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Dark Elf Master"),
       ),
     );
@@ -412,7 +412,7 @@ describe("Combat phase with Dark Elves", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const sorceressCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Supreme Sorceress"),
       ),
     );
@@ -435,7 +435,7 @@ describe("Combat phase with Bretonnian Exiles", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const baronCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Baron"),
       ),
     );
@@ -447,7 +447,7 @@ describe("Combat phase with Bretonnian Exiles", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const baronCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Baron"),
       ),
     );
@@ -459,7 +459,7 @@ describe("Combat phase with Bretonnian Exiles", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Green Knight"),
       ),
     );
@@ -472,7 +472,7 @@ describe("Combat phase with Bretonnian Exiles", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const wizardCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Outcast Wizard"),
       ),
     );
@@ -494,7 +494,7 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const baronCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Baron"),
       ),
     );
@@ -506,7 +506,7 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const paladinCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Paladin"),
       ),
     );
@@ -518,7 +518,7 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightsCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Pegasus Knight"),
       ),
     );
@@ -530,7 +530,7 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const baronCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Baron"),
       ),
     );
@@ -542,7 +542,7 @@ describe("Armour saves with barding from mount (Aliénor de Parravon)", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const paladinCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Paladin"),
       ),
     );
@@ -595,7 +595,7 @@ describe("Ogre Kingdoms army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const irongutCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Irongut"),
       ),
     );
@@ -608,7 +608,7 @@ describe("Ogre Kingdoms army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const ttCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Thundertusk"),
       ),
     );
@@ -621,7 +621,7 @@ describe("Ogre Kingdoms army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const tyrantCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Tyrant"),
       ),
     );
@@ -643,7 +643,7 @@ describe("Ogre Kingdoms army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const irongutCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Irongut"),
       ),
     );
@@ -656,7 +656,7 @@ describe("Ogre Kingdoms army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const ironblasterCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Ironblaster"),
       ),
     );
@@ -670,7 +670,7 @@ describe("Ogre Kingdoms army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const ttCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Thundertusk"),
       ),
     );
@@ -684,7 +684,7 @@ describe("Ogre Kingdoms army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const shCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Stonehorn"),
       ),
     );
@@ -698,7 +698,7 @@ describe("Ogre Kingdoms army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const ironblasterCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Ironblaster"),
       ),
     );
@@ -712,7 +712,7 @@ describe("Ogre Kingdoms army", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const ironblasterCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes("Ironblaster"),
       ),
     );
@@ -1047,7 +1047,10 @@ describe("Combat screen with assigned characters", () => {
     const army = partial(buildMinimalArmy());
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
-    const cards = findAll(combatPanel, ".bg-wh-card");
+    // a unit's card, not a joined character's inside it
+    const cards = findAll(combatPanel, "[data-card]").filter(
+      (c) => !c.parentElement?.closest("[data-card]"),
+    );
     const charCards = cards.filter(
       (c) =>
         c.textContent.includes("Lord Alaric") &&
@@ -1062,7 +1065,7 @@ describe("Combat screen with assigned characters", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightsCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((c) =>
+      findAll(combatPanel, "[data-card]").find((c) =>
         c.textContent.includes("Knights Errant"),
       ),
     );
@@ -1075,7 +1078,7 @@ describe("Combat screen with assigned characters", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightsCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((c) =>
+      findAll(combatPanel, "[data-card]").find((c) =>
         c.textContent.includes("Knights Errant"),
       ),
     );
@@ -1088,7 +1091,7 @@ describe("Combat screen with assigned characters", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightsCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((c) =>
+      findAll(combatPanel, "[data-card]").find((c) =>
         c.textContent.includes("Knights Errant"),
       ),
     );
@@ -1186,7 +1189,7 @@ describe("Errantry Banner conditional strength display", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const knightsCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((c) =>
+      findAll(combatPanel, "[data-card]").find((c) =>
         c.textContent.includes("Knights Errant"),
       ),
     );
@@ -1221,7 +1224,7 @@ describe("Combat phase — character assignment", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const hostCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes(unit.name),
       ),
     );
@@ -1234,7 +1237,7 @@ describe("Combat phase — character assignment", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const hostCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes(unit.name),
       ),
     );
@@ -1252,7 +1255,7 @@ describe("Combat phase — character assignment", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const hostCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((el) =>
+      findAll(combatPanel, "[data-card]").find((el) =>
         el.textContent.includes(unit.name),
       ),
     );
@@ -1264,7 +1267,7 @@ describe("Combat phase — character assignment", () => {
     const { char } = assignFirstCharToFirstUnit(army);
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
-    const cards = findAll(combatPanel, ".bg-wh-card");
+    const cards = findAll(combatPanel, "[data-card]");
     const standalone = cards.find(
       (el) =>
         el.querySelector(".text-wh-text.font-semibold")?.textContent.trim() ===
@@ -1400,7 +1403,7 @@ describe("Charge ranges with assigned characters", () => {
     renderGameScreen(army);
 
     const chargePanel = find(getApp(), '[data-panel="movement"]');
-    const cards = findAll(chargePanel, ".bg-wh-card");
+    const cards = findAll(chargePanel, "[data-card]");
 
     // Knights Errant host: M8 + 6 + 3 (virtue) = 17"
     const knightsCard = defined(
@@ -1427,7 +1430,7 @@ describe("Charge ranges with assigned characters", () => {
     renderGameScreen(army);
 
     const chargePanel = find(getApp(), '[data-panel="movement"]');
-    const cards = findAll(chargePanel, ".bg-wh-card");
+    const cards = findAll(chargePanel, "[data-card]");
 
     const paladinCard = defined(
       cards.find((c) => c.textContent.includes("Paladin")),
@@ -1453,7 +1456,7 @@ describe("Charge ranges — flying chariots", () => {
     const chargePanel = find(getApp(), '[data-panel="movement"]');
     expect(chargePanel).toBeTruthy();
 
-    const cards = findAll(chargePanel, ".bg-wh-card");
+    const cards = findAll(chargePanel, "[data-card]");
     const poochCard = defined(
       cards.find((c) => c.textContent.includes("Pooch Express")),
     );
@@ -1478,7 +1481,7 @@ describe("Lothern Skycutter (Pooch Express) combat stats", () => {
   it("shows chariot body toughness T4 not crew toughness", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
-    const cards = findAll(combatPanel, ".bg-wh-card");
+    const cards = findAll(combatPanel, "[data-card]");
     const poochCard = defined(
       cards.find((c) => c.textContent.includes("Pooch Express")),
     );
@@ -1489,7 +1492,7 @@ describe("Lothern Skycutter (Pooch Express) combat stats", () => {
   it("shows armour save 4+", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
-    const cards = findAll(combatPanel, ".bg-wh-card");
+    const cards = findAll(combatPanel, "[data-card]");
     const poochCard = defined(
       cards.find((c) => c.textContent.includes("Pooch Express")),
     );
@@ -1500,7 +1503,7 @@ describe("Lothern Skycutter (Pooch Express) combat stats", () => {
   it("shows Sea Guard crew with Cavalry Spear", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
-    const cards = findAll(combatPanel, ".bg-wh-card");
+    const cards = findAll(combatPanel, "[data-card]");
     const poochCard = defined(
       cards.find((c) => c.textContent.includes("Pooch Express")),
     );
@@ -1633,7 +1636,7 @@ describe("Combat card special rules per section", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const swordCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((c) =>
+      findAll(combatPanel, "[data-card]").find((c) =>
         c.textContent.includes("Swordsmen"),
       ),
     );
@@ -1647,7 +1650,7 @@ describe("Combat card special rules per section", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const hostCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((c) =>
+      findAll(combatPanel, "[data-card]").find((c) =>
         c.textContent.includes("Swordsmen"),
       ),
     );
@@ -1661,7 +1664,7 @@ describe("Combat card special rules per section", () => {
     renderGameScreen(army);
     const combatPanel = find(getApp(), '[data-panel="combat"]');
     const hostCard = defined(
-      findAll(combatPanel, ".bg-wh-card").find((c) =>
+      findAll(combatPanel, "[data-card]").find((c) =>
         c.textContent.includes("Swordsmen"),
       ),
     );
@@ -1853,8 +1856,6 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     expect(lines.some((t) => t.includes("Hold Your Ground:"))).toBe(true);
     expect(getApp().textContent).toContain("GENERAL");
     expect(getApp().textContent).toContain("BSB");
-    expect(getApp().querySelector(".border-l-wh-accent")).toBeTruthy();
-    expect(getApp().querySelector(".border-l-wh-red")).toBeTruthy();
     // nothing by the other cards' Ld: no 👑10, 🚩 or a vow's helm
     const ldBox = [...getApp().querySelectorAll("span.ml-auto")];
     expect(
@@ -1944,7 +1945,7 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     savePhaseIndex(subPhaseToIndex("combat", "choose-fight"));
     renderGameScreen(army);
     const baron = defined(
-      findAll(getApp(), ".bg-wh-card").find((el) =>
+      findAll(getApp(), "[data-card]").find((el) =>
         el.textContent.includes("Baron"),
       ),
     );

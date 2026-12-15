@@ -20,7 +20,7 @@ test("Formations: width sets the Rank Bonus; casualties and Disrupted update the
   await startGameDirectly(page);
   await page.goto("/game/1/combat/choose-fight");
   const card = page
-    .locator("main .bg-wh-card", { hasText: "Yeomen Guard" })
+    .locator("main [data-card]", { hasText: "Yeomen Guard" })
     .first();
   const cr = card.locator("[title^='Combat result']");
   const ld = card.locator("[title^='Leadership']");
@@ -55,7 +55,7 @@ test("Lance: Grail Knights start in a Lance (+1), Blunted reforms them into Clos
   await startGameDirectly(page);
   await page.goto("/game/1/combat/choose-fight");
   const card = page
-    .locator("main .bg-wh-card", { hasText: "Grail Knight" })
+    .locator("main [data-card]", { hasText: "Grail Knight" })
     .first();
   const cr = card.locator("[title^='Combat result']");
   await expect(cr).toHaveText(/\+2.*\+3/);

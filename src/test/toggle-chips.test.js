@@ -43,7 +43,7 @@ const panelOf = (/** @type {Element} */ el) =>
 function chipsByPanel() {
   /** @type {Map<string, Set<string>>} */
   const seen = new Map();
-  for (const card of findAll(getApp(), "main .bg-wh-card")) {
+  for (const card of findAll(getApp(), "main [data-card]")) {
     const unit = (card.querySelector("span, div")?.textContent ?? "")
       .trim()
       .split(/\s{2,}|\n/)[0];

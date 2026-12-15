@@ -7,7 +7,7 @@ function chargeRow(army, namePattern) {
   const div = document.createElement("div");
   div.innerHTML = renderChargeContext(army);
   const row = defined(
-    findAll(div, ".bg-wh-card").find((r) => namePattern.test(r.textContent)),
+    findAll(div, "[data-card]").find((r) => namePattern.test(r.textContent)),
   );
   return row?.textContent.replace(/\s+/g, " ").trim();
 }

@@ -28,6 +28,7 @@ import { bindLossFolds } from "./losses.js";
 import { formationNow } from "../utils/formations.js";
 import { bindEffectControls } from "./effects.js";
 import { dataOf } from "../dom.js";
+import { fleeingLosesBlessing } from "./blessing.js";
 
 /**
  * @param {import("../types").Unit} unit
@@ -158,11 +159,14 @@ export function bindFormationControls(army, rerender) {
       const flag = /** @type {keyof import("../types").UnitStatus} */ (
         btn.dataset.status
       );
-      saveUnitStatus(
-        dataOf(btn, "statusUnit"),
-        flag,
-        btn.getAttribute("aria-pressed") !== "true",
-      );
+      const id = dataOf(btn, "statusUnit");
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      // a unit that flees loses the Blessing of the Lady (un-fleeing
+      // doesn't give it back: its toggle does)
+      const unit = army.units.find((u) => u.id === id);
+      if (flag === "fleeing" && on && unit && fleeingLosesBlessing(army, unit))
+        saveBlessingLost(id, true);
+      saveUnitStatus(id, flag, on);
       rerender(army);
     });
   });

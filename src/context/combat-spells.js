@@ -186,3 +186,41 @@ export function renderSpellLines(
   );
   return [...spellLines, ...extraLines].join("");
 }
+
+/**
+ * A spell as an entry: its type's colour, range and casting value, its
+ * effect, a Bound spell's item, and a control to record it
+ * @param {import("../types").CombatSpell} s
+ * @param {import("../types").Control | null} control
+ * @returns {import("../types").Entry}
+ */
+export function spellEntry(s, control) {
+  /** @type {import("../types").Line[]} */
+  const notes = s.bound
+    ? [
+        {
+          text: `Bound \u00B7 ${s.bound.powerLevel != null ? `+${s.bound.powerLevel} to cast (Power Level)` : "+0 to cast"} \u00B7 ${s.bound.item}`,
+          tint: "muted",
+        },
+        ...(s.bound.note
+          ? [{ text: s.bound.note, tint: /** @type {const} */ ("muted") }]
+          : []),
+      ]
+    : [];
+  return {
+    title: s.name,
+    icon: "\u{1FA84}",
+    spellType: s.type,
+    ...(s.template ? { template: { size: s.template } } : {}),
+    cells: [
+      ...(s.range
+        ? [{ text: s.range, tint: /** @type {const} */ ("muted") }]
+        : []),
+      { text: s.cv, tint: "accent" },
+    ],
+    ...(s.effect ? { detail: s.effect } : {}),
+    ...(notes.length ? { notes } : {}),
+    chips: [],
+    controls: control ? [control] : [],
+  };
+}

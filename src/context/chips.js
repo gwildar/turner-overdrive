@@ -241,8 +241,10 @@ export function registerChip(chip) {
 /**
  * One chip, registered for the modal
  * @param {Chip} chip
+ * @param {{ faint?: boolean, struck?: boolean }} [opts] - faint: a weapon's
+ *   rules; struck: lost (a banner with its Standard)
  */
-export function renderChip(chip, { faint = false } = {}) {
+export function renderChip(chip, { faint = false, struck = false } = {}) {
   registerChip(chip);
   const rule = chip.kind === "rule" ? findRule(ruleIdOf(chip.key)) : null;
   const glyph =
@@ -254,7 +256,7 @@ export function renderChip(chip, { faint = false } = {}) {
     chip.kind === "item"
       ? "text-purple-300"
       : (rule?.tint ?? (faint ? "text-wh-muted/75" : "text-wh-muted"));
-  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${look}">${icon}${chip.name}</button>`;
+  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="${CHIP_CLASS} ${look}${struck ? " line-through opacity-60" : ""}">${icon}${chip.name}</button>`;
 }
 
 /** A tappable rule or item, drawn as a quiet underlined word */

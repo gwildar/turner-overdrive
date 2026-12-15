@@ -30,10 +30,10 @@ function setup() {
   const card = () => {
     renderGameScreen(army);
     return defined(
-      [...getApp().querySelectorAll("main .bg-wh-card")].find(
+      [...getApp().querySelectorAll("main [data-card]")].find(
         (el) =>
           el.querySelector("[data-command]") &&
-          /Knights of the Realm x7/.test(el.textContent ?? ""),
+          /Knights of the Realm\b.*x7/.test(el.textContent ?? ""),
       ),
     );
   };

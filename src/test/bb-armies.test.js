@@ -166,7 +166,7 @@ describe("Dwarfs from Battle Builder", () => {
       renderGameScreen(army);
     }
     const card = defined(
-      findAll(getApp(), "main .bg-wh-card").find((el) =>
+      findAll(getApp(), "main [data-card]").find((el) =>
         el.textContent.includes(unitName),
       ),
     );
@@ -229,7 +229,7 @@ describe("monsters' attacks", () => {
     const d = document.createElement("div");
     d.innerHTML = renderCombatWeaponsContext(army);
     return defined(
-      findAll(d, ".bg-wh-card").find((c) => c.textContent?.includes(name)),
+      findAll(d, "[data-card]").find((c) => c.textContent?.includes(name)),
     ).textContent?.replace(/\s+/g, " ");
   };
 

@@ -10,15 +10,20 @@ function activeTable() {
     : MISCAST_TABLES.miscast;
 }
 
-// Collapsible version — used inline within a spells panel (your turn)
-/**
- * The Miscast table, folded away
- * @param {{ compact?: boolean }} [opts] - compact: no rule above it, less
- *   space (under a caster's spells on a combat card)
- */
-export function renderMiscastTable({ compact = false } = {}) {
+/** The Miscast table, folded away (after a Magic panel's casters) */
+export function renderMiscastTable() {
   const table = activeTable();
+  // after a panel's units, set apart by the gap there: no line of its own
   return subFold(`${table.name} (${table.dice})`, renderRulesTable(table), {
-    cls: compact ? "mt-1" : "mt-3 pt-3 border-t border-wh-border/50",
+    cls: "",
   });
+}
+
+/**
+ * The Miscast table as a band, folded away (under a caster's spells)
+ * @returns {import("../types").Band}
+ */
+export function miscastBand() {
+  const table = activeTable();
+  return { kind: "fold", summary: `${table.name} (${table.dice})`, table };
 }

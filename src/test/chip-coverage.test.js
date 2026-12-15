@@ -146,7 +146,7 @@ it("a war machine's cannon rules aren't on its combat card (its crew fight)", as
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
   const bombardCard = defined(
-    findAll(getApp(), "main .bg-wh-card").find((el) =>
+    findAll(getApp(), "main [data-card]").find((el) =>
       el.textContent.includes("Bombard"),
     ),
   );
@@ -261,7 +261,7 @@ it("a destroyed unit's characters go on alone, and rejoin if the losses are undo
   // its own combat card
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
-  const cards = findAll(getApp(), "main .bg-wh-card").filter((el) =>
+  const cards = findAll(getApp(), "main [data-card]").filter((el) =>
     el.querySelector(".font-semibold")?.textContent.startsWith(ch.name),
   );
   expect(cards.length).toBeGreaterThan(0);
@@ -283,22 +283,19 @@ it("a unit with both the General and the BSB: their edges, tags and lines", () =
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
   const card = defined(
-    findAll(getApp(), "main .bg-wh-card").find(
+    findAll(getApp(), "main [data-card]").find(
       (el) =>
         el.textContent.includes("GENERAL") && el.textContent.includes("BSB"),
     ),
   );
   expect(card).toBeTruthy();
-  // the edges are on each character's section, not the unit's card
-  expect(card.className).not.toContain("border-l-wh");
-  const sections = findAll(card, ".joined-section");
-  expect(
-    defined(sections.find((el) => el.textContent.includes("GENERAL")))
-      .className,
-  ).toContain("border-l-wh-accent");
-  expect(
-    defined(sections.find((el) => el.textContent.includes("BSB"))).className,
-  ).toContain("border-l-wh-red");
+  // no coloured edges: each named in its "Joined" strip, with its tag
+  expect(card.innerHTML).not.toContain("border-l-wh");
+  const strips = findAll(card, "[data-joined] > :first-child").map(
+    (el) => el.textContent ?? "",
+  );
+  expect(strips.some((t) => t.includes("GENERAL"))).toBe(true);
+  expect(strips.some((t) => t.includes("BSB"))).toBe(true);
   const text = card.textContent.replace(/\s+/g, " ");
   expect(text).toContain("Inspiring Presence:");
   expect(text).toContain("Hold Your Ground:");
@@ -400,7 +397,7 @@ it("Levies get no 👑 or 🚩", () => {
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
   const card = defined(
-    findAll(getApp(), "main .bg-wh-card").find((el) =>
+    findAll(getApp(), "main [data-card]").find((el) =>
       el.textContent.includes("Yeomen Guard"),
     ),
   );
@@ -415,7 +412,7 @@ it("Peasantry: no vow-bearer's Ld by the peasants; Levies show their rule on Ral
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "rally"));
   renderGameScreen(army);
   const row = defined(
-    findAll(getApp(), "main .bg-wh-card").find((el) =>
+    findAll(getApp(), "main [data-card]").find((el) =>
       el.textContent.includes("Peasant Bowmen"),
     ),
   );
@@ -443,7 +440,7 @@ describe("combat cards show the rules that change a combat", () => {
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
     renderGameScreen(army);
     return (name) =>
-      findAll(getApp(), "main .bg-wh-card")
+      findAll(getApp(), "main [data-card]")
         .filter((el) => el.textContent.includes(name))
         .flatMap((el) =>
           findAll(el, "[data-info]").map((b) => b.textContent.trim()),
@@ -477,7 +474,7 @@ describe("combat cards show the rules that change a combat", () => {
     savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
     renderGameScreen(army);
     const card = defined(
-      findAll(getApp(), "main .bg-wh-card").find((el) =>
+      findAll(getApp(), "main [data-card]").find((el) =>
         el.textContent.includes("Pebble"),
       ),
     );
@@ -501,7 +498,7 @@ it("combat cards: a vow-bearer's helm opens their vow", () => {
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
   const card = defined(
-    findAll(getApp(), "main .bg-wh-card").find((el) =>
+    findAll(getApp(), "main [data-card]").find((el) =>
       el.textContent.includes("Knights of the Realm"),
     ),
   );
@@ -658,7 +655,7 @@ it("Peasantry: the Exile's Vow lends no Ld (it replaces the Knight's Vow); a Gra
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(exiles);
   const card = defined(
-    findAll(getApp(), "main .bg-wh-card").find((el) =>
+    findAll(getApp(), "main [data-card]").find((el) =>
       el.textContent.includes("Baron"),
     ),
   );

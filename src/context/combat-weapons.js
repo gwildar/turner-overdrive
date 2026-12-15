@@ -1,15 +1,14 @@
 import { rulesOf } from "../utils/characters.js";
 import { panel } from "./panel.js";
-import { renderMiscastTable } from "./miscast.js";
-import { renderSpellLines } from "./combat-spells.js";
-import { renderCasualtyControls } from "./losses.js";
+import { miscastBand } from "./miscast.js";
+import { spellEntry } from "./combat-spells.js";
+import { renderCasualtyControls, casualtyBand } from "./losses.js";
 import {
   getStepInfo,
   stepUnitChips,
   cover,
   chipsForNames,
   plainChip,
-  chipsHtml,
   renderChip,
   registerChip,
   ruleIcon,
@@ -33,7 +32,7 @@ import {
 } from "./combat-data.js";
 import { roleTags, roleIcons } from "../utils/roles.js";
 import { activeEffects, effectLines } from "./effects.js";
-import { wizardryLine } from "../utils/wizardry.js";
+import { wizardryText } from "../utils/wizardry.js";
 import { defenceBadges } from "../utils/defence.js";
 import {
   FORMATION_NAMES,
@@ -200,59 +199,6 @@ function mountRows(m, rider, apMod, woundsLeft = null) {
 }
 
 /**
- * A combat weapon's rules: on a chip step, the ones the app knows are
- * chips that open (Armour Bane, Multiple Wounds), as on shooting cards;
- * notes ("Charge turn only") stay as text
- * @param {string} rules - "Armour Bane (1), Charge turn only"
- */
-function weaponRulesLine(rules) {
-  if (!getStepInfo())
-    return `<span class="text-wh-muted text-[10px]">${rules}</span>`;
-  // split on commas outside brackets ("Multiple Wounds (D3, …)" stays whole)
-  const parts = rules
-    .split(/[,.]\s+(?![^()]*\))/)
-    .map((p) => p.trim().replace(/\.$/, ""))
-    .filter(Boolean);
-  const chips = [];
-  const notes = [];
-  for (const part of parts) {
-    const chip = plainChip(part, "");
-    if (chip) chips.push(renderChip({ ...chip, name: part }, { faint: true }));
-    else notes.push(part);
-  }
-  return `<span class="inline-flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5">${chips.join("")}${
-    notes.length
-      ? `<span class="text-wh-muted text-[10px]">${notes.join(", ")}</span>`
-      : ""
-  }</span>`;
-}
-
-/** A weapon's attack rules: their icon and colour on the card */
-/** @type {Record<string, { icon: string, look: string }>} */
-const ATTACK_RULES = {
-  "Magical Attacks": { icon: "\u2728", look: "text-violet-400" },
-  "Poisoned Attacks": { icon: "\u2620\uFE0F", look: "text-green-400" },
-};
-
-/**
- * Magical and Poisoned Attacks under a weapon: each its icon and a link to
- * the rule
- * @param {string[]} rules
- * @param {string} hostId
- * @param {string} owner
- * @param {string} [weapon] - the weapon they belong to
- */
-function attackRulesLine(rules, hostId, owner, weapon = "") {
-  if (rules.length === 0) return "";
-  return `<span class="inline-flex flex-wrap gap-x-3 text-[10px]" data-attack-rules>${rules
-    .map((rule) => {
-      const { icon = "", look = "" } = ATTACK_RULES[rule] ?? {};
-      return `<span class="${look}"><span class="font-mono mr-1" aria-hidden="true">${icon}</span>${ruleLinkFor(rule, rule, hostId, owner, weapon)}</span>`;
-    })
-    .join("")}</span>`;
-}
-
-/**
  * What a card shows as links of their own (weapons, their attack rules,
  * banners): its rules and items leave them out. Poisoned Attacks always:
  * it's under each weapon that has it (a magic weapon doesn't)
@@ -280,66 +226,6 @@ function without(names, shown) {
 // Renders a row descriptor as a <tbody class="text-xs"> containing one or two <tr>s.
 // Each weapon gets its own tbody so querySelectorAll(".text-xs") still finds individual
 // weapon lines (tests depend on this isolation).
-/**
- * @param {WeaponRow} row
- * @param {string} hostId - the card's unit
- * @param {string} owner - whose weapon
- */
-function renderWeaponRow(row, hostId, owner) {
-  const { inline: inlineTags = "", rules: tagRules = [] } = row.tags ?? {};
-  const subParts = [
-    attackRulesLine(tagRules, hostId, owner, row.name),
-    row.rules ? weaponRulesLine(row.rules) : "",
-  ].filter(Boolean);
-
-  return `
-    <tbody class="text-xs">
-      <tr class="align-baseline ${subParts.length === 0 ? "border-b border-wh-border/80" : ""}">
-        <td class="w-8 pl-1 pr-1 text-wh-phase-combat font-mono whitespace-nowrap">I${row.i}</td>
-        <td class="w-12 pl-1 pr-1 text-wh-phase-combat font-mono whitespace-nowrap">A${row.displayA}</td>
-        <td class="w-10 pl-1 pr-1 text-wh-muted font-mono whitespace-nowrap">${row.ws === null ? "Auto" : `WS${row.ws}`}</td>
-        <td class="w-8 pl-1 pr-1 text-wh-muted font-mono whitespace-nowrap">S${row.displayS}</td>
-        <td class="w-10 pl-1 pr-2 font-mono text-wh-muted whitespace-nowrap">${row.ap !== "—" ? `AP${row.ap}` : "-"}</td>
-        <td class="pl-1">
-          <span class="text-wh-text">${ruleLinkFor(row.name, row.name, hostId, owner)}</span>
-          ${inlineTags}
-        </td>
-      </tr>
-      ${subParts.length > 0 ? `<tr class="border-b border-wh-border/80"><td colspan="6" class="pl-1 pb-1"><div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5">${subParts.join("")}</div></td></tr>` : ""}
-    </tbody>
-  `;
-}
-
-/**
- * @param {WeaponRow[]} rows
- * @param {string} hostId - the card's unit
- * @param {string} owner - whose weapons
- */
-function renderWeaponTable(rows, hostId, owner) {
-  if (rows.length === 0) return "";
-  let html = "";
-  /** @type {string | null | undefined} */
-  let currentLabel = undefined;
-  for (const row of rows) {
-    if (row.label !== currentLabel) {
-      currentLabel = row.label;
-      if (row.label) {
-        html += `<tbody><tr><td colspan="6" class="pl-1 pt-1.5 text-[11px] text-wh-accent-dim">${row.label}</td></tr></tbody>`;
-      }
-    }
-    html += renderWeaponRow(row, hostId, row.label ?? owner);
-  }
-  return `<table class="w-full mt-1 border-collapse table-fixed">
-    <colgroup>
-      <col class="w-8">
-      <col class="w-12">
-      <col class="w-10">
-      <col class="w-8">
-      <col class="w-10">
-      <col>
-    </colgroup>
-    ${html}</table>`;
-}
 
 // Collects all weapon row descriptors for a full unit entry
 /**
@@ -443,29 +329,6 @@ function collectCharWeaponRows(ch, apMod = 0) {
 }
 
 /**
- * One-use items (Charmed Shield…) listed on a card
- * @param {import("../types").ResolvedMagicItem[]} [items]
- * @returns {string}
- */
-function renderSingleUseItems(items = []) {
-  if (items.length === 0) return "";
-  // on a chip step the name opens the item
-  /** @param {import("../types").ResolvedMagicItem} item */
-  const name = (item) => {
-    const chip = getStepInfo() ? plainChip(item.name, "") : null;
-    return chip
-      ? // the small shield only: no armour chip's own (bigger) icon too
-        renderChip({
-          ...chip,
-          itemType: undefined,
-          name: `\u{1F6E1} ${item.name}`,
-        })
-      : `<span class="text-wh-accent">\u{1F6E1} ${item.name}</span>`;
-  };
-  return `<div class="mt-1">${items.map((item) => `<div class="text-xs">${name(item)}${item.singleUseWard ? ` <span class="text-purple-400 font-mono">\u{1F9FF}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span></div>`).join("")}</div>`;
-}
-
-/**
  * "+2 ▸ +5": the base value struck through, then the value with ranks. Just
  * the value when ranks don't change it.
  * @param {string} base
@@ -479,100 +342,6 @@ function baseToModified(base, withRanks) {
 const PILL =
   "shrink-0 rounded-full border px-2 py-px font-mono text-xs whitespace-nowrap";
 const PILL_LABEL = "text-[9px] uppercase tracking-wide mr-1 opacity-80";
-
-/**
- * The combat result pill and a musician, beside Leadership: the static
- * bonus, and with the unit's Rank Bonus when it has one
- * @param {import("../types").CombatCard} card
- */
-function combatResultBadges(card) {
-  const cr = card.combatResult;
-  if (!cr) return "";
-  const ranks = card.formation?.bonus ?? 0;
-  const lance = card.formation?.lanceBonus ?? 0;
-  /** @type {[string, number][]} */
-  const parts = [
-    ...(ranks ? /** @type {[string, number][]} */ ([["Ranks", ranks]]) : []),
-    ...(lance ? /** @type {[string, number][]} */ ([["Lance", 1]]) : []),
-    ...cr.bonuses.map((b) => {
-      const m = b.match(/^(.*) \+(\d+)$/);
-      return /** @type {[string, number]} */ (
-        m ? [m[1], Number(m[2])] : [b, 0]
-      );
-    }),
-  ];
-  const withRanks = cr.total + ranks + lance;
-  if (withRanks <= 0 && !cr.musician) return "";
-  const name = card.unitName;
-  /** @type {import("../types").Chip} */
-  const chip = {
-    key: `cr:${card.unitId ?? name}`,
-    name: `${name}: +${withRanks}`,
-    kind: "summary",
-    text: "Counted on the card, before the fight:",
-    table: {
-      resultLabel: "Bonus",
-      effectLabel: "Points",
-      rows: [
-        ...parts.map(([what, n]) => ({ result: what, effect: `+${n}` })),
-        {
-          result: "<strong>Total</strong>",
-          effect: `<strong>+${withRanks}</strong>`,
-        },
-      ],
-    },
-    note: `<p class="text-wh-muted">Add in the fight:</p>
-      <ul class="list-disc ml-5 text-wh-muted">
-        <li>each unsaved wound caused (a Stand &amp; Shoot reaction's too)</li>
-        <li>+1 fighting the enemy's flank, +2 its rear</li>
-        <li>+1 fighting from higher ground</li>
-        <li>overkill in a challenge, up to +5</li>
-      </ul>${cr.musician ? `<p class="mt-2">\u{1F3BA} Musician: in a draw, +1 (cancelled by a musician on their side).</p>` : ""}`,
-    units: [],
-    inline: false,
-  };
-  registerChip(chip);
-  return withRanks > 0
-    ? `<button type="button" data-info="${chip.key}" data-cr class="${PILL} border-wh-phase-combat/40 bg-wh-phase-combat/10 text-wh-phase-combat hover:brightness-125" title="Combat result: tap for the sum"><span class="${PILL_LABEL}">CR</span>${baseToModified(`+${cr.total}`, `+${withRanks}`)}</button>`
-    : "";
-}
-
-/**
- * A unit's command group under its stats: its champions, standard and
- * musician, each opening its rule; a lost standard struck through
- * @param {import("../types").CombatCard} card
- * @param {string} owner
- */
-function commandLine(card, owner) {
-  const c = card.command;
-  if (!c || (!c.champions.length && !c.standard && !c.musician)) return "";
-  /**
-   * @param {string} rule
-   * @param {string} label
-   * @param {string} [extra] - classes
-   */
-  const link = (rule, label, extra = "") => {
-    const chip = plainChip(rule, owner);
-    if (!chip) return `<span class="${extra}">${label}</span>`;
-    registerChip(chip);
-    return `<button type="button" data-info="${escapeAttr(chip.key)}" class="text-wh-text underline decoration-dotted underline-offset-3 hover:brightness-125 ${extra}">${label}</button>`;
-  };
-  const parts = [
-    ...c.champions.map((n) => link("Champion", `\u{1F3C6} ${n}`)),
-    ...(c.standard
-      ? [
-          link(
-            "Standard Bearer",
-            "\u2691 Standard",
-            c.standard.lost ? "line-through opacity-60" : "",
-          ),
-        ]
-      : []),
-    // in combat, a musician's rule is Onwards to Victory!
-    ...(c.musician ? [link("Onwards to Victory!", "\u{1F3BA} Musician")] : []),
-  ];
-  return `<div class="text-xs text-wh-muted mt-1" data-command>Command: ${parts.join(" \u00B7 ")}</div>`;
-}
 
 /**
  * The Leadership pill: base, and with ranks (Warband) when they raise it
@@ -602,85 +371,8 @@ function statRow(p, w, card = null, { line = true } = {}) {
       <span class="text-wh-text font-mono text-sm">T:${t}</span>
       <span class="text-wh-text font-mono text-sm">W:${w}</span>
       ${defenceBadges({ as: as_, ward, regen, mr })}
-      <span class="ml-auto flex items-center gap-2">${card ? combatResultBadges(card) : ""}${ldPill}</span>
+      <span class="ml-auto flex items-center gap-2">${ldPill}</span>
     </div>`;
-}
-
-/**
- * A unit's ranks on its combat card: formation and Rank Bonus, models
- * lost, and whether it's Disrupted this combat
- * @param {import("../types").CombatCard} card
- */
-function renderRanksRow(card) {
-  const f = card.formation;
-  const control = formationControl(card);
-  if (!f) {
-    // no ranks to count (Skirmishers, a character on its own): just what it's in
-    if (!control) return "";
-    return `
-    <div class="flex items-center gap-2 flex-wrap mt-1 text-xs text-wh-muted">
-      ${control}${card.formationNow === "skirmish" ? `<span class="font-mono">no Rank Bonus</span>` : ""}
-    </div>`;
-  }
-  const rankText = f.disrupted
-    ? `Disrupted: no Rank Bonus`
-    : f.mode === "lance"
-      ? `Lance ${f.rankSizes.join("·")} · Ranks +${f.bonus}${f.lanceBonus ? " · Lance +1" : ""}`
-      : `${f.blunted ? "Blunted: " : ""}${f.width} wide × ${f.ranks} · Ranks +${f.bonus}`;
-  /**
-   * @param {string} attr
-   * @param {string} label
-   * @param {boolean} pressed
-   */
-  const toggle = (attr, label, pressed, extra = "") =>
-    `<button type="button" ${attr} ${extra} aria-pressed="${pressed}"
-        class="px-2 h-6 rounded border text-[11px] ${pressed ? "border-wh-red text-wh-red bg-wh-red/10" : "border-wh-border text-wh-muted hover:border-wh-accent"}">${label}</button>`;
-  const toggles = [
-    // a Lance that's flanked or fails to make contact is blunted
-    f.canLance && (f.mode === "lance" || f.blunted)
-      ? toggle(
-          `data-blunted-unit="${card.unitId}"`,
-          "Blunted",
-          f.blunted,
-          `data-reform-width="${f.completeRanks}" title="Reforms into Close Order, ${f.completeRanks} wide"`,
-        )
-      : "",
-    f.mode === "ranks"
-      ? toggle(`data-disrupted-unit="${card.unitId}"`, "Disrupted", f.disrupted)
-      : "",
-  ].join("");
-  const warning =
-    !f.disrupted && f.casualtiesBeforeDrop === 0
-      ? `<div class="text-[10px] text-wh-phase-combat mt-0.5">Next casualty loses a rank</div>`
-      : "";
-  return `
-    <div class="flex items-center gap-2 flex-wrap mt-1 text-xs text-wh-muted">
-      ${control}<span class="font-mono">${rankText}</span>
-      <span class="ml-auto flex gap-1">${toggles}</span>
-    </div>${warning}`;
-}
-
-/**
- * The formation a card's unit is in: a switch of those it may adopt (Open
- * Order | Skirmish), or a label when it has one (a character's)
- * @param {import("../types").CombatCard} card
- */
-function formationControl(card) {
-  const now = card.formationNow;
-  if (!now) return "";
-  const options = card.formationOptions ?? [];
-  // one formation: a label that opens its rule (Close Order)
-  if (options.length < 2) {
-    const rule = FORMATION_RULE[now];
-    return `<span class="inline-flex items-center h-6 px-2 rounded border border-wh-border text-[11px] text-wh-accent">${ruleLinkFor(rule, FORMATION_NAMES[now], card.unitId ?? "", card.unitName ?? "")}</span>`;
-  }
-  return `<span class="inline-flex rounded border border-wh-border overflow-hidden" role="group" aria-label="Formation">${options
-    .map(
-      (o) =>
-        `<button type="button" data-formation-mode="${o}" data-unit="${card.unitId}" aria-pressed="${o === now}"
-          class="h-6 px-2 text-[11px] border-r border-wh-border last:border-r-0 ${o === now ? "bg-wh-accent/15 text-wh-accent" : "text-wh-muted hover:text-wh-text"}">${FORMATION_NAMES[o]}</button>`,
-    )
-    .join("")}</span>`;
 }
 
 /**
@@ -786,145 +478,6 @@ function ruleLinkFor(rule, label, hostId, owner, weapon = "") {
 }
 
 /**
- * Combat rules as text (a chip step shows chips instead)
- * @param {string[]} rules
- * @returns {string}
- */
-const rulesText = (rules) =>
-  rules.length > 0
-    ? `<div class="text-xs text-wh-accent mt-0.5">${rules.join(", ")}</div>`
-    : "";
-
-/**
- * On a chip step (your Choose & Fight): a model's rules and items as chips,
- * plus any other rule it has at this step; null elsewhere (plain text)
- * @param {string | undefined} hostId - the card's unit
- * @param {string} owner - the unit or joined character's name
- * @param {string[]} ruleNames
- * @param {string[]} itemNames
- * @param {string[]} [ownLines] - items with a line of their own (single use)
- */
-function cardChips(
-  hostId,
-  owner,
-  ruleNames,
-  itemNames,
-  ownLines = [],
-  label = owner,
-) {
-  const info = getStepInfo();
-  if (!info || !hostId) return null;
-  cover(hostId);
-  const mine = (info.get(hostId) ?? []).filter((c) => c.units.includes(owner));
-  const named = chipsForNames(mine, [...ruleNames, ...itemNames], (name) =>
-    plainChip(name, owner, label),
-  );
-  const shown = new Set(named.map((c) => c.key));
-  // and the rest: its banners and magic weapons (shown in their own blocks,
-  // their effects here), other rules at this step
-  // not those with a line of their own (single use, Impact and Stomp)
-  /** @param {string} n */
-  const base = (n) => normaliseRuleName(n).toLowerCase();
-  const elsewhere = new Set(ownLines.map(base));
-  const others = mine.filter((c) => !shown.has(c.key));
-  return chipsHtml(
-    [...named, ...others].filter((c) => !elsewhere.has(base(c.name))),
-  );
-}
-
-/**
- * @param {import("../types").CombatCard} r
- * @returns {string}
- */
-function renderBanners(r) {
-  const owner = plainLabel({
-    name: r.unitName,
-    strength: r.strength,
-    customName: r.customName,
-  });
-  return (r.bannerNames || [])
-    .map((name) => {
-      const label = r.bannerLabels?.[name];
-      const modHtml = label
-        ? `<span class="text-[10px] text-wh-accent-dim ml-2">${label}</span>`
-        : "";
-      return `<div class="text-xs mt-0.5 pl-2 border-l-2 border-wh-accent bg-wh-accent/8"><span class="text-[11px] text-wh-accent-dim mr-1">Banner:</span><span class="text-wh-accent">${ruleLinkFor(name, name, r.unitId ?? "", owner)}</span>${modHtml}</div>`;
-    })
-    .join("");
-}
-
-/**
- * @param {import("../types").CombatCard} r
- * @param {string[]} [linked] - names the card shows as links of their own
- * @returns {string}
- */
-function renderFooter(r, linked = []) {
-  const bannerNameSet = new Set(r.bannerNames || []);
-  return [
-    (r.conditionalStrengthMods || [])
-      .filter((m) => !bannerNameSet.has(m.source))
-      .map((m) => `<div class="text-[10px] text-wh-muted">* ${m.source}</div>`)
-      .join(""),
-    // on a chip step the items are chips with the rules
-    itemsLine(without(r.itemNames ?? [], linked)),
-  ].join("");
-}
-
-/**
- * Assailment spells a model can cast, under it on its card: a Wizard's
- * chosen spells, and bound spells with their Power Level and item
- * @param {import("../types").CombatSpell[]} [spells]
- * @param {{ name: string, text: string }[]} [extras]
- * @param {string} [unitId]
- */
-function renderSpells(spells = [], extras = [], unitId = "") {
-  if (spells.length === 0) return "";
-  const wizardry = wizardryLine(cardUnits.get(unitId) ?? {});
-  // a Wizard's own spells can miscast: the table under them, folded away
-  const wizard = spells.some((s) => !s.bound);
-  return `
-    <div class="mt-1 space-y-0.5" data-combat-spells>
-      ${wizardry ? `<div>${wizardry}</div>` : ""}
-      ${renderSpellLines(spells, extras)}
-      ${wizard ? renderMiscastTable({ compact: true }) : ""}
-    </div>`;
-}
-
-/**
- * Bretonnia: the unit's Blessing of the Lady, as a toggle. Having it:
- * tap when it's lost (it fled, or a character refused a challenge). Lost:
- * tap to undo. Exiles, not yet earned: tap when it's earned (Reclaimed
- * Glory: an overrun, catching a fleeing enemy, or a challenge won).
- * @param {import("../types").BlessingState | null | undefined} blessing
- * @param {string} [unitId]
- */
-function renderBlessing(blessing, unitId) {
-  if (!blessing || !unitId) return "";
-  const action = blessing.has ? "lose" : blessing.lost ? "restore" : "gain";
-  const title = {
-    lose: "Tap when lost: the unit flees, or a character refuses a challenge",
-    restore: "Lost. Tap to undo",
-    gain: "Reclaimed Glory: tap when earned (an overrun, contact with a fleeing enemy in a charge or pursuit, or a character killing an enemy character in a challenge)",
-  }[action];
-  const look = blessing.has
-    ? "border-purple-400/60 text-purple-300 bg-purple-400/10"
-    : blessing.lost
-      ? "border-wh-border text-wh-muted line-through"
-      : "border-dashed border-wh-border text-wh-muted";
-  const note = blessing.lost
-    ? "lost"
-    : !blessing.has
-      ? "not yet earned (Reclaimed Glory)"
-      : "";
-  return `
-    <div class="flex items-center gap-2 mt-1 text-xs text-wh-muted">
-      <button type="button" data-blessing-unit="${unitId}" data-blessing-action="${action}" aria-pressed="${blessing.has}"
-        class="px-2 h-6 rounded border text-[11px] ${look}" title="${title}">\u271D Blessing of the Lady</button>
-      ${note ? `<span class="text-[10px]">${note}</span>` : ""}
-    </div>`;
-}
-
-/**
  * A single model's Wounds once it has lost some: "1/3" (a war machine's
  * crew's, in combat)
  * @param {any} w
@@ -945,128 +498,6 @@ function woundsLabel(w, c) {
  */
 const woundsFraction = (left, max) =>
   `<span class="text-wh-red">${left}</span><span class="text-wh-muted">/${max}</span>`;
-
-/**
- * A card's or character's magic items as text (a chip step shows chips)
- * @param {string[]} [names]
- */
-const itemsLine = (names = []) =>
-  names.length > 0 && !getStepInfo()
-    ? `<div class="text-xs text-wh-muted mt-0.5">${names.join(", ")}</div>`
-    : "";
-
-/**
- * A joined character's section on its unit's card
- * @param {import("../types").JoinedCharacterProfile} ch
- * @param {number} apMod
- * @param {string} hostId - the unit it has joined
- * @returns {string}
- */
-function renderJoinedCharacter(ch, apMod, hostId) {
-  const rows = collectCharWeaponRows(ch, apMod);
-  const linked = linkedNames(rows);
-  return `
-    <div class="joined-section mt-2 border-t-2 border-wh-text/40 pt-1.5 ${roleEdge(ch.id)} ${ch.casualties?.destroyed ? "opacity-60" : ""}">
-      <div class="flex justify-between items-center">
-        <div class="text-sm font-semibold text-wh-text">${ch.name}${roleTagsFor(ch.id)}</div>
-        <div class="text-[9px] text-wh-muted font-mono">${ch.points}pts</div>
-      </div>
-      ${statRow(ch, woundsLabel(ch.w, ch.casualties))}
-      ${aidLines(ch.id)}
-      ${effectLines(effectsFor([ch.id]))}
-      ${renderBlessing(ch.blessing, ch.id)}
-      ${ch.casualties && ch.id ? renderCasualtyControls(ch.id, ch.casualties, { character: true }) : ""}
-      ${renderWeaponTable(rows, hostId, ch.name)}
-      ${impactStompLine(ch.impactHits, null, ch.troopHits, { hostId, owner: ch.name, impactS: ch.impactS })}
-      ${
-        cardChips(hostId, ch.name, ch.combatRules, ch.itemNames || [], [
-          ...(ch.singleUseItems || []).map((i) => i.name),
-          ...hitLines(ch.impactHits, null, ch.troopHits),
-          // a joined character is in its unit's formation
-          ...FORMATION_RULES,
-          // links of their own
-          ...linked,
-        ]) ?? rulesText(without(ch.combatRules, linked))
-      }
-      ${renderSpells(ch.spells, ch.castingExtras, ch.id)}
-      ${renderSingleUseItems(ch.singleUseItems)}
-      ${itemsLine(without(ch.itemNames ?? [], linked))}
-    </div>`;
-}
-
-/**
- * One unit's combat card: name, points and Unit Strength; its defences
- * and banners; its weapons and rules; then any joined characters, each
- * with their own section (the unit's part is then labelled with its name).
- * @param {import("../types").CombatCard} r
- * @returns {string}
- */
-function renderCombatCard(r) {
-  const joined = r.assignedCharProfiles || [];
-  const rows = collectWeaponRows(r);
-  const linked = linkedNames(rows, r.bannerNames);
-  const owner = plainLabel({
-    name: r.unitName,
-    strength: r.strength,
-    customName: r.customName,
-  });
-  const defences = `
-    ${statRow(r, woundsLabel(r.w, r.casualties), r)}
-    ${commandLine(r, owner)}
-    ${aidLines(r.unitId)}
-    ${effectLines(effectsFor([r.unitId]))}
-    ${renderBlessing(r.blessing, r.unitId)}
-    ${r.casualties && r.unitId ? renderCasualtyControls(r.unitId, r.casualties, { context: "combat" }) : ""}
-    ${renderRanksRow(r)}
-    ${renderBanners(r)}`;
-  const weapons = `
-    ${renderWeaponTable(rows, r.unitId ?? "", owner)}${impactStompLine(r.impactHits, r.stomp, r.troopHits, { hostId: r.unitId, owner: r.unitName, impactS: r.impactS, stompS: r.stompS })}
-    ${
-      cardChips(
-        r.unitId,
-        r.unitName,
-        r.combatRules,
-        r.itemNames,
-        [
-          ...(r.singleUseItems || []).map((i) => i.name),
-          ...hitLines(r.impactHits, r.stomp, r.troopHits),
-          // shown by the formation switch
-          ...(r.formationNow ? FORMATION_RULES : []),
-          // links of their own
-          ...linked,
-        ],
-        owner,
-      ) ?? rulesText(without(r.combatRules, linked))
-    }
-    ${renderSpells(r.spells, r.castingExtras, r.unitId)}`;
-  // a unit with no models left fades; its joined characters fight on
-  const fade = r.casualties?.destroyed ? "opacity-60" : "";
-  const body =
-    joined.length === 0
-      ? `${defences}
-         ${renderSingleUseItems(r.singleUseItems)}
-         <div class="mt-1">${weapons}${renderFooter(r, linked)}</div>`
-      : `${renderSingleUseItems(r.singleUseItems)}
-         <div class="mt-1">
-           <div class="${fade}">
-             ${defences}
-             ${weapons}
-           </div>
-           ${joined.map((ch) => renderJoinedCharacter(ch, r.apMod, r.unitId)).join("")}
-           ${renderFooter(r, linked)}
-         </div>`;
-  return `
-    <div class="p-2 rounded bg-wh-card ${joined.length === 0 ? fade : ""} ${roleEdge(r.unitId)}">
-      <div class="flex justify-between items-start ${joined.length ? fade : ""}">
-        <div class="text-wh-text font-semibold text-sm">${unitLabel({ name: r.unitName, strength: r.strength, merged: r.merged, mount: r.mount, customName: r.customName })}${roleTagsFor(r.unitId)}</div>
-        <div class="text-right shrink-0 ml-2">
-          <div class="text-wh-muted text-[10px] font-mono">${r.points}pts</div>
-          <div class="text-wh-muted text-[10px] font-mono">US:${r.unitStrength}</div>
-        </div>
-      </div>
-      ${body}
-    </div>`;
-}
 
 /**
  * Whose Ld units may use besides their own, for this render: chips on the
@@ -1231,78 +662,755 @@ function prepareRender(army, lead) {
 }
 
 /**
- * What the General or BSB gives, under their stats (taps open the rule);
- * nothing while they're dead or fleeing
- * @param {string} id
+ * The chip a word on a card opens: on a chip step the unit's own chip for
+ * it ("Stomp Attacks (D3+1)"), else the rule's; null if the app has no
+ * text for it
+ * @param {string} rule
+ * @param {string} hostId - the card's unit
+ * @param {string} owner - whose rule
+ * @param {string} [weapon] - the weapon it comes from, if only the weapon has it
+ * @returns {import("../types").Chip | null}
  */
-function aidLines(id) {
-  /**
-   * @param {import("../types").Chip} chip
-   * @param {string} icon
-   * @param {string} colour
-   * @param {string} text
-   */
-  const line = (chip, icon, colour, text) => {
-    registerChip(chip);
-    return `<button type="button" data-info="${chip.key}" class="block w-full text-left text-xs mt-1 hover:brightness-125">${icon} <span class="font-semibold ${colour}">${chip.name}:</span> <span class="text-wh-muted">${text}</span></button>`;
-  };
-  const { general, bsb, vow, troll } = aids;
-  const vowChip = vow.lenders.get(id);
-  return [
-    vowChip
-      ? line(
-          vowChip,
-          `<span class="text-wh-accent">${HELM}</span>`,
-          "text-wh-accent",
-          `Peasantry units within 6" may use this model's Ld`,
-        )
-      : "",
-    troll && troll.id === id
-      ? line(
-          troll.chip,
-          "\u{1F9CC}",
-          "text-wh-text",
-          "Troll units within Command range may use this model's Ld",
-        )
-      : "",
-    general && general.id === id
-      ? line(
-          general.chip,
-          "\u{1F451}",
-          "text-wh-accent",
-          `units within ${general.range}" may use Ld ${general.ld ?? "—"}`,
-        )
-      : "",
-    bsb && bsb.id === id
-      ? line(
-          bsb.chip,
-          "\u{1F6A9}",
-          "text-wh-red",
-          `units within ${bsb.range}" may re-roll Break tests`,
-        )
-      : "",
-  ].join("");
+function ruleChipFor(rule, hostId, owner, weapon = "") {
+  /** @param {string} n */
+  const base = (n) => normaliseRuleName(n).toLowerCase();
+  return (
+    // theirs, or their mount's (a Screaming Bell's Impact Hits)
+    (getStepInfo()?.get(hostId) ?? []).find(
+      (c) =>
+        base(c.name) === base(rule) &&
+        (c.units.includes(owner) || c.units.length > 0),
+    ) ??
+    plainChip(rule, "", "", weapon) ??
+    null
+  );
 }
 
 /**
- * A coloured left edge for a character (or a unit) with a role: gold for
- * the General, red for the BSB, purple for a Wizard (in that order)
- * @param {string} id
+ * A combat weapon's rules: on a chip step, the ones the app knows are
+ * chips that open (Armour Bane, Multiple Wounds); notes ("Charge turn
+ * only") stay as text
+ * @param {string} rules - "Armour Bane (1), Charge turn only"
+ * @returns {{ chips: import("../types").Chip[], notes: string[] }}
  */
-function roleEdge(id) {
-  if (!id) return "";
-  if (id === roles.general) return "border-l-4 border-l-wh-accent pl-2";
-  if (id === roles.bsb) return "border-l-4 border-l-wh-red pl-2";
-  if (roles.wizards.has(id)) return "border-l-4 border-l-wh-magic pl-2";
-  return "";
+function weaponRules(rules) {
+  if (!getStepInfo()) return { chips: [], notes: [rules] };
+  // split on commas outside brackets ("Multiple Wounds (D3, …)" stays whole)
+  const parts = rules
+    .split(/[,.]\s+(?![^()]*\))/)
+    .map((p) => p.trim().replace(/\.$/, ""))
+    .filter(Boolean);
+  /** @type {import("../types").Chip[]} */
+  const chips = [];
+  /** @type {string[]} */
+  const notes = [];
+  for (const part of parts) {
+    const chip = plainChip(part, "");
+    if (chip) chips.push({ ...chip, name: part });
+    else notes.push(part);
+  }
+  return { chips, notes };
+}
+
+/**
+ * A card's weapons as lines: I, A, WS, S, AP, then the name (opening its
+ * rule); a model's or mount's name above its profiles; its attack rules
+ * (Magical, Poisoned) and other rules as chips under it
+ * @param {WeaponRow[]} rows
+ * @param {string} hostId - the card's unit
+ * @param {string} owner - whose weapons
+ * @returns {import("../types").WeaponLine[]}
+ */
+function weaponLinesOf(rows, hostId, owner) {
+  /** @type {string | null | undefined} */
+  let label;
+  return rows.map((row) => {
+    const shownLabel = row.label !== label ? row.label : null;
+    label = row.label;
+    const who = row.label ?? owner;
+    const { inline = "", rules: attackRules = [] } = row.tags ?? {};
+    const attack = /** @type {string[]} */ (attackRules)
+      .map((rule) => ruleChipFor(rule, hostId, who, row.name))
+      .filter((c) => c !== null)
+      // under its weapon, just the rule's name (not "… (X and Y only)")
+      .map((c) => ({ ...c, name: normaliseRuleName(c.name) }));
+    const { chips, notes } = row.rules
+      ? weaponRules(row.rules)
+      : { chips: [], notes: [] };
+    return {
+      ...(shownLabel ? { label: shownLabel } : {}),
+      cells: [
+        { text: `I${row.i}`, tint: /** @type {const} */ ("combat") },
+        { text: `A${row.displayA}`, tint: /** @type {const} */ ("combat") },
+        { text: row.ws === null ? "Auto" : `WS${row.ws}`, tint: "muted" },
+        { text: `S${row.displayS}`, tint: "muted" },
+        { text: row.ap !== "—" ? `AP${row.ap}` : "-", tint: "muted" },
+      ],
+      name: `${ruleLinkFor(row.name, row.name, hostId, who)}${inline}`,
+      chips: [...attack, ...chips],
+      ...(notes.length
+        ? {
+            notes: [
+              { text: notes.join(", "), tint: /** @type {const} */ ("muted") },
+            ],
+          }
+        : {}),
+    };
+  });
+}
+
+/**
+ * The combat result pill: the static bonus, and with the unit's Rank
+ * Bonus when it has one; tapped, the sum
+ * @param {import("../types").CombatCard} card
+ * @returns {import("../types").Pill | null}
+ */
+function crPill(card) {
+  const cr = card.combatResult;
+  if (!cr) return null;
+  const ranks = card.formation?.bonus ?? 0;
+  const lance = card.formation?.lanceBonus ?? 0;
+  /** @type {[string, number][]} */
+  const parts = [
+    ...(ranks ? /** @type {[string, number][]} */ ([["Ranks", ranks]]) : []),
+    ...(lance ? /** @type {[string, number][]} */ ([["Lance", 1]]) : []),
+    ...cr.bonuses.map((b) => {
+      const m = b.match(/^(.*) \+(\d+)$/);
+      return /** @type {[string, number]} */ (
+        m ? [m[1], Number(m[2])] : [b, 0]
+      );
+    }),
+  ];
+  const withRanks = cr.total + ranks + lance;
+  if (withRanks <= 0) return null;
+  const name = card.unitName;
+  /** @type {import("../types").Chip} */
+  const chip = {
+    key: `cr:${card.unitId ?? name}`,
+    name: `${name}: +${withRanks}`,
+    kind: "summary",
+    text: "Counted on the card, before the fight:",
+    table: {
+      resultLabel: "Bonus",
+      effectLabel: "Points",
+      rows: [
+        ...parts.map(([what, n]) => ({ result: what, effect: `+${n}` })),
+        {
+          result: "<strong>Total</strong>",
+          effect: `<strong>+${withRanks}</strong>`,
+        },
+      ],
+    },
+    note: `<p class="text-wh-muted">Add in the fight:</p>
+      <ul class="list-disc ml-5 text-wh-muted">
+        <li>each unsaved wound caused (a Stand &amp; Shoot reaction's too)</li>
+        <li>+1 fighting the enemy's flank, +2 its rear</li>
+        <li>+1 fighting from higher ground</li>
+        <li>overkill in a challenge, up to +5</li>
+      </ul>${cr.musician ? `<p class="mt-2">\u{1F3BA} Musician: in a draw, +1 (cancelled by a musician on their side).</p>` : ""}`,
+    units: [],
+    inline: false,
+  };
+  registerChip(chip);
+  return {
+    label: "CR",
+    value: `+${withRanks}`,
+    ...(withRanks !== cr.total ? { was: `+${cr.total}` } : {}),
+    tint: "combat",
+    title: "Combat result: tap for the sum",
+    info: chip.key,
+    data: { cr: "" },
+  };
+}
+
+/**
+ * The Leadership pill: base, and with ranks (Warband) when they raise it
+ * @param {string} ld
+ * @param {string | null} [withRanks]
+ * @returns {import("../types").Pill}
+ */
+function ldPill(ld, withRanks = null) {
+  return {
+    label: "Ld",
+    value: withRanks ?? ld,
+    ...(withRanks && withRanks !== ld ? { was: ld } : {}),
+    tint: "accent",
+    title: withRanks
+      ? "Leadership (Warband: + Rank Bonus; not for Restraint or an Impetuous charge test)"
+      : "Leadership",
+  };
+}
+
+/**
+ * T, W and defences, with points and Unit Strength on the right
+ * @param {{ t: any, as?: any, mr?: any, ward?: any, regen?: any, points?: any }} p
+ * @param {any} w - Wounds, as shown
+ * @param {string | number | null} [us] - a unit's Unit Strength
+ * @returns {import("../types").Line}
+ */
+function defenceLine(p, w, us = null) {
+  return {
+    text: `<span class="flex justify-between items-baseline gap-2"><span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${p.t}</span><span class="font-mono text-sm">W:${w}</span>${defenceBadges(p)}</span><span class="shrink-0 text-wh-muted text-[10px] font-mono">${p.points}pts${us != null ? ` · US:${us}` : ""}</span></span>`,
+  };
+}
+
+/**
+ * A unit's command group: its champions, standard and musician, each
+ * opening its rule; then its banners, each an item chip with what it does
+ * (a character's banner too). A lost Standard strikes through the Standard
+ * and its banners.
+ * @param {import("../types").CombatCard} card
+ * @param {string} owner
+ * @returns {import("../types").Line | null}
+ */
+function commandLineOf(card, owner) {
+  const c = card.command;
+  const lost = Boolean(
+    card.command?.standard?.lost ?? card.casualties?.standardLost,
+  );
+  /**
+   * @param {string} rule
+   * @param {string} label
+   * @param {string} [extra] - classes
+   */
+  const link = (rule, label, extra = "") => {
+    const chip = plainChip(rule, owner);
+    if (!chip) return `<span class="${extra}">${label}</span>`;
+    registerChip(chip);
+    return `<button type="button" data-info="${escapeAttr(chip.key)}" class="text-wh-text underline decoration-dotted underline-offset-3 hover:brightness-125 ${extra}">${label}</button>`;
+  };
+  const banners = (card.bannerNames || []).map((name) => {
+    const chip = plainChip(name, owner);
+    const label = card.bannerLabels?.[name];
+    return `${chip ? renderChip(chip, { struck: lost }) : name}${label ? ` <span class="text-[10px] text-wh-accent-dim">${label}</span>` : ""}`;
+  });
+  const parts = [
+    ...(c?.champions ?? []).map((n) => link("Champion", `\u{1F3C6} ${n}`)),
+    ...(c?.standard
+      ? [
+          link(
+            "Standard Bearer",
+            "\u2691 Standard",
+            lost ? "line-through opacity-60" : "",
+          ),
+        ]
+      : []),
+    // in combat, a musician's rule is Onwards to Victory!
+    ...(c?.musician ? [link("Onwards to Victory!", "\u{1F3BA} Musician")] : []),
+    ...banners,
+  ];
+  if (!parts.length) return null;
+  return {
+    lead: "Command",
+    tint: "muted",
+    // data-command: for finding it
+    text: `<span data-command>${parts.join(" \u00B7 ")}</span>`,
+  };
+}
+
+/**
+ * What the General, BSB, a vow or a Troll lends, under their stats
+ * (tapped, the rule); nothing while they're dead or fleeing
+ * @param {string} id
+ * @returns {import("../types").Line[]}
+ */
+function aidLinesOf(id) {
+  const { general, bsb, vow, troll } = aids;
+  const vowChip = vow.lenders.get(id);
+  /**
+   * @param {import("../types").Chip} chip
+   * @param {string} icon
+   * @param {import("../types").Tint | undefined} tint
+   * @param {string} text
+   * @returns {import("../types").Line}
+   */
+  const line = (chip, icon, tint, text) => {
+    registerChip(chip);
+    return {
+      icon,
+      lead: chip.name,
+      text,
+      info: chip.key,
+      ...(tint ? { tint } : {}),
+    };
+  };
+  return [
+    ...(vowChip
+      ? [
+          line(
+            vowChip,
+            `<span class="text-wh-accent">${HELM}</span>`,
+            "accent",
+            `Peasantry units within 6" may use this model's Ld`,
+          ),
+        ]
+      : []),
+    ...(troll && troll.id === id
+      ? [
+          line(
+            troll.chip,
+            "\u{1F9CC}",
+            undefined,
+            "Troll units within Command range may use this model's Ld",
+          ),
+        ]
+      : []),
+    ...(general && general.id === id
+      ? [
+          line(
+            general.chip,
+            "\u{1F451}",
+            "accent",
+            `units within ${general.range}" may use Ld ${general.ld ?? "—"}`,
+          ),
+        ]
+      : []),
+    ...(bsb && bsb.id === id
+      ? [
+          line(
+            bsb.chip,
+            "\u{1F6A9}",
+            "combat",
+            `units within ${bsb.range}" may re-roll Break tests`,
+          ),
+        ]
+      : []),
+  ];
+}
+
+/**
+ * One-use items (Charmed Shield…) on a card: each a line
+ * @param {import("../types").ResolvedMagicItem[]} [items]
+ * @returns {import("../types").Line[]}
+ */
+function singleUseLines(items = []) {
+  return items.map((item) => {
+    const chip = getStepInfo() ? plainChip(item.name, "") : null;
+    // the small shield only: no armour chip's own (bigger) icon too
+    const name = chip
+      ? renderChip({
+          ...chip,
+          itemType: undefined,
+          name: `\u{1F6E1} ${item.name}`,
+        })
+      : `<span class="text-wh-accent">\u{1F6E1} ${item.name}</span>`;
+    return {
+      text: `${name}${item.singleUseWard ? ` <span class="text-purple-400 font-mono">\u{1F9FF}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span>`,
+    };
+  });
+}
+
+/**
+ * Bretonnia: the unit's Blessing of the Lady. Having it: tap when it's
+ * lost (it fled, or a character refused a challenge). Lost: tap to undo.
+ * Exiles, not yet earned: tap when it's earned (Reclaimed Glory).
+ * @param {import("../types").BlessingState | null | undefined} blessing
+ * @param {string} [unitId]
+ * @returns {import("../types").Control | null}
+ */
+export function blessingControl(blessing, unitId) {
+  if (!blessing || !unitId) return null;
+  const action = blessing.has ? "lose" : blessing.lost ? "restore" : "gain";
+  return {
+    label: "✝ Blessing of the Lady",
+    data: { blessingUnit: unitId, blessingAction: action },
+    pressed: blessing.has,
+    look: blessing.has ? "on" : blessing.lost ? "lost" : "pending",
+    title: {
+      lose: "Tap when lost: the unit flees, or a character refuses a challenge",
+      restore: "Lost. Tap to undo",
+      gain: "Reclaimed Glory: tap when earned (an overrun, contact with a fleeing enemy in a charge or pursuit, or a character killing an enemy character in a challenge)",
+    }[action],
+    ...(blessing.lost
+      ? { note: "lost" }
+      : !blessing.has
+        ? { note: "not yet earned (Reclaimed Glory)" }
+        : {}),
+  };
+}
+
+/**
+ * A unit's formation: a switch of those it may adopt (Open Order |
+ * Skirmish); its ranks and Rank Bonus as a line (a single formation opens
+ * its rule there); Blunted and Disrupted
+ * @param {import("../types").CombatCard} card
+ * @returns {{ controls: import("../types").Control[], lines: import("../types").Line[] }}
+ */
+function formationParts(card) {
+  const now = card.formationNow;
+  const f = card.formation;
+  const options = card.formationOptions ?? [];
+  /** @type {import("../types").Control[]} */
+  const controls =
+    now && options.length >= 2
+      ? options.map((o) => ({
+          label: FORMATION_NAMES[o],
+          data: { formationMode: o, unit: card.unitId ?? "" },
+          pressed: o === now,
+          look: /** @type {const} */ ("good"),
+        }))
+      : [];
+  const named =
+    now && options.length < 2
+      ? `${ruleLinkFor(FORMATION_RULE[now], FORMATION_NAMES[now], card.unitId ?? "", card.unitName ?? "")} · `
+      : "";
+  /** @type {import("../types").Line[]} */
+  const lines = [];
+  if (!f) {
+    if (named || now === "skirmish")
+      lines.push({
+        tint: "muted",
+        text: `${named}${now === "skirmish" ? "no Rank Bonus" : ""}`.replace(
+          / · $/,
+          "",
+        ),
+      });
+    return { controls, lines };
+  }
+  lines.push({
+    tint: "muted",
+    text: `${named}${
+      f.disrupted
+        ? "Disrupted: no Rank Bonus"
+        : f.mode === "lance"
+          ? `Lance ${f.rankSizes.join("·")} · Ranks +${f.bonus}${f.lanceBonus ? " · Lance +1" : ""}`
+          : `${f.blunted ? "Blunted: " : ""}${f.width} wide × ${f.ranks} · Ranks +${f.bonus}`
+    }`,
+  });
+  // a Lance that's flanked or fails to make contact is blunted
+  if (f.canLance && (f.mode === "lance" || f.blunted))
+    controls.push({
+      label: "Blunted",
+      data: {
+        bluntedUnit: card.unitId ?? "",
+        reformWidth: String(f.completeRanks),
+      },
+      pressed: f.blunted,
+      title: `Reforms into Close Order, ${f.completeRanks} wide`,
+    });
+  if (f.mode === "ranks")
+    controls.push({
+      label: "Disrupted",
+      data: { disruptedUnit: card.unitId ?? "" },
+      pressed: f.disrupted,
+    });
+  if (!f.disrupted && f.casualtiesBeforeDrop === 0)
+    lines.push({ text: "Next casualty loses a rank", tint: "combat" });
+  return { controls, lines };
+}
+
+/**
+ * The controls band: casualties, the Blessing, the formation
+ * @param {string | undefined} id
+ * @param {import("../types").Casualties | null | undefined} casualties
+ * @param {import("../types").BlessingState | null | undefined} blessing
+ * @param {{ character?: boolean, formation?: ReturnType<typeof formationParts> }} [opts]
+ * @returns {import("../types").Band[]}
+ */
+function controlsBand(
+  id,
+  casualties,
+  blessing,
+  { character = false, formation } = {},
+) {
+  const c =
+    casualties && id
+      ? casualtyBand(
+          id,
+          casualties,
+          character ? { character: true } : { context: "combat" },
+        )
+      : null;
+  const bless = blessingControl(blessing, id);
+  const controls = [
+    ...(c?.controls ?? []),
+    ...(bless ? [bless] : []),
+    ...(formation?.controls ?? []),
+  ];
+  const lines = [...(formation?.lines ?? []), ...(c?.lines ?? [])];
+  if (!c && !controls.length && !lines.length) return [];
+  return [{ kind: "controls", counters: c?.counters ?? [], controls, lines }];
+}
+
+/**
+ * A caster's spells on its card: its Level, its spells, and a Wizard's
+ * Miscast table folded under them
+ * @param {import("../types").CombatSpell[]} [spells]
+ * @param {{ name: string, text: string }[]} [extras]
+ * @param {string} [unitId]
+ * @returns {import("../types").Band[]}
+ */
+function spellBands(spells = [], extras = [], unitId = "") {
+  if (spells.length === 0) return [];
+  const unit = cardUnits.get(unitId);
+  const level = unit?.wizardLevel;
+  return [
+    ...(level
+      ? [
+          {
+            kind: /** @type {const} */ ("lines"),
+            lines: [
+              {
+                text: `Level ${level} · ${wizardryText(unit)}`,
+                tint: /** @type {const} */ ("magic"),
+              },
+            ],
+          },
+        ]
+      : []),
+    {
+      kind: "entries",
+      entries: [
+        ...spells.map((s) => spellEntry(s, null)),
+        ...extras.map((e) => ({
+          title: e.name,
+          icon: "✦",
+          detail: e.text,
+          chips: [],
+          controls: [],
+        })),
+      ],
+    },
+    // a Wizard's own spells can miscast
+    ...(spells.some((s) => !s.bound) ? [miscastBand()] : []),
+  ];
+}
+
+/**
+ * On a chip step (your Choose & Fight): a model's rules and items as
+ * chips, plus any other rule it has at this step; elsewhere its rules as
+ * text
+ * @param {string | undefined} hostId - the card's unit
+ * @param {string} owner - the unit or joined character's name
+ * @param {string[]} ruleNames
+ * @param {string[]} itemNames
+ * @param {string[]} ownLines - shown elsewhere on the card (single use,
+ *   Impact and Stomp, the formation, weapons and banners)
+ * @param {string[]} linked - names the card shows as links of their own
+ * @param {string} [label]
+ * @returns {import("../types").Band[]}
+ */
+function rulesBands(
+  hostId,
+  owner,
+  ruleNames,
+  itemNames,
+  ownLines,
+  linked,
+  label = owner,
+) {
+  const info = getStepInfo();
+  if (!info || !hostId) {
+    const rest = without(ruleNames, linked);
+    return rest.length
+      ? [{ kind: "lines", lines: [{ text: rest.join(", "), tint: "accent" }] }]
+      : [];
+  }
+  cover(hostId);
+  const mine = (info.get(hostId) ?? []).filter((c) => c.units.includes(owner));
+  const named = chipsForNames(mine, [...ruleNames, ...itemNames], (name) =>
+    plainChip(name, owner, label),
+  );
+  const shown = new Set(named.map((c) => c.key));
+  /** @param {string} n */
+  const base = (n) => normaliseRuleName(n).toLowerCase();
+  const elsewhere = new Set(ownLines.map(base));
+  const chips = [...named, ...mine.filter((c) => !shown.has(c.key))].filter(
+    (c) => !elsewhere.has(base(c.name)),
+  );
+  return chips.length ? [{ kind: "chips", chips }] : [];
+}
+
+/**
+ * A card's last lines: Strength changes that only sometimes apply, and
+ * its items as text (a chip step shows them as chips)
+ * @param {import("../types").CombatCard} r
+ * @param {string[]} linked
+ * @returns {import("../types").Band[]}
+ */
+function footerBands(r, linked) {
+  const banners = new Set(r.bannerNames || []);
+  const items = getStepInfo() ? [] : without(r.itemNames ?? [], linked);
+  /** @type {import("../types").Line[]} */
+  const lines = [
+    ...(r.conditionalStrengthMods || [])
+      .filter((m) => !banners.has(m.source))
+      .map((m) => ({
+        text: `* ${m.source}`,
+        tint: /** @type {const} */ ("muted"),
+      })),
+    ...(items.length
+      ? [{ text: items.join(", "), tint: /** @type {const} */ ("muted") }]
+      : []),
+  ];
+  return lines.length ? [{ kind: "lines", lines }] : [];
+}
+
+/**
+ * A joined character's row on its unit's card
+ * @param {import("../types").JoinedCharacterProfile} ch
+ * @param {number} apMod
+ * @param {string} hostId - the unit it has joined
+ * @returns {import("../types").RowView}
+ */
+export function charRow(ch, apMod, hostId) {
+  const rows = collectCharWeaponRows(ch, apMod);
+  const linked = linkedNames(rows);
+  const hits = impactStompLine(ch.impactHits, null, ch.troopHits, {
+    hostId,
+    owner: ch.name,
+    impactS: ch.impactS,
+  });
+  const items = getStepInfo() ? [] : without(ch.itemNames ?? [], linked);
+  return {
+    unitId: ch.id ?? `char:${ch.name}`,
+    name: ch.name,
+    icons: roleTagsFor(ch.id ?? ""),
+    pills: ch.ld ? [ldPill(ch.ld)] : [],
+    lines: [
+      defenceLine(ch, woundsLabel(ch.w, ch.casualties)),
+      ...aidLinesOf(ch.id ?? ""),
+      ...singleUseLines(ch.singleUseItems),
+    ],
+    chips: [],
+    bands: [
+      ...effectsBand([ch.id ?? ""]),
+      ...controlsBand(ch.id, ch.casualties, ch.blessing, { character: true }),
+      {
+        kind: "weapons",
+        weapons: weaponLinesOf(rows, hostId, ch.name),
+        ...(hits
+          ? { lines: [{ text: hits, tint: /** @type {const} */ ("combat") }] }
+          : {}),
+      },
+      ...rulesBands(
+        hostId,
+        ch.name,
+        ch.combatRules,
+        ch.itemNames || [],
+        [
+          ...(ch.singleUseItems || []).map((i) => i.name),
+          ...hitLines(ch.impactHits, null, ch.troopHits),
+          // a joined character is in its unit's formation
+          ...FORMATION_RULES,
+          ...linked,
+        ],
+        linked,
+      ),
+      ...spellBands(ch.spells, ch.castingExtras, ch.id),
+      ...(items.length
+        ? [
+            {
+              kind: /** @type {const} */ ("lines"),
+              lines: [
+                {
+                  text: items.join(", "),
+                  tint: /** @type {const} */ ("muted"),
+                },
+              ],
+            },
+          ]
+        : []),
+    ],
+    joined: [],
+    ...(ch.casualties?.destroyed ? { struck: true } : {}),
+  };
+}
+
+/** @param {string[]} ids @returns {import("../types").Band[]} */
+const effectsBand = (ids) => {
+  const effects = effectsFor(ids);
+  return effects.length ? [{ kind: "effects", effects }] : [];
+};
+
+/**
+ * One unit's combat card: its head (name, CR and Ld, defences, command,
+ * what it lends, banners), its controls, weapons and rules, then any
+ * joined characters
+ * @param {import("../types").CombatCard} r
+ * @returns {import("../types").RowView}
+ */
+export function cardRow(r) {
+  const rows = collectWeaponRows(r);
+  const linked = linkedNames(rows, r.bannerNames);
+  const owner = plainLabel({
+    name: r.unitName,
+    strength: r.strength,
+    customName: r.customName,
+  });
+  const command = commandLineOf(r, owner);
+  const cr = crPill(r);
+  const hits = impactStompLine(r.impactHits, r.stomp, r.troopHits, {
+    hostId: r.unitId,
+    owner: r.unitName,
+    impactS: r.impactS,
+    stompS: r.stompS,
+  });
+  return {
+    unitId: r.unitId ?? `card:${r.unitName}`,
+    ...unitNameParts({
+      name: r.unitName,
+      strength: r.strength,
+      merged: r.merged,
+      mount: r.mount,
+      customName: r.customName,
+    }),
+    icons: roleTagsFor(r.unitId ?? ""),
+    pills: [
+      ...(cr ? [cr] : []),
+      ...(r.ld ? [ldPill(r.ld, r.ldWithRanks)] : []),
+    ],
+    lines: [
+      defenceLine(r, woundsLabel(r.w, r.casualties), r.unitStrength),
+      ...(command ? [command] : []),
+      ...aidLinesOf(r.unitId ?? ""),
+      ...singleUseLines(r.singleUseItems),
+    ],
+    chips: [],
+    bands: [
+      ...effectsBand([r.unitId ?? ""]),
+      ...controlsBand(r.unitId, r.casualties, r.blessing, {
+        formation: formationParts(r),
+      }),
+      {
+        kind: "weapons",
+        weapons: weaponLinesOf(rows, r.unitId ?? "", owner),
+        ...(hits
+          ? { lines: [{ text: hits, tint: /** @type {const} */ ("combat") }] }
+          : {}),
+      },
+      ...rulesBands(
+        r.unitId,
+        r.unitName,
+        r.combatRules,
+        r.itemNames,
+        [
+          ...(r.singleUseItems || []).map((i) => i.name),
+          ...hitLines(r.impactHits, r.stomp, r.troopHits),
+          // shown by the formation switch
+          ...(r.formationNow ? FORMATION_RULES : []),
+          ...linked,
+        ],
+        linked,
+        owner,
+      ),
+      ...spellBands(r.spells, r.castingExtras, r.unitId),
+      ...footerBands(r, linked),
+    ],
+    joined: (r.assignedCharProfiles || []).map((ch) =>
+      charRow(ch, r.apMod, r.unitId ?? ""),
+    ),
+    ...(r.casualties?.destroyed ? { struck: true } : {}),
+  };
 }
 
 /**
  * The Combat Units panel: a card per unit, its spells under whoever casts
  * them (a Wizard's Miscast table under their spells)
  * @param {import("../types").Army} army
+ * @returns {import("../types").PanelView | null}
  */
-export function renderCombatWeaponsContext(army) {
+export function combatView(army) {
   prepareRender(army);
   roles = {
     general: army.units.find((u) => u.isGeneral)?.id ?? "",
@@ -1314,14 +1422,14 @@ export function renderCombatWeaponsContext(army) {
         .map((u) => u.id),
     ),
   };
-  const rows = buildCombatEntries(army);
-  if (rows.length === 0) return "";
-  return panel(
-    "combat",
-    "Combat Units",
-    `<div class="space-y-2">${rows.map(renderCombatCard).join("")}</div>`,
-  );
+  const cards = buildCombatEntries(army);
+  if (cards.length === 0) return null;
+  return { colour: "combat", title: "Combat Units", rows: cards.map(cardRow) };
 }
+
+/** @param {import("../types").Army} army */
+export const renderCombatWeaponsContext = (army) =>
+  renderPanel(combatView(army));
 
 /**
  * @param {import("../types").Army} army

@@ -105,10 +105,14 @@ describe("a character who has joined a unit shoots with it", () => {
   function cards(html) {
     const root = document.createElement("div");
     root.innerHTML = html;
-    // a row: its head band ([data-row]) and the bands after it
+    // a row: its head band ([data-row]) and the bands after it (a joined
+    // character's strip on its unit's)
     /** @type {[string, string][]} */
     const out = [];
-    for (const el of findAll(root, "section > *")) {
+    for (const el of findAll(
+      root,
+      "[data-card] > :not([data-joined]), [data-joined] > :not([data-card])",
+    )) {
       const name = el.querySelector("[data-row-name]");
       if (el.hasAttribute("data-row") && name)
         out.push([(name.textContent ?? "").trim(), ""]);

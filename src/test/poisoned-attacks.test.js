@@ -58,20 +58,20 @@ describe("Poisoned Attacks under a weapon the unit has it only through", () => {
 
   it("the Kharibdyss's link opens the rule, saying it is the weapon's", () => {
     const card = defined(
-      findAll(getApp(), "main .bg-wh-card").find((el) =>
+      findAll(getApp(), "main [data-card]").find((el) =>
         el
           .querySelector(".font-semibold")
           ?.textContent?.startsWith("Kharibdyss"),
       ),
     );
     const row = defined(
-      findAll(card, "tbody.text-xs").find((r) =>
+      findAll(card, "[data-weapon]").find((r) =>
         r.textContent.includes("Writhing Tentacles"),
       ),
     );
     defined(
-      findAll(row, "[data-info]").find(
-        (b) => b.textContent.trim() === "Poisoned Attacks",
+      findAll(row, "[data-info]").find((b) =>
+        b.textContent.includes("Poisoned Attacks"),
       ),
     ).click();
     const text = byId("info-sheet").textContent;

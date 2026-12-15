@@ -1,7 +1,7 @@
 import { getCharacterAssignments } from "../state.js";
 import { casualtiesOf } from "../context/casualties.js";
 import { findRule } from "../data/special-rules.js";
-import { TROOP_TYPE_JOINING_RULES } from "../data/troop-types.js";
+import { troopTypeEntry } from "../data/troop-types.js";
 import { hasRule, normaliseRuleName, present } from "../helpers.js";
 import { troopTypeOf } from "./ranks.js";
 
@@ -76,7 +76,7 @@ export function rulesOf(u) {
         r,
     ),
     ...(u.mount?.rules ?? []).map((name) => findRule(normaliseRuleName(name))),
-    findRule(TROOP_TYPE_JOINING_RULES[modelTroopType(u) ?? ""] ?? ""),
+    findRule(troopTypeEntry(modelTroopType(u))?.joiningRule ?? ""),
   ].filter(present);
   const replaced = new Set(all.flatMap((r) => r.joinRules?.replaces ?? []));
   const kept = all.filter((r) => !(r.id && replaced.has(r.id)));

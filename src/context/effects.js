@@ -15,6 +15,11 @@ import {
   getIsOpponentTurn,
   getFirstTurn,
 } from "../state.js";
+import { troopTypeEntry } from "../data/troop-types.js";
+
+/** Monstrous creatures and behemoths (not chariots, howdahs or cavalry) */
+const isMonsterType = (/** @type {string | null | undefined} */ t) =>
+  troopTypeEntry(t)?.group === "monster";
 import {
   COMMAND_BUFFS,
   START_OF_TURN_ROLLS,
@@ -34,15 +39,13 @@ import { plainChip, renderChip, claimChip } from "./chips.js";
  * A monster: a monstrous creature or behemoth, or a model riding one
  * @param {import("../types").Unit} unit
  */
-/** Monstrous creatures and behemoths (not chariots, howdahs or cavalry) */
-const MONSTER_TYPES = new Set(["MCr", "Be"]);
 /**
  * A monstrous creature or behemoth, or a model riding one
  * @param {import("../types").Unit} unit
  */
 const isMonster = (unit) =>
-  (unit.stats?.[0]?.troopType ?? []).some((t) => MONSTER_TYPES.has(t)) ||
-  MONSTER_TYPES.has(unit.mount?.troopType ?? "");
+  (unit.stats?.[0]?.troopType ?? []).some(isMonsterType) ||
+  isMonsterType(unit.mount?.troopType);
 
 const UNTIL = {
   turn: "until the end of the turn",

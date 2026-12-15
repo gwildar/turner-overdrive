@@ -1,5 +1,6 @@
 import { COMBAT_WEAPONS, RANGED_WEAPONS } from "../data/weapons.js";
 import { CORE_MAGIC_ITEMS } from "../data/magic-items.js";
+import { troopTypeEntry, CHARACTER_MARKERS } from "../data/troop-types.js";
 import { CORE_RULES, findRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "../helpers.js";
 import {
@@ -203,25 +204,6 @@ export function isBigMount(mount) {
   return kind !== "cavalry" || mount.wBonus > 0 || mount.tBonus > 0;
 }
 
-// Unit Strength per model, from the Troop Type table (rulebook p. 105).
-// "W" = as the model's starting Wounds.
-/** @type {Record<string, number | "W">} */
-const TROOP_STRENGTH_PER_MODEL = {
-  RI: 1, // Regular Infantry
-  HI: 1, // Heavy Infantry
-  MI: 3, // Monstrous Infantry
-  Sw: 3, // Swarms
-  LC: 2, // Light Cavalry
-  HC: 2, // Heavy Cavalry
-  MCa: 3, // Monstrous Cavalry
-  WB: 1, // War Beasts
-  LCh: 3, // Light Chariots
-  HCh: 5, // Heavy Chariots
-  MCr: "W", // Monstrous Creatures
-  Be: "W", // Behemoths
-  WM: "W", // War Machines
-};
-
 /**
  * Unit Strength per model for a troop type and the model's profile.
  * @param {string} troopType
@@ -229,12 +211,10 @@ const TROOP_STRENGTH_PER_MODEL = {
  * @returns {number}
  */
 function usPerModelFor(troopType, profile) {
-  const us = TROOP_STRENGTH_PER_MODEL[troopType] ?? 1;
+  const us = troopTypeEntry(troopType)?.unitStrength ?? 1;
   if (us !== "W") return us;
   return parseInt(profile?.W ?? "", 10) || 1;
 }
-
-const TROOP_TYPE_MARKERS = new Set(["Ch", "NCh"]);
 
 /**
  * A unit's companion profiles: models beside the first, in the same unit
@@ -252,7 +232,7 @@ export function companionsOf(unit) {
  */
 export function companionUS(s) {
   const type = (s.troopType ?? []).find(
-    (/** @type {string} */ t) => !TROOP_TYPE_MARKERS.has(t),
+    (/** @type {string} */ t) => !CHARACTER_MARKERS.has(t),
   );
   return type !== undefined ? usPerModelFor(type, s) : 1;
 }
@@ -279,8 +259,8 @@ export function computeUnitStrength(unit) {
   }
 
   const typeArr = unit.stats?.[0]?.troopType ?? [];
-  const primaryType = typeArr.find((t) => !TROOP_TYPE_MARKERS.has(t));
-  const isCharacter = typeArr.some((t) => TROOP_TYPE_MARKERS.has(t));
+  const primaryType = typeArr.find((t) => !CHARACTER_MARKERS.has(t));
+  const isCharacter = typeArr.some((t) => CHARACTER_MARKERS.has(t));
 
   // Character on a cavalry mount (wBonus = 0): use mount's troop type US
   if (mount?.troopType && isCharacter) {
@@ -296,7 +276,7 @@ export function computeUnitStrength(unit) {
   // Add detachment US contributions (e.g. Beast Pack animals)
   for (const d of unit.detachments || []) {
     const dTypeArr = d.stats?.[0]?.troopType ?? [];
-    const dPrimary = dTypeArr.find((t) => !TROOP_TYPE_MARKERS.has(t));
+    const dPrimary = dTypeArr.find((t) => !CHARACTER_MARKERS.has(t));
     const dUsPerModel =
       dPrimary !== undefined ? usPerModelFor(dPrimary, d.stats?.[0]) : 1;
     baseUS += dUsPerModel * (d.strength || 1);
@@ -482,7 +462,7 @@ export function findMount(name, ruleset = CORE_RULESET) {
     t: /^\d+$/.test(String(profile.T)) ? parseInt(profile.T, 10) : null,
     w: /^\d+$/.test(String(profile.W)) ? parseInt(profile.W, 10) : null,
     kind: mountKindOf(
-      profile.troopType?.find((t) => !TROOP_TYPE_MARKERS.has(t)),
+      profile.troopType?.find((t) => !CHARACTER_MARKERS.has(t)),
       profile.rules,
     ),
     ws: profile.WS,

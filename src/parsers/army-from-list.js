@@ -5,6 +5,7 @@
  */
 
 import { formatSlug, hasRule, normaliseRuleName } from "../helpers.js";
+import { troopTypeEntry } from "../data/troop-types.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import {
@@ -801,12 +802,6 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   return { ...unit, unitStrength: computeUnitStrength(unit) };
 }
 
-/** Troop types that are cavalry or chariots (Steeds of Darkness) */
-const TROOP_GROUPS = {
-  cavalry: new Set(["LC", "HC", "MCa", "WB"]),
-  chariot: new Set(["LCh", "HCh"]),
-};
-
 /**
  * Whether a composition's rule goes to this unit: one of its unit ids,
  * units with a rule, the General, every unit, units of a troop type (or
@@ -840,9 +835,11 @@ function compositionRuleApplies(bonus, unit) {
   )
     return true;
   if (bonus.troopTypes) {
-    const types = bonus.troopTypes.flatMap((t) => [...TROOP_GROUPS[t]]);
+    // its troop type's group: cavalry or chariot (Steeds of Darkness)
     const own = unit.stats?.[0]?.troopType ?? [];
-    if (own.some((t) => types.includes(t))) return true;
+    const groups = /** @type {string[]} */ (bonus.troopTypes);
+    if (own.some((t) => groups.includes(troopTypeEntry(t)?.group ?? "")))
+      return true;
     const kind = mountKind(unit.mount);
     if (bonus.troopTypes.some((t) => t === kind)) return true;
   }

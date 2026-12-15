@@ -10,7 +10,7 @@
 import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
 import { isMachineWeaponRule, normaliseRuleName, present } from "../helpers.js";
 import { findMount, isBigMount, longestKeyIn, mountedTW } from "./resolve.js";
-import { TROOP_TYPE_HITS } from "../data/troop-types.js";
+import { troopTypeEntry } from "../data/troop-types.js";
 import { findRule } from "../data/special-rules.js";
 import { troopTypeOf } from "../utils/ranks.js";
 
@@ -626,7 +626,7 @@ export function fightersOf(unit) {
       // its troop type's effect on them (a behemoth's Thunderstomp, a heavy
       // chariot's Scythed Wheels); a rider takes its mount's
       troopHits:
-        TROOP_TYPE_HITS[mount?.troopType ?? troopTypeOf(unit) ?? ""] ?? null,
+        troopTypeEntry(mount?.troopType ?? troopTypeOf(unit))?.hits ?? null,
     },
   };
 }
@@ -716,9 +716,6 @@ const actsInCombat = (rule) =>
     (p) => (typeof p === "string" ? p : p.subPhaseId) === "choose-fight",
   );
 
-// Troop types where rider and mount are distinct models (Elven Reflexes applies to rider only)
-const CAVALRY_TROOP_TYPES = new Set(["LC", "HC", "MCa"]);
-
 const MOUNT_CHARGE_RULES = ["Counter Charge", "Furious Charge", "First Charge"];
 
 /**
@@ -730,7 +727,7 @@ function extractCombatRules(unit) {
   const isCavalryMount = hasMount && !isBigMount(unit.mount);
   // Regular cavalry units store their type in stats.troopType with no explicit mount object
   const hasCavalryTroopType = (unit.stats?.[0]?.troopType ?? []).some((t) =>
-    CAVALRY_TROOP_TYPES.has(t),
+    Boolean(troopTypeEntry(t)?.separateRider),
   );
   const isRiderContext = isCavalryMount || hasCavalryTroopType;
   const hasDetachments = (unit.detachments?.length ?? 0) > 0;

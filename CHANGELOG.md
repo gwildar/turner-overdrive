@@ -3,6 +3,17 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.35.0 (2026-12-15)
+
+### New
+
+- **A Strip for Magic Banners**: A unit's magic banners now have a strip of their own under its stats, on a faint purple ground: one line each, with what it does. A Battle Standard Bearer who has joined the unit has its banner listed under the unit's, with its name. A lost Standard strikes through only the unit's own banner.
+
+### Fixes
+
+- The Blessing of the Lady button now just reads "Blessing".
+- A weapon's rules are the same size as the rest of its line.
+
 ## 5.34.0 (2026-12-15)
 
 ### New

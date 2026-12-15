@@ -12,10 +12,8 @@ import {
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderChargeContext } from "../context/charge.js";
 import { renderShootingContext } from "../context/shooting.js";
-import {
-  renderCombatWeaponsContext,
-  renderDefensiveStatsContext,
-} from "../context/combat-weapons.js";
+import { renderCombatWeaponsContext } from "../context/combat-card.js";
+import { renderDefensiveStatsContext } from "../context/your-units.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { bindFormationControls } from "../context/formation.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";

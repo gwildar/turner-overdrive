@@ -6,7 +6,7 @@ import { buildDefensiveStatsEntries } from "../context/combat-data.js";
 import {
   lookOutSirBadge,
   renderDefensiveStatsContext,
-} from "../context/combat-weapons.js";
+} from "../context/your-units.js";
 import { saveCharacterAssignments, saveCasualties } from "../state.js";
 
 /** @returns {any} */

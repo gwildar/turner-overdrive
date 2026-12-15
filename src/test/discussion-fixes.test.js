@@ -2,7 +2,7 @@ import { defined, findAll } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { parseArmyList } from "../army.js";
-import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
+import { renderCombatWeaponsContext } from "../context/combat-card.js";
 import { getAllSubPhases } from "../phases.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";

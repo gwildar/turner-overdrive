@@ -2,7 +2,7 @@ import { testArmy, testUnit, partial } from "./typed.js";
 import { rulesAtText, itemsAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderMagicPanel } from "../context/magic.js";
-import { renderCombatWeaponsContext } from "../context/combat-weapons.js";
+import { renderCombatWeaponsContext } from "../context/combat-card.js";
 import { resolveSpecialRules, resolveMagicItems } from "../parsers/resolve.js";
 import { saveSpellSelections, saveCharacterAssignments } from "../state.js";
 import { withCombatProfiles } from "./helpers.js";

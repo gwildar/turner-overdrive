@@ -792,7 +792,8 @@ function defenceLine(p, w, us = null) {
  * opening its rule; then its banners, each an item chip with what it does
  * (a character's banner too). A lost Standard strikes through the Standard
  * and its banners.
- * @param {import("../types").CombatCard} card
+ * @param {Pick<import("../types").CombatCard, "bannerNames" | "bannerLabels"> & Partial<Pick<import("../types").CombatCard, "command" | "casualties">>} card
+ *   - a unit's card, or a joined character's banners
  * @param {string} owner
  * @returns {import("../types").Line | null}
  */
@@ -1188,7 +1189,8 @@ function footerBands(r, linked) {
  */
 export function charRow(ch, apMod, hostId) {
   const rows = collectCharWeaponRows(ch, apMod);
-  const linked = linkedNames(rows);
+  // its banners are on its Command line: not again among its rules
+  const linked = linkedNames(rows, ch.bannerNames);
   const hits = impactStompLine(ch.impactHits, null, ch.troopHits, {
     hostId,
     owner: ch.name,
@@ -1202,6 +1204,16 @@ export function charRow(ch, apMod, hostId) {
     pills: ch.ld ? [ldPill(ch.ld)] : [],
     lines: [
       defenceLine(ch, woundsLabel(ch.w, ch.casualties)),
+      // a BSB's banner, on its own Command line
+      ...[
+        commandLineOf(
+          {
+            bannerNames: ch.bannerNames ?? [],
+            bannerLabels: ch.bannerLabels ?? {},
+          },
+          ch.name,
+        ),
+      ].filter((l) => l !== null),
       ...aidLinesOf(ch.id ?? ""),
       ...singleUseLines(ch.singleUseItems),
     ],

@@ -532,6 +532,36 @@ describe("Combat cards", () => {
     expect(struck.some((t) => t.includes("Standard"))).toBe(true);
     expect(struck.some((t) => t.includes("Banner of Ch"))).toBe(true);
   });
+
+  it("a joined BSB's banner is on its own Command line, not its unit's", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const paladin = army.units.find((u) => u.name.startsWith("Paladin"));
+    const pegasus = army.units.find((u) => u.name.startsWith("Pegasus"));
+    saveCharacterAssignments({ [paladin?.id ?? ""]: pegasus?.id ?? "" });
+    // the unit's Standard lost: not the BSB's banner
+    saveUnitStatus(pegasus?.id ?? "", "standardLost", true);
+    resetCoverage();
+    setStepInfo(stepInfo(army, "choose-fight", "combat"));
+    const host = combatView(army)?.rows.find((r) =>
+      r.name.startsWith("Pegasus"),
+    );
+    const own = commandOf(
+      host?.joined.find((c) => c.name.startsWith("Paladin")),
+    );
+    const banner = own?.querySelector('[data-info="item:Errantry Banner"]');
+    expect(banner).toBeTruthy();
+    expect(banner?.className).not.toContain("line-through");
+    expect(
+      commandOf(host)?.querySelector('[data-info="item:Errantry Banner"]'),
+    ).toBeNull();
+    // once: not again among its rules
+    const d = document.createElement("div");
+    d.innerHTML = renderPanel(combatView(army));
+    expect(
+      d.querySelectorAll('[data-joined] [data-info="item:Errantry Banner"]'),
+    ).toHaveLength(1);
+    saveCharacterAssignments({});
+  });
 });
 
 describe("The Blessing of the Lady control", () => {

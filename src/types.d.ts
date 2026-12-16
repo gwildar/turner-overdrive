@@ -1584,7 +1584,7 @@ export interface Phase {
 export interface Chip {
   key: string;
   name: string;
-  kind: "rule" | "item" | "summary";
+  kind: "rule" | "item" | "summary" | "equipment";
   text: string;
   table: RulesTable | null;
   units: string[];

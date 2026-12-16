@@ -25,7 +25,7 @@ function inlineLine(c) {
 
 /**
  * A chip's sheet: its title, kind, text (HTML) and who has it
- * @typedef {{ title: string, kind: "rule" | "item" | "summary", body: string,
+ * @typedef {{ title: string, kind: "rule" | "item" | "summary" | "equipment", body: string,
  *   units: string[] }} SheetEntry
  */
 /** @type {Map<string, SheetEntry>} */

@@ -8,7 +8,8 @@ import { loadStoredArmy } from "../army.js";
 import { plainChip } from "../core/rules/step-chips.js";
 import { renderChip, escapeAttr } from "../widgets/chip.js";
 import { LORES } from "../data/spells.js";
-import { RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
+import { COMBAT_WEAPONS, RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
+import { ARMOUR } from "../data/equipment.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
 
@@ -105,30 +106,118 @@ function profileTable(lines) {
 }
 
 /**
- * Its kit as listed (weapons, armour, mount, command), then its magic
- * items as chips
+ * A kit entry without the army a weapon is named for ("{dark elves}")
+ * @param {string} e
+ */
+const bare = (e) => e.replace(/\s*\{[^}]*\}/g, "").trim();
+
+/**
+ * The ranged weapon a kit entry is, if any: it has a weapon line of its own
+ * @param {string} e
+ */
+const rangedWeaponOf = (e) =>
+  getWeapon(RANGED_WEAPONS, bare(e).toLowerCase()) ?? null;
+
+/**
+ * The longest key of a table a kit entry names ("great weapon" over
+ * "weapon"), or undefined
+ * @param {Record<string, unknown>} table
+ * @param {string} entry
+ */
+function keyIn(table, entry) {
+  const lower = bare(entry).toLowerCase();
+  return Object.keys(table)
+    .filter((k) => lower.includes(k))
+    .sort((a, b) => b.length - a.length)[0];
+}
+
+/** @param {string} r - a rule, ending in a full stop */
+const sentence = (r) => (/[.!?]$/.test(r) ? r : `${r}.`);
+
+/**
+ * A combat weapon's sheet: its Strength, AP and rules, a line per profile
+ * (a weapon with two)
+ * @param {{ name: string, s: string, ap?: string, rules?: string[] }[]} profiles
+ */
+const weaponText = (profiles) =>
+  profiles
+    .map(
+      (w) =>
+        `${profiles.length > 1 ? `<b>${w.name}:</b> ` : ""}${[`Strength ${w.s}, AP ${w.ap || "—"}.`, ...(w.rules ?? []).map(sentence)].join(" ")}`,
+    )
+    .join("<br>");
+
+/**
+ * A kit entry's chip: a combat weapon (the unit's own profile of it, as
+ * this army has it), or armour, a shield or barding; null for the rest
+ * @param {string} entry - as listed ("lances")
+ * @param {import("../types").Unit} u
+ * @returns {import("../types").Chip | null}
+ */
+function kitChip(entry, u) {
+  const chip = (/** @type {string} */ id, /** @type {string} */ text) => ({
+    key: `equipment:${id}`,
+    name: entry,
+    kind: /** @type {const} */ ("equipment"),
+    text,
+    table: null,
+    units: [u.name],
+    inline: false,
+  });
+  const weaponKey = keyIn(COMBAT_WEAPONS, entry);
+  if (weaponKey) {
+    const base = COMBAT_WEAPONS[weaponKey];
+    const own = (u.weapons ?? []).filter(
+      (w) => w.name === base.name || w.choiceOf === base.name,
+    );
+    return chip(
+      base.name,
+      weaponText(own.length ? own : (base.profiles ?? [base])),
+    );
+  }
+  const armourKey = keyIn(ARMOUR, entry);
+  return armourKey
+    ? chip(ARMOUR[armourKey].name, ARMOUR[armourKey].text)
+    : null;
+}
+
+/**
+ * Its kit as listed (weapons and armour as chips; mount and command as
+ * text), then its magic items as chips. A weapon with a line of its own
+ * (a Bombard's bombard) is left to that line; each piece once.
  * @param {import("../types").Unit} u
  */
 function kitLine(u) {
   const owner = u.name;
-  const kit = [
-    // without the army a weapon's named for ("{dark elves}")
-    ...(u.stats?.[0]?.equipment ?? []).map((e) =>
-      e.replace(/\s*\{[^}]*\}/g, ""),
-    ),
+  const seen = new Set();
+  const kit = [];
+  for (const e of u.stats?.[0]?.equipment ?? []) {
+    if (rangedWeaponOf(e)) continue;
+    const entry = bare(e);
+    const chip = kitChip(entry, u);
+    const id = chip?.key ?? entry.toLowerCase();
+    if (seen.has(id)) continue;
+    seen.add(id);
+    kit.push(
+      chip
+        ? renderChip(chip, { inLine: true })
+        : `<span class="text-xs text-wh-muted">${entry}</span>`,
+    );
+  }
+  const extras = [
     ...(u.mount ? [u.mount.name] : []),
     ...(u.hasChampion ? ["Champion"] : []),
     ...(u.hasStandard ? ["Standard bearer"] : []),
     ...(u.hasMusician ? ["Musician"] : []),
-  ];
-  const wizard =
-    u.isCaster && u.wizardLevel
+    ...(u.isCaster && u.wizardLevel
       ? [
           `Level ${u.wizardLevel} Wizard${u.activeLore && LORES[u.activeLore] ? ` · ${LORES[u.activeLore].name}` : ""}`,
         ]
-      : [];
+      : []),
+  ].map((t) => `<span class="text-xs text-wh-muted">${t}</span>`);
   const items = (u.magicItems ?? []).map((i) => chipOrText(i.name, owner));
-  return `<div class="text-xs text-wh-muted mt-1">${[...kit, ...wizard].join(", ")}</div>
+  const line = [...kit, ...extras];
+  return `${line.length ? `<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1" data-kit>${line.join("")}</div>` : ""}
     ${items.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1">${items.join("")}</div>` : ""}`;
 }
 
@@ -141,11 +230,7 @@ function weaponLines(u) {
   const seen = new Set();
   const lines = [];
   for (const e of u.stats?.[0]?.equipment ?? []) {
-    const key = e
-      .replace(/\s*\{[^}]*\}/g, "")
-      .trim()
-      .toLowerCase();
-    const w = getWeapon(RANGED_WEAPONS, key);
+    const w = rangedWeaponOf(e);
     if (!w || seen.has(w)) continue;
     seen.add(w);
     const rules = (w.rules ?? [])

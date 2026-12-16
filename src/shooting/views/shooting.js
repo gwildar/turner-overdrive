@@ -3,7 +3,7 @@
  * template button), its chips and Misfire tables, from the rows
  * rules/shooting.js decides
  */
-import { hasWeaponRule } from "../../utils/rules.js";
+import { weaponHasRule } from "../../utils/rules.js";
 import { renderPanel } from "../../widgets/render.js";
 import {
   usesBlastTemplate,
@@ -39,7 +39,7 @@ import {
 function weaponLine(r, group) {
   const w = r.weapon;
   // a breath weapon hits automatically: no BS to show
-  const noBS = w.noBS || hasWeaponRule(w, "breath weapon");
+  const noBS = w.noBS || weaponHasRule(w, "breath weapon");
   /** @type {import("../../types").WeaponLine["cells"]} */
   const cells = [
     ...(r.bs && !noBS

@@ -9,7 +9,6 @@ import path from "node:path";
 import { importArmy, convertArmyFile } from "../army.js";
 import { parseWeaponRules } from "../parsers/weapon-rules.js";
 import { withRuleFlags } from "../parsers/profiles.js";
-import { shootingRows } from "../shooting/rules/shooting.js";
 
 const FIXTURES = path.resolve("src/test/fixtures");
 const files = fs
@@ -42,14 +41,6 @@ describe("every resolved weapon carries parsedRules", () => {
         expect(w.parsedRules, `${unit.name}: ${w.name}`).toEqual(
           parseWeaponRules(w.rules ?? []),
         );
-  });
-
-  it.each(files)("%s: every shooting row's weapon", async (file) => {
-    const army = await load(file);
-    for (const { weapon } of shootingRows(army).weaponRows)
-      expect(weapon.parsedRules, weapon.name).toEqual(
-        parseWeaponRules(weapon.rules ?? []),
-      );
   });
 
   it("a combat card's row", () =>

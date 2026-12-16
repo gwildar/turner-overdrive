@@ -3,6 +3,7 @@
  */
 import { normaliseRuleName } from "../../utils/rules.js";
 import { HAND_WEAPON } from "../../parsers/profiles.js";
+import { parseWeaponRules } from "../../parsers/weapon-rules.js";
 import {
   buildMountWeaponTags,
   weaponPoisonTags,
@@ -72,7 +73,7 @@ function buildWeaponRow(
     label: label || null,
     name: weapon.name,
     ap: applyApMod(weapon.ap, apMod),
-    rules: weapon.rulesText,
+    rules: weapon.lineRules,
     tags,
   };
 }
@@ -162,7 +163,9 @@ function mountRows(m, rider, apMod, woundsLeft = null) {
     name: m.name || "Mount",
     s: "",
     ap: "—",
-    rulesText: m.armourBane ? `Armour Bane (${m.armourBane})` : "",
+    lineRules: m.armourBane
+      ? parseWeaponRules([`Armour Bane (${m.armourBane})`])
+      : [],
   };
   return [buildWeaponRow(f, m.a, weapon, null, null, apMod, woundsLeft)];
 }

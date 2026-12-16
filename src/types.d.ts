@@ -389,8 +389,8 @@ export interface CombatWeapon {
   /** Read from its rules at import (withRuleFlags): shown as tags */
   magicalAttacks?: boolean;
   poisonedAttacks?: boolean;
-  /** Its rules as a line, without those its tags or A already show */
-  rulesText?: string;
+  /** Its rules for its line, without those its tags or A already show */
+  lineRules?: WeaponRule[];
   /** Attacks the model may make with it instead (Goring Horns: one); the rest keep the full count */
   optionalAttacks?: number;
   /** One of a weapon's profiles (a polearm's): the weapon it's from */
@@ -717,8 +717,8 @@ export interface ResolvedWeapon {
   /** Read from its rules at import (withRuleFlags): shown as tags */
   magicalAttacks?: boolean;
   poisonedAttacks?: boolean;
-  /** Its rules as a line, without those its tags or A already show */
-  rulesText?: string;
+  /** Its rules for its line, without those its tags or A already show */
+  lineRules?: WeaponRule[];
   /** Attacks the model may make with it instead (Goring Horns: one); the rest keep the full count */
   optionalAttacks?: number;
   /** One of a weapon's profiles (a polearm's): the weapon it's from */

@@ -3,7 +3,7 @@
  * their rules as chips on a chip step, else words that open the rule
  */
 import { getStepInfo } from "../../core/views/chip-coverage.js";
-import { plainChip, splitRules } from "../../core/rules/step-chips.js";
+import { plainChip } from "../../core/rules/step-chips.js";
 import { registerChip, escapeAttr } from "../../widgets/chip.js";
 import { normaliseRuleName } from "../../utils/rules.js";
 
@@ -65,18 +65,19 @@ function ruleChipFor(rule, hostId, owner, weapon = "") {
  * A combat weapon's rules: on a chip step, the ones the app knows are
  * chips that open (Armour Bane, Multiple Wounds); notes ("Charge turn
  * only") stay as text
- * @param {string} rules - "Armour Bane (1), Charge turn only"
+ * @param {import("../../types").WeaponRule[]} rules
  * @returns {{ chips: import("../../types").Chip[], notes: string[] }}
  */
 function weaponRules(rules) {
-  if (!getStepInfo()) return { chips: [], notes: [rules] };
-  // split on commas outside brackets ("Multiple Wounds (D3, …)" stays whole)
-  const parts = rules
-    .split(/[,.]\s+(?![^()]*\))/)
-    .map((p) => p.trim().replace(/\.$/, ""))
-    .filter(Boolean);
-  const { chips, rest } = splitRules(parts);
-  return { chips, notes: rest };
+  if (!getStepInfo())
+    return { chips: [], notes: [rules.map((r) => r.text).join(", ")] };
+  return {
+    chips: rules.flatMap((r) => {
+      const chip = r.id ? plainChip(r.text, "") : null;
+      return chip ? [{ ...chip, name: r.text }] : [];
+    }),
+    notes: rules.filter((r) => !r.id).map((r) => r.text),
+  };
 }
 
 /**
@@ -106,7 +107,7 @@ export function weaponLinesOf(rows, hostId, owner) {
       .filter((c) => c !== null)
       // under its weapon, just the rule's name (not "… (X and Y only)")
       .map((c) => ({ ...c, name: normaliseRuleName(c.name) }));
-    const { chips, notes } = row.rules
+    const { chips, notes } = row.rules?.length
       ? weaponRules(row.rules)
       : { chips: [], notes: [] };
     return {

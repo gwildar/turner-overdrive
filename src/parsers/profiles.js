@@ -25,36 +25,34 @@ export const HAND_WEAPON = {
   rules: /** @type {string[]} */ ([]),
   magicalAttacks: false,
   poisonedAttacks: false,
-  rulesText: "",
+  parsedRules: /** @type {import("../types").WeaponRule[]} */ ([]),
+  lineRules: /** @type {import("../types").WeaponRule[]} */ ([]),
 };
 
 /**
- * A weapon with what its rules mean for the card, read once from their
- * text: Magical and Poisoned Attacks (shown as tags), and the rest of its
- * rules as a line (an Extra Attacks rule its A already shows left out)
+ * A weapon with what its rules mean for the card: Magical and Poisoned
+ * Attacks (shown as tags), and the rest of its rules for its line (an
+ * Extra Attacks rule its A already shows left out)
  * @template {{ rules?: string[], attacks?: any, bonusAttacks?: any }} W
  * @param {W} w
- * @returns {W & { parsedRules: import("../types").WeaponRule[], magicalAttacks: boolean, poisonedAttacks: boolean, rulesText: string }}
+ * @returns {W & { parsedRules: import("../types").WeaponRule[], magicalAttacks: boolean, poisonedAttacks: boolean, lineRules: import("../types").WeaponRule[] }}
  */
 export function withRuleFlags(w) {
-  const rules = w.rules ?? [];
-  /** @param {string} r */
-  const magical = (r) => /^Magical Attacks/i.test(r);
-  /** @param {string} r */
-  const poisoned = (r) => /^Poisoned Attacks/i.test(r);
+  const parsed = withParsedRules(w);
+  /** @param {string} id */
+  const has = (id) => parsed.parsedRules.some((r) => r.id === id);
   // shown by its A (a weapon's own extra, or bonus attacks)
-  /** @param {string} r */
-  const extra = (r) =>
-    Boolean(w.attacks || w.bonusAttacks) && /^Extra Attacks\s*\(/i.test(r);
+  const extraShown = Boolean(w.attacks || w.bonusAttacks);
   return {
-    ...withParsedRules(w),
-    magicalAttacks: rules.some(magical),
-    poisonedAttacks: rules.some((r) =>
-      r.toLowerCase().includes("poisoned attacks"),
+    ...parsed,
+    magicalAttacks: has("magical attacks"),
+    poisonedAttacks: has("poisoned attacks"),
+    lineRules: parsed.parsedRules.filter(
+      (r) =>
+        r.id !== "magical attacks" &&
+        r.id !== "poisoned attacks" &&
+        !(extraShown && r.id === "extra attacks"),
     ),
-    rulesText: rules
-      .filter((r) => !magical(r) && !poisoned(r) && !extra(r))
-      .join(", "),
   };
 }
 

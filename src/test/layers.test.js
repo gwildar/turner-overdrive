@@ -120,4 +120,14 @@ describe("layers", () => {
     expect("covered" in cov).toBe(false);
     expect(typeof cov.isCovered).toBe("function");
   });
+
+  it("combat views don't import the Losses panel, and magic doesn't import step wiring", () => {
+    const bad = importsOf("src/views").filter(
+      ({ from, to }) =>
+        (/(combat-card|your-units)\.js$/.test(from) &&
+          to === "src/views/losses.js") ||
+        (/\/magic\.js$/.test(from) && to === "src/views/effects-panels.js"),
+    );
+    expect(bad).toEqual([]);
+  });
 });

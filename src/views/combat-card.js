@@ -4,7 +4,7 @@
  */
 import { miscastBand } from "./miscast.js";
 import { spellEntry } from "../rules/combat-spells.js";
-import { casualtyBand } from "./losses.js";
+import { casualtyBand } from "./casualty-band.js";
 import { getStepInfo, cover } from "./chip-coverage.js";
 import { chipsForNames, plainChip } from "../rules/step-chips.js";
 import { renderChip, registerChip, escapeAttr } from "../widgets/chip.js";

@@ -32,7 +32,7 @@ import { shootingView } from "../views/shooting.js";
 import { magicView, opponentMagicView } from "../views/magic.js";
 import { opponentPhaseInfo } from "../rules/step-chips.js";
 import { MISFIRE_TABLES } from "../data/weapons.js";
-import { spellCastControl } from "../views/effects-panels.js";
+import { spellCastControl } from "../views/cast-control.js";
 import { parseArmyList } from "../army.js";
 import squigs from "./fixtures/orc-and-goblin-squigs.owb.json";
 

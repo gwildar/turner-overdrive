@@ -5,7 +5,7 @@
  * Rules and items are chips that open the same sheet as everywhere else.
  */
 import { loadStoredArmy } from "../army.js";
-import { plainChip } from "../rules/step-chips.js";
+import { plainChip } from "../core/rules/step-chips.js";
 import { renderChip, escapeAttr } from "../widgets/chip.js";
 import { LORES } from "../data/spells.js";
 import { RANGED_WEAPONS, getWeapon } from "../data/weapons.js";

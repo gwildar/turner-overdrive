@@ -1,6 +1,6 @@
 import { partial, testArmy } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { renderMovementStatsContext } from "../views/movement.js";
+import { renderMovementStatsContext } from "../movement/views/movement.js";
 import { saveCharacterAssignments } from "../state.js";
 
 /**

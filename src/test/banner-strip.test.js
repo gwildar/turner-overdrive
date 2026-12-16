@@ -6,9 +6,9 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
 import { defined, findAll } from "./typed.js";
 import { saveCharacterAssignments, saveUnitStatus } from "../state.js";
-import { setStepInfo, resetCoverage } from "../views/chip-coverage.js";
-import { stepInfo } from "../rules/step-chips.js";
-import { combatView, blessingControl } from "../views/combat-card.js";
+import { setStepInfo, resetCoverage } from "../core/views/chip-coverage.js";
+import { stepInfo } from "../core/rules/step-chips.js";
+import { combatView, blessingControl } from "../combat/views/combat-card.js";
 import { renderPanel } from "../widgets/render.js";
 
 /** @param {string} name */

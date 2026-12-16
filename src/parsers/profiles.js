@@ -15,7 +15,7 @@ import { findMount, isBigMount, mountedTW } from "./mounts.js";
 import { longestKeyIn } from "./weapons.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { findRule } from "../data/special-rules.js";
-import { troopTypeOf } from "../utils/ranks.js";
+import { troopTypeOf } from "../core/rules/ranks.js";
 
 export const HAND_WEAPON = {
   name: "Hand Weapon",

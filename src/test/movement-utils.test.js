@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { partial } from "./typed.js";
-import { extractFlyMovement, baseMovement } from "../utils/movement.js";
+import {
+  extractFlyMovement,
+  baseMovement,
+} from "../movement/rules/movement.js";
 
 describe("extractFlyMovement", () => {
   it("returns fly value from Fly (N) special rule", () => {

@@ -13,26 +13,33 @@ import {
 } from "../state.js";
 import { getAllSubPhases, PHASES } from "../phases.js";
 import { renderGameScreen } from "../screens/game.js";
-import { unitsView } from "../views/units-panel.js";
-import { startOfTurnRollsView } from "../views/effects-panels.js";
+import { unitsView } from "../steps/views/units-panel.js";
+import { startOfTurnRollsView } from "../steps/views/effects-panels.js";
 import fs from "node:fs";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
-import { setStepInfo, resetCoverage } from "../views/chip-coverage.js";
-import { stepInfo } from "../rules/step-chips.js";
-import { leadershipView } from "../views/leadership-panel.js";
-import { combatView, blessingControl } from "../views/combat-card.js";
-import { defensiveView } from "../views/your-units.js";
-import { lossesView, armyStatusView, regrowBands } from "../views/losses.js";
-import { movementStatsView, reserveMoveView } from "../views/movement.js";
-import { chargeView } from "../views/charge.js";
-import { fleeView } from "../views/flee.js";
-import { randomMoverView } from "../views/random-mover.js";
-import { shootingView } from "../views/shooting.js";
-import { magicView, opponentMagicView } from "../views/magic.js";
-import { opponentPhaseInfo } from "../rules/step-chips.js";
+import { setStepInfo, resetCoverage } from "../core/views/chip-coverage.js";
+import { stepInfo } from "../core/rules/step-chips.js";
+import { leadershipView } from "../combat/views/leadership-panel.js";
+import { combatView, blessingControl } from "../combat/views/combat-card.js";
+import { defensiveView } from "../combat/views/your-units.js";
+import {
+  lossesView,
+  armyStatusView,
+  regrowBands,
+} from "../scoring/views/losses.js";
+import {
+  movementStatsView,
+  reserveMoveView,
+} from "../movement/views/movement.js";
+import { chargeView } from "../movement/views/charge.js";
+import { fleeView } from "../movement/views/flee.js";
+import { randomMoverView } from "../movement/views/random-mover.js";
+import { shootingView } from "../shooting/views/shooting.js";
+import { magicView, opponentMagicView } from "../magic/views/magic.js";
+import { opponentPhaseInfo } from "../core/rules/step-chips.js";
 import { MISFIRE_TABLES } from "../data/weapons.js";
-import { spellCastControl } from "../views/cast-control.js";
+import { spellCastControl } from "../magic/views/cast-control.js";
 import { parseArmyList } from "../army.js";
 import squigs from "./fixtures/orc-and-goblin-squigs.owb.json";
 

@@ -7,9 +7,9 @@ import {
   widestAtBestBonus,
   casualtiesBefore,
   joinsRanks,
-} from "../utils/ranks.js";
-import { formationOf } from "../rules/formation.js";
-import { warbandLd, buildCombatEntries } from "../rules/combat-data.js";
+} from "../core/rules/ranks.js";
+import { formationOf } from "../core/rules/formation.js";
+import { warbandLd, buildCombatEntries } from "../combat/rules/combat-data.js";
 import {
   saveFormationWidth,
   saveCasualties,

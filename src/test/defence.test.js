@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { findRule } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { ruleParamValues } from "../utils/rule-params.js";
-import { defenceOf } from "../rules/combat-data.js";
+import { defenceOf } from "../combat/rules/combat-data.js";
 import { parseArmyList } from "../army.js";
 import { saveCasualties } from "../state.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";

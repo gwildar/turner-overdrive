@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { stepInfo } from "../rules/step-chips.js";
+import { stepInfo } from "../core/rules/step-chips.js";
 import { getShootingUnits } from "../army.js";
 import { loadArmy } from "./helpers.js";
 

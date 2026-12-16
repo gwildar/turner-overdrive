@@ -16,7 +16,7 @@ import { findRule } from "../data/special-rules.js";
 import { saveSupplementVersion } from "../state.js";
 import { startGame, combatCardText } from "./helpers.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
-import { itemShownAt } from "../rules/items.js";
+import { itemShownAt } from "../core/rules/items.js";
 
 describe("from the rules comparison (npm run compare:rules)", () => {
   it("Silver Helms' steeds have barding: heavy armour 5+, barding 4+", () => {
@@ -710,8 +710,9 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
   });
 
   it("his Hounds die apart from him: Unit Strength, their row and his losses follow", async () => {
-    const { casualtiesOf } = await import("../rules/casualties.js");
-    const { buildCombatEntries } = await import("../rules/combat-data.js");
+    const { casualtiesOf } = await import("../core/rules/casualties.js");
+    const { buildCombatEntries } =
+      await import("../combat/rules/combat-data.js");
     const { saveCasualties } = await import("../state.js");
     localStorage.clear();
     const army = parseArmyList(
@@ -757,8 +758,8 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
   });
 
   it("Spectral Hounds shows while a Hound remains, and goes with the last", async () => {
-    const { opponentPhaseInfo } = await import("../rules/step-chips.js");
-    const { yourRulesAt } = await import("../rules/rules-at-step.js");
+    const { opponentPhaseInfo } = await import("../core/rules/step-chips.js");
+    const { yourRulesAt } = await import("../core/rules/rules-at-step.js");
     const { PHASES } = await import("../phases.js");
     const { saveCasualties } = await import("../state.js");
     localStorage.clear();
@@ -787,7 +788,8 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
     expect(atTheirShoot()).toBe(false);
     expect(inCombat()).toBe(false);
     // nor in his combat card's rules
-    const { buildCombatEntries } = await import("../rules/combat-data.js");
+    const { buildCombatEntries } =
+      await import("../combat/rules/combat-data.js");
     const card = defined(
       buildCombatEntries(army).find((c) => c.unitId === o.id),
     );

@@ -142,7 +142,7 @@ describe("blast template tool", () => {
 });
 
 describe("template shortcuts for spells and bound spells", async () => {
-  const { renderMagicPanel } = await import("../views/magic.js");
+  const { renderMagicPanel } = await import("../magic/views/magic.js");
   const { resolveMagicItems } = await import("../parsers/resolve.js");
   const { saveSpellSelections } = await import("../state.js");
 

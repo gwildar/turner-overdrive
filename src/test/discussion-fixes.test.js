@@ -2,7 +2,7 @@ import { defined, findAll } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { parseArmyList } from "../army.js";
-import { renderCombatWeaponsContext } from "../views/combat-card.js";
+import { renderCombatWeaponsContext } from "../combat/views/combat-card.js";
 import { getAllSubPhases } from "../phases.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
@@ -45,7 +45,7 @@ describe("Fear test before charging (discussion #19)", () => {
     );
 
   it("knows who is immune: causes Fear or Terror, or Immune to Psychology", async () => {
-    const { fearImmunity } = await import("../rules/charge.js");
+    const { fearImmunity } = await import("../movement/rules/charge.js");
     const trolls = load("trolls.owb.json");
     const by = (name) => defined(trolls.units.find((u) => u.name === name));
     expect(fearImmunity(by("Stone Troll"))).toBe("causes Fear");
@@ -60,7 +60,7 @@ describe("Fear test before charging (discussion #19)", () => {
   });
 
   it("your charge panel explains the test and marks the immune", async () => {
-    const { renderChargeContext } = await import("../views/charge.js");
+    const { renderChargeContext } = await import("../movement/views/charge.js");
     const d = document.createElement("div");
     d.innerHTML = renderChargeContext(load("trolls.owb.json"));
     expect(d.textContent).toMatch(/takes a Leadership test first/);

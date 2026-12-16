@@ -1,6 +1,6 @@
 import { testUnit, partial } from "./typed.js";
 import { describe, it, expect } from "vitest";
-import { joinBlockers } from "../utils/characters.js";
+import { joinBlockers } from "../core/rules/characters.js";
 
 /**
  * A minimal model: its troop type, rules and mount
@@ -195,7 +195,7 @@ describe("army rules on joining", () => {
 
 describe("units no character can join", () => {
   it("a Lumbering unit (a War Hydra) can't be joined at all; others can", async () => {
-    const { canBeJoined } = await import("../utils/characters.js");
+    const { canBeJoined } = await import("../core/rules/characters.js");
     expect(canBeJoined(model("MCr"))).toBe(false);
     expect(canBeJoined(model("HCh"))).toBe(false);
     expect(canBeJoined(model("RI", ["Loner"]))).toBe(true);

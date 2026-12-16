@@ -1,5 +1,5 @@
 import { defined, findAll } from "./typed.js";
-import { FORMATION_RULES } from "../utils/formations.js";
+import { FORMATION_RULES } from "../core/rules/formations.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,7 +8,7 @@ import { bbToList } from "../parsers/from-battle-builder.js";
 import { parseArmyList } from "../army.js";
 import { renderGameScreen } from "../screens/game.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
-import { stepInfo, opponentPhaseInfo } from "../rules/step-chips.js";
+import { stepInfo, opponentPhaseInfo } from "../core/rules/step-chips.js";
 import {
   savePhaseIndex,
   saveCharacterAssignments,
@@ -19,7 +19,7 @@ import {
 } from "../state.js";
 import { getAllSubPhases, PHASES } from "../phases.js";
 import { findRule } from "../data/special-rules.js";
-import { renderCombatWeaponsContext } from "../views/combat-card.js";
+import { renderCombatWeaponsContext } from "../combat/views/combat-card.js";
 import { getApp, startGame } from "./helpers.js";
 
 const dir = path.join(

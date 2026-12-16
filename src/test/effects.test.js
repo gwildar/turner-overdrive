@@ -2,8 +2,8 @@ import { defined, testUnit, findAll, partial } from "./typed.js";
 import { byId, find } from "../dom.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { isActive, addEffect, activeEffects } from "../rules/effects.js";
-import { spellCastControl } from "../views/cast-control.js";
+import { isActive, addEffect, activeEffects } from "../core/rules/effects.js";
+import { spellCastControl } from "../magic/views/cast-control.js";
 import { spellDuration } from "../data/buffs.js";
 import {
   saveRound,
@@ -305,7 +305,7 @@ describe("the gaps", () => {
 
 describe("Level of Wizardry", () => {
   it("each Wizard's level, casting bonus and (with Channelling) dice", async () => {
-    const { wizardryLine } = await import("../utils/wizardry.js");
+    const { wizardryLine } = await import("../magic/views/wizardry.js");
     const { saveScenarioOptions, getScenarioOptions } =
       await import("../state.js");
     expect(wizardryLine({ wizardLevel: 3 })).toContain("Level 3");
@@ -345,7 +345,7 @@ describe("Level of Wizardry", () => {
   });
 
   it("items that add to the Dispel range: always, or near a woodland", async () => {
-    const { dispelRangeOf } = await import("../utils/wizardry.js");
+    const { dispelRangeOf } = await import("../magic/views/wizardry.js");
     expect(
       dispelRangeOf({
         wizardLevel: 2,
@@ -419,7 +419,7 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
   const catalog = (await import("../data/battle-builder-catalog.json")).default;
   const { bbToList } = await import("../parsers/from-battle-builder.js");
   const { parseArmyList } = await import("../army.js");
-  const { stepInfo } = await import("../rules/step-chips.js");
+  const { stepInfo } = await import("../core/rules/step-chips.js");
   for (const v of [null, "v1.5.2.2"]) {
     localStorage.clear();
     if (v) saveSupplementVersion("de-renegade", v);

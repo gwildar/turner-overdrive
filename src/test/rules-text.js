@@ -4,10 +4,10 @@
  * units that have them. The panels that used to print these are gone; the
  * chips and sheets show them now.
  */
-import { yourRulesAt, inMagicPanel } from "../rules/rules-at-step.js";
-import { itemShownAt } from "../rules/items.js";
+import { yourRulesAt, inMagicPanel } from "../core/rules/rules-at-step.js";
+import { itemShownAt } from "../core/rules/items.js";
 import { renderRulesTable } from "../widgets/rules-table.js";
-import { casualtyBand } from "../views/casualty-band.js";
+import { casualtyBand } from "../core/views/casualty-band.js";
 import { bandBody } from "../widgets/blocks.js";
 
 /**

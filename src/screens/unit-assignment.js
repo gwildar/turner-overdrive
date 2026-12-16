@@ -3,7 +3,7 @@ import {
   joinedCharacters,
   joinBlockers,
   canBeJoined,
-} from "../utils/characters.js";
+} from "../core/rules/characters.js";
 import {
   getCharacterAssignments,
   saveCharacterAssignments,
@@ -11,13 +11,13 @@ import {
   saveFormationMode,
 } from "../state.js";
 import { troopTypeEntry } from "../data/troop-types.js";
-import { formationOf } from "../rules/formation.js";
-import { troopTypeOf, blockRanks, firstBonus } from "../utils/ranks.js";
+import { formationOf } from "../core/rules/formation.js";
+import { troopTypeOf, blockRanks, firstBonus } from "../core/rules/ranks.js";
 import {
   FORMATION_NAMES,
   formationNow,
   formationsOf,
-} from "../utils/formations.js";
+} from "../core/rules/formations.js";
 import { hasRule } from "../utils/rules.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
@@ -27,7 +27,7 @@ import { navFooter } from "./nav-footer.js";
 import { byId, dataOf } from "../dom.js";
 import { renderPanel } from "../widgets/render.js";
 import { counter } from "../widgets/blocks.js";
-import { rowOf } from "../views/row-view.js";
+import { rowOf } from "../core/views/row-view.js";
 import { screenFrame, screenTitle } from "../widgets/screen.js";
 
 /**

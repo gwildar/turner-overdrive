@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { joinedCharacters, isCharacter } from "../utils/characters.js";
+import { joinedCharacters, isCharacter } from "../core/rules/characters.js";
 import { mergeDuplicates } from "../utils/merge-duplicates.js";
 import { panel } from "../widgets/panel.js";
 import { saveCharacterAssignments } from "../state.js";

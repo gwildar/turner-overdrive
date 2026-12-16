@@ -1,5 +1,5 @@
 import { saveFirstTurn, savePrayed } from "../state.js";
-import { canPray, hasPrayed } from "../rules/blessing.js";
+import { canPray, hasPrayed } from "../combat/rules/blessing.js";
 import { PHASES, getAllSubPhases } from "../phases.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";

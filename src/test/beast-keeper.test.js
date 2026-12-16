@@ -1,7 +1,7 @@
 import { defined, partial, testArmy } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { loadArmy } from "./helpers.js";
-import { renderMovementStatsContext } from "../views/movement.js";
+import { renderMovementStatsContext } from "../movement/views/movement.js";
 import { saveCharacterAssignments } from "../state.js";
 
 describe("wood-elves fixture loads", () => {

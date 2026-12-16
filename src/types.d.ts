@@ -145,6 +145,9 @@ export interface SpecialRule {
   tint?: string;
   /** Easy to forget and costly: its text shows under the chips too */
   mustNotMiss?: true;
+  /** A General of these units (by unit key) has no Inspiring Presence
+   *  (Worst Among Equals: a Daemon Slayer or Dragon Slayer) */
+  notInspiringFor?: string[];
   /** A mount with this rule is this kind (a Howdah) */
   mountKind?: MountKind;
   /** Its units' Leadership shows for rallying on Command (Rallying Cry) */

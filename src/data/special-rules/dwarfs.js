@@ -361,6 +361,8 @@ const RULES = [
     description:
       "Slayer Host: Ungrim Ironfist, if taken, must be the General; otherwise a Daemon Slayer or Dragon Slayer is (despite Loner), and a Slayer General does not have Inspiring Presence.",
     phases: ["choose-fight", "rally"],
+    // the General these are has no Inspiring Presence (Ungrim does)
+    notInspiringFor: ["daemon-slayer", "dragon-slayer"],
   },
   {
     id: "the grudgestone",

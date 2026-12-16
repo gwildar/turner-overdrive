@@ -33,10 +33,6 @@ import {
 } from "./card-context.js";
 
 /**
- * @param {import("../../types").CombatCard} r
- * @returns {string}
- */
-/**
  * "💥 Impact D3 | 🦶 Stomp 1" under the weapons
  * @param {any} impactHits
  * @param {any} [stomp]

@@ -97,14 +97,14 @@ function ruleField(unit, field) {
 }
 
 /**
- * Worst Among Equals: a Slayer Host's Daemon Slayer or Dragon Slayer
- * General doesn't have Inspiring Presence
- * @param {import("../../types").Army} army
+ * Whether the General has a rule that takes Inspiring Presence from them
+ * (Worst Among Equals: a Slayer Host's Daemon Slayer or Dragon Slayer)
  * @param {import("../../types").Unit} general
  */
-const worstAmongEquals = (army, general) =>
-  army.composition === "slayer-host" &&
-  /^(daemon|dragon)-slayer\b/.test(general.id);
+const notInspiring = (general) =>
+  (ruleField(general, "notInspiringFor")?.value ?? []).includes(
+    general.id.split(".")[0],
+  );
 
 /**
  * @typedef {object} AidContext - what each aid needs to know
@@ -192,13 +192,11 @@ function trollAid(army, { down, ldOf }) {
 /**
  * The General's Inspiring Presence, unless they are dead or fleeing (or a
  * Slayer Host's Slayer General: Worst Among Equals)
- * @param {import("../../types").Army} army
  * @param {import("../../types").LeadershipData} lead
  * @param {AidContext} ctx
  */
-function generalAid(army, { general, generalLd, generalRange }, { down }) {
-  if (!general || down.has(general.id) || worstAmongEquals(army, general))
-    return null;
+function generalAid({ general, generalLd, generalRange }, { down }) {
+  if (!general || down.has(general.id) || notInspiring(general)) return null;
   const ld = parseInt(generalLd ?? "") || null;
   return {
     id: general.id,
@@ -270,7 +268,7 @@ export function buildLeadershipAids(
   return {
     vow: vowAid(army, ctx),
     troll: trollAid(army, ctx),
-    general: generalAid(army, lead, ctx),
+    general: generalAid(lead, ctx),
     bsb: bsbAid(lead, ctx),
   };
 }

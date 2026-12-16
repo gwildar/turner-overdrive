@@ -223,7 +223,7 @@ function kitLine(u) {
 
 /**
  * Each shooting weapon in its kit: range, S and AP, then its rules as chips
- * and its short notes
+ * and its notes
  * @param {import("../types").Unit} u
  */
 function weaponLines(u) {
@@ -234,8 +234,7 @@ function weaponLines(u) {
     if (!w || seen.has(w)) continue;
     seen.add(w);
     const rules = (w.rules ?? []).map((r) => chipOrText(r, u.name));
-    // a short note; a long description is left out (as for rules)
-    const notes = (w.notes ?? []).filter((n) => n.length <= 50);
+    const notes = w.notes ?? [];
     lines.push(`<div class="mt-1.5" data-weapon-line>
       <div class="text-xs text-wh-text">${w.name} <span class="font-mono text-wh-muted">${w.range ?? "-"} · S ${w.s ?? "-"} · AP ${w.ap ?? "-"}</span></div>
       ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-0.5">${rules.join("")}</div>` : ""}

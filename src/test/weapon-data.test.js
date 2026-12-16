@@ -100,6 +100,12 @@ const optionA = (n) => /^S[+\d]|^AP /.test(n) || / only\.$/.test(n);
 describe("weapon data", () => {
   it("ranged weapons state their rules and notes", () =>
     expect(checkStated(statedIn(RANGED_WEAPONS))).toEqual([]));
+  it("ranged weapon notes are short enough to show in full on the army list", () => {
+    const long = Object.values(RANGED_WEAPONS)
+      .flatMap((w) => /** @type {Stated} */ (w).notes ?? [])
+      .filter((n) => n.length > 100);
+    expect(long).toEqual([]);
+  });
   it("combat weapons state their rules and notes", () =>
     expect(checkStated(statedIn(COMBAT_WEAPONS))).toEqual([]));
   it("supplement weapons state their rules and notes", () =>

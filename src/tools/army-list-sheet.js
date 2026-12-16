@@ -12,6 +12,7 @@ import { COMBAT_WEAPONS, RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
 import { ARMOUR } from "../data/equipment.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
+import { withImpliedRules } from "../utils/rules.js";
 
 /** The list's sections, in army-list order */
 const SECTIONS = [
@@ -233,7 +234,7 @@ function weaponLines(u) {
     const w = rangedWeaponOf(e);
     if (!w || seen.has(w)) continue;
     seen.add(w);
-    const rules = (w.rules ?? [])
+    const rules = withImpliedRules(w.rules ?? [])
       .filter((r) => r.length <= 50)
       .map((r) => chipOrText(r, u.name));
     lines.push(`<div class="mt-1.5" data-weapon-line>

@@ -3,6 +3,16 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.39.0 (2026-12-16)
+
+### New
+
+- **Indirect Fire**: Every war machine that shoots by Bombardment (stone throwers, trebuchets, mortars, catapults) now has the Indirect Fire rule next to Bombardment: tap it to see how to shoot at a unit it can't see, and how the shot scatters.
+
+### Fixes
+
+- The Empire and Border Princes Mortar now has its profile and rules: 12-48", S 2(6), AP -2(-3), Bombardment with a 5" blast template.
+
 ## 5.38.0 (2026-12-16)
 
 ### New

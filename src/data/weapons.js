@@ -164,9 +164,17 @@ export const RANGED_WEAPONS = {
   mortar: {
     name: "Mortar",
     range: '12"-48"',
-    s: "—",
-    ap: "—",
-    rules: [],
+    s: "2(6)",
+    ap: "-2(-3)",
+    rules: [
+      "Armour Bane (1)",
+      "Bombardment",
+      "Cumbersome",
+      "Move or Shoot",
+      "Multiple Wounds (D3)",
+      "Fired like a stone thrower, by Bombardment, not with the crew's BS. 5\" blast template; misfires roll on the Black Powder Misfire table. Multiple Wounds (D3) for one model only: the one under the template's central hole.",
+    ],
+    misfireTable: "black-powder",
     noBS: true,
   },
   catapult: {

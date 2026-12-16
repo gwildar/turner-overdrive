@@ -1131,6 +1131,15 @@ const RULES = [
       "1. Place the blast template's hole over the centre of an enemy unit in sight, between minimum and maximum range. 2. Roll an Artillery dice and a Scatter dice: Misfire = Misfire table; Hit! = on target; an arrow moves the template the Artillery dice roll that way. 3. Models under the template are hit; the one under the central hole takes the higher S and AP in brackets.",
   },
   {
+    // every Bombardment weapon has it (utils/rules.js: withImpliedRules)
+    id: "indirect fire",
+    displayName: "Indirect Fire",
+    passive: true,
+    phases: [],
+    description:
+      "A Bombardment weapon may shoot at a unit it has no line of sight to: declare it before the shot; otherwise it is a normal shot. An arrow on the Scatter dice scatters as normal. A Hit! is not on target: the template moves the small arrow's way, the Artillery dice roll minus the crew's BS (minimum 0) in inches.",
+  },
+  {
     id: "we're not paid to fight",
     displayName: "We're Not Paid to Fight",
     passive: true,

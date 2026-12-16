@@ -5,8 +5,8 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Tap Equipment in the Army List`,
-    text: `A unit's weapons, armour, shields and barding in the army list now open their rules, as special rules do. A weapon shows its Strength, AP and rules; armour its armour value; a shield or barding what it adds.`,
+    title: `Indirect Fire`,
+    text: `Every war machine that shoots by Bombardment (stone throwers, trebuchets, mortars, catapults) now has the Indirect Fire rule next to Bombardment: tap it to see how to shoot at a unit it can't see, and how the shot scatters.`,
   },
 ];
 
@@ -15,5 +15,5 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `The army list names a war machine's weapon once: a Bombard's bombard is on its weapon line, not in its kit too. Each piece of kit is listed once.`,
+  `The Empire and Border Princes Mortar now has its profile and rules: 12-48", S 2(6), AP -2(-3), Bombardment with a 5" blast template.`,
 ];

@@ -32,6 +32,20 @@ export function weaponHasRule(weapon, id) {
 }
 
 /**
+ * A weapon's rules, with those a rule of theirs brings: a Bombardment
+ * weapon may fire indirectly (Indirect Fire, Rulebook p. 225)
+ * @param {string[]} rules
+ * @returns {string[]}
+ */
+export function withImpliedRules(rules) {
+  const weapon = { rules };
+  return weaponHasRule(weapon, "bombardment") &&
+    !weaponHasRule(weapon, "indirect fire")
+    ? [...rules, "Indirect Fire"]
+    : rules;
+}
+
+/**
  * Whether a resolved special rule is the rule `id` ("terror", "random
  * movement"): by its id, its aliases, or its name without a parameter
  * ("Stomp Attacks (D3)" is "stomp attacks").

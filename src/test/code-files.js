@@ -30,11 +30,11 @@ export function filesIn(dir, skip = []) {
  */
 export function importsOf(dir) {
   return filesIn(dir).flatMap(({ file, text }) =>
-    [...text.matchAll(/(?:from|import\()\s*"(\.{1,2}\/[^"]+)"(?!\)\.)/g)].map(
-      (m) => ({
-        from: file,
-        to: path.normalize(path.join(path.dirname(file), m[1])),
-      }),
-    ),
+    [
+      ...text.matchAll(/(?:from|import\()\s*"(\.{1,2}\/[^"]+)"(?!\)\.[A-Z])/g),
+    ].map((m) => ({
+      from: file,
+      to: path.normalize(path.join(path.dirname(file), m[1])),
+    })),
   );
 }

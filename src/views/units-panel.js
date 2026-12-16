@@ -1,22 +1,10 @@
 /**
  * The Units panel: the units no other panel showed, with their chips
  */
-/**
- * Rules and items as chips on the units they belong to, each opening a
- * bottom-sheet modal with what it does at this step. A few rules players
- * must not miss (Impetuous, Terror…) also show their text under the chips.
- *
- *   const info = stepInfo(army, "declare-charges", "movement");
- *   html += unitChips(info, unit.id);        // under a unit in a panel
- *   html += renderUnitsPanel(army, info);    // units no panel showed
- *
- * The modal is installed once (installInfoModal, in main.js) and opens any
- * [data-info] chip from what renderChip registered for it.
- */
 import { unitNameParts } from "../utils/unit-name.js";
 import { renderPanel } from "../widgets/render.js";
 import { roleTags } from "../utils/roles.js";
-import { covered, remainingChips, unitChipList } from "./chip-coverage.js";
+import { isCovered, remainingChips, unitChipList } from "./chip-coverage.js";
 
 /** @typedef {import("../types").Chip} Chip */
 
@@ -36,7 +24,7 @@ export function unitsView(
   { extraBands = () => [] } = {},
 ) {
   const rest = army.units.filter(
-    (u) => remainingChips(info, u.id).length && !covered.has(u.id),
+    (u) => remainingChips(info, u.id).length && !isCovered(u.id),
   );
   if (rest.length === 0) return null;
   return {

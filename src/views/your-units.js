@@ -3,7 +3,7 @@
  * controls, with Look Out, Sir! for its characters
  */
 import { unitNameParts } from "../utils/unit-name.js";
-import { casualtyBand } from "./losses.js";
+import { casualtyBand } from "./casualty-band.js";
 import { takeUnitChips } from "./chip-coverage.js";
 import { renderPanel } from "../widgets/render.js";
 import { buildDefensiveStatsEntries } from "../rules/your-units-data.js";

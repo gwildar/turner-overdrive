@@ -1,18 +1,6 @@
 /**
  * The step being drawn: its chips, and which units' and which chips each panel has shown, so the Units panel shows only the rest
  */
-/**
- * Rules and items as chips on the units they belong to, each opening a
- * bottom-sheet modal with what it does at this step. A few rules players
- * must not miss (Impetuous, Terror…) also show their text under the chips.
- *
- *   const info = stepInfo(army, "declare-charges", "movement");
- *   html += unitChips(info, unit.id);        // under a unit in a panel
- *   html += renderUnitsPanel(army, info);    // units no panel showed
- *
- * The modal is installed once (installInfoModal, in main.js) and opens any
- * [data-info] chip from what renderChip registered for it.
- */
 import { clearChipRegistry } from "../widgets/chip.js";
 
 /** @typedef {import("../types").Chip} Chip */
@@ -32,7 +20,13 @@ export function getStepInfo() {
 }
 
 /** Units whose chips some panel has shown this render */
-export const covered = new Set();
+const covered = new Set();
+
+/**
+ * Whether a panel has shown this unit this render
+ * @param {string} hostId
+ */
+export const isCovered = (hostId) => covered.has(hostId);
 
 /**
  * A panel showed this unit's chips its own way (a combat card)

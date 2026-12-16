@@ -7,7 +7,7 @@
 import { yourRulesAt, inMagicPanel } from "../rules/rules-at-step.js";
 import { itemShownAt } from "../rules/items.js";
 import { renderRulesTable } from "../widgets/rules-table.js";
-import { casualtyBand } from "../views/losses.js";
+import { casualtyBand } from "../views/casualty-band.js";
 import { bandBody } from "../widgets/blocks.js";
 
 /**

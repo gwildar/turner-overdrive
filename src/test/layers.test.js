@@ -4,6 +4,8 @@
  */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { importsOf, filesIn } from "./code-files.js";
 import { find } from "../dom.js";
 import { renderChip } from "../widgets/chip.js";
@@ -89,6 +91,42 @@ describe("layers", () => {
   it("views/ never imports screens/", () => {
     const bad = importsOf("src/views").filter(({ to }) =>
       to.startsWith("src/screens/"),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  it("importsOf sees a dynamic import with .then", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "layers-"));
+    fs.writeFileSync(
+      path.join(dir, "a.js"),
+      'import("./b.js").then((m) => m);\n/** @type {import("./c.js").T} */\n',
+    );
+    expect(importsOf(dir).map((i) => path.basename(i.to))).toEqual(["b.js"]);
+    fs.rmSync(dir, { recursive: true });
+  });
+
+  it("rules/ imports only data/, parsers/, utils/, state.js, phases.js and rules/", () => {
+    const bad = importsOf("src/rules").filter(
+      ({ to }) =>
+        !/^src\/(data|parsers|utils|rules)\/|^src\/(state|phases)\.js$|^src\/types/.test(
+          to,
+        ),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  it("chip coverage keeps its sets private", async () => {
+    const cov = await import("../views/chip-coverage.js");
+    expect("covered" in cov).toBe(false);
+    expect(typeof cov.isCovered).toBe("function");
+  });
+
+  it("combat views don't import the Losses panel, and magic doesn't import step wiring", () => {
+    const bad = importsOf("src/views").filter(
+      ({ from, to }) =>
+        (/(combat-card|your-units)\.js$/.test(from) &&
+          to === "src/views/losses.js") ||
+        (/\/magic\.js$/.test(from) && to === "src/views/effects-panels.js"),
     );
     expect(bad).toEqual([]);
   });

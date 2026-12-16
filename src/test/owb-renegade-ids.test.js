@@ -69,7 +69,7 @@ describe("magic missile weapons show as shooting attacks", () => {
 
 describe("Ring of Doom", () => {
   it("shows in your Shooting phase Magic panel as a Doombolt bound spell", async () => {
-    const { renderMagicPanel } = await import("../views/magic.js");
+    const { renderMagicPanel } = await import("../magic/views/magic.js");
     const army = {
       units: [
         {

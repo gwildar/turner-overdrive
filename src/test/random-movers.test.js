@@ -3,11 +3,11 @@ import { describe, it, expect } from "vitest";
 import { parseArmyList } from "../army.js";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
-import { randomMovement } from "../utils/movement.js";
+import { randomMovement } from "../movement/rules/movement.js";
 import { isDiceMovement } from "../parsers/resolve.js";
-import { renderRandomMoverContext } from "../views/random-mover.js";
-import { renderChargeContext } from "../views/charge.js";
-import { renderMovementStatsContext } from "../views/movement.js";
+import { renderRandomMoverContext } from "../movement/views/random-mover.js";
+import { renderChargeContext } from "../movement/views/charge.js";
+import { renderMovementStatsContext } from "../movement/views/movement.js";
 
 const army = (factionId, units) =>
   parseArmyList(bbToList({ factionId, units }, catalog));

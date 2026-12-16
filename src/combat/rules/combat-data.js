@@ -1,0 +1,608 @@
+import {
+  isCharacter,
+  joinedCharacters,
+  hasRuleWith,
+} from "../../core/rules/characters.js";
+import { hasRule, normaliseRuleName } from "../../utils/rules.js";
+import { isBigMount, mountedTW } from "../../parsers/mounts.js";
+import { companionsOf } from "../../parsers/unit-strength.js";
+import {
+  HAND_WEAPON,
+  findMagicWeapon,
+  isWeaponMagical,
+  MAGIC_TAGS,
+  withRuleFlags,
+  combatKitOf,
+} from "../../parsers/profiles.js";
+
+import { formationOf } from "../../core/rules/formation.js";
+import { casualtiesOf } from "../../core/rules/casualties.js";
+import {
+  combatSpellsOf,
+  castingExtrasOf,
+} from "../../magic/rules/combat-spells.js";
+import {
+  hasPrayed,
+  isBlessed,
+  isExiles,
+  prayedForBlessing,
+  wardWithBlessing,
+} from "./blessing.js";
+import { getBlessingLost, getUnitStatuses } from "../../state.js";
+import { findRule } from "../../data/special-rules.js";
+import {
+  formationNow,
+  formationsOf,
+  characterFormation,
+} from "../../core/rules/formations.js";
+
+/**
+ * What a unit carries into combat, worked out when the army was read (or
+ * now, for a unit that wasn't given one)
+ * @param {import("../../types").Unit} unit
+ * @returns {import("../../types").CombatKit}
+ */
+const kitOf = (unit) => unit.combatKit ?? combatKitOf(unit);
+
+/**
+ * Whether the rider's attacks are magical: a magic combat weapon, or a rule
+ * that makes them so (Magical Attacks, which items grant; The Grail Vow)
+ * @param {import("../../types").Unit} unit
+ */
+function hasRiderMagicalAttacks(unit) {
+  const weapon = (unit.magicItems || []).some(
+    (item) =>
+      !item.championOnly &&
+      item.type === "weapon" &&
+      item.phases?.includes("combat"),
+  );
+  return weapon || hasRuleWith(unit, "magicalAttacks");
+}
+
+/**
+ * @param {import("../../types").Unit[]} units
+ */
+function detectItemBonuses(units) {
+  let armourBane = 0;
+  let apMod = 0;
+  const conditionalStrengthMods = [];
+  const unconditionalStrengthMods = [];
+  const grantedRules = new Set();
+
+  for (const unit of units) {
+    for (const item of unit.magicItems || []) {
+      if (item.championOnly) continue;
+      if (item.armourBane) armourBane += item.armourBane;
+      if (item.apMod) apMod += item.apMod;
+      if (item.strengthMod) {
+        const m = item.strengthMod.match(/^([+-]\d+)\s*(.*)$/);
+        if (m && m[2].trim()) {
+          conditionalStrengthMods.push({
+            numeric: m[1],
+            condition: m[2].trim(),
+            source: item.name,
+          });
+        } else {
+          unconditionalStrengthMods.push(item.strengthMod);
+        }
+      }
+      for (const rule of item.grantsRules || []) {
+        grantedRules.add(rule);
+      }
+    }
+  }
+  return {
+    armourBane,
+    apMod,
+    conditionalStrengthMods,
+    unconditionalStrengthMods,
+    grantedRules,
+  };
+}
+
+/**
+ * @param {import("../../types").Unit} unit
+ * @param {Set<string> | null} [externalGrantedRules]
+ * @returns {import("../../types").WeaponTags}
+ */
+function buildRiderTags(unit, externalGrantedRules = null) {
+  /** @type {string[]} */
+  const markers = [];
+  const rules = [];
+  if (hasRiderMagicalAttacks(unit)) rules.push("Magical Attacks");
+  const {
+    armourBane,
+    unconditionalStrengthMods,
+    grantedRules: unitGrantedRules,
+  } = detectItemBonuses([unit]);
+  // Poisoned Attacks from a special rule doesn't apply when a magic weapon replaces
+  // mundane attacks — only include unit.poisonedAttacks if no magic weapon is equipped.
+  const magicWeapon = findMagicWeapon(unit);
+  const hasPoisoned =
+    ((unit.poisonedAttacks ?? false) && magicWeapon === null) ||
+    unitGrantedRules.has("poisoned attacks") ||
+    (externalGrantedRules?.has("poisoned attacks") ?? false);
+  if (hasPoisoned) rules.push("Poisoned Attacks");
+  if (armourBane > 0) markers.push(`AB(${armourBane})`);
+  for (const sm of unconditionalStrengthMods) markers.push(`S${sm}`);
+  return { markers, rules };
+}
+
+/**
+ * A crew's tags: the unit's Poisoned Attacks (a Cauldron's Witch Elves),
+ * whatever magic weapon the character riding it carries
+ * @param {import("../../types").Unit} unit
+ * @param {Set<string> | null} [externalGrantedRules]
+ * @returns {import("../../types").WeaponTags}
+ */
+function buildCrewTags(unit, externalGrantedRules = null) {
+  const poisoned =
+    (unit.poisonedAttacks ?? false) ||
+    (externalGrantedRules?.has("poisoned attacks") ?? false);
+  return { markers: [], rules: poisoned ? ["Poisoned Attacks"] : [] };
+}
+
+/**
+ * @param {import("../../types").CombatWeapon | import("../../types").ResolvedWeapon} w
+ * @returns {import("../../types").WeaponTags}
+ */
+export function buildMountWeaponTags(w) {
+  return isWeaponMagical(w) ? MAGIC_TAGS : { markers: [], rules: [] };
+}
+
+/**
+ * @param {import("../../types").CombatWeapon | import("../../types").ResolvedWeapon} w
+ * @returns {import("../../types").WeaponTags}
+ */
+export function weaponPoisonTags(w) {
+  return { markers: [], rules: w.poisonedAttacks ? ["Poisoned Attacks"] : [] };
+}
+
+/**
+ * @param {import("../../types").WeaponTags} t1
+ * @param {import("../../types").WeaponTags} t2
+ * @returns {import("../../types").WeaponTags}
+ */
+export function mergeTagParts(t1, t2) {
+  return {
+    markers: [...t1.markers, ...t2.markers],
+    rules: [...new Set([...t1.rules, ...t2.rules])],
+  };
+}
+
+/**
+ * @param {import("../../types").Unit} u
+ * @returns {string}
+ */
+/**
+ * Rows for panels that once merged identical units: every unit now
+ * records its own losses, so each keeps its own row
+ * @template T
+ * @param {T[]} entries
+ */
+export const ownRows = (entries) =>
+  entries.map((e) => ({ ...e, merged: false }));
+
+/** @param {import("../../types").Unit} u */
+export function getUnitLd(u) {
+  if (u.stats) {
+    for (const profile of u.stats) {
+      if (profile.Ld && profile.Ld !== "-") return profile.Ld;
+    }
+  }
+  return "?";
+}
+
+// For crewed units (beast + handlers), returns { primary, alt } where primary is the
+// handlers' Ld (used while alive) and alt is the beast's own Ld (fallback).
+// Returns null when there is only one distinct Ld value.
+/** @param {import("../../types").Unit} u */
+export function getCrewedLds(u) {
+  if (!u.stats || u.stats.length < 2 || !u.stats[0].crewed) return null;
+  const beastLd = u.stats[0].Ld && u.stats[0].Ld !== "-" ? u.stats[0].Ld : null;
+  /** @type {string | null} */
+  let crewLd = null;
+  for (let i = 1; i < u.stats.length; i++) {
+    if (u.stats[i].Ld && u.stats[i].Ld !== "-") {
+      crewLd = u.stats[i].Ld;
+      break;
+    }
+  }
+  if (!beastLd || !crewLd || beastLd === crewLd) return null;
+  return { primary: crewLd, alt: beastLd };
+}
+
+/**
+ * Leadership to show for a unit's own profile: "7", or "8/4" for a crewed
+ * monster (crew's Ld while they live / the beast's own).
+ * @param {import("../../types").Unit} u
+ */
+function unitLdLabel(u) {
+  const crewed = getCrewedLds(u);
+  return crewed ? `${crewed.primary}/${crewed.alt}` : getUnitLd(u);
+}
+
+/**
+ * Whether a unit still has the Blessing of the Lady from praying, for its
+ * card's toggle; null when it doesn't apply (didn't pray, Grail Vow, not
+ * Bretonnian)
+ * @param {import("../../types").Army} army
+ * @param {import("../../types").Unit} unit
+ * @returns {import("../../types").BlessingState | null}
+ */
+function blessingOf(army, unit) {
+  if (!prayedForBlessing(unit)) return null;
+  // Exiles earn it during the game (Reclaimed Glory); others pray for it
+  if (!isExiles(army) && !hasPrayed(army)) return null;
+  return {
+    has: isBlessed(army, unit),
+    lost: getBlessingLost().has(unit.id),
+    earned: isExiles(army),
+  };
+}
+
+/**
+ * Warband: Leadership plus the current Rank Bonus, up to 10 (not when
+ * fleeing, nor for Restraint or an Impetuous unit's charge test). Null when
+ * ranks don't change it.
+ * @param {import("../../types").Unit} unit
+ * @param {string} ld
+ * @param {import("../../types").Formation | null} formation
+ * @returns {string | null}
+ */
+export function warbandLd(unit, ld, formation) {
+  if (!formation?.bonus || !hasRule(unit, "warband")) return null;
+  if (!/^\d+$/.test(ld)) return null;
+  const withRanks = Math.min(10, Number(ld) + formation.bonus);
+  return withRanks > Number(ld) ? String(withRanks) : null;
+}
+
+/**
+ * A unit's static combat result bonus: Close Order (10+ Unit Strength), a
+ * standard, the Battle Standard (when the BSB is with it), and items that add to combat result (its joined characters'
+ * too); and whether it has a musician (which counts when the result is a
+ * draw). Characters and ridden monsters get no Close Order bonus.
+ * @param {import("../../types").Unit} unit
+ * @param {import("../../types").Unit[]} [joined] - characters with the unit
+ * @param {number} [unitStrength] - after casualties (Close Order needs 10+)
+ * @returns {import("../../types").StaticCombatResult}
+ */
+export function staticCombatResult(
+  unit,
+  joined = [],
+  unitStrength = unit.unitStrength,
+) {
+  const bonuses = [];
+  let total = 0;
+  // in Close Order (a Lance too), not Open Order or Skirmishing
+  const closeOrder =
+    hasRule(unit, "close order") &&
+    !["open-order", "skirmish"].includes(formationNow(unit) ?? "");
+  if (closeOrder && unitStrength >= 10) {
+    bonuses.push("Close Order +1");
+    total += 1;
+  }
+  // the unit's own standard (a BSB's banner counts below instead), while
+  // it has it
+  if (
+    unit.hasStandard &&
+    !unit.isBSB &&
+    !getUnitStatuses()[unit.id]?.standardLost
+  ) {
+    bonuses.push("Standard +1");
+    total += 1;
+  }
+  // the Battle Standard: +1 more for the unit it's with
+  if ([unit, ...joined].some((m) => m.isBSB)) {
+    bonuses.push("Battle Standard +1");
+    total += 1;
+  }
+  for (const model of [unit, ...joined])
+    for (const item of model.magicItems || [])
+      if (item.combatResBonus) {
+        bonuses.push(`${item.name} +${item.combatResBonus}`);
+        total += item.combatResBonus;
+      }
+  return { total, bonuses, musician: Boolean(unit.hasMusician) };
+}
+
+/**
+ * A unit's detachments (e.g. the beasts in a Beast Pack), as combat profiles
+ * @param {import("../../types").Unit} unit
+ * @returns {import("../../types").DetachmentProfile[]}
+ */
+function detachmentProfiles(unit) {
+  return (unit.detachments || []).map((d) => {
+    const dStats = d.stats?.[0];
+    return {
+      name: d.name,
+      strength: d.strength,
+      i: dStats?.I || "?",
+      ws: dStats?.WS || "?",
+      s: dStats?.S || "?",
+      a: dStats?.A || "?",
+      weapons: (d.weapons || []).map(withRuleFlags),
+    };
+  });
+}
+
+/**
+ * The combat profile of a character who has joined a unit: their own
+ * stats, weapons, mount and items, shown on the unit's card.
+ * @param {import("../../types").Unit} char
+ * @param {Set<string>} grantedRules - rules the unit's items give everyone
+ * @param {import("../../types").Army} army
+ * @param {boolean} [hostFleeing]
+ * @returns {import("../../types").JoinedCharacterProfile}
+ */
+function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
+  // their fighters, as on their own card (worked out when the army was read)
+  const fighters = char.fighters ?? [];
+  const body = char.combatBody ?? null;
+  const rider = fighters.find((f) => f.role === "rider");
+  const mount = fighters.find((f) => f.role === "mount");
+  const mountRidden = isBigMount(char.mount ?? null);
+  const { itemNames, bannerNames, bannerLabels, singleUseItems, combatRules } =
+    kitOf(char);
+  return {
+    name: char.name,
+    points: char.points,
+    i: rider?.i ?? "?",
+    ws: rider?.ws ?? "?",
+    s: rider?.s ?? "?",
+    a: rider?.a ?? "?",
+    t: body?.t ?? "?",
+    w: body?.w ?? "?",
+    ld: unitLdLabel(char),
+    as: char.armourSave ?? null,
+    mr: char.magicResistance ? parseInt(char.magicResistance) : null,
+    ward: wardWithBlessing(army, char),
+    id: char.id,
+    blessing: blessingOf(army, char),
+    regen: char.regen ?? null,
+    weapons: rider?.weapons.length ? rider.weapons : [HAND_WEAPON],
+    // their mount, whether ridden (a Griffon) or in their own profile
+    // (Ariandir, the Shadow Steed)
+    mount: mount ?? null,
+    crew: fighters.filter((f) => f.role === "crew"),
+    impactHits: mountRidden ? (char.mount?.impactHits ?? null) : null,
+    impactS: mountRidden ? (body?.impactS ?? mount?.s ?? null) : null,
+    troopHits: body?.troopHits ?? null,
+    tags: buildRiderTags(char, grantedRules),
+    crewTags: buildCrewTags(char, grantedRules),
+    combatRules,
+    itemNames,
+    // a BSB's banner: on its own Command line, not its unit's
+    bannerNames,
+    bannerLabels,
+    singleUseItems,
+    spells: combatSpellsOf(char),
+    castingExtras: castingExtrasOf(char, "choose-fight"),
+    // a joined character flees with its unit
+    casualties: casualtiesOf(char, { unitFleeing: hostFleeing }),
+  };
+}
+
+/**
+ * A unit's defences: T and W (a ridden monster's, combined), armour save,
+ * ward (with the Blessing), regeneration, Ld, Evasive and its big mount.
+ * Magic Resistance is the best (most negative) of anyone in it while they
+ * live: a joined Paladin's Lodestones cover the knights he leads.
+ * @param {import("../../types").Unit} unit
+ * @param {import("../../types").Unit[]} joined - characters in it
+ * @param {import("../../types").Army} army
+ */
+export function defenceOf(unit, joined, army) {
+  const stats = unit.stats?.[0];
+  const mount = unit.mount ?? null;
+  const isRiddenMonster = isBigMount(mount);
+  const tw = mountedTW(parseInt(stats?.T) || 0, parseInt(stats?.W) || 0, mount);
+  const mr = Math.min(
+    0,
+    ...[unit, ...joined.filter((c) => !casualtiesOf(c).destroyed)].map(
+      (u) => parseInt(u.magicResistance ?? "0") || 0,
+    ),
+  );
+  return {
+    t: isRiddenMonster ? `${tw.t}` : stats?.T || "?",
+    w: isRiddenMonster ? `${tw.w}` : stats?.W || "?",
+    as: unit.armourSave ?? null,
+    ward: wardWithBlessing(army, unit),
+    regen: unit.regen ?? null,
+    mr: mr !== 0 ? `${mr}` : null,
+    ld: getUnitLd(unit),
+    hasEvasive: hasRule(unit, "evasive"),
+    mount: isRiddenMonster ? (mount?.name ?? null) : null,
+  };
+}
+
+/**
+ * What every combat card has, whatever the unit: identity, defences,
+ * items and banners (its joined characters' banners too), item bonuses,
+ * joined characters and Unit Strength.
+ * @param {import("../../types").Unit} unit
+ * @param {import("../../types").Unit[]} joined
+ * @param {import("../../types").Army} army
+ */
+function cardBasics(unit, joined, army) {
+  const defence = defenceOf(unit, joined, army);
+  const { apMod, conditionalStrengthMods, grantedRules } = detectItemBonuses([
+    unit,
+    ...joined,
+  ]);
+  const items = kitOf(unit);
+  const formation = formationOf(unit, joined);
+  const ld = unitLdLabel(unit);
+  // casualties so far: models and Unit Strength now (a single model's
+  // losses are Wounds, which don't change it)
+  const casualties = casualtiesOf(unit);
+  const lost = casualties.kind === "models" ? casualties.lost : 0;
+  const perModel = unit.strength ? (unit.unitStrength ?? 0) / unit.strength : 0;
+  const unitStrengthNow =
+    casualties.unitStrengthLeft ?? (unit.unitStrength ?? 0) - lost * perModel;
+  return {
+    grantedRules, // rules items give the whole unit (Poisoned Attacks)
+    card: {
+      unitId: unit.id,
+      // its formation, and the others it may adopt (a character on its own:
+      // a Skirmisher, or its mount's)
+      formationNow: isCharacter(unit)
+        ? characterFormation(unit)
+        : formationNow(unit),
+      formationOptions: formationsOf(unit),
+      casualties,
+      unitName: unit.name,
+      customName: unit.customName,
+      points: unit.points,
+      strength: (unit.strength ?? 1) - lost,
+      ld,
+      ldWithRanks: warbandLd(unit, ld, formation),
+      combatResult: staticCombatResult(unit, joined, unitStrengthNow),
+      // its command group: champions by name, standard (and whether it's
+      // been lost), musician; not a character's
+      command: isCharacter(unit)
+        ? null
+        : {
+            champions: (unit.fighters ?? [])
+              .filter((f) => f.role === "champion")
+              .map((f) => f.name ?? "Champion"),
+            standard: unit.hasStandard
+              ? { lost: Boolean(getUnitStatuses()[unit.id]?.standardLost) }
+              : null,
+            musician: Boolean(unit.hasMusician),
+          },
+      formation,
+      as: defence.as,
+      mr: defence.mr,
+      ward: defence.ward,
+      blessing: blessingOf(army, unit),
+      regen: defence.regen,
+      singleUseItems: items.singleUseItems,
+      itemNames: items.itemNames,
+      bannerNames: items.bannerNames,
+      bannerLabels: items.bannerLabels,
+      // not a rule that's only while companions are left, once they're gone
+      // (Spectral Hounds after Orion's last Hound)
+      combatRules: casualties.companions?.left
+        ? items.combatRules
+        : items.combatRules.filter(
+            (name) =>
+              !findRule(normaliseRuleName(name))?.phases.some(
+                (p) => typeof p === "object" && p.whileCompanions,
+              ),
+          ),
+      spells: combatSpellsOf(unit),
+      castingExtras: castingExtrasOf(unit, "choose-fight"),
+      apMod,
+      conditionalStrengthMods,
+      assignedCharProfiles: joined.map((c) =>
+        joinedCharacterProfile(c, grantedRules, army, casualties.fleeing),
+      ),
+      unitStrength:
+        unitStrengthNow +
+        joined.reduce((sum, c) => sum + (c.unitStrength ?? 0), 0),
+      detachments: detachmentProfiles(unit),
+    },
+  };
+}
+
+/**
+ * A unit the app has no profile for: name, items and a hand weapon
+ * @param {import("../../types").Unit} unit
+ * @param {ReturnType<typeof cardBasics>} basics
+ * @returns {import("../../types").CombatCard}
+ */
+function unitWithoutStatsCard(unit, { card, grantedRules }) {
+  return {
+    ...card,
+    mount: null,
+    t: "?",
+    w: "?",
+    iNum: 0,
+    fighters: [
+      {
+        role: "rider",
+        name: null,
+        i: "?",
+        ws: "?",
+        s: "?",
+        a: "?",
+        weapons: [HAND_WEAPON],
+      },
+    ],
+    stomp: unit.stomp ?? null,
+    impactHits: unit.impactHits ?? null,
+    riderTags: buildRiderTags(unit, grantedRules),
+    crewTags: buildCrewTags(unit, grantedRules),
+  };
+}
+
+/**
+ * A unit's combat card: its fighters (rank and file or rider, champions,
+ * crew, mount) and fighting body, with what the game changes on top.
+ * @param {import("../../types").Unit} unit
+ * @param {ReturnType<typeof cardBasics>} basics
+ * @returns {import("../../types").CombatCard}
+ */
+function unitCard(unit, basics) {
+  const { card, grantedRules } = basics;
+  // worked out when the army was read (always, for a unit with a profile)
+  const { fighters = [], combatBody: body } = unit;
+  if (!body) return unitWithoutStatsCard(unit, basics);
+  const crewLost = card.casualties?.crew?.lost;
+  // companions lost (Orion's Hounds): their row counts those left, and
+  // goes with the last
+  const companions = card.casualties?.companions;
+  const companionRow = companions?.lost
+    ? companionsOf(unit).find(Boolean)?.Name
+    : null;
+  const shown = companionRow
+    ? fighters.flatMap((f) =>
+        f.name?.startsWith(companionRow)
+          ? companions?.left
+            ? [{ ...f, name: `${companionRow} (x${companions.left})` }]
+            : []
+          : [f],
+      )
+    : fighters;
+  return {
+    ...card,
+    ...body,
+    // a war machine's crew: -1 Attack for each Wound they've lost
+    fighters: crewLost
+      ? shown.map((f) =>
+          f.role === "crew" && /^\d+$/.test(String(f.a))
+            ? { ...f, a: String(Math.max(0, Number(f.a) - crewLost)) }
+            : f,
+        )
+      : shown,
+    // rules items give the whole unit, including a joined character's
+    // (Amulet of the Serpent: "the bearer and any unit they join")
+    riderTags: buildRiderTags(unit, grantedRules),
+    crewTags: buildCrewTags(unit, grantedRules),
+  };
+}
+
+/**
+ * One combat card per unit (joined characters shown with their unit),
+ * identical units on one card, fastest Initiative first.
+ * @param {import("../../types").Army} army
+ * @returns {import("../../types").CombatCard[]}
+ */
+export function buildCombatEntries(army) {
+  if (army.units.length === 0) return [];
+  const { isJoined, joinedTo } = joinedCharacters(army);
+
+  const entries = [];
+  for (const unit of army.units) {
+    if (isCharacter(unit) && isJoined(unit.id)) continue;
+    const basics = cardBasics(unit, joinedTo(unit.id), army);
+    const stats = unit.stats?.[0];
+    entries.push(
+      stats ? unitCard(unit, basics) : unitWithoutStatsCard(unit, basics),
+    );
+  }
+
+  // every unit records its own losses, so each has its own card
+  return ownRows(entries).sort((a, b) => b.iNum - a.iNum);
+}

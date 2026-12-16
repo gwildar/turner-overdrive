@@ -2,7 +2,7 @@ import { testArmy } from "./typed.js";
 import { rulesAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { findRule } from "../data/special-rules.js";
-import { opponentPhaseInfo } from "../rules/step-chips.js";
+import { opponentPhaseInfo } from "../core/rules/step-chips.js";
 
 /** The rules your opponent's turn shows for a phase, as chip names */
 const opponentRules = (army, phase) =>

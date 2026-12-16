@@ -1,6 +1,6 @@
 import { defined, findAll } from "./typed.js";
 import { describe, it, expect } from "vitest";
-import { renderChargeContext } from "../views/charge.js";
+import { renderChargeContext } from "../movement/views/charge.js";
 import { resolveSpecialRules } from "../parsers/resolve.js";
 
 function chargeRow(army, namePattern) {

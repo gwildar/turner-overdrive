@@ -1,10 +1,10 @@
 import { defined } from "./typed.js";
 import { rulesAtText } from "./rules-text.js";
 import { saveSpellSelections } from "../state.js";
-import { renderMagicPanel } from "../views/magic.js";
+import { renderMagicPanel } from "../magic/views/magic.js";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { loadArmy, startGame, combatCardText } from "./helpers.js";
-import { joinBlockers } from "../utils/characters.js";
+import { joinBlockers } from "../core/rules/characters.js";
 import {
   resolveSpecialRules,
   resolveStats,
@@ -14,8 +14,8 @@ import {
 
 const DE_V15 = getRuleset("de-renegade", "v1.5");
 const DE_DRAFT = getRuleset("de-renegade", "v1.5.2.2");
-import { hasRulesAt } from "../rules/rules-at-step.js";
-import { buildCombatEntries } from "../rules/combat-data.js";
+import { hasRulesAt } from "../core/rules/rules-at-step.js";
+import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import {
   saveRound,
   saveCharacterAssignments,

@@ -11,9 +11,12 @@ import {
 
 import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
-import { renderScoreTable } from "../views/scoring-table.js";
-import { renderArmyStatus, renderLossesPanel } from "../views/losses.js";
-import { bindFormationControls } from "../views/formation-controls.js";
+import { renderScoreTable } from "../scoring/views/scoring-table.js";
+import {
+  renderArmyStatus,
+  renderLossesPanel,
+} from "../scoring/views/losses.js";
+import { bindFormationControls } from "../steps/views/formation-controls.js";
 import { panel } from "../widgets/panel.js";
 import { screenFrame } from "../widgets/screen.js";
 

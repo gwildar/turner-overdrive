@@ -4,8 +4,8 @@ import {
   firstBonus,
   rankBonus,
   widestAtBestBonus,
-} from "../utils/ranks.js";
-import { formationOf } from "../rules/formation.js";
+} from "../core/rules/ranks.js";
+import { formationOf } from "../core/rules/formation.js";
 import {
   saveCasualties,
   saveFormationWidth,
@@ -14,7 +14,7 @@ import {
 import { loadArmy, startGame } from "./helpers.js";
 import { findMount } from "../parsers/mounts.js";
 import { getRuleset, resolveSpecialRules } from "../parsers/resolve.js";
-import { joinBlockers } from "../utils/characters.js";
+import { joinBlockers } from "../core/rules/characters.js";
 import { defined, testUnit } from "./typed.js";
 
 describe("big-base mounts", () => {

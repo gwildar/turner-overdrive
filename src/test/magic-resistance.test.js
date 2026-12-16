@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { parseArmyList } from "../army.js";
-import { buildCombatEntries } from "../rules/combat-data.js";
-import { buildDefensiveStatsEntries } from "../rules/your-units-data.js";
+import { buildCombatEntries } from "../combat/rules/combat-data.js";
+import { buildDefensiveStatsEntries } from "../combat/rules/your-units-data.js";
 import { saveCharacterAssignments, saveCasualties } from "../state.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 

@@ -7,7 +7,7 @@ import {
   getScenarioOptions,
   saveScenarioOptions,
 } from "../../state.js";
-import { renderMiscastTable } from "../../views/miscast.js";
+import { renderMiscastTable } from "../../magic/views/miscast.js";
 import * as Nav from "../../navigate.js";
 
 describe("Scenario Setup Screen", () => {

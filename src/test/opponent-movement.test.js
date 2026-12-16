@@ -1,9 +1,9 @@
 import { testArmy } from "./typed.js";
 import { itemsAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { renderShootingContext } from "../views/shooting.js";
-import { renderDefensiveStatsContext } from "../views/your-units.js";
-import { renderCombatLeadershipContext } from "../views/leadership-panel.js";
+import { renderShootingContext } from "../shooting/views/shooting.js";
+import { renderDefensiveStatsContext } from "../combat/views/your-units.js";
+import { renderCombatLeadershipContext } from "../combat/views/leadership-panel.js";
 import { resolveMagicItems } from "../parsers/resolve.js";
 import { saveCharacterAssignments } from "../state.js";
 import { loadArmy, startGame, combatCardText } from "./helpers.js";
@@ -85,7 +85,7 @@ describe("Rally Leadership", () => {
 
 describe("Max Declarable Charge flags", () => {
   it("Terror (from a mount) and Impetuous (from a virtue)", async () => {
-    const { renderChargeContext } = await import("../views/charge.js");
+    const { renderChargeContext } = await import("../movement/views/charge.js");
     const html = text(renderChargeContext(loadArmy("bretonnia")));
     // the Duke rides a Hippogryph (Terror); the Paladin has the Impetuous Knight virtue
     expect(html).toMatch(

@@ -1,11 +1,11 @@
 import { defined, findAll, partial } from "./typed.js";
 import { find, byId } from "../dom.js";
-import { FORMATION_RULES } from "../utils/formations.js";
+import { FORMATION_RULES } from "../core/rules/formations.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect } from "vitest";
 import { renderGameScreen } from "../screens/game.js";
 import { hasRule } from "../utils/rules.js";
-import { stepInfo, opponentPhaseInfo } from "../rules/step-chips.js";
+import { stepInfo, opponentPhaseInfo } from "../core/rules/step-chips.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
 import { PHASES } from "../phases.js";
 import {
@@ -134,7 +134,7 @@ it("a chip opens its rule in the sheet; ✕ closes it", async () => {
 });
 
 it("a war machine's cannon rules aren't on its combat card (its crew fight)", async () => {
-  const { buildCombatEntries } = await import("../rules/combat-data.js");
+  const { buildCombatEntries } = await import("../combat/rules/combat-data.js");
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("bretonnian-exiles");
@@ -243,7 +243,7 @@ it("a destroyed unit fades, not the character with it", async () => {
 
 it("a destroyed unit's characters go on alone, and rejoin if the losses are undone", async () => {
   const { saveUnitStatus } = await import("../state.js");
-  const { joinedCharacters } = await import("../utils/characters.js");
+  const { joinedCharacters } = await import("../core/rules/characters.js");
   localStorage.clear();
   const army = loadArmy("bretonnian-exiles");
   const host = defined(
@@ -302,7 +302,7 @@ it("a unit with both the General and the BSB: their edges, tags and lines", () =
 });
 
 it("a war machine's combat card has We're Not Paid to Fight", async () => {
-  const { buildCombatEntries } = await import("../rules/combat-data.js");
+  const { buildCombatEntries } = await import("../combat/rules/combat-data.js");
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("bretonnian-exiles");
@@ -555,7 +555,8 @@ it("a rule's chip keeps its parameter: Hatred (High Elves)", () => {
 });
 
 it("breath weapons can't Stand & Shoot", async () => {
-  const { renderShootingContext } = await import("../views/shooting.js");
+  const { renderShootingContext } =
+    await import("../shooting/views/shooting.js");
   const army = loadArmy("dark-elves");
   // the Black Dragon's breath is a shooting weapon on your turn…
   expect(renderShootingContext(army)).toMatch(/Breath/);
@@ -637,7 +638,8 @@ it("breath weapons: the Breath Weapon chip, and their notes in full", async () =
 });
 
 it("Peasantry: the Exile's Vow lends no Ld (it replaces the Knight's Vow); a Grail Vow names itself", async () => {
-  const { buildLeadershipAids } = await import("../rules/leadership-data.js");
+  const { buildLeadershipAids } =
+    await import("../combat/rules/leadership-data.js");
   const exiles = loadArmy("bretonnian-exiles");
   const lenders = buildLeadershipAids(exiles).vow.lenders;
   const lends = (/** @type {RegExp} */ name) =>

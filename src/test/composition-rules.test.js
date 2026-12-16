@@ -132,7 +132,7 @@ describe("Army of Infamy rules on existing panels", () => {
 
   it("Troll Horde: a Troll Mob may use an Orc Shaman's Ld (Oi! Dis Way!)", async () => {
     const { renderCombatWeaponsContext } =
-      await import("../views/combat-card.js");
+      await import("../combat/views/combat-card.js");
     const a = army("orc-and-goblin-tribes", "troll-horde", [
       "orc-weirdnob",
       "stone-troll-mobs",
@@ -150,7 +150,7 @@ describe("Army of Infamy rules on existing panels", () => {
 
   it("Slayer Host: a Daemon Slayer General has no Inspiring Presence (Worst Among Equals)", async () => {
     const { renderCombatWeaponsContext } =
-      await import("../views/combat-card.js");
+      await import("../combat/views/combat-card.js");
     const slayers = army("dwarfen-mountain-holds", "slayer-host", [
       ["daemon-slayer", { "daemon-slayer-command": "general" }],
       "slayers",
@@ -172,7 +172,7 @@ describe("Army of Infamy rules on existing panels", () => {
   });
 
   it("Royal Clans: Striking a Grudge's 75 VP on the score screen", async () => {
-    const { renderScoringUI } = await import("../views/scoring.js");
+    const { renderScoringUI } = await import("../scoring/views/scoring.js");
     const clan = army("dwarfen-mountain-holds", "royal-clan", ["slayers"]);
     expect(renderScoringUI(clan)).toContain("Striking a Grudge");
   });

@@ -1,6 +1,9 @@
 /**
- * The layers: widgets/ draws view objects, and imports nothing above it
- * (docs/superpowers/plans/2026-12-15-rules-views-split.md)
+ * The layers and the domains. Each domain (core, combat, magic…) has rules/
+ * (what applies; no markup) and views/ (each panel's view); widgets/ draws.
+ * A domain imports core and the domains MAY_IMPORT lists, never steps/.
+ * (docs/superpowers/plans/2026-12-15-rules-views-split.md,
+ * docs/superpowers/plans/2026-12-16-domain-folders.md)
  */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -10,6 +13,35 @@ import { importsOf, filesIn } from "./code-files.js";
 import { find } from "../dom.js";
 import { renderChip } from "../widgets/chip.js";
 import { installInfoModal } from "../tools/info-sheet.js";
+
+const DOMAINS = [
+  "core",
+  "combat",
+  "magic",
+  "movement",
+  "shooting",
+  "scoring",
+  "steps",
+];
+
+/** @type {Record<string, string[]>} besides core, which every domain may */
+const MAY_IMPORT = {
+  core: [],
+  combat: ["magic"],
+  magic: [],
+  movement: [],
+  shooting: [],
+  scoring: [],
+  steps: DOMAINS,
+};
+
+/** @param {"rules" | "views"} layer */
+const layerDirs = (layer) =>
+  DOMAINS.map((d) => `src/${d}/${layer}`).filter((d) => fs.existsSync(d));
+/** @param {"rules" | "views"} layer */
+const layerFiles = (layer) => layerDirs(layer).flatMap((d) => filesIn(d));
+/** @param {"rules" | "views"} layer */
+const layerImports = (layer) => layerDirs(layer).flatMap((d) => importsOf(d));
 
 describe("layers", () => {
   it("widgets/ draws from view objects: imports only data/, utils/, widgets/ and tools/launchers.js", () => {
@@ -38,28 +70,9 @@ describe("layers", () => {
     expect(document.body.textContent).toContain("Ghouls");
   });
 
-  it("rules/ decides, it doesn't draw: no views/, widgets/, screens/ or tools/ imports", () => {
-    const bad = importsOf("src/rules").filter(({ to }) =>
-      /^src\/(views|widgets|screens|tools)\//.test(to),
-    );
-    expect(bad).toEqual([]);
-  });
-
-  it("rules/ writes no markup and touches no DOM", () => {
-    const bad = filesIn("src/rules").filter(({ text }) =>
-      /class="|document\.|innerHTML|addEventListener/.test(text),
-    );
-    expect(bad.map((f) => f.file)).toEqual([]);
-  });
-
-  it("the rules/ and views/ folders are checked (not empty)", () => {
-    expect(filesIn("src/rules").length).toBeGreaterThan(0);
-    expect(filesIn("src/views").length).toBeGreaterThan(0);
-  });
-
   it("resetCoverage forgets the last step's shown chips", async () => {
     const { setStepInfo, markShown, remainingChips, resetCoverage } =
-      await import("../views/chip-coverage.js");
+      await import("../core/views/chip-coverage.js");
     /** @type {import("../types").Chip} */
     const fear = /** @type {any} */ ({
       key: "rule:fear",
@@ -77,24 +90,6 @@ describe("layers", () => {
     setStepInfo(null);
   });
 
-  it("context/ is gone: every module is rules, views, widgets or a screen", () => {
-    expect(fs.existsSync("src/context")).toBe(false);
-  });
-
-  it("views/ is never imported by rules/ or widgets/", () => {
-    const bad = [...importsOf("src/rules"), ...importsOf("src/widgets")].filter(
-      ({ to }) => to.startsWith("src/views/"),
-    );
-    expect(bad).toEqual([]);
-  });
-
-  it("views/ never imports screens/", () => {
-    const bad = importsOf("src/views").filter(({ to }) =>
-      to.startsWith("src/screens/"),
-    );
-    expect(bad).toEqual([]);
-  });
-
   it("importsOf sees a dynamic import with .then", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "layers-"));
     fs.writeFileSync(
@@ -105,29 +100,58 @@ describe("layers", () => {
     fs.rmSync(dir, { recursive: true });
   });
 
-  it("rules/ imports only data/, parsers/, utils/, state.js, phases.js and rules/", () => {
-    const bad = importsOf("src/rules").filter(
+  it("chip coverage keeps its sets private", async () => {
+    const cov = await import("../core/views/chip-coverage.js");
+    expect("covered" in cov).toBe(false);
+    expect(typeof cov.isCovered).toBe("function");
+  });
+
+  it("rules/ imports only data/, parsers/, utils/, rules/, state.js and phases.js", () => {
+    const bad = layerImports("rules").filter(
       ({ to }) =>
-        !/^src\/(data|parsers|utils|rules)\/|^src\/(state|phases)\.js$|^src\/types/.test(
+        !/^src\/(data|parsers|utils)\/|^src\/[a-z]+\/rules\/|^src\/(state|phases)\.js$|^src\/types/.test(
           to,
         ),
     );
     expect(bad).toEqual([]);
   });
 
-  it("chip coverage keeps its sets private", async () => {
-    const cov = await import("../views/chip-coverage.js");
-    expect("covered" in cov).toBe(false);
-    expect(typeof cov.isCovered).toBe("function");
+  it("rules/ writes no markup and touches no DOM", () => {
+    const bad = layerFiles("rules").filter(({ text }) =>
+      /class="|document\.|innerHTML|addEventListener/.test(text),
+    );
+    expect(bad.map((f) => f.file)).toEqual([]);
   });
 
-  it("combat views don't import the Losses panel, and magic doesn't import step wiring", () => {
-    const bad = importsOf("src/views").filter(
-      ({ from, to }) =>
-        (/(combat-card|your-units)\.js$/.test(from) &&
-          to === "src/views/losses.js") ||
-        (/\/magic\.js$/.test(from) && to === "src/views/effects-panels.js"),
+  it("views/ never imports screens/", () => {
+    const bad = layerImports("views").filter(({ to }) =>
+      to.startsWith("src/screens/"),
     );
     expect(bad).toEqual([]);
+  });
+
+  it("each domain imports only core and the domains it may", () => {
+    const bad = DOMAINS.flatMap((d) =>
+      importsOf(`src/${d}`).filter(({ to }) => {
+        const other = to.split("/")[1];
+        return (
+          DOMAINS.includes(other) &&
+          other !== d &&
+          other !== "core" &&
+          !MAY_IMPORT[d].includes(other)
+        );
+      }),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  it("every domain has code", () => {
+    for (const d of DOMAINS)
+      expect(filesIn(`src/${d}`).length, d).toBeGreaterThan(0);
+  });
+
+  it("the layer folders are gone from the top", () => {
+    expect(fs.existsSync("src/rules")).toBe(false);
+    expect(fs.existsSync("src/views")).toBe(false);
   });
 });

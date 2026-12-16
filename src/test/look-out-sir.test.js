@@ -1,12 +1,12 @@
 import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
-import { lookOutSir } from "../utils/look-out-sir.js";
-import { buildDefensiveStatsEntries } from "../rules/your-units-data.js";
+import { lookOutSir } from "../combat/rules/look-out-sir.js";
+import { buildDefensiveStatsEntries } from "../combat/rules/your-units-data.js";
 import {
   lookOutSirBadge,
   renderDefensiveStatsContext,
-} from "../views/your-units.js";
+} from "../combat/views/your-units.js";
 import { saveCharacterAssignments, saveCasualties } from "../state.js";
 
 /** @returns {any} */

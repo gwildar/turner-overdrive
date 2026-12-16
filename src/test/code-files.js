@@ -24,7 +24,7 @@ export function filesIn(dir, skip = []) {
 
 /**
  * Every import (static or dynamic, not a JSDoc type's) in a folder's files, its target as a
- * path from the repo root ("src/rules/step-chips.js")
+ * path from the repo root ("src/core/rules/step-chips.js")
  * @param {string} dir
  * @returns {{ from: string, to: string }[]}
  */

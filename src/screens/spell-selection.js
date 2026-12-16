@@ -5,7 +5,7 @@ import {
   saveActiveLore,
 } from "../state.js";
 import { formatSlug } from "../utils/format.js";
-import { wizardryLine } from "../utils/wizardry.js";
+import { wizardryLine } from "../magic/views/wizardry.js";
 import { dataOf } from "../dom.js";
 
 /**

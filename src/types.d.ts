@@ -976,7 +976,7 @@ export interface Army {
 }
 
 // ─── Combat and step panels ────────────────────────────────────────────────
-// What the builders in rules/combat-data.js and views/shooting.js hand
+// What the builders in combat/rules/combat-data.js and shooting/views/shooting.js hand
 // to the renderers. Values come from profiles, so most are strings ("4",
 // "?" when unknown, "-" for none).
 
@@ -1144,7 +1144,7 @@ export interface CombatCard {
     standard: { lost: boolean } | null;
     musician: boolean;
   } | null;
-  /** The formation it's in, and those it may switch to (utils/formations.js) */
+  /** The formation it's in, and those it may switch to (core/rules/formations.js) */
   formationNow?: string | null;
   formationOptions?: string[];
   unitName: string;
@@ -1273,7 +1273,7 @@ export interface BoundSpell {
   powerLevel?: number;
 }
 
-/** A spell a model can cast (src/rules/combat-spells.js). */
+/** A spell a model can cast (src/magic/rules/combat-spells.js). */
 export interface CombatSpell {
   name: string;
   type: SpellType;
@@ -1290,7 +1290,7 @@ export interface CombatSpell {
   } | null;
 }
 
-/** A unit's state this game, for scoring (src/rules/casualties.js). */
+/** A unit's state this game, for scoring (src/core/rules/casualties.js). */
 export interface UnitStatus {
   fleeing?: boolean;
   /** Destroyed or fled off the battlefield */
@@ -1333,7 +1333,7 @@ export interface Casualties {
   crew?: { max: number; lost: number; left: number };
 }
 
-/** A unit's Blessing of the Lady (src/rules/blessing.js). */
+/** A unit's Blessing of the Lady (src/combat/rules/blessing.js). */
 export interface BlessingState {
   /** Has it now */
   has: boolean;
@@ -1343,9 +1343,9 @@ export interface BlessingState {
   earned: boolean;
 }
 
-/** A unit's formation and Rank Bonus (src/rules/formation.js). */
+/** A unit's formation and Rank Bonus (src/core/rules/formation.js). */
 export interface Formation {
-  /** The formation it's in ("close-order", "lance"…; utils/formations.js) */
+  /** The formation it's in ("close-order", "lance"…; core/rules/formations.js) */
   formation: string | null;
   /** Models a rank needs to count */
   perRank: number;
@@ -1522,13 +1522,13 @@ export interface Step {
   rules: string[];
   /** A rule shown above everything else on the step, always visible. */
   pinnedRule?: string;
-  /** Your turn: the panels it shows, in order (src/views/panels.js) */
+  /** Your turn: the panels it shows, in order (src/steps/views/panels.js) */
   panels?: { id: PanelId; when?: PanelWhen }[];
   /** Shown only when one of these holds (no empty step) */
   shownWhen?: PanelWhen;
 }
 
-/** A panel a step can show: src/views/panels.js */
+/** A panel a step can show: src/steps/views/panels.js */
 export type PanelId =
   | "special-features"
   | "start-of-turn-rolls"
@@ -1578,7 +1578,7 @@ export interface Phase {
 
 /**
  * A rule or item a unit has at a step, drawn as a tappable chip
- * (src/rules/step-chips.js). units: who has it, as panels match it (model
+ * (src/core/rules/step-chips.js). units: who has it, as panels match it (model
  * names); labels: the same units as the sheet names them ("Mounted Yeomen x6")
  */
 export interface Chip {

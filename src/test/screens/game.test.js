@@ -5,7 +5,7 @@ import { saveUnitStatus } from "../../state.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderGameScreen } from "../../screens/game.js";
 import * as Nav from "../../navigate.js";
-import { getKnownSpells } from "../../rules/caster.js";
+import { getKnownSpells } from "../../magic/rules/caster.js";
 import { loadArmy, startGame, getApp, withCombatProfiles } from "../helpers.js";
 import {
   savePhaseIndex,

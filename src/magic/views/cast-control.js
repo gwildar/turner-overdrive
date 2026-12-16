@@ -1,0 +1,66 @@
+/**
+ * A spell's Cast control: tapped, it records the spell's effect on its target
+ */
+import { spellMoves } from "../../data/spell-effects.js";
+
+import { plainLabel } from "../../utils/unit-name.js";
+
+import { activeEffects } from "../../core/rules/effects.js";
+
+/**
+ * A spell's control on your casting step: cast on itself, or on a unit
+ * @param {import("../../types").Army} army
+ * @param {import("../../types").Unit} caster
+ * @param {{ name: string, effect?: string | null, range?: string | null }} spell
+ * @param {"turn" | "next-start" | "dispelled"} until
+ * @returns {import("../../types").Control}
+ */
+export function spellCastControl(army, caster, spell, until) {
+  const effects = activeEffects();
+  const current = effects.find(
+    (e) =>
+      e.source === "spell" && e.ownerId === caster.id && e.name === spell.name,
+  );
+  const base = {
+    source: "spell",
+    ownerId: caster.id,
+    name: spell.name,
+    effect: shortEffect(spell.effect ?? ""),
+    until,
+    ...(spellMoves(spell.name) ? { moves: true } : {}),
+  };
+  // on the caster and their unit
+  const onSelf = /^self$/i.test(spell.range ?? "");
+  if (onSelf) {
+    const on = Boolean(current);
+    return {
+      label: on ? "Cast ✓" : "Cast?",
+      data: { effectToggle: JSON.stringify({ ...base, unitId: caster.id }) },
+      pressed: on,
+      look: "on",
+    };
+  }
+  return {
+    label: `${spell.name}: cast on`,
+    data: { effectTarget: JSON.stringify(base) },
+    options: [
+      { value: "", label: "Not cast" },
+      ...army.units.map((u) => ({
+        value: u.id,
+        label: `Cast on ${plainLabel(u)}`,
+        selected: current?.unitId === u.id,
+      })),
+    ],
+  };
+}
+
+/**
+ * A spell's effect without its duration ("Until your next Start of Turn: …")
+ * @param {string} text
+ */
+function shortEffect(text) {
+  return text
+    .replace(/^\s*remains in play\.\s*/i, "")
+    .replace(/^\s*until your next start of turn:\s*/i, "")
+    .trim();
+}

@@ -107,7 +107,7 @@ describe("weaponHasRule: a weapon's rule by name, as hasRule reads a unit's", ()
   });
 
   it("no code finds these weapon rules with its own regex", () => {
-    const code = ["src/views/shooting.js", "src/parsers/resolve.js"]
+    const code = ["src/shooting/views/shooting.js", "src/parsers/resolve.js"]
       .map((f) => fs.readFileSync(f, "utf8"))
       .join("\n");
     expect(code).not.toMatch(
@@ -155,7 +155,7 @@ describe("chip presentation from rule data", () => {
   });
 
   it("the chip code keeps no maps of rule ids", () => {
-    const chips = ["src/rules/step-chips.js", "src/widgets/chip.js"]
+    const chips = ["src/core/rules/step-chips.js", "src/widgets/chip.js"]
       .map((f) => fs.readFileSync(f, "utf8"))
       .join("\n");
     expect(chips).not.toMatch(/RULE_TINTS|RULE_ICONS|MUST_NOT_MISS|"terror"/);

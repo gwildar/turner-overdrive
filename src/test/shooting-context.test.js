@@ -1,12 +1,12 @@
 import { testArmy, partial, defined, findAll } from "./typed.js";
 import { describe, it, expect } from "vitest";
-import { renderShootingContext } from "../views/shooting.js";
+import { renderShootingContext } from "../shooting/views/shooting.js";
 import { RANGED_WEAPONS } from "../data/weapons.js";
 import { renderGameScreen } from "../screens/game.js";
 import { savePhaseIndex, saveCharacterAssignments } from "../state.js";
 import { getAllSubPhases } from "../phases.js";
 import { getShootingUnits } from "../army.js";
-import { isCharacter } from "../utils/characters.js";
+import { isCharacter } from "../core/rules/characters.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
 
 function armyWith(weaponKey, S = "3") {

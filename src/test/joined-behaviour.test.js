@@ -19,7 +19,7 @@ const text = (html) => {
 
 describe("Impetuous: a unit that includes an Impetuous model", () => {
   it("a joined Paladin's Virtue of the Impetuous Knight flags the knights", async () => {
-    const { renderChargeContext } = await import("../views/charge.js");
+    const { renderChargeContext } = await import("../movement/views/charge.js");
     const army = loadArmy("bretonnia");
     const knights = "Knights of the Realm x7";
     const before = text(renderChargeContext(army));

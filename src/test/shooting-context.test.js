@@ -1,6 +1,7 @@
 import { testArmy, partial, defined, findAll } from "./typed.js";
 import { describe, it, expect } from "vitest";
 import { renderShootingContext } from "../shooting/views/shooting.js";
+import { shootingRows, resolveStrength } from "../shooting/rules/shooting.js";
 import { RANGED_WEAPONS } from "../data/weapons.js";
 import { renderGameScreen } from "../screens/game.js";
 import { savePhaseIndex, saveCharacterAssignments } from "../state.js";
@@ -25,6 +26,15 @@ function armyWith(weaponKey, S = "3") {
     ],
   });
 }
+
+describe("shooting rules", () => {
+  it("decides a weapon's Strength as data, before any drawing (Throwing Axe on S3 is S4)", () => {
+    const { weaponRows } = shootingRows(armyWith("throwing axe", "3"));
+    expect(
+      weaponRows.map((r) => resolveStrength(String(r.weapon.s), r.unitS)),
+    ).toEqual(["4"]);
+  });
+});
 
 describe("shooting context strength", () => {
   it("adds an S+1 modifier to the model's Strength (Throwing Axe on S3 is S4)", () => {

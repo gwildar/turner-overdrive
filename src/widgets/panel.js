@@ -60,10 +60,11 @@ const panelName = (border) =>
  */
 export function panel(colour, title, body, { flush = false } = {}) {
   const [border, text] = coloursFor(colour);
-  // edge to edge: no border, corners or margin; the background and the
-  // title in the phase's colour mark the panel
+  // edge to edge: no border or corners; the background and the title in
+  // the phase's colour mark the panel, set well apart from the next (its
+  // units are a smaller gap apart, in its own colour: style.css)
   return `
-    <section class="bg-wh-surface mb-3" data-panel="${panelName(border)}">
+    <section class="bg-wh-surface pb-1.5 mb-8" data-panel="${panelName(border)}">
       <h3 class="text-sm font-bold ${text} px-3 py-2">${title}</h3>
       ${flush ? body : `<div class="px-3 pb-3">${body}</div>`}
     </section>
@@ -87,7 +88,7 @@ export function fold(
 ) {
   const [border, text] = coloursFor(colour);
   return `
-    <details class="group bg-wh-surface mb-3" data-panel="${panelName(border)}" ${key ? `data-fold="${key}"` : ""} ${open ? "open" : ""}>
+    <details class="group bg-wh-surface pb-1.5 mb-8" data-panel="${panelName(border)}" ${key ? `data-fold="${key}"` : ""} ${open ? "open" : ""}>
       <summary class="cursor-pointer select-none list-none flex justify-between items-baseline gap-2 px-3 py-2">
         <h3 class="text-sm font-bold ${text} flex items-baseline gap-1.5"><span class="text-xs transition-transform group-open:rotate-90" aria-hidden="true">\u25B8</span>${title}</h3>
         ${summary ? `<span class="text-xs text-wh-muted">${summary}</span>` : ""}

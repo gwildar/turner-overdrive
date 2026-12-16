@@ -1,6 +1,7 @@
 /**
  * Whether a unit or weapon has a rule, by its id or name as the list writes it
  */
+import { findRule } from "../data/special-rules.js";
 
 /**
  * @param {string} name
@@ -16,33 +17,15 @@ export function normaliseRuleName(name) {
 }
 
 /**
- * Whether a weapon has the rule `id` ("breath weapon", "charge turn
- * only"), however its rules are written: "Armour Bane (1, Cold One only)",
- * "Fight In Extra Rank. Charge turn only."
+ * Whether a weapon has the rule `id` ("breath weapon", "armour bane"):
+ * its `rules` are rule names, "Armour Bane (1)" included
  * @param {{ rules?: string[] } | null | undefined} weapon
- * @param {string} id - lower case
+ * @param {string} id - the rule's id
  */
-export function weaponHasRule(weapon, id) {
-  return (weapon?.rules ?? []).some((rule) =>
-    String(rule)
-      .replace(/\([^)]*\)/g, "")
-      .split(/[.,]/)
-      .some((part) => normaliseRuleName(part).toLowerCase() === id),
+export function hasWeaponRule(weapon, id) {
+  return (weapon?.rules ?? []).some(
+    (r) => findRule(normaliseRuleName(r))?.id === id,
   );
-}
-
-/**
- * A weapon's rules, with those a rule of theirs brings: a Bombardment
- * weapon may fire indirectly (Indirect Fire, Rulebook p. 225)
- * @param {string[]} rules
- * @returns {string[]}
- */
-export function withImpliedRules(rules) {
-  const weapon = { rules };
-  return weaponHasRule(weapon, "bombardment") &&
-    !weaponHasRule(weapon, "indirect fire")
-    ? [...rules, "Indirect Fire"]
-    : rules;
 }
 
 /**

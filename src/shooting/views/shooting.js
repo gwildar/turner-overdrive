@@ -3,7 +3,6 @@
  * template button), its chips and Misfire tables, from the rows
  * rules/shooting.js decides
  */
-import { weaponHasRule } from "../../utils/rules.js";
 import { renderPanel } from "../../widgets/render.js";
 import {
   usesBlastTemplate,
@@ -19,7 +18,7 @@ import {
 import {
   itemChips,
   plainChip,
-  splitRules,
+  chipsOrText,
 } from "../../core/rules/step-chips.js";
 import { roleTags } from "../../utils/roles.js";
 import { ruleLinkFor } from "../../core/views/rule-link.js";
@@ -44,7 +43,7 @@ import {
 function weaponLine(r, group) {
   const w = r.weapon;
   // a breath weapon hits automatically: no BS to show
-  const noBS = w.noBS || weaponHasRule(w, "breath weapon");
+  const noBS = w.noBS || isBreath(w);
   /** @type {import("../../types").WeaponLine["cells"]} */
   const cells = [
     ...(r.bs && !noBS
@@ -119,14 +118,9 @@ function weaponLine(r, group) {
 function weaponRules(rules, shared = new Set()) {
   if (!getStepInfo()) return { chips: [], text: rules };
   // rules every weapon shares are with the unit's name; just this one's here
-  // "Breath Weapon. No armour saves." is a rule then a note: split them
-  const own = rules
-    .filter((rule) => !shared.has(rule))
-    .flatMap((rule) => {
-      const m = /^([^.]+?)\.\s+(.+)$/.exec(rule);
-      return m && plainChip(m[1], "") ? [m[1], m[2]] : [rule];
-    });
-  const { chips, rest } = splitRules(own);
+  const { chips, rest } = chipsOrText(
+    rules.filter((rule) => !shared.has(rule)),
+  );
   return { chips, text: rest };
 }
 

@@ -1,7 +1,7 @@
 /**
  * Who shoots and with what: each unit's (and joined character's) shooting weapons at their BS and Strength, grouped as the panel shows them; which weapon rules a unit's weapons share; Cumbersome and Breath Weapon
  */
-import { weaponHasRule, canShoot } from "../../utils/rules.js";
+import { hasWeaponRule, canShoot } from "../../utils/rules.js";
 import { mergeDuplicates } from "../../utils/merge-duplicates.js";
 import { RANGED_WEAPONS, getWeapon } from "../../data/weapons.js";
 import { plainChip } from "../../core/rules/step-chips.js";
@@ -253,8 +253,8 @@ export function splitWeaponRules(weaponRows, unitChipNames) {
  * A weapon that can't be used to Stand & Shoot
  * @param {{ rules?: string[] } | null} weapon
  */
-export const isCumbersome = (weapon) => weaponHasRule(weapon, "cumbersome");
+export const isCumbersome = (weapon) => hasWeaponRule(weapon, "cumbersome");
 
 /** A breath weapon (Flaming Breath…): never a Stand & Shoot weapon */
 export const isBreath = (/** @type {{ rules?: string[] } | null} */ w) =>
-  weaponHasRule(w, "breath weapon");
+  hasWeaponRule(w, "breath weapon");

@@ -266,12 +266,13 @@ export function chipsForNames(available, names, fallback = () => null) {
 }
 
 /**
- * A weapon's rules split: those the app knows as chips that open them (named
- * as written: "Armour Bane (1)"), the rest as text ("Charge turn only")
+ * A weapon's rules (names, as its data gives them): each the app knows as a
+ * chip that opens it, named as written ("Armour Bane (1)"); one it has no
+ * text for stays as text
  * @param {string[]} rules
  * @returns {{ chips: Chip[], rest: string[] }}
  */
-export function splitRules(rules) {
+export function chipsOrText(rules) {
   /** @type {Chip[]} */
   const chips = [];
   /** @type {string[]} */

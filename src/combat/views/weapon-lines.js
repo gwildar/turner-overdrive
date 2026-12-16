@@ -6,7 +6,7 @@ import { getStepInfo } from "../../core/views/chip-coverage.js";
 import {
   itemChips,
   plainChip,
-  splitRules,
+  chipsOrText,
 } from "../../core/rules/step-chips.js";
 import { normaliseRuleName } from "../../utils/rules.js";
 import { ruleLinkFor } from "../../core/views/rule-link.js";
@@ -39,21 +39,18 @@ function ruleChipFor(rule, hostId, owner, weapon = "") {
 }
 
 /**
- * A combat weapon's rules: on a chip step, the ones the app knows are
- * chips that open (Armour Bane, Multiple Wounds); notes ("Charge turn
- * only") stay as text
- * @param {string} rules - "Armour Bane (1), Charge turn only"
+ * A combat weapon's rules: on a chip step, chips that open them (Armour
+ * Bane, Multiple Wounds); off one, a line of text
+ * @param {string[]} rules - "Armour Bane (1)", "Requires Two Hands"
  * @returns {{ chips: import("../../types").Chip[], notes: string[] }}
  */
 function weaponRules(rules) {
-  if (!getStepInfo()) return { chips: [], notes: [rules] };
-  // split on commas outside brackets ("Multiple Wounds (D3, …)" stays whole)
-  const parts = rules
-    .split(/[,.]\s+(?![^()]*\))/)
-    .map((p) => p.trim().replace(/\.$/, ""))
-    .filter(Boolean);
-  const { chips, rest } = splitRules(parts);
-  return { chips, notes: rest };
+  if (!rules.length) return { chips: [], notes: [] };
+  if (!getStepInfo()) return { chips: [], notes: [rules.join(", ")] };
+  const { chips, rest } = chipsOrText(rules);
+  return rest.length
+    ? { chips, notes: [rest.join(", ")] }
+    : { chips, notes: [] };
 }
 
 /**
@@ -83,9 +80,7 @@ export function weaponLinesOf(rows, hostId, owner) {
       .filter((c) => c !== null)
       // under its weapon, just the rule's name (not "… (X and Y only)")
       .map((c) => ({ ...c, name: normaliseRuleName(c.name) }));
-    const { chips, notes: ruleNotes } = row.rules
-      ? weaponRules(row.rules)
-      : { chips: [], notes: [] };
+    const { chips, notes: ruleNotes } = weaponRules(row.rules ?? []);
     const notes = [...ruleNotes, ...(row.notes ?? [])];
     return {
       ...(shownLabel ? { label: shownLabel } : {}),
@@ -101,7 +96,7 @@ export function weaponLinesOf(rows, hostId, owner) {
       ...(notes.length
         ? {
             notes: [
-              { text: notes.join(", "), tint: /** @type {const} */ ("muted") },
+              { text: notes.join(" · "), tint: /** @type {const} */ ("muted") },
             ],
           }
         : {}),

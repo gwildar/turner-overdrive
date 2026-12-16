@@ -279,3 +279,28 @@ describe("runes add rules and items, not text", () => {
     expect(thrown.rules).not.toContain(flight.effect);
   });
 });
+
+describe("a combat weapon's notes", () => {
+  it("join with a middle dot", () => {
+    const [line] = weaponLinesOf(
+      [
+        /** @type {any} */ ({
+          i: "2",
+          ws: "5",
+          displayS: "4",
+          displayA: "3",
+          label: null,
+          name: "Hand Weapon",
+          ap: "—",
+          rules: [],
+          notes: ["A.", "B."],
+          items: [],
+          tags: null,
+        }),
+      ],
+      "x",
+      "X",
+    );
+    expect(line.notes?.[0].text).toBe("A. · B.");
+  });
+});

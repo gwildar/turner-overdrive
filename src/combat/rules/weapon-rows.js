@@ -72,7 +72,8 @@ function buildWeaponRow(
     label: label || null,
     name: weapon.name,
     ap: applyApMod(weapon.ap, apMod),
-    rules: weapon.rulesText,
+    /** @type {string[]} */
+    rules: weapon.lineRules ?? [],
     /** @type {string[]} */
     notes: weapon.notes ?? [],
     /** @type {string[]} */
@@ -166,7 +167,7 @@ function mountRows(m, rider, apMod, woundsLeft = null) {
     name: m.name || "Mount",
     s: "",
     ap: "—",
-    rulesText: m.armourBane ? `Armour Bane (${m.armourBane})` : "",
+    lineRules: m.armourBane ? [`Armour Bane (${m.armourBane})`] : [],
   };
   return [buildWeaponRow(f, m.a, weapon, null, null, apMod, woundsLeft)];
 }

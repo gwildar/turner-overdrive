@@ -12,7 +12,6 @@ import { COMBAT_WEAPONS, RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
 import { ARMOUR } from "../data/equipment.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
-import { withImpliedRules } from "../utils/rules.js";
 
 /** The list's sections, in army-list order */
 const SECTIONS = [
@@ -223,8 +222,8 @@ function kitLine(u) {
 }
 
 /**
- * Each shooting weapon in its kit: range, S and AP, then its rules as chips.
- * The long description strings in a weapon's rules are left out.
+ * Each shooting weapon in its kit: range, S and AP, then its rules as chips
+ * and its short notes
  * @param {import("../types").Unit} u
  */
 function weaponLines(u) {
@@ -234,9 +233,7 @@ function weaponLines(u) {
     const w = rangedWeaponOf(e);
     if (!w || seen.has(w)) continue;
     seen.add(w);
-    const rules = withImpliedRules(w.rules ?? [])
-      .filter((r) => r.length <= 50)
-      .map((r) => chipOrText(r, u.name));
+    const rules = (w.rules ?? []).map((r) => chipOrText(r, u.name));
     // a short note; a long description is left out (as for rules)
     const notes = (w.notes ?? []).filter((n) => n.length <= 50);
     lines.push(`<div class="mt-1.5" data-weapon-line>

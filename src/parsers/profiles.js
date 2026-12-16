@@ -9,7 +9,11 @@
 
 import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
 import { itemTypeEntry } from "../data/item-types.js";
-import { isMachineWeaponRule, normaliseRuleName } from "../utils/rules.js";
+import {
+  hasWeaponRule,
+  isMachineWeaponRule,
+  normaliseRuleName,
+} from "../utils/rules.js";
 import { present } from "../utils/present.js";
 import { findMount, isBigMount, mountedTW } from "./mounts.js";
 import { longestKeyIn } from "./weapons.js";
@@ -25,36 +29,32 @@ export const HAND_WEAPON = {
   notes: /** @type {string[]} */ ([]),
   magicalAttacks: false,
   poisonedAttacks: false,
-  rulesText: "",
+  lineRules: /** @type {string[]} */ ([]),
 };
 
 /**
- * A weapon with what its rules mean for the card, read once from their
- * text: Magical and Poisoned Attacks (shown as tags), and the rest of its
- * rules as a line (an Extra Attacks rule its A already shows left out)
+ * A weapon with what its rules mean for the card: Magical and Poisoned
+ * Attacks (shown as tags), and the rules its line shows (an Extra Attacks
+ * rule its A already shows left out)
  * @template {{ rules?: string[], attacks?: any, bonusAttacks?: any }} W
  * @param {W} w
- * @returns {W & { magicalAttacks: boolean, poisonedAttacks: boolean, rulesText: string }}
+ * @returns {W & { magicalAttacks: boolean, poisonedAttacks: boolean, lineRules: string[] }}
  */
 export function withRuleFlags(w) {
   const rules = w.rules ?? [];
+  /** @param {string} r @param {string} id */
+  const is = (r, id) => hasWeaponRule({ rules: [r] }, id);
   /** @param {string} r */
-  const magical = (r) => /^Magical Attacks/i.test(r);
-  /** @param {string} r */
-  const poisoned = (r) => /^Poisoned Attacks/i.test(r);
+  const tag = (r) => is(r, "magical attacks") || is(r, "poisoned attacks");
   // shown by its A (a weapon's own extra, or bonus attacks)
   /** @param {string} r */
   const extra = (r) =>
-    Boolean(w.attacks || w.bonusAttacks) && /^Extra Attacks\s*\(/i.test(r);
+    Boolean(w.attacks || w.bonusAttacks) && is(r, "extra attacks");
   return {
     ...w,
-    magicalAttacks: rules.some(magical),
-    poisonedAttacks: rules.some((r) =>
-      r.toLowerCase().includes("poisoned attacks"),
-    ),
-    rulesText: rules
-      .filter((r) => !magical(r) && !poisoned(r) && !extra(r))
-      .join(", "),
+    magicalAttacks: hasWeaponRule(w, "magical attacks"),
+    poisonedAttacks: hasWeaponRule(w, "poisoned attacks"),
+    lineRules: rules.filter((r) => !tag(r) && !extra(r)),
   };
 }
 

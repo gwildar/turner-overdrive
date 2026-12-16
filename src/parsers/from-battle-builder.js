@@ -171,6 +171,130 @@ function compositionOf(forceTemplateId, army) {
 }
 
 /**
+ * One option a Battle Builder unit takes, added to the unit: its mount,
+ * command, armour, kit, lore or upgrade, and its points
+ * @param {import("../types").ListUnit} unit - changed in place
+ * @param {any} entry - the unit's catalog entry
+ * @param {{ groupId: string, optionId: string }} sel - the option picked
+ * @param {number} strength
+ * @param {string} army
+ * @returns {number | null} the Wizard level the option gives, if any
+ */
+function withOption(unit, entry, sel, strength, army) {
+  const group = entry.g[sel.groupId];
+  const opt = group?.o[sel.optionId];
+  if (!opt) return null; // an option from an older catalog version
+  const cost = (opt.c || 0) * (opt.pm ? strength : 1);
+  const kitName = (opt.e?.length ? opt.e : [opt.n]).join(", ");
+  // a command group member is one, whatever kit the catalog lists with
+  // it (Battle Builder gives the Mounted Yeomen's musician a shield)
+  const kind =
+    !opt.e?.length || group.l === "mount" || group.l === "command"
+      ? group.l
+      : opt.e.every((/** @type {string} */ e) => ARMOUR_RE.test(e))
+        ? "armour"
+        : "weapon";
+  switch (kind) {
+    case "mount":
+      if (sel.optionId !== "on-foot") {
+        unit.mount ??= opt.n;
+        unit.points += cost;
+      }
+      return null; // the mount's own rules come with the mount
+    case "role":
+    case "command":
+      unit.command.push(opt.n);
+      unit.points += opt.c || 0;
+      return null;
+    case "armour":
+      unit.armour.push(kitName);
+      unit.rules.push(...(opt.r || []));
+      unit.points += cost;
+      return null;
+    case "weapon":
+    case "equipment":
+      unit.equipment.push(withFactionTag(kitName, army));
+      unit.rules.push(...(opt.r || []));
+      unit.points += cost;
+      return null;
+    case "magic":
+      if (group.lore) {
+        unit.lores = Object.entries(group.o).map(([id, o]) => loreKey(id, o.n));
+        unit.activeLore = loreKey(sel.optionId, opt.n);
+        return null;
+      }
+      // the Wizard's Level of Wizardry ("Wizard", as Old World Builder
+      // lists it, so its rules read the same)
+      unit.options.push(
+        withFactionTag(
+          /^level \d+ wizard/i.test(opt.n) ? "Wizard" : opt.n,
+          army,
+        ),
+      );
+      unit.points += cost;
+      return wizardLevelIn(opt.n);
+    default:
+      // upgrades, attachments: named options, plus the rules they grant
+      // (less the one named like the option, which its name gives)
+      unit.options.push(withFactionTag(opt.n, army));
+      unit.rules.push(
+        ...(opt.r || []).filter(
+          (/** @type {string} */ r) => r.toLowerCase() !== opt.n.toLowerCase(),
+        ),
+      );
+      unit.points += cost;
+      return wizardLevelIn(opt.n);
+  }
+}
+
+/**
+ * Default kit outside the option groups (a Gargantuan Treeman's fists and
+ * root eruption), unless an option already gave it; and a hand weapon
+ * swapped for another weapon is still carried
+ * @param {import("../types").ListUnit} unit - changed in place
+ * @param {any} entry - the unit's catalog entry
+ * @param {string} army
+ */
+function withDefaultKit(unit, entry, army) {
+  /** @param {string} name */
+  const has = (name) =>
+    [...unit.equipment, ...unit.armour].some((e) =>
+      e.toLowerCase().includes(name.toLowerCase()),
+    );
+  for (const name of entry.e || []) {
+    if (has(name)) continue;
+    if (ARMOUR_RE.test(name)) unit.armour.push(name);
+    else unit.equipment.push(withFactionTag(name, army));
+  }
+  const hasHandWeaponOption = Object.values(entry.g).some(
+    (g) => g.l === "weapon" && g.o["hand-weapon"],
+  );
+  if (
+    hasHandWeaponOption &&
+    !unit.equipment.some((e) => /hand weapon/i.test(e))
+  )
+    unit.equipment.unshift(withFactionTag("Hand weapon", army));
+}
+
+/**
+ * Magic items and the like (some cost per model: a unit's Chaotic Traits)
+ * @param {import("../types").ListUnit} unit - changed in place
+ * @param {BbListUnit} u - the list's unit
+ * @param {any} catalog
+ * @param {any} template - the list's force template
+ * @param {number} strength
+ */
+function withTraits(unit, u, catalog, template, strength) {
+  for (const id of u.traitIds || []) {
+    const t = catalog.traits[id];
+    if (!t) continue;
+    const cost = template.t?.[id] ?? t.c;
+    unit.items.push({ name: t.n, type: t.k });
+    unit.points += t.pm ? cost * strength : cost;
+  }
+}
+
+/**
  * One unit of a Battle Builder list as the app's list format
  * @param {BbListUnit} u - the list's unit: its entry id, options and traits
  * @param {any} entry - its catalog entry, as the force template changes it
@@ -208,108 +332,12 @@ function bbUnit(u, entry, index, army, catalog, template) {
   };
   /** @type {number | null} */
   let level = null;
-
   for (const sel of u.selectedOptions || []) {
-    const group = entry.g[sel.groupId];
-    const opt = group?.o[sel.optionId];
-    if (!opt) continue; // an option from an older catalog version
-    const cost = (opt.c || 0) * (opt.pm ? strength : 1);
-    const kitName = (opt.e?.length ? opt.e : [opt.n]).join(", ");
-    // a command group member is one, whatever kit the catalog lists with
-    // it (Battle Builder gives the Mounted Yeomen's musician a shield)
-    const kind =
-      !opt.e?.length || group.l === "mount" || group.l === "command"
-        ? group.l
-        : opt.e.every((/** @type {string} */ e) => ARMOUR_RE.test(e))
-          ? "armour"
-          : "weapon";
-    switch (kind) {
-      case "mount":
-        if (sel.optionId !== "on-foot") {
-          unit.mount ??= opt.n;
-          unit.points += cost;
-        }
-        break; // the mount's own rules come with the mount
-      case "role":
-      case "command":
-        unit.command.push(opt.n);
-        unit.points += opt.c || 0;
-        break;
-      case "armour":
-        unit.armour.push(kitName);
-        unit.rules.push(...(opt.r || []));
-        unit.points += cost;
-        break;
-      case "weapon":
-      case "equipment":
-        unit.equipment.push(withFactionTag(kitName, army));
-        unit.rules.push(...(opt.r || []));
-        unit.points += cost;
-        break;
-      case "magic":
-        if (group.lore) {
-          unit.lores = Object.entries(group.o).map(([id, o]) =>
-            loreKey(id, o.n),
-          );
-          unit.activeLore = loreKey(sel.optionId, opt.n);
-        } else if (/^level \d+ wizard/i.test(opt.n)) {
-          // the Wizard's Level of Wizardry ("Wizard", as Old World Builder
-          // lists it, so its rules read the same)
-          unit.options.push(withFactionTag("Wizard", army));
-          level ??= wizardLevelIn(opt.n);
-          unit.points += cost;
-        } else {
-          unit.options.push(withFactionTag(opt.n, army));
-          level ??= wizardLevelIn(opt.n);
-          unit.points += cost;
-        }
-        break;
-      default:
-        // upgrades, attachments: named options, plus the rules they grant
-        // (less the one named like the option, which its name gives)
-        unit.options.push(withFactionTag(opt.n, army));
-        level ??= wizardLevelIn(opt.n);
-        unit.rules.push(
-          ...(opt.r || []).filter(
-            (/** @type {string} */ r) =>
-              r.toLowerCase() !== opt.n.toLowerCase(),
-          ),
-        );
-        unit.points += cost;
-    }
+    const optionLevel = withOption(unit, entry, sel, strength, army);
+    level ??= optionLevel;
   }
-
-  // Default kit outside the option groups (a Gargantuan Treeman's fists and
-  // root eruption), unless an option already gave it
-  /** @param {string} name */
-  const has = (name) =>
-    [...unit.equipment, ...unit.armour].some((e) =>
-      e.toLowerCase().includes(name.toLowerCase()),
-    );
-  for (const name of entry.e || []) {
-    if (has(name)) continue;
-    if (ARMOUR_RE.test(name)) unit.armour.push(name);
-    else unit.equipment.push(withFactionTag(name, army));
-  }
-
-  // A hand weapon swapped for another weapon is still carried
-  const hasHandWeaponOption = Object.values(entry.g).some(
-    (g) => g.l === "weapon" && g.o["hand-weapon"],
-  );
-  if (
-    hasHandWeaponOption &&
-    !unit.equipment.some((e) => /hand weapon/i.test(e))
-  )
-    unit.equipment.unshift(withFactionTag("Hand weapon", army));
-
-  // Magic items and the like (some cost per model: a unit's Chaotic Traits)
-  for (const id of u.traitIds || []) {
-    const t = catalog.traits[id];
-    if (!t) continue;
-    const cost = template.t?.[id] ?? t.c;
-    unit.items.push({ name: t.n, type: t.k });
-    unit.points += t.pm ? cost * strength : cost;
-  }
+  withDefaultKit(unit, entry, army);
+  withTraits(unit, u, catalog, template, strength);
 
   unit.rules = [...new Set(unit.rules)];
   unit.wizardLevel =

@@ -576,6 +576,182 @@ const HAT_LORES = Object.keys(LORES).filter(
 );
 
 /**
+ * A unit's magic items by name: the unit's, those named among its gear
+ * (named characters), then its command group's ("Sword of Might
+ * (Champion)"). A magic weapon in a unit (not a character) is its
+ * champion's: only characters and champions carry them (Battle Builder
+ * lists a Marauder Headman's Taskmaster's Scourge as the unit's)
+ * @param {import("../types").ListUnit} u
+ * @param {string[]} kit - its equipment and armour
+ */
+function listItemsOf(u, kit) {
+  const items = u.items.map((i) =>
+    !i.holder && i.type === "weapon" && u.category !== "characters"
+      ? { ...i, holder: "Champion" }
+      : i,
+  );
+  const magicItemNames = items.filter((i) => !i.holder).map((i) => i.name);
+  for (const part of kit.flatMap((e) => e.split(",").map((s) => s.trim())))
+    if (MAGIC_ITEM_NAMES.has(itemKey(part))) magicItemNames.push(part);
+  /** @type {Set<string>} */
+  const commandItems = new Set();
+  for (const item of items.filter((i) => i.holder)) {
+    magicItemNames.push(`${item.name} (${item.holder})`);
+    // without a footnote mark ("Rune of Fury*"), as its item is named
+    commandItems.add(withoutFootnote(item.name).toLowerCase());
+  }
+  return { items, magicItemNames, commandItems };
+}
+
+/**
+ * Each model's own weapons, by profile name (a magic one replaces its
+ * mundane weapons); not the hand weapon a model with none would default to
+ * @param {Record<string, string[]>} byModel - the kit the list gives each model
+ * @param {import("./resolve.js").Ruleset} ruleset
+ * @param {string} army
+ */
+function modelKitOf(byModel, ruleset, army) {
+  /** @type {Record<string, any[]>} */
+  const modelKit = {};
+  for (const [profile, parts] of Object.entries(byModel)) {
+    const magic = parts.filter((p) => MAGIC_ITEM_NAMES.has(itemKey(p)));
+    const own = resolveWeapons(parts, magic, ruleset, { army }).filter(
+      (w) =>
+        w.name !== "Hand Weapon" || parts.some((p) => /hand weapon/i.test(p)),
+    );
+    if (own.length) modelKit[profile] = own;
+  }
+  return modelKit;
+}
+
+/**
+ * The unit's magic items, each with how many are carried when more than
+ * one ("Obsidian Lodestone*" ×2); a command group's items are the
+ * champion's (a standard's is the unit's)
+ * @param {ReturnType<typeof listItemsOf>} listed
+ * @param {import("./resolve.js").Ruleset} ruleset
+ */
+function magicItemsOf({ items, magicItemNames, commandItems }, ruleset) {
+  const bare = (/** @type {string} */ name) =>
+    withoutFootnote(name).toLowerCase();
+  const counts = new Map(
+    items
+      .filter((i) => !i.holder && (i.count ?? 1) > 1)
+      .map((i) => [bare(i.name), /** @type {number} */ (i.count)]),
+  );
+  return resolveMagicItems(magicItemNames, ruleset).map((item) => {
+    const count = counts.get(bare(item.name));
+    const counted = count ? { ...item, count } : item;
+    return commandItems.has(item.name.toLowerCase()) && item.type !== "banner"
+      ? { ...counted, championOnly: true }
+      : counted;
+  });
+}
+
+/**
+ * A list that names no ranged weapon (the Waystalker's built-in Asrai
+ * longbow): the ranged weapons of the unit's own profile, for shooting only
+ * @param {string[]} listedKit
+ * @param {import("../types").UnitProfile[]} stats
+ * @param {import("./resolve.js").Ruleset} ruleset
+ * @returns {string[]}
+ */
+function profileShootingKit(listedKit, stats, ruleset) {
+  return stats.length === 1 &&
+    stats[0]?.equipment &&
+    resolveShootingWeapons(listedKit, ruleset).length === 0
+    ? stats[0].equipment.filter(
+        (/** @type {string} */ e) =>
+          resolveShootingWeapons([e], ruleset).length > 0,
+      )
+    : [];
+}
+
+/**
+ * The unit's armour save. A monster in its own profile (a Dragon Mage's Sun
+ * Dragon) is ridden like a mount: its armour counts if it's better. When
+ * the list names armour the app doesn't know (Thorgrim's Armour of
+ * Skaldour), the save the unit's data gives; never when it names none
+ * @param {object} kit
+ * @param {string[]} kit.equipment
+ * @param {string[]} kit.armour
+ * @param {import("../types").ResolvedMagicItem[]} kit.magicItems
+ * @param {any} kit.mount
+ * @param {import("../types").ResolvedRule[]} kit.specialRules
+ * @param {import("../types").UnitProfile[]} kit.stats
+ * @param {import("./resolve.js").Ruleset} ruleset
+ */
+function armourSaveOf(
+  { equipment, armour, magicItems, mount, specialRules, stats },
+  ruleset,
+) {
+  const profileMonster = mount
+    ? null
+    : stats
+        .slice(1)
+        .map((l) => findMount(l.Name, ruleset))
+        .find((m) => m && ["monster", "howdah"].includes(mountKind(m) ?? ""));
+  return (
+    computeArmourSave(
+      equipment,
+      armour,
+      magicItems,
+      mount ?? profileMonster ?? null,
+      specialRules,
+      stats,
+    ) ?? (armour.length > 0 && stats[0]?.as ? `${stats[0].as}+` : null)
+  );
+}
+
+/**
+ * The unit's Stomp Attacks and Impact Hits. stats[0].Stomps and
+ * stats[0]["Impact-Hits"] are authoritative for supplement overrides (e.g.
+ * war-hydra-renegade has D3+1 stomps vs legacy D3 in the OWB fixture
+ * text). The rule's name says the same value (its sheet's title: "Stomp
+ * Attacks (D3)", not the list's own text when the profile overrides it)
+ * @param {import("../types").UnitProfile[]} stats
+ * @param {any} mount
+ * @param {import("../types").ResolvedRule[]} specialRules
+ * @param {import("../types").ResolvedMagicItem[]} magicItems
+ */
+function trampleOf(stats, mount, specialRules, magicItems) {
+  const stomp = stats?.[0]?.Stomps ?? computeStomp(mount, specialRules);
+  const impactHits =
+    stats?.[0]?.["Impact-Hits"] ??
+    computeImpactHits(mount, specialRules) ??
+    magicItems.find((item) => item.impactHits)?.impactHits ??
+    null;
+  withValue(specialRules, "Stomp Attacks", stomp);
+  withValue(specialRules, "Impact Hits", impactHits);
+  return { stomp, impactHits };
+}
+
+/**
+ * The unit's lores, and whether it casts. Lores drive spell selection
+ * only; whether the unit picks spells is spellSelectionMode. A Wizarding
+ * Hat makes its wearer a Level 1 Wizard (a real Wizard keeps their own
+ * lores and level)
+ * @param {import("../types").ListUnit} u
+ * @param {import("../types").ResolvedRule[]} specialRules
+ * @param {string} kitText - its equipment and rules, as text
+ * @param {any} spellSelectionMode - set here: wizardingHat, spellLimit
+ * @param {import("./resolve.js").Ruleset} ruleset
+ */
+function castingOf(u, specialRules, kitText, spellSelectionMode, ruleset) {
+  const lores = loresOf(u, specialRules, kitText, ruleset.loreRemaps);
+  const hatWizard = spellSelectionMode.wizardingHat && lores.length === 0;
+  if (hatWizard) lores.push(...HAT_LORES);
+  else spellSelectionMode.wizardingHat = false;
+  const isCaster = lores.length > 0;
+  if (isCaster)
+    spellSelectionMode.spellLimit = spellLimitOf(
+      spellSelectionMode,
+      hatWizard ? 1 : u.wizardLevel,
+    );
+  return { lores, isCaster, hatWizard };
+}
+
+/**
  * A unit of an army list, with the rules data applied
  * @param {import("../types").ListUnit} u
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
@@ -598,27 +774,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const rulesText = [...u.rules, u.options.join(", ")]
     .filter(Boolean)
     .join(", ");
-  // magic items: the unit's, those named among its gear (named characters),
-  // then its command group's ("Sword of Might (Champion)")
-  // a magic weapon in a unit (not a character) is its champion's: only
-  // characters and champions carry them (Battle Builder lists a Marauder
-  // Headman's Taskmaster's Scourge as the unit's)
-  const items = u.items.map((i) =>
-    !i.holder && i.type === "weapon" && u.category !== "characters"
-      ? { ...i, holder: "Champion" }
-      : i,
-  );
-  const magicItemNames = items.filter((i) => !i.holder).map((i) => i.name);
-  for (const part of [...equipment, ...armour].flatMap((e) =>
-    e.split(",").map((s) => s.trim()),
-  ))
-    if (MAGIC_ITEM_NAMES.has(itemKey(part))) magicItemNames.push(part);
-  const commandItems = new Set();
-  for (const item of items.filter((i) => i.holder)) {
-    magicItemNames.push(`${item.name} (${item.holder})`);
-    // without a footnote mark ("Rune of Fury*"), as its item is named
-    commandItems.add(withoutFootnote(item.name).toLowerCase());
-  }
+  const listed = listItemsOf(u, [...equipment, ...armour]);
 
   // A list that names no equipment at all (Battle Builder's Merwyrm): the
   // unit's own kit from its profile (a single-profile unit only: a Squig
@@ -626,38 +782,11 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   if (u.equipment.length === 0 && stats.length === 1 && stats[0]?.equipment)
     equipment.push(...stats[0].equipment);
 
-  const weapons = resolveWeapons(equipment, magicItemNames, ruleset, {
+  const weapons = resolveWeapons(equipment, listed.magicItemNames, ruleset, {
     army,
   });
-  // each model's own weapons (a magic one replaces its mundane weapons);
-  // not the hand weapon a model with none would default to
-  /** @type {Record<string, any[]>} */
-  const modelKit = {};
-  for (const [profile, parts] of Object.entries(byModel)) {
-    const magic = parts.filter((p) => MAGIC_ITEM_NAMES.has(itemKey(p)));
-    const own = resolveWeapons(parts, magic, ruleset, { army }).filter(
-      (w) =>
-        w.name !== "Hand Weapon" || parts.some((p) => /hand weapon/i.test(p)),
-    );
-    if (own.length) modelKit[profile] = own;
-  }
-  // a command group's items are the champion's (a standard's is the unit's)
-  // how many of an item are carried, when more than one ("Obsidian
-  // Lodestone*" ×2), by its name without the footnote mark
-  const bare = (/** @type {string} */ name) =>
-    withoutFootnote(name).toLowerCase();
-  const counts = new Map(
-    items
-      .filter((i) => !i.holder && (i.count ?? 1) > 1)
-      .map((i) => [bare(i.name), /** @type {number} */ (i.count)]),
-  );
-  const magicItems = resolveMagicItems(magicItemNames, ruleset).map((item) => {
-    const count = counts.get(bare(item.name));
-    const counted = count ? { ...item, count } : item;
-    return commandItems.has(item.name.toLowerCase()) && item.type !== "banner"
-      ? { ...counted, championOnly: true }
-      : counted;
-  });
+  const modelKit = modelKitOf(byModel, ruleset, army);
+  const magicItems = magicItemsOf(listed, ruleset);
   const specialRules = specialRulesOf({
     unit: u,
     rulesText,
@@ -668,20 +797,9 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const spellSelectionMode = deriveSpellSelectionMode(magicItems, specialRules);
 
   const mount = u.mount ? resolveMount(u.mount, ruleset) : null;
-  // a list that names no ranged weapon (the Waystalker's built-in Asrai
-  // longbow): the ranged weapons of the unit's own profile, for shooting only
   const listedKit = [...equipment, ...Object.values(byModel).flat()];
-  const profileKit =
-    stats.length === 1 &&
-    stats[0]?.equipment &&
-    resolveShootingWeapons(listedKit, ruleset).length === 0
-      ? stats[0].equipment.filter(
-          (/** @type {string} */ e) =>
-            resolveShootingWeapons([e], ruleset).length > 0,
-        )
-      : [];
   const shootingWeapons = shootingWeaponsOf({
-    equipment: [...listedKit, ...profileKit],
+    equipment: [...listedKit, ...profileShootingKit(listedKit, stats, ruleset)],
     rulesText,
     isWarMachine: (stats[0]?.troopType ?? []).includes("WM"),
     unitName: u.name || "",
@@ -697,57 +815,23 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     shootingWeapons,
   });
 
-  // a monster in the unit's own profile (a Dragon Mage's Sun Dragon) is
-  // ridden like a mount: its armour counts if it's better
-  const profileMonster = mount
-    ? null
-    : stats
-        .slice(1)
-        .map((l) => findMount(l.Name, ruleset))
-        .find((m) => m && ["monster", "howdah"].includes(mountKind(m) ?? ""));
-  // when the list names armour the app doesn't know (Thorgrim's Armour of
-  // Skaldour), the save the unit's data gives; never when it names none
-  const armourSave =
-    computeArmourSave(
-      equipment,
-      armour,
-      magicItems,
-      mount ?? profileMonster ?? null,
-      specialRules,
-      stats,
-    ) ?? (armour.length > 0 && stats[0]?.as ? `${stats[0].as}+` : null);
-  // stats[0].Stomps / stats[0]["Impact-Hits"] are authoritative for supplement overrides
-  // (e.g. war-hydra-renegade has D3+1 stomps vs legacy D3 in the OWB fixture text).
-  const stomp = stats?.[0]?.Stomps ?? computeStomp(mount, specialRules);
-  const impactHits =
-    stats?.[0]?.["Impact-Hits"] ??
-    computeImpactHits(mount, specialRules) ??
-    magicItems.find((item) => item.impactHits)?.impactHits ??
-    null;
-  // the rule's name says the same value (its sheet's title: "Stomp Attacks
-  // (D3)", not the list's own text when the profile overrides it)
-  withValue(specialRules, "Stomp Attacks", stomp);
-  withValue(specialRules, "Impact Hits", impactHits);
-
-  // lores drive spell selection only; whether the unit picks spells is
-  // spellSelectionMode
-  const lores = loresOf(
+  const armourSave = armourSaveOf(
+    { equipment, armour, magicItems, mount, specialRules, stats },
+    ruleset,
+  );
+  const { stomp, impactHits } = trampleOf(
+    stats,
+    mount,
+    specialRules,
+    magicItems,
+  );
+  const { lores, isCaster, hatWizard } = castingOf(
     u,
     specialRules,
     [...equipment, rulesText].join(", "),
-    ruleset.loreRemaps,
+    spellSelectionMode,
+    ruleset,
   );
-  // a Wizarding Hat makes its wearer a Level 1 Wizard (a real Wizard keeps
-  // their own lores and level)
-  const hatWizard = spellSelectionMode.wizardingHat && lores.length === 0;
-  if (hatWizard) lores.push(...HAT_LORES);
-  else spellSelectionMode.wizardingHat = false;
-  const isCaster = lores.length > 0;
-  if (isCaster)
-    spellSelectionMode.spellLimit = spellLimitOf(
-      spellSelectionMode,
-      hatWizard ? 1 : u.wizardLevel,
-    );
 
   /** @type {Omit<import("../types").Unit, "unitStrength">} */
   const unit = {

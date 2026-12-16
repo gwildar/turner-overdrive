@@ -1,18 +1,6 @@
 /**
  * An icon that opens a rule in the info sheet (the 🎺 for a musician's rule)
  */
-/**
- * Rules and items as chips on the units they belong to, each opening a
- * bottom-sheet modal with what it does at this step. A few rules players
- * must not miss (Impetuous, Terror…) also show their text under the chips.
- *
- *   const info = stepInfo(army, "declare-charges", "movement");
- *   html += unitChips(info, unit.id);        // under a unit in a panel
- *   html += renderUnitsPanel(army, info);    // units no panel showed
- *
- * The modal is installed once (installInfoModal, in main.js) and opens any
- * [data-info] chip from what renderChip registered for it.
- */
 import { escapeAttr, registerChip } from "../widgets/chip.js";
 import { plainChip } from "../rules/step-chips.js";
 

@@ -22,7 +22,11 @@ import { renderPledgesContext } from "../views/pledges.js";
 import { itemShownAt } from "../rules/items.js";
 import { hasRulesAt } from "./special-rules-context.js";
 import { renderUnitsPanel } from "../views/units-panel.js";
-import { renderArmyStatus, renderLossesPanel, regrowBands } from "./losses.js";
+import {
+  renderArmyStatus,
+  renderLossesPanel,
+  regrowBands,
+} from "../views/losses.js";
 import { renderFleeContext } from "../views/flee.js";
 import { renderScoringUI } from "../screens/scoring.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";

@@ -16,7 +16,7 @@ import { renderCombatWeaponsContext } from "../context/combat-card.js";
 import { renderDefensiveStatsContext } from "../context/your-units.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { bindFormationControls } from "../views/formation-controls.js";
-import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
+import { renderArmyStatus, renderLossesPanel } from "../views/losses.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
 import { setStepInfo, resetCoverage } from "../views/chip-coverage.js";
 import { opponentPhaseInfo } from "../rules/step-chips.js";

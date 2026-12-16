@@ -12,7 +12,7 @@ import {
   saveBlessingGained,
   saveUnitStatus,
 } from "../state.js";
-import { bindLossFolds } from "../context/losses.js";
+import { bindLossFolds } from "./losses.js";
 import { bindEffectControls } from "./effects-panels.js";
 import { dataOf } from "../dom.js";
 import { fleeingLosesBlessing } from "../context/blessing.js";

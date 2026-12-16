@@ -23,7 +23,7 @@ import { stepInfo } from "../rules/step-chips.js";
 import { leadershipView } from "../context/leadership-panel.js";
 import { combatView, blessingControl } from "../context/combat-card.js";
 import { defensiveView } from "../context/your-units.js";
-import { lossesView, armyStatusView, regrowBands } from "../context/losses.js";
+import { lossesView, armyStatusView, regrowBands } from "../views/losses.js";
 import { movementStatsView, reserveMoveView } from "../context/movement.js";
 import { chargeView } from "../views/charge.js";
 import { fleeView } from "../views/flee.js";

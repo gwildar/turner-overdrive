@@ -7,7 +7,7 @@
  */
 import { renderPanel } from "../widgets/render.js";
 import { rowOf } from "./row-view.js";
-import { renderMiscastTable } from "./miscast.js";
+import { renderMiscastTable } from "../views/miscast.js";
 import { magicRulesAt } from "./special-rules-context.js";
 import {
   castableSpells,

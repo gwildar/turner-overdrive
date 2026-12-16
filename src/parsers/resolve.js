@@ -7,6 +7,7 @@ import {
 } from "../data/supplements/index.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
 import { UNIT_STATS, UNIT_ALIASES } from "../data/units.js";
+import { withoutArmyTag, withoutFootnote } from "../utils/kit.js";
 
 // Index: lowercased id/alias → rule object. O(1) lookup in resolveSpecialRules.
 /** @param {import("../types").SpecialRule[]} rules */
@@ -234,7 +235,7 @@ export function isDiceMovement(m) {
  * @param {string} name
  */
 export function normaliseItemName(name) {
-  return itemKey(name.replace(/\s*\(.*$/, "").replace(/\*$/, ""));
+  return itemKey(withoutFootnote(name.replace(/\s*\(.*$/, "")));
 }
 
 /**
@@ -283,16 +284,14 @@ export function resolveSpecialRules(rulesString, ruleset = CORE_RULESET) {
     // Strip * or ** before or after ("*Giant Attacks", "Aquatic**"): OWB's
     // footnote markers for conditional rules
     // and quotes round a rule's name ("“Hold the Line!”")
-    const part = rawPart
-      .replace(/^\*+|\*+$/g, "")
-      .trim()
+    const part = withoutFootnote(rawPart)
       .replace(/^[\u201C"]+|[\u201D"]+$/g, "")
       // and before a bracket: '"Fight Me!" (Giant Slayer)', its opening
       // quote already gone
       .replace(/[\u201D"]+(?=\s*\()/g, "")
       .trim();
     // Strip {annotation} (e.g. "{renegade}", "{dark elves}") for fallback lookup
-    const cleanPart = part.replace(/\s*\{[^}]*\}/g, "").trim();
+    const cleanPart = withoutArmyTag(part);
 
     // Look up in rule index. Check annotated form first (so variant-specific
     // aliases like "Murderous {renegade}" resolve before falling back to the standard

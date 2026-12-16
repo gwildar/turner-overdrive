@@ -11,6 +11,7 @@ import {
   parseBonusInt,
   resolveUnitEntry,
 } from "./resolve.js";
+import { withoutArmyTag } from "../utils/kit.js";
 
 /** @typedef {import("./resolve.js").Ruleset} Ruleset */
 
@@ -156,7 +157,7 @@ export function findMount(name, ruleset = CORE_RULESET) {
   return {
     // The army list's name ("Scourgerunner Chariot", not the profile line's
     // "Chariot"; "Flamespyre Phoenix", not "Flamespyre Phoenix (Mount)")
-    name: name.replace(/\s*\{[^}]*\}/g, "").trim(),
+    name: withoutArmyTag(name),
     // A random mover's M is dice ("3D6"): no fixed Movement
     m: isDiceMovement(motiveProfile.M) ? null : parseInt(motiveProfile.M, 10),
     mDice: isDiceMovement(motiveProfile.M) ? motiveProfile.M : null,

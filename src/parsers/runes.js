@@ -5,6 +5,8 @@
  * What each rune does is data on its item (`rune`, `runeMod`, `statMods`).
  */
 
+import { withoutFootnote } from "../utils/kit.js";
+
 /**
  * How many of each rune a list gives (Old World Builder's `amount`, or the
  * rune named again), keyed by name without a footnote mark ("Rune of Fury*")
@@ -14,7 +16,7 @@ function runeCounts(items) {
   /** @type {Map<string, number>} */
   const counts = new Map();
   for (const i of items) {
-    const key = i.name.replace(/\*+$/, "").trim().toLowerCase();
+    const key = withoutFootnote(i.name).toLowerCase();
     counts.set(key, (counts.get(key) ?? 0) + (i.count ?? 1));
   }
   return counts;

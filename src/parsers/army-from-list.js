@@ -51,6 +51,11 @@ import { getSupplementVersion } from "../state.js";
 import { combatKitOf, fightersOf } from "./profiles.js";
 import { applyRunes } from "./runes.js";
 import { displayUnitName } from "../utils/unit-name.js";
+import {
+  withoutArmyTag,
+  withoutFootnote,
+  withoutBrackets,
+} from "../utils/kit.js";
 
 // by the item resolver's key: "Spear of Kurnous" is "The Spear of Kurnous"
 const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => itemKey(i.name)));
@@ -113,9 +118,8 @@ function sharesAWord(a, b) {
   /** @param {string} s */
   const words = (s) =>
     new Set(
-      String(s)
+      withoutArmyTag(String(s))
         .toLowerCase()
-        .replace(/\{[^}]*\}/g, "")
         .split(/[^a-z\u00C0-\u024F']+/)
         .filter((w) => w.length > 2 && !["of", "the", "and"].includes(w))
         .map((w) =>
@@ -177,8 +181,7 @@ function shootingWeaponsOf({
   // A rule arms the unit only when the rule is the weapon ("Fiery
   // Breath"): a rule that merely mentions one ("Mercenary Handgun Drill")
   // doesn't
-  const rulesForWeapons = rulesText
-    .replace(/\([^)]*\)/g, "")
+  const rulesForWeapons = withoutBrackets(rulesText)
     .split(",")
     .map((r) => r.trim())
     .filter((r) => r && getWeapon(ruleset.rangedWeapons, r.toLowerCase()));
@@ -203,7 +206,7 @@ function shootingWeaponsOf({
   // a mount's rule that is a shooting attack (a Mortis Engine's Wailing
   // Dirge); not its breath weapon, which comes from mount.breath
   const mountRules = (mount?.rules ?? [])
-    .map((/** @type {string} */ r) => r.replace(/\([^)]*\)/g, "").trim())
+    .map((/** @type {string} */ r) => withoutBrackets(r))
     .filter(
       (/** @type {string} */ r) =>
         r.toLowerCase() !== mount.breath?.toLowerCase() &&
@@ -405,14 +408,7 @@ function factionLoresOf(rulesText, loreRemaps) {
   const found = [];
   for (const rule of rulesText ? rulesText.split(",") : []) {
     const key =
-      LORE_NAME_TO_KEY[
-        rule
-          .trim()
-          .replace(/\s*\{[^}]*\}/g, "")
-          .replace(/\*$/, "")
-          .trim()
-          .toLowerCase()
-      ];
+      LORE_NAME_TO_KEY[withoutFootnote(withoutArmyTag(rule)).toLowerCase()];
     if (key && !found.includes(key)) found.push(key);
   }
   return found.map((l) => loreRemaps[l] || l);
@@ -443,7 +439,7 @@ function displayNameOf(unit, stats) {
     )
       name = displayUnitName(formatUnitName(unit.name), 1);
   }
-  return (name || unit.name || "Unit").replace(/\{[^}]*\}/g, "").trim();
+  return withoutArmyTag(name || unit.name || "Unit");
 }
 
 /**
@@ -473,11 +469,7 @@ function parseDetachment(det, ruleset) {
  * @returns {{ shared: string[], byModel: Record<string, string[]> }}
  */
 function splitModelKit(equipment, stats) {
-  const bare = (/** @type {string} */ n) =>
-    n
-      .replace(/\s*\([^)]*\)/g, "")
-      .trim()
-      .toLowerCase();
+  const bare = (/** @type {string} */ n) => withoutBrackets(n).toLowerCase();
   // the unit's own models, not a mount's line (T "-" or "(+N)", Ld "-"):
   // "Horns of Stone (Stonehorn)" is the mount's weapon, as before
   const models = stats.filter(
@@ -625,7 +617,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   for (const item of items.filter((i) => i.holder)) {
     magicItemNames.push(`${item.name} (${item.holder})`);
     // without a footnote mark ("Rune of Fury*"), as its item is named
-    commandItems.add(item.name.replace(/\*+$/, "").trim().toLowerCase());
+    commandItems.add(withoutFootnote(item.name).toLowerCase());
   }
 
   // A list that names no equipment at all (Battle Builder's Merwyrm): the
@@ -653,7 +645,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   // how many of an item are carried, when more than one ("Obsidian
   // Lodestone*" ×2), by its name without the footnote mark
   const bare = (/** @type {string} */ name) =>
-    name.replace(/\*+$/, "").trim().toLowerCase();
+    withoutFootnote(name).toLowerCase();
   const counts = new Map(
     items
       .filter((i) => !i.holder && (i.count ?? 1) > 1)

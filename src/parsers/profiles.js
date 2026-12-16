@@ -20,6 +20,7 @@ import { longestKeyIn } from "./weapons.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { findRule } from "../data/special-rules.js";
 import { troopTypeOf } from "../core/rules/ranks.js";
+import { withoutArmyTag, withoutBrackets } from "../utils/kit.js";
 
 export const HAND_WEAPON = {
   name: "Hand Weapon",
@@ -744,15 +745,13 @@ function extractCombatRules(unit) {
   for (const rule of unit.specialRules || []) {
     // a war machine's crew fight with their own weapons, not the cannon's
     if (isMachineWeaponRule(unit, rule.displayName || "")) continue;
-    const lower = (rule.displayName || "")
-      .toLowerCase()
-      .replace(/\s*\([^)]*\)/g, "")
-      .replace(/\s*\{[^}]*\}/g, "")
-      .trim();
+    const lower = withoutArmyTag(
+      withoutBrackets(rule.displayName || ""),
+    ).toLowerCase();
     const data = ruleData(rule);
     // a rule changing its attacks is on the card however it's timed
     if (data.combatCard) {
-      results.push(rule.displayName.replace(/\s*\{[^}]*\}/g, "").trim());
+      results.push(withoutArmyTag(rule.displayName));
       continue;
     }
     if (!actsInCombat(data)) continue;
@@ -768,7 +767,7 @@ function extractCombatRules(unit) {
     // in the turns its data gives: here only those that can't, a rule
     // resolved without an id ("Strike First (Orion)") or one labelled
     if (rule.id && !label) continue;
-    results.push(rule.displayName.replace(/\s*\{[^}]*\}/g, "").trim() + label);
+    results.push(withoutArmyTag(rule.displayName) + label);
   }
   // Charge rules the mount brings (e.g. a Bretonnian Warhorse's Counter Charge
   // and First Charge). Strike First is labelled because it only affects the mount.

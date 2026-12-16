@@ -4,7 +4,8 @@
  * and the Ld pill
  */
 import { rulesOf } from "../utils/characters.js";
-import { registerChip, ruleIcon } from "./chips.js";
+import { registerChip } from "../widgets/chip.js";
+import { ruleIcon } from "./chips.js";
 import { findRule } from "../data/special-rules.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { buildLeadershipAids } from "./leadership-data.js";

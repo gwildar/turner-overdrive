@@ -113,7 +113,7 @@ it("every rule and item of a chip step is a chip on the page", () => {
 });
 
 it("a chip opens its rule in the sheet; ✕ closes it", async () => {
-  const { installInfoModal } = await import("../context/chips.js");
+  const { installInfoModal } = await import("../tools/info-sheet.js");
   installInfoModal();
   localStorage.clear();
   saveCharacterAssignments({});

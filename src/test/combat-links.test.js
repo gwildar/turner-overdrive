@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { defined, findAll } from "./typed.js";
 import { byId } from "../dom.js";
 import { renderGameScreen } from "../screens/game.js";
-import { installInfoModal } from "../context/chips.js";
+import { installInfoModal } from "../tools/info-sheet.js";
 import { getAllSubPhases } from "../phases.js";
 import {
   savePhaseIndex,

@@ -4,10 +4,10 @@
  * a rule or an item: icons and colours come with the data.
  * (docs/superpowers/specs/2026-12-15-shared-blocks-design.md)
  */
-import { renderChip, chipsHtml, escapeAttr } from "../context/chips.js";
-import { effectLines } from "../context/effects.js";
-import { renderRulesTable } from "../context/rules-table.js";
-import { subFold } from "../context/panel.js";
+import { renderChip, chipsHtml, escapeAttr } from "./chip.js";
+import { effectLines } from "./effect-lines.js";
+import { renderRulesTable } from "./rules-table.js";
+import { subFold } from "./panel.js";
 import { blastTemplateButton } from "../tools/launchers.js";
 
 /** @typedef {import("../types").Tint} Tint */

@@ -261,7 +261,7 @@ describe("the gaps", () => {
   });
 
   it("a Wight Lord BSB's 🚩 is the Wight Banner", async () => {
-    const { installInfoModal } = await import("../context/chips.js");
+    const { installInfoModal } = await import("../tools/info-sheet.js");
     installInfoModal();
     saveCharacterAssignments({});
     const army = loadArmy("bretonnia");
@@ -281,7 +281,7 @@ describe("the gaps", () => {
   });
 
   it("in a Troll Horde, the Troll Hag's line names Oi! Dis Way!; Troll units show no 🧌 Ld", async () => {
-    const { installInfoModal } = await import("../context/chips.js");
+    const { installInfoModal } = await import("../tools/info-sheet.js");
     installInfoModal();
     saveCharacterAssignments({});
     const army = loadArmy("trolls");

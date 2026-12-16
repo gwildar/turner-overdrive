@@ -16,11 +16,7 @@ import {
   getIsOpponentTurn,
   getFirstTurn,
 } from "../state.js";
-import { troopTypeEntry } from "../data/troop-types.js";
 
-/** Monstrous creatures and behemoths (not chariots, howdahs or cavalry) */
-const isMonsterType = (/** @type {string | null | undefined} */ t) =>
-  troopTypeEntry(t)?.group === "monster";
 import {
   COMMAND_BUFFS,
   START_OF_TURN_ROLLS,
@@ -32,9 +28,15 @@ import { renderPanel } from "../widgets/render.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
-import { plainChip, claimChip, escapeAttr } from "./chips.js";
+import { plainChip, claimChip } from "./chips.js";
+
+import { troopTypeEntry } from "../data/troop-types.js";
 
 /** @typedef {import("../state.js").ActiveEffect} ActiveEffect */
+
+/** Monstrous creatures and behemoths (not chariots, howdahs or cavalry) */
+const isMonsterType = (/** @type {string | null | undefined} */ t) =>
+  troopTypeEntry(t)?.group === "monster";
 
 /**
  * A monster: a monstrous creature or behemoth, or a model riding one
@@ -47,13 +49,6 @@ import { plainChip, claimChip, escapeAttr } from "./chips.js";
 const isMonster = (unit) =>
   (unit.stats?.[0]?.troopType ?? []).some(isMonsterType) ||
   isMonsterType(unit.mount?.troopType);
-
-const UNTIL = {
-  turn: "until the end of the turn",
-  "next-start": "until your next Start of Turn",
-  dispelled: "Remains in Play",
-  moves: "until the unit moves",
-};
 
 /**
  * Whether an effect still applies now
@@ -104,24 +99,6 @@ function endEffect(id) {
  */
 function effectsOn(unitIds, only = () => true) {
   return activeEffects().filter((e) => unitIds.includes(e.unitId) && only(e));
-}
-
-/**
- * Effects as reminder lines: ⚡ an ability, 🔮 a spell; ✕ ends one
- * @param {ActiveEffect[]} effects
- */
-export function effectLines(effects) {
-  if (effects.length === 0) return "";
-  return `<div class="mt-1 space-y-0.5">${effects
-    .map(
-      (e) => `
-    <div class="flex items-start gap-1.5 text-[11px] leading-snug rounded px-1.5 py-0.5 ${e.source === "spell" ? "bg-wh-magic/10 text-wh-magic" : "bg-wh-accent/10 text-wh-accent"}">
-      <span aria-hidden="true">${e.source === "spell" ? "\u{1F52E}" : "⚡"}</span>
-      <span class="flex-1"><span class="font-semibold">${e.name}:</span> <span class="text-wh-text">${e.effect}</span> <span class="text-wh-muted">· ${UNTIL[e.until]}</span></span>
-      <button type="button" data-effect-end="${escapeAttr(e.id)}" class="text-wh-muted hover:text-wh-text" title="End ${escapeAttr(e.name)}" aria-label="End ${escapeAttr(e.name)}">✕</button>
-    </div>`,
-    )
-    .join("")}</div>`;
 }
 
 /**

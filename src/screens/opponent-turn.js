@@ -1,4 +1,4 @@
-import { setPanelPhase } from "../context/panel.js";
+import { setPanelPhase } from "../widgets/panel.js";
 import { PHASES } from "../phases.js";
 import { getAllSubPhases } from "../phases.js";
 import {
@@ -17,7 +17,7 @@ import { renderDefensiveStatsContext } from "../context/your-units.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { bindFormationControls } from "../context/formation.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
-import { renderSpecialFeaturesTable } from "../context/scenario-context.js";
+import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
 import {
   setStepInfo,
   opponentPhaseInfo,

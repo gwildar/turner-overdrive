@@ -10,6 +10,7 @@ import {
   SUPPLEMENT_VERSIONS,
   SUPPLEMENT_RULES,
 } from "../data/supplements/index.js";
+import { MAGIC_ITEMS } from "../data/magic-items.js";
 
 /** @typedef {{ rules?: string[], notes?: string[] }} Stated */
 
@@ -69,6 +70,33 @@ function checkStated(entries) {
   return problems;
 }
 
+/**
+ * Magic weapons (not runes, which are Task 5's) and where each states
+ * rules: the item if it has a combat profile, each profile, its shot
+ * @returns {[string, Stated & { missing?: boolean }][]}
+ */
+const magicWeaponsStated = () =>
+  MAGIC_ITEMS.filter(
+    (i) =>
+      i.type === "weapon" &&
+      !i.rune &&
+      (i.s || i.profiles || i.ranged || i.phases?.includes("shooting")),
+  ).flatMap((i) => [
+    ...(i.s || i.profiles || !i.ranged
+      ? [/** @type {[string, any]} */ ([i.name, i])]
+      : []),
+    ...(i.profiles ?? []).map(
+      (/** @type {any} */ p) =>
+        /** @type {[string, any]} */ ([`${i.name}/${p.name}`, p]),
+    ),
+    ...(i.ranged
+      ? [/** @type {[string, any]} */ ([`${i.name} (shot)`, i.ranged])]
+      : []),
+  ]);
+
+/** @param {string} n */
+const optionA = (n) => /^S[+\d]|^AP /.test(n) || / only\.$/.test(n);
+
 describe("weapon data", () => {
   it("ranged weapons state their rules and notes", () =>
     expect(checkStated(statedIn(RANGED_WEAPONS))).toEqual([]));
@@ -83,4 +111,16 @@ describe("weapon data", () => {
         ]),
       ),
     ).toEqual([]));
+  it("magic weapons state their rules and notes", () => {
+    const stated = magicWeaponsStated();
+    expect(
+      stated.filter(([, s]) => !Array.isArray(s.rules)).map(([w]) => w),
+    ).toEqual([]);
+    expect(checkStated(stated)).toEqual([]);
+    expect(
+      stated.flatMap(([w, s]) =>
+        (s.notes ?? []).filter(optionA).map((n) => `${w}: ${n}`),
+      ),
+    ).toEqual([]);
+  });
 });

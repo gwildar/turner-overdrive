@@ -7,6 +7,12 @@ const ITEMS = [
     points: 90,
     effect:
       "Magical Attacks, Monster Slayer, Requires Two Hands, Strike Last. Chracian Warhost only.",
+    rules: [
+      "Magical Attacks",
+      "Monster Slayer",
+      "Requires Two Hands",
+      "Strike Last",
+    ],
     phases: ["combat"],
     s: "S+3",
     ap: "-4",
@@ -17,6 +23,12 @@ const ITEMS = [
     points: 70,
     effect:
       "Magical Attacks, Monster Slayer, Requires Two Hands, Strike Last. Infantry or chariot only.",
+    rules: [
+      "Magical Attacks",
+      "Monster Slayer",
+      "Requires Two Hands",
+      "Strike Last",
+    ],
     phases: ["combat"],
     s: "S+3",
     ap: "-2",
@@ -26,6 +38,7 @@ const ITEMS = [
     type: "weapon",
     points: 50,
     effect: "Armour Bane (2), Extra Attacks (+D3), Magical Attacks.",
+    rules: ["Armour Bane (2)", "Extra Attacks (+D3)", "Magical Attacks"],
     phases: ["combat"],
     s: "S",
     attacks: "+D3",
@@ -37,7 +50,13 @@ const ITEMS = [
     effect:
       'Bow of Avelorn. Range 30", S5, AP -3. Cumbersome, Magical Attacks, Multiple Wounds (D3), Through & Through. Sea Guard Garrison only.',
     phases: ["shooting"],
-    ranged: { range: '30"', s: "5", ap: "-3" },
+    ranged: {
+      range: '30"',
+      s: "5",
+      ap: "-3",
+      rules: ["Cumbersome", "Magical Attacks", "Multiple Wounds (D3)"],
+      notes: ["Through & Through"],
+    },
   },
   {
     name: "Star Lance",
@@ -45,6 +64,7 @@ const ITEMS = [
     points: 45,
     effect:
       "Magical Attacks, Strike First. Cavalry or monster only. Only usable during a turn the wielder charged; otherwise must use hand weapon.",
+    rules: ["Magical Attacks", "Strike First"],
     phases: ["combat"],
     s: "S+3",
     ap: "-4",
@@ -57,13 +77,22 @@ const ITEMS = [
     effect:
       'Bow of Avelorn. Range 30", S+1. Magical Attacks. May make shooting attacks equal to Attacks characteristic. No modifiers for multiple shots.',
     phases: ["shooting"],
-    ranged: { range: '30"', s: "S+1", ap: "—" },
+    ranged: {
+      range: '30"',
+      s: "S+1",
+      ap: "—",
+      rules: ["Magical Attacks"],
+      notes: [
+        "Shots equal to the wielder's Attacks, with no Multiple Shots penalty.",
+      ],
+    },
   },
   {
     name: "Blade of Sea Gold",
     type: "weapon",
     points: 40,
     effect: "Magical Attacks, Multiple Wounds (D3). Sea Guard Garrison only.",
+    rules: ["Magical Attacks", "Multiple Wounds (D3)"],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -74,6 +103,8 @@ const ITEMS = [
     points: 20,
     effect:
       "Magical Attacks. When rolling To Wound, a roll of 4+ is always a success regardless of the target's Toughness.",
+    rules: ["Magical Attacks"],
+    notes: ["Wounds on 4+ whatever the Toughness."],
     phases: ["combat"],
     s: "S",
   },
@@ -83,6 +114,8 @@ const ITEMS = [
     points: 0,
     effect:
       "Killing Blow, Requires Two Hands. May re-roll any To Hit rolls of natural 1.",
+    rules: ["Killing Blow", "Requires Two Hands"],
+    notes: ["Re-roll To Hit rolls of 1."],
     phases: ["combat"],
     s: "S+2",
     ap: "-3",
@@ -93,6 +126,8 @@ const ITEMS = [
     points: 0,
     effect:
       "Armour Bane (1), Magical Attacks. Enemy models must re-roll a single successful To Hit roll against the wielder in Combat.",
+    rules: ["Armour Bane (1)", "Magical Attacks"],
+    notes: ["Enemies re-roll one successful To Hit roll against the wielder."],
     phases: ["combat"],
     s: "S+1",
     ap: "-2",

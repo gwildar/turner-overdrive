@@ -7,6 +7,10 @@ const ITEMS = [
     points: 75,
     effect:
       "Extra Attacks (+D3), Magical Attacks, Strike First. Every natural 1 To Hit results in a hit resolved against the wielder's own unit (or the wielder if not in a unit).",
+    rules: ["Extra Attacks (+D3)", "Magical Attacks", "Strike First"],
+    notes: [
+      "Each natural 1 To Hit hits the wielder's own unit (or the wielder).",
+    ],
     phases: ["combat"],
     s: "S+D3",
     ap: "-2",
@@ -18,6 +22,13 @@ const ITEMS = [
     points: 55,
     effect:
       "Armour Bane (1), Killing Blow, Magical Attacks, Requires Two Hands, Strike Last. Heralds of Darkness only.",
+    rules: [
+      "Armour Bane (1)",
+      "Killing Blow",
+      "Magical Attacks",
+      "Requires Two Hands",
+      "Strike Last",
+    ],
     phases: ["combat"],
     s: "S+2",
     ap: "-1",
@@ -27,6 +38,8 @@ const ITEMS = [
     type: "weapon",
     points: 45,
     effect: "Magical Attacks. The wielder gains +1 WS and +1 Initiative.",
+    rules: ["Magical Attacks"],
+    notes: ["+1 WS and +1 Initiative."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -37,6 +50,10 @@ const ITEMS = [
     points: 40,
     effect:
       "Magical Attacks. Any enemy model that suffers unsaved wounds must make a Toughness test. If failed, -1 Toughness (min 1) until end of turn.",
+    rules: ["Magical Attacks"],
+    notes: [
+      "A model it wounds tests Toughness or has -1 Toughness until the end of the turn.",
+    ],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -47,6 +64,10 @@ const ITEMS = [
     points: 35,
     effect:
       "Magical Attacks. For each Wound an enemy unit loses from this weapon, the wielder may apply +1 to their next Casting or Dispel roll.",
+    rules: ["Magical Attacks"],
+    notes: [
+      "Each Wound it causes gives +1 to the wielder's next Casting or Dispel roll.",
+    ],
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -57,6 +78,8 @@ const ITEMS = [
     points: 30,
     effect:
       "Armour Bane (1), Magical Attacks. Wolves of the Sea only. +1 To Hit whilst in a challenge.",
+    rules: ["Armour Bane (1)", "Magical Attacks"],
+    notes: ["+1 To Hit in a challenge."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -67,6 +90,7 @@ const ITEMS = [
     points: 25,
     effect:
       "Extra Attacks (+1), Magical Attacks. Infantry only. During the Command sub-phase, make a Leadership test. If passed, the character and their unit gain +D3 Movement (max 10) until next Start of Turn.",
+    rules: ["Extra Attacks (+1)", "Magical Attacks"],
     phases: ["combat", "strategy"],
     subPhases: ["command"],
     s: "S",
@@ -79,6 +103,8 @@ const ITEMS = [
     points: 20,
     effect:
       "Magical Attacks. Any enemy Wizard that suffers unsaved wounds immediately forgets a single spell (random) for the remainder of the game.",
+    rules: ["Magical Attacks"],
+    notes: ["A Wizard it wounds forgets a random spell."],
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -89,6 +115,8 @@ const ITEMS = [
     points: 0,
     effect:
       "Extra Attacks (+D3), Magical Attacks, Requires Two Hands. Strength modifier applies only against enemy models the wielder charged this turn.",
+    rules: ["Extra Attacks (+D3)", "Magical Attacks", "Requires Two Hands"],
+    notes: ["Its Strength bonus counts against models it charged this turn."],
     phases: ["combat"],
     s: "S+2",
     ap: "-1",

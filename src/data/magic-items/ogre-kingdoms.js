@@ -69,6 +69,10 @@ const ITEMS = [
     points: 90,
     effect:
       'Instead of normal attacks, may make a Thunderstrike: place 3" blast template over hit unit. Models underneath risk being hit.',
+    rules: [],
+    notes: [
+      'Instead of its attacks, it may make a Thunderstrike: a 3" blast template on an engaged enemy unit.',
+    ],
     phases: ["combat"],
     s: "S",
     ap: "—",
@@ -78,6 +82,7 @@ const ITEMS = [
     type: "weapon",
     points: 70,
     effect: "Requires Two Hands, Multiple Wounds (D3).",
+    rules: ["Multiple Wounds (D3)", "Requires Two Hands"],
     phases: ["combat"],
     s: "S+2",
     ap: "-3",
@@ -88,6 +93,7 @@ const ITEMS = [
     type: "weapon",
     points: 45,
     effect: "Killing Blow, Magical Attacks, Strike First.",
+    rules: ["Killing Blow", "Magical Attacks", "Strike First"],
     phases: ["combat"],
     s: "S",
     ap: "—",
@@ -98,6 +104,8 @@ const ITEMS = [
     points: 30,
     effect:
       "Emissaries of the Great Maw only. If the wielder causes one or more unsaved wounds during combat, they recover a single lost Wound.",
+    rules: [],
+    notes: ["If it causes an unsaved wound, the wielder heals 1 Wound."],
     phases: ["combat"],
     s: "S",
     ap: "—",

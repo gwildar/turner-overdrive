@@ -727,6 +727,10 @@ const SUPPLEMENT = {
       points: 90,
       effect:
         'Instead of attacking normally, may make a Thunderstrike: place a 3" blast template over the centre of an engaged enemy unit (no To Hit roll); models under it risk being hit.',
+      rules: [],
+      notes: [
+        'Instead of its attacks, it may make a Thunderstrike: a 3" blast template on an engaged enemy unit.',
+      ],
       phases: ["combat"],
       s: "S",
       ap: "—",

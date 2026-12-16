@@ -7,6 +7,8 @@ const ITEMS = [
     points: 80,
     effect:
       "Extra Attacks (+D6), Magical Attacks. Each natural 6 rolled for Extra Attacks causes -1 WS (min 1) for the remainder of the game.",
+    rules: ["Extra Attacks (+D6)", "Magical Attacks"],
+    notes: ["Each 6 rolled for its extra Attacks: -1 WS for the game."],
     phases: ["combat"],
     s: "S+2",
     ap: "-3",
@@ -18,6 +20,8 @@ const ITEMS = [
     points: 60,
     effect:
       "S equals the wielder's current Leadership. AP -3. Hatred (Empire), Magical Attacks, Poisoned Attacks.",
+    rules: ["Hatred (Empire)", "Magical Attacks", "Poisoned Attacks"],
+    notes: ["Strength equals the wielder's Leadership."],
     phases: ["combat"],
     s: "*",
     ap: "-3",
@@ -28,6 +32,8 @@ const ITEMS = [
     points: 50,
     effect:
       "Killing Blow, Magical Attacks. If the wielder kills an enemy character (including champions) in a challenge, they gain Terror for the remainder of the game.",
+    rules: ["Killing Blow", "Magical Attacks"],
+    notes: ["Killing a character in a challenge gives the wielder Terror."],
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -38,6 +44,8 @@ const ITEMS = [
     points: 40,
     effect:
       "Extra Attacks (+1), Magical Attacks, Requires Two Hands. May re-roll any To Wound rolls of natural 1.",
+    rules: ["Extra Attacks (+1)", "Magical Attacks", "Requires Two Hands"],
+    notes: ["Re-roll To Wound rolls of 1."],
     phases: ["combat"],
     s: "S+1",
     ap: "-2",
@@ -49,6 +57,10 @@ const ITEMS = [
     points: 40,
     effect:
       "Magical Attacks, Terror. The wielder causes Terror. Any enemy unit suffering unsaved wounds gains -1 Leadership (min 2) until end of turn.",
+    rules: ["Magical Attacks", "Terror"],
+    notes: [
+      "A unit it wounds has -1 Leadership (min 2) until the end of the turn.",
+    ],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -60,7 +72,13 @@ const ITEMS = [
     effect:
       'Range 24", S6, AP -3. Cumbersome, Magical Attacks, Multiple Wounds (2), Through & Through.',
     phases: ["combat", "shooting"],
-    ranged: { range: '24"', s: "6", ap: "-3" },
+    ranged: {
+      range: '24"',
+      s: "6",
+      ap: "-3",
+      rules: ["Cumbersome", "Magical Attacks", "Multiple Wounds (2)"],
+      notes: ["Through & Through"],
+    },
   },
   {
     name: "The Brass Cleaver",
@@ -68,6 +86,10 @@ const ITEMS = [
     points: 30,
     effect:
       "Magical Attacks. On a natural 6 To Wound, enemy cannot make armour, Ward, or Regeneration saves.",
+    rules: ["Magical Attacks"],
+    notes: [
+      "A natural 6 To Wound allows no armour, Ward or Regeneration save.",
+    ],
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -77,6 +99,7 @@ const ITEMS = [
     type: "weapon",
     points: 25,
     effect: "Armour Bane (1), Magical Attacks, Multiple Wounds (2).",
+    rules: ["Armour Bane (1)", "Magical Attacks", "Multiple Wounds (2)"],
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -87,6 +110,8 @@ const ITEMS = [
     points: 0,
     effect:
       "Armour Bane (1), Magical Attacks, Multiple Wounds (D3). Strength modifier applies only during a turn in which the wielder charged.",
+    rules: ["Armour Bane (1)", "Magical Attacks", "Multiple Wounds (D3)"],
+    notes: ["Its Strength bonus counts on a turn the wielder charged."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",

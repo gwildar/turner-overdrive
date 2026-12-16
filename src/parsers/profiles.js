@@ -87,7 +87,7 @@ export function findMagicWeapon(unit) {
         // (none for a weapon with profiles, which are used instead)
         s: item.s ?? "S",
         ap: item.ap || "—",
-        rules: item.effect ? [item.effect] : [],
+        rules: item.rules ?? [],
         notes: item.notes ?? [],
         magical: true,
         attacks: item.attacks || virtueAttacks || null,
@@ -221,7 +221,7 @@ function getChampionWeapons(unit) {
       name: item.name,
       s: item.s || "S",
       ap: item.ap || "—",
-      rules: item.effect ? [item.effect] : [],
+      rules: item.rules ?? [],
       notes: item.notes ?? [],
       attacks: item.attacks || null,
     }),

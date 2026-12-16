@@ -25,7 +25,8 @@ import {
   linkedNames,
   without,
 } from "../rules/weapon-rows.js";
-import { ruleLinkFor, weaponLinesOf } from "./weapon-lines.js";
+import { weaponLinesOf } from "./weapon-lines.js";
+import { ruleLinkFor } from "../../core/views/rule-link.js";
 import {
   aidLinesOf,
   cardContext,

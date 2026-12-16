@@ -7,6 +7,10 @@ const ITEMS = [
     points: 60,
     effect:
       "Killing Blow, Magical Attacks. When an enemy model takes unsaved wounds, it must pass a Toughness test or gain Strike Last (I reduced to 1) for the remainder of the game.",
+    rules: ["Killing Blow", "Magical Attacks"],
+    notes: [
+      "A model it wounds tests Toughness or has Strike Last for the game.",
+    ],
     phases: ["combat"],
     s: "S",
   },
@@ -15,6 +19,7 @@ const ITEMS = [
     type: "weapon",
     points: 55,
     effect: "Killing Blow on natural 5 or 6.",
+    rules: ["Killing Blow (5+)"],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -25,6 +30,8 @@ const ITEMS = [
     points: 45,
     effect:
       "Magical Attacks. If the wielder causes one or more unsaved wounds during the Combat phase, they recover a single lost Wound.",
+    rules: ["Magical Attacks"],
+    notes: ["If it causes an unsaved wound, the wielder heals 1 Wound."],
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -35,6 +42,8 @@ const ITEMS = [
     points: 40,
     effect:
       "Armour Bane (1), Magical Attacks. Cavalry or monster only. Only usable during the turn a charge occurs; otherwise must use hand weapon. May re-roll failed To Hit rolls.",
+    rules: ["Armour Bane (1)", "Magical Attacks"],
+    notes: ["Re-roll failed To Hit rolls."],
     phases: ["combat"],
     s: "S+2",
     ap: "-2",

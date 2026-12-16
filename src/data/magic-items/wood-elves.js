@@ -7,6 +7,8 @@ const ITEMS = [
     points: 65,
     effect:
       "Killing Blow, Magical Attacks. When rolling To Wound, a roll of 3+ is always a success regardless of the target's Toughness.",
+    rules: ["Killing Blow", "Magical Attacks"],
+    notes: ["Wounds on 3+ whatever the Toughness."],
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -18,7 +20,15 @@ const ITEMS = [
     effect:
       'Range 32", S+1, AP -2. Flaming Attacks, Magical Attacks, Multiple Wounds (2). Once per game, if the wielder did not move, may fire as a bolt thrower using Through & Through.',
     phases: ["shooting"],
-    ranged: { range: '32"', s: "S+1", ap: "-2" },
+    ranged: {
+      range: '32"',
+      s: "S+1",
+      ap: "-2",
+      rules: ["Flaming Attacks", "Magical Attacks", "Multiple Wounds (2)"],
+      notes: [
+        "Once a game, if the wielder didn't move, it shoots as a bolt thrower with Through & Through.",
+      ],
+    },
   },
   {
     name: "Blades of Loec",
@@ -26,6 +36,8 @@ const ITEMS = [
     points: 45,
     effect:
       "Extra Attacks (+D3), Magical Attacks, Requires Two Hands. May re-roll any failed rolls To Wound.",
+    rules: ["Extra Attacks (+D3)", "Magical Attacks", "Requires Two Hands"],
+    notes: ["Re-roll failed To Wound rolls."],
     phases: ["combat"],
     s: "S",
     attacks: "+D3",
@@ -36,6 +48,8 @@ const ITEMS = [
     points: 40,
     effect:
       "Magical Attacks. Enemy models must re-roll any successful Armour Save rolls against wounds caused by this weapon.",
+    rules: ["Magical Attacks"],
+    notes: ["The enemy re-rolls successful armour saves against it."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -47,7 +61,15 @@ const ITEMS = [
     effect:
       'Asrai longbow. Range 32", S, Armour Bane (1), Magical Attacks. May make shooting attacks equal to Attacks characteristic. No modifiers for multiple shots.',
     phases: ["shooting"],
-    ranged: { range: '32"', s: "S", ap: "—" },
+    ranged: {
+      range: '32"',
+      s: "S",
+      ap: "—",
+      rules: ["Armour Bane (1)", "Magical Attacks"],
+      notes: [
+        "Shots equal to the wielder's Attacks, with no Multiple Shots penalty.",
+      ],
+    },
   },
   {
     name: "Hunt Master's Pride",
@@ -55,6 +77,8 @@ const ITEMS = [
     points: 35,
     effect:
       "Magical Attacks, Multiple Wounds (2). Multiple Wounds only against monstrous infantry, monstrous cavalry, monstrous creatures, or behemoths. Orion's Wild Hunt only.",
+    rules: ["Magical Attacks", "Multiple Wounds (2)"],
+    notes: ["Multiple Wounds only against monstrous models and behemoths."],
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -64,6 +88,7 @@ const ITEMS = [
     type: "weapon",
     points: 25,
     effect: "Extra Attacks (+1), Flaming Attacks, Magical Attacks.",
+    rules: ["Extra Attacks (+1)", "Flaming Attacks", "Magical Attacks"],
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -76,7 +101,15 @@ const ITEMS = [
     effect:
       'Asrai longbow. Range 32", S. May re-roll a single failed To Hit roll during the Shooting phase. If the re-roll also fails, the wielder suffers a single S3 hit.',
     phases: ["shooting"],
-    ranged: { range: '32"', s: "S", ap: "—" },
+    ranged: {
+      range: '32"',
+      s: "S",
+      ap: "—",
+      rules: [],
+      notes: [
+        "Re-roll one failed To Hit roll; if it fails again, the wielder takes an S3 hit.",
+      ],
+    },
   },
   {
     name: "The Spear of Kurnous",
@@ -84,10 +117,17 @@ const ITEMS = [
     points: 0,
     effect:
       'Ranged (18"): S+1, AP -2. Combat: S+1, AP -2. Magical Attacks, Multiple Wounds (D3). Ranged shots use Through & Through (S reduced by -1 for each hit after the first).',
+    rules: ["Magical Attacks", "Multiple Wounds (D3)"],
     phases: ["shooting", "combat"],
     s: "S+1",
     ap: "-2",
-    ranged: { range: '18"', s: "S+1", ap: "-2" },
+    ranged: {
+      range: '18"',
+      s: "S+1",
+      ap: "-2",
+      rules: ["Magical Attacks", "Multiple Wounds (D3)"],
+      notes: ["Through & Through: -1 Strength for each hit after the first."],
+    },
   },
   {
     name: "Hawk's Talon",
@@ -95,13 +135,19 @@ const ITEMS = [
     points: 0,
     effect: 'Range 30", S, AP -1. Magical Attacks, Multiple Shots (D3+1).',
     phases: ["shooting"],
-    ranged: { range: '30"', s: "S", ap: "-1" },
+    ranged: {
+      range: '30"',
+      s: "S",
+      ap: "-1",
+      rules: ["Magical Attacks", "Multiple Shots (D3+1)"],
+    },
   },
   {
     name: "Spear of Talsyn",
     type: "weapon",
     points: 0,
     effect: "Armour Bane (1), Magical Attacks.",
+    rules: ["Armour Bane (1)", "Magical Attacks"],
     phases: ["combat"],
     s: "S",
     ap: "-1",

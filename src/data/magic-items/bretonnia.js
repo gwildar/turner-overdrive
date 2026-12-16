@@ -7,6 +7,12 @@ const ITEMS = [
     points: 60,
     effect:
       "Armour Bane (2), Furious Charge, Hatred (all enemies), Magical Attacks. Can only be used during a turn in which the wielder charged; otherwise must use hand weapon. Errantry Crusade only; cavalry or monster only.",
+    rules: [
+      "Armour Bane (2)",
+      "Furious Charge",
+      "Hatred (all enemies)",
+      "Magical Attacks",
+    ],
     phases: ["combat"],
     s: "S+2",
     ap: "-2",
@@ -18,6 +24,7 @@ const ITEMS = [
     points: 30,
     effect:
       "S+2, AP -3. Magical Attacks, Multiple Wounds (2), Requires Two Hands. Bretonnian Exiles only.",
+    rules: ["Magical Attacks", "Multiple Wounds (2)", "Requires Two Hands"],
     phases: ["combat"],
     s: "S+2",
     ap: "-3",
@@ -28,6 +35,12 @@ const ITEMS = [
     points: 25,
     effect:
       "Armour Bane (1), Immune to Psychology, Magical Attacks, Requires Two Hands.",
+    rules: [
+      "Armour Bane (1)",
+      "Immune to Psychology",
+      "Magical Attacks",
+      "Requires Two Hands",
+    ],
     phases: ["combat"],
     s: "S+2",
     ap: "-1",
@@ -38,6 +51,10 @@ const ITEMS = [
     points: 20,
     effect:
       "Magical Attacks. When a target suffers unsaved wounds, it must pass a Toughness test or suffer -1 to WS and Attacks (min 1) until end of next Combat phase.",
+    rules: ["Magical Attacks"],
+    notes: [
+      "A target it wounds tests Toughness or has -1 WS and -1 Attacks until after the next combat.",
+    ],
     phases: ["combat"],
     s: "S+1",
   },
@@ -47,6 +64,8 @@ const ITEMS = [
     points: 0,
     effect:
       "Two profiles, chosen at start of each combat round. Rapid Strikes: S user, AP -1, Extra Attacks (+D6), Magical Attacks. Deadly Blows: S+2, AP -1, Armour Bane (1), Magical Attacks, Multiple Wounds (2).",
+    rules: [],
+    notes: ["Choose a profile at the start of each round."],
     phases: ["combat"],
     profiles: [
       {
@@ -69,6 +88,7 @@ const ITEMS = [
     type: "weapon",
     points: 0,
     effect: "Magical Attacks, Monster Slayer, Multiple Wounds (2).",
+    rules: ["Magical Attacks", "Monster Slayer", "Multiple Wounds (2)"],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -225,6 +245,8 @@ const ITEMS = [
     type: "weapon",
     points: 70,
     effect: "Choose a profile at the start of each round of combat.",
+    rules: [],
+    notes: ["Choose a profile at the start of each round."],
     phases: ["combat"],
     profiles: [
       {
@@ -252,6 +274,8 @@ const ITEMS = [
     points: 60,
     effect:
       "Magical Attacks, Monster Slayer. Always Wounds on a 5+, regardless of target Toughness.",
+    rules: ["Magical Attacks", "Monster Slayer"],
+    notes: ["Wounds on 5+ whatever the Toughness."],
     phases: ["combat"],
     s: "S",
   },
@@ -261,6 +285,7 @@ const ITEMS = [
     points: 50,
     effect:
       "Magical Attacks. Cavalry or monster only. Only usable during the turn a charge occurs; otherwise must use hand weapon.",
+    rules: ["Magical Attacks"],
     phases: ["combat"],
     s: "S+3",
     ap: "-3",
@@ -272,6 +297,8 @@ const ITEMS = [
     points: 40,
     effect:
       "Magical Attacks. If an enemy character suffers one or more unsaved wounds, any magic weapon they carry is destroyed.",
+    rules: ["Magical Attacks"],
+    notes: ["An enemy character it wounds loses its magic weapon."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",

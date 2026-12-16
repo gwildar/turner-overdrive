@@ -18,6 +18,7 @@ import {
 } from "../../core/views/chip-coverage.js";
 import { plainChip, splitRules } from "../../core/rules/step-chips.js";
 import { roleTags } from "../../utils/roles.js";
+import { ruleLinkFor } from "../../core/views/rule-link.js";
 import {
   isBreath,
   isCumbersome,
@@ -33,7 +34,7 @@ import {
  * One weapon of a unit: BS, range, S, AP as cells, its rules as chips (on
  * your Shoot step) or a note, and its template button
  * @param {WeaponRow} r
- * @param {{ championBS: string | null, sharedRules?: Set<string>, specificRules?: Set<string> }} group
+ * @param {{ championBS: string | null, unitIds: string[], sharedRules?: Set<string>, specificRules?: Set<string> }} group
  * @returns {import("../../types").WeaponLine}
  */
 function weaponLine(r, group) {
@@ -88,9 +89,14 @@ function weaponLine(r, group) {
         ]
       : []),
   ];
+  const label = r.crewName ? `${w.name} (${r.crewName})` : w.name;
   return {
     cells,
-    name: r.crewName ? `${w.name} (${r.crewName})` : w.name,
+    // a magic weapon's name opens its item, on every step
+    name:
+      "magical" in w && w.magical
+        ? ruleLinkFor(w.name, label, group.unitIds[0] ?? "", r.unitName)
+        : label,
     chips,
     ...(notes.length ? { notes } : {}),
     ...(usesBlastTemplate(w) ? { template: { size: weaponBlastSize(w) } } : {}),

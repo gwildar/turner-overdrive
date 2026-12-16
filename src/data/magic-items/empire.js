@@ -7,6 +7,8 @@ const ITEMS = [
     points: 100,
     effect:
       "S, AP -2. Magical Attacks, Strike First. When rolling To Wound, a roll of 2+ is always a success regardless of the target's Toughness.",
+    rules: ["Magical Attacks", "Strike First"],
+    notes: ["Wounds on 2+ whatever the Toughness."],
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -17,6 +19,8 @@ const ITEMS = [
     points: 65,
     effect:
       "Two profiles, chosen each combat round. Single-Handed: S, Magical Attacks. Double-Handed: S10, AP -5, Magical Attacks, Multiple Wounds (D6), Requires Two Hands. When double-handed, the wielder makes only one attack.",
+    rules: [],
+    notes: ["Choose a profile each round of combat."],
     phases: ["combat"],
     profiles: [
       {
@@ -29,7 +33,12 @@ const ITEMS = [
         name: "Double-handed",
         s: "10",
         ap: "-5",
-        rules: ["Magical Attacks", "Requires Two Hands. One attack only."],
+        rules: [
+          "Magical Attacks",
+          "Multiple Wounds (D6)",
+          "Requires Two Hands",
+        ],
+        notes: ["The wielder makes one attack."],
       },
     ],
   },
@@ -39,6 +48,10 @@ const ITEMS = [
     points: 50,
     effect:
       "S+2, AP -2. Magical Attacks, Requires Two Hands, Strike Last. Each hit forces a Leadership test; if failed, the hit wounds automatically with no armour save (Regeneration and Ward saves allowed). If passed, roll To Wound as normal.",
+    rules: ["Magical Attacks", "Requires Two Hands", "Strike Last"],
+    notes: [
+      "Each hit: the target tests Leadership; if it fails, the hit wounds with no armour save.",
+    ],
     phases: ["combat"],
     s: "S+2",
     ap: "-2",
@@ -49,6 +62,8 @@ const ITEMS = [
     points: 50,
     effect:
       "S, AP -1. Armour Bane (1), Magical Attacks, Multiple Wounds (2). May re-roll any failed To Wound rolls.",
+    rules: ["Armour Bane (1)", "Magical Attacks", "Multiple Wounds (2)"],
+    notes: ["Re-roll failed To Wound rolls."],
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -59,6 +74,8 @@ const ITEMS = [
     points: 35,
     effect:
       "S, AP -1. Extra Attacks (+D3), Magical Attacks, Requires Two Hands. May re-roll failed To Hit rolls.",
+    rules: ["Extra Attacks (+D3)", "Magical Attacks", "Requires Two Hands"],
+    notes: ["Re-roll failed To Hit rolls."],
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -69,6 +86,8 @@ const ITEMS = [
     points: 30,
     effect:
       "S+1, AP -1. Armour Bane (1), Magical Attacks, Hatred (Undead). Undead cannot make Armour or Regeneration saves against wounds. Knightly Order only.",
+    rules: ["Armour Bane (1)", "Hatred (Undead)", "Magical Attacks"],
+    notes: ["Undead get no armour or Regeneration saves against it."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -79,6 +98,7 @@ const ITEMS = [
     points: 25,
     effect:
       'Range 36", S6, AP -2. Magical Attacks, Multiple Wounds (2). Commanders of the Empire only.',
+    rules: ["Magical Attacks", "Multiple Wounds (2)"],
     phases: ["shooting"],
     s: "6",
     ap: "-2",
@@ -89,6 +109,8 @@ const ITEMS = [
     points: 25,
     effect:
       'Range 36", S5, AP -2. Armour Bane (1), Magical Attacks, Multiple Wounds (D3). No -1 To Hit at Long Range. City-state of Nuln only.',
+    rules: ["Armour Bane (1)", "Magical Attacks", "Multiple Wounds (D3)"],
+    notes: ["No long range penalty."],
     phases: ["shooting"],
     s: "5",
     ap: "-2",
@@ -99,6 +121,8 @@ const ITEMS = [
     points: 0,
     effect:
       "Armour Bane (1), Killing Blow, Magical Attacks. May re-roll failed To Wound rolls against Beastmen Brayherds.",
+    rules: ["Armour Bane (1)", "Killing Blow", "Magical Attacks"],
+    notes: ["Re-roll failed To Wound rolls against Beastmen."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -108,6 +132,7 @@ const ITEMS = [
     type: "weapon",
     points: 0,
     effect: "Magical Attacks, Multiple Wounds (2), Requires Two Hands.",
+    rules: ["Magical Attacks", "Multiple Wounds (2)", "Requires Two Hands"],
     phases: ["combat"],
     s: "S+2",
     ap: "-2",

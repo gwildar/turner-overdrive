@@ -7,7 +7,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { importArmy, convertArmyFile } from "../army.js";
 import { CORE_RULESET } from "../parsers/resolve.js";
-import { resolveShootingWeapons, resolveWeapons } from "../parsers/weapons.js";
+import {
+  resolveMagicShootingWeapons,
+  resolveShootingWeapons,
+  resolveWeapons,
+} from "../parsers/weapons.js";
 import { loadArmy } from "./helpers.js";
 import { defined } from "./typed.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
@@ -170,5 +174,43 @@ describe("notes stay on their own weapon", () => {
     });
     const { shared } = splitWeaponRules([row("A."), row("B.")], []);
     expect(shared).toContain("Cumbersome");
+  });
+});
+
+describe("magic weapons state their rules", () => {
+  /** @param {any} i */
+  const effectIn = (i, /** @type {any} */ w) =>
+    Boolean(i.effect) && [...(w.rules ?? [])].includes(i.effect);
+
+  it("the Frontier Axe", () => {
+    const [axe] = resolveWeapons([], ["Frontier Axe"]);
+    expect(axe.rules).toEqual([
+      "Magical Attacks",
+      "Multiple Wounds (2)",
+      "Requires Two Hands",
+    ]);
+    expect(axe.notes).toEqual([]);
+  });
+
+  it("no resolved magic weapon carries its item's effect as a rule", () => {
+    const weapons = MAGIC_ITEMS.filter((i) => i.type === "weapon" && !i.rune);
+    for (const i of weapons) {
+      for (const w of resolveWeapons([], [i.name]).filter((w) => w.magical))
+        expect(effectIn(i, w), `${i.name} (combat)`).toBe(false);
+      for (const w of resolveMagicShootingWeapons([/** @type {any} */ (i)]))
+        expect(effectIn(i, w), `${i.name} (shooting)`).toBe(false);
+    }
+  });
+
+  it("off your Shoot step, a magic weapon's name opens its item", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const shooter = defined(army.units.find((u) => u.shootingWeapons?.length));
+    const lifetaker = defined(MAGIC_ITEMS.find((i) => i.name === "Lifetaker"));
+    shooter.shootingWeapons = resolveMagicShootingWeapons([
+      /** @type {any} */ (lifetaker),
+    ]);
+    expect(JSON.stringify(shootingView(army))).toContain(
+      'data-info=\\"item:Lifetaker\\"',
+    );
   });
 });

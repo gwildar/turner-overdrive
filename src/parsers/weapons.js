@@ -31,7 +31,7 @@ export function resolveWeapons(
         name: mi.name,
         s: mi.s,
         ap: mi.ap || "—",
-        rules: mi.effect ? [mi.effect] : [],
+        rules: mi.rules ?? [],
         notes: mi.notes ?? [],
         magical: true,
         attacks: mi.attacks || null,
@@ -211,10 +211,18 @@ export function resolveMagicShootingWeapons(
         profile?.range ?? item.ranged?.range ?? (range ? `${range}"` : "—"),
       s: profile?.s ?? item.ranged?.s ?? item.s ?? "S",
       ap: profile?.ap ?? item.ranged?.ap ?? item.ap ?? "—",
+      // its shot's rules: the ranged weapon table's, else its own shot's,
+      // else the item's (a bow with no combat use)
       rules: profile
-        ? [...(profile.rules || []), item.effect].filter(Boolean)
-        : [...(item.ranged?.rules ?? []), item.effect],
-      notes: profile ? (profile.notes ?? []) : (item.ranged?.notes ?? []),
+        ? (profile.rules ?? [])
+        : item.ranged
+          ? (item.ranged.rules ?? [])
+          : (item.rules ?? []),
+      notes: profile
+        ? [...(profile.notes ?? []), ...(item.notes ?? [])]
+        : item.ranged
+          ? (item.ranged.notes ?? [])
+          : (item.notes ?? []),
       magical: true,
       attacks: profile?.attacks ?? null,
     });

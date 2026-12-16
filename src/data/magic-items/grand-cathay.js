@@ -8,6 +8,12 @@ const ITEMS = [
     points: 75,
     effect:
       "Magical Attacks, Multiple Wounds (D3), Requires Two Hands, Strike Last.",
+    rules: [
+      "Magical Attacks",
+      "Multiple Wounds (D3)",
+      "Requires Two Hands",
+      "Strike Last",
+    ],
     phases: ["combat"],
     s: "10",
     ap: "-4",
@@ -18,6 +24,8 @@ const ITEMS = [
     points: 20,
     effect:
       "Extra Attacks (+1), Magical Attacks, Requires Two Hands. If the wielder is struck by a Killing Blow, roll a D6. On a 4+, the Killing Blow is parried and discarded with no further effect.",
+    rules: ["Extra Attacks (+1)", "Magical Attacks", "Requires Two Hands"],
+    notes: ["Struck by a Killing Blow: on a 4+ it is parried."],
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -29,6 +37,8 @@ const ITEMS = [
     points: 25,
     effect:
       "Armour Bane (1), Magical Attacks. Cavalry, monster or chariot only. A Cathayan lance's Strength and Armour Piercing modifiers apply only during a turn in which the wielder charged.",
+    rules: ["Armour Bane (1)", "Magical Attacks"],
+    notes: ["Its Strength and AP bonuses count on a turn the wielder charged."],
     phases: ["combat"],
     s: "S+1",
     ap: "-3",
@@ -39,6 +49,7 @@ const ITEMS = [
     points: 70,
     effect:
       "Armour Bane (1), Magical Attacks, Regeneration (5+). The wielder gains the Regeneration (5+) special rule.",
+    rules: ["Armour Bane (1)", "Magical Attacks", "Regeneration (5+)"],
     phases: ["combat"],
     s: "S+2",
     ap: "-2",
@@ -49,6 +60,7 @@ const ITEMS = [
     points: 65,
     effect:
       "Killing Blow, Magical Attacks, Requires Two Hands. The wielder strikes a Killing Blow on a natural 5 or 6 when making a roll To Wound, rather than the usual 6.",
+    rules: ["Killing Blow (5+)", "Magical Attacks", "Requires Two Hands"],
     phases: ["combat"],
     s: "S+2",
     ap: "-2",
@@ -59,6 +71,8 @@ const ITEMS = [
     points: 50,
     effect:
       "Magical Attacks, Multiple Wounds (2). Enemy models are not permitted a Ward or Regeneration save against an attack made with this weapon if the wielder rolls a natural 6 To Wound.",
+    rules: ["Magical Attacks", "Multiple Wounds (2)"],
+    notes: ["A natural 6 To Wound allows no Ward or Regeneration save."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -69,6 +83,8 @@ const ITEMS = [
     points: 45,
     effect:
       "Armour Bane (1), Flaming Attacks, Magical Attacks. Enemy models cannot make Regeneration saves against a wound caused by this weapon.",
+    rules: ["Armour Bane (1)", "Flaming Attacks", "Magical Attacks"],
+    notes: ["No Regeneration saves against it."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -78,6 +94,7 @@ const ITEMS = [
     type: "weapon",
     points: 35,
     effect: "Hatred (Warriors of Chaos), Magical Attacks.",
+    rules: ["Hatred (Warriors of Chaos)", "Magical Attacks"],
     phases: ["combat"],
     s: "S",
     ap: "-3",

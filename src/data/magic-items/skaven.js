@@ -8,6 +8,8 @@ const ITEMS = [
     points: 100,
     effect:
       "Magical Attacks, Multiple Wounds (D3). Infantry characters only. No armour, Ward or Regeneration saves permitted against wounds caused. During each Command sub-phase, roll a D3 — on a 1, the wielder suffers a single Wound.",
+    rules: ["Magical Attacks", "Multiple Wounds (D3)"],
+    notes: ["No armour, Ward or Regeneration saves."],
     phases: ["combat", "strategy"],
     subPhases: ["command"],
     s: "S+3",
@@ -17,6 +19,7 @@ const ITEMS = [
     type: "weapon",
     points: 50,
     effect: "Magical Attacks, Multiple Wounds (D3), Poisoned Attacks.",
+    rules: ["Magical Attacks", "Multiple Wounds (D3)", "Poisoned Attacks"],
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -27,6 +30,10 @@ const ITEMS = [
     points: 35,
     effect:
       "Magical Attacks. Any enemy model that suffers one or more unsaved wounds must immediately make a Toughness test. If failed, they suffer a -1 modifier to their Toughness characteristic (to a minimum of 1) for the remainder of the game.",
+    rules: ["Magical Attacks"],
+    notes: [
+      "A model it wounds tests Toughness or has -1 Toughness for the game.",
+    ],
     phases: ["combat"],
     s: "S+1",
   },
@@ -37,6 +44,11 @@ const ITEMS = [
     points: 25,
     effect:
       'Single use. 9" range. Target a specific model and make a To Hit roll. On success, centre a 3" blast template on the target. Any model under the template must pass an Initiative test or suffer 1 Wound. Magical Attacks, Move & Shoot.',
+    rules: ["Magical Attacks", "Move & Shoot"],
+    notes: [
+      "One use.",
+      'Hit a model, then centre a 3" blast on it: Initiative test or 1 Wound.',
+    ],
     phases: ["shooting"],
     extremely: true,
   },

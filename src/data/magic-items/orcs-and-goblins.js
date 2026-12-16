@@ -7,6 +7,15 @@ const ITEMS = [
     points: 75,
     effect:
       "Extra Attacks (+D6), Magical Attacks, Requires Two Hands, Strike Last. If a natural 6 is rolled for Extra Attacks, the weapon loses Extra Attacks at end of the current Combat phase.",
+    rules: [
+      "Extra Attacks (+D6)",
+      "Magical Attacks",
+      "Requires Two Hands",
+      "Strike Last",
+    ],
+    notes: [
+      "On a 6 for its extra Attacks, it loses them after this Combat phase.",
+    ],
     phases: ["combat"],
     s: "S+2",
     ap: "-2",
@@ -17,6 +26,12 @@ const ITEMS = [
     type: "weapon",
     points: 55,
     effect: "Killing Blow, Magical Attacks, Requires Two Hands, Strike Last.",
+    rules: [
+      "Killing Blow",
+      "Magical Attacks",
+      "Requires Two Hands",
+      "Strike Last",
+    ],
     phases: ["combat"],
     s: "S+2",
     ap: "-2",
@@ -27,6 +42,8 @@ const ITEMS = [
     points: 50,
     effect:
       "Magical Attacks, Requires Two Hands. The wielder gains +1 WS and +1 Initiative.",
+    rules: ["Magical Attacks", "Requires Two Hands"],
+    notes: ["+1 WS and +1 Initiative."],
     phases: ["combat"],
     s: "S+1",
     ap: "-2",
@@ -37,6 +54,11 @@ const ITEMS = [
     points: 40,
     effect:
       "Armour Bane (1), Magical Attacks. Cavalry, Monster, or Chariot only. S and AP modifiers apply only during a turn the wielder charged. Grants +1 Attack per rank the enemy unit possesses.",
+    rules: ["Armour Bane (1)", "Magical Attacks"],
+    notes: [
+      "Its Strength and AP bonuses count on a turn the wielder charged.",
+      "+1 Attack for each enemy rank.",
+    ],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -46,6 +68,7 @@ const ITEMS = [
     type: "weapon",
     points: 35,
     effect: "Magical Attacks.",
+    rules: ["Magical Attacks"],
     phases: ["combat"],
     s: "S+1",
     ap: "-3",
@@ -56,6 +79,8 @@ const ITEMS = [
     points: 30,
     effect:
       "Armour Bane (1), Magical Attacks. May re-roll failed To Hit rolls.",
+    rules: ["Armour Bane (1)", "Magical Attacks"],
+    notes: ["Re-roll failed To Hit rolls."],
     phases: ["combat"],
     s: "S+1",
   },
@@ -66,6 +91,10 @@ const ITEMS = [
     extremely: true,
     effect:
       "Goblin and Night Goblin Bosses only. S+1, AP -1. Magical Attacks. May re-roll failed To Wound if engaged with enemy flank; re-roll failed To Hit and To Wound if engaged with rear.",
+    rules: ["Magical Attacks"],
+    notes: [
+      "Fighting a flank: re-roll failed To Wound. Fighting the rear: re-roll failed To Hit and To Wound.",
+    ],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -77,6 +106,10 @@ const ITEMS = [
     points: 15,
     effect:
       "Goblin and Night Goblin Bosses only. Single use: S10, AP -3 and Strike First in the first round of combat; otherwise a hand weapon with Magical Attacks.",
+    rules: [],
+    notes: [
+      "The First round profile is used once, in the first round of combat.",
+    ],
     phases: ["combat"],
     profiles: [
       {
@@ -94,6 +127,8 @@ const ITEMS = [
     points: 0,
     effect:
       "Magical Attacks, Requires Two Hands. Ogdruz Swampdigga only. For each unsaved Wound inflicted, Ogdruz may recover a lost Wound.",
+    rules: ["Magical Attacks", "Requires Two Hands"],
+    notes: ["Each unsaved wound it causes heals the wielder 1 Wound."],
     phases: ["combat"],
     s: "S+2",
     ap: "-1",
@@ -103,6 +138,8 @@ const ITEMS = [
     type: "weapon",
     points: 0,
     effect: "Kiknik only. Choose a profile when the combat is chosen.",
+    rules: [],
+    notes: ["Choose a profile when the combat is chosen."],
     phases: ["combat"],
     profiles: [
       {

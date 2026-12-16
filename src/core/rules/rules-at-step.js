@@ -130,22 +130,29 @@ function buildUnitRules(unit) {
     }
   }
 
-  if (Array.isArray(unit.shootingWeapons)) {
-    for (const weapon of unit.shootingWeapons) {
-      if (weapon.name) {
-        unitRules.push(weapon.name);
-      }
-      if (weapon.rules?.length) {
-        unitRules.push(...weapon.rules);
-      }
-    }
+  /** @type {string[]} */
+  const shootingRules = [];
+  for (const weapon of unit.shootingWeapons ?? []) {
+    if (weapon.name) shootingRules.push(weapon.name);
+    shootingRules.push(...(weapon.rules ?? []));
   }
+  // a rule only its shooting weapons have is their shots', not its melee
+  // attacks' (a Drakegun's Flaming Attacks)
+  const key = (/** @type {string} */ r) => normaliseRuleName(r).toLowerCase();
+  const other = [...unitRules, ...(unit.mount?.rules ?? [])].map(key);
+  const shootingOnly = new Set(
+    shootingRules.map(key).filter((r) => !other.includes(r)),
+  );
+  unitRules.push(...shootingRules);
 
   injectUnitTroopTypeRules(unitRules, unit);
   injectMountRules(unitRules, unit);
   injectTerrorFear(unitRules);
-  return { unitRules, resolvedRules };
+  return { unitRules, resolvedRules, shootingOnly };
 }
+
+/** The steps of the Combat phase, where shots don't count */
+const COMBAT_STEPS = new Set(["choose-fight"]);
 
 /**
  * Find the rule entries for a rule name. The unit's own resolved rule wins —
@@ -172,11 +179,14 @@ function findRulesForName(normName, resolvedRules, ruleset) {
 function* ruleEntries(army) {
   const ruleset = armyRuleset(army);
   for (const unit of army.units) {
-    const { unitRules, resolvedRules } = buildUnitRules(unit);
+    const { unitRules, resolvedRules, shootingOnly } = buildUnitRules(unit);
     for (const ruleName of unitRules) {
       const normName = normaliseRuleName(ruleName);
+      const shotsOnly = shootingOnly.has(normName.toLowerCase());
       for (const rule of findRulesForName(normName, resolvedRules, ruleset))
-        for (const phase of rule.phases) yield { unit, rule, phase };
+        for (const phase of rule.phases)
+          if (!(shotsOnly && COMBAT_STEPS.has(phase.subPhaseId)))
+            yield { unit, rule, phase };
     }
   }
 }

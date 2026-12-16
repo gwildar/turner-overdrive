@@ -5,8 +5,12 @@
  */
 export const WHATS_NEW = [
   {
-    title: `A Strip for Magic Banners`,
-    text: `A unit's magic banners now have a strip of their own under its stats, on a faint purple ground: one line each, with what it does. A Battle Standard Bearer who has joined the unit has its banner listed under the unit's, with its name. A lost Standard strikes through only the unit's own banner.`,
+    title: `Tap a Phase to Go There`,
+    text: `The phases along the top of the game screen are buttons now: in Combat, tap Movement to go straight to its first step. On your turn it skips steps your army doesn't use, as Next does; on your opponent's, it goes to that phase of their turn. The whole segment, bar and name, is the button, so it's easy to hit at the table.`,
+  },
+  {
+    title: `General, BSB and Wizard on Every Panel`,
+    text: `Every panel now marks a unit's 👑 GENERAL, 🚩 BSB and ✨ WIZARD after its name, as the combat card already did. Before, most panels showed the icon alone.`,
   },
 ];
 
@@ -15,6 +19,5 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `The Blessing of the Lady button now just reads "Blessing".`,
-  `A weapon's rules are the same size as the rest of its line.`,
+  `A unit's name and model count stay on one line; its role tags wrap under them when there isn't room.`,
 ];

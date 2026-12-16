@@ -46,9 +46,9 @@ exports[`de-renegade > your turn 1`] = `
 
 exports[`dwarfs-runes > the opponent's turn 1`] = `
 "## strategy cd6e8e52af003266
-## movement d2d0d064f36cf80b
+## movement 74bb383111c04961
 ## shooting 985afee1cb473583
-## combat 004f49d7bc799079
+## combat b0241d6d25d1bbb5
 ## scoring 59144d2c7961ec40"
 `;
 
@@ -60,9 +60,9 @@ exports[`dwarfs-runes > your turn 1`] = `
 ## movement / declare-charges dcb570cdbc75376c
 ## movement / compulsory-moves 7e0d4dbe7bd1eef1
 ## movement / remaining-moves 82eeee401b573e8b
-## shooting / shoot af161716b3ea602e
-## shooting / reserve-moves 798ed8604152e7f6
-## combat / choose-fight 291eb4998f14fe45
+## shooting / shoot 672bf458882adb5f
+## shooting / reserve-moves 0c9adddd6f273149
+## combat / choose-fight 9a0915d67fe1f50e
 ## scoring / scoring 58d1c4d06ad76c7b"
 `;
 

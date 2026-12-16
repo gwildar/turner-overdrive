@@ -230,6 +230,20 @@ export function plainChip(name, owner, label = owner, weapon = "") {
 }
 
 /**
+ * A weapon's items (a runic weapon's runes) as chips that open their
+ * sheets: "Rune of Fury ×2" opens Rune of Fury
+ * @param {string[]} names
+ * @param {string} owner
+ * @returns {Chip[]}
+ */
+export function itemChips(names, owner) {
+  return names.flatMap((name) => {
+    const chip = plainChip(name.replace(/ ×\d+$/, ""), owner);
+    return chip ? [{ ...chip, name }] : [];
+  });
+}
+
+/**
  * Chips for names a panel already has (a combat card's rules and items),
  * looked up in the step's info or, failing that, described plainly
  * @param {Chip[]} available - the unit's chips at this step
@@ -252,12 +266,13 @@ export function chipsForNames(available, names, fallback = () => null) {
 }
 
 /**
- * A weapon's rules split: those the app knows as chips that open them (named
- * as written: "Armour Bane (1)"), the rest as text ("Charge turn only")
+ * A weapon's rules (names, as its data gives them): each the app knows as a
+ * chip that opens it, named as written ("Armour Bane (1)"); one it has no
+ * text for stays as text
  * @param {string[]} rules
  * @returns {{ chips: Chip[], rest: string[] }}
  */
-export function splitRules(rules) {
+export function chipsOrText(rules) {
   /** @type {Chip[]} */
   const chips = [];
   /** @type {string[]} */

@@ -632,9 +632,8 @@ const SUPPLEMENT = {
       name: "Hailshot Blunderbuss",
       s: "3",
       ap: "-1",
-      rules: [
-        "Multiple Shots (D3)",
-        "Volley Fire",
+      rules: ["Multiple Shots (D3)", "Volley Fire"],
+      notes: [
         "No penalties for long range, Multiple Shots or Stand & Shoot. If 10+ models in the unit shoot the same target with Hailshot blunderbusses, re-roll To Wound rolls of a natural 1.",
       ],
       range: '12"',
@@ -661,6 +660,9 @@ const SUPPLEMENT = {
         "Cumbersome",
         "Move or Shoot",
         "Multiple Wounds (D6)",
+        "Indirect Fire",
+      ],
+      notes: [
         'Shoots like a stone thrower: 3" blast template, Black Powder Misfire table. Multiple Wounds (D6) only on the model under the central hole.',
       ],
       range: '12"-48"',
@@ -676,6 +678,9 @@ const SUPPLEMENT = {
         "Cumbersome",
         "Flaming Attacks",
         "Move or Shoot",
+        "Indirect Fire",
+      ],
+      notes: [
         'This weapon shoots like a stone thrower, using the Bombardment special rule, a 5" blast template and the Black Powder Misfire table. Any unit that suffers one or more unsaved wounds from this weapon must make a Panic test as if it had taken heavy casualties.',
       ],
       range: '12"-48"',
@@ -691,6 +696,9 @@ const SUPPLEMENT = {
         "Move or Shoot",
         "Multiple Wounds (D3+1)",
         "Quake",
+        "Indirect Fire",
+      ],
+      notes: [
         'Shoots like a stone thrower: 5" blast template, Black Powder Misfire table. Multiple Wounds (D3+1) only on the model under the central hole.',
       ],
       range: '12"-72"',

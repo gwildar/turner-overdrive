@@ -500,6 +500,8 @@ const ITEMS = [
     ap: "—",
     attacks: "+1",
     effect: `Rune of Fury (+1 Attacks) and Grudge Rune (may re-roll a single To Hit roll of a natural 1 in combat).`,
+    rules: [],
+    notes: ["Re-roll one To Hit roll of 1."],
     phases: ["combat"],
   },
 

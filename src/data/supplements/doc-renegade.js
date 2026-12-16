@@ -1446,9 +1446,8 @@ const SUPPLEMENT = {
       name: "Cannon of Khorne (Scatter Shot)",
       s: "4",
       ap: "-1",
-      rules: [
-        "Cumbersome",
-        "Needs More Nails",
+      rules: ["Cumbersome", "Needs More Nails"],
+      notes: [
         "Shoots like a cannon firing grapeshot. Misfire: this model loses a Wound. Front arc only.",
       ],
       range: '12"',
@@ -1464,6 +1463,9 @@ const SUPPLEMENT = {
         "Cumbersome",
         "Flaming Attacks",
         "Multiple Wounds (D3+1)",
+        "Indirect Fire",
+      ],
+      notes: [
         'Shoots like a stone thrower with a 3" template; Misfire: this model loses a Wound. Multiple Wounds only on the model under the central hole.',
       ],
     },
@@ -1473,8 +1475,8 @@ const SUPPLEMENT = {
       name: "Plaguesword",
       s: "S",
       ap: "-1",
-      rules: [
-        "Armour Bane (1)",
+      rules: ["Armour Bane (1)"],
+      notes: [
         "Regeneration saves are not permitted against wounds caused by this weapon (armour and Ward saves can be attempted as normal).",
       ],
     },
@@ -1500,9 +1502,8 @@ const SUPPLEMENT = {
       name: "Bloodflail",
       s: "S+2",
       ap: "-2",
-      rules: [
-        "Armour Bane (1)",
-        "Multiple Wounds (D3)",
+      rules: ["Armour Bane (1)", "Multiple Wounds (D3)"],
+      notes: [
         "Strength bonus and Armour Bane only against models it charged this turn.",
       ],
     },

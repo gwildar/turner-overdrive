@@ -2,7 +2,6 @@
  * A model's weapons from the list: combat and shooting profiles, magic weapons, and Poisoned Attacks
  */
 import { CORE_RULESET, lookupItem, normaliseItemName } from "./resolve.js";
-import { withImpliedRules } from "../utils/rules.js";
 
 /** @typedef {import("./resolve.js").Ruleset} Ruleset */
 
@@ -32,7 +31,8 @@ export function resolveWeapons(
         name: mi.name,
         s: mi.s,
         ap: mi.ap || "—",
-        rules: mi.effect ? [mi.effect] : [],
+        rules: mi.rules ?? [],
+        notes: mi.notes ?? [],
         magical: true,
         attacks: mi.attacks || null,
         reservedAttacks: mi.reservedAttacks || null,
@@ -69,8 +69,9 @@ export function resolveWeapons(
             s: p.s,
             ap: p.ap || "—",
             rules: [...(p.rules || []), ...(weapon.rules || [])],
+            notes: [...(p.notes ?? []), ...(weapon.notes ?? [])],
             magical: false,
-            attacks: null,
+            attacks: p.attacks ?? null,
             reservedAttacks: null,
             choiceOf: weapon.name,
             ...(weapon.chargeOnly ? { chargeOnly: true } : {}),
@@ -83,6 +84,7 @@ export function resolveWeapons(
           s: weapon.s,
           ap: weapon.ap || "—",
           rules: weapon.rules || [],
+          notes: weapon.notes ?? [],
           magical: false,
           attacks: weapon.attacks || null,
           reservedAttacks: weapon.reservedAttacks || null,
@@ -109,6 +111,7 @@ export function resolveWeapons(
       s: "S",
       ap: "—",
       rules: [],
+      notes: [],
       magical: false,
       attacks: null,
       reservedAttacks: null,
@@ -156,7 +159,8 @@ export function resolveShootingWeapons(
         weapons.push({
           ...bestWeapon,
           ap: bestWeapon.ap || "—",
-          rules: withImpliedRules(bestWeapon.rules || []),
+          rules: bestWeapon.rules || [],
+          notes: bestWeapon.notes ?? [],
           magical: false,
           attacks: bestWeapon.attacks || null,
         });
@@ -190,26 +194,26 @@ export function resolveMagicShootingWeapons(
     const profile =
       ruleset.rangedWeapons[item.name.toLowerCase()] ??
       ruleset.rangedWeapons[normaliseItemName(item.name)];
-    // 'Range 24"', 'Ranged (12"):' or '9" range'
-    const range =
-      profile?.range ??
-      item.effect
-        ?.match(/Range(?:d)? \(?(\d+)"|(\d+)" range/i)
-        ?.slice(1)
-        .find(Boolean) ??
-      null;
     weapons.push({
       ...(profile ?? {}),
       name: item.name,
       // its own ranged profile, if its data has one (a combat weapon's s
       // and ap are for combat: the Staff of the Lost Sun)
-      range:
-        profile?.range ?? item.ranged?.range ?? (range ? `${range}"` : "—"),
+      range: profile?.range ?? item.ranged?.range ?? item.range ?? "—",
       s: profile?.s ?? item.ranged?.s ?? item.s ?? "S",
       ap: profile?.ap ?? item.ranged?.ap ?? item.ap ?? "—",
+      // its shot's rules: the ranged weapon table's, else its own shot's,
+      // else the item's (a bow with no combat use)
       rules: profile
-        ? [...(profile.rules || []), item.effect].filter(Boolean)
-        : [...(item.ranged?.rules ?? []), item.effect],
+        ? (profile.rules ?? [])
+        : item.ranged
+          ? (item.ranged.rules ?? [])
+          : (item.rules ?? []),
+      notes: profile
+        ? [...(profile.notes ?? []), ...(item.notes ?? [])]
+        : item.ranged
+          ? (item.ranged.notes ?? [])
+          : (item.notes ?? []),
       magical: true,
       attacks: profile?.attacks ?? null,
     });

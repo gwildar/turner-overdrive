@@ -7,6 +7,8 @@ const ITEMS = [
     points: 70,
     effect:
       "Killing Blow, Magical Attacks, Strike Last. When making a roll To Wound, a roll of 2+ is always a success, regardless of the target's Toughness.",
+    rules: ["Killing Blow", "Magical Attacks", "Strike Last"],
+    notes: ["Wounds on 2+ whatever the Toughness."],
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -17,6 +19,8 @@ const ITEMS = [
     points: 65,
     effect:
       "Magical Attacks. No armour, Ward or Regeneration saves are permitted against wounds caused by the Sword of Ruin.",
+    rules: ["Magical Attacks"],
+    notes: ["No armour, Ward or Regeneration saves."],
     phases: ["combat"],
     s: "S",
     ap: "*",
@@ -28,7 +32,17 @@ const ITEMS = [
     effect:
       'Range 24", S3, AP -1. Armour Bane (1), Magical Attacks, Multiple Shots (D3+1), Poisoned Attacks.',
     phases: ["shooting"],
-    ranged: { range: '24"', s: "3", ap: "-1" },
+    ranged: {
+      range: '24"',
+      s: "3",
+      ap: "-1",
+      rules: [
+        "Armour Bane (1)",
+        "Magical Attacks",
+        "Multiple Shots (D3+1)",
+        "Poisoned Attacks",
+      ],
+    },
   },
   {
     name: "Whip of Agony",
@@ -36,6 +50,8 @@ const ITEMS = [
     points: 30,
     effect:
       "Magical Attacks, Strike First. High Beastmasters only. Any enemy model that suffers one or more unsaved wounds suffers a -1 modifier to its Toughness (min 1) for the remainder of the game.",
+    rules: ["Magical Attacks", "Strike First"],
+    notes: ["A model it wounds has -1 Toughness (min 1) for the game."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -171,6 +187,11 @@ const ITEMS = [
     points: 20,
     effect:
       "If an enemy model with 2+ Wounds suffers unsaved wounds from this weapon, it and its unit have -1 Initiative (min 1) for the rest of the game. The effect is lost if the wielder fails to wound its target.",
+    rules: [],
+    notes: [
+      "A model with 2+ Wounds it wounds, and its unit, have -1 Initiative for the game.",
+      "The penalty ends when the wielder fails to wound.",
+    ],
     phases: ["shooting"],
     s: "5",
     ap: "-1",

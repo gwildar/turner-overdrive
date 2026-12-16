@@ -44,32 +44,29 @@ function addAp(/** @type {string} */ ap, /** @type {number} */ n) {
 const label = ({ item, n }) => (n > 1 ? `${item.name} ×${n}` : item.name);
 
 /**
- * The weapon a rune changes, with its runes: the rules they add, and the
- * text of those the card can't show as a number
+ * The weapon a rune changes, with its runes: the rules and notes they add,
+ * and each rune as an item (its sheet has the rest)
  * @param {any} base
  * @param {{ item: import("../types").ResolvedMagicItem, n: number }[]} runes
  */
 function inscribe(base, runes) {
   let { s, ap } = base;
   const rules = [...(base.rules ?? [])];
+  const notes = [...(base.notes ?? [])];
   for (const { item, n } of runes) {
     s = addStrength(s, (item.runeMod?.s ?? 0) * n);
     ap = addAp(ap, (item.runeMod?.ap ?? 0) * n);
     rules.push(...(item.runeMod?.rules ?? []));
+    notes.push(...(item.runeMod?.notes ?? []));
   }
-  const notes = runes
-    .filter(({ item }) => !item.runeMod && !item.statMods && !item.ranged)
-    .map(({ item }) => `${item.name}: ${item.effect}`);
   return {
     ...base,
     name: `Runic ${base.name}`,
     s,
     ap,
-    rules: [
-      ...new Set(["Magical Attacks", ...rules]),
-      `Runes: ${runes.map(label).join(", ")}.`,
-      ...notes,
-    ],
+    rules: [...new Set(["Magical Attacks", ...rules])],
+    notes,
+    items: runes.map(label),
     magical: true,
   };
 }
@@ -130,7 +127,8 @@ export function applyRunes({ items, magicItems, weapons, shootingWeapons }) {
     .map(({ item }) => ({
       name: item.name,
       ...item.ranged,
-      rules: [...(item.ranged?.rules ?? []), item.effect],
+      rules: item.ranged?.rules ?? [],
+      notes: item.ranged?.notes ?? [],
       magical: true,
       attacks: null,
       crewName: "champion",

@@ -7,6 +7,12 @@ const ITEMS = [
     points: 60,
     effect:
       "Flaming Attacks, Killing Blow (Flammable units), Magical Attacks, Multiple Wounds (D3).",
+    rules: [
+      "Flaming Attacks",
+      "Killing Blow (Flammable units)",
+      "Magical Attacks",
+      "Multiple Wounds (D3)",
+    ],
     phases: ["combat"],
     s: "S+2",
     ap: "-1",
@@ -17,6 +23,8 @@ const ITEMS = [
     points: 50,
     effect:
       "Killing Blow, Magical Attacks. When a model takes unsaved wounds, it must pass a Strength test or suffer an additional wound.",
+    rules: ["Killing Blow", "Magical Attacks"],
+    notes: ["A model it wounds tests Strength or takes another wound."],
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -27,6 +35,8 @@ const ITEMS = [
     points: 35,
     effect:
       "Frenzy, Hatred (all enemies), Magical Attacks. The wielder cannot lose Frenzy.",
+    rules: ["Frenzy", "Hatred (all enemies)", "Magical Attacks"],
+    notes: ["The wielder never loses Frenzy."],
     phases: ["combat"],
     s: "S",
   },
@@ -36,6 +46,8 @@ const ITEMS = [
     points: 30,
     effect:
       "Magical Attacks. When rolling To Wound, a roll of 4+ is always a success regardless of the target's Toughness.",
+    rules: ["Magical Attacks"],
+    notes: ["Wounds on 4+ whatever the Toughness."],
     phases: ["combat"],
     s: "S+1",
   },

@@ -43,7 +43,11 @@ describe("from the rules comparison (npm run compare:rules)", () => {
       resolveWeapons(["Slashing talons"], [], undefined, {
         army: "lizardmen",
       })[0],
-    ).toMatchObject({ ap: "-3", rules: ["Multiple Wounds (D3) vs Monsters."] });
+    ).toMatchObject({
+      ap: "-3",
+      rules: ["Multiple Wounds (D3)"],
+      notes: ["Multiple Wounds against monsters only."],
+    });
   });
 
   it("a polearm's two profiles are rows the unit chooses between", () => {
@@ -426,7 +430,7 @@ describe("Dwarf runes are inscribed on a weapon", () => {
       ap: "-2",
     });
     expect(weapon.rules).toContain("Magical Attacks");
-    expect(weapon.rules.join(" ")).toMatch(/Alaric the Mad: No armour save/);
+    expect(weapon.items).toContain("Master Rune of Alaric the Mad");
   });
 
   it("an Engineer's runic handgun: Piercing +1 S, Rapid Fire's Multiple Shots (2)", () => {

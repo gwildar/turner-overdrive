@@ -3,38 +3,15 @@
  * their rules as chips on a chip step, else words that open the rule
  */
 import { getStepInfo } from "../../core/views/chip-coverage.js";
-import { plainChip, splitRules } from "../../core/rules/step-chips.js";
-import { registerChip, escapeAttr } from "../../widgets/chip.js";
+import {
+  itemChips,
+  plainChip,
+  chipsOrText,
+} from "../../core/rules/step-chips.js";
 import { normaliseRuleName } from "../../utils/rules.js";
+import { ruleLinkFor } from "../../core/views/rule-link.js";
 
 /** @typedef {import("../rules/weapon-rows.js").WeaponRow} WeaponRow */
-
-/**
- * A word that opens a rule (dotted underline): on a chip step the unit's
- * own chip for it ("Stomp Attacks (D3+1)"), else the rule; plain text if
- * the app has no text for it
- * @param {string} rule
- * @param {string} label
- * @param {string} hostId - the card's unit
- * @param {string} owner - whose rule
- * @param {string} [weapon] - the weapon it comes from, if only the weapon has it
- */
-export function ruleLinkFor(rule, label, hostId, owner, weapon = "") {
-  /** @param {string} n */
-  const base = (n) => normaliseRuleName(n).toLowerCase();
-  const chip =
-    // theirs, or their mount's (a Screaming Bell's Impact Hits)
-    (getStepInfo()?.get(hostId) ?? []).find(
-      (c) =>
-        base(c.name) === base(rule) &&
-        (c.units.includes(owner) || c.units.length > 0),
-    ) ?? plainChip(rule, "", "", weapon);
-  if (!chip) return label;
-  registerChip(chip);
-  // a magic item (a magic weapon's name, a banner) in the magic purple
-  const look = chip.kind === "item" ? " text-wh-item" : "";
-  return `<button type="button" data-info="${escapeAttr(chip.key)}" class="underline decoration-dotted underline-offset-3 hover:brightness-125${look}">${label}</button>`;
-}
 
 /**
  * The chip a word on a card opens: on a chip step the unit's own chip for
@@ -62,21 +39,18 @@ function ruleChipFor(rule, hostId, owner, weapon = "") {
 }
 
 /**
- * A combat weapon's rules: on a chip step, the ones the app knows are
- * chips that open (Armour Bane, Multiple Wounds); notes ("Charge turn
- * only") stay as text
- * @param {string} rules - "Armour Bane (1), Charge turn only"
+ * A combat weapon's rules: on a chip step, chips that open them (Armour
+ * Bane, Multiple Wounds); off one, a line of text
+ * @param {string[]} rules - "Armour Bane (1)", "Requires Two Hands"
  * @returns {{ chips: import("../../types").Chip[], notes: string[] }}
  */
 function weaponRules(rules) {
-  if (!getStepInfo()) return { chips: [], notes: [rules] };
-  // split on commas outside brackets ("Multiple Wounds (D3, …)" stays whole)
-  const parts = rules
-    .split(/[,.]\s+(?![^()]*\))/)
-    .map((p) => p.trim().replace(/\.$/, ""))
-    .filter(Boolean);
-  const { chips, rest } = splitRules(parts);
-  return { chips, notes: rest };
+  if (!rules.length) return { chips: [], notes: [] };
+  if (!getStepInfo()) return { chips: [], notes: [rules.join(", ")] };
+  const { chips, rest } = chipsOrText(rules);
+  return rest.length
+    ? { chips, notes: [rest.join(", ")] }
+    : { chips, notes: [] };
 }
 
 /**
@@ -106,9 +80,8 @@ export function weaponLinesOf(rows, hostId, owner) {
       .filter((c) => c !== null)
       // under its weapon, just the rule's name (not "… (X and Y only)")
       .map((c) => ({ ...c, name: normaliseRuleName(c.name) }));
-    const { chips, notes } = row.rules
-      ? weaponRules(row.rules)
-      : { chips: [], notes: [] };
+    const { chips, notes: ruleNotes } = weaponRules(row.rules ?? []);
+    const notes = [...ruleNotes, ...(row.notes ?? [])];
     return {
       ...(shownLabel ? { label: shownLabel } : {}),
       cells: [
@@ -119,11 +92,11 @@ export function weaponLinesOf(rows, hostId, owner) {
         { text: row.ap !== "—" ? `AP${row.ap}` : "-", tint: "muted" },
       ],
       name: `${ruleLinkFor(row.name, row.name, hostId, who)}${inline}`,
-      chips: [...attack, ...chips],
+      chips: [...attack, ...chips, ...itemChips(row.items ?? [], who)],
       ...(notes.length
         ? {
             notes: [
-              { text: notes.join(", "), tint: /** @type {const} */ ("muted") },
+              { text: notes.join(" · "), tint: /** @type {const} */ ("muted") },
             ],
           }
         : {}),

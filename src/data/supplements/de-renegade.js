@@ -803,6 +803,8 @@ const SUPPLEMENT = {
       points: 20,
       effect:
         "S+1, AP -1. Magical Attacks. High Beastmasters only. Any enemy model that suffers one or more unsaved wounds suffers a -1 modifier to its Toughness (min 1) for the remainder of the game.",
+      rules: ["Magical Attacks"],
+      notes: ["A model it wounds has -1 Toughness (min 1) for the game."],
       phases: ["combat"],
     },
     {

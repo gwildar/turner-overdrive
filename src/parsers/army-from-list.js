@@ -9,6 +9,7 @@ import { hasRule, hasWeaponRule, normaliseRuleName } from "../utils/rules.js";
 import { itemTypeEntry } from "../data/item-types.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
+import { ARMOUR } from "../data/equipment.js";
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import {
   resolveWeapons,
@@ -759,6 +760,49 @@ function castingOf(u, specialRules, kitText, spellSelectionMode, ruleset) {
 }
 
 /**
+ * A name a weapon or armour table has, as a whole word ("Light armour",
+ * not "Veteran")
+ * @param {string} name
+ */
+const namesKit = (name) => {
+  const lower = withoutArmyTag(name).toLowerCase();
+  return [COMBAT_WEAPONS, RANGED_WEAPONS, ARMOUR].some((table) =>
+    Object.keys(table).some((k) =>
+      new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?\\b`).test(
+        lower,
+      ),
+    ),
+  );
+};
+
+/**
+ * The weapons and armour the list gives the unit, a piece each ("Thrusting
+ * spears"), as the army list sheet shows them: its equipment and armour
+ * (its profile's when the list names none), and the options that are kit
+ * ("Light armour"); not its magic items
+ * @param {import("../types").ListUnit} u
+ * @param {import("../types").UnitProfile[]} stats
+ * @returns {string[]}
+ */
+function kitOf(u, stats) {
+  const pieces = (/** @type {string[]} */ list) =>
+    list.flatMap((e) => e.split(",").map((p) => p.trim())).filter(Boolean);
+  const equipment =
+    u.equipment.length === 0 && stats.length === 1
+      ? (stats[0]?.equipment ?? [])
+      : u.equipment;
+  return [
+    ...pieces([...equipment, ...u.armour]),
+    ...pieces(u.options).filter(namesKit),
+  ].filter(
+    (p) =>
+      !MAGIC_ITEM_NAMES.has(itemKey(p)) &&
+      // a list's armour can be its save ("4+", "No armour")
+      !/^(\d\+|no armour|armour value\b.*)$/i.test(p),
+  );
+}
+
+/**
  * A unit of an army list, with the rules data applied
  * @param {import("../types").ListUnit} u
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
@@ -859,6 +903,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     ),
     weapons: runic.weapons,
     shootingWeapons: runic.shootingWeapons,
+    kit: kitOf(u, stats),
     // its champion's runes: its weapon and characteristics
     ...(runic.champion ? { championRunes: runic.champion } : {}),
     magicItems,

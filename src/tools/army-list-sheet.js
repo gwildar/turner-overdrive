@@ -12,7 +12,7 @@ import { COMBAT_WEAPONS, RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
 import { ARMOUR } from "../data/equipment.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
-import { withoutArmyTag } from "../utils/kit.js";
+import { withoutArmyTag, withoutBrackets } from "../utils/kit.js";
 
 /** The list's sections, in army-list order */
 const SECTIONS = [
@@ -189,9 +189,10 @@ function kitLine(u) {
   const shooting = new Set(
     (u.shootingWeapons ?? []).map((w) => w.name.toLowerCase()),
   );
-  for (const e of u.stats?.[0]?.equipment ?? []) {
-    if (rangedWeaponOf(e) || shooting.has(withoutArmyTag(e).toLowerCase()))
-      continue;
+  for (const e of u.kit ?? u.stats?.[0]?.equipment ?? []) {
+    // a crew's weapon too ("Harpoon launcher (Ogre Crew)")
+    const bare = withoutBrackets(withoutArmyTag(e));
+    if (rangedWeaponOf(bare) || shooting.has(bare.toLowerCase())) continue;
     const entry = withoutArmyTag(e);
     const chip = kitChip(entry, u);
     const id = chip?.key ?? entry.toLowerCase();

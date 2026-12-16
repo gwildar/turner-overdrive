@@ -4,6 +4,7 @@ import { openArmyList } from "../tools/army-list-sheet.js";
 import { importArmy } from "../army.js";
 import { chipInfo } from "../widgets/chip.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
+import seaGuard from "./fixtures/sea-guard-garrison.owb.json";
 
 describe("army list sheet", () => {
   afterEach(() => {
@@ -46,6 +47,20 @@ describe("army list sheet", () => {
       `[data-army-list-unit^="${name.toLowerCase()}"]`,
     );
   };
+
+  it("shows the kit the list took, not the profile's default", () => {
+    startGame(importArmy(seaGuard));
+    openArmyList();
+    const kit = document
+      .querySelector(`[data-army-list-unit^="ship's companies"]`)
+      ?.querySelector("[data-kit]")?.textContent;
+    // spears and shields chosen over warbows, light armour bought
+    expect(kit).toMatch(/Thrusting spears/i);
+    expect(kit).toMatch(/Shields/i);
+    expect(kit).toMatch(/Light armour/i);
+    // an option that isn't kit isn't listed as kit
+    expect(kit).not.toMatch(/Veteran/);
+  });
 
   it("shows a Bombard's range, S, AP and rule chips", () => {
     const line = cardFor("Bombard", "Bombard, Hand weapons")?.querySelector(

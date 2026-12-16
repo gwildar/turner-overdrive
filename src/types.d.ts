@@ -883,6 +883,8 @@ export interface Unit {
   stats: UnitProfile[];
   weapons: ResolvedWeapon[];
   shootingWeapons: ResolvedShootingWeapon[];
+  /** The weapons and armour the list gives it, a piece each ("Thrusting spears") */
+  kit?: string[];
   magicItems: ResolvedMagicItem[];
   specialRules: ResolvedRule[];
   mount: Mount | null;

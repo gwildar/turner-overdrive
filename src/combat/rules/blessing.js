@@ -81,21 +81,25 @@ export function prayedForBlessing(unit) {
  * Grail Vow)
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} unit
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function fleeingLosesBlessing(army, unit) {
-  return prayedForBlessing(unit) && isBlessed(army, unit);
+export function fleeingLosesBlessing(army, unit, game = currentGame()) {
+  return prayedForBlessing(unit) && isBlessed(army, unit, game);
 }
 
 /**
  * A unit's ward save, with the Blessing when it has it now
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} unit
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {string | null}
  */
-export function wardWithBlessing(army, unit) {
+export function wardWithBlessing(army, unit, game = currentGame()) {
   const own = unit.ward ?? null;
   if (!prayedForBlessing(unit)) return own;
-  if (!isBlessed(army, unit))
+  if (!isBlessed(army, unit, game))
     // without the Blessing, Warriors of Faith (Questing Host) gives nothing
     return hasRuleWith(unit, "wardNeedsBlessing")
       ? computeWard(

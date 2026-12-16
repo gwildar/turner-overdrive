@@ -7,6 +7,7 @@ import {
   rulesOf,
 } from "../../core/rules/characters.js";
 import { hasRule } from "../../utils/rules.js";
+import { currentGame } from "../../state.js";
 
 import { armyLosses } from "../../core/rules/casualties.js";
 import { findRule } from "../../data/special-rules.js";
@@ -20,9 +21,11 @@ function hasLargeTarget(unit) {
 
 /**
  * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {import("../../types").LeadershipData}
  */
-export function buildCombatLeadershipData(army) {
+export function buildCombatLeadershipData(army, game = currentGame()) {
   if (army.units.length === 0) {
     return {
       rows: [],
@@ -34,7 +37,7 @@ export function buildCombatLeadershipData(army) {
     };
   }
 
-  const { isJoined, joinedTo } = joinedCharacters(army);
+  const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
 
   const entries = [];
   for (const u of army.units) {
@@ -97,14 +100,14 @@ function ruleField(unit, field) {
 }
 
 /**
- * Worst Among Equals: a Slayer Host's Daemon Slayer or Dragon Slayer
- * General doesn't have Inspiring Presence
- * @param {import("../../types").Army} army
+ * Whether the General has a rule that takes Inspiring Presence from them
+ * (Worst Among Equals: a Slayer Host's Daemon Slayer or Dragon Slayer)
  * @param {import("../../types").Unit} general
  */
-const worstAmongEquals = (army, general) =>
-  army.composition === "slayer-host" &&
-  /^(daemon|dragon)-slayer\b/.test(general.id);
+const notInspiring = (general) =>
+  (ruleField(general, "notInspiringFor")?.value ?? []).includes(
+    general.id.split(".")[0],
+  );
 
 /**
  * @typedef {object} AidContext - what each aid needs to know
@@ -192,13 +195,11 @@ function trollAid(army, { down, ldOf }) {
 /**
  * The General's Inspiring Presence, unless they are dead or fleeing (or a
  * Slayer Host's Slayer General: Worst Among Equals)
- * @param {import("../../types").Army} army
  * @param {import("../../types").LeadershipData} lead
  * @param {AidContext} ctx
  */
-function generalAid(army, { general, generalLd, generalRange }, { down }) {
-  if (!general || down.has(general.id) || worstAmongEquals(army, general))
-    return null;
+function generalAid({ general, generalLd, generalRange }, { down }) {
+  if (!general || down.has(general.id) || notInspiring(general)) return null;
   const ld = parseInt(generalLd ?? "") || null;
   return {
     id: general.id,
@@ -251,17 +252,17 @@ function bsbAid({ bsb, bsbRange }, { down }) {
  * units; a vow-bearer's for peasants. Nothing from a model that's dead or
  * fleeing.
  * @param {import("../../types").Army} army
- * @param {import("../../types").LeadershipData} [lead] - already built
+ * @param {import("../../types").LeadershipData} [built] - already built
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {import("../../types").LeadershipAids}
  */
-export function buildLeadershipAids(
-  army,
-  lead = buildCombatLeadershipData(army),
-) {
+export function buildLeadershipAids(army, built, game = currentGame()) {
+  const lead = built ?? buildCombatLeadershipData(army, game);
   /** @type {AidContext} */
   const ctx = {
     down: new Set(
-      armyLosses(army)
+      armyLosses(army, game)
         .rows.filter(({ c }) => c.destroyed || c.fleeing)
         .map(({ unit }) => unit.id),
     ),
@@ -270,7 +271,7 @@ export function buildLeadershipAids(
   return {
     vow: vowAid(army, ctx),
     troll: trollAid(army, ctx),
-    general: generalAid(army, lead, ctx),
+    general: generalAid(lead, ctx),
     bsb: bsbAid(lead, ctx),
   };
 }

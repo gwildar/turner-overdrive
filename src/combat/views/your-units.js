@@ -2,6 +2,7 @@
  * Your Units, in your opponent's turn: each unit's Ld, defences and loss
  * controls, with Look Out, Sir! for its characters
  */
+import { currentGame } from "../../state.js";
 import { unitNameParts } from "../../utils/unit-name.js";
 import { casualtyBand } from "../../core/views/casualty-band.js";
 import { takeUnitChips } from "../../core/views/chip-coverage.js";
@@ -48,10 +49,11 @@ export function defensiveView(
   army,
   { intro = "Record casualties from their shooting and magic here." } = {},
 ) {
-  const rows = buildDefensiveStatsEntries(army);
+  const game = currentGame();
+  const rows = buildDefensiveStatsEntries(army, game);
   if (rows.length === 0) return null;
   // the Ld aids by each row (👑, 🚩, a vow's helm, 🧌), as on the cards
-  const ctx = cardContext(army);
+  const ctx = cardContext(army, undefined, game);
   /** @param {string | undefined} id */
   const unitOf = (id) => (id ? ctx.units.get(id) : undefined);
   /** @param {string} id - role icons, as every panel's rows have them */

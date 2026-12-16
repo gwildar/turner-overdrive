@@ -2,6 +2,7 @@
  * Leadership for a Rally list (a musician's +1) or a Break Test, with the
  * aids a unit may use
  */
+import { currentGame } from "../../state.js";
 import { joinedRow } from "../../core/views/row-view.js";
 import { ruleIcon } from "../../core/views/rule-icon.js";
 import { takeUnitChips } from "../../core/views/chip-coverage.js";
@@ -22,11 +23,12 @@ export function leadershipView(
   title = "Break Test",
   { rally = false } = {},
 ) {
-  const lead = buildCombatLeadershipData(army);
+  const game = currentGame();
+  const lead = buildCombatLeadershipData(army, game);
   const { rows } = lead;
   if (rows.length === 0) return null;
   // the General's and BSB's aids by each Ld, as on the combat cards
-  const ctx = cardContext(army, lead);
+  const ctx = cardContext(army, lead, game);
   return {
     colour: "phase",
     title,

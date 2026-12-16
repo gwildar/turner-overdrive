@@ -61,3 +61,38 @@ export const partial = (value) => /** @type {T} */ (value);
  */
 export const owbList = (json) =>
   /** @type {import("../types").OwbList} */ (json);
+
+/**
+ * A game with nothing recorded yet but these fields, for a rules function
+ * to read in place of the saved game: no browser storage
+ * @param {Partial<import("../state.js").GameState>} [over]
+ * @returns {import("../state.js").GameState}
+ */
+export const testGame = (over = {}) => ({
+  round: 1,
+  isOpponentTurn: false,
+  firstTurn: null,
+  scores: {},
+  scenarioOptions: {
+    domination: false,
+    baggageTrains: false,
+    strategicLocations: { enabled: false, count: 3 },
+    specialFeatures: false,
+    disastrousMiscasts: false,
+    channelling: false,
+  },
+  casualties: {},
+  unitStatuses: {},
+  prayed: null,
+  blessingGained: new Set(),
+  blessingLost: new Set(),
+  characterAssignments: {},
+  spellSelections: {},
+  formations: {},
+  formationModes: {},
+  blunted: {},
+  disruptedUnits: new Set(),
+  activeEffects: [],
+  supplementVersion: () => null,
+  ...over,
+});

@@ -98,6 +98,61 @@ function showTurnstile() {
   );
 }
 
+/** The form: message, optional email, a hidden honeypot, the spam check */
+const feedbackForm = () => `
+      <textarea id="feedback-message" rows="8" maxlength="${MAX_LENGTH}"
+        placeholder="What's wrong, missing, or good?"
+        class="w-full p-3 rounded-lg bg-wh-surface border border-wh-border text-wh-text placeholder:text-wh-muted focus:outline-none focus:border-wh-accent"></textarea>
+      <p id="feedback-count" class="text-xs text-wh-muted text-right">0 / ${MAX_LENGTH}</p>
+
+      <label for="feedback-email" class="block text-sm text-wh-muted">Your email (optional, if you'd like a reply)</label>
+      <input id="feedback-email" type="email" autocomplete="email"
+        class="w-full p-3 rounded-lg bg-wh-surface border border-wh-border text-wh-text focus:outline-none focus:border-wh-accent">
+
+      <div hidden>
+        <label for="feedback-website">Website</label>
+        <input id="feedback-website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div id="turnstile-box"></div>
+
+      <button id="feedback-send" class="w-full py-3 rounded-lg bg-wh-accent text-wh-bg font-bold disabled:opacity-50">Send</button>
+      <p id="feedback-status" role="status" class="text-sm text-wh-text min-h-5"></p>
+      <p class="text-xs text-wh-muted">Text only: no links.</p>
+      <p class="text-xs text-wh-muted">Sent to the developer by email. Checked for spam by Cloudflare, not stored.</p>
+`;
+
+/**
+ * Sends the feedback
+ * @param {Record<string, unknown>} body
+ * @returns {Promise<{ sent: boolean, reply: string }>}
+ */
+async function postFeedback(body) {
+  try {
+    const res = await fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    /** @type {{ ok?: boolean, sent?: boolean, preview?: boolean, error?: string }} */
+    const result = await res.json().catch(() => ({}));
+    if (res.ok && result.ok)
+      return {
+        sent: true,
+        reply: result.preview ? "Preview: not sent." : "Thanks, sent.",
+      };
+    return {
+      sent: false,
+      reply: result.error ?? "Couldn't send: please try again.",
+    };
+  } catch {
+    return {
+      sent: false,
+      reply: "Couldn't send: check your connection and try again.",
+    };
+  }
+}
+
 /** Keeps Send's label in step with the connection; one at a time */
 /** @type {(() => void) | null} */
 let connectionListener = null;
@@ -107,28 +162,7 @@ export function renderFeedbackScreen() {
     getApp().innerHTML = `
       ${screenFrame({
         header: backHeader("Send feedback"),
-        main: `
-          <textarea id="feedback-message" rows="8" maxlength="${MAX_LENGTH}"
-            placeholder="What's wrong, missing, or good?"
-            class="w-full p-3 rounded-lg bg-wh-surface border border-wh-border text-wh-text placeholder:text-wh-muted focus:outline-none focus:border-wh-accent"></textarea>
-          <p id="feedback-count" class="text-xs text-wh-muted text-right">0 / ${MAX_LENGTH}</p>
-
-          <label for="feedback-email" class="block text-sm text-wh-muted">Your email (optional, if you'd like a reply)</label>
-          <input id="feedback-email" type="email" autocomplete="email"
-            class="w-full p-3 rounded-lg bg-wh-surface border border-wh-border text-wh-text focus:outline-none focus:border-wh-accent">
-
-          <div hidden>
-            <label for="feedback-website">Website</label>
-            <input id="feedback-website" type="text" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div id="turnstile-box"></div>
-
-          <button id="feedback-send" class="w-full py-3 rounded-lg bg-wh-accent text-wh-bg font-bold disabled:opacity-50">Send</button>
-          <p id="feedback-status" role="status" class="text-sm text-wh-text min-h-5"></p>
-          <p class="text-xs text-wh-muted">Text only: no links.</p>
-          <p class="text-xs text-wh-muted">Sent to the developer by email. Checked for spam by Cloudflare, not stored.</p>
-        `,
+        main: feedbackForm(),
         mainClass: "flex-1 p-4 max-w-2xl mx-auto w-full space-y-3",
         mainAttrs: "data-no-feedback-link",
       })}
@@ -189,33 +223,19 @@ export function renderFeedbackScreen() {
       showConnection();
       status.textContent = "Sending…";
       try {
-        const res = await fetch("/api/feedback", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message,
-            email,
-            version,
-            turnstileToken: token,
-            website: honeypot.value,
-            elapsedMs: Math.round(performance.now() - openedAt),
-          }),
+        const result = await postFeedback({
+          message,
+          email,
+          version,
+          turnstileToken: token,
+          website: honeypot.value,
+          elapsedMs: Math.round(performance.now() - openedAt),
         });
-        /** @type {{ ok?: boolean, sent?: boolean, preview?: boolean, error?: string }} */
-        const result = await res.json().catch(() => ({}));
-        if (res.ok && result.ok) {
-          status.textContent = result.preview
-            ? "Preview: not sent."
-            : "Thanks, sent.";
+        status.textContent = result.reply;
+        if (result.sent) {
           box.value = "";
           box.dispatchEvent(new Event("input"));
-        } else {
-          status.textContent =
-            result.error ?? "Couldn't send: please try again.";
         }
-      } catch {
-        status.textContent =
-          "Couldn't send: check your connection and try again.";
       } finally {
         sending = false;
         freshToken();

@@ -677,6 +677,15 @@ export const RANGED_WEAPONS = {
     rules: ["Breath Weapon"],
     notes: ["No armour saves (Ward and Regeneration saves as normal)."],
   },
+  // a Gyrocopter's: {dwarfs} in an OWB export (and added to a Battle
+  // Builder list's) picks it over the Empire one
+  "steam gun {dwarfs}": {
+    name: "Steam Gun (Dwarfs)",
+    range: "Template",
+    s: "3",
+    ap: "-1",
+    rules: ["Breath Weapon"],
+  },
 
   // ── From tow.whfb.app weapon profiles (snapshot 2026-11-27) ──
   "acidic vomit": {

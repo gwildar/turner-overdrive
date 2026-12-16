@@ -9,6 +9,7 @@ import { hasRule, hasWeaponRule, normaliseRuleName } from "../utils/rules.js";
 import { itemTypeEntry } from "../data/item-types.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
+import { ARMOUR } from "../data/equipment.js";
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import {
   resolveWeapons,
@@ -650,22 +651,28 @@ function magicItemsOf({ items, magicItemNames, commandItems }, ruleset) {
 }
 
 /**
- * A list that names no ranged weapon (the Waystalker's built-in Asrai
- * longbow): the ranged weapons of the unit's own profile, for shooting only
+ * A list that names no ranged weapon: the ranged weapons of the unit's own
+ * profile, for shooting only (the Waystalker's built-in Asrai longbow). A
+ * unit of more than one profile: only their breath weapons (a Dragon
+ * Mage's dragon's Dragon Fire); its other ranged weapons are the list's to
+ * choose
  * @param {string[]} listedKit
  * @param {import("../types").UnitProfile[]} stats
  * @param {import("./resolve.js").Ruleset} ruleset
  * @returns {string[]}
  */
 function profileShootingKit(listedKit, stats, ruleset) {
-  return stats.length === 1 &&
-    stats[0]?.equipment &&
-    resolveShootingWeapons(listedKit, ruleset).length === 0
-    ? stats[0].equipment.filter(
-        (/** @type {string} */ e) =>
-          resolveShootingWeapons([e], ruleset).length > 0,
-      )
-    : [];
+  if (resolveShootingWeapons(listedKit, ruleset).length > 0) return [];
+  const shoots = (/** @type {string} */ e) =>
+    resolveShootingWeapons([e], ruleset);
+  const kit = stats.flatMap((p) => p.equipment ?? []);
+  const own =
+    stats.length === 1
+      ? kit.filter((e) => shoots(e).length > 0)
+      : kit.filter((e) =>
+          shoots(e).some((w) => hasWeaponRule(w, "breath weapon")),
+        );
+  return [...new Set(own.map((e) => e.toLowerCase()))];
 }
 
 /**
@@ -753,6 +760,97 @@ function castingOf(u, specialRules, kitText, spellSelectionMode, ruleset) {
 }
 
 /**
+ * A name a weapon or armour table has, as a whole word ("Light armour",
+ * not "Veteran")
+ * @param {string} name
+ */
+const namesKit = (name) => {
+  const lower = withoutArmyTag(name).toLowerCase();
+  return [COMBAT_WEAPONS, RANGED_WEAPONS, ARMOUR].some((table) =>
+    Object.keys(table).some((k) =>
+      new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?\\b`).test(
+        lower,
+      ),
+    ),
+  );
+};
+
+/**
+ * The weapons and armour the list gives the unit, a piece each ("Thrusting
+ * spears"), as the army list sheet shows them: its equipment and armour
+ * (its profile's when the list names none), and the options that are kit
+ * ("Light armour"); not its magic items
+ * @param {import("../types").ListUnit} u
+ * @param {import("../types").UnitProfile[]} stats
+ * @returns {string[]}
+ */
+function kitOf(u, stats) {
+  const pieces = (/** @type {string[]} */ list) =>
+    list.flatMap((e) => e.split(",").map((p) => p.trim())).filter(Boolean);
+  const equipment =
+    u.equipment.length === 0 && stats.length === 1
+      ? (stats[0]?.equipment ?? [])
+      : u.equipment;
+  return [
+    ...pieces([...equipment, ...u.armour]),
+    ...pieces(u.options).filter(namesKit),
+  ].filter(
+    (p) =>
+      !MAGIC_ITEM_NAMES.has(itemKey(p)) &&
+      // a list's armour can be its save ("4+", "No armour")
+      !/^(\d\+|no armour|armour value\b.*)$/i.test(p),
+  );
+}
+
+/**
+ * The list's kit: what the unit shares (shared), with its profile's kit
+ * when the list names none (equipment), and what one model has
+ * @param {import("../types").ListUnit} u
+ * @param {import("../types").UnitProfile[]} stats
+ */
+function listKitSplit(u, stats) {
+  // kit the list gives one model ("Dragonblade (Prince Ulther)") is that
+  // model's alone
+  const listKit = [...u.equipment, ...u.options];
+  const { shared, byModel } = stats[0]?.perModelKit
+    ? splitModelKit(listKit, stats)
+    : { shared: listKit, byModel: {} };
+  // combat weapons from the shared kit; shooting from all of it (a
+  // "Harpoon launcher (Ogre Crew)" still shoots)
+  const equipment = [...shared];
+  // A list that names no equipment at all (Battle Builder's Merwyrm): the
+  // unit's own kit from its profile (a single-profile unit only: a Squig
+  // Herd's kit is split between herders and squigs)
+  if (u.equipment.length === 0 && stats.length === 1 && stats[0]?.equipment)
+    equipment.push(...stats[0].equipment);
+  return { shared, equipment, byModel };
+}
+
+/**
+ * A unit's saves, its Poisoned Attacks and its Stomp and Impact Hits
+ * @param {Parameters<typeof armourSaveOf>[0]} kit
+ * @param {import("./resolve.js").Ruleset} ruleset
+ */
+function defencesOf(kit, ruleset) {
+  const { equipment, armour, magicItems, mount, specialRules, stats } = kit;
+  const armourSave = armourSaveOf(kit, ruleset);
+  return {
+    armourSave,
+    armourSaveFromMount: armourSaveIsMounts(
+      armourSave,
+      mount,
+      armour,
+      equipment,
+    ),
+    ward: computeWard(magicItems, specialRules),
+    regen: computeRegen(magicItems, specialRules),
+    magicResistance: computeMR(magicItems, specialRules, mount),
+    poisonedAttacks: computePoisonedAttacks(specialRules, ruleset),
+    ...trampleOf(stats, mount, specialRules, magicItems),
+  };
+}
+
+/**
  * A unit of an army list, with the rules data applied
  * @param {import("../types").ListUnit} u
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
@@ -762,26 +860,13 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const id = u.id;
   // Stats from units.js (source of truth)
   const stats = resolveStats(id, u.name, ruleset);
-  // kit the list gives one model ("Dragonblade (Prince Ulther)") is that
-  // model's alone
-  const listKit = [...u.equipment, ...u.options];
-  const { shared, byModel } = stats[0]?.perModelKit
-    ? splitModelKit(listKit, stats)
-    : { shared: listKit, byModel: {} };
-  // combat weapons from the shared kit; shooting from all of it (a
-  // "Harpoon launcher (Ogre Crew)" still shoots)
-  const equipment = shared;
+  const { shared, equipment, byModel } = listKitSplit(u, stats);
   const armour = [...u.armour];
   const rulesText = [...u.rules, u.options.join(", ")]
     .filter(Boolean)
     .join(", ");
-  const listed = listItemsOf(u, [...equipment, ...armour]);
-
-  // A list that names no equipment at all (Battle Builder's Merwyrm): the
-  // unit's own kit from its profile (a single-profile unit only: a Squig
-  // Herd's kit is split between herders and squigs)
-  if (u.equipment.length === 0 && stats.length === 1 && stats[0]?.equipment)
-    equipment.push(...stats[0].equipment);
+  // magic items the list names (not the profile kit a list without any takes)
+  const listed = listItemsOf(u, [...shared, ...armour]);
 
   const weapons = resolveWeapons(equipment, listed.magicItemNames, ruleset, {
     army,
@@ -816,16 +901,6 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     shootingWeapons,
   });
 
-  const armourSave = armourSaveOf(
-    { equipment, armour, magicItems, mount, specialRules, stats },
-    ruleset,
-  );
-  const { stomp, impactHits } = trampleOf(
-    stats,
-    mount,
-    specialRules,
-    magicItems,
-  );
   const { lores, isCaster, hatWizard } = castingOf(
     u,
     specialRules,
@@ -853,24 +928,16 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     ),
     weapons: runic.weapons,
     shootingWeapons: runic.shootingWeapons,
+    kit: kitOf(u, stats),
     // its champion's runes: its weapon and characteristics
     ...(runic.champion ? { championRunes: runic.champion } : {}),
     magicItems,
     specialRules,
     mount: mount || null,
-    armourSave,
-    armourSaveFromMount: armourSaveIsMounts(
-      armourSave,
-      mount,
-      armour,
-      equipment,
+    ...defencesOf(
+      { equipment, armour, magicItems, mount, specialRules, stats },
+      ruleset,
     ),
-    ward: computeWard(magicItems, specialRules),
-    regen: computeRegen(magicItems, specialRules),
-    magicResistance: computeMR(magicItems, specialRules, mount),
-    poisonedAttacks: computePoisonedAttacks(specialRules, ruleset),
-    stomp,
-    impactHits,
     detachments: u.detachments.map((det) => parseDetachment(det, ruleset)),
     ...commandFlagsOf(u.command),
     isCaster,

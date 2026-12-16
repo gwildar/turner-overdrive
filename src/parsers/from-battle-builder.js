@@ -124,11 +124,16 @@ function loreKey(id, name) {
  * @param {string} army - e.g. "dark-elves"
  */
 function withFactionTag(name, army) {
-  const tagged = `${name.toLowerCase()} {${army.replace(/-/g, " ")}}`;
+  const tag = (OWB_TAGS[army] ?? army).replace(/-/g, " ");
+  const tagged = `${name.toLowerCase()} {${tag}}`;
   return RANGED_WEAPONS[tagged] || COMBAT_WEAPONS[tagged]
-    ? `${name} {${army.replace(/-/g, " ")}}`
+    ? `${name} {${tag}}`
     : name;
 }
+
+/** Factions Old World Builder tags by another name ("Steam gun {dwarfs}") */
+/** @type {Record<string, string>} */
+const OWB_TAGS = { "dwarfen-mountain-holds": "dwarfs" };
 
 /** Armour and shields can sit in "equipment" groups */
 const ARMOUR_RE = /armour|shield|barding|armor/i;

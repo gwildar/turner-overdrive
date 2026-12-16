@@ -12,7 +12,7 @@ import { COMBAT_WEAPONS, RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
 import { ARMOUR } from "../data/equipment.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
-import { withoutArmyTag } from "../utils/kit.js";
+import { withoutArmyTag, withoutBrackets } from "../utils/kit.js";
 
 /** The list's sections, in army-list order */
 const SECTIONS = [
@@ -177,6 +177,43 @@ function kitChip(entry, u) {
 }
 
 /**
+ * Its mounts, each with its own kit: the mount the list chose ("Black
+ * Dragon: Wicked claws, Serrated maw, Full plate armour"), and a later
+ * profile with kit of its own (a Shugengan's Great Spirit Longma's Crown
+ * of horns). Not a ranged weapon: it has its own line
+ * @param {import("../types").Unit} u
+ * @returns {string[]}
+ */
+function mountsOf(u) {
+  const bare = (/** @type {string} */ e) =>
+    withoutBrackets(withoutArmyTag(e)).toLowerCase().replace(/s$/, "");
+  const shooting = new Set((u.shootingWeapons ?? []).map((w) => bare(w.name)));
+  /**
+   * @param {string} name
+   * @param {string[]} kit
+   */
+  const withKit = (name, kit) => {
+    const own = kit.filter(
+      (e) => !rangedWeaponOf(bare(e)) && !shooting.has(bare(e)),
+    );
+    const pieces = own.map((e) => e.charAt(0).toUpperCase() + e.slice(1));
+    return pieces.length ? `${name}: ${pieces.join(", ")}` : name;
+  };
+  const [first, ...others] = u.stats ?? [];
+  const sameKit = (/** @type {string[] | undefined} */ kit) =>
+    (kit ?? []).join("|") === (first?.equipment ?? []).join("|");
+  return [
+    ...(u.mount ? [withKit(u.mount.name, u.mount.weapons ?? [])] : []),
+    ...others
+      .filter((p) => p.Name !== u.mount?.name && !sameKit(p.equipment))
+      .flatMap((p) => {
+        const named = withKit(p.Name, p.equipment ?? []);
+        return named === p.Name ? [] : [named];
+      }),
+  ];
+}
+
+/**
  * Its kit as listed (weapons and armour as chips; mount and command as
  * text), then its magic items as chips. A weapon with a line of its own
  * (a Bombard's bombard) is left to that line; each piece once.
@@ -186,8 +223,13 @@ function kitLine(u) {
   const owner = u.name;
   const seen = new Set();
   const kit = [];
-  for (const e of u.stats?.[0]?.equipment ?? []) {
-    if (rangedWeaponOf(e)) continue;
+  const shooting = new Set(
+    (u.shootingWeapons ?? []).map((w) => w.name.toLowerCase()),
+  );
+  for (const e of u.kit ?? u.stats?.[0]?.equipment ?? []) {
+    // a crew's weapon too ("Harpoon launcher (Ogre Crew)")
+    const bare = withoutBrackets(withoutArmyTag(e));
+    if (rangedWeaponOf(bare) || shooting.has(bare.toLowerCase())) continue;
     const entry = withoutArmyTag(e);
     const chip = kitChip(entry, u);
     const id = chip?.key ?? entry.toLowerCase();
@@ -200,7 +242,7 @@ function kitLine(u) {
     );
   }
   const extras = [
-    ...(u.mount ? [u.mount.name] : []),
+    ...mountsOf(u),
     ...(u.hasChampion ? ["Champion"] : []),
     ...(u.hasStandard ? ["Standard bearer"] : []),
     ...(u.hasMusician ? ["Musician"] : []),
@@ -217,26 +259,43 @@ function kitLine(u) {
 }
 
 /**
- * Each shooting weapon in its kit: range, S and AP, then its rules as chips
+ * Its shooting weapons, each then its other profiles (a Cannon's
+ * Grapeshot), and its mount's breath; each once
+ * @param {import("../types").Unit} u
+ * @returns {import("../types").RangedWeapon[]}
+ */
+const shootingWeaponsOf = (u) => {
+  const breath = u.mount?.breath
+    ? (getWeapon(RANGED_WEAPONS, u.mount.breath.toLowerCase()) ?? [])
+    : [];
+  const all = [breath, ...(u.shootingWeapons ?? [])]
+    .flat()
+    .flatMap((w) => [
+      w,
+      ...(w.altProfiles ?? []).flatMap(
+        (k) => getWeapon(RANGED_WEAPONS, k) ?? [],
+      ),
+    ]);
+  return all.filter((w, i) => all.findIndex((o) => o.name === w.name) === i);
+};
+
+/**
+ * Each shooting weapon it has: range, S and AP, then its rules as chips
  * and its notes
  * @param {import("../types").Unit} u
  */
 function weaponLines(u) {
-  const seen = new Set();
-  const lines = [];
-  for (const e of u.stats?.[0]?.equipment ?? []) {
-    const w = rangedWeaponOf(e);
-    if (!w || seen.has(w)) continue;
-    seen.add(w);
-    const rules = (w.rules ?? []).map((r) => chipOrText(r, u.name));
-    const notes = w.notes ?? [];
-    lines.push(`<div class="mt-1.5" data-weapon-line>
+  return shootingWeaponsOf(u)
+    .map((w) => {
+      const rules = (w.rules ?? []).map((r) => chipOrText(r, u.name));
+      const notes = w.notes ?? [];
+      return `<div class="mt-1.5" data-weapon-line>
       <div class="text-xs text-wh-text">${w.name} <span class="font-mono text-wh-muted">${w.range ?? "-"} · S ${w.s ?? "-"} · AP ${w.ap ?? "-"}</span></div>
       ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-0.5">${rules.join("")}</div>` : ""}
       ${notes.length ? `<p class="text-xs text-wh-muted mt-0.5">${notes.join(" · ")}</p>` : ""}
-    </div>`);
-  }
-  return lines.join("");
+    </div>`;
+    })
+    .join("");
 }
 
 /** @param {import("../types").Unit} u */

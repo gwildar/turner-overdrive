@@ -7,8 +7,10 @@ import { activeEffects } from "./effects.js";
 /**
  * Whether any of a unit's companions are left (Orion's Hounds)
  * @param {import("../../types").Unit} unit
+ * @param {import("../../state.js").GameState} game
  */
-const companionsLeft = (unit) => (casualtiesOf(unit).companions?.left ?? 0) > 0;
+const companionsLeft = (unit, game) =>
+  (casualtiesOf(unit, {}, game).companions?.left ?? 0) > 0;
 
 /**
  * A rule's text for a step, with the units that have it.
@@ -130,22 +132,29 @@ function buildUnitRules(unit) {
     }
   }
 
-  if (Array.isArray(unit.shootingWeapons)) {
-    for (const weapon of unit.shootingWeapons) {
-      if (weapon.name) {
-        unitRules.push(weapon.name);
-      }
-      if (weapon.rules?.length) {
-        unitRules.push(...weapon.rules);
-      }
-    }
+  /** @type {string[]} */
+  const shootingRules = [];
+  for (const weapon of unit.shootingWeapons ?? []) {
+    if (weapon.name) shootingRules.push(weapon.name);
+    shootingRules.push(...(weapon.rules ?? []));
   }
+  // a rule only its shooting weapons have is their shots', not its melee
+  // attacks' (a Drakegun's Flaming Attacks)
+  const key = (/** @type {string} */ r) => normaliseRuleName(r).toLowerCase();
+  const other = [...unitRules, ...(unit.mount?.rules ?? [])].map(key);
+  const shootingOnly = new Set(
+    shootingRules.map(key).filter((r) => !other.includes(r)),
+  );
+  unitRules.push(...shootingRules);
 
   injectUnitTroopTypeRules(unitRules, unit);
   injectMountRules(unitRules, unit);
   injectTerrorFear(unitRules);
-  return { unitRules, resolvedRules };
+  return { unitRules, resolvedRules, shootingOnly };
 }
+
+/** The steps of the Combat phase, where shots don't count */
+const COMBAT_STEPS = new Set(["choose-fight"]);
 
 /**
  * Find the rule entries for a rule name. The unit's own resolved rule wins —
@@ -172,11 +181,14 @@ function findRulesForName(normName, resolvedRules, ruleset) {
 function* ruleEntries(army) {
   const ruleset = armyRuleset(army);
   for (const unit of army.units) {
-    const { unitRules, resolvedRules } = buildUnitRules(unit);
+    const { unitRules, resolvedRules, shootingOnly } = buildUnitRules(unit);
     for (const ruleName of unitRules) {
       const normName = normaliseRuleName(ruleName);
+      const shotsOnly = shootingOnly.has(normName.toLowerCase());
       for (const rule of findRulesForName(normName, resolvedRules, ruleset))
-        for (const phase of rule.phases) yield { unit, rule, phase };
+        for (const phase of rule.phases)
+          if (!(shotsOnly && COMBAT_STEPS.has(phase.subPhaseId)))
+            yield { unit, rule, phase };
     }
   }
 }
@@ -234,8 +246,8 @@ export function yourRulesAt(army, stepId, game = currentGame()) {
       !(phase.fromRound && round < phase.fromRound) &&
       !phase.opponentOnly &&
       !(phase.shootersOnly && !canShoot(unit)) &&
-      !(phase.whileCompanions && !companionsLeft(unit)) &&
-      !(phase.unlessRecorded && recordedOn(unit, phase.unlessRecorded)),
+      !(phase.whileCompanions && !companionsLeft(unit, game)) &&
+      !(phase.unlessRecorded && recordedOn(unit, phase.unlessRecorded, game)),
   );
 }
 
@@ -243,18 +255,21 @@ export function yourRulesAt(army, stepId, game = currentGame()) {
  * Whether a Start of Turn roll is recorded on the unit (and still in effect)
  * @param {import("../../types").Unit} unit
  * @param {string} name
+ * @param {import("../../state.js").GameState} game
  */
-const recordedOn = (unit, name) =>
-  activeEffects().some((e) => e.ownerId === unit.id && e.name === name);
+const recordedOn = (unit, name, game) =>
+  activeEffects(game).some((e) => e.ownerId === unit.id && e.name === name);
 
 /**
  * Magic rules at a step of your turn, with the units that have them
  * @param {import("../../types").Army} army
  * @param {string} stepId
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {{ unit: import("../../types").Unit, rule: RuleWithEntries, description: string }[]}
  */
-export function magicRulesAt(army, stepId) {
-  return yourRulesAt(army, stepId)
+export function magicRulesAt(army, stepId, game = currentGame()) {
+  return yourRulesAt(army, stepId, game)
     .filter(({ rule }) => rule.magic)
     .map(({ unit, rule, phase }) => ({
       unit,
@@ -277,7 +292,7 @@ export function opponentRulesIn(army, phase, game = currentGame()) {
       !(p.fromRound && round < p.fromRound) &&
       !p.yourTurnOnly &&
       !(p.shootersOnly && !canShoot(unit)) &&
-      !(p.whileCompanions && !companionsLeft(unit)),
+      !(p.whileCompanions && !companionsLeft(unit, game)),
   );
   return phase.subPhases.flatMap((sub) =>
     all.filter(({ phase: p }) => p.subPhaseId === sub.id),

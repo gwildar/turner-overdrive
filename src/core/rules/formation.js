@@ -30,7 +30,7 @@ export function formationOf(
   { atStart = false } = {},
   game = currentGame(),
 ) {
-  const rules = rankRules(unit);
+  const rules = rankRules(unit, game);
   if (!rules) return null;
   const charactersInRanks = joined.filter((c) => joinsRanks(c, unit)).length;
   const startModels = (unit.strength ?? 1) + charactersInRanks;

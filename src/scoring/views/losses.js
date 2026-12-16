@@ -2,6 +2,7 @@
  * The Losses and Army Status panels: each unit's casualty row
  * (casualty-band.js), and the Scoring step's running totals. Bound by bindFormationControls (src/steps/views/formation-controls.js).
  */
+import { currentGame } from "../../state.js";
 import { renderPanel } from "../../widgets/render.js";
 import { rowOf } from "../../core/views/row-view.js";
 import { armyLosses, casualtiesOf } from "../../core/rules/casualties.js";
@@ -16,8 +17,9 @@ import { casualtyBand } from "../../core/views/casualty-band.js";
  * @returns {import("../../types").PanelView}
  */
 export function armyStatusView(army, { final = false } = {}) {
-  const { totalPoints, pointsLeft, conceded, bonuses } = armyLosses(army);
-  const held = locationsHeld();
+  const game = currentGame();
+  const { totalPoints, pointsLeft, conceded, bonuses } = armyLosses(army, game);
+  const held = locationsHeld(game);
   /**
    * @param {string} id
    * @param {string} name

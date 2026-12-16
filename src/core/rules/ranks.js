@@ -11,6 +11,7 @@ import { hasRule } from "../../utils/rules.js";
 import { troopTypeEntry, troopTypeIn } from "../../data/troop-types.js";
 import { isCharacter } from "./characters.js";
 import { formationNow, formationsOf } from "./formations.js";
+import { currentGame } from "../../state.js";
 
 /**
  * A model's troop type ("RI", "HC"…), ignoring the character marker
@@ -53,12 +54,14 @@ export function joinsRanks(character, unit) {
  * What a unit needs to claim a Rank Bonus, or null if it can't: models per
  * rank and the maximum bonus (Horde +1), and whether it may form a Lance.
  * @param {import("../../types").Unit} unit
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {{ perRank: number, max: number, horde: boolean, canLance: boolean } | null}
  */
-export function rankRules(unit) {
+export function rankRules(unit, game = currentGame()) {
   if (isCharacter(unit)) return null;
   // Skirmishers claim no Rank Bonus (p.185)
-  if (formationNow(unit) === "skirmish") return null;
+  if (formationNow(unit, game) === "skirmish") return null;
   const table = troopTypeEntry(troopTypeOf(unit))?.rankBonus;
   if (!table) return null;
   const horde = hasRule(unit, "horde");

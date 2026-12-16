@@ -310,10 +310,11 @@ function detachmentProfiles(unit) {
  * @param {import("../../types").Unit} char
  * @param {Set<string>} grantedRules - rules the unit's items give everyone
  * @param {import("../../types").Army} army
- * @param {boolean} [hostFleeing]
+ * @param {boolean} hostFleeing
+ * @param {import("../../state.js").GameState} game
  * @returns {import("../../types").JoinedCharacterProfile}
  */
-function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
+function joinedCharacterProfile(char, grantedRules, army, hostFleeing, game) {
   // their fighters, as on their own card (worked out when the army was read)
   const fighters = char.fighters ?? [];
   const body = char.combatBody ?? null;
@@ -334,9 +335,9 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     ld: unitLdLabel(char),
     as: char.armourSave ?? null,
     mr: char.magicResistance ? parseInt(char.magicResistance) : null,
-    ward: wardWithBlessing(army, char),
+    ward: wardWithBlessing(army, char, game),
     id: char.id,
-    blessing: blessingOf(army, char),
+    blessing: blessingOf(army, char, game),
     regen: char.regen ?? null,
     weapons: rider?.weapons.length ? rider.weapons : [HAND_WEAPON],
     // their mount, whether ridden (a Griffon) or in their own profile
@@ -354,10 +355,10 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
     bannerNames,
     bannerLabels,
     singleUseItems,
-    spells: combatSpellsOf(char),
+    spells: combatSpellsOf(char, game),
     castingExtras: castingExtrasOf(char, "choose-fight"),
     // a joined character flees with its unit
-    casualties: casualtiesOf(char, { unitFleeing: hostFleeing }),
+    casualties: casualtiesOf(char, { unitFleeing: hostFleeing }, game),
   };
 }
 
@@ -369,23 +370,26 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing = false) {
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} joined - characters in it
  * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function defenceOf(unit, joined, army) {
+export function defenceOf(unit, joined, army, game = currentGame()) {
   const stats = unit.stats?.[0];
   const mount = unit.mount ?? null;
   const isRiddenMonster = isBigMount(mount);
   const tw = mountedTW(parseInt(stats?.T) || 0, parseInt(stats?.W) || 0, mount);
   const mr = Math.min(
     0,
-    ...[unit, ...joined.filter((c) => !casualtiesOf(c).destroyed)].map(
-      (u) => parseInt(u.magicResistance ?? "0") || 0,
-    ),
+    ...[
+      unit,
+      ...joined.filter((c) => !casualtiesOf(c, {}, game).destroyed),
+    ].map((u) => parseInt(u.magicResistance ?? "0") || 0),
   );
   return {
     t: isRiddenMonster ? `${tw.t}` : stats?.T || "?",
     w: isRiddenMonster ? `${tw.w}` : stats?.W || "?",
     as: unit.armourSave ?? null,
-    ward: wardWithBlessing(army, unit),
+    ward: wardWithBlessing(army, unit, game),
     regen: unit.regen ?? null,
     mr: mr !== 0 ? `${mr}` : null,
     ld: getUnitLd(unit),
@@ -405,17 +409,17 @@ export function defenceOf(unit, joined, army) {
  *   (else the saved one)
  */
 function cardBasics(unit, joined, army, game = currentGame()) {
-  const defence = defenceOf(unit, joined, army);
+  const defence = defenceOf(unit, joined, army, game);
   const { apMod, conditionalStrengthMods, grantedRules } = detectItemBonuses([
     unit,
     ...joined,
   ]);
   const items = kitOf(unit);
-  const formation = formationOf(unit, joined);
+  const formation = formationOf(unit, joined, {}, game);
   const ld = unitLdLabel(unit);
   // casualties so far: models and Unit Strength now (a single model's
   // losses are Wounds, which don't change it)
-  const casualties = casualtiesOf(unit);
+  const casualties = casualtiesOf(unit, {}, game);
   const lost = casualties.kind === "models" ? casualties.lost : 0;
   const perModel = unit.strength ? (unit.unitStrength ?? 0) / unit.strength : 0;
   const unitStrengthNow =
@@ -428,7 +432,7 @@ function cardBasics(unit, joined, army, game = currentGame()) {
       // a Skirmisher, or its mount's)
       formationNow: isCharacter(unit)
         ? characterFormation(unit)
-        : formationNow(unit),
+        : formationNow(unit, game),
       formationOptions: formationsOf(unit),
       casualties,
       unitName: unit.name,
@@ -437,7 +441,7 @@ function cardBasics(unit, joined, army, game = currentGame()) {
       strength: (unit.strength ?? 1) - lost,
       ld,
       ldWithRanks: warbandLd(unit, ld, formation),
-      combatResult: staticCombatResult(unit, joined, unitStrengthNow),
+      combatResult: staticCombatResult(unit, joined, unitStrengthNow, game),
       // its command group: champions by name, standard (and whether it's
       // been lost), musician; not a character's
       command: isCharacter(unit)
@@ -471,12 +475,12 @@ function cardBasics(unit, joined, army, game = currentGame()) {
                 (p) => typeof p === "object" && p.whileCompanions,
               ),
           ),
-      spells: combatSpellsOf(unit),
+      spells: combatSpellsOf(unit, game),
       castingExtras: castingExtrasOf(unit, "choose-fight"),
       apMod,
       conditionalStrengthMods,
       assignedCharProfiles: joined.map((c) =>
-        joinedCharacterProfile(c, grantedRules, army, casualties.fleeing),
+        joinedCharacterProfile(c, grantedRules, army, casualties.fleeing, game),
       ),
       unitStrength:
         unitStrengthNow +
@@ -567,16 +571,18 @@ function unitCard(unit, basics) {
  * One combat card per unit (joined characters shown with their unit),
  * identical units on one card, fastest Initiative first.
  * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {import("../../types").CombatCard[]}
  */
-export function buildCombatEntries(army) {
+export function buildCombatEntries(army, game = currentGame()) {
   if (army.units.length === 0) return [];
-  const { isJoined, joinedTo } = joinedCharacters(army);
+  const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
 
   const entries = [];
   for (const unit of army.units) {
     if (isCharacter(unit) && isJoined(unit.id)) continue;
-    const basics = cardBasics(unit, joinedTo(unit.id), army);
+    const basics = cardBasics(unit, joinedTo(unit.id), army, game);
     const stats = unit.stats?.[0];
     entries.push(
       stats ? unitCard(unit, basics) : unitWithoutStatsCard(unit, basics),

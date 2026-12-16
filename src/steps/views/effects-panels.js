@@ -3,6 +3,7 @@
  * (a toggle per ability); their buttons, and a spell's Cast control, record
  * the effect (core/rules/effects.js) and redraw
  */
+import { currentGame } from "../../state.js";
 import { saveActiveEffects } from "../../state.js";
 
 import {
@@ -74,8 +75,9 @@ export const renderStartOfTurnRolls = (army) =>
  * @returns {import("../../types").PanelView | null}
  */
 function abilitiesView(army, table, title, intro, extra = () => []) {
+  const game = currentGame();
   // a joined character's Stupidity is its unit's: one test, on the unit
-  const { isJoined, joinedTo } = joinedCharacters(army);
+  const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
   /** @param {import("../../types").Unit} unit @param {string} id */
   const has = (unit, id) =>
     id === "stupidity"
@@ -95,7 +97,7 @@ function abilitiesView(army, table, title, intro, extra = () => []) {
     ...extra(unit).map(([id, buff]) => ({ unit, id, buff })),
   ]);
   if (rows.length === 0) return null;
-  const effects = activeEffects();
+  const effects = activeEffects(game);
   return {
     colour: "phase",
     title,

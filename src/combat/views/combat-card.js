@@ -2,6 +2,7 @@
  * The Combat Units panel: a card per unit, with its weapons, command,
  * banners, controls, rules and spells, and its joined characters
  */
+import { currentGame } from "../../state.js";
 import { miscastBand } from "../../magic/views/miscast.js";
 import { spellEntry } from "../../magic/rules/combat-spells.js";
 import { getStepInfo, cover } from "../../core/views/chip-coverage.js";
@@ -32,10 +33,6 @@ import {
   woundsFraction,
 } from "./card-context.js";
 
-/**
- * @param {import("../../types").CombatCard} r
- * @returns {string}
- */
 /**
  * "💥 Impact D3 | 🦶 Stomp 1" under the weapons
  * @param {any} impactHits
@@ -589,9 +586,10 @@ function cardRow(ctx, r) {
  * @returns {import("../../types").PanelView | null}
  */
 export function combatView(army) {
-  const ctx = cardContext(army);
+  const game = currentGame();
+  const ctx = cardContext(army, undefined, game);
 
-  const cards = buildCombatEntries(army);
+  const cards = buildCombatEntries(army, game);
   if (cards.length === 0) return null;
   return {
     colour: "combat",

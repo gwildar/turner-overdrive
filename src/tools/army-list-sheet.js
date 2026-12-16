@@ -237,7 +237,8 @@ function weaponLines(u) {
     const rules = withImpliedRules(w.rules ?? [])
       .filter((r) => r.length <= 50)
       .map((r) => chipOrText(r, u.name));
-    const notes = w.notes ?? [];
+    // a short note; a long description is left out (as for rules)
+    const notes = (w.notes ?? []).filter((n) => n.length <= 50);
     lines.push(`<div class="mt-1.5" data-weapon-line>
       <div class="text-xs text-wh-text">${w.name} <span class="font-mono text-wh-muted">${w.range ?? "-"} · S ${w.s ?? "-"} · AP ${w.ap ?? "-"}</span></div>
       ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-0.5">${rules.join("")}</div>` : ""}

@@ -121,7 +121,7 @@ function matchRiderWeapons(unit) {
         weapons: [
           {
             ...magicWeapon,
-            rules: [...magicWeapon.rules, "Charge turn only."],
+            notes: [...magicWeapon.notes, "Charge turn only."],
           },
           {
             name: "Hand Weapon",

@@ -15,8 +15,10 @@ import { collectWeaponRows } from "../combat/rules/weapon-rows.js";
 import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import { weaponLinesOf } from "../combat/views/weapon-lines.js";
 import { shootingView } from "../shooting/views/shooting.js";
+import { splitWeaponRules } from "../shooting/rules/shooting.js";
 import { saveCharacterAssignments } from "../state.js";
 import { RANGED_WEAPONS } from "../data/weapons.js";
+import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { openArmyList } from "../tools/army-list-sheet.js";
 import { startGame } from "./helpers.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
@@ -140,5 +142,33 @@ describe("screens show a weapon's notes", () => {
       delete bow.notes;
       document.getElementById("army-list")?.remove();
     }
+  });
+});
+
+describe("notes stay on their own weapon", () => {
+  it("a magic lance's note is on the lance, not the hand weapon", () => {
+    const army = loadArmy("bretonnia-charge");
+    const lord = defined(army.units.find((u) => u.category === "characters"));
+    const lance = defined(
+      Object.values(MAGIC_ITEMS)
+        .flat()
+        .find((i) => i?.name === "Crusader's Lance"),
+    );
+    lord.magicItems = [/** @type {any} */ (lance)];
+    addCombatProfile(lord);
+    const weapons = (lord.fighters ?? []).flatMap((f) => f.weapons ?? []);
+    const row = defined(weapons.find((w) => w.name === "Crusader's Lance"));
+    const hand = defined(weapons.find((w) => w.name === "Hand Weapon"));
+    expect(row.notes).toContain("Charge turn only.");
+    expect(row.rules).not.toContain("Charge turn only.");
+    expect(hand.notes).toEqual([]);
+  });
+
+  it("a shared rule goes with the unit's name; each note stays", () => {
+    const row = (/** @type {string} */ note) => ({
+      weapon: { name: note, rules: ["Cumbersome"], notes: [note] },
+    });
+    const { shared } = splitWeaponRules([row("A."), row("B.")], []);
+    expect(shared).toContain("Cumbersome");
   });
 });

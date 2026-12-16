@@ -15,7 +15,7 @@ const text = (/** @type {string} */ html) => {
 describe("the Stone Thrower Misfire table (rulebook p.225)", () => {
   it("every weapon whose rules name it has it", () => {
     const named = Object.entries(RANGED_WEAPONS).filter(([, w]) =>
-      (w.rules ?? []).some((r) => /Stone Thrower Misfire table/i.test(r)),
+      (w.notes ?? []).some((r) => /Stone Thrower Misfire table/i.test(r)),
     );
     expect(named.length).toBeGreaterThan(0);
     for (const [key, w] of named)

@@ -43,7 +43,11 @@ describe("from the rules comparison (npm run compare:rules)", () => {
       resolveWeapons(["Slashing talons"], [], undefined, {
         army: "lizardmen",
       })[0],
-    ).toMatchObject({ ap: "-3", rules: ["Multiple Wounds (D3) vs Monsters."] });
+    ).toMatchObject({
+      ap: "-3",
+      rules: ["Multiple Wounds (D3)"],
+      notes: ["Multiple Wounds against monsters only."],
+    });
   });
 
   it("a polearm's two profiles are rows the unit chooses between", () => {

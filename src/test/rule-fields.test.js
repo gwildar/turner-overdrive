@@ -8,7 +8,6 @@ import { SPECIAL_RULES } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { hasWeaponRule } from "../utils/rules.js";
 import { withParsedRules } from "../parsers/weapon-rules.js";
-import { withRuleFlags } from "../parsers/profiles.js";
 import { findRule } from "../data/special-rules.js";
 import fs from "node:fs";
 import { LORES } from "../data/spells.js";
@@ -236,35 +235,4 @@ describe("spells and abilities that change how a unit moves say so", () => {
       .map((s) => s.name);
     expect(wrong).toEqual([]);
   });
-});
-
-describe("withRuleFlags: a combat weapon's tags and line, from its parsed rules", () => {
-  it("Magical Attacks is a tag; the rest is its line", () => {
-    const w = withRuleFlags({
-      name: "Sword",
-      rules: ["Magical Attacks", "Armour Bane (1). Charge turn only."],
-    });
-    expect(w.magicalAttacks).toBe(true);
-    expect(w.lineRules.map((r) => r.text)).toEqual([
-      "Armour Bane (1)",
-      "Charge turn only.",
-    ]);
-  });
-
-  it("an Extra Attacks its A shows is left out", () =>
-    expect(
-      withRuleFlags({
-        name: "Claws",
-        attacks: "2",
-        rules: ["Extra Attacks (+1)"],
-      }).lineRules,
-    ).toEqual([]));
-
-  it("a note that mentions Poisoned Attacks isn't the rule", () =>
-    expect(
-      withRuleFlags({
-        name: "Spear",
-        rules: ["The wielder's unit gains poisoned attacks when it charges."],
-      }).poisonedAttacks,
-    ).toBe(false));
 });

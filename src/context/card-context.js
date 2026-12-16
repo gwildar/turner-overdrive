@@ -10,7 +10,7 @@ import { findRule } from "../data/special-rules.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { buildLeadershipAids } from "./leadership-data.js";
 import { roleTags } from "../utils/roles.js";
-import { activeEffects } from "./effects.js";
+import { activeEffects } from "../rules/effects.js";
 
 /**
  * Wounds left of max: "3/5"
@@ -132,7 +132,7 @@ export function nameParts(ctx, unit) {
  * @typedef {{
  *   aids: import("../types").LeadershipAids,
  *   units: Map<string, import("../types").Unit>,
- *   effects: import("./effects.js").ActiveEffect[],
+ *   effects: import("../rules/effects.js").ActiveEffect[],
  *   roles: { general: string, bsb: string, wizards: Set<string> },
  * }} CardContext
  */

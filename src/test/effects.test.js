@@ -2,12 +2,8 @@ import { defined, testUnit, findAll, partial } from "./typed.js";
 import { byId, find } from "../dom.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import {
-  isActive,
-  addEffect,
-  activeEffects,
-  spellCastControl,
-} from "../context/effects.js";
+import { isActive, addEffect, activeEffects } from "../rules/effects.js";
+import { spellCastControl } from "../views/effects-panels.js";
 import { spellDuration } from "../data/buffs.js";
 import {
   saveRound,

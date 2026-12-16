@@ -26,7 +26,7 @@ import {
 } from "../utils/ranks.js";
 import { bindLossFolds } from "./losses.js";
 import { formationNow } from "../utils/formations.js";
-import { bindEffectControls } from "./effects.js";
+import { bindEffectControls } from "../views/effects-panels.js";
 import { dataOf } from "../dom.js";
 import { fleeingLosesBlessing } from "./blessing.js";
 

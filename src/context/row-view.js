@@ -6,7 +6,7 @@
 import { unitNameParts } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
 import { takeUnitChips } from "../views/chip-coverage.js";
-import { unitEffects } from "./effects.js";
+import { unitEffects } from "../rules/effects.js";
 
 /**
  * A unit's row: name, count, role icons, and its chips no panel showed

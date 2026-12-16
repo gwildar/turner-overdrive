@@ -19,7 +19,7 @@ import { getSpellTypeLabel } from "../data/spells.js";
 import { markShown } from "../views/chip-coverage.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { getCasters } from "../army.js";
-import { spellCastControl } from "./effects.js";
+import { spellCastControl } from "../views/effects-panels.js";
 import { spellDuration } from "../data/buffs.js";
 import { wizardryText } from "../utils/wizardry.js";
 

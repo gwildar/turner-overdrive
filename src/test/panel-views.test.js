@@ -14,7 +14,7 @@ import {
 import { getAllSubPhases, PHASES } from "../phases.js";
 import { renderGameScreen } from "../screens/game.js";
 import { unitsView } from "../views/units-panel.js";
-import { startOfTurnRollsView } from "../context/effects.js";
+import { startOfTurnRollsView } from "../views/effects-panels.js";
 import fs from "node:fs";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
@@ -32,7 +32,7 @@ import { shootingView } from "../context/shooting.js";
 import { magicView, opponentMagicView } from "../context/magic.js";
 import { opponentPhaseInfo } from "../rules/step-chips.js";
 import { MISFIRE_TABLES } from "../data/weapons.js";
-import { spellCastControl } from "../context/effects.js";
+import { spellCastControl } from "../views/effects-panels.js";
 import { parseArmyList } from "../army.js";
 import squigs from "./fixtures/orc-and-goblin-squigs.owb.json";
 

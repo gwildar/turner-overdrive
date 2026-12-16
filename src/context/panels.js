@@ -25,7 +25,10 @@ import { renderArmyStatus, renderLossesPanel, regrowBands } from "./losses.js";
 import { renderFleeContext } from "./flee.js";
 import { renderScoringUI } from "../screens/scoring.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
-import { renderCommandAbilities, renderStartOfTurnRolls } from "./effects.js";
+import {
+  renderCommandAbilities,
+  renderStartOfTurnRolls,
+} from "../views/effects-panels.js";
 
 /**
  * @typedef {import("../types").Army} Army

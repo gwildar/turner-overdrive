@@ -19,7 +19,7 @@ import {
 } from "../state.js";
 import { getAllSubPhases, PHASES } from "../phases.js";
 import { findRule } from "../data/special-rules.js";
-import { renderCombatWeaponsContext } from "../context/combat-card.js";
+import { renderCombatWeaponsContext } from "../views/combat-card.js";
 import { getApp, startGame } from "./helpers.js";
 
 const dir = path.join(

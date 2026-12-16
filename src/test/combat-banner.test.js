@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { renderCombatWeaponsContext } from "../context/combat-card.js";
+import { renderCombatWeaponsContext } from "../views/combat-card.js";
 import { loadArmy } from "./helpers.js";
 import { saveCharacterAssignments } from "../state.js";
 

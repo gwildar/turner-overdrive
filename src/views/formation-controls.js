@@ -15,7 +15,7 @@ import {
 import { bindLossFolds } from "./losses.js";
 import { bindEffectControls } from "./effects-panels.js";
 import { dataOf } from "../dom.js";
-import { fleeingLosesBlessing } from "../context/blessing.js";
+import { fleeingLosesBlessing } from "../rules/blessing.js";
 
 /**
  * Casualty steppers, and Disrupted and Blunted toggles, on combat cards

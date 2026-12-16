@@ -4,7 +4,7 @@
  * units that have them. The panels that used to print these are gone; the
  * chips and sheets show them now.
  */
-import { yourRulesAt, inMagicPanel } from "../context/special-rules-context.js";
+import { yourRulesAt, inMagicPanel } from "../rules/rules-at-step.js";
 import { itemShownAt } from "../rules/items.js";
 import { renderRulesTable } from "../widgets/rules-table.js";
 import { casualtyBand } from "../views/losses.js";

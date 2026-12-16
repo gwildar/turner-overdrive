@@ -15,7 +15,7 @@ import {
   combatKitOf,
 } from "../parsers/profiles.js";
 
-import { formationOf } from "../rules/formation.js";
+import { formationOf } from "./formation.js";
 import { casualtiesOf } from "./casualties.js";
 import { combatSpellsOf, castingExtrasOf } from "./combat-spells.js";
 import {
@@ -103,7 +103,8 @@ function detectItemBonuses(units) {
  * @returns {import("../types").WeaponTags}
  */
 function buildRiderTags(unit, externalGrantedRules = null) {
-  const inlineParts = [];
+  /** @type {string[]} */
+  const markers = [];
   const rules = [];
   if (hasRiderMagicalAttacks(unit)) rules.push("Magical Attacks");
   const {
@@ -119,15 +120,9 @@ function buildRiderTags(unit, externalGrantedRules = null) {
     unitGrantedRules.has("poisoned attacks") ||
     (externalGrantedRules?.has("poisoned attacks") ?? false);
   if (hasPoisoned) rules.push("Poisoned Attacks");
-  if (armourBane > 0)
-    inlineParts.push(
-      `<span class="text-wh-phase-combat font-mono ml-1">AB(${armourBane})</span>`,
-    );
-  for (const sm of unconditionalStrengthMods)
-    inlineParts.push(
-      `<span class="text-wh-phase-combat font-mono ml-1">S${sm}</span>`,
-    );
-  return { inline: inlineParts.join(""), rules };
+  if (armourBane > 0) markers.push(`AB(${armourBane})`);
+  for (const sm of unconditionalStrengthMods) markers.push(`S${sm}`);
+  return { markers, rules };
 }
 
 /**
@@ -141,7 +136,7 @@ function buildCrewTags(unit, externalGrantedRules = null) {
   const poisoned =
     (unit.poisonedAttacks ?? false) ||
     (externalGrantedRules?.has("poisoned attacks") ?? false);
-  return { inline: "", rules: poisoned ? ["Poisoned Attacks"] : [] };
+  return { markers: [], rules: poisoned ? ["Poisoned Attacks"] : [] };
 }
 
 /**
@@ -149,7 +144,7 @@ function buildCrewTags(unit, externalGrantedRules = null) {
  * @returns {import("../types").WeaponTags}
  */
 export function buildMountWeaponTags(w) {
-  return isWeaponMagical(w) ? MAGIC_TAGS : { inline: "", rules: [] };
+  return isWeaponMagical(w) ? MAGIC_TAGS : { markers: [], rules: [] };
 }
 
 /**
@@ -157,7 +152,7 @@ export function buildMountWeaponTags(w) {
  * @returns {import("../types").WeaponTags}
  */
 export function weaponPoisonTags(w) {
-  return { inline: "", rules: w.poisonedAttacks ? ["Poisoned Attacks"] : [] };
+  return { markers: [], rules: w.poisonedAttacks ? ["Poisoned Attacks"] : [] };
 }
 
 /**
@@ -167,7 +162,7 @@ export function weaponPoisonTags(w) {
  */
 export function mergeTagParts(t1, t2) {
   return {
-    inline: t1.inline + t2.inline,
+    markers: [...t1.markers, ...t2.markers],
     rules: [...new Set([...t1.rules, ...t2.rules])],
   };
 }

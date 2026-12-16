@@ -6,7 +6,7 @@ import {
   characterFormation,
 } from "../utils/formations.js";
 import { formationOf } from "../rules/formation.js";
-import { staticCombatResult } from "../context/combat-data.js";
+import { staticCombatResult } from "../rules/combat-data.js";
 import { saveFormationMode } from "../state.js";
 
 const rule = (name) => ({ id: name.toLowerCase(), displayName: name });

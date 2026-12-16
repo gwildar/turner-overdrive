@@ -1,7 +1,7 @@
 import { defined, testUnit } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { combatSpellsOf } from "../context/combat-spells.js";
-import { renderCombatWeaponsContext } from "../context/combat-card.js";
+import { combatSpellsOf } from "../rules/combat-spells.js";
+import { renderCombatWeaponsContext } from "../views/combat-card.js";
 import { resolveMagicItems } from "../parsers/resolve.js";
 import { saveSpellSelections, saveCharacterAssignments } from "../state.js";
 import { loadArmy } from "./helpers.js";
@@ -91,7 +91,7 @@ describe("spell descriptions", () => {
 describe("single-use items", () => {
   it("the Charmed Shield shows its 5+ Ward with the item", async () => {
     const { renderCombatWeaponsContext } =
-      await import("../context/combat-card.js");
+      await import("../views/combat-card.js");
     const html = renderCombatWeaponsContext(loadArmy("bretonnian-exiles"));
     expect(text(html)).toMatch(/Charmed Shield\s*🧿Ward:5\+\s*\(single use\)/u);
   });

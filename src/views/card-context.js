@@ -5,10 +5,10 @@
  */
 import { rulesOf } from "../utils/characters.js";
 import { registerChip } from "../widgets/chip.js";
-import { ruleIcon } from "../views/rule-icon.js";
+import { ruleIcon } from "./rule-icon.js";
 import { findRule } from "../data/special-rules.js";
 import { plainLabel } from "../utils/unit-name.js";
-import { buildLeadershipAids } from "./leadership-data.js";
+import { buildLeadershipAids } from "../rules/leadership-data.js";
 import { roleTags } from "../utils/roles.js";
 import { activeEffects } from "../rules/effects.js";
 
@@ -139,7 +139,7 @@ export function nameParts(ctx, unit) {
 
 /**
  * @param {import("../types").Army} army
- * @param {ReturnType<typeof import("./leadership-data.js").buildCombatLeadershipData>} [lead]
+ * @param {ReturnType<typeof import("../rules/leadership-data.js").buildCombatLeadershipData>} [lead]
  * @returns {CardContext}
  */
 export function cardContext(army, lead) {

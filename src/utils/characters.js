@@ -1,6 +1,6 @@
 import { formationsOf } from "./formations.js";
 import { getCharacterAssignments } from "../state.js";
-import { casualtiesOf } from "../context/casualties.js";
+import { casualtiesOf } from "../rules/casualties.js";
 import { findRule } from "../data/special-rules.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { normaliseRuleName } from "./rules.js";

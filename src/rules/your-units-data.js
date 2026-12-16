@@ -3,7 +3,7 @@
  */
 import { isCharacter, joinedCharacters } from "../utils/characters.js";
 
-import { formationOf } from "../rules/formation.js";
+import { formationOf } from "./formation.js";
 import { casualtiesOf } from "./casualties.js";
 import { lookOutSir } from "../utils/look-out-sir.js";
 import { defenceOf, ownRows, warbandLd } from "./combat-data.js";

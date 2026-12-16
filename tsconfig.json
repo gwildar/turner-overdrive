@@ -28,7 +28,6 @@
     "src/*.js",
     "src/data/**/*.js",
     "src/parsers/**/*.js",
-    "src/context/**/*.js",
     "src/rules/**/*.js",
     "src/views/**/*.js",
     "src/screens/**/*.js",

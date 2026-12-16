@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
-import { buildCombatEntries } from "../context/combat-data.js";
+import { buildCombatEntries } from "../rules/combat-data.js";
 
 describe("Skink Priest on Ancient Stegadon (Howdah chariot split profile)", () => {
   let army;

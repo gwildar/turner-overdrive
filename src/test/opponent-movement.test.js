@@ -1,9 +1,9 @@
 import { testArmy } from "./typed.js";
 import { itemsAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { renderShootingContext } from "../context/shooting.js";
-import { renderDefensiveStatsContext } from "../context/your-units.js";
-import { renderCombatLeadershipContext } from "../context/leadership-panel.js";
+import { renderShootingContext } from "../views/shooting.js";
+import { renderDefensiveStatsContext } from "../views/your-units.js";
+import { renderCombatLeadershipContext } from "../views/leadership-panel.js";
 import { resolveMagicItems } from "../parsers/resolve.js";
 import { saveCharacterAssignments } from "../state.js";
 import { loadArmy, startGame, combatCardText } from "./helpers.js";

@@ -2,16 +2,16 @@
  * The Combat Units panel: a card per unit, with its weapons, command,
  * banners, controls, rules and spells, and its joined characters
  */
-import { miscastBand } from "../views/miscast.js";
-import { spellEntry } from "./combat-spells.js";
-import { casualtyBand } from "../views/losses.js";
-import { getStepInfo, cover } from "../views/chip-coverage.js";
+import { miscastBand } from "./miscast.js";
+import { spellEntry } from "../rules/combat-spells.js";
+import { casualtyBand } from "./losses.js";
+import { getStepInfo, cover } from "./chip-coverage.js";
 import { chipsForNames, plainChip } from "../rules/step-chips.js";
 import { renderChip, registerChip, escapeAttr } from "../widgets/chip.js";
 import { normaliseRuleName } from "../utils/rules.js";
 import { plainLabel, unitNameParts } from "../utils/unit-name.js";
 import { renderPanel } from "../widgets/render.js";
-import { buildCombatEntries } from "./combat-data.js";
+import { buildCombatEntries } from "../rules/combat-data.js";
 import { wizardryText } from "../utils/wizardry.js";
 import { defenceBadges } from "../utils/defence.js";
 import {

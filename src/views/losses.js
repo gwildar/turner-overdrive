@@ -5,13 +5,13 @@
  * running totals. Bound by bindFormationControls (src/views/formation-controls.js).
  */
 import { renderPanel } from "../widgets/render.js";
-import { rowOf } from "../context/row-view.js";
+import { rowOf } from "./row-view.js";
 import {
   armyLosses,
   casualtiesOf,
   crewKey,
   companionsKey,
-} from "../context/casualties.js";
+} from "../rules/casualties.js";
 import { locationsHeld } from "../rules/victory-points.js";
 
 /**

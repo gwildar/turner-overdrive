@@ -2,8 +2,8 @@ import { defined, testUnit } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { computeUnitStrength } from "../parsers/unit-strength.js";
 import { loadArmy } from "./helpers.js";
-import { renderCombatWeaponsContext } from "../context/combat-card.js";
-import { staticCombatResult } from "../context/combat-data.js";
+import { renderCombatWeaponsContext } from "../views/combat-card.js";
+import { staticCombatResult } from "../rules/combat-data.js";
 import { saveCharacterAssignments } from "../state.js";
 import { renderArmySummary } from "../screens/setup.js";
 

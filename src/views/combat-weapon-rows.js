@@ -2,7 +2,7 @@
  * A model's weapons as rows (S, AP, attacks shared out between them, a
  * mount's own) and as the lines a card draws, their rules as chips
  */
-import { getStepInfo } from "../views/chip-coverage.js";
+import { getStepInfo } from "./chip-coverage.js";
 import { plainChip, splitRules } from "../rules/step-chips.js";
 import { registerChip, escapeAttr } from "../widgets/chip.js";
 import { normaliseRuleName } from "../utils/rules.js";
@@ -11,7 +11,7 @@ import {
   buildMountWeaponTags,
   weaponPoisonTags,
   mergeTagParts,
-} from "./combat-data.js";
+} from "../rules/combat-data.js";
 
 /**
  * @param {string} ap
@@ -389,7 +389,12 @@ export function weaponLinesOf(rows, hostId, owner) {
     const shownLabel = row.label !== label ? row.label : null;
     label = row.label;
     const who = row.label ?? owner;
-    const { inline = "", rules: attackRules = [] } = row.tags ?? {};
+    const { markers = [], rules: attackRules = [] } = row.tags ?? {};
+    const inline = /** @type {string[]} */ (markers)
+      .map(
+        (m) => `<span class="text-wh-phase-combat font-mono ml-1">${m}</span>`,
+      )
+      .join("");
     const attack = /** @type {string[]} */ (attackRules)
       .map((rule) => ruleChipFor(rule, hostId, who, row.name))
       .filter((c) => c !== null)

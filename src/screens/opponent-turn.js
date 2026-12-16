@@ -11,9 +11,9 @@ import {
 } from "../state.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderChargeContext } from "../views/charge.js";
-import { renderShootingContext } from "../context/shooting.js";
-import { renderCombatWeaponsContext } from "../context/combat-card.js";
-import { renderDefensiveStatsContext } from "../context/your-units.js";
+import { renderShootingContext } from "../views/shooting.js";
+import { renderCombatWeaponsContext } from "../views/combat-card.js";
+import { renderDefensiveStatsContext } from "../views/your-units.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { bindFormationControls } from "../views/formation-controls.js";
 import { renderArmyStatus, renderLossesPanel } from "../views/losses.js";
@@ -21,7 +21,7 @@ import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js
 import { setStepInfo, resetCoverage } from "../views/chip-coverage.js";
 import { opponentPhaseInfo } from "../rules/step-chips.js";
 import { renderUnitsPanel } from "../views/units-panel.js";
-import { renderOpponentMagicPanel } from "../context/magic.js";
+import { renderOpponentMagicPanel } from "../views/magic.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";

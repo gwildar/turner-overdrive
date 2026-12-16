@@ -3,11 +3,11 @@
  * aids a unit may use
  */
 import { joinedRow } from "./row-view.js";
-import { ruleIcon } from "../views/rule-icon.js";
-import { takeUnitChips } from "../views/chip-coverage.js";
+import { ruleIcon } from "./rule-icon.js";
+import { takeUnitChips } from "./chip-coverage.js";
 import { plainLabel, unitNameParts } from "../utils/unit-name.js";
 import { renderPanel } from "../widgets/render.js";
-import { buildCombatLeadershipData } from "./leadership-data.js";
+import { buildCombatLeadershipData } from "../rules/leadership-data.js";
 import { cardContext, nameParts } from "./card-context.js";
 
 /**

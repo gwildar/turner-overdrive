@@ -3,6 +3,7 @@
  * (docs/superpowers/plans/2026-12-15-rules-views-split.md)
  */
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
 import { importsOf, filesIn } from "./code-files.js";
 import { find } from "../dom.js";
 import { renderChip } from "../widgets/chip.js";
@@ -72,5 +73,16 @@ describe("layers", () => {
     resetCoverage();
     expect(remainingChips(info, "u1")).toEqual([fear]);
     setStepInfo(null);
+  });
+
+  it("context/ is gone: every module is rules, views, widgets or a screen", () => {
+    expect(fs.existsSync("src/context")).toBe(false);
+  });
+
+  it("views/ is never imported by rules/ or widgets/", () => {
+    const bad = [...importsOf("src/rules"), ...importsOf("src/widgets")].filter(
+      ({ to }) => to.startsWith("src/views/"),
+    );
+    expect(bad).toEqual([]);
   });
 });

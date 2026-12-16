@@ -1,13 +1,13 @@
 import { defined, testArmy, testUnit } from "./typed.js";
 import { find } from "../dom.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { buildCombatEntries } from "../context/combat-data.js";
-import { renderCombatWeaponsContext } from "../context/combat-card.js";
+import { buildCombatEntries } from "../rules/combat-data.js";
+import { renderCombatWeaponsContext } from "../views/combat-card.js";
 import {
   hasPrayed,
   wardWithBlessing,
   BLESSING_WARD,
-} from "../context/blessing.js";
+} from "../rules/blessing.js";
 import { renderFirstTurnScreen } from "../screens/first-turn.js";
 import {
   savePrayed,

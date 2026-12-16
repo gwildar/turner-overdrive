@@ -12,7 +12,7 @@ import {
   itemBuffs,
 } from "../data/buffs.js";
 import { hasRule } from "../utils/rules.js";
-import { rowOf } from "../context/row-view.js";
+import { rowOf } from "./row-view.js";
 import { renderPanel } from "../widgets/render.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { joinedCharacters } from "../utils/characters.js";

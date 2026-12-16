@@ -1,4 +1,4 @@
-import { takeUnitChips } from "../views/chip-coverage.js";
+import { takeUnitChips } from "./chip-coverage.js";
 import { unitNameParts } from "../utils/unit-name.js";
 import { randomMovement } from "../utils/movement.js";
 import { roleTags } from "../utils/roles.js";

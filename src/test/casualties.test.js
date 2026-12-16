@@ -1,9 +1,9 @@
 import { defined, testArmy, testUnit } from "./typed.js";
 import { itemsAtText, casualtyControlsHtml } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { casualtiesOf, armyLosses } from "../context/casualties.js";
+import { casualtiesOf, armyLosses } from "../rules/casualties.js";
 import { renderArmyStatus, renderLossesPanel } from "../views/losses.js";
-import { buildCombatEntries } from "../context/combat-data.js";
+import { buildCombatEntries } from "../rules/combat-data.js";
 import {
   saveCasualties,
   saveUnitStatus,
@@ -186,7 +186,7 @@ describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", 
     );
 
   it("two counters; either at zero destroys it", async () => {
-    const { crewKey } = await import("../context/casualties.js");
+    const { crewKey } = await import("../rules/casualties.js");
     const b = bombard();
     expect(casualtiesOf(b)).toMatchObject({
       max: 3,
@@ -199,7 +199,7 @@ describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", 
   });
 
   it("on the combat card: the crew's Wounds, and -1 Attack per Wound lost", async () => {
-    const { crewKey } = await import("../context/casualties.js");
+    const { crewKey } = await import("../rules/casualties.js");
     const army = loadArmy("bretonnian-exiles");
     const b = defined(army.units.find((u) => u.name === "Bombard"));
     saveCasualties(crewKey(b.id), 1);
@@ -247,7 +247,7 @@ describe("items against enemy magic", () => {
 describe("opponent's Shooting: Your Units records losses", () => {
   it("each unit's defences with its loss controls (a war machine: the machine)", async () => {
     const { renderDefensiveStatsContext } =
-      await import("../context/your-units.js");
+      await import("../views/your-units.js");
     const html = renderDefensiveStatsContext(loadArmy("bretonnian-exiles"));
     expect(html).toContain("data-casualty-unit");
     expect(text(html)).toMatch(/Bombard.*Machine − 3 \+ Crew 3\/3/);

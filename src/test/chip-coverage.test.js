@@ -134,7 +134,7 @@ it("a chip opens its rule in the sheet; ✕ closes it", async () => {
 });
 
 it("a war machine's cannon rules aren't on its combat card (its crew fight)", async () => {
-  const { buildCombatEntries } = await import("../context/combat-data.js");
+  const { buildCombatEntries } = await import("../rules/combat-data.js");
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("bretonnian-exiles");
@@ -302,7 +302,7 @@ it("a unit with both the General and the BSB: their edges, tags and lines", () =
 });
 
 it("a war machine's combat card has We're Not Paid to Fight", async () => {
-  const { buildCombatEntries } = await import("../context/combat-data.js");
+  const { buildCombatEntries } = await import("../rules/combat-data.js");
   localStorage.clear();
   saveCharacterAssignments({});
   const army = loadArmy("bretonnian-exiles");
@@ -555,7 +555,7 @@ it("a rule's chip keeps its parameter: Hatred (High Elves)", () => {
 });
 
 it("breath weapons can't Stand & Shoot", async () => {
-  const { renderShootingContext } = await import("../context/shooting.js");
+  const { renderShootingContext } = await import("../views/shooting.js");
   const army = loadArmy("dark-elves");
   // the Black Dragon's breath is a shooting weapon on your turn…
   expect(renderShootingContext(army)).toMatch(/Breath/);
@@ -637,7 +637,7 @@ it("breath weapons: the Breath Weapon chip, and their notes in full", async () =
 });
 
 it("Peasantry: the Exile's Vow lends no Ld (it replaces the Knight's Vow); a Grail Vow names itself", async () => {
-  const { buildLeadershipAids } = await import("../context/leadership-data.js");
+  const { buildLeadershipAids } = await import("../rules/leadership-data.js");
   const exiles = loadArmy("bretonnian-exiles");
   const lenders = buildLeadershipAids(exiles).vow.lenders;
   const lends = (/** @type {RegExp} */ name) =>

@@ -1,6 +1,6 @@
 import { testArmy, partial, defined, findAll } from "./typed.js";
 import { describe, it, expect } from "vitest";
-import { renderShootingContext } from "../context/shooting.js";
+import { renderShootingContext } from "../views/shooting.js";
 import { RANGED_WEAPONS } from "../data/weapons.js";
 import { renderGameScreen } from "../screens/game.js";
 import { savePhaseIndex, saveCharacterAssignments } from "../state.js";

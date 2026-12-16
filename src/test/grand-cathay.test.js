@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
 import { saveCharacterAssignments } from "../state.js";
-import { renderMovementStatsContext } from "../context/movement.js";
+import { renderMovementStatsContext } from "../views/movement.js";
 
 describe("Grand Cathay — army parsing", () => {
   let army;

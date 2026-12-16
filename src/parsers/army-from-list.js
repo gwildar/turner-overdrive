@@ -650,22 +650,28 @@ function magicItemsOf({ items, magicItemNames, commandItems }, ruleset) {
 }
 
 /**
- * A list that names no ranged weapon (the Waystalker's built-in Asrai
- * longbow): the ranged weapons of the unit's own profile, for shooting only
+ * A list that names no ranged weapon: the ranged weapons of the unit's own
+ * profile, for shooting only (the Waystalker's built-in Asrai longbow). A
+ * unit of more than one profile: only their breath weapons (a Dragon
+ * Mage's dragon's Dragon Fire); its other ranged weapons are the list's to
+ * choose
  * @param {string[]} listedKit
  * @param {import("../types").UnitProfile[]} stats
  * @param {import("./resolve.js").Ruleset} ruleset
  * @returns {string[]}
  */
 function profileShootingKit(listedKit, stats, ruleset) {
-  return stats.length === 1 &&
-    stats[0]?.equipment &&
-    resolveShootingWeapons(listedKit, ruleset).length === 0
-    ? stats[0].equipment.filter(
-        (/** @type {string} */ e) =>
-          resolveShootingWeapons([e], ruleset).length > 0,
-      )
-    : [];
+  if (resolveShootingWeapons(listedKit, ruleset).length > 0) return [];
+  const shoots = (/** @type {string} */ e) =>
+    resolveShootingWeapons([e], ruleset);
+  const kit = stats.flatMap((p) => p.equipment ?? []);
+  const own =
+    stats.length === 1
+      ? kit.filter((e) => shoots(e).length > 0)
+      : kit.filter((e) =>
+          shoots(e).some((w) => hasWeaponRule(w, "breath weapon")),
+        );
+  return [...new Set(own.map((e) => e.toLowerCase()))];
 }
 
 /**

@@ -186,8 +186,12 @@ function kitLine(u) {
   const owner = u.name;
   const seen = new Set();
   const kit = [];
+  const shooting = new Set(
+    (u.shootingWeapons ?? []).map((w) => w.name.toLowerCase()),
+  );
   for (const e of u.stats?.[0]?.equipment ?? []) {
-    if (rangedWeaponOf(e)) continue;
+    if (rangedWeaponOf(e) || shooting.has(withoutArmyTag(e).toLowerCase()))
+      continue;
     const entry = withoutArmyTag(e);
     const chip = kitChip(entry, u);
     const id = chip?.key ?? entry.toLowerCase();
@@ -217,26 +221,43 @@ function kitLine(u) {
 }
 
 /**
- * Each shooting weapon in its kit: range, S and AP, then its rules as chips
+ * Its shooting weapons, each then its other profiles (a Cannon's
+ * Grapeshot), and its mount's breath; each once
+ * @param {import("../types").Unit} u
+ * @returns {import("../types").RangedWeapon[]}
+ */
+const shootingWeaponsOf = (u) => {
+  const breath = u.mount?.breath
+    ? (getWeapon(RANGED_WEAPONS, u.mount.breath.toLowerCase()) ?? [])
+    : [];
+  const all = [breath, ...(u.shootingWeapons ?? [])]
+    .flat()
+    .flatMap((w) => [
+      w,
+      ...(w.altProfiles ?? []).flatMap(
+        (k) => getWeapon(RANGED_WEAPONS, k) ?? [],
+      ),
+    ]);
+  return all.filter((w, i) => all.findIndex((o) => o.name === w.name) === i);
+};
+
+/**
+ * Each shooting weapon it has: range, S and AP, then its rules as chips
  * and its notes
  * @param {import("../types").Unit} u
  */
 function weaponLines(u) {
-  const seen = new Set();
-  const lines = [];
-  for (const e of u.stats?.[0]?.equipment ?? []) {
-    const w = rangedWeaponOf(e);
-    if (!w || seen.has(w)) continue;
-    seen.add(w);
-    const rules = (w.rules ?? []).map((r) => chipOrText(r, u.name));
-    const notes = w.notes ?? [];
-    lines.push(`<div class="mt-1.5" data-weapon-line>
+  return shootingWeaponsOf(u)
+    .map((w) => {
+      const rules = (w.rules ?? []).map((r) => chipOrText(r, u.name));
+      const notes = w.notes ?? [];
+      return `<div class="mt-1.5" data-weapon-line>
       <div class="text-xs text-wh-text">${w.name} <span class="font-mono text-wh-muted">${w.range ?? "-"} · S ${w.s ?? "-"} · AP ${w.ap ?? "-"}</span></div>
       ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-0.5">${rules.join("")}</div>` : ""}
       ${notes.length ? `<p class="text-xs text-wh-muted mt-0.5">${notes.join(" · ")}</p>` : ""}
-    </div>`);
-  }
-  return lines.join("");
+    </div>`;
+    })
+    .join("");
 }
 
 /** @param {import("../types").Unit} u */

@@ -1040,9 +1040,8 @@ const SUPPLEMENT = {
       name: "Billowing Death",
       s: "—",
       ap: "—",
-      rules: [
-        "Breath Weapon",
-        "Magical Attacks",
+      rules: ["Breath Weapon", "Magical Attacks"],
+      notes: [
         "Models hit take a Toughness test: failed = a wound, no armour save.",
       ],
       range: "Template",
@@ -1052,10 +1051,8 @@ const SUPPLEMENT = {
       name: "Plagueclaw Catapult",
       s: "2(4)",
       ap: "-3",
-      rules: [
-        "Bombardment",
-        "Cumbersome",
-        "Move or Shoot",
+      rules: ["Bombardment", "Cumbersome", "Move or Shoot", "Indirect Fire"],
+      notes: [
         'Stone thrower, 5" template, Skaven Misfire table. Natural 6s always wound. A unit taking wounds must take a Panic test.',
       ],
       range: '12"-72"',
@@ -1075,9 +1072,8 @@ const SUPPLEMENT = {
       s: "5(10)",
       ap: "-2",
       noBS: true,
-      rules: [
-        "Bombardment",
-        "Multiple Wounds (D3+1)",
+      rules: ["Bombardment", "Multiple Wounds (D3+1)", "Indirect Fire"],
+      notes: [
         'One use. Stone thrower, 5" template, Skaven Misfire table; Multiple Wounds only on the model under the central hole.',
       ],
     },
@@ -1087,9 +1083,8 @@ const SUPPLEMENT = {
       name: "Plague Censer",
       s: "S+2",
       ap: "-1",
-      rules: [
-        "Poisoned Attacks",
-        "Requires Two Hands",
+      rules: ["Poisoned Attacks", "Requires Two Hands"],
+      notes: [
         "Strength bonus only against models it charged this turn. Re-roll To Wound rolls of a natural 1.",
       ],
     },

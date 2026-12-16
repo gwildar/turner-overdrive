@@ -6,11 +6,34 @@ import { describe, it, expect } from "vitest";
 import { RANGED_WEAPONS, COMBAT_WEAPONS } from "../data/weapons.js";
 import { findRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "../utils/rules.js";
+import {
+  SUPPLEMENT_VERSIONS,
+  SUPPLEMENT_RULES,
+} from "../data/supplements/index.js";
 
 /** @typedef {{ rules?: string[], notes?: string[] }} Stated */
 
+/** Rule names the supplements add, lower case */
+const supplementRuleNames = new Set(
+  SUPPLEMENT_RULES.flatMap((r) => [r.id, r.displayName ?? ""]).map((n) =>
+    n.toLowerCase(),
+  ),
+);
+
 /** @param {string} name */
-const known = (name) => Boolean(findRule(normaliseRuleName(name)));
+const known = (name) => {
+  const base = normaliseRuleName(name);
+  return Boolean(findRule(base)) || supplementRuleNames.has(base.toLowerCase());
+};
+
+/** Every supplement layer any version uses, once each */
+const layers = [
+  ...new Set(
+    Object.values(SUPPLEMENT_VERSIONS).flatMap((vs) =>
+      vs.flatMap((v) => v.layers),
+    ),
+  ),
+];
 
 /**
  * Each place a weapon states rules: the weapon, its profiles, its
@@ -51,4 +74,13 @@ describe("weapon data", () => {
     expect(checkStated(statedIn(RANGED_WEAPONS))).toEqual([]));
   it("combat weapons state their rules and notes", () =>
     expect(checkStated(statedIn(COMBAT_WEAPONS))).toEqual([]));
+  it("supplement weapons state their rules and notes", () =>
+    expect(
+      layers.flatMap((l) =>
+        checkStated([
+          ...statedIn(l.ranged_weapons ?? {}),
+          ...statedIn(l.combat_weapons ?? {}),
+        ]),
+      ),
+    ).toEqual([]));
 });

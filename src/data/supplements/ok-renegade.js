@@ -766,20 +766,16 @@ const SUPPLEMENT = {
       range: '36"',
       s: "6",
       ap: "-2",
-      rules: [
-        "Cumbersome",
-        "Multiple Wounds (2)",
-        "Through & Through",
-        "+1 To Hit against Monsters.",
-      ],
+      rules: ["Cumbersome", "Multiple Wounds (2)"],
+      notes: ["Through & Through", "+1 To Hit against Monsters."],
     },
     "leadbelcher gun (scatter shot)": {
       name: "Leadbelcher Gun (Scatter Shot)",
       range: '18"',
       s: "4",
       ap: "-1",
-      rules: [
-        "Armour Bane (2)",
+      rules: ["Armour Bane (2)"],
+      notes: [
         "A hit causes D3 hits. Ignores penalties for moving and long range.",
       ],
     },
@@ -793,6 +789,9 @@ const SUPPLEMENT = {
         "Bombardment",
         "Cumbersome",
         "Multiple Wounds (D3)",
+        "Indirect Fire",
+      ],
+      notes: [
         "Shoots like a stone thrower with a 3\" template. Misfire: the model suffers a Wound and doesn't shoot. Multiple Wounds only on the model under the central hole.",
       ],
     },
@@ -803,9 +802,8 @@ const SUPPLEMENT = {
       s: "S",
       ap: "—",
       attacks: "+1",
-      rules: [
-        "Extra Attacks (+1)",
-        "Requires Two Hands",
+      rules: ["Extra Attacks (+1)", "Requires Two Hands"],
+      notes: [
         "Two profiles, chosen each round: Stab (S, AP -1) or Smash. Counts as a shield; used as a weapon it improves armour value by 1 more (max 3+).",
       ],
     },

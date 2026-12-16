@@ -1008,11 +1008,9 @@ const SUPPLEMENT = {
       s: "4",
       ap: "-2",
       noBS: true,
-      rules: [
+      rules: ["Cumbersome", "Flaming Attacks", "Move & Shoot"],
+      notes: [
         "Column of Fire",
-        "Cumbersome",
-        "Flaming Attacks",
-        "Move & Shoot",
         "Misfire: no shots, D3 Skink Handlers removed (a Salamander loses a Wound if none remain).",
       ],
     },
@@ -1020,10 +1018,8 @@ const SUPPLEMENT = {
       name: "Razor Barbs",
       s: "3",
       ap: "-1",
-      rules: [
-        "Move & Shoot",
-        "Needs More Nails",
-        "Quick Shot",
+      rules: ["Move & Shoot", "Needs More Nails", "Quick Shot"],
+      notes: [
         "Misfire: no shots, D3 Skink Handlers removed (a Razordon loses a Wound if none remain).",
       ],
       range: '12"',
@@ -1037,20 +1033,16 @@ const SUPPLEMENT = {
         "Flaming Attacks",
         "Move & Shoot",
         "Quick Shot",
-        "No long range penalty; a hit causes D3 hits.",
       ],
+      notes: ["No long range penalty; a hit causes D3 hits."],
       range: '9"',
     },
     "giant bow": {
       name: "Giant Bow",
       s: "5",
       ap: "-2",
-      rules: [
-        "Move & Shoot",
-        "Multiple Wounds (2)",
-        "Poisoned Attacks",
-        "Through & Through",
-      ],
+      rules: ["Move & Shoot", "Multiple Wounds (2)", "Poisoned Attacks"],
+      notes: ["Through & Through"],
       range: '36"',
     },
     blowpipe: {

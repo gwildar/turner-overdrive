@@ -922,10 +922,8 @@ const SUPPLEMENT = {
       name: "Spectral Lance",
       s: "S+2",
       ap: "-2",
-      rules: [
-        "Armour Bane (1)",
-        "Only in a turn the wielder charged, against models it charged.",
-      ],
+      rules: ["Armour Bane (1)"],
+      notes: ["Only in a turn the wielder charged, against models it charged."],
     },
   },
 };

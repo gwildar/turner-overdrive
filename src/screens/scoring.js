@@ -10,7 +10,7 @@ import {
   getScenarioOptions,
 } from "../state.js";
 import { renderScoreTable } from "./scoring-table.js";
-import { panel } from "../context/panel.js";
+import { panel } from "../widgets/panel.js";
 import { dataOf } from "../dom.js";
 
 /**

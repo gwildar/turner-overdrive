@@ -3,7 +3,7 @@ import { defined } from "./typed.js";
 import { byId } from "../dom.js";
 import { loadArmy, startGame, getApp } from "./helpers.js";
 import { renderGameScreen } from "../screens/game.js";
-import { installInfoModal } from "../context/chips.js";
+import { installInfoModal } from "../tools/info-sheet.js";
 import {
   savePhaseIndex,
   saveCharacterAssignments,

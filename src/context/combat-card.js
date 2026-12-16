@@ -5,15 +5,8 @@
 import { miscastBand } from "./miscast.js";
 import { spellEntry } from "./combat-spells.js";
 import { casualtyBand } from "./losses.js";
-import {
-  getStepInfo,
-  cover,
-  chipsForNames,
-  plainChip,
-  renderChip,
-  registerChip,
-  escapeAttr,
-} from "./chips.js";
+import { getStepInfo, cover, chipsForNames, plainChip } from "./chips.js";
+import { renderChip, registerChip, escapeAttr } from "../widgets/chip.js";
 import { normaliseRuleName } from "../utils/rules.js";
 import { plainLabel, unitNameParts } from "../utils/unit-name.js";
 import { renderPanel } from "../widgets/render.js";

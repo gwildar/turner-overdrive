@@ -5,8 +5,7 @@
  * 2026-12-15-data-driven-rendering-design.md). These lists only shrink.
  */
 import { describe, it, expect } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
+import { filesIn } from "./code-files.js";
 
 /** Rules still checked by name. Each goes when its behaviour is a field. */
 const ALLOWED_RULE_NAMES = new Set([
@@ -27,22 +26,8 @@ const ALLOWED_RULE_NAMES = new Set([
   "warband", // its own Leadership with ranks
 ]);
 
-/** @returns {string[]} the code files the ratchet reads */
-function codeFiles(/** @type {string} */ dir = "src") {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory())
-      return ["src/data", "src/test", "src/tools"].includes(p)
-        ? []
-        : codeFiles(p);
-    return p.endsWith(".js") ? [p] : [];
-  });
-}
-
-const FILES = codeFiles().map((file) => ({
-  file,
-  text: fs.readFileSync(file, "utf8"),
-}));
+/** The code files the ratchet reads */
+const FILES = filesIn("src", ["src/data", "src/test", "src/tools"]);
 
 /** Screens with no unit list: setup forms (the design's non-goals) */
 const PANEL_MARKUP_OUTSIDE = new Set([

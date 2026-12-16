@@ -14,7 +14,7 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { importArmy, convertArmyFile } from "../army.js";
 import { PHASES, getAllSubPhases } from "../phases.js";
-import { installInfoModal } from "../context/chips.js";
+import { installInfoModal } from "../tools/info-sheet.js";
 import { renderGameScreen } from "../screens/game.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
 import {

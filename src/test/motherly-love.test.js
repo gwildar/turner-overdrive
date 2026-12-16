@@ -50,7 +50,7 @@ describe("the Troll Hag (rulebook p.38-39)", () => {
   });
 
   it("her table can be opened from the Choose & Fight step", async () => {
-    const { installInfoModal } = await import("../context/chips.js");
+    const { installInfoModal } = await import("../tools/info-sheet.js");
     installInfoModal();
     const army = trollsList("troll-horde");
     startGame(army);

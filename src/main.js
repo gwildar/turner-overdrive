@@ -13,7 +13,7 @@ import {
   saveIsOpponentTurn,
 } from "./state.js";
 import { showErrorOverlay, isAppError } from "./error-overlay.js";
-import { installInfoModal } from "./context/chips.js";
+import { installInfoModal } from "./tools/info-sheet.js";
 import { PHASES, subPhaseToIndex } from "./phases.js";
 import { router, navigate } from "./navigate.js";
 import { renderLibraryScreen } from "./screens/library.js";

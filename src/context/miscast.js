@@ -1,7 +1,7 @@
-import { subFold } from "./panel.js";
+import { subFold } from "../widgets/panel.js";
 import { getScenarioOptions } from "../state.js";
 import { MISCAST_TABLES } from "../data/miscast.js";
-import { renderRulesTable } from "./rules-table.js";
+import { renderRulesTable } from "../widgets/rules-table.js";
 
 /** The table in use: Disastrous Miscasts if enabled in Scenario Setup. */
 function activeTable() {

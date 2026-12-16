@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { renderRulesTable } from "../context/rules-table.js";
+import { renderRulesTable } from "../widgets/rules-table.js";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import { MISFIRE_TABLES } from "../data/weapons.js";
 import { MISCAST_TABLES } from "../data/miscast.js";

@@ -1,4 +1,4 @@
-import { setPanelPhase } from "../context/panel.js";
+import { setPanelPhase } from "../widgets/panel.js";
 import { PHASES, getAllSubPhases } from "../phases.js";
 import {
   getPhaseIndex,

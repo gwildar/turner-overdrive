@@ -3,7 +3,7 @@
  * they show (PanelView); this decides how every one of them looks.
  * (docs/superpowers/specs/2026-12-15-shared-blocks-design.md)
  */
-import { panel, fold } from "../context/panel.js";
+import { panel, fold } from "./panel.js";
 import { pill, lines, chipStrip, band, BAND, GROUND } from "./blocks.js";
 
 /**

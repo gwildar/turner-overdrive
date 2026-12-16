@@ -16,7 +16,7 @@ import {
   cover,
   remainingChips,
 } from "../../core/views/chip-coverage.js";
-import { plainChip, splitRules } from "../../core/rules/step-chips.js";
+import { plainChip } from "../../core/rules/step-chips.js";
 import { roleTags } from "../../utils/roles.js";
 import {
   isBreath,
@@ -61,7 +61,7 @@ function weaponLine(r, group) {
       ? [{ text: `AP${w.ap}`, tint: /** @type {const} */ ("muted") }]
       : []),
   ];
-  const { chips, text } = weaponRules(w.rules ?? [], group.sharedRules);
+  const { chips, text } = weaponRules(w, group.sharedRules);
   /** @type {import("../../types").Line[]} */
   const notes = [
     ...(text.length
@@ -95,22 +95,22 @@ function weaponLine(r, group) {
 
 /**
  * A weapon's rules: on your Shoot step, the ones the app knows are chips
- * that open their rule (Quick Shot, Volley Fire); the rest stay as text
- * @param {string[]} rules
+ * that open their rule (Quick Shot, Volley Fire); the notes stay as text
+ * @param {{ rules?: string[], parsedRules: import("../../types").WeaponRule[] }} w
  * @returns {{ chips: import("../../types").Chip[], text: string[] }}
  */
-function weaponRules(rules, shared = new Set()) {
-  if (!getStepInfo()) return { chips: [], text: rules };
+function weaponRules(w, shared = new Set()) {
+  if (!getStepInfo())
+    return { chips: [], text: w.parsedRules.map((p) => p.text) };
   // rules every weapon shares are with the unit's name; just this one's here
-  // "Breath Weapon. No armour saves." is a rule then a note: split them
-  const own = rules
-    .filter((rule) => !shared.has(rule))
-    .flatMap((rule) => {
-      const m = /^([^.]+?)\.\s+(.+)$/.exec(rule);
-      return m && plainChip(m[1], "") ? [m[1], m[2]] : [rule];
-    });
-  const { chips, rest } = splitRules(own);
-  return { chips, text: rest };
+  const own = w.parsedRules.filter((p) => !(p.id && shared.has(p.text)));
+  return {
+    chips: own.flatMap((p) => {
+      const chip = p.id ? plainChip(p.text, "") : null;
+      return chip ? [{ ...chip, name: p.text }] : [];
+    }),
+    text: own.filter((p) => !p.id).map((p) => p.text),
+  };
 }
 
 /**

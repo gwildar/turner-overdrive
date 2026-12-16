@@ -1,11 +1,15 @@
 /**
  * Who shoots and with what: each unit's (and joined character's) shooting weapons at their BS and Strength, grouped as the panel shows them; which weapon rules a unit's weapons share; Cumbersome and Breath Weapon
  */
-import { hasWeaponRule, canShoot } from "../../utils/rules.js";
+import {
+  hasWeaponRule,
+  canShoot,
+  normaliseRuleName,
+} from "../../utils/rules.js";
+import { findRule } from "../../data/special-rules.js";
 import { withParsedRules } from "../../parsers/weapon-rules.js";
 import { mergeDuplicates } from "../../utils/merge-duplicates.js";
 import { RANGED_WEAPONS, getWeapon } from "../../data/weapons.js";
-import { plainChip } from "../../core/rules/step-chips.js";
 import { joinedCharacters } from "../../core/rules/characters.js";
 
 /**
@@ -122,7 +126,7 @@ function unitShootingEntries(u) {
       weapon: w,
       crewName: weapon.crewName || null,
     });
-    entries.push(entryFor(weapon));
+    entries.push(entryFor(withParsedRules(weapon)));
     for (const altKey of weapon.altProfiles || []) {
       const alt = getWeapon(RANGED_WEAPONS, altKey);
       if (alt && !seen.has(alt.name)) {
@@ -227,28 +231,32 @@ export function shootingRows(army) {
  * @param {string[]} unitChipNames - its rules at this step
  */
 export function splitWeaponRules(weaponRows, unitChipNames) {
-  const lists = weaponRows.map((r) => r.weapon?.rules ?? []);
-  /** @param {string} rule */
-  const base = (rule) => rule.replace(/\s*\(.*\)$/, "").toLowerCase();
-  const all = new Set(lists.flat());
-  // only rules move up to the unit's name; a weapon's notes ("No armour
-  // saves…") stay on its line
-  const shared = new Set(
-    [...all].filter(
-      (rule) => lists.every((l) => l.includes(rule)) && plainChip(rule, ""),
+  // only rules written on their own move up to the unit's name; a weapon's
+  // notes, and a rule written with one ("Multiple Wounds (D3). No armour
+  // saves."), stay on its line
+  /** @type {import("../../types").WeaponRule[][]} */
+  const lists = weaponRows.map((r) =>
+    (r.weapon?.parsedRules ?? []).filter(
+      (/** @type {import("../../types").WeaponRule} */ p) => p.id && p.alone,
     ),
   );
+  const all = lists.flat();
+  // as written ("Armour Bane (1)"): the same rule with another parameter
+  // isn't shared
+  const shared = new Set(
+    all
+      .filter((p) => lists.every((l) => l.some((q) => q.text === p.text)))
+      .map((p) => p.text),
+  );
   const specific = new Set(
-    [...all].filter((rule) => !shared.has(rule) && plainChip(rule, "")),
+    all.filter((p) => !shared.has(p.text)).map((p) => String(p.id)),
   );
   // the unit's own chip covers a shared one already
-  for (const rule of all)
-    if (
-      !specific.has(rule) &&
-      unitChipNames.some((n) => n.toLowerCase() === base(rule))
-    )
-      shared.add(rule);
-  return { shared, specific: new Set([...specific].map(base)) };
+  const unitIds = unitChipNames.map((n) => findRule(normaliseRuleName(n))?.id);
+  for (const p of all)
+    if (!specific.has(String(p.id)) && unitIds.includes(p.id ?? undefined))
+      shared.add(p.text);
+  return { shared, specific };
 }
 
 /**

@@ -2,7 +2,6 @@
  * A model's weapons from the list: combat and shooting profiles, magic weapons, and Poisoned Attacks
  */
 import { CORE_RULESET, lookupItem, normaliseItemName } from "./resolve.js";
-import { withImpliedRules } from "../utils/rules.js";
 import { withParsedRules } from "./weapon-rules.js";
 
 /** @typedef {import("./resolve.js").Ruleset} Ruleset */
@@ -157,7 +156,7 @@ export function resolveShootingWeapons(
         weapons.push({
           ...bestWeapon,
           ap: bestWeapon.ap || "—",
-          rules: withImpliedRules(bestWeapon.rules || []),
+          rules: bestWeapon.rules || [],
           magical: false,
           attacks: bestWeapon.attacks || null,
         });

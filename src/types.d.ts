@@ -277,6 +277,9 @@ export interface WeaponRule {
   text: string;
   id: string | null;
   param: string | null;
+  /** The whole of the string it was written in ("Ponderous"), not one
+   * part of several ("Ponderous. D3+1 hits…") */
+  alone: boolean;
 }
 
 export interface WeaponProfile {

@@ -3,6 +3,16 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.38.0 (2026-12-16)
+
+### New
+
+- **Tap Equipment in the Army List**: A unit's weapons, armour, shields and barding in the army list now open their rules, as special rules do. A weapon shows its Strength, AP and rules; armour its armour value; a shield or barding what it adds.
+
+### Fixes
+
+- The army list names a war machine's weapon once: a Bombard's bombard is on its weapon line, not in its kit too. Each piece of kit is listed once.
+
 ## 5.37.0 (2026-12-16)
 
 ### New

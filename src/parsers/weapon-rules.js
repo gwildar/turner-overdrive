@@ -1,6 +1,6 @@
 /**
  * A weapon's rules, parsed once: each known rule with its parameter
- * ("Armour Bane (1)"), and the rest of its string as one note, as written
+ * ("Armour Bane (1)"), and the rest of its string as one note
  */
 import { findRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "../utils/rules.js";
@@ -25,34 +25,23 @@ export function parseWeaponRules(rules) {
       0,
       ...[...s.matchAll(SPLIT)].map((m) => m.index + m[0].length),
     ];
-    /** @type {WeaponRule[]} */
-    const parts = [];
     for (const [i, start] of starts.entries()) {
       const text = clean(s.slice(start, starts[i + 1] ?? s.length));
       if (!text) continue;
       const known = findRule(normaliseRuleName(text));
       if (!known) {
-        const note = s.slice(start).trim();
-        parts.push({ text: note, id: null, param: null, alone: false });
+        parsed.push({ text: clean(s.slice(start)), id: null, param: null });
         break;
       }
       const param = text.match(/\(([^)]*)\)$/)?.[1] ?? null;
-      parts.push({ text, id: known.id, param, alone: false });
+      parsed.push({ text, id: known.id, param });
     }
-    // the whole of its string: "Ponderous", not "Ponderous. D3+1 hits"
-    if (parts.length === 1) parts[0].alone = true;
-    parsed.push(...parts);
   }
   if (
     parsed.some((r) => r.id === "bombardment") &&
     !parsed.some((r) => r.id === "indirect fire")
   )
-    parsed.push({
-      text: "Indirect Fire",
-      id: "indirect fire",
-      param: null,
-      alone: true,
-    });
+    parsed.push({ text: "Indirect Fire", id: "indirect fire", param: null });
   return parsed;
 }
 

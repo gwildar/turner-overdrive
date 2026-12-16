@@ -22,7 +22,7 @@
 
 ## Review Focus
 
-1. A note that contains commas or full stops (`"This weapon shoots like a stone thrower, using the Bombardment special rule, a 3\" blast template…"`) must stay one note, not fragments. Pinned in Task 1.
+1. A note that contains commas or full stops (a long sentence about how a war machine shoots, with its template size) must stay one note, not fragments. Pinned in Task 1.
 2. A comma inside brackets (`"Armour Bane (1, Cold One only)"`) is part of the parameter, not a split. Pinned in Task 1.
 3. A known rule written after a note (`"Charge turn only. Armour Bane (1)"`) stays inside the note, as the shooting view shows it today. Pinned in Task 1.
 4. A magic weapon's rules are its whole effect sentence (`rules: [mi.effect]`): a leading rule name ("Magical Attacks. …") is that rule, and everything after it is one note, never fragments. Pinned in Task 1.
@@ -71,7 +71,7 @@ it("a comma inside brackets is the parameter's", () =>
   ]));
 it("a long note stays one note", () => {
   const s =
-    'This weapon shoots like a stone thrower, using the Bombardment special rule, a 3" blast template. More.';
+    'Shoots as a stone thrower would, with Bombardment, a 3" template. More.';
   expect(parseWeaponRules([s])).toEqual([note(s.replace(/\.$/, ""))]);
 });
 it("a rule after a note stays in the note", () =>

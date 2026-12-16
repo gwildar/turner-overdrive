@@ -1216,7 +1216,7 @@ export const RANGED_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (1)", "Cannonade", "Cumbersome"],
     notes: [
-      "When shooting with a steam cannonade, follow the normal Shooting phase sequence. This weapon does not have a 360° line of sight, it can only shoot into the Iron Daemon's front arc.",
+      "It shoots as normal, but only at targets in the Iron Daemon's front arc.",
     ],
     range: '18"',
   },

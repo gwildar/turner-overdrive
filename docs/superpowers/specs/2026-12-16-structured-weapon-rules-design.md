@@ -67,8 +67,8 @@ weapon; a typo in a rule name fails a test instead of quietly becoming a note.
 - Magic weapons follow **option A** (chosen): `rules` and `notes` hold only
   what matters during a game. Strength and AP already shown in the weapon's
   cells, and who may take the item ("Bretonnian Exiles only"), are left out:
-  they stay in `effect`. Text that changes play ("Can only be used during a
-  turn in which the wielder charged") is a note.
+  they stay in `effect`. Text that changes play (a lance's "charge turn
+  only") is a note.
 - Indirect Fire is written in the data on every Bombardment weapon, like any
   other rule (no rule is implied in code).
 - Rune data: `runeMod.rules` stays rule names; a rune whose effect isn't a

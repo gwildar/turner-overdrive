@@ -145,6 +145,18 @@ describe("layers", () => {
     expect(bad).toEqual([]);
   });
 
+  it("every domain's rules/ and views/ are seen by the layer tests", () => {
+    for (const d of DOMAINS)
+      expect(
+        fs
+          .readdirSync(`src/${d}`)
+          .filter((f) => !["rules", "views"].includes(f)),
+        `${d} has a folder the layer tests don't read`,
+      ).toEqual([]);
+    expect(layerFiles("rules").length).toBeGreaterThan(0);
+    expect(layerFiles("views").length).toBeGreaterThan(0);
+  });
+
   it("every domain has code", () => {
     for (const d of DOMAINS)
       expect(filesIn(`src/${d}`).length, d).toBeGreaterThan(0);

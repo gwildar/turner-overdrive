@@ -85,4 +85,11 @@ describe("layers", () => {
     );
     expect(bad).toEqual([]);
   });
+
+  it("views/ never imports screens/", () => {
+    const bad = importsOf("src/views").filter(({ to }) =>
+      to.startsWith("src/screens/"),
+    );
+    expect(bad).toEqual([]);
+  });
 });

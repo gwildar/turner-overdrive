@@ -14,7 +14,7 @@ import { renderChargeContext } from "../views/charge.js";
 import { renderShootingContext } from "../views/shooting.js";
 import { renderCombatWeaponsContext } from "../views/combat-card.js";
 import { renderDefensiveStatsContext } from "../views/your-units.js";
-import { renderScoringUI, bindScoringEvents } from "./scoring.js";
+import { renderScoringUI, bindScoringEvents } from "../views/scoring.js";
 import { bindFormationControls } from "../views/formation-controls.js";
 import { renderArmyStatus, renderLossesPanel } from "../views/losses.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";

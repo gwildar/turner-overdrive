@@ -24,7 +24,7 @@ import { hasRulesAt } from "../rules/rules-at-step.js";
 import { renderUnitsPanel } from "./units-panel.js";
 import { renderArmyStatus, renderLossesPanel, regrowBands } from "./losses.js";
 import { renderFleeContext } from "./flee.js";
-import { renderScoringUI } from "../screens/scoring.js";
+import { renderScoringUI } from "./scoring.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
 import {
   renderCommandAbilities,

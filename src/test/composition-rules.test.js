@@ -172,7 +172,7 @@ describe("Army of Infamy rules on existing panels", () => {
   });
 
   it("Royal Clans: Striking a Grudge's 75 VP on the score screen", async () => {
-    const { renderScoringUI } = await import("../screens/scoring.js");
+    const { renderScoringUI } = await import("../views/scoring.js");
     const clan = army("dwarfen-mountain-holds", "royal-clan", ["slayers"]);
     expect(renderScoringUI(clan)).toContain("Striking a Grudge");
   });

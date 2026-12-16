@@ -16,7 +16,7 @@ import { bindFormationControls } from "../views/formation-controls.js";
 import { stepInfo } from "../rules/step-chips.js";
 import { setStepInfo, resetCoverage } from "../views/chip-coverage.js";
 import { renderStepPanels, stepShown } from "../views/panels.js";
-import { bindScoringEvents } from "./scoring.js";
+import { bindScoringEvents } from "../views/scoring.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { goToStep } from "./turn-nav.js";

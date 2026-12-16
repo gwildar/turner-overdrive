@@ -23,10 +23,9 @@ import {
   collectCharWeaponRows,
   collectWeaponRows,
   linkedNames,
-  ruleLinkFor,
-  weaponLinesOf,
   without,
-} from "./combat-weapon-rows.js";
+} from "../rules/weapon-rows.js";
+import { ruleLinkFor, weaponLinesOf } from "./weapon-lines.js";
 import {
   aidLinesOf,
   cardContext,

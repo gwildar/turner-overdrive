@@ -2,6 +2,7 @@ import { defined, testArmy, partial } from "./typed.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
+import { collectWeaponRows } from "../combat/rules/weapon-rows.js";
 import {
   buildCombatEntries,
   staticCombatResult,
@@ -15,6 +16,13 @@ describe("buildCombatEntries", () => {
   beforeEach(() => {
     army = loadArmy("dark-elves");
     saveCharacterAssignments({});
+  });
+
+  it("a card's weapon rows are data: name, S, AP and attacks, no markup", () => {
+    const rows = buildCombatEntries(army).flatMap((r) => collectWeaponRows(r));
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((r) => typeof r.name === "string" && r.name)).toBe(true);
+    expect(JSON.stringify(rows)).not.toMatch(/<[a-z]/);
   });
 
   it("returns entries sorted by initiative descending", () => {

@@ -4,7 +4,10 @@
  */
 import { describe, it, expect } from "vitest";
 import { resolveShootingWeapons } from "../parsers/weapons.js";
-import { resolveStats } from "../parsers/resolve.js";
+import { parseArmyList } from "../army.js";
+import { bbToList } from "../parsers/from-battle-builder.js";
+import catalog from "../data/battle-builder-catalog.json";
+import dwarfsBb from "./fixtures/dwarfs.bb.json";
 
 /** @param {string} kit */
 const weaponOf = (kit) => resolveShootingWeapons([kit])[0];
@@ -26,8 +29,12 @@ describe("the Steam Gun", () => {
     });
   });
 
-  it("a Gyrocopter's profile carries the Dwarf one", () => {
-    const [gyrocopter] = resolveStats("gyrocopter", "Gyrocopter");
-    expect(gyrocopter?.equipment).toContain("steam gun {dwarfs}");
+  it("a Battle Builder Dwarfs list's Gyrocopter shoots the Dwarf one", () => {
+    const army = parseArmyList(bbToList(dwarfsBb, catalog));
+    const names = army.units
+      .filter((u) => u.name.startsWith("Gyrocopter"))
+      .flatMap((u) => u.shootingWeapons.map((w) => w.name));
+    expect(names).toContain("Steam Gun (Dwarfs)");
+    expect(names).not.toContain("Steam Gun (Empire)");
   });
 });

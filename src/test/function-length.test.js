@@ -25,18 +25,11 @@ const filesIn = (dir) =>
 describe("function length", () => {
   it(`no function in src is longer than ${MAX_LINES} lines`, () => {
     const linter = new Linter({ configType: "flat" });
+    /** @type {import("eslint").Linter.Config[]} */
     const config = [
       {
-        languageOptions: {
-          ecmaVersion: /** @type {const} */ ("latest"),
-          sourceType: /** @type {const} */ ("module"),
-        },
-        rules: {
-          "max-lines-per-function": /** @type {const} */ ([
-            "error",
-            { max: MAX_LINES },
-          ]),
-        },
+        languageOptions: { ecmaVersion: "latest", sourceType: "module" },
+        rules: { "max-lines-per-function": ["error", { max: MAX_LINES }] },
       },
     ];
     const tooLong = filesIn("src").flatMap((f) =>

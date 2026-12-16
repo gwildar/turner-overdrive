@@ -6,7 +6,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { testUnit } from "./typed.js";
+import { partial, testUnit } from "./typed.js";
 import { casualtiesOf } from "../core/rules/casualties.js";
 import { formationNow } from "../core/rules/formations.js";
 import { currentGame, saveCasualties, saveRound } from "../state.js";
@@ -59,8 +59,8 @@ describe("rules read the game they are given", () => {
         {
           ...spearmen(),
           specialRules: [
-            { displayName: "Close Order" },
-            { displayName: "Open Order" },
+            partial({ displayName: "Close Order" }),
+            partial({ displayName: "Open Order" }),
           ],
         },
         gameWith({ formationModes: { "u.1": "open-order" } }),

@@ -3,6 +3,17 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.36.0 (2026-12-16)
+
+### New
+
+- **Tap a Phase to Go There**: The phases along the top of the game screen are buttons now: in Combat, tap Movement to go straight to its first step. On your turn it skips steps your army doesn't use, as Next does; on your opponent's, it goes to that phase of their turn. The whole segment, bar and name, is the button, so it's easy to hit at the table.
+- **General, BSB and Wizard on Every Panel**: Every panel now marks a unit's 👑 GENERAL, 🚩 BSB and ✨ WIZARD after its name, as the combat card already did. Before, most panels showed the icon alone.
+
+### Fixes
+
+- A unit's name and model count stay on one line; its role tags wrap under them when there isn't room.
+
 ## 5.35.0 (2026-12-15)
 
 ### New

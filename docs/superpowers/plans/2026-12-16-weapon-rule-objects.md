@@ -1,3 +1,5 @@
+> **Superseded** by `docs/superpowers/specs/2026-12-16-structured-weapon-rules-design.md`: weapon data states its rules and notes, so nothing parses rule text at runtime.
+
 # Weapon Rule Objects Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

@@ -1,3 +1,5 @@
+> **Superseded** by `docs/superpowers/specs/2026-12-16-structured-weapon-rules-design.md`: weapon data states its rules and notes, so nothing parses rule text at runtime.
+
 # Weapon rules as objects
 
 ## Problem

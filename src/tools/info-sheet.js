@@ -38,7 +38,7 @@ function openSheet({ title, kind, body, units }) {
       class="relative w-full max-w-2xl max-h-[75dvh] overflow-y-auto rounded-t-2xl border border-wh-border bg-wh-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <div class="text-[10px] uppercase tracking-wide text-wh-muted">${kind === "item" ? "Magic item" : kind === "summary" ? "Combat result" : "Special rule"}</div>
+          <div class="text-[10px] uppercase tracking-wide text-wh-muted">${kind === "item" ? "Magic item" : kind === "summary" ? "Combat result" : kind === "equipment" ? "Equipment" : "Special rule"}</div>
           <h3 id="info-sheet-title" class="text-lg text-wh-accent">${title}</h3>
         </div>
         <button type="button" data-close class="w-9 h-9 rounded-full border border-wh-border text-wh-muted hover:text-wh-text" aria-label="Close">✕</button>

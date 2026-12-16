@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { loadArmy, startGame } from "./helpers.js";
 import { openArmyList } from "../tools/army-list-sheet.js";
 import { importArmy } from "../army.js";
+import { chipInfo } from "../widgets/chip.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 
 describe("army list sheet", () => {
@@ -74,5 +75,59 @@ describe("army list sheet", () => {
     const line = card?.querySelector("[data-weapon-line]");
     expect(line?.textContent).toMatch(/Crossbow|Handbow/);
     expect(line?.textContent).toMatch(/S \d/);
+  });
+
+  /**
+   * The kit line's chip for an item, and what its sheet says
+   * @param {Element | null | undefined} card
+   * @param {RegExp} name
+   */
+  const kitChip = (card, name) => {
+    const chip = [
+      ...(card?.querySelectorAll("[data-kit] [data-info]") ?? []),
+    ].find((c) => name.test(c.textContent ?? ""));
+    const info = chip
+      ? chipInfo(chip.getAttribute("data-info") ?? "")
+      : undefined;
+    return { chip, info };
+  };
+
+  it("links a unit's weapons and armour to their rules", () => {
+    startGame(importArmy(structuredClone(/** @type {any} */ (exiles))));
+    openArmyList();
+    const card = document.querySelector(
+      '[data-army-list-unit^="pegasus knights"]',
+    );
+    const lance = kitChip(card, /lance/i);
+    expect(lance.info?.kind).toBe("equipment");
+    expect(lance.info?.body).toContain("S+2");
+    expect(lance.info?.body).toContain("AP -2");
+    expect(lance.info?.body).toContain("Armour Bane (1)");
+    expect(kitChip(card, /heavy armour/i).info?.body).toContain("5+");
+    expect(kitChip(card, /shield/i).info?.body).toMatch(/by 1/);
+    expect(kitChip(card, /barding/i).info?.body).toMatch(/by 1/);
+  });
+
+  it("lists each piece of kit once", () => {
+    startGame(importArmy(structuredClone(/** @type {any} */ (exiles))));
+    openArmyList();
+    document.querySelectorAll("[data-kit]").forEach((kit) => {
+      const keys = [...kit.querySelectorAll("[data-info]")].map((c) =>
+        c.getAttribute("data-info"),
+      );
+      expect(keys).toEqual([...new Set(keys)]);
+    });
+  });
+
+  it("leaves a weapon with its own line out of the kit (a Bombard's name once)", () => {
+    const card = cardFor("Bombard", "Bombard, Hand weapons");
+    // its name and its weapon line (its profile table aside): not a third
+    // time in its kit
+    const text = /** @type {Element} */ (card?.cloneNode(true));
+    text.querySelector("table")?.remove();
+    expect(text.textContent?.match(/bombard/gi)).toHaveLength(2);
+    expect(card?.querySelector("[data-weapon-line]")?.textContent).toContain(
+      "Bombard",
+    );
   });
 });

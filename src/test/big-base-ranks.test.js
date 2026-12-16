@@ -5,7 +5,7 @@ import {
   rankBonus,
   widestAtBestBonus,
 } from "../utils/ranks.js";
-import { formationOf } from "../context/formation.js";
+import { formationOf } from "../rules/formation.js";
 import {
   saveCasualties,
   saveFormationWidth,

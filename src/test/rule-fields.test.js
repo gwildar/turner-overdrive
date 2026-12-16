@@ -154,8 +154,10 @@ describe("chip presentation from rule data", () => {
     );
   });
 
-  it("chips.js keeps no maps of rule ids", () => {
-    const chips = fs.readFileSync("src/context/chips.js", "utf8");
+  it("the chip code keeps no maps of rule ids", () => {
+    const chips = ["src/rules/step-chips.js", "src/widgets/chip.js"]
+      .map((f) => fs.readFileSync(f, "utf8"))
+      .join("\n");
     expect(chips).not.toMatch(/RULE_TINTS|RULE_ICONS|MUST_NOT_MISS|"terror"/);
   });
 });

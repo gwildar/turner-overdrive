@@ -45,7 +45,7 @@ describe("Fear test before charging (discussion #19)", () => {
     );
 
   it("knows who is immune: causes Fear or Terror, or Immune to Psychology", async () => {
-    const { fearImmunity } = await import("../context/charge.js");
+    const { fearImmunity } = await import("../rules/charge.js");
     const trolls = load("trolls.owb.json");
     const by = (name) => defined(trolls.units.find((u) => u.name === name));
     expect(fearImmunity(by("Stone Troll"))).toBe("causes Fear");
@@ -60,7 +60,7 @@ describe("Fear test before charging (discussion #19)", () => {
   });
 
   it("your charge panel explains the test and marks the immune", async () => {
-    const { renderChargeContext } = await import("../context/charge.js");
+    const { renderChargeContext } = await import("../views/charge.js");
     const d = document.createElement("div");
     d.innerHTML = renderChargeContext(load("trolls.owb.json"));
     expect(d.textContent).toMatch(/takes a Leadership test first/);

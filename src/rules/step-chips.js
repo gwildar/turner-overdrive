@@ -1,35 +1,24 @@
 /**
- * Rules and items as chips on the units they belong to, each opening a
- * bottom-sheet modal with what it does at this step. A few rules players
- * must not miss (Impetuous, Terror…) also show their text under the chips.
+ * Which rules and items apply at a step, as chips on the units they
+ * belong to (stepInfo, opponentPhaseInfo), and a chip for a rule a panel
+ * names (plainChip). Drawing them is widgets/chip.js; which a panel has
+ * shown is views/chip-coverage.js.
  *
  *   const info = stepInfo(army, "declare-charges", "movement");
- *   html += unitChips(info, unit.id);        // under a unit in a panel
- *   html += renderUnitsPanel(army, info);    // units no panel showed
- *
- * The modal is installed once (installInfoModal, in main.js) and opens any
- * [data-info] chip from what renderChip registered for it.
  */
 import { itemTypeEntry } from "../data/item-types.js";
 import {
   yourRulesAt,
   inMagicPanel,
   opponentRulesIn,
-} from "./special-rules-context.js";
+} from "../context/special-rules-context.js";
 import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
-import { plainLabel, unitNameParts } from "../utils/unit-name.js";
-import { renderPanel } from "../widgets/render.js";
+import { plainLabel } from "../utils/unit-name.js";
 import { isMachineWeaponRule } from "../utils/rules.js";
 import { present } from "../utils/present.js";
 import { findMagicItem } from "../data/magic-items.js";
-import { roleTags } from "../utils/roles.js";
-import {
-  escapeAttr,
-  registerChip,
-  clearChipRegistry,
-} from "../widgets/chip.js";
 
 /** @typedef {import("../types").Chip} Chip */
 
@@ -196,31 +185,6 @@ function collectInfo(army, rules, itemShown) {
  */
 const valueOf = (name) => name.match(/\s*(\([^)]*\))$/)?.[1] ?? "";
 
-/** The step being rendered (your turn, a chip step), for its panels */
-/** @type {Map<string, Chip[]> | null} */
-let current = null;
-
-/** @param {Map<string, Chip[]> | null} info */
-export function setStepInfo(info) {
-  current = info;
-}
-
-/** The chips for the step being rendered, or null (show text as before) */
-export function getStepInfo() {
-  return current;
-}
-
-/** Units whose chips some panel has shown this render */
-const covered = new Set();
-
-/**
- * A panel showed this unit's chips its own way (a combat card)
- * @param {string} hostId
- */
-export function cover(hostId) {
-  covered.add(hostId);
-}
-
 /**
  * A chip for a rule or item a panel names that has no entry at this step
  * (a mount's Counter Charge, a vow): its general description
@@ -269,132 +233,6 @@ export function plainChip(name, owner, label = owner, weapon = "") {
   return null;
 }
 
-/** Chips a panel showed on their own (the Magic panel), as host|key */
-const shownChips = new Set();
-
-/**
- * A panel showed this chip of the unit's (the Magic panel): the unit's
- * other panels leave it out
- * @param {string} hostId
- * @param {string} key
- */
-export function markShown(hostId, key) {
-  shownChips.add(`${hostId}|${key}`);
-}
-
-/**
- * A panel shows this rule or item of the unit's its own way (a toggle on
- * Start of Turn Rolls or Command Abilities): the step's chip for it,
- * marked shown so the Units panel leaves it out; null off a chip step or
- * if the step has no chip of that name
- * @param {string} hostId - the unit it shows on (a joined character's
- *   unit)
- * @param {string} name - the rule's or item's name
- * @returns {Chip | null}
- */
-export function claimChip(hostId, name) {
-  const info = getStepInfo();
-  if (!info) return null;
-  const want = name.toLowerCase();
-  const chip = (info.get(hostId) ?? []).find(
-    (c) =>
-      c.name.toLowerCase() === want ||
-      c.name.replace(/\s*\(.*\)$/, "").toLowerCase() === want,
-  );
-  if (!chip) return null;
-  markShown(hostId, chip.key);
-  return chip;
-}
-
-/**
- * The unit's chips no panel has shown on their own yet
- * @param {Map<string, Chip[]>} info
- * @param {string} hostId
- */
-export function remainingChips(info, hostId) {
-  return (info.get(hostId) ?? []).filter(
-    (c) => !shownChips.has(`${hostId}|${c.key}`),
-  );
-}
-
-/** Start a render: no units covered yet */
-export function resetCoverage() {
-  covered.clear();
-  clearChipRegistry();
-  shownChips.clear();
-}
-
-/**
- * A unit's chips no panel has shown yet (from this step's info); the unit
- * is covered
- * @param {Map<string, Chip[]>} info
- * @param {string} hostId
- * @returns {Chip[]}
- */
-function unitChipList(info, hostId) {
-  covered.add(hostId);
-  return remainingChips(info, hostId);
-}
-
-/**
- * A unit's chips no panel has shown yet, as data; the unit is covered.
- * None off a chip step.
- * @param {string} hostId
- * @param {{ skip?: (chip: Chip) => boolean }} [opts] - chips the panel
- *   already shows another way
- * @returns {Chip[]}
- */
-export function takeUnitChips(hostId, { skip = () => false } = {}) {
-  const info = getStepInfo();
-  if (!info) return [];
-  covered.add(hostId);
-  return remainingChips(info, hostId).filter((c) => !skip(c));
-}
-
-/**
- * Units with rules or items at this step that no panel showed
- * @param {import("../types").Army} army
- * @param {Map<string, Chip[]>} info
- * @param {string} [title]
- * @param {{ extraBands?: (unit: import("../types").Unit) => import("../types").Band[] }} [opts] -
- *   more for a unit's row (a War Hydra's heads on Command)
- * @returns {import("../types").PanelView | null}
- */
-export function unitsView(
-  army,
-  info,
-  title = "Units",
-  { extraBands = () => [] } = {},
-) {
-  const rest = army.units.filter(
-    (u) => remainingChips(info, u.id).length && !covered.has(u.id),
-  );
-  if (rest.length === 0) return null;
-  return {
-    colour: "rules",
-    title,
-    rows: rest.map((u) => ({
-      unitId: u.id,
-      ...unitNameParts(u),
-      icons: roleTags(u),
-      pills: [],
-      lines: [],
-      chips: unitChipList(info, u.id),
-      bands: extraBands(u),
-      joined: [],
-    })),
-  };
-}
-
-/**
- * @param {import("../types").Army} army
- * @param {Map<string, Chip[]>} info
- * @param {string} [title]
- * @param {Parameters<typeof unitsView>[3]} [opts]
- */
-export const renderUnitsPanel = (army, info, title, opts) =>
-  renderPanel(unitsView(army, info, title, opts));
-
 /**
  * Chips for names a panel already has (a combat card's rules and items),
  * looked up in the step's info or, failing that, described plainly
@@ -434,20 +272,4 @@ export function splitRules(rules) {
     else rest.push(rule);
   }
   return { chips, rest };
-}
-
-/**
- * An icon that opens a rule in the sheet (the 🎺 opens the musician's rule
- * for the step)
- * @param {string} ruleName - a rule the app knows ("Quick Time")
- * @param {string} icon
- * @param {string} title - the tooltip and accessible name
- * @param {string} [owner] - who has it, for the sheet
- */
-export function ruleIcon(ruleName, icon, title, owner = "") {
-  const chip = plainChip(ruleName, owner);
-  if (!chip)
-    return `<span title="${title}" aria-label="${title}">${icon}</span>`;
-  registerChip(chip);
-  return `<button type="button" data-info="${escapeAttr(chip.key)}" title="${title}" aria-label="${title}" class="hover:brightness-125">${icon}</button>`;
 }

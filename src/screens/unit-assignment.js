@@ -11,7 +11,7 @@ import {
   saveFormationMode,
 } from "../state.js";
 import { troopTypeEntry } from "../data/troop-types.js";
-import { formationOf } from "../context/formation.js";
+import { formationOf } from "../rules/formation.js";
 import { troopTypeOf, blockRanks, firstBonus } from "../utils/ranks.js";
 import {
   FORMATION_NAMES,

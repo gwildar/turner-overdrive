@@ -2,7 +2,7 @@ import { defined, testArmy, testUnit } from "./typed.js";
 import { itemsAtText, casualtyControlsHtml } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { casualtiesOf, armyLosses } from "../context/casualties.js";
-import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
+import { renderArmyStatus, renderLossesPanel } from "../views/losses.js";
 import { buildCombatEntries } from "../context/combat-data.js";
 import {
   saveCasualties,

@@ -1,6 +1,7 @@
 import { testArmy, testUnit } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { fleeRoll, renderFleeContext } from "../context/flee.js";
+import { fleeRoll } from "../rules/flee.js";
+import { renderFleeContext } from "../views/flee.js";
 import { saveCharacterAssignments } from "../state.js";
 import { loadArmy } from "./helpers.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";

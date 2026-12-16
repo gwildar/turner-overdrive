@@ -97,7 +97,7 @@ describe("single-use items", () => {
   });
 
   it("on a chip step, the Charmed Shield has one small shield, not two", async () => {
-    const { setStepInfo } = await import("../context/chips.js");
+    const { setStepInfo } = await import("../views/chip-coverage.js");
     setStepInfo(new Map());
     try {
       const html = renderCombatWeaponsContext(loadArmy("bretonnian-exiles"));

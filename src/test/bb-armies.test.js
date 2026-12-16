@@ -8,7 +8,7 @@ import { bbToList } from "../parsers/from-battle-builder.js";
 import { parseArmyList } from "../army.js";
 import { renderGameScreen } from "../screens/game.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
-import { stepInfo, opponentPhaseInfo } from "../context/chips.js";
+import { stepInfo, opponentPhaseInfo } from "../rules/step-chips.js";
 import {
   savePhaseIndex,
   saveCharacterAssignments,

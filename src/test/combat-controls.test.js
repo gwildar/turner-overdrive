@@ -1,6 +1,6 @@
 /**
  * The combat card's controls, clicked in the rendered step: each reaches
- * the state it changes (the binders in context/formation.js)
+ * the state it changes (the binders in views/formation-controls.js)
  */
 import { describe, it, expect, beforeEach } from "vitest";
 import { defined } from "./typed.js";

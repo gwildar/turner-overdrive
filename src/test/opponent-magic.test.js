@@ -1,7 +1,7 @@
 import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { PHASES } from "../phases.js";
-import { opponentPhaseInfo } from "../context/chips.js";
+import { opponentPhaseInfo } from "../rules/step-chips.js";
 import { renderOpponentMagicPanel } from "../context/magic.js";
 import { loadArmy } from "./helpers.js";
 

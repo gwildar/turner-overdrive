@@ -9,9 +9,9 @@ import {
   baseMovement,
 } from "../utils/movement.js";
 import { plainLabel } from "../utils/unit-name.js";
-import { ruleIcon } from "./chips.js";
+import { ruleIcon } from "../views/rule-icon.js";
 import { roleTags } from "../utils/roles.js";
-import { movesUnit } from "./effects.js";
+import { movesUnit } from "../rules/effects.js";
 import { rowOf, joinedRow, effectsBands } from "./row-view.js";
 import { renderPanel } from "../widgets/render.js";
 

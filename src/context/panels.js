@@ -12,26 +12,34 @@ import { renderMagicPanel } from "./magic.js";
 import { renderShootingContext } from "./shooting.js";
 import { renderCombatWeaponsContext } from "./combat-card.js";
 import { renderCombatLeadershipContext } from "./leadership-panel.js";
-import { renderChargeContext } from "./charge.js";
+import { renderChargeContext } from "../views/charge.js";
 import {
   renderMovementStatsContext,
   renderReserveMoveContext,
 } from "./movement.js";
 import { renderRandomMoverContext } from "./random-mover.js";
-import { renderPledgesContext, itemShownAt } from "./items.js";
+import { renderPledgesContext } from "../views/pledges.js";
+import { itemShownAt } from "../rules/items.js";
 import { hasRulesAt } from "./special-rules-context.js";
-import { renderUnitsPanel } from "./chips.js";
-import { renderArmyStatus, renderLossesPanel, regrowBands } from "./losses.js";
-import { renderFleeContext } from "./flee.js";
+import { renderUnitsPanel } from "../views/units-panel.js";
+import {
+  renderArmyStatus,
+  renderLossesPanel,
+  regrowBands,
+} from "../views/losses.js";
+import { renderFleeContext } from "../views/flee.js";
 import { renderScoringUI } from "../screens/scoring.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
-import { renderCommandAbilities, renderStartOfTurnRolls } from "./effects.js";
+import {
+  renderCommandAbilities,
+  renderStartOfTurnRolls,
+} from "../views/effects-panels.js";
 
 /**
  * @typedef {import("../types").Army} Army
  * @typedef {import("../types").Step} Step
  * @typedef {import("../types").PanelWhen} PanelWhen
- * @typedef {ReturnType<typeof import("./chips.js").stepInfo>} StepInfo
+ * @typedef {ReturnType<typeof import("../rules/step-chips.js").stepInfo>} StepInfo
  */
 
 /** @type {Record<import("../types").PanelId, (army: Army, step: Step, info: StepInfo) => string>} */

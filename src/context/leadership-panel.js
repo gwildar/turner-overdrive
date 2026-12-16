@@ -3,7 +3,8 @@
  * aids a unit may use
  */
 import { joinedRow } from "./row-view.js";
-import { ruleIcon, takeUnitChips } from "./chips.js";
+import { ruleIcon } from "../views/rule-icon.js";
+import { takeUnitChips } from "../views/chip-coverage.js";
 import { plainLabel, unitNameParts } from "../utils/unit-name.js";
 import { renderPanel } from "../widgets/render.js";
 import { buildCombatLeadershipData } from "./leadership-data.js";

@@ -2,12 +2,8 @@ import { defined, testUnit, findAll, partial } from "./typed.js";
 import { byId, find } from "../dom.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import {
-  isActive,
-  addEffect,
-  activeEffects,
-  spellCastControl,
-} from "../context/effects.js";
+import { isActive, addEffect, activeEffects } from "../rules/effects.js";
+import { spellCastControl } from "../views/effects-panels.js";
 import { spellDuration } from "../data/buffs.js";
 import {
   saveRound,
@@ -423,7 +419,7 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
   const catalog = (await import("../data/battle-builder-catalog.json")).default;
   const { bbToList } = await import("../parsers/from-battle-builder.js");
   const { parseArmyList } = await import("../army.js");
-  const { stepInfo } = await import("../context/chips.js");
+  const { stepInfo } = await import("../rules/step-chips.js");
   for (const v of [null, "v1.5.2.2"]) {
     localStorage.clear();
     if (v) saveSupplementVersion("de-renegade", v);

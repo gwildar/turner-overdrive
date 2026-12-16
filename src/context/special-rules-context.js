@@ -2,7 +2,7 @@ import { getRound } from "../state.js";
 import { canShoot, normaliseRuleName } from "../utils/rules.js";
 import { getRuleset } from "../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
-import { activeEffects } from "./effects.js";
+import { activeEffects } from "../rules/effects.js";
 
 /**
  * Whether any of a unit's companions are left (Orion's Hounds)

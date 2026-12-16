@@ -7,7 +7,7 @@
  */
 import { renderPanel } from "../widgets/render.js";
 import { rowOf } from "./row-view.js";
-import { renderMiscastTable } from "./miscast.js";
+import { renderMiscastTable } from "../views/miscast.js";
 import { magicRulesAt } from "./special-rules-context.js";
 import {
   castableSpells,
@@ -16,10 +16,10 @@ import {
 } from "./combat-spells.js";
 import { findRule } from "../data/special-rules.js";
 import { getSpellTypeLabel } from "../data/spells.js";
-import { markShown } from "./chips.js";
+import { markShown } from "../views/chip-coverage.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { getCasters } from "../army.js";
-import { spellCastControl } from "./effects.js";
+import { spellCastControl } from "../views/effects-panels.js";
 import { spellDuration } from "../data/buffs.js";
 import { wizardryText } from "../utils/wizardry.js";
 

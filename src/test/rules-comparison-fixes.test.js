@@ -16,7 +16,7 @@ import { findRule } from "../data/special-rules.js";
 import { saveSupplementVersion } from "../state.js";
 import { startGame, combatCardText } from "./helpers.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
-import { itemShownAt } from "../context/items.js";
+import { itemShownAt } from "../rules/items.js";
 
 describe("from the rules comparison (npm run compare:rules)", () => {
   it("Silver Helms' steeds have barding: heavy armour 5+, barding 4+", () => {
@@ -757,7 +757,7 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
   });
 
   it("Spectral Hounds shows while a Hound remains, and goes with the last", async () => {
-    const { opponentPhaseInfo } = await import("../context/chips.js");
+    const { opponentPhaseInfo } = await import("../rules/step-chips.js");
     const { yourRulesAt } = await import("../context/special-rules-context.js");
     const { PHASES } = await import("../phases.js");
     const { saveCasualties } = await import("../state.js");

@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.37.0 (2026-12-16)
+
+### New
+
+- **Panels Stand Apart**: Each panel now reads as one block: the gaps between its units are the panel's own colour, not the page's. Panels are set further apart, so a new heading such as Magic, Stand & Shoot or Your Units is easy to find.
+
 ## 5.36.0 (2026-12-16)
 
 ### New

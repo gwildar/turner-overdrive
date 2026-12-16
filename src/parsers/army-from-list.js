@@ -48,7 +48,8 @@ import {
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { findRule } from "../data/special-rules.js";
 import { currentGame } from "../state.js";
-import { combatKitOf, fightersOf } from "./profiles.js";
+import { fightersOf } from "./profiles.js";
+import { combatKitOf } from "./combat-kit.js";
 import { applyRunes } from "./runes.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import {

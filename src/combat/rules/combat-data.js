@@ -12,8 +12,8 @@ import {
   isWeaponMagical,
   MAGIC_TAGS,
   withRuleFlags,
-  combatKitOf,
 } from "../../parsers/profiles.js";
+import { combatKitOf } from "../../parsers/combat-kit.js";
 
 import { formationOf } from "../../core/rules/formation.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";

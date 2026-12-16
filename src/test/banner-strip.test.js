@@ -6,7 +6,8 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
 import { defined, findAll } from "./typed.js";
 import { saveCharacterAssignments, saveUnitStatus } from "../state.js";
-import { setStepInfo, stepInfo, resetCoverage } from "../context/chips.js";
+import { setStepInfo, resetCoverage } from "../views/chip-coverage.js";
+import { stepInfo } from "../rules/step-chips.js";
 import { combatView, blessingControl } from "../context/combat-card.js";
 import { renderPanel } from "../widgets/render.js";
 

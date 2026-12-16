@@ -28,7 +28,8 @@ import { renderPanel } from "../widgets/render.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
-import { plainChip, claimChip } from "./chips.js";
+import { plainChip } from "../rules/step-chips.js";
+import { claimChip } from "../views/chip-coverage.js";
 
 import { troopTypeEntry } from "../data/troop-types.js";
 

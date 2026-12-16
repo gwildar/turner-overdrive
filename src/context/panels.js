@@ -20,7 +20,7 @@ import {
 import { renderRandomMoverContext } from "./random-mover.js";
 import { renderPledgesContext, itemShownAt } from "./items.js";
 import { hasRulesAt } from "./special-rules-context.js";
-import { renderUnitsPanel } from "./chips.js";
+import { renderUnitsPanel } from "../views/units-panel.js";
 import { renderArmyStatus, renderLossesPanel, regrowBands } from "./losses.js";
 import { renderFleeContext } from "./flee.js";
 import { renderScoringUI } from "../screens/scoring.js";
@@ -31,7 +31,7 @@ import { renderCommandAbilities, renderStartOfTurnRolls } from "./effects.js";
  * @typedef {import("../types").Army} Army
  * @typedef {import("../types").Step} Step
  * @typedef {import("../types").PanelWhen} PanelWhen
- * @typedef {ReturnType<typeof import("./chips.js").stepInfo>} StepInfo
+ * @typedef {ReturnType<typeof import("../rules/step-chips.js").stepInfo>} StepInfo
  */
 
 /** @type {Record<import("../types").PanelId, (army: Army, step: Step, info: StepInfo) => string>} */

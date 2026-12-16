@@ -18,12 +18,9 @@ import { renderScoringUI, bindScoringEvents } from "./scoring.js";
 import { bindFormationControls } from "../context/formation.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
-import {
-  setStepInfo,
-  opponentPhaseInfo,
-  resetCoverage,
-  renderUnitsPanel,
-} from "../context/chips.js";
+import { setStepInfo, resetCoverage } from "../views/chip-coverage.js";
+import { opponentPhaseInfo } from "../rules/step-chips.js";
+import { renderUnitsPanel } from "../views/units-panel.js";
 import { renderOpponentMagicPanel } from "../context/magic.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";

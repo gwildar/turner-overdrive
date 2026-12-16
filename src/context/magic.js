@@ -16,7 +16,7 @@ import {
 } from "./combat-spells.js";
 import { findRule } from "../data/special-rules.js";
 import { getSpellTypeLabel } from "../data/spells.js";
-import { markShown } from "./chips.js";
+import { markShown } from "../views/chip-coverage.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { getCasters } from "../army.js";
 import { spellCastControl } from "./effects.js";

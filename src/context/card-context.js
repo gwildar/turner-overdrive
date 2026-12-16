@@ -5,7 +5,7 @@
  */
 import { rulesOf } from "../utils/characters.js";
 import { registerChip } from "../widgets/chip.js";
-import { ruleIcon } from "./chips.js";
+import { ruleIcon } from "../views/rule-icon.js";
 import { findRule } from "../data/special-rules.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { buildLeadershipAids } from "./leadership-data.js";

@@ -7,7 +7,8 @@ import {
 } from "../utils/movement.js";
 import { normaliseRuleName } from "../utils/rules.js";
 import { plainLabel } from "../utils/unit-name.js";
-import { getStepInfo, cover, chipsForNames, plainChip } from "./chips.js";
+import { getStepInfo, cover } from "../views/chip-coverage.js";
+import { chipsForNames, plainChip } from "../rules/step-chips.js";
 import { movesUnit } from "./effects.js";
 import { rowOf, joinedRow, effectsBands } from "./row-view.js";
 import { renderPanel } from "../widgets/render.js";

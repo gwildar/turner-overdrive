@@ -5,13 +5,8 @@ import { usesBlastTemplate, weaponBlastSize } from "../tools/blast-template.js";
 import { getShootingUnits } from "../army.js";
 import { RANGED_WEAPONS, MISFIRE_TABLES, getWeapon } from "../data/weapons.js";
 import { unitLabel, unitNameParts } from "../utils/unit-name.js";
-import {
-  getStepInfo,
-  cover,
-  plainChip,
-  remainingChips,
-  splitRules,
-} from "./chips.js";
+import { getStepInfo, cover, remainingChips } from "../views/chip-coverage.js";
+import { plainChip, splitRules } from "../rules/step-chips.js";
 import { roleTags } from "../utils/roles.js";
 import { joinedCharacters } from "../utils/characters.js";
 

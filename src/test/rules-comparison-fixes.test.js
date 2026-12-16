@@ -757,7 +757,7 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
   });
 
   it("Spectral Hounds shows while a Hound remains, and goes with the last", async () => {
-    const { opponentPhaseInfo } = await import("../context/chips.js");
+    const { opponentPhaseInfo } = await import("../rules/step-chips.js");
     const { yourRulesAt } = await import("../context/special-rules-context.js");
     const { PHASES } = await import("../phases.js");
     const { saveCasualties } = await import("../state.js");

@@ -423,7 +423,7 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
   const catalog = (await import("../data/battle-builder-catalog.json")).default;
   const { bbToList } = await import("../parsers/from-battle-builder.js");
   const { parseArmyList } = await import("../army.js");
-  const { stepInfo } = await import("../context/chips.js");
+  const { stepInfo } = await import("../rules/step-chips.js");
   for (const v of [null, "v1.5.2.2"]) {
     localStorage.clear();
     if (v) saveSupplementVersion("de-renegade", v);

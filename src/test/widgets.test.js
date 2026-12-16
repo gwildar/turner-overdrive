@@ -7,7 +7,7 @@ import { renderPanel, renderRow } from "../widgets/render.js";
 import { pill } from "../widgets/blocks.js";
 import { ITEM_TYPES } from "../data/item-types.js";
 import { defined } from "./typed.js";
-import { plainChip } from "../context/chips.js";
+import { plainChip } from "../rules/step-chips.js";
 
 /** @returns {import("../types").RowView} */
 const row = (/** @type {Partial<import("../types").RowView>} */ over = {}) => ({

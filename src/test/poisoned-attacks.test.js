@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { computePoisonedAttacks } from "../parsers/weapons.js";
 import { byId } from "../dom.js";
 import { renderGameScreen } from "../screens/game.js";
-import { plainChip } from "../context/chips.js";
+import { plainChip } from "../rules/step-chips.js";
 import { installInfoModal } from "../tools/info-sheet.js";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import { getAllSubPhases } from "../phases.js";

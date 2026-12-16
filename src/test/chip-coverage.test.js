@@ -5,7 +5,7 @@ import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect } from "vitest";
 import { renderGameScreen } from "../screens/game.js";
 import { hasRule } from "../utils/rules.js";
-import { stepInfo, opponentPhaseInfo } from "../context/chips.js";
+import { stepInfo, opponentPhaseInfo } from "../rules/step-chips.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
 import { PHASES } from "../phases.js";
 import {

@@ -2,7 +2,8 @@
  * A model's weapons as rows (S, AP, attacks shared out between them, a
  * mount's own) and as the lines a card draws, their rules as chips
  */
-import { getStepInfo, plainChip, splitRules } from "./chips.js";
+import { getStepInfo } from "../views/chip-coverage.js";
+import { plainChip, splitRules } from "../rules/step-chips.js";
 import { registerChip, escapeAttr } from "../widgets/chip.js";
 import { normaliseRuleName } from "../utils/rules.js";
 import { HAND_WEAPON } from "../parsers/profiles.js";

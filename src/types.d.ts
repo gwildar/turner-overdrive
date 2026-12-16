@@ -1578,7 +1578,7 @@ export interface Phase {
 
 /**
  * A rule or item a unit has at a step, drawn as a tappable chip
- * (src/context/chips.js). units: who has it, as panels match it (model
+ * (src/rules/step-chips.js). units: who has it, as panels match it (model
  * names); labels: the same units as the sheet names them ("Mounted Yeomen x6")
  */
 export interface Chip {

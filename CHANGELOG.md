@@ -3,6 +3,19 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.41.0 (2026-12-16)
+
+### New
+
+- **Army List: Every Weapon and All the Kit**: The army list sheet shows every weapon a unit shoots with, a mount's breath included, and all the kit the list took: weapons, armour and options.
+- **Army List: Mounts' Own Kit**: A mount shows its own kit on the army list sheet: the Great Spirit Longma's Crown of horns, a Black Dragon's Wicked claws and Serrated maw.
+
+### Fixes
+
+- A shooting weapon's rules no longer show in the combat steps (Irondrakes, Chameleon Skinks).
+- The Gyrocopter and Gyrobomber have the Dwarf Steam Gun (S3, AP -1), not the Empire one, from a Battle Builder list too.
+- A Dragon Mage has its dragon's Dragon Fire.
+
 ## 5.40.0 (2026-12-16)
 
 ### New

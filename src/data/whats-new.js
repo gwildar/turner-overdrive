@@ -5,16 +5,12 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Magic Weapons Show Their Rules`,
-    text: `A magic weapon now shows its rules as chips that open them, and what else it does as a short note. Tap its name to read the item in full, in the Shooting panel too, and at Stand &amp; Shoot in your opponent's turn.`,
+    title: `Army List: Every Weapon and All the Kit`,
+    text: `The army list sheet shows every weapon a unit shoots with, a mount's breath included, and all the kit the list took: weapons, armour and options.`,
   },
   {
-    title: `Runes as Chips`,
-    text: `A Dwarf runic weapon shows each of its runes as a chip: tap one to read it. The rune's rules (Multiple Shots, Through &amp; Through) sit with the weapon's own.`,
-  },
-  {
-    title: `Great Blade Profiles`,
-    text: `The Grand Cathay Great Blade has a line for each way it strikes, Scything Blow (+2D3 Attacks) and Deadly Strike, as a polearm does: choose one at the start of each round.`,
+    title: `Army List: Mounts' Own Kit`,
+    text: `A mount shows its own kit on the army list sheet: the Great Spirit Longma's Crown of horns, a Black Dragon's Wicked claws and Serrated maw.`,
   },
 ];
 
@@ -23,9 +19,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `A magic weapon's combat line showed only its first rule: the Meteor Hammer now shows Requires Two Hands, the Spelleater Axe Magic Resistance (-2), and others what they were missing.`,
-  `Magical Attacks shows once on a magic weapon's line, not twice.`,
-  `A weapon rule written together with a note now works as a rule: the Engineer's blunderbuss is Ponderous, the War Wagon's gun Cumbersome.`,
-  `A magic weapon with two profiles (the Dolorous Blade, the Sword of the Quest) shows its note on each profile.`,
-  `The Mace of Helsturm's double-handed profile has Multiple Wounds (D6).`,
+  `A shooting weapon's rules no longer show in the combat steps (Irondrakes, Chameleon Skinks).`,
+  `The Gyrocopter and Gyrobomber have the Dwarf Steam Gun (S3, AP -1), not the Empire one, from a Battle Builder list too.`,
+  `A Dragon Mage has its dragon's Dragon Fire.`,
 ];

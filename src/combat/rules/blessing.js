@@ -108,3 +108,24 @@ export function wardWithBlessing(army, unit) {
   // a better ward of its own wins (e.g. Warriors of Faith, a talisman)
   return own && parseInt(own) < 6 ? own : BLESSING_WARD;
 }
+
+/**
+ * Whether a unit still has the Blessing of the Lady from praying, for its
+ * card's toggle; null when it doesn't apply (didn't pray, Grail Vow, not
+ * Bretonnian)
+ * @param {import("../../types").Army} army
+ * @param {import("../../types").Unit} unit
+ * @returns {import("../../types").BlessingState | null}
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
+ */
+export function blessingOf(army, unit, game = currentGame()) {
+  if (!prayedForBlessing(unit)) return null;
+  // Exiles earn it during the game (Reclaimed Glory); others pray for it
+  if (!isExiles(army) && !hasPrayed(army, game)) return null;
+  return {
+    has: isBlessed(army, unit, game),
+    lost: game.blessingLost.has(unit.id),
+    earned: isExiles(army),
+  };
+}

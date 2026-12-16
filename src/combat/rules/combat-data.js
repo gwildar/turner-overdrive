@@ -21,13 +21,7 @@ import {
   combatSpellsOf,
   castingExtrasOf,
 } from "../../magic/rules/combat-spells.js";
-import {
-  hasPrayed,
-  isBlessed,
-  isExiles,
-  prayedForBlessing,
-  wardWithBlessing,
-} from "./blessing.js";
+import { blessingOf, wardWithBlessing } from "./blessing.js";
 import { currentGame } from "../../state.js";
 import { findRule } from "../../data/special-rules.js";
 import {
@@ -220,27 +214,6 @@ export function getCrewedLds(u) {
 function unitLdLabel(u) {
   const crewed = getCrewedLds(u);
   return crewed ? `${crewed.primary}/${crewed.alt}` : getUnitLd(u);
-}
-
-/**
- * Whether a unit still has the Blessing of the Lady from praying, for its
- * card's toggle; null when it doesn't apply (didn't pray, Grail Vow, not
- * Bretonnian)
- * @param {import("../../types").Army} army
- * @param {import("../../types").Unit} unit
- * @returns {import("../../types").BlessingState | null}
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
- */
-function blessingOf(army, unit, game = currentGame()) {
-  if (!prayedForBlessing(unit)) return null;
-  // Exiles earn it during the game (Reclaimed Glory); others pray for it
-  if (!isExiles(army) && !hasPrayed(army, game)) return null;
-  return {
-    has: isBlessed(army, unit, game),
-    lost: game.blessingLost.has(unit.id),
-    earned: isExiles(army),
-  };
 }
 
 /**

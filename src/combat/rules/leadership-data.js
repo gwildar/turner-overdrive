@@ -107,45 +107,26 @@ const worstAmongEquals = (army, general) =>
   /^(daemon|dragon)-slayer\b/.test(general.id);
 
 /**
- * Whose Leadership units may use besides their own, from the rules' data:
- * the General's (Inspiring Presence) and the Battle Standard's re-roll,
- * which some units can't use (Levies); a Troll Hag's or Shaman's for Troll
- * units; a vow-bearer's for peasants. Nothing from a model that's dead or
- * fleeing.
- * @param {import("../../types").Army} army
- * @param {import("../../types").LeadershipData} [lead] - already built
- * @returns {import("../../types").LeadershipAids}
+ * @typedef {object} AidContext - what each aid needs to know
+ * @property {Set<string>} down - units dead or fleeing (they lend nothing)
+ * @property {Map<string, number>} ldOf - each unit's Leadership
  */
-export function buildLeadershipAids(
-  army,
-  lead = buildCombatLeadershipData(army),
-) {
-  const { general, generalLd, generalRange, bsb, bsbRange, rows } = lead;
-  const down = new Set(
-    armyLosses(army)
-      .rows.filter(({ c }) => c.destroyed || c.fleeing)
-      .map(({ unit }) => unit.id),
-  );
-  const ldOf = new Map(rows.map((r) => [r.id, parseInt(r.ld) || 0]));
-  /** @param {import("../../types").Unit[]} units */
-  const bestLd = (units) =>
-    units.reduce((a, b) =>
-      (ldOf.get(b.id) ?? 0) > (ldOf.get(a.id) ?? 0) ? b : a,
-    );
-  const ld = parseInt(generalLd ?? "") || null;
 
-  // Peasantry: units within 6" of a vow-bearer who isn't fleeing may use
-  // their Ld
-  const peasantry = findRule("peasantry");
-  const vows = peasantry?.ldFromRules ?? [];
-  // a vow another replaces doesn't count (the Exile's Vow replaces the
-  // Knight's Vow; a Grail Vow the Knight's and Questing Vows)
+/**
+ * Peasantry: units within 6" of a vow-bearer who isn't fleeing may use
+ * their Ld. A vow another replaces doesn't count (the Exile's Vow replaces
+ * the Knight's Vow; a Grail Vow the Knight's and Questing Vows)
+ * @param {import("../../types").Army} army
+ * @param {AidContext} ctx
+ */
+function vowAid(army, { down, ldOf }) {
+  const vows = findRule("peasantry")?.ldFromRules ?? [];
   /** @param {import("../../types").Unit} u */
   const vowOf = (u) =>
     rulesOf(u).find((r) => r.id && vows.includes(r.id)) ?? null;
   const vowed = army.units.filter((u) => vowOf(u));
   const hasPeasants = army.units.some((u) => ruleField(u, "ldFromRules"));
-  const vowLenders = new Map(
+  const lenders = new Map(
     (hasPeasants ? vowed : [])
       .filter((u) => !down.has(u.id))
       .flatMap((u) => {
@@ -168,86 +149,128 @@ export function buildLeadershipAids(
         ];
       }),
   );
+  return { ids: new Set(vowed.map((u) => u.id)), lenders };
+}
 
-  // Troll units may use the Ld of Ogdruz (Da Troll Calla); in a Troll
-  // Horde (Oi! Dis Way!), of Shamans and Troll Hags too
-  const lenders = army.units.flatMap((u) => {
-    const lends = ruleField(u, "lendsLdTo");
-    return lends ? [{ unit: u, keyword: lends.value }] : [];
-  });
+/**
+ * Troll units may use the Ld of Ogdruz (Da Troll Calla); in a Troll Horde
+ * (Oi! Dis Way!), of Shamans and Troll Hags too: the best of them
+ * @param {import("../../types").Army} army
+ * @param {AidContext} ctx
+ */
+function trollAid(army, { down, ldOf }) {
+  const lenders = army.units.filter((u) => ruleField(u, "lendsLdTo"));
   const shamans = army.units
     .map((u) => ruleField(u, "ldFromUnits"))
     .find(Boolean);
   const sources = army.units.filter(
     (u) =>
       !down.has(u.id) &&
-      (lenders.some((l) => l.unit === u) ||
-        shamans?.value.includes(u.id.split(".")[0])),
+      (lenders.includes(u) || shamans?.value.includes(u.id.split(".")[0])),
   );
-  const trollBest = sources.length ? bestLd(sources) : null;
-  // a lender's own rule, or the Shamans' (one of them is why trollBest is
-  // a source)
-  const trollRule = trollBest
-    ? (ruleField(trollBest, "lendsLdTo")?.rule ?? shamans?.rule)
-    : null;
-  const trollLd = trollBest ? (ldOf.get(trollBest.id) ?? 0) : 0;
-
-  const replaced = bsb ? ruleField(bsb, "replacesHoldYourGround")?.rule : null;
-
+  if (!sources.length) return null;
+  const best = sources.reduce((a, b) =>
+    (ldOf.get(b.id) ?? 0) > (ldOf.get(a.id) ?? 0) ? b : a,
+  );
+  // a lender's own rule, or the Shamans' (one of them is why it's a source)
+  const rule = ruleField(best, "lendsLdTo")?.rule ?? shamans?.rule;
+  if (!rule) return null;
   return {
-    vow: { ids: new Set(vowed.map((u) => u.id)), lenders: vowLenders },
-    troll:
-      trollBest && trollRule
-        ? {
-            id: trollBest.id,
-            chip: {
-              key: "aid:troll",
-              name: trollRule.displayName,
-              kind: /** @type {const} */ ("rule"),
-              text: `${findRule(trollRule.id ?? trollRule.displayName)?.description ?? ""} (${trollBest.name}: Leadership ${trollLd}.)`.trim(),
-              table: null,
-              units: [trollBest.name],
-              inline: false,
-            },
-          }
-        : null,
-    general:
-      general && !down.has(general.id) && !worstAmongEquals(army, general)
-        ? {
-            id: general.id,
-            name: general.name,
-            ld,
-            range: generalRange,
-            chip: {
-              key: "aid:inspiring-presence",
-              name: "Inspiring Presence",
-              kind: /** @type {const} */ ("rule"),
-              text: `Unless the General (${general.name}) is fleeing, friendly units within ${generalRange}" of them may use their Leadership${ld ? ` (${ld})` : ""} instead of their own (so rally your General first!).`,
-              table: null,
-              units: [general.name],
-              inline: false,
-            },
-          }
-        : null,
-    bsb:
-      bsb && !down.has(bsb.id)
-        ? {
-            id: bsb.id,
-            name: bsb.name,
-            range: bsbRange,
-            chip: {
-              key: "aid:hold-your-ground",
-              // a rule that replaces Hold Your Ground (a Wight Banner)
-              name: replaced ? replaced.displayName : "Hold Your Ground",
-              kind: /** @type {const} */ ("rule"),
-              text: replaced
-                ? `${findRule(replaced.id ?? replaced.displayName)?.description ?? ""} (${bsb.name}, within ${bsbRange}".)`
-                : `Unless the Battle Standard Bearer (${bsb.name}) is fleeing, friendly units within ${bsbRange}" of them may re-roll the 2D6 for a Break test (the second roll stands), and re-roll any failed Panic or Rally test.`,
-              table: null,
-              units: [bsb.name],
-              inline: false,
-            },
-          }
-        : null,
+    id: best.id,
+    chip: {
+      key: "aid:troll",
+      name: rule.displayName,
+      kind: /** @type {const} */ ("rule"),
+      text: `${findRule(rule.id ?? rule.displayName)?.description ?? ""} (${best.name}: Leadership ${ldOf.get(best.id) ?? 0}.)`.trim(),
+      table: null,
+      units: [best.name],
+      inline: false,
+    },
+  };
+}
+
+/**
+ * The General's Inspiring Presence, unless they are dead or fleeing (or a
+ * Slayer Host's Slayer General: Worst Among Equals)
+ * @param {import("../../types").Army} army
+ * @param {import("../../types").LeadershipData} lead
+ * @param {AidContext} ctx
+ */
+function generalAid(army, { general, generalLd, generalRange }, { down }) {
+  if (!general || down.has(general.id) || worstAmongEquals(army, general))
+    return null;
+  const ld = parseInt(generalLd ?? "") || null;
+  return {
+    id: general.id,
+    name: general.name,
+    ld,
+    range: generalRange,
+    chip: {
+      key: "aid:inspiring-presence",
+      name: "Inspiring Presence",
+      kind: /** @type {const} */ ("rule"),
+      text: `Unless the General (${general.name}) is fleeing, friendly units within ${generalRange}" of them may use their Leadership${ld ? ` (${ld})` : ""} instead of their own (so rally your General first!).`,
+      table: null,
+      units: [general.name],
+      inline: false,
+    },
+  };
+}
+
+/**
+ * The Battle Standard's Hold Your Ground (or a rule that replaces it: a
+ * Wight Banner), unless its bearer is dead or fleeing
+ * @param {import("../../types").LeadershipData} lead
+ * @param {AidContext} ctx
+ */
+function bsbAid({ bsb, bsbRange }, { down }) {
+  if (!bsb || down.has(bsb.id)) return null;
+  const replaced = ruleField(bsb, "replacesHoldYourGround")?.rule;
+  return {
+    id: bsb.id,
+    name: bsb.name,
+    range: bsbRange,
+    chip: {
+      key: "aid:hold-your-ground",
+      name: replaced ? replaced.displayName : "Hold Your Ground",
+      kind: /** @type {const} */ ("rule"),
+      text: replaced
+        ? `${findRule(replaced.id ?? replaced.displayName)?.description ?? ""} (${bsb.name}, within ${bsbRange}".)`
+        : `Unless the Battle Standard Bearer (${bsb.name}) is fleeing, friendly units within ${bsbRange}" of them may re-roll the 2D6 for a Break test (the second roll stands), and re-roll any failed Panic or Rally test.`,
+      table: null,
+      units: [bsb.name],
+      inline: false,
+    },
+  };
+}
+
+/**
+ * Whose Leadership units may use besides their own, from the rules' data:
+ * the General's (Inspiring Presence) and the Battle Standard's re-roll,
+ * which some units can't use (Levies); a Troll Hag's or Shaman's for Troll
+ * units; a vow-bearer's for peasants. Nothing from a model that's dead or
+ * fleeing.
+ * @param {import("../../types").Army} army
+ * @param {import("../../types").LeadershipData} [lead] - already built
+ * @returns {import("../../types").LeadershipAids}
+ */
+export function buildLeadershipAids(
+  army,
+  lead = buildCombatLeadershipData(army),
+) {
+  /** @type {AidContext} */
+  const ctx = {
+    down: new Set(
+      armyLosses(army)
+        .rows.filter(({ c }) => c.destroyed || c.fleeing)
+        .map(({ unit }) => unit.id),
+    ),
+    ldOf: new Map(lead.rows.map((r) => [r.id, parseInt(r.ld) || 0])),
+  };
+  return {
+    vow: vowAid(army, ctx),
+    troll: trollAid(army, ctx),
+    general: generalAid(army, lead, ctx),
+    bsb: bsbAid(lead, ctx),
   };
 }

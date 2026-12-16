@@ -283,6 +283,8 @@ export interface WeaponProfile {
 
 export interface MagicItem {
   name: string;
+  /** A missile weapon's range, when it has no `ranged` profile ('30"') */
+  range?: string;
   /** Its Command buff changes how a unit moves (Storm Banner) */
   moves?: true;
   /** How it changes its Wizard's spells (Lore Familiar) */

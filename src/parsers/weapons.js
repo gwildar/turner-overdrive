@@ -194,21 +194,12 @@ export function resolveMagicShootingWeapons(
     const profile =
       ruleset.rangedWeapons[item.name.toLowerCase()] ??
       ruleset.rangedWeapons[normaliseItemName(item.name)];
-    // 'Range 24"', 'Ranged (12"):' or '9" range'
-    const range =
-      profile?.range ??
-      item.effect
-        ?.match(/Range(?:d)? \(?(\d+)"|(\d+)" range/i)
-        ?.slice(1)
-        .find(Boolean) ??
-      null;
     weapons.push({
       ...(profile ?? {}),
       name: item.name,
       // its own ranged profile, if its data has one (a combat weapon's s
       // and ap are for combat: the Staff of the Lost Sun)
-      range:
-        profile?.range ?? item.ranged?.range ?? (range ? `${range}"` : "—"),
+      range: profile?.range ?? item.ranged?.range ?? item.range ?? "—",
       s: profile?.s ?? item.ranged?.s ?? item.s ?? "S",
       ap: profile?.ap ?? item.ranged?.ap ?? item.ap ?? "—",
       // its shot's rules: the ranged weapon table's, else its own shot's,

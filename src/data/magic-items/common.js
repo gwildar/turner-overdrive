@@ -113,6 +113,7 @@ const ITEMS = [
   },
   {
     name: "Sword of Sorrow",
+    range: '30"',
     type: "weapon",
     points: 30,
     effect:

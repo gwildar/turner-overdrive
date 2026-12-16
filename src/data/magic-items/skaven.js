@@ -39,6 +39,7 @@ const ITEMS = [
   },
   {
     name: "Death Globe",
+    range: '9"',
     singleUse: true,
     type: "weapon",
     points: 25,

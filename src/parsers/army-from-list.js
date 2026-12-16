@@ -5,7 +5,7 @@
  */
 
 import { formatSlug } from "../utils/format.js";
-import { hasRule, normaliseRuleName } from "../utils/rules.js";
+import { hasRule, hasWeaponRule, normaliseRuleName } from "../utils/rules.js";
 import { itemTypeEntry } from "../data/item-types.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
@@ -211,7 +211,7 @@ function shootingWeaponsOf({
     );
   for (const sw of resolveShootingWeapons(mountRules, ruleset)) {
     if (weapons.some((w) => w.name === sw.name)) continue;
-    if ((sw.rules ?? []).some((r) => /^breath weapon/i.test(r))) continue;
+    if (hasWeaponRule(sw, "breath weapon")) continue;
     sw.crewName = mount.name;
     weapons.push(sw);
   }

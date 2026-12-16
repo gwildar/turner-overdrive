@@ -34,4 +34,13 @@ describe("no code splits weapon rule text", () => {
         .filter((f) => WEAPON_CODE.test(f.split(path.sep).join("/")))
         .filter((f) => fs.readFileSync(f, "utf8").includes("rulesText")),
     ).toEqual([]));
+
+  it("no code reads a weapon's rules or range from text", () =>
+    expect(
+      filesIn("src").filter((f) =>
+        /\/\^breath weapon\/i|item\.effect\s*\?*\.match/.test(
+          fs.readFileSync(f, "utf8"),
+        ),
+      ),
+    ).toEqual([]));
 });

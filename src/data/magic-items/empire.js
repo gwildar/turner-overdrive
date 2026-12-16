@@ -94,6 +94,7 @@ const ITEMS = [
   },
   {
     name: "Dragon Bow",
+    range: '36"',
     type: "weapon",
     points: 25,
     effect:
@@ -105,6 +106,7 @@ const ITEMS = [
   },
   {
     name: "Von Trickschotte's Wondrous Arquebus",
+    range: '36"',
     type: "weapon",
     points: 25,
     effect:

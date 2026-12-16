@@ -353,3 +353,18 @@ describe("Grand Cathay weapons", () => {
     expect(lance?.notes).toEqual(["Charge turn only."]);
   });
 });
+
+describe("a magic shooting weapon's range is data", () => {
+  it.each([
+    ["Sword of Sorrow", '30"'],
+    ["Dragon Bow", '36"'],
+    ["Von Trickschotte's Wondrous Arquebus", '36"'],
+    ["Death Globe", '9"'],
+  ])("%s: %s, not read from its effect", (name, range) => {
+    const item = defined(MAGIC_ITEMS.find((i) => i.name === name));
+    const [w] = resolveMagicShootingWeapons([
+      /** @type {any} */ ({ ...item, effect: "" }),
+    ]);
+    expect(w.range).toBe(range);
+  });
+});

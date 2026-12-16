@@ -4,7 +4,7 @@ exports[`bretonnian-exiles > the opponent's turn 1`] = `
 "## strategy 68e00c7c6c624989
 ## movement 51eb6b97eef2ffea
 ## shooting b44162db6b71cc06
-## combat 7dd5e3a84e5434cb
+## combat adf79718801c94c1
 ## scoring f2f16273ed41ae29"
 `;
 
@@ -18,15 +18,15 @@ exports[`bretonnian-exiles > your turn 1`] = `
 ## movement / remaining-moves 91c4dc1a1863e3df
 ## shooting / shoot 795f6b851c3745b5
 ## shooting / reserve-moves 63417bf1e4ed0ea9
-## combat / choose-fight cd4da30274a6cba5
+## combat / choose-fight 2794dc9fadabd0be
 ## scoring / scoring 46506ba9f7667dd8"
 `;
 
 exports[`de-renegade > the opponent's turn 1`] = `
 "## strategy d6271d2093aaab0e
-## movement af324c6ebead1af3
+## movement 1b791017b97d7749
 ## shooting ab2f7b598e92a62b
-## combat 891925f4179a5478
+## combat 80f30f330c2d63e3
 ## scoring 4bda3935e8f041ae"
 `;
 
@@ -38,9 +38,9 @@ exports[`de-renegade > your turn 1`] = `
 ## movement / declare-charges 77685aac3c7254e9
 ## movement / compulsory-moves 71fbb9162436aba7
 ## movement / remaining-moves ffe820f79fd84542
-## shooting / shoot 3e9940b4c313619f
-## shooting / reserve-moves 744b34508869825c
-## combat / choose-fight cacd609c6cdb8ac1
+## shooting / shoot c910aa344e2a1bcf
+## shooting / reserve-moves 68257f81ee4e3490
+## combat / choose-fight cdb5a16648060bbe
 ## scoring / scoring 2ba7254e20340d89"
 `;
 
@@ -48,7 +48,7 @@ exports[`dwarfs-runes > the opponent's turn 1`] = `
 "## strategy cd6e8e52af003266
 ## movement 413936105ab81376
 ## shooting 985afee1cb473583
-## combat 17a3c184ab08f11b
+## combat 004f49d7bc799079
 ## scoring 59144d2c7961ec40"
 `;
 
@@ -61,16 +61,16 @@ exports[`dwarfs-runes > your turn 1`] = `
 ## movement / compulsory-moves 7e0d4dbe7bd1eef1
 ## movement / remaining-moves 82eeee401b573e8b
 ## shooting / shoot 44326f2b35c64c7f
-## shooting / reserve-moves c3c3ff83366cf438
-## combat / choose-fight 8a33cedebdde4196
+## shooting / reserve-moves 798ed8604152e7f6
+## combat / choose-fight 291eb4998f14fe45
 ## scoring / scoring 58d1c4d06ad76c7b"
 `;
 
 exports[`empire-grand-army > the opponent's turn 1`] = `
 "## strategy f951c1fa14559b17
-## movement f374e89b9368dc30
+## movement 4180c304532efaf1
 ## shooting 8e15e1f8549865c6
-## combat 1ee4f8c8bd06d4ed
+## combat 4294c267366ceae3
 ## scoring d2ad6519ddfb11bd"
 `;
 
@@ -82,9 +82,9 @@ exports[`empire-grand-army > your turn 1`] = `
 ## movement / declare-charges 66e5b0e133c03b6f
 ## movement / compulsory-moves a752137494c3344b
 ## movement / remaining-moves 59213603810f604d
-## shooting / shoot 158779eef7c7b376
-## shooting / reserve-moves cb8530b6e8ab8b88
-## combat / choose-fight 192d58528273d10a
+## shooting / shoot a1a1551947a27789
+## shooting / reserve-moves 182a59f60e26cc9b
+## combat / choose-fight b86fad9c5cc774ce
 ## scoring / scoring 165ea02353de444b"
 `;
 
@@ -92,7 +92,7 @@ exports[`high-elf-realms > the opponent's turn 1`] = `
 "## strategy 2c452c8c36ed5add
 ## movement 4cacda86f51b76f0
 ## shooting ebfa71e745c12f43
-## combat e27fadbc5ebf66ed
+## combat fd948bd623b6f3af
 ## scoring ee3e0cc8bc55dd57"
 `;
 
@@ -105,8 +105,8 @@ exports[`high-elf-realms > your turn 1`] = `
 ## movement / compulsory-moves a4d6f806bf68d543
 ## movement / remaining-moves d7e7c4579ad0bc23
 ## shooting / shoot 7c30fd827a8195d7
-## shooting / reserve-moves 17f45933a5482aaa
-## combat / choose-fight d62652504e8ab161
+## shooting / reserve-moves 9a0ebfc2460a47a4
+## combat / choose-fight afa83f11a6d1d53a
 ## scoring / scoring 8d717b225e92cb03"
 `;
 
@@ -114,7 +114,7 @@ exports[`lizardmen > the opponent's turn 1`] = `
 "## strategy 11459e274ec280b2
 ## movement a050cb3b34ab28bb
 ## shooting 78d05d962db81476
-## combat 1a8f70a52069cd7f
+## combat 4582e9ea024d3a48
 ## scoring f2ffa710aac1dc57"
 `;
 
@@ -127,8 +127,8 @@ exports[`lizardmen > your turn 1`] = `
 ## movement / compulsory-moves d4d3a03ea7d8a511
 ## movement / remaining-moves 2460e07af923f356
 ## shooting / shoot 037f7c8aaed748d6
-## shooting / reserve-moves 0b591496dab57fa7
-## combat / choose-fight 7724c28c451598f5
+## shooting / reserve-moves aa86991cd1e9b1a6
+## combat / choose-fight e304cb00fc639b7b
 ## scoring / scoring 3539ed9f73619c82"
 `;
 
@@ -158,7 +158,7 @@ exports[`trolls > the opponent's turn 1`] = `
 "## strategy d5c4090b4d793786
 ## movement 1eba239ea363112a
 ## shooting 9e2241f52e834f6c
-## combat 5e53a6a4ce40135a
+## combat 4d2fa72b7db5e88b
 ## scoring 051feac0ea782ee0"
 `;
 
@@ -171,8 +171,8 @@ exports[`trolls > your turn 1`] = `
 ## movement / compulsory-moves dc6b7e5c0617e949
 ## movement / remaining-moves 7729f0b55485c111
 ## shooting / shoot ae4ef40d785b1825
-## shooting / reserve-moves e92a3831164a96b7
-## combat / choose-fight 712c7ed18a5cb6e6
+## shooting / reserve-moves ce91d8a92c66c440
+## combat / choose-fight 9548170bf779574f
 ## scoring / scoring eda392bc22cfba1d"
 `;
 
@@ -180,7 +180,7 @@ exports[`warriors-of-chaos > the opponent's turn 1`] = `
 "## strategy b1f477c43202a9bc
 ## movement f57c70054bf15ea0
 ## shooting e075c8bb21c10d39
-## combat a9b019a1a9fe8bdb
+## combat 28050b2da92644f3
 ## scoring 6582cc1c2a7485ee"
 `;
 
@@ -192,9 +192,9 @@ exports[`warriors-of-chaos > your turn 1`] = `
 ## movement / declare-charges b0054a57ce9cff62
 ## movement / compulsory-moves 3d5ef03f1210784c
 ## movement / remaining-moves 3e8e8320502504a4
-## shooting / shoot 2a20e23e3a015bb2
-## shooting / reserve-moves 3e5f8589ad389ba4
-## combat / choose-fight 9e6d676a8243d3a1
+## shooting / shoot e9e75cf8b47f825f
+## shooting / reserve-moves 77565c66919db2ef
+## combat / choose-fight ddba5968ee4519df
 ## scoring / scoring 208dcfe5f0b48f3c"
 `;
 
@@ -202,7 +202,7 @@ exports[`wood-elves > the opponent's turn 1`] = `
 "## strategy 9558b8800c78c1a2
 ## movement 22041ef809212fd6
 ## shooting 2a570017938cfa00
-## combat dc82c137835297bb
+## combat c52051d7323aed77
 ## scoring 37572778f24ab517"
 `;
 
@@ -216,6 +216,6 @@ exports[`wood-elves > your turn 1`] = `
 ## movement / remaining-moves ddd873a13b87d75d
 ## shooting / shoot 3127f168b7981724
 ## shooting / reserve-moves b884972f0b4728de
-## combat / choose-fight 136a4e56dc326786
+## combat / choose-fight 2f96d9e41649b50e
 ## scoring / scoring a7f34e3d59fd10e4"
 `;

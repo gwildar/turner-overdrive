@@ -12,8 +12,8 @@ import {
   isWeaponMagical,
   MAGIC_TAGS,
   withRuleFlags,
-  combatKitOf,
 } from "../../parsers/profiles.js";
+import { combatKitOf } from "../../parsers/combat-kit.js";
 
 import { formationOf } from "../../core/rules/formation.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";
@@ -21,14 +21,8 @@ import {
   combatSpellsOf,
   castingExtrasOf,
 } from "../../magic/rules/combat-spells.js";
-import {
-  hasPrayed,
-  isBlessed,
-  isExiles,
-  prayedForBlessing,
-  wardWithBlessing,
-} from "./blessing.js";
-import { getBlessingLost, getUnitStatuses } from "../../state.js";
+import { blessingOf, wardWithBlessing } from "./blessing.js";
+import { currentGame } from "../../state.js";
 import { findRule } from "../../data/special-rules.js";
 import {
   formationNow,
@@ -223,25 +217,6 @@ function unitLdLabel(u) {
 }
 
 /**
- * Whether a unit still has the Blessing of the Lady from praying, for its
- * card's toggle; null when it doesn't apply (didn't pray, Grail Vow, not
- * Bretonnian)
- * @param {import("../../types").Army} army
- * @param {import("../../types").Unit} unit
- * @returns {import("../../types").BlessingState | null}
- */
-function blessingOf(army, unit) {
-  if (!prayedForBlessing(unit)) return null;
-  // Exiles earn it during the game (Reclaimed Glory); others pray for it
-  if (!isExiles(army) && !hasPrayed(army)) return null;
-  return {
-    has: isBlessed(army, unit),
-    lost: getBlessingLost().has(unit.id),
-    earned: isExiles(army),
-  };
-}
-
-/**
  * Warband: Leadership plus the current Rank Bonus, up to 10 (not when
  * fleeing, nor for Restraint or an Impetuous unit's charge test). Null when
  * ranks don't change it.
@@ -266,18 +241,21 @@ export function warbandLd(unit, ld, formation) {
  * @param {import("../../types").Unit[]} [joined] - characters with the unit
  * @param {number} [unitStrength] - after casualties (Close Order needs 10+)
  * @returns {import("../../types").StaticCombatResult}
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
 export function staticCombatResult(
   unit,
   joined = [],
   unitStrength = unit.unitStrength,
+  game = currentGame(),
 ) {
   const bonuses = [];
   let total = 0;
   // in Close Order (a Lance too), not Open Order or Skirmishing
   const closeOrder =
     hasRule(unit, "close order") &&
-    !["open-order", "skirmish"].includes(formationNow(unit) ?? "");
+    !["open-order", "skirmish"].includes(formationNow(unit, game) ?? "");
   if (closeOrder && unitStrength >= 10) {
     bonuses.push("Close Order +1");
     total += 1;
@@ -287,7 +265,7 @@ export function staticCombatResult(
   if (
     unit.hasStandard &&
     !unit.isBSB &&
-    !getUnitStatuses()[unit.id]?.standardLost
+    !game.unitStatuses[unit.id]?.standardLost
   ) {
     bonuses.push("Standard +1");
     total += 1;
@@ -423,8 +401,10 @@ export function defenceOf(unit, joined, army) {
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} joined
  * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-function cardBasics(unit, joined, army) {
+function cardBasics(unit, joined, army, game = currentGame()) {
   const defence = defenceOf(unit, joined, army);
   const { apMod, conditionalStrengthMods, grantedRules } = detectItemBonuses([
     unit,
@@ -467,7 +447,7 @@ function cardBasics(unit, joined, army) {
               .filter((f) => f.role === "champion")
               .map((f) => f.name ?? "Champion"),
             standard: unit.hasStandard
-              ? { lost: Boolean(getUnitStatuses()[unit.id]?.standardLost) }
+              ? { lost: Boolean(game.unitStatuses[unit.id]?.standardLost) }
               : null,
             musician: Boolean(unit.hasMusician),
           },
@@ -475,7 +455,7 @@ function cardBasics(unit, joined, army) {
       as: defence.as,
       mr: defence.mr,
       ward: defence.ward,
-      blessing: blessingOf(army, unit),
+      blessing: blessingOf(army, unit, game),
       regen: defence.regen,
       singleUseItems: items.singleUseItems,
       itemNames: items.itemNames,

@@ -3,12 +3,7 @@
  * its ranks, casualties and disruption this game, and the Rank Bonus that
  * gives.
  */
-import {
-  getFormations,
-  getCasualties,
-  getDisruptedUnits,
-  getBlunted,
-} from "../../state.js";
+import { currentGame } from "../../state.js";
 import {
   rankRules,
   blockRanks,
@@ -26,8 +21,15 @@ import { formationNow } from "./formations.js";
  *   casualties, disruption or blunting (the Formations screen)
  * @returns {import("../../types").Formation | null} null for units that can't
  *   claim a Rank Bonus (monsters, war machines, skirmishers, characters)
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function formationOf(unit, joined = [], { atStart = false } = {}) {
+export function formationOf(
+  unit,
+  joined = [],
+  { atStart = false } = {},
+  game = currentGame(),
+) {
   const rules = rankRules(unit);
   if (!rules) return null;
   const charactersInRanks = joined.filter((c) => joinsRanks(c, unit)).length;
@@ -35,15 +37,15 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
   // casualties come from the rank and file; characters aren't tracked
   const lost = atStart
     ? 0
-    : Math.min(getCasualties()[unit.id] ?? 0, unit.strength ?? 1);
+    : Math.min(game.casualties[unit.id] ?? 0, unit.strength ?? 1);
   const models = startModels - lost;
-  const disrupted = !atStart && getDisruptedUnits().has(unit.id);
+  const disrupted = !atStart && game.disruptedUnits.has(unit.id);
   // the formation chosen: a unit that may form a Lance starts in one
-  const formation = formationNow(unit);
+  const formation = formationNow(unit, game);
   const chosen = formation === "lance" ? "lance" : "ranks";
   // a blunted Lance reformed into Close Order: that many wide from then on
   const bluntedWidth =
-    !atStart && chosen === "lance" ? (getBlunted()[unit.id] ?? null) : null;
+    !atStart && chosen === "lance" ? (game.blunted[unit.id] ?? null) : null;
   const mode = chosen === "lance" && bluntedWidth == null ? "lance" : "ranks";
   // a big base in the middle (a Cauldron of Blood, a Screaming Bell): in
   // ranks only, and never wider than the unit
@@ -53,7 +55,7 @@ export function formationOf(unit, joined = [], { atStart = false } = {}) {
       ? { name: bigBase.name, ...bigBase.footprint }
       : null;
   const width = Math.max(
-    bluntedWidth ?? getFormations()[unit.id] ?? rules.perRank,
+    bluntedWidth ?? game.formations[unit.id] ?? rules.perRank,
     block?.files ?? 1,
   );
 

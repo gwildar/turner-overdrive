@@ -8,13 +8,7 @@
  *   turn)
  * - "dispelled": Remains in Play, until you end it
  */
-import {
-  getActiveEffects,
-  saveActiveEffects,
-  getRound,
-  getIsOpponentTurn,
-  getFirstTurn,
-} from "../../state.js";
+import { currentGame, saveActiveEffects } from "../../state.js";
 
 import { joinedCharacters } from "./characters.js";
 
@@ -41,23 +35,27 @@ export const isMonster = (unit) =>
 /**
  * Whether an effect still applies now
  * @param {ActiveEffect} e
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function isActive(e) {
+export function isActive(e, game = currentGame()) {
   // these last until you end them
   if (e.until === "dispelled" || e.until === "moves") return true;
-  const round = getRound();
-  const opponent = getIsOpponentTurn();
+  const round = game.round;
+  const opponent = game.isOpponentTurn;
   if (e.until === "turn") return round === e.round && !opponent;
   // until your next Start of Turn: your turn of its round, and the
   // opponent's turn after it (same round if you went first, the next if not)
-  if (round === e.round) return !opponent || getFirstTurn() !== "opponent";
-  return round === e.round + 1 && opponent && getFirstTurn() === "opponent";
+  if (round === e.round) return !opponent || game.firstTurn !== "opponent";
+  return round === e.round + 1 && opponent && game.firstTurn === "opponent";
 }
 
-/** Effects in play now (the ended ones are dropped) */
-export function activeEffects() {
-  const all = getActiveEffects();
-  const live = all.filter(isActive);
+/** Effects in play now (the ended ones are dropped) * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
+ */
+export function activeEffects(game = currentGame()) {
+  const all = game.activeEffects;
+  const live = all.filter((e) => isActive(e, game));
   if (live.length !== all.length) saveActiveEffects(live);
   return live;
 }
@@ -66,12 +64,14 @@ export function activeEffects() {
  * Record an effect (replacing the same ability or spell from the same
  * source)
  * @param {Omit<ActiveEffect, "id" | "round">} e
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function addEffect(e) {
+export function addEffect(e, game = currentGame()) {
   const id = `${e.source}:${e.ownerId}:${e.name}`;
   saveActiveEffects([
-    ...activeEffects().filter((x) => x.id !== id),
-    { ...e, id, round: getRound() },
+    ...activeEffects(game).filter((x) => x.id !== id),
+    { ...e, id, round: game.round },
   ]);
 }
 

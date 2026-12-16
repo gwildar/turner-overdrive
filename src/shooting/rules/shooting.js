@@ -1,7 +1,11 @@
 /**
  * Who shoots and with what: each unit's (and joined character's) shooting weapons at their BS and Strength, grouped as the panel shows them; which weapon rules a unit's weapons share; Cumbersome and Breath Weapon
  */
-import { hasWeaponRule, canShoot } from "../../utils/rules.js";
+import {
+  hasWeaponRule,
+  canShoot,
+  normaliseRuleName,
+} from "../../utils/rules.js";
 import { mergeDuplicates } from "../../utils/merge-duplicates.js";
 import { RANGED_WEAPONS, getWeapon } from "../../data/weapons.js";
 import { plainChip } from "../../core/rules/step-chips.js";
@@ -227,7 +231,7 @@ export function shootingRows(army) {
 export function splitWeaponRules(weaponRows, unitChipNames) {
   const lists = weaponRows.map((r) => r.weapon?.rules ?? []);
   /** @param {string} rule */
-  const base = (rule) => rule.replace(/\s*\(.*\)$/, "").toLowerCase();
+  const base = (rule) => normaliseRuleName(rule).toLowerCase();
   const all = new Set(lists.flat());
   // only rules move up to the unit's name; a weapon's notes ("No armour
   // saves…") stay on its line

@@ -2,6 +2,7 @@
  * The step being drawn: its chips, and which units' and which chips each panel has shown, so the Units panel shows only the rest
  */
 import { clearChipRegistry } from "../../widgets/chip.js";
+import { normaliseRuleName } from "../../utils/rules.js";
 
 /** @typedef {import("../../types").Chip} Chip */
 
@@ -66,7 +67,7 @@ export function claimChip(hostId, name) {
   const chip = (info.get(hostId) ?? []).find(
     (c) =>
       c.name.toLowerCase() === want ||
-      c.name.replace(/\s*\(.*\)$/, "").toLowerCase() === want,
+      normaliseRuleName(c.name).toLowerCase() === want,
   );
   if (!chip) return null;
   markShown(hostId, chip.key);

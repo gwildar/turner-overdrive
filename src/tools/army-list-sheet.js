@@ -12,6 +12,7 @@ import { COMBAT_WEAPONS, RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
 import { ARMOUR } from "../data/equipment.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
+import { withoutArmyTag } from "../utils/kit.js";
 
 /** The list's sections, in army-list order */
 const SECTIONS = [
@@ -106,17 +107,11 @@ function profileTable(lines) {
 }
 
 /**
- * A kit entry without the army a weapon is named for ("{dark elves}")
- * @param {string} e
- */
-const bare = (e) => e.replace(/\s*\{[^}]*\}/g, "").trim();
-
-/**
  * The ranged weapon a kit entry is, if any: it has a weapon line of its own
  * @param {string} e
  */
 const rangedWeaponOf = (e) =>
-  getWeapon(RANGED_WEAPONS, bare(e).toLowerCase()) ?? null;
+  getWeapon(RANGED_WEAPONS, withoutArmyTag(e).toLowerCase()) ?? null;
 
 /**
  * The longest key of a table a kit entry names ("great weapon" over
@@ -125,7 +120,7 @@ const rangedWeaponOf = (e) =>
  * @param {string} entry
  */
 function keyIn(table, entry) {
-  const lower = bare(entry).toLowerCase();
+  const lower = withoutArmyTag(entry).toLowerCase();
   return Object.keys(table)
     .filter((k) => lower.includes(k))
     .sort((a, b) => b.length - a.length)[0];
@@ -193,7 +188,7 @@ function kitLine(u) {
   const kit = [];
   for (const e of u.stats?.[0]?.equipment ?? []) {
     if (rangedWeaponOf(e)) continue;
-    const entry = bare(e);
+    const entry = withoutArmyTag(e);
     const chip = kitChip(entry, u);
     const id = chip?.key ?? entry.toLowerCase();
     if (seen.has(id)) continue;

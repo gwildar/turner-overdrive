@@ -15,7 +15,7 @@
 import { hasRuleWith } from "../../core/rules/characters.js";
 import { findRule } from "../../data/special-rules.js";
 import { computeWard } from "../../parsers/defences.js";
-import { getPrayed, getBlessingLost, getBlessingGained } from "../../state.js";
+import { currentGame } from "../../state.js";
 
 export const BLESSING_WARD = "6+ (5+ vs S5+)";
 
@@ -41,10 +41,12 @@ export function isExiles(army) {
  * Whether the army prayed: as chosen on the First Turn screen, or by
  * default every Bretonnian army but the Exiles
  * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function hasPrayed(army) {
+export function hasPrayed(army, game = currentGame()) {
   if (isExiles(army)) return false;
-  return getPrayed() ?? true;
+  return game.prayed ?? true;
 }
 
 /**
@@ -52,10 +54,14 @@ export function hasPrayed(army) {
  * and not lost
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} unit
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function isBlessed(army, unit) {
-  if (getBlessingLost().has(unit.id)) return false;
-  return isExiles(army) ? getBlessingGained().has(unit.id) : hasPrayed(army);
+export function isBlessed(army, unit, game = currentGame()) {
+  if (game.blessingLost.has(unit.id)) return false;
+  return isExiles(army)
+    ? game.blessingGained.has(unit.id)
+    : hasPrayed(army, game);
 }
 
 /**
@@ -101,4 +107,25 @@ export function wardWithBlessing(army, unit) {
       : own;
   // a better ward of its own wins (e.g. Warriors of Faith, a talisman)
   return own && parseInt(own) < 6 ? own : BLESSING_WARD;
+}
+
+/**
+ * Whether a unit still has the Blessing of the Lady from praying, for its
+ * card's toggle; null when it doesn't apply (didn't pray, Grail Vow, not
+ * Bretonnian)
+ * @param {import("../../types").Army} army
+ * @param {import("../../types").Unit} unit
+ * @returns {import("../../types").BlessingState | null}
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
+ */
+export function blessingOf(army, unit, game = currentGame()) {
+  if (!prayedForBlessing(unit)) return null;
+  // Exiles earn it during the game (Reclaimed Glory); others pray for it
+  if (!isExiles(army) && !hasPrayed(army, game)) return null;
+  return {
+    has: isBlessed(army, unit, game),
+    lost: game.blessingLost.has(unit.id),
+    earned: isExiles(army),
+  };
 }

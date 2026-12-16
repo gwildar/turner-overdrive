@@ -8,7 +8,8 @@ import { defined, findAll } from "./typed.js";
 import { saveCharacterAssignments, saveUnitStatus } from "../state.js";
 import { setStepInfo, resetCoverage } from "../core/views/chip-coverage.js";
 import { stepInfo } from "../core/rules/step-chips.js";
-import { combatView, blessingControl } from "../combat/views/combat-card.js";
+import { combatView } from "../combat/views/combat-card.js";
+import { blessingControl } from "../combat/views/controls-band.js";
 import { renderPanel } from "../widgets/render.js";
 
 /** @param {string} name */

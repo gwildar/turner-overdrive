@@ -21,7 +21,8 @@ import catalog from "../data/battle-builder-catalog.json";
 import { setStepInfo, resetCoverage } from "../core/views/chip-coverage.js";
 import { stepInfo } from "../core/rules/step-chips.js";
 import { leadershipView } from "../combat/views/leadership-panel.js";
-import { combatView, blessingControl } from "../combat/views/combat-card.js";
+import { combatView } from "../combat/views/combat-card.js";
+import { blessingControl } from "../combat/views/controls-band.js";
 import { defensiveView } from "../combat/views/your-units.js";
 import {
   lossesView,

@@ -10,7 +10,7 @@
  * Units track models lost; single models (characters, monsters, war
  * machines) track Wounds lost.
  */
-import { getCasualties, getUnitStatuses } from "../../state.js";
+import { currentGame } from "../../state.js";
 import { joinedCharacters } from "./characters.js";
 import { isBigMount, mountedTW } from "../../parsers/mounts.js";
 import { companionsOf, companionUS } from "../../parsers/unit-strength.js";
@@ -65,11 +65,17 @@ function trophyStandard(unit) {
  * @param {{ unitFleeing?: boolean }} [opts] - a joined character flees
  *   with its unit
  * @returns {import("../../types").Casualties}
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function casualtiesOf(unit, { unitFleeing = false } = {}) {
+export function casualtiesOf(
+  unit,
+  { unitFleeing = false } = {},
+  game = currentGame(),
+) {
   const kind = (unit.strength ?? 1) > 1 ? "models" : "wounds";
   const max = kind === "models" ? (unit.strength ?? 1) : startingWounds(unit);
-  const all = getCasualties();
+  const all = game.casualties;
   const lost = Math.min(all[unit.id] ?? 0, max);
   // a war machine's crew has its own Wounds (lost in combat)
   const crewMax = warMachineCrewWounds(unit);
@@ -97,7 +103,7 @@ export function casualtiesOf(unit, { unitFleeing = false } = {}) {
         };
       })()
     : null;
-  const status = getUnitStatuses()[unit.id] ?? {};
+  const status = game.unitStatuses[unit.id] ?? {};
   const destroyed =
     Boolean(status.destroyed) || (left <= 0 && !(companions?.left ?? 0));
   const fleeing = !destroyed && (Boolean(status.fleeing) || unitFleeing);
@@ -164,20 +170,24 @@ function unitStrengthLeft(unit, left, companionsLeft) {
  * The army's running totals: points still on the table, VP conceded and
  * the bonuses in it, and each unit's losses
  * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function armyLosses(army) {
-  const { joinedTo } = joinedCharacters(army);
+export function armyLosses(army, game = currentGame()) {
+  const { joinedTo } = joinedCharacters(army, {}, game);
   /** @type {Map<string, string>} character id → its unit's id */
   const hostOf = new Map();
   for (const u of army.units)
     for (const c of joinedTo(u.id)) hostOf.set(c.id, u.id);
-  const statuses = getUnitStatuses();
+  const statuses = game.unitStatuses;
 
   const rows = army.units.map((unit) => ({
     unit,
-    c: casualtiesOf(unit, {
-      unitFleeing: Boolean(statuses[hostOf.get(unit.id) ?? ""]?.fleeing),
-    }),
+    c: casualtiesOf(
+      unit,
+      { unitFleeing: Boolean(statuses[hostOf.get(unit.id) ?? ""]?.fleeing) },
+      game,
+    ),
   }));
 
   /** @type {{ label: string, vp: number }[]} */

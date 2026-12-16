@@ -68,10 +68,7 @@ export function hasRule(unit, id) {
 export function isMachineWeaponRule(unit, ruleName) {
   if (!unit.stats?.[0]?.troopType?.includes("WM")) return false;
   /** @param {string} n */
-  const base = (n) =>
-    String(n)
-      .replace(/\s*\(.*\)$/, "")
-      .toLowerCase();
+  const base = (n) => normaliseRuleName(String(n)).toLowerCase();
   const target = base(ruleName);
   return (unit.shootingWeapons ?? []).some((w) =>
     (w.rules ?? []).some((r) => base(r) === target),

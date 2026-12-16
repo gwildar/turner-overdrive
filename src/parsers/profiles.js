@@ -2,18 +2,13 @@
  * A unit's fighting profiles, worked out from its list and the rules data
  * when the army is read: who fights (its rank and file or rider, champions,
  * crew, mount) with which weapons, its Toughness and Wounds as a mount or
- * crew makes them, and what it carries into combat (rules, items). Nothing here changes during a game: casualties,
- * joined characters and the like are added when a card is drawn
- * (combat-data.js).
+ * crew makes them. What it carries into combat (rules, items) is
+ * combat-kit.js's. Nothing here changes during a game: casualties, joined
+ * characters and the like are added when a card is drawn (combat-data.js).
  */
 
 import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
-import { itemTypeEntry } from "../data/item-types.js";
-import {
-  hasWeaponRule,
-  isMachineWeaponRule,
-  normaliseRuleName,
-} from "../utils/rules.js";
+import { hasWeaponRule } from "../utils/rules.js";
 import { present } from "../utils/present.js";
 import { findMount, isBigMount, mountedTW } from "./mounts.js";
 import { longestKeyIn } from "./weapons.js";
@@ -589,11 +584,33 @@ export function fightersOf(unit) {
       armourBane: mountStats.armourBane,
     });
 
-  // what each weapon's rules mean for the card, read once
-  // a model the list gives its own weapons ("Dragonblade (Prince Ulther)"):
-  // those, beside the unit's; a magic one replaces its mundane weapons
+  withOwnKit(fighters, unit, stats);
+  withArmyWeapons(fighters, unit);
+  return {
+    fighters,
+    body: combatBodyOf(unit, stats, {
+      mount,
+      isRiddenMonster,
+      embedded,
+      crew,
+      crewToughness,
+      tw,
+      riderI: rider.i,
+      mountStats,
+    }),
+  };
+}
+
+/**
+ * A model the list gives its own weapons ("Dragonblade (Prince Ulther)"):
+ * those, beside the unit's; a magic one replaces its mundane weapons. Only
+ * the unit's own models: a crewed beast's kit is its crew row's
+ * @param {import("../types").Fighter[]} fighters - changed in place
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").UnitProfile} stats - its first profile
+ */
+function withOwnKit(fighters, unit, stats) {
   for (const f of fighters) {
-    // the unit's own models: a crewed beast's kit is its crew row's
     if (f.role === "crew" || f.role === "mount") continue;
     if (f.role === "rider" && stats.crewed) continue;
     const own = unit.modelKit?.[f.name ?? stats.Name];
@@ -605,198 +622,75 @@ export function fightersOf(unit) {
           ...own.filter((w) => !f.weapons.some((x) => x.name === w.name)),
         ];
   }
-  // a rule that changes the models' hand weapons (Gromril Weapons): the
-  // champions', rank and file's and crew's, not the mount's
+}
+
+/**
+ * Each fighter's weapons as this army has them: a rule that changes the
+ * models' hand weapons (Gromril Weapons: the champions', rank and file's
+ * and crew's, not the mount's), the army's version (a Carnosaur's Slashing
+ * Talons), then what each weapon's rules mean for the card
+ * @param {import("../types").Fighter[]} fighters - changed in place
+ * @param {import("../types").Unit} unit
+ */
+function withArmyWeapons(fighters, unit) {
   for (const f of fighters)
     if (f.role !== "mount") f.weapons = handWeaponAs(unit, f.weapons);
-  // as in this army's list (a Carnosaur's Slashing Talons), then what
-  // each weapon's rules mean for the card
   for (const f of fighters)
     f.weapons = f.weapons.map((w) =>
       withRuleFlags({ ...w, ...(w.byArmy?.[unit.army ?? ""] ?? {}) }),
     );
+}
 
+/**
+ * The unit's fighting body: its mount, Toughness and Wounds, Initiative,
+ * and its Stomp and Impact hits with their Strength
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").UnitProfile} stats - its first profile
+ * @param {object} parts - what fightersOf worked out
+ * @param {any} parts.mount
+ * @param {boolean} parts.isRiddenMonster
+ * @param {any} parts.embedded
+ * @param {import("../types").UnitProfile[]} parts.crew
+ * @param {boolean | undefined} parts.crewToughness
+ * @param {{ t: number, w: number }} parts.tw
+ * @param {string} parts.riderI
+ * @param {any} parts.mountStats
+ * @returns {import("../types").CombatBody}
+ */
+function combatBodyOf(
+  unit,
+  stats,
+  {
+    mount,
+    isRiddenMonster,
+    embedded,
+    crew,
+    crewToughness,
+    tw,
+    riderI,
+    mountStats,
+  },
+) {
   return {
-    fighters,
-    body: {
-      mount: mount && (isRiddenMonster || mount.a) ? mount.name : null,
-      t: isRiddenMonster
-        ? `${tw.t}`
-        : crewToughness
-          ? crew[0]?.T || "?"
-          : stats.T || "?",
-      w: isRiddenMonster ? `${tw.w}` : stats.W || "?",
-      iNum: Math.max(
-        parseInt(rider.i) || 0,
-        parseInt(String(mountStats.i)) || 0,
-      ),
-      stomp: mount?.stomp || mountStats.stomp || (unit.stomp ?? null),
-      impactHits:
-        mount?.impactHits ||
-        embedded?.mountData?.impactHits ||
-        (unit.impactHits ?? null),
-      // the Strength of those hits: the mount's or vehicle's, else the model's
-      impactS: hitStrength(mountStats.s ?? stats.S),
-      stompS: hitStrength(mountStats.s ?? stats.S),
-      // its troop type's effect on them (a behemoth's Thunderstomp, a heavy
-      // chariot's Scythed Wheels); a rider takes its mount's
-      troopHits:
-        troopTypeEntry(mount?.troopType ?? troopTypeOf(unit))?.hits ?? null,
-    },
+    mount: mount && (isRiddenMonster || mount.a) ? mount.name : null,
+    t: isRiddenMonster
+      ? `${tw.t}`
+      : crewToughness
+        ? crew[0]?.T || "?"
+        : stats.T || "?",
+    w: isRiddenMonster ? `${tw.w}` : stats.W || "?",
+    iNum: Math.max(parseInt(riderI) || 0, parseInt(String(mountStats.i)) || 0),
+    stomp: mount?.stomp || mountStats.stomp || (unit.stomp ?? null),
+    impactHits:
+      mount?.impactHits ||
+      embedded?.mountData?.impactHits ||
+      (unit.impactHits ?? null),
+    // the Strength of those hits: the mount's or vehicle's, else the model's
+    impactS: hitStrength(mountStats.s ?? stats.S),
+    stompS: hitStrength(mountStats.s ?? stats.S),
+    // its troop type's effect on them (a behemoth's Thunderstomp, a heavy
+    // chariot's Scythed Wheels); a rider takes its mount's
+    troopHits:
+      troopTypeEntry(mount?.troopType ?? troopTypeOf(unit))?.hits ?? null,
   };
-}
-
-/** @param {import("../types").Unit} unit */
-function detectSingleUseItems(unit) {
-  return (unit.magicItems || []).filter(
-    (item) => item.singleUse && itemTypeEntry(item.type)?.singleUseOnCard,
-  );
-}
-
-/** @param {import("../types").Unit} unit */
-function buildItemNames(unit) {
-  const names = (unit.magicItems || []).map((item) => item.name);
-  for (const rule of unit.specialRules || []) {
-    const lower = rule.displayName?.toLowerCase();
-    if (
-      lower &&
-      findRule(rule.id ?? rule.displayName ?? "")?.combatVow &&
-      !names.some((n) => n.toLowerCase() === lower)
-    ) {
-      names.push(rule.displayName);
-    }
-  }
-  return names;
-}
-
-/** @param {import("../types").Unit} u */
-function buildFilteredItems(u) {
-  const suItems = detectSingleUseItems(u);
-  const suNames = new Set(suItems.map((i) => i.name.toLowerCase()));
-  /** @type {string[]} */
-  const bannerNames = [];
-  /** @type {Record<string, string>} */
-  const bannerLabels = {};
-  const itemNames = buildItemNames(u).filter((n) => {
-    if (suNames.has(n.toLowerCase())) return false;
-    const item = (u.magicItems || []).find((i) => i.name === n);
-    if (!item) return true; // vow entries — always show
-    if (item.type === "banner" || item.type === "standard") {
-      bannerNames.push(n);
-      if (item.label) bannerLabels[n] = item.label;
-      return false;
-    }
-    if (
-      item.mr &&
-      !item.ward &&
-      !item.regen &&
-      !item.armourBase &&
-      !item.armourMod
-    )
-      return false;
-    if (
-      item.type === "weapon" &&
-      item.phases &&
-      !item.phases.includes("combat")
-    )
-      return false;
-    // arcane items and bound-spell items are listed with the spells (or,
-    // like the Lore Familiar, only matter when choosing spells)
-    if (itemTypeEntry(item.type)?.withSpells || item.boundSpell) return false;
-    return true;
-  });
-  return { itemNames, bannerNames, bannerLabels, singleUseItems: suItems };
-}
-
-/**
- * A unit's rule as the data has it: its own, or looked up by name when it
- * resolved without one ("Strike First (Orion)", "Chaos Armour (5+)")
- * @param {import("../types").ResolvedRule} rule
- */
-const ruleData = (rule) =>
-  rule.id
-    ? rule
-    : (findRule(normaliseRuleName(rule.displayName ?? "")) ?? rule);
-
-/**
- * Whether a rule acts in combat: one of its steps is Choose & Fight
- * @param {{ phases?: (string | { subPhaseId: string })[] }} rule
- */
-const actsInCombat = (rule) =>
-  (rule.phases ?? []).some(
-    (p) => (typeof p === "string" ? p : p.subPhaseId) === "choose-fight",
-  );
-
-/**
- * @param {import("../types").Unit} unit
- * @returns {string[]}
- */
-function extractCombatRules(unit) {
-  const hasMount = !!unit.mount;
-  const isCavalryMount = hasMount && !isBigMount(unit.mount);
-  // Regular cavalry units store their type in stats.troopType with no explicit mount object
-  const hasCavalryTroopType = (unit.stats?.[0]?.troopType ?? []).some((t) =>
-    Boolean(troopTypeEntry(t)?.separateRider),
-  );
-  const isRiderContext = isCavalryMount || hasCavalryTroopType;
-  const hasDetachments = (unit.detachments?.length ?? 0) > 0;
-  const results = [];
-  for (const rule of unit.specialRules || []) {
-    // a war machine's crew fight with their own weapons, not the cannon's
-    if (isMachineWeaponRule(unit, rule.displayName || "")) continue;
-    const lower = (rule.displayName || "")
-      .toLowerCase()
-      .replace(/\s*\([^)]*\)/g, "")
-      .replace(/\s*\{[^}]*\}/g, "")
-      .trim();
-    const data = ruleData(rule);
-    // a rule changing its attacks is on the card however it's timed
-    if (data.combatCard) {
-      results.push(rule.displayName.replace(/\s*\{[^}]*\}/g, "").trim());
-      continue;
-    }
-    if (!actsInCombat(data)) continue;
-    // the rider's or handler's alone, not its mount's or beasts'
-    let label = "";
-    if (data.riderOnly) {
-      // Elven Reflexes is also the rider's on cavalry with no mount object
-      const ridden = lower === "elven reflexes" ? isRiderContext : hasMount;
-      if (ridden) label = " (rider)";
-      else if (hasDetachments) label = " (handler)";
-    }
-    // a rule in the index comes to the card as one of the step's chips,
-    // in the turns its data gives: here only those that can't, a rule
-    // resolved without an id ("Strike First (Orion)") or one labelled
-    if (rule.id && !label) continue;
-    results.push(rule.displayName.replace(/\s*\{[^}]*\}/g, "").trim() + label);
-  }
-  // Charge rules the mount brings (e.g. a Bretonnian Warhorse's Counter Charge
-  // and First Charge). Strike First is labelled because it only affects the mount.
-  const mountRules = unit.mount?.rules ?? [];
-  for (const name of mountRules) {
-    if (
-      findRule(normaliseRuleName(name))?.mountChargeRule &&
-      !results.some((r) => r.toLowerCase().includes(name.toLowerCase()))
-    ) {
-      results.push(name);
-    }
-  }
-  if (mountRules.includes("Strike First")) {
-    results.push("Strike First (mount)");
-  }
-  // every war machine: its crew flee and leave it if it Breaks
-  if (unit.stats?.[0]?.troopType?.includes("WM"))
-    results.push("We're Not Paid to Fight");
-  return results;
-}
-
-/**
- * What a unit carries into combat, shown on its card: its combat rules
- * (labelled rider, handler or mount where they're only theirs), its items
- * (banners and single-use items apart, those shown elsewhere left out)
- * @param {import("../types").Unit} unit
- * @returns {import("../types").CombatKit}
- */
-export function combatKitOf(unit) {
-  return { combatRules: extractCombatRules(unit), ...buildFilteredItems(unit) };
 }

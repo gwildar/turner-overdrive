@@ -12,9 +12,10 @@ import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "./characters.js";
 import { findRule } from "../../data/special-rules.js";
 import { plainLabel } from "../../utils/unit-name.js";
-import { isMachineWeaponRule } from "../../utils/rules.js";
+import { isMachineWeaponRule, normaliseRuleName } from "../../utils/rules.js";
 import { present } from "../../utils/present.js";
 import { findMagicItem } from "../../data/magic-items.js";
+import { withoutFootnote } from "../../utils/kit.js";
 
 /** @typedef {import("../../types").Chip} Chip */
 
@@ -69,21 +70,14 @@ export function opponentPhaseInfo(army, phase) {
  * @param {import("../../types").ResolvedRule} rule
  */
 function nameOnUnit(unit, rule) {
-  const base = (/** @type {string} */ n) =>
-    n
-      .replace(/\s*\(.*\)\s*$/, "")
-      .replace(/^\*+|\*+$/g, "")
-      .trim()
-      .toLowerCase();
+  const base = (/** @type {string} */ n) => normaliseRuleName(n).toLowerCase();
   const own = (unit.specialRules || []).find(
     (r) =>
       r?.displayName &&
       /\(.+\)/.test(r.displayName) &&
       base(r.displayName) === base(rule.displayName),
   );
-  return own
-    ? own.displayName.replace(/^\*+|\*+$/g, "").trim()
-    : rule.displayName;
+  return own ? withoutFootnote(own.displayName) : rule.displayName;
 }
 
 /**
@@ -192,7 +186,7 @@ const valueOf = (name) => name.match(/\s*(\([^)]*\))$/)?.[1] ?? "";
  * @returns {Chip | null}
  */
 export function plainChip(name, owner, label = owner, weapon = "") {
-  const base = name.replace(/\s*\(.*\)$/, "");
+  const base = normaliseRuleName(name);
   const rule = findRule(base);
   if (rule) {
     // a rule with only per-phase text still opens with that text
@@ -253,7 +247,7 @@ export function itemChips(names, owner) {
 export function chipsForNames(available, names, fallback = () => null) {
   return names
     .map((name) => {
-      const base = name.replace(/\s*\(.*\)$/, "").toLowerCase();
+      const base = normaliseRuleName(name).toLowerCase();
       const chip = available.find(
         (c) =>
           c.name.toLowerCase() === name.toLowerCase() ||

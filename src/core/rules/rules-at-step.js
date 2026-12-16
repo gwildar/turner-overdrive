@@ -1,4 +1,4 @@
-import { getRound } from "../../state.js";
+import { currentGame } from "../../state.js";
 import { canShoot, normaliseRuleName } from "../../utils/rules.js";
 import { getRuleset } from "../../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
@@ -223,9 +223,11 @@ export function inMagicPanel(rule, stepId) {
  * opponent's-turn-only ones left out)
  * @param {import("../../types").Army} army
  * @param {string} stepId
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function yourRulesAt(army, stepId) {
-  const round = getRound();
+export function yourRulesAt(army, stepId, game = currentGame()) {
+  const round = game.round;
   return [...ruleEntries(army)].filter(
     ({ unit, phase }) =>
       phase.subPhaseId === stepId &&
@@ -265,9 +267,11 @@ export function magicRulesAt(army, stepId) {
  * Your rule entries in a whole phase of the opponent's turn, step by step
  * @param {import("../../types").Army} army
  * @param {{ subPhases: { id: string }[] }} phase
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function opponentRulesIn(army, phase) {
-  const round = getRound();
+export function opponentRulesIn(army, phase, game = currentGame()) {
+  const round = game.round;
   const all = [...ruleEntries(army)].filter(
     ({ unit, phase: p }) =>
       !(p.fromRound && round < p.fromRound) &&

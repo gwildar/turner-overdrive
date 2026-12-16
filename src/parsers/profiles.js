@@ -93,8 +93,13 @@ export function findMagicWeapon(unit) {
         attacks: item.attacks || virtueAttacks || null,
         reservedAttacks: null,
         // a row each, one chosen when the combat is
+        // each with the item's notes too ("Choose a profile …")
         profiles:
-          item.profiles?.map((p) => ({ ...p, choiceOf: item.name })) ?? null,
+          item.profiles?.map((p) => ({
+            ...p,
+            notes: [...(p.notes ?? []), ...(item.notes ?? [])],
+            choiceOf: item.name,
+          })) ?? null,
         chargeOnly: item.chargeOnly ?? false,
       };
     }

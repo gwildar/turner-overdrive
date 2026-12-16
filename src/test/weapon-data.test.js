@@ -123,4 +123,14 @@ describe("weapon data", () => {
       ),
     ).toEqual([]);
   });
+  it("every magic weapon states its rules, one with no profile too", () =>
+    expect(
+      MAGIC_ITEMS.filter(
+        (i) =>
+          i.type === "weapon" &&
+          !i.rune &&
+          !i.ranged &&
+          !Array.isArray(i.rules),
+      ).map((i) => i.name),
+    ).toEqual([]));
 });

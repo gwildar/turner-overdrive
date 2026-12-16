@@ -304,3 +304,21 @@ describe("a combat weapon's notes", () => {
     expect(line.notes?.[0].text).toBe("A. · B.");
   });
 });
+
+describe("a magic weapon with profiles", () => {
+  it("each profile has the item's notes too", () => {
+    const army = loadArmy("bretonnia-charge");
+    const lord = defined(army.units.find((u) => u.category === "characters"));
+    const sword = defined(
+      MAGIC_ITEMS.find((i) => i.name === "Sword of the Quest"),
+    );
+    lord.magicItems = [/** @type {any} */ (sword)];
+    addCombatProfile(lord);
+    const rows = (lord.fighters ?? [])
+      .flatMap((f) => f.weapons ?? [])
+      .filter((w) => w.choiceOf === "Sword of the Quest");
+    expect(rows.length).toBe(2);
+    for (const w of rows)
+      expect(w.notes).toContain("Choose a profile at the start of each round.");
+  });
+});

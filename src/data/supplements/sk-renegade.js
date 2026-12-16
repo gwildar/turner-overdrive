@@ -872,6 +872,8 @@ const SUPPLEMENT = {
       points: 100,
       effect:
         "S+3, Magical Attacks, Multiple Wounds (D3), Poisoned Attacks. No Armour, Ward or Regeneration saves permitted. During Command sub-phase, roll D6: on 1-2, wielder suffers 1 wound (no armour save, Ward/Regen allowed).",
+      rules: ["Magical Attacks", "Multiple Wounds (D3)", "Poisoned Attacks"],
+      notes: ["No armour, Ward or Regeneration saves."],
       phases: ["combat"],
     },
     {
@@ -879,6 +881,7 @@ const SUPPLEMENT = {
       type: "weapon",
       points: 40,
       effect: "AP -2, Magical Attacks, Multiple Wounds (D3), Poisoned Attacks.",
+      rules: ["Magical Attacks", "Multiple Wounds (D3)", "Poisoned Attacks"],
       phases: ["combat"],
     },
     {
@@ -887,6 +890,10 @@ const SUPPLEMENT = {
       points: 15,
       effect:
         "S+1, Magical Attacks. Any enemy suffering unsaved wounds must pass a Toughness test or suffer -1T (min 1) for the rest of the game.",
+      rules: ["Magical Attacks"],
+      notes: [
+        "A model it wounds tests Toughness or has -1 Toughness for the game.",
+      ],
       phases: ["combat"],
     },
     {

@@ -3,7 +3,6 @@
  */
 import { CORE_RULESET, lookupItem, normaliseItemName } from "./resolve.js";
 import { withImpliedRules } from "../utils/rules.js";
-import { withParsedRules } from "./weapon-rules.js";
 
 /** @typedef {import("./resolve.js").Ruleset} Ruleset */
 
@@ -40,7 +39,7 @@ export function resolveWeapons(
       };
       weapons.push(weapon);
       seen.add(mi.name);
-      return weapons.map(withParsedRules); // Magic weapon replaces mundane weapons
+      return weapons; // Magic weapon replaces mundane weapons
     }
   }
 
@@ -116,7 +115,7 @@ export function resolveWeapons(
     });
   }
 
-  return weapons.map(withParsedRules);
+  return weapons;
 }
 
 /**
@@ -165,7 +164,7 @@ export function resolveShootingWeapons(
     }
   }
 
-  return weapons.map(withParsedRules);
+  return weapons;
 }
 
 /**
@@ -215,7 +214,7 @@ export function resolveMagicShootingWeapons(
       attacks: profile?.attacks ?? null,
     });
   }
-  return weapons.map(withParsedRules);
+  return weapons;
 }
 
 /**

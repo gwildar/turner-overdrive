@@ -45,10 +45,6 @@ export function parseWeaponRules(rules) {
   return parsed;
 }
 
-/** Each parsedRules list, to the rules it was parsed from: a weapon copied
- * with new rules (`{ ...w, rules }`) is parsed again, not left stale */
-const parsedFrom = new WeakMap();
-
 /**
  * The weapon, with its rules parsed (once)
  * @template {{ rules?: string[] }} W
@@ -56,9 +52,6 @@ const parsedFrom = new WeakMap();
  * @returns {W & { parsedRules: WeaponRule[] }}
  */
 export function withParsedRules(w) {
-  const done = /** @type {{ parsedRules?: WeaponRule[] }} */ (w).parsedRules;
-  if (done && parsedFrom.get(done) === w.rules) return /** @type {any} */ (w);
-  const parsedRules = parseWeaponRules(w.rules ?? []);
-  parsedFrom.set(parsedRules, w.rules);
-  return { ...w, parsedRules };
+  if ("parsedRules" in w) return /** @type {any} */ (w);
+  return { ...w, parsedRules: parseWeaponRules(w.rules ?? []) };
 }

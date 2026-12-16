@@ -11,8 +11,7 @@ import { openArmyList } from "../tools/army-list-sheet.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 
 /** @param {string} kit */
-const rulesOf = (kit) =>
-  (resolveShootingWeapons([kit])[0]?.parsedRules ?? []).map((r) => r.text);
+const rulesOf = (kit) => resolveShootingWeapons([kit])[0]?.rules ?? [];
 
 describe("Indirect Fire", () => {
   afterEach(() => document.getElementById("army-list")?.remove());

@@ -13,7 +13,6 @@ import { isMachineWeaponRule, normaliseRuleName } from "../utils/rules.js";
 import { present } from "../utils/present.js";
 import { findMount, isBigMount, mountedTW } from "./mounts.js";
 import { longestKeyIn } from "./weapons.js";
-import { withParsedRules } from "./weapon-rules.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { findRule } from "../data/special-rules.js";
 import { troopTypeOf } from "../core/rules/ranks.js";
@@ -34,7 +33,7 @@ export const HAND_WEAPON = {
  * rules as a line (an Extra Attacks rule its A already shows left out)
  * @template {{ rules?: string[], attacks?: any, bonusAttacks?: any }} W
  * @param {W} w
- * @returns {W & { parsedRules: import("../types").WeaponRule[], magicalAttacks: boolean, poisonedAttacks: boolean, rulesText: string }}
+ * @returns {W & { magicalAttacks: boolean, poisonedAttacks: boolean, rulesText: string }}
  */
 export function withRuleFlags(w) {
   const rules = w.rules ?? [];
@@ -47,7 +46,7 @@ export function withRuleFlags(w) {
   const extra = (r) =>
     Boolean(w.attacks || w.bonusAttacks) && /^Extra Attacks\s*\(/i.test(r);
   return {
-    ...withParsedRules(w),
+    ...w,
     magicalAttacks: rules.some(magical),
     poisonedAttacks: rules.some((r) =>
       r.toLowerCase().includes("poisoned attacks"),

@@ -66,9 +66,4 @@ describe("parseWeaponRules", () => {
     ]);
     expect(withParsedRules(w)).toBe(w);
   });
-  it("withParsedRules parses a copy with new rules again", () => {
-    const w = withParsedRules({ name: "Axe", rules: ["Cumbersome"] });
-    const runic = withParsedRules({ ...w, rules: ["Magical Attacks"] });
-    expect(runic.parsedRules.map((r) => r.id)).toEqual(["magical attacks"]);
-  });
 });

@@ -92,7 +92,7 @@ exports[`high-elf-realms > the opponent's turn 1`] = `
 "## strategy 52b9dba9c92dc2f6
 ## movement 7d11f86dd618485b
 ## shooting ef33cd5a97fc2ac3
-## combat bd98e6f5d1106d7d
+## combat 7e78d9fe9c376d93
 ## scoring 0625063fb30fa894"
 `;
 
@@ -104,9 +104,9 @@ exports[`high-elf-realms > your turn 1`] = `
 ## movement / declare-charges 8d4543c0e0073d35
 ## movement / compulsory-moves 41515bed59e8dd43
 ## movement / remaining-moves ebaa5cf3ee00d2fd
-## shooting / shoot 37347c96dd7e0ace
-## shooting / reserve-moves 28dcc0203a1348d6
-## combat / choose-fight 1a9772643a01d208
+## shooting / shoot 518d451f0d8db7f0
+## shooting / reserve-moves ac537f0fc919cc11
+## combat / choose-fight c64680972d719dac
 ## scoring / scoring 3333ec9ceb33b32d"
 `;
 

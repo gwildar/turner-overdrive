@@ -16,10 +16,13 @@ import { pill, lines, chipStrip, band, BAND, GROUND } from "./blocks.js";
  */
 export function renderRow(row, ground = GROUND.unit) {
   // the name and count on one line; its tags after them, wrapping under
-  // when there's no room ("👑 GENERAL ✨ WIZARD" after a long name)
-  const name = `<span class="flex flex-wrap items-baseline gap-x-1 min-w-0 text-wh-text text-sm font-semibold${row.struck ? " line-through opacity-60" : ""}" data-row-name><span class="whitespace-nowrap">${row.name}${row.count ? ` <span class="text-wh-muted font-normal">${row.count}</span>` : ""}</span>${row.icons ? ` ${row.icons}` : ""}</span>`;
+  // when there's no room ("👑 GENERAL ✨ WIZARD" after a long name). A long
+  // name ends in an ellipsis; its count always shows
+  const name = `<span class="flex flex-wrap items-baseline gap-x-1 min-w-0 text-wh-text text-sm font-semibold${row.struck ? " line-through opacity-60" : ""}" data-row-name><span class="flex items-baseline gap-x-1 min-w-0 whitespace-nowrap"><span class="truncate">${row.name}</span>${row.count ? ` <span class="shrink-0 text-wh-muted font-normal">${row.count}</span>` : ""}</span>${row.icons ? ` ${row.icons}` : ""}</span>`;
   const pills = row.pills.length
-    ? `<span class="flex gap-1 min-w-0 justify-end" data-row-pills>${row.pills.map(pill).join("")}</span>`
+    ? // the pills keep their size (the name gives way), up to 65% of the
+      // row: a longer one (a flyer's Move) is cut short
+      `<span class="flex gap-1 min-w-0 shrink-0 max-w-[65%] justify-end" data-row-pills>${row.pills.map(pill).join("")}</span>`
     : "";
   const head = `<div class="${ground} ${BAND}" data-row="${row.unitId}"><div class="flex justify-between items-center gap-2">${name}${pills}</div>${lines(row.lines)}${chipStrip(row.chips)}</div>`;
   const joined = row.joined.map(joinedRow).join("");

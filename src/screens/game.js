@@ -1,4 +1,5 @@
 import { setPanelPhase } from "../widgets/panel.js";
+import { currentGame } from "../state.js";
 import { PHASES, getAllSubPhases, subPhaseToIndex } from "../phases.js";
 import {
   getPhaseIndex,
@@ -135,7 +136,7 @@ export function renderGameScreen(army) {
  * @returns {string}
  */
 function renderPhaseContext(army, phase, subPhase) {
-  const info = stepInfo(army, subPhase.id, phase.id);
+  const info = stepInfo(army, subPhase.id, phase.id, currentGame());
   setStepInfo(info);
   resetCoverage();
   setPanelPhase(phase.id);

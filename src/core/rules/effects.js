@@ -81,24 +81,23 @@ export function endEffect(id) {
 }
 
 /**
- * The effects on these units (a unit and the characters with it)
- * @param {string[]} unitIds
- * @param {(e: ActiveEffect) => boolean} [only]
- */
-function effectsOn(unitIds, only = () => true) {
-  return activeEffects().filter((e) => unitIds.includes(e.unitId) && only(e));
-}
-
-/**
  * Effects on a unit and the characters with it
  * @param {import("../../types").Army} army
  * @param {string} unitId
  * @param {(e: ActiveEffect) => boolean} [only]
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {ActiveEffect[]}
  */
-export function unitEffects(army, unitId, only) {
-  const { joinedTo } = joinedCharacters(army);
-  return effectsOn([unitId, ...joinedTo(unitId).map((c) => c.id)], only);
+export function unitEffects(
+  army,
+  unitId,
+  only = () => true,
+  game = currentGame(),
+) {
+  const { joinedTo } = joinedCharacters(army, {}, game);
+  const ids = [unitId, ...joinedTo(unitId).map((c) => c.id)];
+  return activeEffects(game).filter((e) => ids.includes(e.unitId) && only(e));
 }
 
 /** Effects that change how a unit moves (their spell or ability says so) */

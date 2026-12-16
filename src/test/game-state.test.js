@@ -10,6 +10,10 @@ import { partial, testUnit } from "./typed.js";
 import { casualtiesOf } from "../core/rules/casualties.js";
 import { formationNow } from "../core/rules/formations.js";
 import { currentGame, saveCasualties, saveRound } from "../state.js";
+import { importArmy } from "../army.js";
+import { buildCombatEntries } from "../combat/rules/combat-data.js";
+import { buildDefensiveStatsEntries } from "../combat/rules/your-units-data.js";
+import royalClanJson from "./fixtures/royal-clan.owb.json";
 
 /** A game: the saved one, with these fields in place of its own */
 const gameWith = (/** @type {Record<string, unknown>} */ over) =>
@@ -36,6 +40,19 @@ const spearmen = () =>
 beforeEach(() => localStorage.clear());
 
 describe("rules read the game they are given", () => {
+  it("the combat cards and Your Units rows, from the game's casualties", () => {
+    const army = importArmy(royalClanJson);
+    const unit = army.units.find((u) => (u.strength ?? 1) > 5);
+    expect(unit).toBeDefined();
+    const id = unit?.id ?? "";
+    // nothing saved: only the game given has the losses
+    const game = gameWith({ casualties: { [id]: 3 } });
+    const card = buildCombatEntries(army, game).find((c) => c.unitId === id);
+    expect(card?.casualties?.lost).toBe(3);
+    const row = buildDefensiveStatsEntries(army, game).find((r) => r.id === id);
+    expect(row?.casualties?.lost).toBe(3);
+  });
+
   it("currentGame reads the saved game", () => {
     saveRound(3);
     saveCasualties("u.1", 4);

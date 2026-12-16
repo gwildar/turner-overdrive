@@ -5,6 +5,7 @@
  * and arcane items; rules that affect Wizards around them; and the
  * Miscast table, folded away.
  */
+import { currentGame } from "../../state.js";
 import { renderPanel } from "../../widgets/render.js";
 import { rowOf } from "../../core/views/row-view.js";
 import { renderMiscastTable } from "./miscast.js";
@@ -48,11 +49,12 @@ const ALL_TYPES = /** @type {import("../../types").SpellType[]} */ ([
  * rule's text and the units that have it
  * @param {import("../../types").Army} army
  * @param {string} stepId
+ * @param {import("../../state.js").GameState} game
  */
-function aurasAt(army, stepId) {
+function aurasAt(army, stepId, game) {
   /** @type {Map<string, { text: string, units: string[] }>} */
   const around = new Map();
-  for (const { unit, rule, description } of magicRulesAt(army, stepId)) {
+  for (const { unit, rule, description } of magicRulesAt(army, stepId, game)) {
     if (rule.magic !== "aura") continue;
     let aura = around.get(rule.displayName);
     if (!aura)
@@ -159,10 +161,11 @@ function aurasRows(around) {
  * @returns {import("../../types").PanelView | null}
  */
 export function magicView(army, stepId, types) {
+  const game = currentGame();
   const blocks = army.units
     .map((unit) => ({
       unit,
-      spells: castableSpells(unit, types),
+      spells: castableSpells(unit, types, game),
       extras: castingExtrasOf(unit, stepId),
     }))
     // casting rules and items only matter to a unit that can cast now
@@ -174,7 +177,7 @@ export function magicView(army, stepId, types) {
         // spells even with nothing to cast
         (stepId === "conjuration" && unit.isCaster && unit.wizardLevel),
     );
-  const around = aurasAt(army, stepId);
+  const around = aurasAt(army, stepId, game);
   if (blocks.length === 0 && around.size === 0) return null;
   return {
     colour: "magic",

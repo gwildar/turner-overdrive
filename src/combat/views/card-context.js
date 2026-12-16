@@ -3,6 +3,7 @@
  * units, effects in play, roles), the tags and aid lines it gives a name,
  * and the Ld pill
  */
+import { currentGame } from "../../state.js";
 import { rulesOf } from "../../core/rules/characters.js";
 import { registerChip } from "../../widgets/chip.js";
 import { ruleIcon } from "../../core/views/rule-icon.js";
@@ -140,13 +141,15 @@ export function nameParts(ctx, unit) {
 /**
  * @param {import("../../types").Army} army
  * @param {ReturnType<typeof import("../rules/leadership-data.js").buildCombatLeadershipData>} [lead]
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {CardContext}
  */
-export function cardContext(army, lead) {
+export function cardContext(army, lead, game = currentGame()) {
   return {
-    aids: buildLeadershipAids(army, lead),
+    aids: buildLeadershipAids(army, lead, game),
     units: new Map(army.units.map((u) => [u.id, u])),
-    effects: activeEffects(),
+    effects: activeEffects(game),
     roles: {
       general: army.units.find((u) => u.isGeneral)?.id ?? "",
       bsb: army.units.find((u) => u.isBSB)?.id ?? "",

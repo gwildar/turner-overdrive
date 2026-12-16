@@ -1,4 +1,5 @@
 import { setPanelPhase } from "../widgets/panel.js";
+import { currentGame } from "../state.js";
 import { PHASES } from "../phases.js";
 import { getAllSubPhases } from "../phases.js";
 import {
@@ -95,7 +96,7 @@ export function renderOpponentTurnScreen(army) {
 function renderOpponentPhaseContext(army, phase) {
   let html = "";
   // your rules and items as chips on your units (the modal shows each)
-  const info = opponentPhaseInfo(army, phase);
+  const info = opponentPhaseInfo(army, phase, currentGame());
   resetCoverage();
   setPanelPhase(phase.id);
 

@@ -16,6 +16,7 @@ import { isMachineWeaponRule, normaliseRuleName } from "../../utils/rules.js";
 import { present } from "../../utils/present.js";
 import { findMagicItem } from "../../data/magic-items.js";
 import { withoutFootnote } from "../../utils/kit.js";
+import { currentGame } from "../../state.js";
 
 /** @typedef {import("../../types").Chip} Chip */
 
@@ -25,10 +26,12 @@ import { withoutFootnote } from "../../utils/kit.js";
  * @param {import("../../types").Army} army
  * @param {string} stepId
  * @param {import("../../types").PhaseId} phaseId
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {Map<string, Chip[]>}
  */
-export function stepInfo(army, stepId, phaseId) {
-  const rules = yourRulesAt(army, stepId).filter(
+export function stepInfo(army, stepId, phaseId, game = currentGame()) {
+  const rules = yourRulesAt(army, stepId, game).filter(
     ({ unit, rule }) =>
       // casting rules live with the spells (Magic panel, combat cards)
       !inMagicPanel(rule, stepId) &&
@@ -42,6 +45,7 @@ export function stepInfo(army, stepId, phaseId) {
   return collectInfo(
     army,
     rules,
+    game,
     (item) =>
       itemShownAt(item, phaseId, stepId) &&
       // the Scoring step lists pledges in their own panel
@@ -53,14 +57,18 @@ export function stepInfo(army, stepId, phaseId) {
  * Each unit's rules and items in a phase of your opponent's turn
  * @param {import("../../types").Army} army
  * @param {{ id: import("../../types").PhaseId, subPhases: { id: string }[] }} phase
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  * @returns {Map<string, Chip[]>}
  */
-export function opponentPhaseInfo(army, phase) {
-  const rules = opponentRulesIn(army, phase).filter(
+export function opponentPhaseInfo(army, phase, game = currentGame()) {
+  const rules = opponentRulesIn(army, phase, game).filter(
     ({ unit, rule }) =>
       !(phase.id === "combat" && isMachineWeaponRule(unit, rule.displayName)),
   );
-  return collectInfo(army, rules, (item) => itemShownAt(item, phase.id, null));
+  return collectInfo(army, rules, game, (item) =>
+    itemShownAt(item, phase.id, null),
+  );
 }
 
 /**
@@ -85,11 +93,12 @@ function nameOnUnit(unit, rule) {
  * character's on its unit)
  * @param {import("../../types").Army} army
  * @param {{ unit: import("../../types").Unit, rule: import("../../types").ResolvedRule, phase: import("../../types").RulePhase }[]} rules
+ * @param {import("../../state.js").GameState} game
  * @param {(item: any) => boolean} itemShown
  * @returns {Map<string, Chip[]>}
  */
-function collectInfo(army, rules, itemShown) {
-  const { joinedTo } = joinedCharacters(army);
+function collectInfo(army, rules, game, itemShown) {
+  const { joinedTo } = joinedCharacters(army, {}, game);
   /** @type {Map<string, string>} */
   const hostOf = new Map();
   for (const u of army.units) {

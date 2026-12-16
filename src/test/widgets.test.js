@@ -128,6 +128,28 @@ describe("a unit row", () => {
     expect(d.querySelector("[data-row-pills]")?.className).toContain("min-w-0");
   });
 
+  it("cuts a long name short with an ellipsis, not its pills, and keeps its count", () => {
+    const d = dom(
+      renderRow(
+        row({
+          name: "Pegasus Knights - Les Grands Pigeonniers",
+          count: "x3",
+          pills: [{ label: "LD", value: "8", tint: "muted" }],
+        }),
+      ),
+    );
+    const name = defined(d.querySelector("[data-row-name]"));
+    // the name gives way: the pills keep their size, up to 65% of the row
+    const pills = defined(d.querySelector("[data-row-pills]"));
+    expect(pills.className).toContain("shrink-0");
+    expect(pills.className).toContain("max-w-[65%]");
+    const text = defined(name.querySelector(".truncate"));
+    expect(text.textContent).toBe("Pegasus Knights - Les Grands Pigeonniers");
+    // the count is outside the cut, so it always shows
+    expect(text.parentElement?.textContent).toContain("x3");
+    expect(text.textContent).not.toContain("x3");
+  });
+
   it("shows a joined character after the unit, named once, with no indent", () => {
     const d = dom(
       renderRow(

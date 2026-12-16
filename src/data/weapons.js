@@ -175,7 +175,8 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      "Fired like a stone thrower, by Bombardment, not with the crew's BS. 5\" blast template; misfires roll on the Black Powder Misfire table. Multiple Wounds (D3) for one model only: the one under the template's central hole.",
+      '5" template, Black Powder Misfire table.',
+      "Multiple Wounds: only the model under the centre hole.",
     ],
     misfireTable: "black-powder",
     noBS: true,
@@ -222,7 +223,7 @@ export const RANGED_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (2)", "Cumbersome", "Move or Shoot"],
     notes: [
-      "Shots: the total of two Artillery dice. One Misfire: -1 To Hit this turn. Both: no shots; roll on the Black Powder Misfire table.",
+      "Shots: two Artillery dice added. One Misfire: -1 To Hit; two: no shots, Black Powder Misfire table.",
     ],
     misfireTable: "black-powder",
   },
@@ -376,7 +377,7 @@ export const RANGED_WEAPONS = {
     s: "2",
     ap: "—",
     rules: ["Magical Attacks", "Multiple Wounds (D3)"],
-    notes: ["Wounds vs Initiative not Toughness. No armour saves."],
+    notes: ["Wounds against Initiative, not Toughness. No armour saves."],
   },
   "ravager harpoon": {
     name: "Ravager Harpoon",
@@ -408,8 +409,8 @@ export const RANGED_WEAPONS = {
     ap: "—",
     rules: ["Breath Weapon"],
     notes: [
-      "No armour saves against its wounds (Ward and Regeneration saves as normal).",
-      "Until your next Start of Turn, every model in a unit with one or more unsaved wounds from it has -1 Weapon Skill (minimum 1).",
+      "No armour saves (Ward and Regeneration saves as normal).",
+      "Units it wounds: -1 Weapon Skill (minimum 1) until your next Start of Turn.",
     ],
   },
   // Lizardmen Salamander — fixed template, auto-hit (no BS roll)
@@ -446,9 +447,7 @@ export const RANGED_WEAPONS = {
     s: "2",
     ap: "—",
     rules: ["Breath Weapon"],
-    notes: [
-      "No armour saves against its wounds (Ward and Regeneration saves as normal).",
-    ],
+    notes: ["No armour saves (Ward and Regeneration saves as normal)."],
   },
   "dark fire of chaos": {
     name: "Dark Fire of Chaos",
@@ -463,9 +462,7 @@ export const RANGED_WEAPONS = {
     s: "2",
     ap: "-2",
     rules: ["Breath Weapon"],
-    notes: [
-      "An enemy unit with one or more unsaved wounds from it has -1 Initiative until your next Start of Turn.",
-    ],
+    notes: ["Units it wounds: -1 Initiative until your next Start of Turn."],
   },
   "swamp breath": {
     name: "Swamp Breath",
@@ -473,9 +470,7 @@ export const RANGED_WEAPONS = {
     s: "3",
     ap: "-2",
     rules: ["Breath Weapon"],
-    notes: [
-      "A unit with one or more unsaved wounds from it takes a Panic test as if it had taken heavy casualties.",
-    ],
+    notes: ["Units it wounds take a Panic test, as for heavy casualties."],
   },
 
   // ─── High Elf Ranged ─────────────────────────────────────────────────
@@ -587,7 +582,8 @@ export const RANGED_WEAPONS = {
     ap: "-2",
     rules: [],
     notes: [
-      'Once per game. During Remaining Moves sub-phase. Roll D6: 1=lose 1W; 2=enemy loses 1W; 3-4=5" template scatters D6"; 5-6=two 3" templates scatter D6" each.',
+      "Once a game, in the Remaining Moves sub-phase.",
+      'D6: 1 lose 1 Wound; 2 enemy loses 1 Wound; 3-4 a 5" template; 5-6 two 3" templates (scatter D6").',
     ],
     noBS: true,
   },
@@ -623,7 +619,7 @@ export const RANGED_WEAPONS = {
     s: "4",
     ap: "-1",
     rules: ["Armour Bane (1)", "Cumbersome", "Ponderous"],
-    notes: ["Can target a specific model within the target unit."],
+    notes: ["Can pick out one model in the target unit."],
   },
   "light cannon": {
     name: "Light Cannon",
@@ -639,7 +635,7 @@ export const RANGED_WEAPONS = {
     s: "4",
     ap: "-1",
     rules: ["Armour Bane (1)", "Cumbersome"],
-    notes: ["Can target a specific model within the target unit."],
+    notes: ["Can pick out one model in the target unit."],
   },
   "pigeon bombs": {
     name: "Pigeon Bombs",
@@ -648,7 +644,7 @@ export const RANGED_WEAPONS = {
     ap: "—",
     rules: [],
     notes: [
-      'Roll D6: 1=Bird Brain (3" blast on firer, S4, AP-1); 2-3=Fly Away Home (no effect); 4-5=Dud (single hit on target, S5, AP-2); 6=Perfect Delivery (3" blast on target, S4, AP-1).',
+      'D6: 1 3" blast on firer, S4 AP-1; 2-3 no effect; 4-5 1 hit, S5 AP-2; 6 3" blast on target, S4 AP-1.',
     ],
     noBS: true,
   },
@@ -679,9 +675,7 @@ export const RANGED_WEAPONS = {
     s: "2",
     ap: "—",
     rules: ["Breath Weapon"],
-    notes: [
-      "No armour saves against its wounds (Ward and Regeneration saves as normal).",
-    ],
+    notes: ["No armour saves (Ward and Regeneration saves as normal)."],
   },
 
   // ── From tow.whfb.app weapon profiles (snapshot 2026-11-27) ──
@@ -706,8 +700,8 @@ export const RANGED_WEAPONS = {
     ap: "-1",
     rules: ["Cumbersome"],
     notes: [
-      "Column of Fire",
-      "This weapon shoots like a fire thrower, using the Column of Fire special rule. If a 'Misfire' is rolled on the Artillery dice, this model loses a single Wound (instead of rolling on a Misfire table).",
+      "Shoots like a fire thrower (Column of Fire).",
+      "A Misfire costs it 1 Wound, not a roll on a Misfire table.",
     ],
     range: '12"',
   },
@@ -717,7 +711,8 @@ export const RANGED_WEAPONS = {
     ap: "\u2014",
     rules: ["Breath Weapon", "Magical Attacks"],
     notes: [
-      "When making a roll To Wound for this weapon, a roll of a natural 6 is always a success, even if the target's Toughness is so high that the weapon would not normally be able to wound it. In addition, no armour save is permitted against wounds caused by this weapon (Ward and Regeneration saves can be attempted as normal).",
+      "To Wound rolls of a natural 6 always succeed.",
+      "No armour saves (Ward and Regeneration saves as normal).",
     ],
     range: "Template",
     noBS: true,
@@ -748,9 +743,7 @@ export const RANGED_WEAPONS = {
     s: "3",
     ap: "-1",
     rules: ["Multiple Shots (D3)", "Volley Fire"],
-    notes: [
-      "A model armed with a blunderbuss suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special rule, or whilst making a Stand & Shoot charge reaction.",
-    ],
+    notes: ["No penalties for long range, Multiple Shots or Stand & Shoot."],
     range: '12"',
   },
   "brace of drakefire pistols": {
@@ -763,9 +756,6 @@ export const RANGED_WEAPONS = {
       "Flaming Attacks",
       "Multiple Shots (2)",
       "Quick Shot",
-    ],
-    notes: [
-      "A brace of drakefire pistols has two profiles, representing how the weapons are used in combat.",
     ],
     range: '12"',
   },
@@ -791,9 +781,7 @@ export const RANGED_WEAPONS = {
       "Cumbersome",
       "Multiple Wounds (D3)",
     ],
-    notes: [
-      "A Cannon of Khorne has two profiles, representing its two modes of firing. When firing solid shot, this weapon shoots like a cannon, using the Cannon Fire special rule. If a 'Misfire' is rolled on the Artillery dice during step 2, this model loses a single Wound (instead of rolling on a Misfire table).",
-    ],
+    notes: ["A Misfire costs it 1 Wound, not a roll on a Misfire table."],
     range: '36"',
     altProfiles: ["cannon of khorne (scatter shot)"],
   },
@@ -802,9 +790,6 @@ export const RANGED_WEAPONS = {
     s: "4",
     ap: "-1",
     rules: ["Breath Weapon"],
-    notes: [
-      "A Cannon of Khorne has two profiles, representing its two modes of firing. When firing solid shot, this weapon shoots like a cannon, using the Cannon Fire special rule. If a 'Misfire' is rolled on the Artillery dice during step 2, this model loses a single Wound (instead of rolling on a Misfire table).",
-    ],
     range: "Template",
     noBS: true,
   },
@@ -813,9 +798,7 @@ export const RANGED_WEAPONS = {
     s: "5",
     ap: "-1",
     rules: ["Flaming Attacks", "Quick Shot"],
-    notes: [
-      "A unit hit by a cinderblast bomb suffers D6+1 hits (rather than the usual one).",
-    ],
+    notes: ["A hit becomes D6+1 hits."],
     range: '8"',
   },
   clattergun: {
@@ -851,7 +834,8 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      'This weapon shoots like a stone thrower, using the Bombardment special rule, a 3" blast template and the Black Powder Misfire table. The Multiple Wounds (D6) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
+      '3" template, Black Powder Misfire table.',
+      "Multiple Wounds: only the model under the centre hole.",
     ],
     range: '12"-48"',
     noBS: true,
@@ -868,7 +852,8 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      'This weapon shoots like a stone thrower, using the Bombardment special rule, a 3" blast template and the Hellcannon Misfire table. Any unit that suffers one or more unsaved wounds from this weapon must make a Panic test as if it had taken heavy casualties.',
+      '3" template, Hellcannon Misfire table.',
+      "Units it wounds take a Panic test, as for heavy casualties.",
     ],
     range: '12"-60"',
     noBS: true,
@@ -899,7 +884,8 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      'This weapon shoots like a stone thrower, using the Bombardment special rule, a 5" blast template and the Black Powder Misfire table. The Multiple Wounds (D6) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
+      '5" template, Black Powder Misfire table.',
+      "Multiple Wounds: only the model under the centre hole.",
     ],
     range: '12"-72"',
     noBS: true,
@@ -917,7 +903,8 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      'Shoots using the Bombardment special rule, a 3" blast template and the Stone Thrower Misfire table. The Multiple Wounds (D3+1) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
+      '3" template, Stone Thrower Misfire table.',
+      "Multiple Wounds: only the model under the centre hole.",
     ],
     misfireTable: "stone-thrower",
     range: '12"-60"',
@@ -936,7 +923,8 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      'This weapon shoots like a stone thrower, using the Bombardment special rule, a 3" blast template and the Stone Thrower Misfire table. The Multiple Wounds (D3+1) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
+      '3" template, Stone Thrower Misfire table.',
+      "Multiple Wounds: only the model under the centre hole.",
     ],
     misfireTable: "stone-thrower",
     range: '12"-72"',
@@ -955,7 +943,8 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      'This weapon shoots like a stone thrower, using the Bombardment special rule, a 3" blast template and the Black Powder Misfire table. The Multiple Wounds (D6) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
+      '3" template, Black Powder Misfire table.',
+      "Multiple Wounds: only the model under the centre hole.",
     ],
     range: '12"-48"',
     noBS: true,
@@ -974,7 +963,8 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      'This weapon shoots like a stone thrower, using the Bombardment special rule, a 3" blast template and the Black Powder Misfire table. The Multiple Wounds (D6) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
+      '3" template, Black Powder Misfire table.',
+      "Multiple Wounds: only the model under the centre hole.",
     ],
     range: '12"-48"',
     noBS: true,
@@ -984,9 +974,6 @@ export const RANGED_WEAPONS = {
     s: "4",
     ap: "-1",
     rules: ["Armour Bane (1)"],
-    notes: [
-      "A Fireglaive has two profiles, representing its duality of purpose as both a ranged and combat weapon.",
-    ],
     range: '18"',
   },
   "fireleech bolas": {
@@ -1008,9 +995,7 @@ export const RANGED_WEAPONS = {
     s: "2",
     ap: "\u2014",
     rules: ["Breath Weapon", "Magical Attacks"],
-    notes: [
-      "No armour save is permitted against wounds caused by this weapon (Ward and Regeneration saves can be attempted as normal).",
-    ],
+    notes: ["No armour saves (Ward and Regeneration saves as normal)."],
     range: "Template",
     noBS: true,
   },
@@ -1050,7 +1035,8 @@ export const RANGED_WEAPONS = {
     ap: "-1",
     rules: ["Multiple Shots (D3)", "Volley Fire"],
     notes: [
-      "A model armed with a Hailshot blunderbuss suffers no negative modifiers for firing at long range, for using the Multiple Shots (D3) special rule, or whilst making a Stand & Shoot charge reaction. In addition, if 20 or more models belonging to the same unit shoot at the same target with Hailshot blunderbusses, they may re-roll any rolls of a natural 1 when rolling To Wound.",
+      "No penalties for long range, Multiple Shots or Stand & Shoot.",
+      "20 or more models of a unit shooting one target re-roll To Wound rolls of 1.",
     ],
     range: '12"',
   },
@@ -1060,7 +1046,8 @@ export const RANGED_WEAPONS = {
     ap: "-1",
     rules: ["Cumbersome", "Needs More Nails"],
     notes: [
-      "This weapon shoots like a cannon firing grapeshot, using the Needs More Nails special rule. If a 'Misfire' is rolled on the Artillery dice, this model loses a single Wound (instead of rolling on a Misfire table).",
+      "Shoots like a cannon firing grapeshot (Needs More Nails).",
+      "A Misfire costs it 1 Wound, not a roll on a Misfire table.",
     ],
     range: '12"',
   },
@@ -1069,9 +1056,7 @@ export const RANGED_WEAPONS = {
     s: "4",
     ap: "-2",
     rules: ["Cumbersome", "Helstorm", "Move or Shoot"],
-    notes: [
-      'This weapon uses a number of 3" blast templates and the Black Powder Misfire table.',
-    ],
+    notes: ['3" templates, Black Powder Misfire table.'],
     range: '12"-48"',
   },
   "hurl attack": {
@@ -1085,7 +1070,9 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      "This weapon shoots like a stone thrower, using the 'Bombardment special rule and a 3\" blast template. If a 'Misfire' is rolled on the Artillery dice, this model loses a single Wound (instead of rolling on a Misfire table). The Multiple Wounds (D3+1) special rule applies only to a single model whose base lies underneath the central hole of the blast template.",
+      '3" template.',
+      "A Misfire costs it 1 Wound, not a roll on a Misfire table.",
+      "Multiple Wounds: only the model under the centre hole.",
     ],
     range: '12"-36"',
     noBS: true,
@@ -1102,7 +1089,8 @@ export const RANGED_WEAPONS = {
       "Indirect Fire",
     ],
     notes: [
-      'This weapon shoots like a stone thrower, using the Bombardment special rule, a 5" blast template and the Black Powder Misfire table. Any unit that suffers one or more unsaved wounds from this weapon must make a Panic test as if it had taken heavy casualties.',
+      '5" template, Black Powder Misfire table.',
+      "Units it wounds take a Panic test, as for heavy casualties.",
     ],
     range: '12"-48"',
     noBS: true,
@@ -1112,9 +1100,7 @@ export const RANGED_WEAPONS = {
     s: "3",
     ap: "\u2014",
     rules: ["Flaming Attacks", "Ponderous", "Quick Shot"],
-    notes: [
-      "If the roll To Hit is successful, a naptha bomb causes D3+1 hits to the target enemy unit, rather than the usual one.",
-    ],
+    notes: ["A hit becomes D3+1 hits."],
     range: '6"',
   },
   "plagueclaw catapult": {
@@ -1123,7 +1109,8 @@ export const RANGED_WEAPONS = {
     ap: "-3",
     rules: ["Bombardment", "Cumbersome", "Move or Shoot", "Indirect Fire"],
     notes: [
-      "This weapon shoots like a stone thrower, using the Bombardment special rule, a 5\" blast template and the Stone Thrower Misfire table. When making a roll To Wound for this weapon, a roll of a natural 6 is always a success, even if the target's Toughness is so high that the weapon would not normally be able to wound it.",
+      '5" template, Stone Thrower Misfire table.',
+      "To Wound rolls of a natural 6 always succeed.",
     ],
     misfireTable: "stone-thrower",
     range: '12"-72"',
@@ -1135,7 +1122,8 @@ export const RANGED_WEAPONS = {
     ap: "\u2014",
     rules: ["Move & Shoot", "Poisoned Wind", "Quick Shot"],
     notes: [
-      "If the roll To Hit is successful, a Poisoned Wind globe causes D3 hits to the target enemy unit, rather than the usual one. However, if a natural 1 is rolled when making a roll To Hit with this weapon, immediately roll another D6. On a roll of 1, D3 hits are caused on the shooting unit.",
+      "A hit becomes D3 hits.",
+      "To Hit roll of a natural 1: roll a D6; on a 1, the firing unit takes D3 hits.",
     ],
     range: '9"',
   },
@@ -1150,9 +1138,7 @@ export const RANGED_WEAPONS = {
       "Poisoned Wind",
       "Indirect Fire",
     ],
-    notes: [
-      'This weapon shoots like a stone thrower, using the Bombardment special rule, a 3" blast template and the Black Powder Misfire table.',
-    ],
+    notes: ['3" template, Black Powder Misfire table.'],
     range: '6"-24"',
     noBS: true,
   },
@@ -1162,8 +1148,7 @@ export const RANGED_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (1)", "Quick Shot"],
     notes: [
-      "Multi-Barrelled",
-      "This weapon shoots like an organ gun, using the Multi-Barrelled special rule and the Black Powder Misfire table.",
+      "Shoots like an organ gun (Multi-Barrelled), Black Powder Misfire table.",
     ],
     range: '18"',
   },
@@ -1179,9 +1164,7 @@ export const RANGED_WEAPONS = {
     s: "3",
     ap: "-2",
     rules: ["Armour Bane (1)"],
-    notes: [
-      "If the roll To Hit is successful, this weapon causes D3 hits to the target enemy unit, rather than the usual one hit.",
-    ],
+    notes: ["A hit becomes D3 hits."],
     range: '10"',
   },
   "slythey tongue": {
@@ -1205,7 +1188,8 @@ export const RANGED_WEAPONS = {
     ap: "-(-1)",
     rules: ["Bombardment", "Cumbersome", "Indirect Fire"],
     notes: [
-      "This weapon shoots like a stone thrower, using the Bombardment special rule and a 5\" blast template. If a 'Misfire' is rolled on the Artillery dice, this model loses a single Wound (instead of rolling on a Misfire table).",
+      '5" template.',
+      "A Misfire costs it 1 Wound, not a roll on a Misfire table.",
     ],
     range: '12"-48"',
     noBS: true,
@@ -1260,9 +1244,7 @@ export const RANGED_WEAPONS = {
     s: "3",
     ap: "-1",
     rules: ["Breath Weapon"],
-    notes: [
-      "When a model using this weapon makes a roll To Wound, a roll of 5+ is always a success, regardless of the target's Toughness.",
-    ],
+    notes: ["To Wound rolls of 5+ always succeed."],
     range: "Template",
     noBS: true,
   },
@@ -1280,7 +1262,7 @@ export const RANGED_WEAPONS = {
     ap: "-3",
     rules: ["Cumbersome", "Lightning Strike", "Move or Shoot"],
     notes: [
-      "This weapon does not use its crew's Ballistic Skill. Instead, it shoots using the Lightning Strike special rule. This weapon uses the Warp Lightning Misfire table.",
+      "Shoots by Lightning Strike, not the crew's BS. Warp Lightning Misfire table.",
     ],
     range: '8D6"',
   },
@@ -1290,8 +1272,8 @@ export const RANGED_WEAPONS = {
     ap: "-1",
     rules: ["Cumbersome", "Flaming Attacks"],
     notes: [
-      "Column of Fire",
-      "This weapon shoots like a fire thrower, using the Column of Fire special rule and the Black Powder Misfire table. Any unit that suffers one or more unsaved wounds from this weapon must make a Panic test as if it had taken heavy casualties.",
+      "Shoots like a fire thrower (Column of Fire), Black Powder Misfire table.",
+      "Units it wounds take a Panic test, as for heavy casualties.",
     ],
     range: '6"',
   },
@@ -1313,7 +1295,7 @@ export const RANGED_WEAPONS = {
     ap: "-3",
     rules: ["Cumbersome", "Magical Attacks", "Move or Shoot"],
     notes: [
-      "If the wielder of a warplock jezzail rolls a natural 1 when making a roll To Hit when shooting this weapon, immediately roll another D6. On a roll of 1, the wielder is removed from play as a casualty.",
+      "To Hit roll of a natural 1: roll a D6; on a 1, the firer is removed as a casualty.",
     ],
     range: '36"',
   },
@@ -1323,7 +1305,7 @@ export const RANGED_WEAPONS = {
     ap: "-2",
     rules: ["Magical Attacks", "Ponderous"],
     notes: [
-      "If the wielder of a warplock musket rolls a natural 1 when making a roll To Hit when shooting this weapon, immediately roll another D6. On a roll of 1, the wielder loses a single Wound.",
+      "To Hit roll of a natural 1: roll a D6; on a 1, the firer loses 1 Wound.",
     ],
     range: '24"',
   },
@@ -1333,7 +1315,7 @@ export const RANGED_WEAPONS = {
     ap: "-2",
     rules: ["Magical Attacks", "Quick Shot"],
     notes: [
-      "If the wielder of a warplock pistol rolls a natural 1 when making a roll To Hit when shooting this weapon, immediately roll another D6. On a roll of 1, the wielder loses a single Wound.",
+      "To Hit roll of a natural 1: roll a D6; on a 1, the firer loses 1 Wound.",
     ],
     range: '12"',
   },

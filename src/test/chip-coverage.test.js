@@ -615,7 +615,7 @@ it("breath weapons: the Breath Weapon chip, and their notes in full", async () =
       );
   expect(RANGED_WEAPONS["briny breath"].rules).toEqual(["Breath Weapon"]);
   expect(RANGED_WEAPONS["briny breath"].notes).toEqual([
-    "An enemy unit with one or more unsaved wounds from it has -1 Initiative until your next Start of Turn.",
+    "Units it wounds: -1 Initiative until your next Start of Turn.",
   ]);
   // on a shooting card, Breath Weapon is a chip
   localStorage.clear();

@@ -58,14 +58,15 @@ describe("army list sheet", () => {
     expect(line?.querySelector("[data-info]")).not.toBeNull();
   });
 
-  it("shows a Field Trebuchet's profile without its long description", () => {
+  it("shows a Field Trebuchet's profile and its notes", () => {
     const line = cardFor(
       "Field Trebuchet",
       "Field Trebuchet, Hand weapons",
     )?.querySelector("[data-weapon-line]");
     expect(line?.textContent).toContain("S 5(10)");
     expect(line?.textContent).toContain("Bombardment");
-    expect(line?.textContent).not.toContain("shoots like a stone thrower");
+    expect(line?.textContent).toContain("Stone Thrower Misfire table");
+    expect(line?.textContent).toContain("only the model under the centre hole");
   });
 
   it("shows an ordinary shooting unit's weapon line too", () => {

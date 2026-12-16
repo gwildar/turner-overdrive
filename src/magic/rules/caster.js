@@ -1,11 +1,13 @@
 import { LORES } from "../../data/spells.js";
-import { getSpellSelections } from "../../state.js";
+import { currentGame } from "../../state.js";
 
 /**
  * @param {import("../../types").Unit} caster
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function getKnownSpells(caster) {
-  const selections = getSpellSelections();
+export function getKnownSpells(caster, game = currentGame()) {
+  const selections = game.spellSelections;
   const unitSel = selections[caster.id] || {};
   const spells = [];
 

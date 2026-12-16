@@ -1,12 +1,7 @@
 /**
  * Victory Points from the scenario: Strategic Locations held at the end of a turn
  */
-import {
-  getScores,
-  getRound,
-  getIsOpponentTurn,
-  getScenarioOptions,
-} from "../../state.js";
+import { currentGame } from "../../state.js";
 
 /** Strategic Locations: VP for each location held at the end of a turn */
 const STRATEGIC_LOCATION_VP = 30;
@@ -16,9 +11,11 @@ const STRATEGIC_LOCATION_VP = 30;
  * side's total, from the per-turn table on the Scoring step
  * Strategic Locations: 30 VP per location held at the end of each turn.
  * @returns {{ label: string, now: number, total: number, opponentTotal: number, vpEach: number | null } | null}
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function locationsHeld() {
-  const opts = getScenarioOptions();
+export function locationsHeld(game = currentGame()) {
+  const opts = game.scenarioOptions;
   const sl = opts.strategicLocations;
   if (
     !opts.domination &&
@@ -27,9 +24,9 @@ export function locationsHeld() {
     !opts.specialFeatures
   )
     return null;
-  const scores = getScores();
-  const turn = getIsOpponentTurn() ? "opponent" : "you";
-  const now = scores[getRound()]?.[turn]?.you ?? 0;
+  const scores = game.scores;
+  const turn = game.isOpponentTurn ? "opponent" : "you";
+  const now = scores[game.round]?.[turn]?.you ?? 0;
   /** @param {"you" | "opponent"} player */
   const totalFor = (player) =>
     Object.values(scores).reduce(

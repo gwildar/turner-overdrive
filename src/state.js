@@ -699,3 +699,70 @@ export function getActiveEffects() {
 export function saveActiveEffects(effects) {
   save(KEYS.effects, effects);
 }
+
+// ─── The game, as the rules read it ─────────────────────────────────────────
+
+/**
+ * The saved game, as the rules read it: a rules function takes one (a
+ * test or a "what if" passes its own), else reads this. Each field is
+ * read from the browser when it's used, so a rule reads only what it needs
+ */
+export function currentGame() {
+  return {
+    get round() {
+      return getRound();
+    },
+    get isOpponentTurn() {
+      return getIsOpponentTurn();
+    },
+    get firstTurn() {
+      return getFirstTurn();
+    },
+    get scores() {
+      return getScores();
+    },
+    get scenarioOptions() {
+      return getScenarioOptions();
+    },
+    get casualties() {
+      return getCasualties();
+    },
+    get unitStatuses() {
+      return getUnitStatuses();
+    },
+    get prayed() {
+      return getPrayed();
+    },
+    get blessingGained() {
+      return getBlessingGained();
+    },
+    get blessingLost() {
+      return getBlessingLost();
+    },
+    get characterAssignments() {
+      return getCharacterAssignments();
+    },
+    get spellSelections() {
+      return getSpellSelections();
+    },
+    get formations() {
+      return getFormations();
+    },
+    get formationModes() {
+      return getFormationModes();
+    },
+    get blunted() {
+      return getBlunted();
+    },
+    get disruptedUnits() {
+      return getDisruptedUnits();
+    },
+    get activeEffects() {
+      return getActiveEffects();
+    },
+    /** @param {string} composition */
+    supplementVersion: (composition) => getSupplementVersion(composition),
+  };
+}
+
+/** @typedef {ReturnType<typeof currentGame>} GameState */

@@ -28,7 +28,7 @@ import {
   prayedForBlessing,
   wardWithBlessing,
 } from "./blessing.js";
-import { getBlessingLost, getUnitStatuses } from "../../state.js";
+import { currentGame } from "../../state.js";
 import { findRule } from "../../data/special-rules.js";
 import {
   formationNow,
@@ -229,14 +229,16 @@ function unitLdLabel(u) {
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} unit
  * @returns {import("../../types").BlessingState | null}
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-function blessingOf(army, unit) {
+function blessingOf(army, unit, game = currentGame()) {
   if (!prayedForBlessing(unit)) return null;
   // Exiles earn it during the game (Reclaimed Glory); others pray for it
-  if (!isExiles(army) && !hasPrayed(army)) return null;
+  if (!isExiles(army) && !hasPrayed(army, game)) return null;
   return {
-    has: isBlessed(army, unit),
-    lost: getBlessingLost().has(unit.id),
+    has: isBlessed(army, unit, game),
+    lost: game.blessingLost.has(unit.id),
     earned: isExiles(army),
   };
 }
@@ -266,18 +268,21 @@ export function warbandLd(unit, ld, formation) {
  * @param {import("../../types").Unit[]} [joined] - characters with the unit
  * @param {number} [unitStrength] - after casualties (Close Order needs 10+)
  * @returns {import("../../types").StaticCombatResult}
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
 export function staticCombatResult(
   unit,
   joined = [],
   unitStrength = unit.unitStrength,
+  game = currentGame(),
 ) {
   const bonuses = [];
   let total = 0;
   // in Close Order (a Lance too), not Open Order or Skirmishing
   const closeOrder =
     hasRule(unit, "close order") &&
-    !["open-order", "skirmish"].includes(formationNow(unit) ?? "");
+    !["open-order", "skirmish"].includes(formationNow(unit, game) ?? "");
   if (closeOrder && unitStrength >= 10) {
     bonuses.push("Close Order +1");
     total += 1;
@@ -287,7 +292,7 @@ export function staticCombatResult(
   if (
     unit.hasStandard &&
     !unit.isBSB &&
-    !getUnitStatuses()[unit.id]?.standardLost
+    !game.unitStatuses[unit.id]?.standardLost
   ) {
     bonuses.push("Standard +1");
     total += 1;
@@ -423,8 +428,10 @@ export function defenceOf(unit, joined, army) {
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} joined
  * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-function cardBasics(unit, joined, army) {
+function cardBasics(unit, joined, army, game = currentGame()) {
   const defence = defenceOf(unit, joined, army);
   const { apMod, conditionalStrengthMods, grantedRules } = detectItemBonuses([
     unit,
@@ -467,7 +474,7 @@ function cardBasics(unit, joined, army) {
               .filter((f) => f.role === "champion")
               .map((f) => f.name ?? "Champion"),
             standard: unit.hasStandard
-              ? { lost: Boolean(getUnitStatuses()[unit.id]?.standardLost) }
+              ? { lost: Boolean(game.unitStatuses[unit.id]?.standardLost) }
               : null,
             musician: Boolean(unit.hasMusician),
           },
@@ -475,7 +482,7 @@ function cardBasics(unit, joined, army) {
       as: defence.as,
       mr: defence.mr,
       ward: defence.ward,
-      blessing: blessingOf(army, unit),
+      blessing: blessingOf(army, unit, game),
       regen: defence.regen,
       singleUseItems: items.singleUseItems,
       itemNames: items.itemNames,

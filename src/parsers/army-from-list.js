@@ -47,7 +47,7 @@ import {
 } from "../data/army-compositions.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { findRule } from "../data/special-rules.js";
-import { getSupplementVersion } from "../state.js";
+import { currentGame } from "../state.js";
 import { combatKitOf, fightersOf } from "./profiles.js";
 import { applyRunes } from "./runes.js";
 import { displayUnitName } from "../utils/unit-name.js";
@@ -947,11 +947,13 @@ export function addCombatProfile(unit) {
  * An army list, with the rules data applied: the Army every screen reads
  * @param {import("../types").ListArmy} list
  * @returns {import("../types").Army}
+ * @param {import("../state.js").GameState} [game] - the game
+ *   (else the saved one)
  */
-export function armyFromList(list) {
+export function armyFromList(list, game = currentGame()) {
   const composition = list.composition || "";
   // Core data, plus the chosen supplement version for Renegade compositions
-  const ruleset = getRuleset(composition, getSupplementVersion(composition));
+  const ruleset = getRuleset(composition, game.supplementVersion(composition));
   const units = list.units.map((u) => unitFromList(u, ruleset, list.army));
 
   // Apply Army of Infamy composition bonuses if applicable

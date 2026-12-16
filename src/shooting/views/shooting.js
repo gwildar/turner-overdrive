@@ -16,7 +16,11 @@ import {
   cover,
   remainingChips,
 } from "../../core/views/chip-coverage.js";
-import { plainChip, splitRules } from "../../core/rules/step-chips.js";
+import {
+  itemChips,
+  plainChip,
+  splitRules,
+} from "../../core/rules/step-chips.js";
 import { roleTags } from "../../utils/roles.js";
 import { ruleLinkFor } from "../../core/views/rule-link.js";
 import {
@@ -97,7 +101,10 @@ function weaponLine(r, group) {
       "magical" in w && w.magical
         ? ruleLinkFor(w.name, label, group.unitIds[0] ?? "", r.unitName)
         : label,
-    chips,
+    chips: [
+      ...chips,
+      ...itemChips("items" in w ? (w.items ?? []) : [], r.unitName),
+    ],
     ...(notes.length ? { notes } : {}),
     ...(usesBlastTemplate(w) ? { template: { size: weaponBlastSize(w) } } : {}),
   };

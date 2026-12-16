@@ -160,6 +160,8 @@ function matchRiderWeapons(unit) {
           ...(weapon.choiceOf ? { choiceOf: weapon.choiceOf } : {}),
           ...(weapon.bonusAttacks ? { bonusAttacks: weapon.bonusAttacks } : {}),
           ...(weapon.autoHit ? { autoHit: true } : {}),
+          // a runic weapon's runes
+          ...(weapon.items?.length ? { items: weapon.items } : {}),
         });
       }
     }

@@ -3,7 +3,11 @@
  * their rules as chips on a chip step, else words that open the rule
  */
 import { getStepInfo } from "../../core/views/chip-coverage.js";
-import { plainChip, splitRules } from "../../core/rules/step-chips.js";
+import {
+  itemChips,
+  plainChip,
+  splitRules,
+} from "../../core/rules/step-chips.js";
 import { normaliseRuleName } from "../../utils/rules.js";
 import { ruleLinkFor } from "../../core/views/rule-link.js";
 
@@ -93,7 +97,7 @@ export function weaponLinesOf(rows, hostId, owner) {
         { text: row.ap !== "—" ? `AP${row.ap}` : "-", tint: "muted" },
       ],
       name: `${ruleLinkFor(row.name, row.name, hostId, who)}${inline}`,
-      chips: [...attack, ...chips],
+      chips: [...attack, ...chips, ...itemChips(row.items ?? [], who)],
       ...(notes.length
         ? {
             notes: [

@@ -430,7 +430,7 @@ describe("Dwarf runes are inscribed on a weapon", () => {
       ap: "-2",
     });
     expect(weapon.rules).toContain("Magical Attacks");
-    expect(weapon.rules.join(" ")).toMatch(/Alaric the Mad: No armour save/);
+    expect(weapon.items).toContain("Master Rune of Alaric the Mad");
   });
 
   it("an Engineer's runic handgun: Piercing +1 S, Rapid Fire's Multiple Shots (2)", () => {

@@ -75,6 +75,8 @@ function buildWeaponRow(
     rules: weapon.rulesText,
     /** @type {string[]} */
     notes: weapon.notes ?? [],
+    /** @type {string[]} */
+    items: weapon.items ?? [],
     tags,
   };
 }

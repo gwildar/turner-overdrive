@@ -230,6 +230,20 @@ export function plainChip(name, owner, label = owner, weapon = "") {
 }
 
 /**
+ * A weapon's items (a runic weapon's runes) as chips that open their
+ * sheets: "Rune of Fury ×2" opens Rune of Fury
+ * @param {string[]} names
+ * @param {string} owner
+ * @returns {Chip[]}
+ */
+export function itemChips(names, owner) {
+  return names.flatMap((name) => {
+    const chip = plainChip(name.replace(/ ×\d+$/, ""), owner);
+    return chip ? [{ ...chip, name }] : [];
+  });
+}
+
+/**
  * Chips for names a panel already has (a combat card's rules and items),
  * looked up in the step's info or, failing that, described plainly
  * @param {Chip[]} available - the unit's chips at this step

@@ -21,6 +21,7 @@ import { weaponLinesOf } from "../combat/views/weapon-lines.js";
 import { shootingView } from "../shooting/views/shooting.js";
 import { splitWeaponRules } from "../shooting/rules/shooting.js";
 import { saveCharacterAssignments } from "../state.js";
+import { applyRunes } from "../parsers/runes.js";
 import { RANGED_WEAPONS } from "../data/weapons.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { openArmyList } from "../tools/army-list-sheet.js";
@@ -212,5 +213,69 @@ describe("magic weapons state their rules", () => {
     expect(JSON.stringify(shootingView(army))).toContain(
       'data-info=\\"item:Lifetaker\\"',
     );
+  });
+});
+
+describe("runes add rules and items, not text", () => {
+  /** @param {string} name */
+  const item = (name) =>
+    /** @type {any} */ (defined(MAGIC_ITEMS.find((i) => i.name === name)));
+  const hand = { name: "Hand Weapon", s: "S", ap: "—", rules: [], notes: [] };
+  const runic = () =>
+    applyRunes({
+      items: [
+        { name: "Rune of Fury", count: 2 },
+        { name: "Rune of Banishment" },
+      ].map((i) => /** @type {any} */ (i)),
+      magicItems: [item("Rune of Fury"), item("Rune of Banishment")],
+      weapons: [hand],
+      shootingWeapons: [],
+    }).weapons[0];
+
+  it("a runic weapon: Magical Attacks, and each rune as an item", () => {
+    const w = runic();
+    expect(w.rules).toContain("Magical Attacks");
+    expect(
+      w.rules.filter((/** @type {string} */ r) => r.startsWith("Runes:")),
+    ).toEqual([]);
+    expect(w.items).toEqual(["Rune of Fury ×2", "Rune of Banishment"]);
+  });
+
+  it("the combat line has a chip for each rune", () => {
+    const w = runic();
+    const [line] = weaponLinesOf(
+      [
+        /** @type {any} */ ({
+          i: "2",
+          ws: "5",
+          displayS: "4",
+          displayA: "3",
+          label: null,
+          name: w.name,
+          ap: w.ap,
+          rules: "",
+          notes: [],
+          items: w.items,
+          tags: null,
+        }),
+      ],
+      "thane",
+      "Thane",
+    );
+    expect(line.chips.map((c) => c.key)).toEqual(
+      expect.arrayContaining(["item:Rune of Fury", "item:Rune of Banishment"]),
+    );
+    expect(line.chips.map((c) => c.name)).toContain("Rune of Fury ×2");
+  });
+
+  it("a thrown Master Rune of Flight states its rules, not its effect", () => {
+    const flight = { ...item("Master Rune of Flight"), championOnly: true };
+    const [thrown] = applyRunes({
+      items: [/** @type {any} */ ({ name: flight.name })],
+      magicItems: [flight],
+      weapons: [hand],
+      shootingWeapons: [],
+    }).shootingWeapons;
+    expect(thrown.rules).not.toContain(flight.effect);
   });
 });

@@ -379,6 +379,8 @@ export interface CombatWeapon {
   rules: string[];
   /** Text that isn't a rule, shown as written */
   notes?: string[];
+  /** Items on it: a runic weapon's runes */
+  items?: string[];
   attacks?: string | null;
   /** Attacks that must be made with this weapon (split from the model's A). */
   reservedAttacks?: number | null;
@@ -708,6 +710,8 @@ export interface ResolvedWeapon {
   rules: string[];
   /** Text that isn't a rule, shown as written ([] when none) */
   notes: string[];
+  /** Items on it, each a chip that opens its sheet (a runic weapon's runes: "Rune of Fury ×2") */
+  items?: string[];
   magical: boolean;
   attacks: string | null;
   reservedAttacks: number | null;
@@ -736,6 +740,8 @@ export interface ResolvedWeapon {
 /** A shooting weapon resolved for a unit. */
 export type ResolvedShootingWeapon = RangedWeapon & {
   notes: string[];
+  /** Items on it, each a chip (an Engineer's runes) */
+  items?: string[];
   magical: boolean;
   attacks: string | null;
   /** Set when the weapon belongs to a mount's crew (uses the crew's BS). */

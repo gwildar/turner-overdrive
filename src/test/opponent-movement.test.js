@@ -85,7 +85,7 @@ describe("Rally Leadership", () => {
 
 describe("Max Declarable Charge flags", () => {
   it("Terror (from a mount) and Impetuous (from a virtue)", async () => {
-    const { renderChargeContext } = await import("../context/charge.js");
+    const { renderChargeContext } = await import("../views/charge.js");
     const html = text(renderChargeContext(loadArmy("bretonnia")));
     // the Duke rides a Hippogryph (Terror); the Paladin has the Impetuous Knight virtue
     expect(html).toMatch(

@@ -5,7 +5,7 @@
  * chips and sheets show them now.
  */
 import { yourRulesAt, inMagicPanel } from "../context/special-rules-context.js";
-import { itemShownAt } from "../context/items.js";
+import { itemShownAt } from "../rules/items.js";
 import { renderRulesTable } from "../widgets/rules-table.js";
 import { casualtyBand } from "../context/losses.js";
 import { bandBody } from "../widgets/blocks.js";

@@ -1343,7 +1343,7 @@ export interface BlessingState {
   earned: boolean;
 }
 
-/** A unit's formation and Rank Bonus (src/context/formation.js). */
+/** A unit's formation and Rank Bonus (src/rules/formation.js). */
 export interface Formation {
   /** The formation it's in ("close-order", "lance"…; utils/formations.js) */
   formation: string | null;

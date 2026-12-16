@@ -12,7 +12,7 @@ import {
   inMagicPanel,
   opponentRulesIn,
 } from "../context/special-rules-context.js";
-import { itemShownAt } from "../context/items.js";
+import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";
 import { plainLabel } from "../utils/unit-name.js";

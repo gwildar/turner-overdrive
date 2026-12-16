@@ -10,12 +10,12 @@ import {
   getScenarioOptions,
 } from "../state.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
-import { renderChargeContext } from "../context/charge.js";
+import { renderChargeContext } from "../views/charge.js";
 import { renderShootingContext } from "../context/shooting.js";
 import { renderCombatWeaponsContext } from "../context/combat-card.js";
 import { renderDefensiveStatsContext } from "../context/your-units.js";
 import { renderScoringUI, bindScoringEvents } from "./scoring.js";
-import { bindFormationControls } from "../context/formation.js";
+import { bindFormationControls } from "../views/formation-controls.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
 import { setStepInfo, resetCoverage } from "../views/chip-coverage.js";

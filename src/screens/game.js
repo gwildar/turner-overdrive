@@ -12,7 +12,7 @@ import { replacePath } from "../navigate.js";
 import { PHASE_TEXT } from "./game-header.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderReminders, bindReminders } from "./reminders.js";
-import { bindFormationControls } from "../context/formation.js";
+import { bindFormationControls } from "../views/formation-controls.js";
 import { stepInfo } from "../rules/step-chips.js";
 import { setStepInfo, resetCoverage } from "../views/chip-coverage.js";
 import { renderStepPanels, stepShown } from "../context/panels.js";

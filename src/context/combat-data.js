@@ -15,7 +15,7 @@ import {
   combatKitOf,
 } from "../parsers/profiles.js";
 
-import { formationOf } from "./formation.js";
+import { formationOf } from "../rules/formation.js";
 import { casualtiesOf } from "./casualties.js";
 import { combatSpellsOf, castingExtrasOf } from "./combat-spells.js";
 import {

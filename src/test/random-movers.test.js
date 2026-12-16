@@ -6,7 +6,7 @@ import catalog from "../data/battle-builder-catalog.json";
 import { randomMovement } from "../utils/movement.js";
 import { isDiceMovement } from "../parsers/resolve.js";
 import { renderRandomMoverContext } from "../context/random-mover.js";
-import { renderChargeContext } from "../context/charge.js";
+import { renderChargeContext } from "../views/charge.js";
 import { renderMovementStatsContext } from "../context/movement.js";
 
 const army = (factionId, units) =>

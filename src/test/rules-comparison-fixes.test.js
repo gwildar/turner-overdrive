@@ -16,7 +16,7 @@ import { findRule } from "../data/special-rules.js";
 import { saveSupplementVersion } from "../state.js";
 import { startGame, combatCardText } from "./helpers.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
-import { itemShownAt } from "../context/items.js";
+import { itemShownAt } from "../rules/items.js";
 
 describe("from the rules comparison (npm run compare:rules)", () => {
   it("Silver Helms' steeds have barding: heavy armour 5+, barding 4+", () => {

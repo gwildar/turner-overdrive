@@ -2,7 +2,7 @@
  * Recording losses and showing what they cost: the casualty row on combat
  * cards and in the Losses panel (models or Wounds lost; Fleeing,
  * Destroyed, Standard lost; the VP it gives away), and the Scoring step's
- * running totals. Bound by bindFormationControls (src/context/formation.js).
+ * running totals. Bound by bindFormationControls (src/views/formation-controls.js).
  */
 import { renderPanel } from "../widgets/render.js";
 import { rowOf } from "./row-view.js";

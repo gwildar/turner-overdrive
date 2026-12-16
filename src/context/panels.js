@@ -12,17 +12,18 @@ import { renderMagicPanel } from "./magic.js";
 import { renderShootingContext } from "./shooting.js";
 import { renderCombatWeaponsContext } from "./combat-card.js";
 import { renderCombatLeadershipContext } from "./leadership-panel.js";
-import { renderChargeContext } from "./charge.js";
+import { renderChargeContext } from "../views/charge.js";
 import {
   renderMovementStatsContext,
   renderReserveMoveContext,
 } from "./movement.js";
 import { renderRandomMoverContext } from "./random-mover.js";
-import { renderPledgesContext, itemShownAt } from "./items.js";
+import { renderPledgesContext } from "../views/pledges.js";
+import { itemShownAt } from "../rules/items.js";
 import { hasRulesAt } from "./special-rules-context.js";
 import { renderUnitsPanel } from "../views/units-panel.js";
 import { renderArmyStatus, renderLossesPanel, regrowBands } from "./losses.js";
-import { renderFleeContext } from "./flee.js";
+import { renderFleeContext } from "../views/flee.js";
 import { renderScoringUI } from "../screens/scoring.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
 import {

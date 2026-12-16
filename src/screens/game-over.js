@@ -13,7 +13,7 @@ import { navigate } from "../navigate.js";
 import { getApp, renderScreen } from "./_app.js";
 import { renderScoreTable } from "./scoring-table.js";
 import { renderArmyStatus, renderLossesPanel } from "../context/losses.js";
-import { bindFormationControls } from "../context/formation.js";
+import { bindFormationControls } from "../views/formation-controls.js";
 import { panel } from "../widgets/panel.js";
 import { screenFrame } from "../widgets/screen.js";
 

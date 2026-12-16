@@ -3,7 +3,8 @@
  */
 import { CHARACTER_MARKERS } from "../data/troop-types.js";
 import { findRule } from "../data/special-rules.js";
-import { normaliseRuleName, weaponHasRule } from "../utils/rules.js";
+import { normaliseRuleName, hasWeaponRule } from "../utils/rules.js";
+import { parseWeaponRules } from "./weapon-rules.js";
 import { UNIT_STATS } from "../data/units.js";
 import {
   CORE_RULESET,
@@ -131,7 +132,7 @@ export function findMount(name, ruleset = CORE_RULESET) {
     profile;
 
   const armourBaneRule = profile.rules?.find((r) =>
-    weaponHasRule({ rules: [r] }, "armour bane"),
+    hasWeaponRule({ parsedRules: parseWeaponRules([r]) }, "armour bane"),
   );
   const armourBane = armourBaneRule
     ? parseInt(armourBaneRule.match(/\((\d+)/)?.[1] ?? "0", 10)

@@ -1460,7 +1460,10 @@ export interface ShootingRow {
   championBS: string | null;
   hasArrowsOfIsha: boolean;
   /** null: the unit shoots, but with nothing the app knows ("other"). */
-  weapon: ResolvedShootingWeapon | RangedWeapon | null;
+  weapon:
+    | ResolvedShootingWeapon
+    | (RangedWeapon & { parsedRules: WeaponRule[] })
+    | null;
   /** The crew member firing it, for a crew weapon. */
   crewName?: string | null;
 }

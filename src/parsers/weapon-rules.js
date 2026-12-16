@@ -11,7 +11,7 @@ import { normaliseRuleName } from "../utils/rules.js";
 const SPLIT = /[.,]\s+(?![^()]*\))/g;
 
 /** @param {string} s */
-const clean = (s) => s.trim().replace(/\.$/, "");
+const clean = (s) => s.trim().replace(/[.,]$/, "");
 
 /**
  * @param {string[]} rules

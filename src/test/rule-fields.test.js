@@ -6,7 +6,8 @@
 import { describe, it, expect } from "vitest";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
-import { weaponHasRule } from "../utils/rules.js";
+import { hasWeaponRule } from "../utils/rules.js";
+import { withParsedRules } from "../parsers/weapon-rules.js";
 import { findRule } from "../data/special-rules.js";
 import fs from "node:fs";
 import { LORES } from "../data/spells.js";
@@ -88,13 +89,13 @@ describe("item fields", () => {
   });
 });
 
-describe("weaponHasRule: a weapon's rule by name, as hasRule reads a unit's", () => {
+describe("hasWeaponRule: a weapon's rule by id, from its parsed rules", () => {
   it.each([
     [["Breath Weapon"], "breath weapon", true],
     [["Breath Weapon. No armour saves."], "breath weapon", true],
     [["cumbersome"], "cumbersome", true],
     [["Armour Bane (1, Cold One only)"], "armour bane", true],
-    [["Fight In Extra Rank. Charge turn only."], "charge turn only", true],
+    [["Fight In Extra Rank. Charge turn only."], "fight in extra rank", true],
     [["Armour Bane (1), Magical Attacks."], "magical attacks", true],
     [
       ["The unit gains the Armour Bane (2) special rule."],
@@ -103,7 +104,12 @@ describe("weaponHasRule: a weapon's rule by name, as hasRule reads a unit's", ()
     ],
     [["Quick Shot"], "cumbersome", false],
   ])("%j has %s: %s", (rules, id, has) => {
-    expect(weaponHasRule({ rules }, id)).toBe(has);
+    expect(hasWeaponRule(withParsedRules({ rules }), id)).toBe(has);
+  });
+
+  it("no weapon, or no rules", () => {
+    expect(hasWeaponRule(null, "cumbersome")).toBe(false);
+    expect(hasWeaponRule({ parsedRules: [] }, "cumbersome")).toBe(false);
   });
 
   it("no code finds these weapon rules with its own regex", () => {

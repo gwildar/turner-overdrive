@@ -25,6 +25,11 @@ describe("parseWeaponRules", () => {
       rule("Requires Two Hands", "requires two hands"),
       note("AP -2 vs enemies it charged this turn"),
     ]));
+  it("rules split by a comma", () =>
+    expect(parseWeaponRules(["Armour Bane (1), Magical Attacks."])).toEqual([
+      rule("Armour Bane (1)", "armour bane", "1"),
+      rule("Magical Attacks", "magical attacks"),
+    ]));
   it("a comma inside brackets is the parameter's", () =>
     expect(parseWeaponRules(["Armour Bane (1, Cold One only)"])).toEqual([
       rule("Armour Bane (1, Cold One only)", "armour bane", "1, Cold One only"),

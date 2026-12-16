@@ -1,7 +1,8 @@
 /**
  * Who shoots and with what: each unit's (and joined character's) shooting weapons at their BS and Strength, grouped as the panel shows them; which weapon rules a unit's weapons share; Cumbersome and Breath Weapon
  */
-import { weaponHasRule, canShoot } from "../../utils/rules.js";
+import { hasWeaponRule, canShoot } from "../../utils/rules.js";
+import { withParsedRules } from "../../parsers/weapon-rules.js";
 import { mergeDuplicates } from "../../utils/merge-duplicates.js";
 import { RANGED_WEAPONS, getWeapon } from "../../data/weapons.js";
 import { plainChip } from "../../core/rules/step-chips.js";
@@ -105,7 +106,8 @@ function unitShootingEntries(u) {
   const breath = u.mount?.breath
     ? getWeapon(RANGED_WEAPONS, u.mount.breath.toLowerCase())
     : null;
-  if (breath) entries.push({ ...base, bs: null, weapon: breath });
+  if (breath)
+    entries.push({ ...base, bs: null, weapon: withParsedRules(breath) });
 
   const seen = new Set();
   for (const weapon of u.shootingWeapons || []) {
@@ -125,7 +127,7 @@ function unitShootingEntries(u) {
       const alt = getWeapon(RANGED_WEAPONS, altKey);
       if (alt && !seen.has(alt.name)) {
         seen.add(alt.name);
-        entries.push(entryFor(alt));
+        entries.push(entryFor(withParsedRules(alt)));
       }
     }
   }
@@ -251,10 +253,11 @@ export function splitWeaponRules(weaponRows, unitChipNames) {
 
 /**
  * A weapon that can't be used to Stand & Shoot
- * @param {{ rules?: string[] } | null} weapon
+ * @param {{ parsedRules?: import("../../types").WeaponRule[] } | null} weapon
  */
-export const isCumbersome = (weapon) => weaponHasRule(weapon, "cumbersome");
+export const isCumbersome = (weapon) => hasWeaponRule(weapon, "cumbersome");
 
 /** A breath weapon (Flaming Breath…): never a Stand & Shoot weapon */
-export const isBreath = (/** @type {{ rules?: string[] } | null} */ w) =>
-  weaponHasRule(w, "breath weapon");
+export const isBreath = (
+  /** @type {{ parsedRules?: import("../../types").WeaponRule[] } | null} */ w,
+) => hasWeaponRule(w, "breath weapon");

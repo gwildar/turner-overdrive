@@ -1,6 +1,8 @@
 /**
  * Whether a unit or weapon has a rule, by its id or name as the list writes it
  */
+import { findRule } from "../data/special-rules.js";
+import { parseWeaponRules } from "../parsers/weapon-rules.js";
 
 /**
  * @param {string} name
@@ -16,19 +18,13 @@ export function normaliseRuleName(name) {
 }
 
 /**
- * Whether a weapon has the rule `id` ("breath weapon", "charge turn
- * only"), however its rules are written: "Armour Bane (1, Cold One only)",
- * "Fight In Extra Rank. Charge turn only."
- * @param {{ rules?: string[] } | null | undefined} weapon
+ * Whether a weapon has the rule `id` ("breath weapon", "armour bane"),
+ * from its parsed rules
+ * @param {{ parsedRules?: import("../types").WeaponRule[] } | null | undefined} weapon
  * @param {string} id - lower case
  */
-export function weaponHasRule(weapon, id) {
-  return (weapon?.rules ?? []).some((rule) =>
-    String(rule)
-      .replace(/\([^)]*\)/g, "")
-      .split(/[.,]/)
-      .some((part) => normaliseRuleName(part).toLowerCase() === id),
-  );
+export function hasWeaponRule(weapon, id) {
+  return (weapon?.parsedRules ?? []).some((r) => r.id === id);
 }
 
 /**
@@ -38,9 +34,8 @@ export function weaponHasRule(weapon, id) {
  * @returns {string[]}
  */
 export function withImpliedRules(rules) {
-  const weapon = { rules };
-  return weaponHasRule(weapon, "bombardment") &&
-    !weaponHasRule(weapon, "indirect fire")
+  const ids = parseWeaponRules(rules).map((r) => r.id);
+  return ids.includes("bombardment") && !rules.includes("Indirect Fire")
     ? [...rules, "Indirect Fire"]
     : rules;
 }
@@ -84,14 +79,9 @@ export function hasRule(unit, id) {
  */
 export function isMachineWeaponRule(unit, ruleName) {
   if (!unit.stats?.[0]?.troopType?.includes("WM")) return false;
-  /** @param {string} n */
-  const base = (n) =>
-    String(n)
-      .replace(/\s*\(.*\)$/, "")
-      .toLowerCase();
-  const target = base(ruleName);
-  return (unit.shootingWeapons ?? []).some((w) =>
-    (w.rules ?? []).some((r) => base(r) === target),
+  const id = findRule(normaliseRuleName(ruleName))?.id;
+  return (
+    id != null && (unit.shootingWeapons ?? []).some((w) => hasWeaponRule(w, id))
   );
 }
 

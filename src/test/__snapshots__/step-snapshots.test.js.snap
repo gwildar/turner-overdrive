@@ -1,221 +1,221 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`bretonnian-exiles > the opponent's turn 1`] = `
-"## strategy 2346ec011c5a2122
-## movement ab292604373dad54
-## shooting fbc96da207daa520
-## combat 5ac8d7cbdbac7e0b
-## scoring 02fdef77b35a80de"
+"## strategy b65fb9e82e9e225f
+## movement c84b158567efe092
+## shooting 6e09c86dbd624b19
+## combat 8ab07d134297a84d
+## scoring a08ab0e1becdfc45"
 `;
 
 exports[`bretonnian-exiles > your turn 1`] = `
-"## strategy / start-of-turn 7f63352e0e7dff7d
-## strategy / command 35bd394f59d1fa05
-## strategy / conjuration 42d2a10f9aed3e4d
-## strategy / rally 6bba9af2a3a154be
-## movement / declare-charges 473589fe6e78d876
-## movement / compulsory-moves 315ccd6d9c0115d9
-## movement / remaining-moves 0347b6349a755cd1
-## shooting / shoot db0e22563cdc487e
-## shooting / reserve-moves a20bb1b40d8acb17
-## combat / choose-fight dccbe94846e46107
-## scoring / scoring 22fcc52a5f4f5d5f"
+"## strategy / start-of-turn 59330faff5199c6f
+## strategy / command ff9112f76920a205
+## strategy / conjuration 4d75ecb34ef380ec
+## strategy / rally 37684428ec93a68f
+## movement / declare-charges 0178e7d8b08f23f8
+## movement / compulsory-moves f3ed1fd4d01916fd
+## movement / remaining-moves 0ae6d7e8d3594d96
+## shooting / shoot 61020368aba55085
+## shooting / reserve-moves 37a4c5de49707062
+## combat / choose-fight 3824b084150eb264
+## scoring / scoring 46eb77aa5d8587f3"
 `;
 
 exports[`de-renegade > the opponent's turn 1`] = `
-"## strategy 9fbcaf46c937ac4c
-## movement a09a9e3371ac3682
-## shooting 425bed2604467d27
-## combat dd9c0050df1df0fd
-## scoring 54cc14e5093c34bf"
+"## strategy 5de2c9365839ce7a
+## movement 0beb3177d56bd4e6
+## shooting 3e4ca3646cd57d7a
+## combat 6f77659fae28fe47
+## scoring f56ff9d85c31dcee"
 `;
 
 exports[`de-renegade > your turn 1`] = `
-"## strategy / start-of-turn 033cfdce4b2f7731
-## strategy / command bca0de52ef8dfb7e
-## strategy / conjuration d64c57d6ef224e5a
-## strategy / rally 6d404bfbde34ae18
-## movement / declare-charges e55f4e1f6e915975
-## movement / compulsory-moves 0c8b353548b1b21e
-## movement / remaining-moves 4ad878c3a5cec01f
-## shooting / shoot f2c296691f365d1a
-## shooting / reserve-moves 5b74ae0ed17a0f78
-## combat / choose-fight ac8672a9d2cffb95
-## scoring / scoring dc8a0b3cb9f2837b"
+"## strategy / start-of-turn b06e04a90a6dee50
+## strategy / command 6b1e7485479c2051
+## strategy / conjuration c7274754970f6d44
+## strategy / rally 008a2aa26a5fa614
+## movement / declare-charges ada5b592b865012b
+## movement / compulsory-moves 257e49b7a6e00a78
+## movement / remaining-moves e3636424019cce53
+## shooting / shoot a63b329a4a26b517
+## shooting / reserve-moves a6711222485b566f
+## combat / choose-fight 547e5ef1006308c7
+## scoring / scoring d0d6b5375bb15634"
 `;
 
 exports[`dwarfs-runes > the opponent's turn 1`] = `
-"## strategy fa5a6553c8048872
-## movement 84788a22ac342577
-## shooting 3b2a043f271cbc65
-## combat 8c1d215f6f022160
-## scoring 0e57335fe4378433"
+"## strategy bf0bea341ee9234a
+## movement 51088b63100e1237
+## shooting 147db8f986b07cd7
+## combat 5f104845921264ec
+## scoring 32aea2dbe84453dc"
 `;
 
 exports[`dwarfs-runes > your turn 1`] = `
-"## strategy / start-of-turn 0c214f865e272c60
-## strategy / command 3abbc17f73a271d2
-## strategy / conjuration 31f27d49217be740
-## strategy / rally 705a965da1bae4a3
-## movement / declare-charges 4da6eceec413744a
-## movement / compulsory-moves b2ad79c77493c90a
-## movement / remaining-moves 084ea2652205a5bf
-## shooting / shoot 08d3335dceda48f4
-## shooting / reserve-moves e663f807baa55fa9
-## combat / choose-fight 19de41abc8208d53
-## scoring / scoring 13547d4dc3e7d5e6"
+"## strategy / start-of-turn 7c3628f0f8e7f902
+## strategy / command d7291d417da0d863
+## strategy / conjuration 4094d95168e68cae
+## strategy / rally 834986afe07207ff
+## movement / declare-charges 149247dcf9b4fe8a
+## movement / compulsory-moves 582948357ff5f1a7
+## movement / remaining-moves 51a411f48cd53238
+## shooting / shoot 61aedda68ae65cb3
+## shooting / reserve-moves 415402dcc81091ef
+## combat / choose-fight 439a9ee5da540777
+## scoring / scoring 1af3e4881088ed9f"
 `;
 
 exports[`empire-grand-army > the opponent's turn 1`] = `
-"## strategy 0741f019cd5a096a
-## movement ce5d9219506369c1
-## shooting 6b4e2994358d9a43
-## combat c6c7bf923c42bd23
-## scoring 48be5c2bd97b814c"
+"## strategy e71a53220df2476b
+## movement 00deffead8d9b479
+## shooting 25c76a7f5e02ddcf
+## combat 9709d24da87e8111
+## scoring 07b7916963689a07"
 `;
 
 exports[`empire-grand-army > your turn 1`] = `
-"## strategy / start-of-turn c86746c41e2b8d4c
-## strategy / command 05491362e665120b
-## strategy / conjuration e848c13cc51c3d42
-## strategy / rally 2e39cb9b9cc93f01
-## movement / declare-charges 5f40989a81907ef6
-## movement / compulsory-moves c801b80db2b5d664
-## movement / remaining-moves c25d6c94d06c9bca
-## shooting / shoot 19230f0717bbec1b
-## shooting / reserve-moves a521733e7493f85d
-## combat / choose-fight 47aac97ec27173c6
-## scoring / scoring c47b98d1cd7911a3"
+"## strategy / start-of-turn 81f37357d95600b5
+## strategy / command 62f0a80886a0f208
+## strategy / conjuration 9c85b527e7c6ec78
+## strategy / rally a437c3f5b3ac9634
+## movement / declare-charges 0275054c9eaf5bc7
+## movement / compulsory-moves 54b585b6b9fb6a08
+## movement / remaining-moves 50588362188271e4
+## shooting / shoot f6ad672fce99b1be
+## shooting / reserve-moves f07d238e7d745215
+## combat / choose-fight ea7e65bf072c2143
+## scoring / scoring 06c70d026f98e70c"
 `;
 
 exports[`high-elf-realms > the opponent's turn 1`] = `
-"## strategy 76ead10b83804f5f
-## movement 7b435a0443a73c05
-## shooting 867c03a22964bf34
-## combat 89f22044278f274d
-## scoring 23ba65194b96007a"
+"## strategy 5e73146cad8dd3cf
+## movement 2d4bbfc0d8041eae
+## shooting 78602625a4d60b77
+## combat 9ab26eee213dedfb
+## scoring 544ac521396fecc3"
 `;
 
 exports[`high-elf-realms > your turn 1`] = `
-"## strategy / start-of-turn 4ec2487435f79eda
-## strategy / command c9c2a0066a4a6763
-## strategy / conjuration 9fc0d912411a64c7
-## strategy / rally d02258e5d2462a29
-## movement / declare-charges 3acecebb3b0c26b3
-## movement / compulsory-moves 45e28a5e9a5a0575
-## movement / remaining-moves 4846732335848fde
-## shooting / shoot b6b9a807d6f15ffe
-## shooting / reserve-moves 9ddd1f153dacf933
-## combat / choose-fight 4e8bfa9092072b00
-## scoring / scoring 318bb1e9d6bd637b"
+"## strategy / start-of-turn 3b5bfc1b450b7b9e
+## strategy / command 097b385a9836b273
+## strategy / conjuration f7a9a4014453dd82
+## strategy / rally b0cb46d7c9849f41
+## movement / declare-charges bbb69c6697777a7e
+## movement / compulsory-moves da15fc675f9f7fd7
+## movement / remaining-moves 43323c91e7a88467
+## shooting / shoot 33ce2808eaecd7c3
+## shooting / reserve-moves b860ff1b4012e099
+## combat / choose-fight a7d661a9e67ff87f
+## scoring / scoring 3ff3a15c0695e6a6"
 `;
 
 exports[`lizardmen > the opponent's turn 1`] = `
-"## strategy 7761ec5de06c7a2e
-## movement 6c300f68cc77ef99
-## shooting 2a6fe201d0350455
-## combat 26b569c5cfa0cb95
-## scoring c3f6b1e8dd08693d"
+"## strategy c393d591110a1c12
+## movement 5285a3089b6a8f0b
+## shooting 76c8461103a7e6de
+## combat b26576f49e047837
+## scoring dd525acb17e6a0e8"
 `;
 
 exports[`lizardmen > your turn 1`] = `
-"## strategy / start-of-turn 4249ca0ac1c70a0c
-## strategy / command 7ccd7a9afb526f7d
-## strategy / conjuration 8ca6130b70bef2c9
-## strategy / rally cf0885f2d96ecb5c
-## movement / declare-charges b5b1400e8dd1d534
-## movement / compulsory-moves 6ee9bad5feeb1523
-## movement / remaining-moves d0779db3e7b481b9
-## shooting / shoot 9b4d1617a475a502
-## shooting / reserve-moves 125f867bd9e840d0
-## combat / choose-fight d27cebe5f567039a
-## scoring / scoring d2a6bd24d5a0f97b"
+"## strategy / start-of-turn 08457a34099700c7
+## strategy / command 08cb793e94d040ec
+## strategy / conjuration 5bbb6ff163135910
+## strategy / rally 76122666fb4847df
+## movement / declare-charges f9e2fff3f691b45a
+## movement / compulsory-moves d81e0c0aa2c21862
+## movement / remaining-moves 12d7ee0613d4259b
+## shooting / shoot 396e9567a4244449
+## shooting / reserve-moves 4a780d8d86a34a5f
+## combat / choose-fight 304e816a76fb816a
+## scoring / scoring f27d306e0aaa5e4e"
 `;
 
 exports[`ogre-kingdoms > the opponent's turn 1`] = `
-"## strategy f82b77f72ed6c52a
-## movement 334201383314a293
-## shooting 183347f627059f58
-## combat f291174909f1decf
-## scoring 84fd3c7ffb33d2f6"
+"## strategy 4940c567e728e7a1
+## movement 1129ca9c73d05d45
+## shooting 1c57b977ad3ba3ed
+## combat 68466a2ba3f09d0a
+## scoring b87622ac06cf2863"
 `;
 
 exports[`ogre-kingdoms > your turn 1`] = `
-"## strategy / start-of-turn f6e8bc3db3232daa
-## strategy / command 72ceb52c2a58ba9e
-## strategy / conjuration 333adb9e713a9a80
-## strategy / rally 4b61993d12cfb05c
-## movement / declare-charges 88e87d6cc8807352
-## movement / compulsory-moves 5fa8fb52ca1dddaf
-## movement / remaining-moves 6b45b2ae05694c22
-## shooting / shoot f6f835094f22a95b
-## shooting / reserve-moves 1c917f195c073311
-## combat / choose-fight b88cff68f94f317f
-## scoring / scoring 58db75bbcfb8df5e"
+"## strategy / start-of-turn 5d1e39c14bd49b90
+## strategy / command 17e428b8a1419238
+## strategy / conjuration 6f35910c2349ba1f
+## strategy / rally 3bea1b1fd292c16e
+## movement / declare-charges c4dbab224e474569
+## movement / compulsory-moves e02a66a76ddc8eac
+## movement / remaining-moves cb04ea2d402e2709
+## shooting / shoot 9cb3c1c74301409b
+## shooting / reserve-moves 406244ac1cca38dc
+## combat / choose-fight 2a2427eef2c3da6f
+## scoring / scoring 164036694a723e1a"
 `;
 
 exports[`trolls > the opponent's turn 1`] = `
-"## strategy 3ca9699f84b57263
-## movement 99c8cee20c3e8185
-## shooting 50095e9a8a8d6d78
-## combat 33342d7fadbf0f48
-## scoring af3469214675d392"
+"## strategy a6ce74b03dece8ec
+## movement 4b71ac375accfcc3
+## shooting 1ddd5b005e619210
+## combat 8151a433d8d1afa1
+## scoring ac6e52e3c259d54f"
 `;
 
 exports[`trolls > your turn 1`] = `
-"## strategy / start-of-turn f7341cfeb1dd1132
-## strategy / command f4cd8dab1b501a7c
-## strategy / conjuration 83a3be99eee36e85
-## strategy / rally 6b207e3f39601290
-## movement / declare-charges f53d9e94efa363cc
-## movement / compulsory-moves ce513f0112ee13cd
-## movement / remaining-moves 2af0e8d7967c0898
-## shooting / shoot d3c880ff4e1bba1e
-## shooting / reserve-moves 02add093e4f8ccdf
-## combat / choose-fight ae209e43e248d2f7
-## scoring / scoring 3b867636149bb461"
+"## strategy / start-of-turn 2f23db1c4f64aa99
+## strategy / command 6cf8056c7b553545
+## strategy / conjuration 879264675b1165d9
+## strategy / rally 7c2d4fbd74245def
+## movement / declare-charges dd2c8a395873f4ce
+## movement / compulsory-moves dc6b7e5c0617e949
+## movement / remaining-moves a615ceb335e55659
+## shooting / shoot 40299f3dc4e1a81b
+## shooting / reserve-moves a126a0b45c5cf81d
+## combat / choose-fight f1388173a78f7967
+## scoring / scoring 05d091deeca1382c"
 `;
 
 exports[`warriors-of-chaos > the opponent's turn 1`] = `
-"## strategy de13b707e3773375
-## movement 2a98f5939c6f85cb
-## shooting 723241ba91c5d74c
-## combat 0dfd8cb57f6942a7
-## scoring 4e134a94bffcd774"
+"## strategy fe31f69c714fd43f
+## movement d2cbd35423c32bf3
+## shooting 52cf160ae89c245b
+## combat b5e6d6e84fd8b416
+## scoring 4032611d60b51c0f"
 `;
 
 exports[`warriors-of-chaos > your turn 1`] = `
-"## strategy / start-of-turn 3409e3d0641ea2d0
-## strategy / command 08b2841766683c55
-## strategy / conjuration dd1ced2b7e9bddcf
-## strategy / rally 9aa1d5c53dce9091
-## movement / declare-charges f18507cd4f128b58
-## movement / compulsory-moves 22ca0d5bc0be635d
-## movement / remaining-moves fc382f014952c2ce
-## shooting / shoot 0629b208ffd2669b
-## shooting / reserve-moves b9fc42fbf43cece7
-## combat / choose-fight eff3c2ccc2ffa767
-## scoring / scoring a16baafbcafde4e7"
+"## strategy / start-of-turn 7449aff8c520a658
+## strategy / command c8fb8e10c8f0589c
+## strategy / conjuration 5194da980b48725b
+## strategy / rally d78aff535d570202
+## movement / declare-charges a4c214e8c0341cb9
+## movement / compulsory-moves 3091173d08763dda
+## movement / remaining-moves 3f8c409e653afd5c
+## shooting / shoot 508342c92223e426
+## shooting / reserve-moves 2ca627e5077954af
+## combat / choose-fight 49f05f5b29ee21e7
+## scoring / scoring d035a408ff986f18"
 `;
 
 exports[`wood-elves > the opponent's turn 1`] = `
-"## strategy 4804e8014c9b1823
-## movement 0efe4c7d1bd72496
-## shooting 6e48f744d7e3107e
-## combat 638f25e14b33c782
-## scoring 9413718bd9b43075"
+"## strategy 511c94975ce2f564
+## movement e83b740624d7b4b0
+## shooting 2d2d5621c33b957c
+## combat 7213ef2c661182a8
+## scoring 3e731139e2ca1372"
 `;
 
 exports[`wood-elves > your turn 1`] = `
-"## strategy / start-of-turn 560b87d1f65df6f5
-## strategy / command 5b36e9b00038a73d
-## strategy / conjuration 1cedea67daf572c5
-## strategy / rally 5cc4146c41dd0a7d
-## movement / declare-charges e2c603e369c13b22
-## movement / compulsory-moves cbdd0f242acf1b05
-## movement / remaining-moves b7ad2c7f4005d246
-## shooting / shoot 3f49982492af8a57
-## shooting / reserve-moves 39f2527b6958c437
-## combat / choose-fight b917ac9623a42222
-## scoring / scoring 8854bf45117264c2"
+"## strategy / start-of-turn 2fc904a37174120d
+## strategy / command f85a04fe045c62a4
+## strategy / conjuration 45bf703323691580
+## strategy / rally 1ca69a3ddc04c04d
+## movement / declare-charges b2c3df48aa0e35dc
+## movement / compulsory-moves 3e715a426c8654ee
+## movement / remaining-moves e37d880fc75f643e
+## shooting / shoot 7d2ca1df6ccb9f83
+## shooting / reserve-moves f294e44bcbb13e3e
+## combat / choose-fight be29f17da8614791
+## scoring / scoring 3b593bc6194aa4d6"
 `;

@@ -91,6 +91,13 @@ describe("Opponent Turn Screen", () => {
     renderOpponentTurnScreen(vcArmy);
     expect(getApp().textContent).not.toContain("Invocation of Nehek");
   });
+
+  it("tapping a phase in the bar goes to that phase of their turn", () => {
+    vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+    renderOpponentTurnScreen(army);
+    find(getApp(), 'button[data-phase="3"]').click();
+    expect(Nav.navigate).toHaveBeenCalledWith("/opponent/1/combat");
+  });
 });
 
 describe("Opponent Turn Screen — ending the turn", () => {

@@ -92,6 +92,44 @@ describe("Game Screen", () => {
     expect(left.textContent).toMatch(/^\s*Round 1/);
   });
 
+  describe("phase bar", () => {
+    it("each other phase is a button, bar and name together; the current one isn't", () => {
+      savePhaseIndex(subPhaseToIndex("combat", "choose-fight"));
+      renderGameScreen(army);
+      const header = find(getApp(), "header");
+      const buttons = findAll(header, "button[data-phase]");
+      expect(buttons.map((b) => b.textContent?.trim())).toEqual([
+        "Strategy",
+        "Movement",
+        "Shooting",
+        "Scoring",
+      ]);
+      const current = find(header, '[aria-current="step"]');
+      expect(current.textContent?.trim()).toBe("Combat");
+      expect(current.tagName).not.toBe("BUTTON");
+    });
+
+    it("tapping a phase goes to its first step", () => {
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      savePhaseIndex(subPhaseToIndex("combat", "choose-fight"));
+      renderGameScreen(army);
+      find(getApp(), 'button[data-phase="1"]').click();
+      expect(Nav.navigate).toHaveBeenCalledWith(
+        "/game/1/movement/declare-charges",
+      );
+    });
+
+    it("tapping a phase skips its steps that don't apply", () => {
+      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
+      const emptyArmy = testArmy({ name: "Empty", units: [], skipPhases: [] });
+      startGame(emptyArmy);
+      savePhaseIndex(subPhaseToIndex("movement", "declare-charges"));
+      renderGameScreen(emptyArmy);
+      find(getApp(), 'button[data-phase="0"]').click();
+      expect(Nav.navigate).toHaveBeenCalledWith("/game/1/strategy/conjuration");
+    });
+  });
+
   it("has no Old World Builder link", () => {
     renderGameScreen(army);
     expect(

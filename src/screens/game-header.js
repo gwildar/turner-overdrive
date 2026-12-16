@@ -2,6 +2,7 @@ import { blastTemplateButton, armyListButton } from "../tools/launchers.js";
 import { PHASES } from "../phases.js";
 import { resetGame } from "../state.js";
 import { navigate } from "../navigate.js";
+import { dataOf } from "../dom.js";
 
 // Phase colour maps — full class names so Tailwind can detect them at build time
 /** @type {Record<string, string>} */
@@ -37,10 +38,18 @@ export function renderGameHeader({
   activePhaseIndex,
   isOpponentTurn,
 }) {
+  // each phase a tap target the height of the bar's row and the header's
+  // padding below it (negative margins keep the header's look); the
+  // current phase isn't a button
   const progressBar = PHASES.map((p, i) => {
     const isCurrent = i === activePhaseIndex;
     const isPast = i < activePhaseIndex;
-    return `<div class="flex-1 text-center">
+    const name = p.name.replace(" Phase", "");
+    const segment = `flex-1 text-center pt-2 -mt-2 pb-3 -mb-3`;
+    const open = isCurrent
+      ? `<div class="${segment}" aria-current="step">`
+      : `<button type="button" data-phase="${i}" class="${segment} rounded hover:bg-wh-border/30 transition-colors" aria-label="Go to ${name}">`;
+    return `${open}
       <div class="h-1.5 rounded-full mb-1 transition-all ${
         isCurrent
           ? PHASE_BG[p.colour]
@@ -48,8 +57,8 @@ export function renderGameHeader({
             ? `${PHASE_BG[p.colour]} opacity-40`
             : "bg-wh-border"
       }"></div>
-      <span class="text-[10px] ${isCurrent ? "text-wh-text font-semibold" : "text-wh-muted"}">${p.name.replace(" Phase", "")}</span>
-    </div>`;
+      <span class="text-[10px] ${isCurrent ? "text-wh-text font-semibold" : "text-wh-muted"}">${name}</span>
+    ${isCurrent ? "</div>" : "</button>"}`;
   }).join("");
 
   return `
@@ -87,9 +96,17 @@ export function confirmNewGame() {
  * The game header's buttons, on your turn and the opponent's. No Home: mid-
  * game it only led back to Continue Game, and spells or the scenario need a
  * New Game anyway (the army list is the 📜 button)
+ * @param {(phaseIndex: number) => void} onPhase - a phase in the bar tapped
  */
-export function bindGameHeader() {
+export function bindGameHeader(onPhase) {
   document
     .getElementById("new-game-btn")
     ?.addEventListener("click", confirmNewGame);
+  document
+    .querySelectorAll("button[data-phase]")
+    .forEach((btn) =>
+      btn.addEventListener("click", () =>
+        onPhase(Number(dataOf(/** @type {HTMLElement} */ (btn), "phase"))),
+      ),
+    );
 }

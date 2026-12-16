@@ -1,5 +1,5 @@
 import { setPanelPhase } from "../widgets/panel.js";
-import { PHASES, getAllSubPhases } from "../phases.js";
+import { PHASES, getAllSubPhases, subPhaseToIndex } from "../phases.js";
 import {
   getPhaseIndex,
   savePhaseIndex,
@@ -240,5 +240,17 @@ function bindGameActions(army) {
     }
   });
 
-  bindGameHeader();
+  // a phase tapped in the bar: its first step this army sees
+  bindGameHeader((phaseIndex) => {
+    const phase = PHASES[phaseIndex];
+    const first = subPhaseToIndex(phase.id, phase.subPhases[0].id);
+    const target = nextVisibleIdx(army, first - 1, 1);
+    if (target < 0) return;
+    goToStep({
+      fromOpponent: false,
+      toOpponent: false,
+      index: target,
+      back: target < getPhaseIndex(),
+    });
+  });
 }

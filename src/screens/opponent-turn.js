@@ -187,5 +187,12 @@ function bindOpponentTurnActions(army) {
     }
   });
 
-  bindGameHeader();
+  bindGameHeader((phaseIndex) =>
+    goToStep({
+      fromOpponent: true,
+      toOpponent: true,
+      index: phaseIndex,
+      back: phaseIndex < getPhaseIndex(),
+    }),
+  );
 }

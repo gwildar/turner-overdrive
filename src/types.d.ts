@@ -401,7 +401,15 @@ export interface CombatWeapon {
   /** One of a weapon's profiles (a polearm's): the weapon it's from */
   choiceOf?: string;
   /** Its profiles, each a row; the unit chooses one (a polearm) */
-  profiles?: { name: string; s: string; ap?: string; rules?: string[] }[];
+  profiles?: {
+    name: string;
+    s: string;
+    ap?: string;
+    /** Its own extra Attacks (a Great Blade's Scything Blow: "+2D3") */
+    attacks?: string;
+    rules?: string[];
+    notes?: string[];
+  }[];
   /** What's different in a given army's list ("lizardmen": a Carnosaur's) */
   byArmy?: Record<string, Partial<CombatWeapon>>;
 }

@@ -71,7 +71,7 @@ export function resolveWeapons(
             rules: [...(p.rules || []), ...(weapon.rules || [])],
             notes: [...(p.notes ?? []), ...(weapon.notes ?? [])],
             magical: false,
-            attacks: null,
+            attacks: p.attacks ?? null,
             reservedAttacks: null,
             choiceOf: weapon.name,
             ...(weapon.chargeOnly ? { chargeOnly: true } : {}),

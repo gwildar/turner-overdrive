@@ -1801,9 +1801,7 @@ export const COMBAT_WEAPONS = {
     s: "S+1",
     ap: "-1",
     rules: ["Armour Bane (1)", "Fight In Extra Rank"],
-    notes: [
-      "S+1 and AP-1 on charge turn only. Cavalry, monster and chariot models only.",
-    ],
+    notes: ["Charge turn only."],
   },
   "celestial blade": {
     name: "Celestial Blade",
@@ -1819,19 +1817,25 @@ export const COMBAT_WEAPONS = {
   },
   "great blade": {
     name: "Great Blade",
-    s: "S / S+1",
-    ap: "-2 / -4",
-    rules: [
-      "Armour Bane (1)",
-      "Extra Attacks (+2D3)",
-      "Strike Last",
-      "Killing Blow",
-      "Monster Slayer",
-      "Multiple Wounds (D3)",
+    s: "S",
+    ap: "-2",
+    profiles: [
+      {
+        name: "Scything Blow",
+        s: "S",
+        ap: "-2",
+        attacks: "+2D3",
+        rules: ["Armour Bane (1)", "Extra Attacks (+2D3)", "Strike Last"],
+      },
+      {
+        name: "Deadly Strike",
+        s: "S+1",
+        ap: "-4",
+        rules: ["Killing Blow", "Monster Slayer", "Multiple Wounds (D3)"],
+      },
     ],
-    notes: [
-      "Choose at the start of each round of combat: Scything Blow (S, AP -2) with Armour Bane (1), Extra Attacks (+2D3) and Strike Last; or Deadly Strike (S+1, AP -4) with Killing Blow, Monster Slayer and Multiple Wounds (D3).",
-    ],
+    rules: [],
+    notes: ["Choose a profile at the start of each round."],
   },
   "iron talons": {
     name: "Iron Talons",

@@ -322,3 +322,34 @@ describe("a magic weapon with profiles", () => {
       expect(w.notes).toContain("Choose a profile at the start of each round.");
   });
 });
+
+describe("Grand Cathay weapons", () => {
+  it("the Great Blade: a profile for each way it strikes", () => {
+    const rows = resolveWeapons(["Great blade"], []);
+    expect(rows.map((w) => [w.name, w.s, w.ap, w.attacks, w.rules])).toEqual([
+      [
+        "Scything Blow",
+        "S",
+        "-2",
+        "+2D3",
+        ["Armour Bane (1)", "Extra Attacks (+2D3)", "Strike Last"],
+      ],
+      [
+        "Deadly Strike",
+        "S+1",
+        "-4",
+        null,
+        ["Killing Blow", "Monster Slayer", "Multiple Wounds (D3)"],
+      ],
+    ]);
+    for (const w of rows)
+      expect(w.notes).toEqual(["Choose a profile at the start of each round."]);
+  });
+
+  it("the Cathayan Lance: charge turn only, nothing restated", () => {
+    const lance = resolveWeapons(["Cathayan lance"], []).find(
+      (w) => w.name === "Cathayan Lance",
+    );
+    expect(lance?.notes).toEqual(["Charge turn only."]);
+  });
+});

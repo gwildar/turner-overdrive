@@ -24,7 +24,7 @@ exports[`bretonnian-exiles > your turn 1`] = `
 
 exports[`de-renegade > the opponent's turn 1`] = `
 "## strategy d6271d2093aaab0e
-## movement 6513dcda9720fb31
+## movement e4304d3652dd3709
 ## shooting ab2f7b598e92a62b
 ## combat dc2c4c64c92cff43
 ## scoring 4bda3935e8f041ae"
@@ -38,7 +38,7 @@ exports[`de-renegade > your turn 1`] = `
 ## movement / declare-charges 77685aac3c7254e9
 ## movement / compulsory-moves 71fbb9162436aba7
 ## movement / remaining-moves ffe820f79fd84542
-## shooting / shoot f97f0d7adda1c8cf
+## shooting / shoot 07bac3a144c25b51
 ## shooting / reserve-moves efd6cb927c8779cf
 ## combat / choose-fight ac3baa84715f72e1
 ## scoring / scoring 2ba7254e20340d89"
@@ -46,7 +46,7 @@ exports[`de-renegade > your turn 1`] = `
 
 exports[`dwarfs-runes > the opponent's turn 1`] = `
 "## strategy cd6e8e52af003266
-## movement 74bb383111c04961
+## movement 4da353336f2b0116
 ## shooting 985afee1cb473583
 ## combat b0241d6d25d1bbb5
 ## scoring 59144d2c7961ec40"
@@ -60,7 +60,7 @@ exports[`dwarfs-runes > your turn 1`] = `
 ## movement / declare-charges dcb570cdbc75376c
 ## movement / compulsory-moves 7e0d4dbe7bd1eef1
 ## movement / remaining-moves 82eeee401b573e8b
-## shooting / shoot 672bf458882adb5f
+## shooting / shoot 8d3037a342253d4d
 ## shooting / reserve-moves 0c9adddd6f273149
 ## combat / choose-fight 9a0915d67fe1f50e
 ## scoring / scoring 58d1c4d06ad76c7b"
@@ -68,7 +68,7 @@ exports[`dwarfs-runes > your turn 1`] = `
 
 exports[`empire-grand-army > the opponent's turn 1`] = `
 "## strategy f951c1fa14559b17
-## movement 4180c304532efaf1
+## movement 3fb9e9a2c69236b8
 ## shooting 8e15e1f8549865c6
 ## combat 1f910d76407d89dd
 ## scoring d2ad6519ddfb11bd"
@@ -82,7 +82,7 @@ exports[`empire-grand-army > your turn 1`] = `
 ## movement / declare-charges 66e5b0e133c03b6f
 ## movement / compulsory-moves a752137494c3344b
 ## movement / remaining-moves 59213603810f604d
-## shooting / shoot a1a1551947a27789
+## shooting / shoot 138f77b8463ffadf
 ## shooting / reserve-moves 146bbab75237ce61
 ## combat / choose-fight f5edbe9d0c1902d9
 ## scoring / scoring 165ea02353de444b"
@@ -170,7 +170,7 @@ exports[`trolls > your turn 1`] = `
 ## movement / declare-charges 807aa01377b44f7a
 ## movement / compulsory-moves dc6b7e5c0617e949
 ## movement / remaining-moves 7729f0b55485c111
-## shooting / shoot ae4ef40d785b1825
+## shooting / shoot 73cc7c667fbfc24f
 ## shooting / reserve-moves 2f9280be78ae0549
 ## combat / choose-fight f74320aba54c1e04
 ## scoring / scoring eda392bc22cfba1d"
@@ -214,7 +214,7 @@ exports[`wood-elves > your turn 1`] = `
 ## movement / declare-charges bd64634b9de4a17c
 ## movement / compulsory-moves 93e9c27830488418
 ## movement / remaining-moves ddd873a13b87d75d
-## shooting / shoot c11041ad2d839ed5
+## shooting / shoot 9647d95ae75715f7
 ## shooting / reserve-moves b884972f0b4728de
 ## combat / choose-fight 5efc270812849f07
 ## scoring / scoring a7f34e3d59fd10e4"

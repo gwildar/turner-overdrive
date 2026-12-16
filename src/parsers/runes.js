@@ -131,6 +131,7 @@ export function applyRunes({ items, magicItems, weapons, shootingWeapons }) {
       name: item.name,
       ...item.ranged,
       rules: [...(item.ranged?.rules ?? []), item.effect],
+      notes: item.ranged?.notes ?? [],
       magical: true,
       attacks: null,
       crewName: "champion",

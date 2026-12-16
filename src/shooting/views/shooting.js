@@ -61,7 +61,11 @@ function weaponLine(r, group) {
       ? [{ text: `AP${w.ap}`, tint: /** @type {const} */ ("muted") }]
       : []),
   ];
-  const { chips, text } = weaponRules(w.rules ?? [], group.sharedRules);
+  const { chips, text: ruleText } = weaponRules(
+    w.rules ?? [],
+    group.sharedRules,
+  );
+  const text = [...ruleText, ...(w.notes ?? [])];
   /** @type {import("../../types").Line[]} */
   const notes = [
     ...(text.length

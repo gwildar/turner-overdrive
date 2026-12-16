@@ -33,6 +33,7 @@ export function resolveWeapons(
         s: mi.s,
         ap: mi.ap || "—",
         rules: mi.effect ? [mi.effect] : [],
+        notes: mi.notes ?? [],
         magical: true,
         attacks: mi.attacks || null,
         reservedAttacks: mi.reservedAttacks || null,
@@ -69,6 +70,7 @@ export function resolveWeapons(
             s: p.s,
             ap: p.ap || "—",
             rules: [...(p.rules || []), ...(weapon.rules || [])],
+            notes: [...(p.notes ?? []), ...(weapon.notes ?? [])],
             magical: false,
             attacks: null,
             reservedAttacks: null,
@@ -83,6 +85,7 @@ export function resolveWeapons(
           s: weapon.s,
           ap: weapon.ap || "—",
           rules: weapon.rules || [],
+          notes: weapon.notes ?? [],
           magical: false,
           attacks: weapon.attacks || null,
           reservedAttacks: weapon.reservedAttacks || null,
@@ -109,6 +112,7 @@ export function resolveWeapons(
       s: "S",
       ap: "—",
       rules: [],
+      notes: [],
       magical: false,
       attacks: null,
       reservedAttacks: null,
@@ -157,6 +161,7 @@ export function resolveShootingWeapons(
           ...bestWeapon,
           ap: bestWeapon.ap || "—",
           rules: withImpliedRules(bestWeapon.rules || []),
+          notes: bestWeapon.notes ?? [],
           magical: false,
           attacks: bestWeapon.attacks || null,
         });
@@ -210,6 +215,7 @@ export function resolveMagicShootingWeapons(
       rules: profile
         ? [...(profile.rules || []), item.effect].filter(Boolean)
         : [...(item.ranged?.rules ?? []), item.effect],
+      notes: profile ? (profile.notes ?? []) : (item.ranged?.notes ?? []),
       magical: true,
       attacks: profile?.attacks ?? null,
     });

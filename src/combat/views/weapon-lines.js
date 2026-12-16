@@ -106,9 +106,10 @@ export function weaponLinesOf(rows, hostId, owner) {
       .filter((c) => c !== null)
       // under its weapon, just the rule's name (not "… (X and Y only)")
       .map((c) => ({ ...c, name: normaliseRuleName(c.name) }));
-    const { chips, notes } = row.rules
+    const { chips, notes: ruleNotes } = row.rules
       ? weaponRules(row.rules)
       : { chips: [], notes: [] };
+    const notes = [...ruleNotes, ...(row.notes ?? [])];
     return {
       ...(shownLabel ? { label: shownLabel } : {}),
       cells: [

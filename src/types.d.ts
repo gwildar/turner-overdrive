@@ -276,6 +276,8 @@ export interface WeaponProfile {
   s: string;
   ap: string;
   rules: string[];
+  /** Text that isn't a rule, shown as written */
+  notes?: string[];
   attacks?: string | null;
 }
 
@@ -325,17 +327,27 @@ export interface MagicItem {
   /** A Dwarf rune, inscribed on a weapon: a Weapon rune (hand or great weapon) or an Engineers' rune (crossbow or handgun) */
   rune?: "weapon" | "engineer";
   /** What a rune does to the weapon it's on, for each one inscribed */
-  runeMod?: { s?: number; ap?: number; rules?: string[] };
+  runeMod?: { s?: number; ap?: number; rules?: string[]; notes?: string[] };
   /** Changes to its wielder's characteristics, for each one (Rune of Fury: +1 A) */
   statMods?: Partial<
     Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
   >;
   /** Its shooting profile, when it also fights in combat or its text holds it (Lifetaker: 24", S3, AP -1) */
-  ranged?: { range: string; s: string; ap: string; rules?: string[] };
+  ranged?: {
+    range: string;
+    s: string;
+    ap: string;
+    rules?: string[];
+    notes?: string[];
+  };
   s?: string;
   ap?: string;
   attacks?: string;
   reservedAttacks?: number;
+  /** A weapon's rules (names only) and notes, for its weapon line; its
+   * effect stays for the item sheet */
+  rules?: string[];
+  notes?: string[];
   /** Multi-profile weapons (each profile becomes its own weapon row). */
   profiles?: WeaponProfile[];
   // Effects the app computes with
@@ -365,6 +377,8 @@ export interface CombatWeapon {
   s: string;
   ap: string;
   rules: string[];
+  /** Text that isn't a rule, shown as written */
+  notes?: string[];
   attacks?: string | null;
   /** Attacks that must be made with this weapon (split from the model's A). */
   reservedAttacks?: number | null;
@@ -396,6 +410,8 @@ export interface RangedWeapon {
   s: string;
   ap: string;
   rules: string[];
+  /** Text that isn't a rule, shown as written */
+  notes?: string[];
   /** Templates and the like — no BS shown. */
   noBS?: boolean;
   /** Key into MISFIRE_TABLES. */
@@ -690,6 +706,8 @@ export interface ResolvedWeapon {
   s: string;
   ap: string;
   rules: string[];
+  /** Text that isn't a rule, shown as written ([] when none) */
+  notes: string[];
   magical: boolean;
   attacks: string | null;
   reservedAttacks: number | null;
@@ -717,6 +735,7 @@ export interface ResolvedWeapon {
 
 /** A shooting weapon resolved for a unit. */
 export type ResolvedShootingWeapon = RangedWeapon & {
+  notes: string[];
   magical: boolean;
   attacks: string | null;
   /** Set when the weapon belongs to a mount's crew (uses the crew's BS). */

@@ -1,0 +1,144 @@
+/**
+ * A weapon's notes (text that isn't a rule) go from the data to every
+ * screen, next to its rules
+ */
+import { describe, it, expect, beforeEach } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import { importArmy, convertArmyFile } from "../army.js";
+import { CORE_RULESET } from "../parsers/resolve.js";
+import { resolveShootingWeapons, resolveWeapons } from "../parsers/weapons.js";
+import { loadArmy } from "./helpers.js";
+import { defined } from "./typed.js";
+import { addCombatProfile } from "../parsers/army-from-list.js";
+import { collectWeaponRows } from "../combat/rules/weapon-rows.js";
+import { buildCombatEntries } from "../combat/rules/combat-data.js";
+import { weaponLinesOf } from "../combat/views/weapon-lines.js";
+import { shootingView } from "../shooting/views/shooting.js";
+import { saveCharacterAssignments } from "../state.js";
+import { RANGED_WEAPONS } from "../data/weapons.js";
+import { openArmyList } from "../tools/army-list-sheet.js";
+import { startGame } from "./helpers.js";
+import exiles from "./fixtures/bretonnian-exiles.owb.json";
+
+/** @param {any} over */
+const ruleset = (over) => /** @type {any} */ ({ ...CORE_RULESET, ...over });
+
+describe("resolved weapons carry their notes", () => {
+  it("a shooting weapon", () => {
+    const rs = ruleset({
+      rangedWeapons: {
+        sling: {
+          name: "Sling",
+          range: '18"',
+          s: "3",
+          ap: "—",
+          rules: [],
+          notes: ["N."],
+        },
+      },
+    });
+    expect(resolveShootingWeapons(["Sling"], rs)[0].notes).toEqual(["N."]);
+  });
+
+  it("each profile's, then the weapon's", () => {
+    const rs = ruleset({
+      combatWeapons: {
+        halberd: {
+          name: "Halberd",
+          s: "S+1",
+          ap: "-1",
+          rules: [],
+          notes: ["W."],
+          profiles: [
+            { name: "Cut", s: "S+1", ap: "-1", rules: [], notes: ["P."] },
+            { name: "Thrust", s: "S", ap: "-1", rules: [], notes: ["P."] },
+          ],
+        },
+      },
+    });
+    const rows = resolveWeapons(["Halberd"], [], rs);
+    expect(rows.map((w) => w.notes)).toEqual([
+      ["P.", "W."],
+      ["P.", "W."],
+    ]);
+  });
+
+  it("an army's own weapon replaces the notes too", () => {
+    const rs = ruleset({
+      combatWeapons: {
+        club: {
+          name: "Club",
+          s: "S",
+          ap: "—",
+          rules: [],
+          notes: ["Base."],
+          byArmy: { lizardmen: { rules: ["Armour Bane (1)"], notes: [] } },
+        },
+      },
+    });
+    expect(
+      resolveWeapons(["Club"], [], rs, { army: "lizardmen" })[0].notes,
+    ).toEqual([]);
+  });
+
+  const FIXTURES = path.resolve("src/test/fixtures");
+  const files = fs
+    .readdirSync(FIXTURES)
+    .filter((f) => f.endsWith(".owb.json") || f.endsWith(".bb.json"));
+  it.each(files)("every weapon of %s", async (file) => {
+    const json = JSON.parse(fs.readFileSync(path.join(FIXTURES, file), "utf8"));
+    const army = importArmy(
+      file.endsWith(".bb.json") ? await convertArmyFile(json) : json,
+    );
+    for (const u of army.units)
+      for (const w of [
+        ...(u.weapons ?? []),
+        ...(u.shootingWeapons ?? []),
+        ...Object.values(u.modelKit ?? {}).flat(),
+        ...(u.detachments ?? []).flatMap(
+          (/** @type {any} */ d) => d.weapons ?? [],
+        ),
+      ].filter((w) => w && typeof w === "object"))
+        expect(Array.isArray(w.notes), `${u.name}: ${w.name}`).toBe(true);
+  });
+});
+
+describe("screens show a weapon's notes", () => {
+  beforeEach(() => saveCharacterAssignments({}));
+
+  it("the shooting panel", () => {
+    const army = loadArmy("bretonnian-exiles");
+    const shooter = defined(army.units.find((u) => u.shootingWeapons?.length));
+    shooter.shootingWeapons[0].notes = ["Shooting note."];
+    expect(JSON.stringify(shootingView(army))).toContain("Shooting note.");
+  });
+
+  it("the combat card", () => {
+    const army = loadArmy("dark-elves");
+    const first = buildCombatEntries(army)[0];
+    const unit = defined(army.units.find((u) => u.id === first.unitId));
+    unit.weapons = unit.weapons.map((w) => ({ ...w, notes: ["Combat note."] }));
+    addCombatProfile(unit);
+    const entry = defined(
+      buildCombatEntries(army).find((r) => r.unitId === unit.id),
+    );
+    const lines = weaponLinesOf(collectWeaponRows(entry), unit.id, unit.name);
+    expect(JSON.stringify(lines)).toContain("Combat note.");
+  });
+
+  it("the army list", () => {
+    const bow = /** @type {any} */ (RANGED_WEAPONS).longbow;
+    bow.notes = ["Army list note."];
+    try {
+      startGame(importArmy(exiles));
+      openArmyList();
+      const lines = [...document.querySelectorAll("[data-weapon-line]")];
+      const longbow = lines.find((l) => l.textContent?.includes("Longbow"));
+      expect(longbow?.textContent).toContain("Army list note.");
+    } finally {
+      delete bow.notes;
+      document.getElementById("army-list")?.remove();
+    }
+  });
+});

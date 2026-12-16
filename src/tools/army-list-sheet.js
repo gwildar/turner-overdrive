@@ -138,13 +138,13 @@ const sentence = (r) => (/[.!?]$/.test(r) ? r : `${r}.`);
 /**
  * A combat weapon's sheet: its Strength, AP and rules, a line per profile
  * (a weapon with two)
- * @param {{ name: string, s: string, ap?: string, rules?: string[] }[]} profiles
+ * @param {{ name: string, s: string, ap?: string, rules?: string[], notes?: string[] }[]} profiles
  */
 const weaponText = (profiles) =>
   profiles
     .map(
       (w) =>
-        `${profiles.length > 1 ? `<b>${w.name}:</b> ` : ""}${[`Strength ${w.s}, AP ${w.ap || "—"}.`, ...(w.rules ?? []).map(sentence)].join(" ")}`,
+        `${profiles.length > 1 ? `<b>${w.name}:</b> ` : ""}${[`Strength ${w.s}, AP ${w.ap || "—"}.`, ...(w.rules ?? []).map(sentence), ...(w.notes ?? [])].join(" ")}`,
     )
     .join("<br>");
 
@@ -237,9 +237,11 @@ function weaponLines(u) {
     const rules = withImpliedRules(w.rules ?? [])
       .filter((r) => r.length <= 50)
       .map((r) => chipOrText(r, u.name));
+    const notes = w.notes ?? [];
     lines.push(`<div class="mt-1.5" data-weapon-line>
       <div class="text-xs text-wh-text">${w.name} <span class="font-mono text-wh-muted">${w.range ?? "-"} · S ${w.s ?? "-"} · AP ${w.ap ?? "-"}</span></div>
       ${rules.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-0.5">${rules.join("")}</div>` : ""}
+      ${notes.length ? `<p class="text-xs text-wh-muted mt-0.5">${notes.join(" · ")}</p>` : ""}
     </div>`);
   }
   return lines.join("");

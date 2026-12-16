@@ -73,6 +73,8 @@ function buildWeaponRow(
     name: weapon.name,
     ap: applyApMod(weapon.ap, apMod),
     rules: weapon.rulesText,
+    /** @type {string[]} */
+    notes: weapon.notes ?? [],
     tags,
   };
 }

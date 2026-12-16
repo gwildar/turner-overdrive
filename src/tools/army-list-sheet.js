@@ -177,6 +177,43 @@ function kitChip(entry, u) {
 }
 
 /**
+ * Its mounts, each with its own kit: the mount the list chose ("Black
+ * Dragon: Wicked claws, Serrated maw, Full plate armour"), and a later
+ * profile with kit of its own (a Shugengan's Great Spirit Longma's Crown
+ * of horns). Not a ranged weapon: it has its own line
+ * @param {import("../types").Unit} u
+ * @returns {string[]}
+ */
+function mountsOf(u) {
+  const bare = (/** @type {string} */ e) =>
+    withoutBrackets(withoutArmyTag(e)).toLowerCase().replace(/s$/, "");
+  const shooting = new Set((u.shootingWeapons ?? []).map((w) => bare(w.name)));
+  /**
+   * @param {string} name
+   * @param {string[]} kit
+   */
+  const withKit = (name, kit) => {
+    const own = kit.filter(
+      (e) => !rangedWeaponOf(bare(e)) && !shooting.has(bare(e)),
+    );
+    const pieces = own.map((e) => e.charAt(0).toUpperCase() + e.slice(1));
+    return pieces.length ? `${name}: ${pieces.join(", ")}` : name;
+  };
+  const [first, ...others] = u.stats ?? [];
+  const sameKit = (/** @type {string[] | undefined} */ kit) =>
+    (kit ?? []).join("|") === (first?.equipment ?? []).join("|");
+  return [
+    ...(u.mount ? [withKit(u.mount.name, u.mount.weapons ?? [])] : []),
+    ...others
+      .filter((p) => p.Name !== u.mount?.name && !sameKit(p.equipment))
+      .flatMap((p) => {
+        const named = withKit(p.Name, p.equipment ?? []);
+        return named === p.Name ? [] : [named];
+      }),
+  ];
+}
+
+/**
  * Its kit as listed (weapons and armour as chips; mount and command as
  * text), then its magic items as chips. A weapon with a line of its own
  * (a Bombard's bombard) is left to that line; each piece once.
@@ -205,7 +242,7 @@ function kitLine(u) {
     );
   }
   const extras = [
-    ...(u.mount ? [u.mount.name] : []),
+    ...mountsOf(u),
     ...(u.hasChampion ? ["Champion"] : []),
     ...(u.hasStandard ? ["Standard bearer"] : []),
     ...(u.hasMusician ? ["Musician"] : []),

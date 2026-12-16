@@ -5,6 +5,8 @@ import { importArmy } from "../army.js";
 import { chipInfo } from "../widgets/chip.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 import seaGuard from "./fixtures/sea-guard-garrison.owb.json";
+import cathay from "./fixtures/grand-cathay.owb.json";
+import darkElves from "./fixtures/dark-elves.owb.json";
 
 describe("army list sheet", () => {
   afterEach(() => {
@@ -60,6 +62,31 @@ describe("army list sheet", () => {
     expect(kit).toMatch(/Light armour/i);
     // an option that isn't kit isn't listed as kit
     expect(kit).not.toMatch(/Veteran/);
+  });
+
+  /**
+   * A unit's kit line on the sheet
+   * @param {any} json
+   * @param {string} unit - its card's name, lower case
+   */
+  const kitOn = (json, unit) => {
+    startGame(importArmy(json));
+    openArmyList();
+    return document
+      .querySelector(`[data-army-list-unit^="${unit}"]`)
+      ?.querySelector("[data-kit]")?.textContent;
+  };
+
+  it("shows a ridden monster's own kit: a Longma's Crown of horns", () => {
+    expect(kitOn(cathay, "shugengan lord")).toMatch(
+      /Great Spirit Longma: Crown of horns/,
+    );
+  });
+
+  it("shows a mount's own kit, not its ranged weapon (on its line)", () => {
+    const kit = kitOn(darkElves, "dark elf dreadlord");
+    expect(kit).toMatch(/Black Dragon: Wicked claws, Serrated maw/i);
+    expect(kit).not.toMatch(/noxious breath/i);
   });
 
   it("shows a Bombard's range, S, AP and rule chips", () => {

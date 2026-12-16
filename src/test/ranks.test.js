@@ -1,4 +1,4 @@
-import { defined, testUnit, partial } from "./typed.js";
+import { defined, testUnit, partial, testGame } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   rankBonus,
@@ -14,7 +14,6 @@ import {
   saveFormationWidth,
   saveCasualties,
   saveDisrupted,
-  saveFormationMode,
   saveBlunted,
   resetGame,
 } from "../state.js";
@@ -133,13 +132,15 @@ describe("formationOf", () => {
   });
 
   it("uses the width set on the Formations screen, and casualties", () => {
-    saveFormationWidth("u.1", 10);
-    saveCasualties("u.1", 8);
+    const game = testGame({
+      formations: { "u.1": 10 },
+      casualties: { "u.1": 8 },
+    });
     // 10 + 2: the rear rank is too short to count
-    const f = defined(formationOf(unit("RI")));
+    const f = defined(formationOf(unit("RI"), [], {}, game));
     expect(f).toMatchObject({ width: 10, lost: 8, models: 12, bonus: 0 });
     // before the game: as deployed
-    expect(formationOf(unit("RI"), [], { atStart: true })).toMatchObject({
+    expect(formationOf(unit("RI"), [], { atStart: true }, game)).toMatchObject({
       lost: 0,
       models: 20,
       bonus: 1,
@@ -157,7 +158,15 @@ describe("formationOf", () => {
     expect(f).toMatchObject({ charactersInRanks: 1, models: 10, bonus: 1 });
   });
 
-  it("Disrupted: no Rank Bonus, for this combat phase only", () => {
+  it("Disrupted: no Rank Bonus", () => {
+    const game = testGame({ disruptedUnits: new Set(["u.1"]) });
+    expect(formationOf(unit("RI"), [], {}, game)).toMatchObject({
+      disrupted: true,
+      bonus: 0,
+    });
+  });
+
+  it("Disrupted: for this combat phase only", () => {
     saveDisrupted("u.1", true);
     expect(formationOf(unit("RI"))).toMatchObject({
       disrupted: true,
@@ -252,13 +261,13 @@ describe("Lance Formation", () => {
       lanceBonus: 1,
     });
     // 2 knights: Unit Strength 4, no Lance bonus
-    saveCasualties("k.1", 8);
-    expect(defined(formationOf(knights())).lanceBonus).toBe(0);
+    const game = testGame({ casualties: { "k.1": 8 } });
+    expect(defined(formationOf(knights(), [], {}, game)).lanceBonus).toBe(0);
   });
 
   it("can be set to fight in ranks instead", () => {
-    saveFormationMode("k.1", "close-order");
-    expect(formationOf(knights())).toMatchObject({
+    const game = testGame({ formationModes: { "k.1": "close-order" } });
+    expect(formationOf(knights(), [], {}, game)).toMatchObject({
       mode: "ranks",
       width: 4,
       lanceBonus: 0,
@@ -266,8 +275,8 @@ describe("Lance Formation", () => {
   });
 
   it("blunted: reforms into Close Order, one model per complete rank, for the game", () => {
-    saveBlunted("k.1", 4);
-    const f = defined(formationOf(knights()));
+    const game = testGame({ blunted: { "k.1": 4 } });
+    const f = defined(formationOf(knights(), [], {}, game));
     expect(f).toMatchObject({
       mode: "ranks",
       blunted: true,
@@ -277,9 +286,14 @@ describe("Lance Formation", () => {
     expect(f.rankSizes).toEqual([4, 4, 2]);
     expect(f.bonus).toBe(1);
     // the Formations screen still shows the Lance as deployed
-    expect(defined(formationOf(knights(), [], { atStart: true })).mode).toBe(
-      "lance",
-    );
+    expect(
+      defined(formationOf(knights(), [], { atStart: true }, game)).mode,
+    ).toBe("lance");
+  });
+
+  it("a new game clears the blunting", () => {
+    saveBlunted("k.1", 4);
+    expect(defined(formationOf(knights())).blunted).toBe(true);
     resetGame();
     expect(defined(formationOf(knights())).blunted).toBe(false);
   });

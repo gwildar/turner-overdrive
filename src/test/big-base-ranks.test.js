@@ -6,16 +6,12 @@ import {
   widestAtBestBonus,
 } from "../core/rules/ranks.js";
 import { formationOf } from "../core/rules/formation.js";
-import {
-  saveCasualties,
-  saveFormationWidth,
-  saveSupplementVersion,
-} from "../state.js";
+import { saveCasualties, saveSupplementVersion } from "../state.js";
 import { loadArmy, startGame } from "./helpers.js";
 import { findMount } from "../parsers/mounts.js";
 import { getRuleset, resolveSpecialRules } from "../parsers/resolve.js";
 import { joinBlockers } from "../core/rules/characters.js";
-import { defined, testUnit } from "./typed.js";
+import { defined, testUnit, testGame } from "./typed.js";
 
 describe("big-base mounts", () => {
   it.each([
@@ -201,16 +197,20 @@ describe("formationOf with a big base", () => {
 
   it("the block's places don't count: 24 Witch Elves 6 wide claim +2", () => {
     const { hag, witchElves } = pieces();
-    saveFormationWidth(witchElves.id, 6);
+    const game = testGame({ formations: { [witchElves.id]: 6 } });
     // 3 beside the Cauldron in each of its 4 ranks, then 6, 6: two ranks
     expect(witchElves.strength).toBe(24);
-    expect(formationOf(witchElves, [hag], { atStart: true })?.bonus).toBe(2);
+    expect(formationOf(witchElves, [hag], { atStart: true }, game)?.bonus).toBe(
+      2,
+    );
   });
 
   it("is never narrower than the block", () => {
     const { hag, witchElves } = pieces();
-    saveFormationWidth(witchElves.id, 2);
-    expect(formationOf(witchElves, [hag], { atStart: true })?.width).toBe(3);
+    const game = testGame({ formations: { [witchElves.id]: 2 } });
+    expect(formationOf(witchElves, [hag], { atStart: true }, game)?.width).toBe(
+      3,
+    );
   });
 
   it("casualties come off the rank and file; the block stays", () => {
@@ -224,8 +224,10 @@ describe("formationOf with a big base", () => {
 
   it("one rank can be as wide as the models and the block together", () => {
     const { hag, witchElves } = pieces();
-    saveFormationWidth(witchElves.id, witchElves.strength + 3);
-    expect(formationOf(witchElves, [hag], { atStart: true })?.width).toBe(
+    const game = testGame({
+      formations: { [witchElves.id]: witchElves.strength + 3 },
+    });
+    expect(formationOf(witchElves, [hag], { atStart: true }, game)?.width).toBe(
       witchElves.strength + 3,
     );
   });

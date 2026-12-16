@@ -1,4 +1,4 @@
-import { testUnit, partial } from "./typed.js";
+import { testUnit, partial, testGame } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   formationsOf,
@@ -7,7 +7,6 @@ import {
 } from "../core/rules/formations.js";
 import { formationOf } from "../core/rules/formation.js";
 import { staticCombatResult } from "../combat/rules/combat-data.js";
-import { saveFormationMode } from "../state.js";
 
 const rule = (name) => ({ id: name.toLowerCase(), displayName: name });
 const unit = (rules, over = {}) =>
@@ -38,21 +37,25 @@ describe("a unit's formation (rulebook, Formation Types)", () => {
 
   it("Skirmishers claim no Rank Bonus; Open Order does", () => {
     const wardens = unit(["Skirmishers", "Open Order"]);
-    expect(formationOf(wardens)).toBeNull();
-    saveFormationMode("u.1", "open-order");
-    expect(formationOf(wardens)?.formation).toBe("open-order");
+    expect(formationOf(wardens, [], {}, testGame())).toBeNull();
+    const openOrder = testGame({ formationModes: { "u.1": "open-order" } });
+    expect(formationOf(wardens, [], {}, openOrder)?.formation).toBe(
+      "open-order",
+    );
   });
 
   it("Close Order's +1 combat result only in Close Order", () => {
     const both = unit(["Close Order", "Open Order"]);
-    expect(staticCombatResult(both).bonuses).toContain("Close Order +1");
-    saveFormationMode("u.1", "open-order");
-    expect(staticCombatResult(both).bonuses).not.toContain("Close Order +1");
+    const result = (game) =>
+      staticCombatResult(both, [], both.unitStrength, game).bonuses;
+    expect(result(testGame())).toContain("Close Order +1");
+    const openOrder = testGame({ formationModes: { "u.1": "open-order" } });
+    expect(result(openOrder)).not.toContain("Close Order +1");
   });
 
   it("a choice it can't make is ignored", () => {
-    saveFormationMode("u.1", "skirmish");
-    expect(formationNow(unit(["Close Order"]))).toBe("close-order");
+    const game = testGame({ formationModes: { "u.1": "skirmish" } });
+    expect(formationNow(unit(["Close Order"]), game)).toBe("close-order");
   });
 });
 

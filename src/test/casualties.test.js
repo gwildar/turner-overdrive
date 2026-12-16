@@ -1,4 +1,4 @@
-import { defined, testArmy, testUnit } from "./typed.js";
+import { defined, testArmy, testGame, testUnit } from "./typed.js";
 import { itemsAtText, casualtyControlsHtml } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { casualtiesOf, armyLosses } from "../core/rules/casualties.js";
@@ -35,9 +35,15 @@ beforeEach(() => {
 });
 
 describe("Victory Points a unit gives away (rulebook p. 286)", () => {
+  /** A unit's losses in a game with these casualties and statuses */
+  const lossesOf = (
+    /** @type {import("../types").Unit} */ u,
+    /** @type {Record<string, number>} */ casualties,
+    /** @type {Record<string, Record<string, boolean>>} */ unitStatuses = {},
+  ) => casualtiesOf(u, {}, testGame({ casualties, unitStatuses }));
+
   it("nothing while above 25%", () => {
-    saveCasualties("u.1", 14);
-    expect(casualtiesOf(unit())).toMatchObject({
+    expect(lossesOf(unit(), { "u.1": 14 })).toMatchObject({
       left: 6,
       vp: 0,
       toQuarter: 1,
@@ -45,8 +51,7 @@ describe("Victory Points a unit gives away (rulebook p. 286)", () => {
   });
 
   it("half (rounded up) at 25% or less of its starting Unit Strength", () => {
-    saveCasualties("u.1", 15);
-    expect(casualtiesOf(unit({ points: 151 }))).toMatchObject({
+    expect(lossesOf(unit({ points: 151 }), { "u.1": 15 })).toMatchObject({
       left: 5,
       quarter: true,
       vp: 76,
@@ -55,17 +60,17 @@ describe("Victory Points a unit gives away (rulebook p. 286)", () => {
   });
 
   it("half if fleeing; full if destroyed (or every model lost)", () => {
-    saveUnitStatus("u.1", "fleeing", true);
-    expect(casualtiesOf(unit())).toMatchObject({ vp: 75, reason: "fleeing" });
-    saveUnitStatus("u.1", "destroyed", true);
-    expect(casualtiesOf(unit())).toMatchObject({
-      vp: 150,
-      reason: "destroyed",
+    expect(lossesOf(unit(), {}, { "u.1": { fleeing: true } })).toMatchObject({
+      vp: 75,
+      reason: "fleeing",
     });
-    saveUnitStatus("u.1", "destroyed", false);
-    saveUnitStatus("u.1", "fleeing", false);
-    saveCasualties("u.1", 20);
-    expect(casualtiesOf(unit())).toMatchObject({ destroyed: true, vp: 150 });
+    expect(
+      lossesOf(unit(), {}, { "u.1": { fleeing: true, destroyed: true } }),
+    ).toMatchObject({ vp: 150, reason: "destroyed" });
+    expect(lossesOf(unit(), { "u.1": 20 })).toMatchObject({
+      destroyed: true,
+      vp: 150,
+    });
   });
 
   it("a monster (Unit Strength = Wounds): Wounds, 25% of them", () => {
@@ -76,8 +81,7 @@ describe("Victory Points a unit gives away (rulebook p. 286)", () => {
       points: 300,
       stats: [{ W: "8", T: "6" }],
     });
-    saveCasualties("m.1", 6);
-    expect(casualtiesOf(monster)).toMatchObject({
+    expect(lossesOf(monster, { "m.1": 6 })).toMatchObject({
       kind: "wounds",
       max: 8,
       left: 2,
@@ -94,14 +98,15 @@ describe("Victory Points a unit gives away (rulebook p. 286)", () => {
       points: 120,
       stats: [{ W: "3", T: "4" }],
     });
-    saveCasualties("c.1", 2);
-    expect(casualtiesOf(hero)).toMatchObject({
+    expect(lossesOf(hero, { "c.1": 2 })).toMatchObject({
       kind: "wounds",
       left: 1,
       vp: 0,
     });
-    saveCasualties("c.1", 3);
-    expect(casualtiesOf(hero)).toMatchObject({ destroyed: true, vp: 120 });
+    expect(lossesOf(hero, { "c.1": 3 })).toMatchObject({
+      destroyed: true,
+      vp: 120,
+    });
   });
 });
 

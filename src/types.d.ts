@@ -693,6 +693,9 @@ export type ResolvedMagicItem = MagicItem & {
 /** A combat weapon resolved for a unit. */
 export interface ResolvedWeapon {
   name: string;
+  /** Its rules, parsed (withParsedRules). Optional only for the combat
+   * card's rows before withRuleFlags; every resolved weapon has it */
+  parsedRules?: WeaponRule[];
   /** Used only on the turn its wielder charged (a lance) */
   chargeOnly?: boolean;
   s: string;
@@ -725,6 +728,8 @@ export interface ResolvedWeapon {
 
 /** A shooting weapon resolved for a unit. */
 export type ResolvedShootingWeapon = RangedWeapon & {
+  /** Its rules, parsed (withParsedRules) */
+  parsedRules: WeaponRule[];
   magical: boolean;
   attacks: string | null;
   /** Set when the weapon belongs to a mount's crew (uses the crew's BS). */

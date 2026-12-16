@@ -5,6 +5,8 @@
  * What each rune does is data on its item (`rune`, `runeMod`, `statMods`).
  */
 
+import { withParsedRules } from "./weapon-rules.js";
+
 /**
  * How many of each rune a list gives (Old World Builder's `amount`, or the
  * rune named again), keyed by name without a footnote mark ("Rune of Fury*")
@@ -60,7 +62,7 @@ function inscribe(base, runes) {
   const notes = runes
     .filter(({ item }) => !item.runeMod && !item.statMods && !item.ranged)
     .map(({ item }) => `${item.name}: ${item.effect}`);
-  return {
+  return withParsedRules({
     ...base,
     name: `Runic ${base.name}`,
     s,
@@ -71,7 +73,7 @@ function inscribe(base, runes) {
       ...notes,
     ],
     magical: true,
-  };
+  });
 }
 
 /**
@@ -134,7 +136,8 @@ export function applyRunes({ items, magicItems, weapons, shootingWeapons }) {
       magical: true,
       attacks: null,
       crewName: "champion",
-    }));
+    }))
+    .map(withParsedRules);
   shootingWeapons = [
     ...shootingWeapons.filter((w) => !thrown.some((t) => t.name === w.name)),
     ...thrown,

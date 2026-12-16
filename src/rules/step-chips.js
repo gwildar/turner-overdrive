@@ -7,11 +7,7 @@
  *   const info = stepInfo(army, "declare-charges", "movement");
  */
 import { itemTypeEntry } from "../data/item-types.js";
-import {
-  yourRulesAt,
-  inMagicPanel,
-  opponentRulesIn,
-} from "../context/special-rules-context.js";
+import { yourRulesAt, inMagicPanel, opponentRulesIn } from "./rules-at-step.js";
 import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "../utils/characters.js";
 import { findRule } from "../data/special-rules.js";

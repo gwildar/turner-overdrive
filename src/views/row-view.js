@@ -5,7 +5,7 @@
  */
 import { unitNameParts } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
-import { takeUnitChips } from "../views/chip-coverage.js";
+import { takeUnitChips } from "./chip-coverage.js";
 import { unitEffects } from "../rules/effects.js";
 
 /**

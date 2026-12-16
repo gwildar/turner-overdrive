@@ -388,7 +388,7 @@ function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
 }
 
 /** Magic weapon markers for a weapon with Magical Attacks */
-export const MAGIC_TAGS = { inline: "", rules: ["Magical Attacks"] };
+export const MAGIC_TAGS = { markers: [], rules: ["Magical Attacks"] };
 
 /**
  * Champions (Lordling, Herald…): their own stats where they differ from
@@ -400,12 +400,12 @@ export const MAGIC_TAGS = { inline: "", rules: ["Magical Attacks"] };
  */
 function championProfiles(unit, champions, rankAndFile) {
   const ownWeapons = getChampionWeapons(unit);
-  /** @type {{ inline: string, rules: string[] } | null} */
+  /** @type {import("../types").WeaponTags | null} */
   let tags = null;
   if (ownWeapons)
     tags = ownWeapons.some(isWeaponMagical)
       ? MAGIC_TAGS
-      : { inline: "", rules: [] };
+      : { markers: [], rules: [] };
   // its runes' changes (a Veteran's Rune of Speed: +1 I), to a maximum of 10
   const mods = unit.championRunes?.statMods ?? [];
   /** @param {string} stat @param {any} value */

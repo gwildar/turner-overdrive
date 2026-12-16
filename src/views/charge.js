@@ -12,7 +12,7 @@ import { plainLabel } from "../utils/unit-name.js";
 import { getStepInfo, cover } from "./chip-coverage.js";
 import { chipsForNames, plainChip } from "../rules/step-chips.js";
 import { movesUnit } from "../rules/effects.js";
-import { rowOf, joinedRow, effectsBands } from "../context/row-view.js";
+import { rowOf, joinedRow, effectsBands } from "./row-view.js";
 import { renderPanel } from "../widgets/render.js";
 import {
   chargeFlags,

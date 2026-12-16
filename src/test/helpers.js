@@ -2,7 +2,7 @@ import { partial, defined } from "./typed.js";
 import { PHASES } from "../phases.js";
 import { stepInfo, opponentPhaseInfo } from "../rules/step-chips.js";
 import { setStepInfo } from "../views/chip-coverage.js";
-import { renderCombatWeaponsContext } from "../context/combat-card.js";
+import { renderCombatWeaponsContext } from "../views/combat-card.js";
 import { byId } from "../dom.js";
 import { importArmy } from "../army.js";
 import {

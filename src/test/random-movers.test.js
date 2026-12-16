@@ -5,9 +5,9 @@ import { bbToList } from "../parsers/from-battle-builder.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { randomMovement } from "../utils/movement.js";
 import { isDiceMovement } from "../parsers/resolve.js";
-import { renderRandomMoverContext } from "../context/random-mover.js";
+import { renderRandomMoverContext } from "../views/random-mover.js";
 import { renderChargeContext } from "../views/charge.js";
-import { renderMovementStatsContext } from "../context/movement.js";
+import { renderMovementStatsContext } from "../views/movement.js";
 
 const army = (factionId, units) =>
   parseArmyList(bbToList({ factionId, units }, catalog));

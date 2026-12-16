@@ -107,7 +107,7 @@ describe("weaponHasRule: a weapon's rule by name, as hasRule reads a unit's", ()
   });
 
   it("no code finds these weapon rules with its own regex", () => {
-    const code = ["src/context/shooting.js", "src/parsers/resolve.js"]
+    const code = ["src/views/shooting.js", "src/parsers/resolve.js"]
       .map((f) => fs.readFileSync(f, "utf8"))
       .join("\n");
     expect(code).not.toMatch(

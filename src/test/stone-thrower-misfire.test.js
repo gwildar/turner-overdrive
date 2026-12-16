@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { parseArmyList } from "../army.js";
-import { renderShootingContext } from "../context/shooting.js";
+import { renderShootingContext } from "../views/shooting.js";
 import { RANGED_WEAPONS, MISFIRE_TABLES } from "../data/weapons.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 

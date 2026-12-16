@@ -2,7 +2,7 @@
  * Which magic items matter at a step of your turn, or a phase of your
  * opponent's
  */
-import { MAGIC_STEPS } from "../context/special-rules-context.js";
+import { MAGIC_STEPS } from "./rules-at-step.js";
 import { itemTypeEntry } from "../data/item-types.js";
 
 /**

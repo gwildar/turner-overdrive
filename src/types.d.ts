@@ -976,14 +976,14 @@ export interface Army {
 }
 
 // ─── Combat and step panels ────────────────────────────────────────────────
-// What the builders in context/combat-data.js and context/shooting.js hand
+// What the builders in rules/combat-data.js and views/shooting.js hand
 // to the renderers. Values come from profiles, so most are strings ("4",
 // "?" when unknown, "-" for none).
 
 /** A weapon line's markers (AB(n), S+1) and rules (Magical, Poisoned Attacks) */
 export interface WeaponTags {
-  /** Markers shown on the weapon line (AB(1), S+1). */
-  inline: string;
+  /** Markers shown on the weapon line ("AB(1)", "S+1"). */
+  markers: string[];
   /** Rules shown underneath, each a link with its icon ("Magical Attacks"). */
   rules: string[];
 }
@@ -1273,7 +1273,7 @@ export interface BoundSpell {
   powerLevel?: number;
 }
 
-/** A spell a model can cast (src/context/combat-spells.js). */
+/** A spell a model can cast (src/rules/combat-spells.js). */
 export interface CombatSpell {
   name: string;
   type: SpellType;
@@ -1290,7 +1290,7 @@ export interface CombatSpell {
   } | null;
 }
 
-/** A unit's state this game, for scoring (src/context/casualties.js). */
+/** A unit's state this game, for scoring (src/rules/casualties.js). */
 export interface UnitStatus {
   fleeing?: boolean;
   /** Destroyed or fled off the battlefield */
@@ -1333,7 +1333,7 @@ export interface Casualties {
   crew?: { max: number; lost: number; left: number };
 }
 
-/** A unit's Blessing of the Lady (src/context/blessing.js). */
+/** A unit's Blessing of the Lady (src/rules/blessing.js). */
 export interface BlessingState {
   /** Has it now */
   has: boolean;
@@ -1522,13 +1522,13 @@ export interface Step {
   rules: string[];
   /** A rule shown above everything else on the step, always visible. */
   pinnedRule?: string;
-  /** Your turn: the panels it shows, in order (src/context/panels.js) */
+  /** Your turn: the panels it shows, in order (src/views/panels.js) */
   panels?: { id: PanelId; when?: PanelWhen }[];
   /** Shown only when one of these holds (no empty step) */
   shownWhen?: PanelWhen;
 }
 
-/** A panel a step can show: src/context/panels.js */
+/** A panel a step can show: src/views/panels.js */
 export type PanelId =
   | "special-features"
   | "start-of-turn-rolls"

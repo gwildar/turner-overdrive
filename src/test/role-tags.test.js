@@ -5,7 +5,7 @@
 import { describe, it, expect } from "vitest";
 import { loadArmy } from "./helpers.js";
 import { defined, findAll } from "./typed.js";
-import { movementStatsView } from "../context/movement.js";
+import { movementStatsView } from "../views/movement.js";
 import { renderPanel } from "../widgets/render.js";
 import { roleTags } from "../utils/roles.js";
 

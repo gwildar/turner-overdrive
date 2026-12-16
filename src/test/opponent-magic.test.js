@@ -2,7 +2,7 @@ import { defined } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { PHASES } from "../phases.js";
 import { opponentPhaseInfo } from "../rules/step-chips.js";
-import { renderOpponentMagicPanel } from "../context/magic.js";
+import { renderOpponentMagicPanel } from "../views/magic.js";
 import { loadArmy } from "./helpers.js";
 
 const phase = (id) => defined(PHASES.find((p) => p.id === id));

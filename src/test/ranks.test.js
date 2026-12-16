@@ -9,7 +9,7 @@ import {
   joinsRanks,
 } from "../utils/ranks.js";
 import { formationOf } from "../rules/formation.js";
-import { warbandLd, buildCombatEntries } from "../context/combat-data.js";
+import { warbandLd, buildCombatEntries } from "../rules/combat-data.js";
 import {
   saveFormationWidth,
   saveCasualties,

@@ -6,7 +6,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
 import { loadArmy } from "./helpers.js";
 import { getAllSubPhases } from "../phases.js";
-import { stepShown, PANELS } from "../context/panels.js";
+import { stepShown, PANELS } from "../views/panels.js";
 import { saveRound } from "../state.js";
 
 beforeEach(() => localStorage.clear());

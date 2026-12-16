@@ -10,7 +10,7 @@ import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId } from "../dom.js";
 import { renderPanel } from "../widgets/render.js";
-import { rowOf } from "../context/row-view.js";
+import { rowOf } from "../views/row-view.js";
 import { screenFrame, screenTitle } from "../widgets/screen.js";
 
 const DEPLOYMENT_RULE_IDS = [

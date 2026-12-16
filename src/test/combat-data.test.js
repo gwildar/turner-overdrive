@@ -5,9 +5,9 @@ import { loadArmy } from "./helpers.js";
 import {
   buildCombatEntries,
   staticCombatResult,
-} from "../context/combat-data.js";
-import { buildCombatLeadershipData } from "../context/leadership-data.js";
-import { buildDefensiveStatsEntries } from "../context/your-units-data.js";
+} from "../rules/combat-data.js";
+import { buildCombatLeadershipData } from "../rules/leadership-data.js";
+import { buildDefensiveStatsEntries } from "../rules/your-units-data.js";
 import { saveCharacterAssignments } from "../state.js";
 
 describe("buildCombatEntries", () => {

@@ -6,6 +6,73 @@ import { CORE_RULESET, lookupItem, normaliseItemName } from "./resolve.js";
 /** @typedef {import("./resolve.js").Ruleset} Ruleset */
 
 /**
+ * The list's magic combat weapon, if it has one (not a champion's)
+ * @param {string[]} magicItemNames
+ * @param {Ruleset} ruleset
+ * @returns {import("../types").ResolvedWeapon | null}
+ */
+function magicCombatWeapon(magicItemNames, ruleset) {
+  for (const itemName of magicItemNames) {
+    if (itemName.toLowerCase().includes("(champion)")) continue;
+    const mi = lookupItem(itemName, ruleset);
+    if (mi?.type === "weapon" && mi.s && mi.phases?.includes("combat"))
+      return {
+        name: mi.name,
+        s: mi.s,
+        ap: mi.ap || "—",
+        rules: mi.rules ?? [],
+        notes: mi.notes ?? [],
+        magical: true,
+        attacks: mi.attacks || null,
+        reservedAttacks: mi.reservedAttacks || null,
+      };
+  }
+  return null;
+}
+
+/**
+ * A mundane weapon's rows
+ * @param {any} weapon - a weapon of the table, with its army's changes
+ * @returns {import("../types").ResolvedWeapon[]}
+ */
+function weaponRowsOf(weapon) {
+  // a weapon with two profiles (a polearm): a row each, the unit
+  // choosing one when its combat is chosen
+  if (weapon.profiles)
+    return weapon.profiles.map((/** @type {any} */ p) => ({
+      name: p.name,
+      s: p.s,
+      ap: p.ap || "—",
+      rules: [...(p.rules || []), ...(weapon.rules || [])],
+      notes: [...(p.notes ?? []), ...(weapon.notes ?? [])],
+      magical: false,
+      attacks: p.attacks ?? null,
+      reservedAttacks: null,
+      choiceOf: weapon.name,
+      ...(weapon.chargeOnly ? { chargeOnly: true } : {}),
+    }));
+  return [
+    {
+      name: weapon.name,
+      s: weapon.s,
+      ap: weapon.ap || "—",
+      rules: weapon.rules || [],
+      notes: weapon.notes ?? [],
+      magical: false,
+      attacks: weapon.attacks || null,
+      reservedAttacks: weapon.reservedAttacks || null,
+      ...(weapon.chargeOnly ? { chargeOnly: true } : {}),
+      ...(weapon.attacksFrom ? { attacksFrom: weapon.attacksFrom } : {}),
+      ...(weapon.bonusAttacks ? { bonusAttacks: weapon.bonusAttacks } : {}),
+      ...(weapon.optionalAttacks
+        ? { optionalAttacks: weapon.optionalAttacks }
+        : {}),
+      ...(weapon.autoHit ? { autoHit: true } : {}),
+    },
+  ];
+}
+
+/**
  * Resolve combat weapons from equipment strings
  * @param {string[]} equipmentStrings - e.g. ["Hand weapon", "Lance", "Shield"]
  * @param {string[]} magicItemNames - magic item names that may include weapons
@@ -19,29 +86,13 @@ export function resolveWeapons(
   { army = "" } = {},
 ) {
   const weaponMap = ruleset.combatWeapons;
+  /** @type {import("../types").ResolvedWeapon[]} */
   const weapons = [];
   const seen = new Set();
 
-  // Check for magic weapons first (skip champion-only items)
-  for (const itemName of magicItemNames) {
-    if (itemName.toLowerCase().includes("(champion)")) continue;
-    const mi = lookupItem(itemName, ruleset);
-    if (mi?.type === "weapon" && mi.s && mi.phases?.includes("combat")) {
-      const weapon = {
-        name: mi.name,
-        s: mi.s,
-        ap: mi.ap || "—",
-        rules: mi.rules ?? [],
-        notes: mi.notes ?? [],
-        magical: true,
-        attacks: mi.attacks || null,
-        reservedAttacks: mi.reservedAttacks || null,
-      };
-      weapons.push(weapon);
-      seen.add(mi.name);
-      return weapons; // Magic weapon replaces mundane weapons
-    }
-  }
+  // a magic weapon replaces mundane weapons
+  const magic = magicCombatWeapon(magicItemNames, ruleset);
+  if (magic) return [magic];
 
   // Then check equipment strings for mundane weapons
   for (const equipStr of equipmentStrings) {
@@ -60,43 +111,7 @@ export function resolveWeapons(
       };
       if (seen.has(weapon.name)) continue;
       seen.add(weapon.name);
-      // a weapon with two profiles (a polearm): a row each, the unit
-      // choosing one when its combat is chosen
-      if (weapon.profiles) {
-        for (const p of weapon.profiles)
-          weapons.push({
-            name: p.name,
-            s: p.s,
-            ap: p.ap || "—",
-            rules: [...(p.rules || []), ...(weapon.rules || [])],
-            notes: [...(p.notes ?? []), ...(weapon.notes ?? [])],
-            magical: false,
-            attacks: p.attacks ?? null,
-            reservedAttacks: null,
-            choiceOf: weapon.name,
-            ...(weapon.chargeOnly ? { chargeOnly: true } : {}),
-          });
-        continue;
-      }
-      {
-        weapons.push({
-          name: weapon.name,
-          s: weapon.s,
-          ap: weapon.ap || "—",
-          rules: weapon.rules || [],
-          notes: weapon.notes ?? [],
-          magical: false,
-          attacks: weapon.attacks || null,
-          reservedAttacks: weapon.reservedAttacks || null,
-          ...(weapon.chargeOnly ? { chargeOnly: true } : {}),
-          ...(weapon.attacksFrom ? { attacksFrom: weapon.attacksFrom } : {}),
-          ...(weapon.bonusAttacks ? { bonusAttacks: weapon.bonusAttacks } : {}),
-          ...(weapon.optionalAttacks
-            ? { optionalAttacks: weapon.optionalAttacks }
-            : {}),
-          ...(weapon.autoHit ? { autoHit: true } : {}),
-        });
-      }
+      weapons.push(...weaponRowsOf(weapon));
     }
   }
 

@@ -160,6 +160,80 @@ function groupChips(unitIds, shared = new Set(), specific = new Set()) {
 }
 
 /**
+ * A shooting unit's row: its crews, its weapon rules and its weapons
+ * @param {ShootingGroup} group
+ * @param {import("../../types").Army} army
+ * @returns {import("../../types").RowView}
+ */
+function groupRow(group, army) {
+  const unit =
+    group.unitIds.length === 1 || group.host
+      ? army.units.find((u) => u.id === group.unitIds[0])
+      : undefined;
+  return {
+    unitId: group.unitIds[0] ?? `shoot:${group.name}`,
+    ...unitNameParts({
+      name: group.name,
+      strength: group.strength,
+      merged: group.merged,
+      customName: group.customName,
+    }),
+    icons: unit ? roleTags(unit) : "",
+    pills: [],
+    lines: group.others?.length
+      ? [
+          {
+            text: group.others
+              .map((r) => `${r.crewName ?? "Unit"}${r.bs ? ` BS${r.bs}` : ""}`)
+              .join(", "),
+            tint: /** @type {const} */ ("muted"),
+          },
+        ]
+      : [],
+    chips: groupChips(group.unitIds, group.sharedRules, group.specificRules),
+    bands: [
+      {
+        kind: /** @type {const} */ ("weapons"),
+        weapons: group.weapons.map((r) => weaponLine(r, group)),
+      },
+    ],
+    joined: [],
+  };
+}
+
+/**
+ * The units that shoot without a weapon of their own
+ * @param {import("../../types").ShootingRow[]} otherRows
+ * @returns {import("../../types").RowView}
+ */
+function otherRow(otherRows) {
+  return {
+    unitId: "shoot:other",
+    name: "Other",
+    icons: "",
+    pills: [],
+    lines: [
+      {
+        text: otherRows
+          .map(
+            (r) =>
+              unitLabel({
+                name: r.unitName,
+                strength: r.strength,
+                merged: r.merged,
+                customName: r.customName,
+              }) + (r.bs ? ` BS${r.bs}` : ""),
+          )
+          .join(", "),
+      },
+    ],
+    chips: [],
+    bands: [],
+    joined: [],
+  };
+}
+
+/**
  * Your shooting units and their weapons. As a charge reaction (your
  * opponent's Movement phase): titled Stand & Shoot, without Cumbersome
  * weapons, which can't be used for it.
@@ -200,43 +274,7 @@ export function shootingView(army, { chargeReaction = false } = {}) {
     group.specificRules = split.specific;
   }
   /** @type {import("../../types").RowView[]} */
-  const unitRows = [...groups.values()].map((group) => {
-    const unit =
-      group.unitIds.length === 1 || group.host
-        ? army.units.find((u) => u.id === group.unitIds[0])
-        : undefined;
-    return {
-      unitId: group.unitIds[0] ?? `shoot:${group.name}`,
-      ...unitNameParts({
-        name: group.name,
-        strength: group.strength,
-        merged: group.merged,
-        customName: group.customName,
-      }),
-      icons: unit ? roleTags(unit) : "",
-      pills: [],
-      lines: group.others?.length
-        ? [
-            {
-              text: group.others
-                .map(
-                  (r) => `${r.crewName ?? "Unit"}${r.bs ? ` BS${r.bs}` : ""}`,
-                )
-                .join(", "),
-              tint: /** @type {const} */ ("muted"),
-            },
-          ]
-        : [],
-      chips: groupChips(group.unitIds, group.sharedRules, group.specificRules),
-      bands: [
-        {
-          kind: /** @type {const} */ ("weapons"),
-          weapons: group.weapons.map((r) => weaponLine(r, group)),
-        },
-      ],
-      joined: [],
-    };
-  });
+  const unitRows = [...groups.values()].map((g) => groupRow(g, army));
 
   if (chargeReaction)
     return {
@@ -251,34 +289,7 @@ export function shootingView(army, { chargeReaction = false } = {}) {
     title: "Shooting Units",
     rows: [
       ...unitRows,
-      ...(otherRows.length
-        ? [
-            {
-              unitId: "shoot:other",
-              name: "Other",
-              icons: "",
-              pills: [],
-              lines: [
-                {
-                  text: otherRows
-                    .map(
-                      (r) =>
-                        unitLabel({
-                          name: r.unitName,
-                          strength: r.strength,
-                          merged: r.merged,
-                          customName: r.customName,
-                        }) + (r.bs ? ` BS${r.bs}` : ""),
-                    )
-                    .join(", "),
-                },
-              ],
-              chips: [],
-              bands: [],
-              joined: [],
-            },
-          ]
-        : []),
+      ...(otherRows.length ? [otherRow(otherRows)] : []),
       ...misfireRows(weaponRows),
     ],
   };

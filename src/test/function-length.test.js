@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Linter } from "eslint";
 
-const MAX_LINES = 127;
+const MAX_LINES = 98;
 
 /** @param {string} dir @returns {string[]} */
 const filesIn = (dir) =>

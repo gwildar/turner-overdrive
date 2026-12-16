@@ -172,7 +172,7 @@ export const RANGED_WEAPONS = {
       "Cumbersome",
       "Move or Shoot",
       "Multiple Wounds (D3)",
-      'This weapon shoots like a stone thrower, using the Bombardment special rule, a 5" blast template and the Black Powder Misfire table. The Multiple Wounds (D3) special rule applies only to a single model whose base lies underneath the central hole of the blast template.',
+      "Fired like a stone thrower, by Bombardment, not with the crew's BS. 5\" blast template; misfires roll on the Black Powder Misfire table. Multiple Wounds (D3) for one model only: the one under the template's central hole.",
     ],
     misfireTable: "black-powder",
     noBS: true,

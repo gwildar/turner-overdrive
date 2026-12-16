@@ -271,14 +271,6 @@ export type MagicItemType =
   /** A Bretonnian Pledge of Honour (Questing Host) */
   | "pledge";
 
-/** One of a weapon's rules, parsed: a known rule ("Armour Bane (1)" →
- * id "armour bane", param "1"), or a note (id null) */
-export interface WeaponRule {
-  text: string;
-  id: string | null;
-  param: string | null;
-}
-
 export interface WeaponProfile {
   name: string;
   s: string;

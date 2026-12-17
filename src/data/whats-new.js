@@ -5,12 +5,12 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Army List: Every Weapon and All the Kit`,
-    text: `The army list sheet shows every weapon a unit shoots with, a mount's breath included, and all the kit the list took: weapons, armour and options.`,
+    title: `Kit Some Models Carry`,
+    text: `When only some of a unit's models take a weapon or a shield (3 Pistols and 4 Shields among 20 Brigands), the combat card, the shooting panel and the army list sheet say how many carry it, from Old World Builder and Battle Builder lists alike.`,
   },
   {
-    title: `Army List: Mounts' Own Kit`,
-    text: `A mount shows its own kit on the army list sheet: the Great Spirit Longma's Crown of horns, a Black Dragon's Wicked claws and Serrated maw.`,
+    title: `Mixed Units`,
+    text: `Units of different models are counted as the list builds them: a Tomb Kings cohort's Warriors and Archers, a Primal Warherd's Gors and Ungors, Packmasters beside their rats. Each kind has its own row, weapons and save, and Motley Crew uses the majority's armour.`,
   },
 ];
 
@@ -26,11 +26,7 @@ export const WHATS_NEW_FIXES = [
   `Prince Ulther's Dragon Company is 4 models (Ulther, Borri, the standard bearer and the musician) and the troopers you add, not 1: casualties, ranks and Unit Strength count them, and the trooper row says how many.`,
   `Models a list counts: Packmasters take their Whip or Things-catcher (not the Giant Rats or Rat Ogres) and count towards the unit's models; Giant Slayers show how many there are, and no row when there are none; a Third Giant Wolf and extra Tomb Guard Crew add to the chariot's or Warsphinx's row.`,
   `Motley Crew: a unit where only some models carry shields has the majority's save, with the others' beside it ("AS:6+ (4: 5+)"), and the rule reminds you of armour and casualties when it's shot at and in combat.`,
-  `Kit only some of a unit's models carry (Old World Builder's counts: 3 Pistols, 8 Great weapons) shows on the combat card, the shooting panel and the army list sheet, with how many carry it.`,
   `An Empire Engineer from a Battle Builder list has the Empire Engineer's profile, not the Dwarf Engineer's.`,
   `A Plague Drone's Rot Fly fights with hand weapons, not the Vampire Counts' AP -1 Filth-encrusted Claws.`,
   `Renegade Daemons (v1.5.2.1 draft): a Rot Fly may make all its attacks with its Venom Sting, not just one a turn.`,
-  `A shooting weapon's rules no longer show in the combat steps (Irondrakes, Chameleon Skinks).`,
-  `The Gyrocopter and Gyrobomber have the Dwarf Steam Gun (S3, AP -1), not the Empire one, from a Battle Builder list too.`,
-  `A Dragon Mage has its dragon's Dragon Fire.`,
 ];

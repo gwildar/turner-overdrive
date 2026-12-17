@@ -152,6 +152,8 @@ const UNITS = {
       optionalRules: [],
       // the list names whose each weapon is ("Dragonblade (Prince Ulther)")
       perModelKit: true,
+      // Ulther, Borri, and two troopers: his standard bearer and musician
+      baseModels: 4,
     },
     stats: [
       {
@@ -207,6 +209,10 @@ const UNITS = {
         Ld: "9",
         WS: "4",
         Name: "Dragon Company trooper",
+        // the standard bearer and musician, and any the list adds
+        count: 2,
+        countedBy: ["dragon company trooper"],
+        addsModels: true,
         as: 5,
         "Magic-Res": "-1",
         equipment: [

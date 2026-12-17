@@ -125,8 +125,9 @@ const identityOf = (u, stats, army, added) => ({
   // a name the player gave the unit, shown as written (not pluralised)
   customName: Boolean(u.customName),
   category: u.category,
-  // with the models its counted options add (2 Packmasters)
-  strength: u.strength + added,
+  // at least its smallest size (a list may give none), with the models
+  // its counted options add (2 Packmasters)
+  strength: Math.max(u.strength, stats[0]?.baseModels ?? 0) + added,
   points: u.points,
 });
 

@@ -54,6 +54,18 @@ describe("from the rules comparison (npm run compare:rules)", () => {
     });
   });
 
+  it("Filth-encrusted Claws: AP -1 and poisoned (a Vampire Counts unit's), a hand weapon in a Daemons list (a Rot Fly's)", () => {
+    expect(resolveWeapons(["Filth-encrusted claws"], [])[0]).toMatchObject({
+      ap: "-1",
+      rules: ["Poisoned Attacks"],
+    });
+    expect(
+      resolveWeapons(["Filth-encrusted claws"], [], undefined, {
+        army: "daemons-of-chaos",
+      })[0],
+    ).toMatchObject({ s: "S", ap: "—", rules: [] });
+  });
+
   it("a polearm's two profiles are rows the unit chooses between", () => {
     const rows = resolveWeapons(["Hand weapons", "polearms"], []).filter(
       (w) => w.choiceOf === "Polearm",

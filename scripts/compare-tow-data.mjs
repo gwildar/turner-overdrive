@@ -3,7 +3,7 @@
 //
 // Usage:
 //   npm run crawl:rules            # take a snapshot first (~50 min)
-//   npm run compare:rules [-- --input ~/tow-rules] [-- --since 2026-06-10]
+//   npm run compare:rules [-- --input ~/tow-rules] [-- --since 2026-12-17]
 //                         [-- --repo <app checkout>] [-- --output <dir>]
 //
 // Reads the raw snapshot written by crawl-tow-rules.mjs and the app's data
@@ -125,16 +125,27 @@ function collect(dirs, type) {
 /**
  * Split equipment text into singular item names: "Hand weapons, shields and
  * light armour" → ["hand weapon", "shield", "light armour"]. Per-model labels
- * in multi-model units ("Crew: hand weapons") are dropped.
+ * in multi-model units ("Crew: hand weapons") are dropped, and so are the
+ * app's disambiguating key suffixes ("fiery breath {dark elves}").
  */
 const equipmentList = (s) =>
   String(s)
-    // "Sharp stuff (counts as hand weapons and throwing weapons)" → also
-    // list what it counts as, so those items aren't lost with the brackets.
-    .replace(/\(counts as (?:an? )?([^)]*)\)/gi, ", $1")
+    // "Sharp stuff (counts as hand weapons and throwing weapons)" → what it
+    // counts as. The name alone can clash with a different weapon: the
+    // Gorebeast's goring horns count as a hand weapon, the Chaos Dwarfs'
+    // Goring Horns weapon is S+1 AP -3.
+    .replace(
+      /([^,:\n]*)\(counts as (?:an? )?([^)]*)\)/gi,
+      // Keep a list before it: "Troll vomit and calloused hides (counts as…)"
+      (_, before, what) => {
+        const and = before.toLowerCase().lastIndexOf(" and ");
+        return `${and < 0 ? "" : before.slice(0, and)}, ${what}`;
+      },
+    )
     .split(/,|\band\b|\n/)
     .map((x) =>
       key(x)
+        .replace(/\s*\{.*?\}/g, "")
         .replace(/^.*?:\s*/, "")
         .replace(/\s*\(.*?\)/g, "")
         .replace(/^(a|an|d3|d6)\s+/, "")
@@ -243,19 +254,27 @@ async function compareUnits() {
     })),
   );
 
+  // Profile names, singular: the site sometimes writes a character's
+  // profile in the plural ("Outcast Wizards").
+  const profileKey = (n) => key(n).replace(/s$/, "");
+  // Site entries by slug, for units whose models the site lists as entries
+  // of their own (the Wood Elf Beast Pack's beasts, the Skaven Packmaster)
+  // and leaves out of the unit's entry.
+  // Those entries are only on the army pages.
+  const siteBySlug = new Map(
+    collect(["army"], "armyListEntry")
+      .filter((s) => s.unitProfile)
+      .map((s) => [s.slug, s]),
+  );
+  const siblingProfile = (name) =>
+    siteBySlug
+      .get(key(name).replace(/\s+/g, "-"))
+      ?.unitProfile.find((p) => profileKey(p.Name) === profileKey(name));
+
   const units = [];
   for (const { e, k, app } of matched) {
     const changes = [];
-    const appByName = new Map(app.map((p) => [key(p.Name), p]));
-    for (const sp of e.unitProfile) {
-      const ap = appByName.get(key(sp.Name));
-      if (!ap) {
-        changes.push({
-          kind: "profile",
-          what: `site has profile "${sp.Name}"; app doesn't`,
-        });
-        continue;
-      }
+    const compareStats = (sp, ap) => {
       for (const c of CHARACTERISTICS)
         if (String(sp[c] ?? "").trim() !== String(ap[c] ?? "").trim())
           changes.push({
@@ -264,21 +283,37 @@ async function compareUnits() {
             app: ap[c],
             site: sp[c],
           });
+    };
+    const appByName = new Map(app.map((p) => [profileKey(p.Name), p]));
+    for (const sp of e.unitProfile) {
+      const ap = appByName.get(profileKey(sp.Name));
+      if (!ap) {
+        changes.push({
+          kind: "profile",
+          what: `site has profile "${sp.Name}"; app doesn't`,
+        });
+        continue;
+      }
+      compareStats(sp, ap);
     }
-    const siteNames = new Set(e.unitProfile.map((p) => key(p.Name)));
-    for (const ap of app)
-      if (!siteNames.has(key(ap.Name)))
+    const siteNames = new Set(e.unitProfile.map((p) => profileKey(p.Name)));
+    for (const ap of app) {
+      if (siteNames.has(profileKey(ap.Name))) continue;
+      const sp = siblingProfile(ap.Name);
+      if (sp) compareStats(sp, ap);
+      else
         changes.push({
           kind: "profile",
           what: `app has profile "${ap.Name}"; site doesn't`,
         });
+    }
 
-    // Troop type
+    // Troop type (an entry with no profiles of its own has none)
     const siteTypes = (e.troopType || [])
       .map((t) => troopMap[t.sys?.id]?.code ?? "?")
       .sort();
     const appTypes = [...(app[0]?.troopType || [])].sort();
-    if (siteTypes.join() !== appTypes.join())
+    if (e.unitProfile.length && siteTypes.join() !== appTypes.join())
       changes.push({
         kind: "troop type",
         what: "troop type",
@@ -413,11 +448,18 @@ async function compareSpells() {
 // Weapons
 // ---------------------------------------------------------------------------
 
-// The site writes "N/A" where the app writes "Template" (range) or "—" (AP).
+// The site writes "N/A" where the app writes "Template" (range) or "—" (AP),
+// and puts a conditional value in brackets ("-1(-2)": the halberd's AP on
+// the charge) that the app keeps in a note.
 const weaponVal = (s) =>
   ["na", "n/a", "template", "-", ""].includes(val(s))
     ? "-"
-    : val(s).replace(/"/g, "");
+    : val(s)
+        .replace(/"/g, "")
+        .replace(/(.)\(.*\)$/, "$1");
+// "*" on the site: the value is in the notes (Fiery Breath's S = Wounds left).
+const sameWeaponVal = (site, app) =>
+  val(site) === "*" || weaponVal(site) === weaponVal(app);
 
 async function compareWeapons() {
   const { RANGED_WEAPONS, COMBAT_WEAPONS } = await appModule(
@@ -440,8 +482,8 @@ async function compareWeapons() {
     if (!cands.length) continue;
     const matches = (s) =>
       (a.kind === "combat" || weaponVal(s.range) === weaponVal(a.range)) &&
-      weaponVal(s.strength) === weaponVal(a.s) &&
-      weaponVal(s.armourPiercing) === weaponVal(a.ap);
+      sameWeaponVal(s.strength, a.s) &&
+      sameWeaponVal(s.armourPiercing, a.ap);
     if (cands.some(matches)) same++;
     else
       diffs.push(
@@ -466,7 +508,11 @@ async function compareWeapons() {
       .replace(/\s*\(.*\)$/, "")
       .trim();
   const known = new Set([
-    ...app.flatMap((a) => [base(a.name)]),
+    ...app.flatMap((a) => [
+      base(a.name),
+      // Profiles of a weapon (the Great Blade's Scything Blow)
+      ...(a.profiles || []).map((p) => base(p.name)),
+    ]),
     ...Object.keys({ ...RANGED_WEAPONS, ...COMBAT_WEAPONS }).map(base),
     ...MAGIC_ITEMS.map((i) => base(i.name)),
   ]);
@@ -474,7 +520,12 @@ async function compareWeapons() {
     ...new Set(
       site
         .map((s) => s.name)
-        .filter((n) => !/renegade/i.test(n) && !known.has(base(n)))
+        .filter(
+          (n) =>
+            !/renegade/i.test(n) &&
+            // "Two Hand Weapons/Additional Hand Weapon": one name for both
+            !n.split("/").some((part) => known.has(base(part))),
+        )
         .map((n) => n.replace(/\s*\(?profile\)?\s*$/i, "")),
     ),
   ].sort();
@@ -703,7 +754,9 @@ async function main() {
   if (!fs.existsSync(RAW))
     throw new Error(`No snapshot at ${INPUT} — run npm run crawl:rules first`);
   const meta = readJson(path.join(INPUT, "meta.json"));
-  const since = arg("--since", "2026-06-10");
+  // Rules edited on the site up to this date have been checked against the
+  // app's text (last: the 2026-12-17 snapshot).
+  const since = arg("--since", "2026-12-17");
   const [units, spells, weapons, items, rules] = [
     await compareUnits(),
     await compareSpells(),

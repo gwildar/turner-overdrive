@@ -1485,11 +1485,16 @@ export const COMBAT_WEAPONS = {
   },
 
   // ─── Vampire Counts Weapons ──────────────────────────────────────────
+  // a Vampire Counts unit's; a Plague Drone's Rot Fly's count as hand
+  // weapons (byArmy: the list's army)
   "filth-encrusted claws": {
     name: "Filth-encrusted Claws",
     s: "S",
     ap: "-1",
     rules: ["Poisoned Attacks"],
+    byArmy: {
+      "daemons-of-chaos": { ap: "—", rules: [] },
+    },
   },
   "filth-encrusted talons": {
     name: "Filth-encrusted Talons",

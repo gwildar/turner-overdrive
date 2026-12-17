@@ -7,7 +7,7 @@ import {
   resolveWeapons,
   resolveMagicShootingWeapons,
 } from "../parsers/weapons.js";
-import { resolveStats } from "../parsers/resolve.js";
+import { resolveStats, getRuleset } from "../parsers/resolve.js";
 import { computeArmourSave } from "../parsers/defences.js";
 import { fightersOf } from "../parsers/profiles.js";
 import { findMagicWeapon } from "../parsers/fighter-weapons.js";
@@ -64,6 +64,34 @@ describe("from the rules comparison (npm run compare:rules)", () => {
         army: "daemons-of-chaos",
       })[0],
     ).toMatchObject({ s: "S", ap: "—", rules: [] });
+  });
+
+  it("Venom Sting: one Rot Fly attack a turn, every attack in the Daemons v1.5.2.1 draft", () => {
+    const sting = (/** @type {any} */ ruleset) =>
+      resolveWeapons(["Venom sting"], [], ruleset, {
+        army: "daemons-of-chaos",
+      })[0];
+    expect(sting(getRuleset("doc-renegade", "v1.5"))).toMatchObject({
+      reservedAttacks: 1,
+    });
+    const draft = sting(getRuleset("doc-renegade", "v1.5.2.1"));
+    expect(draft).toMatchObject({
+      s: "S",
+      ap: "-1",
+      rules: ["Armour Bane (1)"],
+    });
+    expect(draft.reservedAttacks ?? null).toBeNull();
+    expect(draft.notes ?? []).toEqual([]);
+  });
+
+  it("Renegade Plague Drones: hand weapons (not filth-encrusted claws), Regeneration (5+) on every profile", () => {
+    const stats = resolveStats(
+      "plague-drones-of-nurgle-renegade",
+      "Plague Drones of Nurgle",
+      getRuleset("doc-renegade", "v1.5.2.1"),
+    );
+    expect(stats[0].equipment).not.toContain("Filth-encrusted claws");
+    expect(stats.map((p) => p.Regen)).toEqual(["5+", "5+", "5+"]);
   });
 
   it("a polearm's two profiles are rows the unit chooses between", () => {

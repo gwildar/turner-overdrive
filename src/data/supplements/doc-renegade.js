@@ -503,12 +503,7 @@ const SUPPLEMENT = {
           "Skirmishers",
           "Swiftstride",
         ],
-        equipment: [
-          "Plagueswords",
-          "death's heads",
-          "Filth-encrusted claws",
-          "hand weapons",
-        ],
+        equipment: ["Plagueswords", "death's heads", "hand weapons"],
         troopType: ["MCa"],
         magic: [],
         optionalRules: ["Plague Proboscis", "Venom Sting"],
@@ -525,7 +520,7 @@ const SUPPLEMENT = {
           Ld: "7",
           WS: "3",
           Name: "Plaguebearer",
-          Regen: "6+",
+          Regen: "5+",
           Fly: "9",
         },
         {
@@ -539,7 +534,7 @@ const SUPPLEMENT = {
           Ld: "7",
           WS: "3",
           Name: "Plagueridden",
-          Regen: "6+",
+          Regen: "5+",
           Fly: "9",
         },
         {
@@ -553,7 +548,7 @@ const SUPPLEMENT = {
           Ld: "-",
           WS: "3",
           Name: "Rot Fly",
-          Regen: "6+",
+          Regen: "5+",
           Fly: "9",
         },
       ],
@@ -1471,6 +1466,14 @@ const SUPPLEMENT = {
     },
   },
   combat_weapons: {
+    // the v1.5.2.1 hotfix strikes the note: a Rot Fly may make every attack
+    // with it, not just one a turn
+    "venom sting": {
+      name: "Venom Sting",
+      s: "S",
+      ap: "-1",
+      rules: ["Armour Bane (1)"],
+    },
     plaguesword: {
       name: "Plaguesword",
       s: "S",

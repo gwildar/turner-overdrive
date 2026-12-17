@@ -1,0 +1,207 @@
+{
+  "name": "Wild Herd",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "beastmen-brayherds",
+  "characters": [],
+  "core": [
+    {
+      "name_en": "Primal Warherd",
+      "name_cn": "Primal Warherd",
+      "name_de": "Urtümliche Kriegsherde",
+      "name_es": "Primal Warherd",
+      "name_fr": "Harde de Guerre Primordiale",
+      "id": "primal-warherd.cujjxhiyy",
+      "points": 0,
+      "regimentalUnit": true,
+      "minDetachments": 2,
+      "maxDetachments": 2,
+      "detachmentsInUnitStr": true,
+      "armyComposition": {
+        "wild-herd": {
+          "category": "core"
+        }
+      },
+      "command": [
+        {
+          "name_en": "Foe-render (champion)",
+          "name_cn": "Foe-render (champion)",
+          "name_de": "Morgor (Champion)",
+          "name_es": "Foe-render (champion)",
+          "name_fr": "Déchiqueteur (champion)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 25
+          },
+          "options": [
+            {
+              "name_en": "Great weapon",
+              "name_cn": "重型武器",
+              "name_de": "Zweihandwaffe",
+              "name_fr": "Arme lourde",
+              "points": 0
+            }
+          ],
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_es": "Portaestandarte",
+          "name_fr": "Porte-étendard",
+          "points": 5,
+          "magic": {
+            "types": ["banner"],
+            "maxPoints": 50
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_es": "Músico",
+          "name_fr": "Musicien",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [],
+      "armor": [],
+      "options": [],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "detachments": [
+        {
+          "id": "gors.gxjrykvifu",
+          "name_de": "Gors",
+          "name_en": "Gors",
+          "name_fr": "Gors",
+          "points": 7,
+          "strength": 11,
+          "minDetachmentSize": 10,
+          "equipment": [
+            {
+              "name_en": "Hand weapons, Shields",
+              "name_cn": "单手武器, 盾牌",
+              "name_de": "Handwaffen, Schilde",
+              "name_es": "Escudos, Escudos",
+              "name_fr": "Armes de base, Boucliers",
+              "points": 0,
+              "id": 1,
+              "stackable": true,
+              "stackableCount": 11,
+              "exclusive": true,
+              "minimum": 0,
+              "maximum": 0
+            },
+            {
+              "name_en": "Additional hand weapons",
+              "name_cn": "额外单手武器",
+              "name_de": "Zusätzliche Handwaffen",
+              "name_es": "Arma de mano adicional",
+              "name_fr": "Armes de base additionnelles",
+              "points": 0,
+              "id": 2,
+              "stackable": true,
+              "exclusive": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          ],
+          "armor": [],
+          "options": [
+            {
+              "name_en": "Ambushers",
+              "name_cn": "伏击",
+              "name_de": "Überfall",
+              "name_es": "Emboscada",
+              "name_fr": "Embusqueurs",
+              "points": 1,
+              "perModel": true,
+              "id": 0,
+              "notes": {
+                "name_en": "If selected, it must also be selected for Ungors",
+                "name_de": "Falls ausgewählt, musses es auch für die Ungors gewählt werden",
+                "name_fr": "Si sélectionné, doit être sélectionné également pour les Ungors"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ungors.xtxqwnwp",
+          "name_de": "Ungors",
+          "name_en": "Ungors",
+          "name_fr": "Ungors",
+          "points": 6,
+          "strength": 11,
+          "minDetachmentSize": 10,
+          "equipment": [
+            {
+              "name_en": "Thrusting spears, Shields",
+              "name_cn": "刺矛, 盾牌",
+              "name_de": "Stoßspeere, Schilde",
+              "name_es": "Thrusting spears, Shields",
+              "name_fr": "Lances d’infanterie, Boucliers",
+              "points": 0,
+              "id": 1,
+              "stackable": true,
+              "stackableCount": 11,
+              "exclusive": true,
+              "minimum": 0,
+              "maximum": 0
+            },
+            {
+              "name_en": "Throwing spears, Shields",
+              "name_cn": "投矛, 盾牌",
+              "name_de": "Wurfspeere, Schilde",
+              "name_es": "Throwing spears, Shields",
+              "name_fr": "Javelots, Boucliers",
+              "points": 0,
+              "id": 2,
+              "stackable": true,
+              "exclusive": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          ],
+          "armor": [],
+          "options": [
+            {
+              "name_en": "Ambushers",
+              "name_cn": "伏击",
+              "name_de": "Überfall",
+              "name_es": "Emboscada",
+              "name_fr": "Embusqueurs",
+              "points": 1,
+              "perModel": true,
+              "id": 0,
+              "notes": {
+                "name_en": "If selected, it must also be selected for Gors",
+                "name_de": "Falls ausgewählt, musses es auch für die Gors gewählt werden",
+                "name_fr": "Si sélectionné, doit être sélectionné également pour les Gors"
+              }
+            }
+          ]
+        }
+      ],
+      "notes": {
+        "name_en": "1+ Primal Warherd",
+        "name_de": "1+ Urtümliche Kriegsherde",
+        "name_fr": "1+ Harde de Guerre Primordiale"
+      }
+    }
+  ],
+  "special": [],
+  "rare": [],
+  "mercenaries": [],
+  "allies": [],
+  "id": "hpkhufw",
+  "armyComposition": "wild-herd",
+  "compositionRule": "open-war"
+}

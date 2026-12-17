@@ -196,11 +196,18 @@ function ownersKit(kit, groupId, unit, entry) {
   const one = singular(word);
   // not the unit's own name ("chaos-marauders-marauders-weapons")
   if (words.slice(0, -2).some((w) => singular(w) === one)) return kit;
+  // a command model the group names ("primal-warherds-foe-render-…")
+  const commander = Object.values(entry.g)
+    .filter((/** @type {any} */ g) => g.l === "command")
+    .flatMap((/** @type {any} */ g) => Object.keys(g.o))
+    .find((id) => groupId.includes(`-${id}-`));
   const named =
-    // a profile it counts ("royal host archer")
-    (unit.counted ?? []).some((c) =>
-      singular(c.name.toLowerCase()).endsWith(` ${one}`),
-    ) ||
+    commander ||
+    // a profile it counts ("royal host archer", "gor")
+    (unit.counted ?? []).some((c) => {
+      const n = singular(c.name.toLowerCase());
+      return n === one || n.endsWith(` ${one}`);
+    }) ||
     // a command model, by first name ("borri-forkbeard")
     Object.values(entry.g).some(
       (/** @type {any} */ g) =>
@@ -208,7 +215,8 @@ function ownersKit(kit, groupId, unit, entry) {
         Object.keys(g.o).some((id) => id.startsWith(`${word}-`)),
     );
   if (!named) return kit;
-  const owner = word.charAt(0).toUpperCase() + word.slice(1);
+  const who = commander ?? word;
+  const owner = who.charAt(0).toUpperCase() + who.slice(1);
   return kit
     .split(/,\s*/)
     .map((k) => `${k} (${owner})`)

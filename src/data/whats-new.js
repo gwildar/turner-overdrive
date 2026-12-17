@@ -19,6 +19,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Primal Warherds, from either builder: the Gors and Ungors each have their own row (with how many), weapons and save ("none (10: 6+)" when only the Ungors have shields); the Foe-render's and a Gor Herd True-horn's great weapon are theirs alone.`,
   `A shield with no armour gives a 6+ save (Gors, Ungors, Cutthroats, a Doombull with only a shield had none), and so does barding (a Vampire Count's Nightmare).`,
   `Battle Builder lists: kit only some models carry (2 Additional Hand Weapons, 10 Great Weapons) is shown with how many, and charged per model taken, as Battle Builder does; cohorts have their Warriors and Archers with their own weapons; Borri Forkbeard's great weapon is his alone. Kit every model takes is the whole unit's, its champion's too.`,
   `Tomb Kings cohorts: the unit is the Warriors and Archers (or Horsemen and Horse Archers) you take, each row says how many, each kind has its own weapons (Warbows ×11), and Counter Charge counts. A count you never changed in Old World Builder is its minimum (10, or 5), as the builder charges it.`,

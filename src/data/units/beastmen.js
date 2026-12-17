@@ -245,6 +245,8 @@ const UNITS = {
   ],
   "gor-herd": {
     shared: {
+      // the list names whose each weapon is ("Great Weapons (True-horn)")
+      perModelKit: true,
       rules: [
         "Bestial Charge",
         "Blood Rage",
@@ -449,6 +451,10 @@ const UNITS = {
   },
   "primal-warherd": {
     shared: {
+      // its models are those its list counts: Gors and Ungors
+      sizeFromCounts: true,
+      // the list names whose each weapon is ("Thrusting Spears (Ungor)")
+      perModelKit: true,
       rules: [
         "Bestial Charge (Gors only)",
         "Blood Rage",
@@ -479,6 +485,8 @@ const UNITS = {
         Ld: "6",
         WS: "4",
         Name: "Gor",
+        countedBy: ["gor"],
+        addsModels: true,
         as: 6,
       },
       {
@@ -492,6 +500,8 @@ const UNITS = {
         Ld: "5",
         WS: "3",
         Name: "Ungor",
+        countedBy: ["ungor"],
+        addsModels: true,
         as: 6,
       },
       {

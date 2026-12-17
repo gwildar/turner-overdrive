@@ -425,6 +425,9 @@ export interface UnitProfile {
   /** The unit's smallest size, when a list gives none (Old World Builder
    * leaves Prince Ulther's Dragon Company's empty: it's 4 models) */
   baseModels?: number;
+  /** The unit's models are all counted by its list's options (a Tomb
+   * Kings cohort's Warriors and Archers): its size is their sum */
+  sizeFromCounts?: boolean;
   /** Its counted models are beside the unit's own (Packmasters with Giant
    * Rats), not upgrades of them (Giant Slayers) */
   addsModels?: boolean;

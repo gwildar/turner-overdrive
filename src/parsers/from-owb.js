@@ -56,18 +56,21 @@ function collectCounted(...groups) {
   return groups.flatMap((arr) =>
     Array.isArray(arr)
       ? arr.flatMap((item) =>
-          item.stackable && (item.stackableCount ?? 0) > 0 && item.name_en
-            ? [
-                {
-                  name: item.name_en,
-                  count: /** @type {number} */ (item.stackableCount),
-                },
-              ]
+          item.stackable && countOf(item) > 0 && item.name_en
+            ? [{ name: item.name_en, count: countOf(item) }]
             : [],
         )
       : [],
   );
 }
+
+/**
+ * How many an option is taken, as Old World Builder counts it: its count,
+ * else its minimum (an untouched cohort's 10 Warriors, which the list
+ * doesn't record)
+ * @param {import("./types").OwbOption} item
+ */
+const countOf = (item) => Number(item.stackableCount) || item.minimum || 0;
 
 /**
  * The points of a list's options: active ones (per model if they say so),
@@ -83,8 +86,7 @@ function optionPoints(items, strength, recurse = false) {
   for (const item of items) {
     if (item.active && item.points)
       pts += item.perModel ? item.points * strength : item.points;
-    else if (item.stackableCount && item.points)
-      pts += item.points * item.stackableCount;
+    else if (item.stackable && item.points) pts += item.points * countOf(item);
     if (recurse && item.active && Array.isArray(item.options))
       pts += optionPoints(item.options, strength, true);
   }

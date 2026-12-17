@@ -170,3 +170,74 @@ describe("a list with the unit's size but no counts (Battle Builder)", () => {
     expect(trooper?.count).toBe(4);
   });
 });
+
+describe("Tomb Kings cohorts: their models are those the list counts", () => {
+  /** The counts of the list in the test's name (as exported) */
+  const COUNTS = {
+    "Royal Host Warriors": 11,
+    "Royal Host Archers": 11,
+    "Royal Host Horsemen": 6,
+    "Royal Host Horse Archers": 6,
+    "Counter Charge": 12,
+  };
+  /**
+   * @param {string} name
+   * @param {(u: any) => void} [change] - after the counts are set
+   */
+  const cohort = (name, change = () => {}) =>
+    unitOf(
+      tombKingsList,
+      (u) => u.name_en === name,
+      (u) => {
+        for (const o of u.options)
+          if (o.name_en in COUNTS)
+            o.stackableCount =
+              COUNTS[/** @type {keyof typeof COUNTS} */ (o.name_en)];
+        change(u);
+      },
+    );
+
+  it("11 Warriors and 11 Archers: 22 models, each row says how many", () => {
+    const { army, unit } = cohort("Skeleton Infantry Cohort");
+    expect(unit.strength).toBe(22);
+    const card = combatCardText(army, unit.name);
+    expect(card).toContain("Royal Host Warrior (x11)");
+    expect(card).toContain("Royal Host Archer (x11)");
+  });
+
+  it("an untouched count is its minimum, as Old World Builder charges it", () => {
+    const { unit } = cohort("Skeleton Infantry Cohort", (u) => {
+      for (const o of u.options) delete o.stackableCount;
+    });
+    expect(unit.strength).toBe(20);
+    expect(unit.points).toBe(100);
+  });
+
+  it("each profile has its own kit: spears for Warriors, bows for Archers (×11)", () => {
+    const { unit } = cohort("Skeleton Infantry Cohort");
+    expect(rows(unit)).toEqual([
+      ["Royal Host Archer", ["Hand Weapon"]],
+      ["Master of Arms", ["Hand Weapon"]],
+      ["Royal Host Warrior", ["Hand Weapon", "Thrusting Spear"]],
+    ]);
+    expect((unit.shootingWeapons ?? []).map((w) => [w.name, w.models])).toEqual(
+      [["Warbow", 11]],
+    );
+  });
+
+  it("the counted models aren't champions: only the Master of Arms is", () => {
+    const { army, unit } = cohort("Skeleton Infantry Cohort");
+    const card = combatCardText(army, unit.name);
+    expect(card).toContain("🏆 Master of Arms");
+    expect(card).not.toContain("🏆 Royal Host Archer");
+  });
+
+  it("cavalry: 6 and 6, and Counter Charge (a point a horse) is its rule", () => {
+    const { unit } = cohort("Skeleton Cavalry Cohort");
+    expect(unit.strength).toBe(12);
+    expect(unit.points).toBe(150);
+    const names = unit.specialRules.map((r) => r.displayName);
+    expect(names).toContain("Counter Charge");
+    expect(names).not.toContain("Royal Host Horsemen");
+  });
+});

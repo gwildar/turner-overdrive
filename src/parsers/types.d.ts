@@ -15,6 +15,9 @@ export interface OwbOption {
   stackable?: boolean;
   /** Taken this many times (its points each time), whether or not active */
   stackableCount?: number;
+  /** The fewest it can take: the count Old World Builder shows and charges
+   * until it's changed, though the list doesn't record it (a cohort's 10) */
+  minimum?: number;
   /** Options under this one (a Wizard's level under "Wizard") */
   options?: OwbOption[];
 }

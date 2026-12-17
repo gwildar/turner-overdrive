@@ -284,6 +284,8 @@ function riderFighter(unit, rider, named) {
   return {
     role: "rider",
     name: named ? stats.Name : null,
+    // how many, when the list counts them (a cohort's 11 Warriors)
+    ...(named && stats.count ? { count: stats.count } : {}),
     i: rider.i,
     ws: rider.ws,
     s: rider.s,

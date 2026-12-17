@@ -413,7 +413,8 @@ export interface UnitProfile {
   crewed?: boolean;
   /** A model that fights beside the first in its own row (Orion's Hounds) */
   companion?: boolean;
-  /** How many companion models of this profile (2 Hounds of Orion) */
+  /** How many models of this profile: companions (2 Hounds of Orion), or
+   * those a unit always has (a Dragon Company's 2 troopers) */
   count?: number;
   /** The list's counted options that give this profile's models ("Packmaster,
    * Whip" ×1, "Giant Slayers" ×4), as words their names contain. A profile
@@ -421,6 +422,9 @@ export interface UnitProfile {
    * Third Giant Wolf); else the count is how many there are, none when
    * the list counts none */
   countedBy?: string[];
+  /** The unit's smallest size, when a list gives none (Old World Builder
+   * leaves Prince Ulther's Dragon Company's empty: it's 4 models) */
+  baseModels?: number;
   /** Its counted models are beside the unit's own (Packmasters with Giant
    * Rats), not upgrades of them (Giant Slayers) */
   addsModels?: boolean;

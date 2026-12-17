@@ -32,6 +32,35 @@ function perModelLine(line, base, extra, strength) {
 }
 
 /**
+ * New profile lines with what resolveStats keeps on its array (a variant)
+ * @param {import("../../data/types").UnitProfile[]} lines
+ * @param {import("../../data/types").UnitProfile[]} stats - as resolved
+ */
+function keepingExtras(lines, stats) {
+  for (const key of Object.keys(stats))
+    if (!/^\d+$/.test(key))
+      /** @type {any} */ (lines)[key] = /** @type {any} */ (stats)[key];
+  return lines;
+}
+
+/**
+ * Profiles that add models, when a list gives only the unit's size: a
+ * Dragon Company of 6 has 4 troopers (all but Ulther and Borri)
+ * @param {import("../../data/types").UnitProfile[]} stats
+ * @param {number} strength
+ */
+function bySize(stats, strength) {
+  return stats.map((line) => {
+    const base = line.baseModels ?? 0;
+    if (!line.addsModels || !line.count || !base) return line;
+    return {
+      ...line,
+      count: Math.max(line.count, strength - (base - line.count)),
+    };
+  });
+}
+
+/**
  * The unit's profiles with the models its list counts, the models they add
  * beside its own, the kit each counted option gives its profile ("Packmaster,
  * Whip": the Packmasters' Whip, on one of them) and the options it used
@@ -45,9 +74,16 @@ export function countedModelsOf(u, stats) {
   /** @type {Set<string>} */
   const used = new Set();
   let added = 0;
-  // Battle Builder lists don't count models: the profiles as they are
-  if (!counted || !stats.some((l) => l.countedBy))
-    return { stats, added, kit, used };
+  if (!stats.some((l) => l.countedBy)) return { stats, added, kit, used };
+  // Battle Builder lists don't count models, but give the unit's size: a
+  // profile that adds models has the ones the others don't take
+  if (!counted)
+    return {
+      stats: keepingExtras(bySize(stats, u.strength), stats),
+      added,
+      kit,
+      used,
+    };
   const lines = stats.flatMap((line) => {
     if (!line.countedBy) return [line];
     const mine = countsFor(line, counted);
@@ -55,17 +91,15 @@ export function countedModelsOf(u, stats) {
     const n = mine.reduce((sum, c) => sum + c.count, 0);
     const base = parseInt(/\(x(\d+)\)/.exec(line.Name)?.[1] ?? "", 10);
     if (base) return [n ? perModelLine(line, base, n, u.strength || 1) : line];
-    if (!n) return [];
+    // the models it always has (count), and those the list adds
+    const total = (line.count ?? 0) + n;
+    if (!total) return [];
     if (line.addsModels) added += n;
     kit[line.Name] = mine.flatMap((c) => {
       const part = c.name.split(/,\s*/).slice(1).join(", ");
       return part ? [{ name: part, count: c.count }] : [];
     });
-    return [{ ...line, count: n }];
+    return [{ ...line, count: total }];
   });
-  // what resolveStats keeps on the array (its variant) stays
-  for (const key of Object.keys(stats))
-    if (!/^\d+$/.test(key))
-      /** @type {any} */ (lines)[key] = /** @type {any} */ (stats)[key];
-  return { stats: lines, added, kit, used };
+  return { stats: keepingExtras(lines, stats), added, kit, used };
 }

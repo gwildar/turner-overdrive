@@ -12,6 +12,9 @@ import ratsList from "./fixtures/sk-renegade.owb.json";
 import slayersList from "./fixtures/slayer-host.owb.json";
 import goblinsList from "./fixtures/nomadic-waaagh.owb.json";
 import tombKingsList from "./fixtures/nehekharan-royal-hosts.owb.json";
+import dwarfsList from "./fixtures/dwarfs.owb.json";
+import { resolveStats } from "../parsers/resolve.js";
+import { countedModelsOf } from "../parsers/list/counted-models.js";
 
 /**
  * A list's unit, after changing its list entry
@@ -130,5 +133,40 @@ describe("Counts that add to each model's", () => {
     expect(rows(sphinx(0).unit).map(([name]) => name)).toContain(
       "Tomb Guard Crew (x2)",
     );
+  });
+});
+
+describe("Prince Ulther's Dragon Company: four models, and troopers", () => {
+  const company = (/** @type {(u: any) => void} */ change = () => {}) =>
+    unitOf(
+      dwarfsList,
+      (u) => u.name_en === "Prince Ulther's Dragon Company",
+      change,
+    );
+
+  it("Ulther, Borri and 2 troopers, with 1 more the list adds: 5 models", () => {
+    const { army, unit } = company();
+    expect(unit.strength).toBe(5);
+    expect(combatCardText(army, unit.name)).toContain(
+      "Dragon Company trooper (x3)",
+    );
+  });
+
+  it("none added: the 4 it always has", () => {
+    const { unit } = company((u) =>
+      setCount(u, "Additional Dragon Company Troopers", 0),
+    );
+    expect(unit.strength).toBe(4);
+  });
+});
+
+describe("a list with the unit's size but no counts (Battle Builder)", () => {
+  it("a Dragon Company of 6: 4 troopers, the rest Ulther and Borri", () => {
+    const stats = resolveStats("prince-ulther's-dragon-company", null);
+    const unit = /** @type {any} */ ({ strength: 6 });
+    const trooper = countedModelsOf(unit, stats).stats.find(
+      (l) => l.Name === "Dragon Company trooper",
+    );
+    expect(trooper?.count).toBe(4);
   });
 });

@@ -214,6 +214,8 @@ function championProfiles(unit, champions, rankAndFile) {
   };
   return champions.map((champion) => ({
     name: champion.Name,
+    // how many, when the list counts them (2 Packmasters)
+    ...(champion.count ? { count: champion.count } : {}),
     i: plus("I", champion.I || rankAndFile.i),
     ws: plus("WS", champion.WS || rankAndFile.ws),
     s: plus("S", champion.S || rankAndFile.s),

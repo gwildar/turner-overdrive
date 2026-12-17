@@ -19,6 +19,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Models a list counts: Packmasters take their Whip or Things-catcher (not the Giant Rats or Rat Ogres) and count towards the unit's models; Giant Slayers show how many there are, and no row when there are none; a Third Giant Wolf and extra Tomb Guard Crew add to the chariot's or Warsphinx's row.`,
   `Motley Crew: a unit where only some models carry shields has the majority's save, with the others' beside it ("AS:6+ (4: 5+)"), and the rule reminds you of armour and casualties when it's shot at and in combat.`,
   `Kit only some of a unit's models carry (Old World Builder's counts: 3 Pistols, 8 Great weapons) shows on the combat card, the shooting panel and the army list sheet, with how many carry it.`,
   `An Empire Engineer from a Battle Builder list has the Empire Engineer's profile, not the Dwarf Engineer's.`,

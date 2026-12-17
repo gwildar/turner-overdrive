@@ -415,6 +415,15 @@ export interface UnitProfile {
   companion?: boolean;
   /** How many companion models of this profile (2 Hounds of Orion) */
   count?: number;
+  /** The list's counted options that give this profile's models ("Packmaster,
+   * Whip" ×1, "Giant Slayers" ×4), as words their names contain. A profile
+   * named "(x2)" has that many per model, and the count adds to them (a
+   * Third Giant Wolf); else the count is how many there are, none when
+   * the list counts none */
+  countedBy?: string[];
+  /** Its counted models are beside the unit's own (Packmasters with Giant
+   * Rats), not upgrades of them (Giant Slayers) */
+  addsModels?: boolean;
   /** The companions' name on the casualty stepper ("Hounds") */
   lossLabel?: string;
   Fly?: string;

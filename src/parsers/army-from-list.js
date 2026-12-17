@@ -17,6 +17,7 @@ import {
 import { resolveMount, computeImpactHits, mountKind } from "./mounts.js";
 import { computeWard } from "./defences.js";
 import { computeUnitStrength } from "./unit-strength.js";
+import { countedModelsOf } from "./list/counted-models.js";
 import {
   ARMY_COMPOSITIONS,
   ARMY_PHASE_CONFIG,
@@ -115,15 +116,17 @@ function displayNameOf(unit, stats) {
  * @param {import("../data/types").UnitProfile[]} stats
  * @param {string} army - the list's: a weapon can differ by army (Slashing
  *   Talons)
+ * @param {number} added - models its counted options add
  */
-const identityOf = (u, stats, army) => ({
+const identityOf = (u, stats, army, added) => ({
   id: u.id,
   army,
   name: displayNameOf(u, stats),
   // a name the player gave the unit, shown as written (not pluralised)
   customName: Boolean(u.customName),
   category: u.category,
-  strength: u.strength,
+  // with the models its counted options add (2 Packmasters)
+  strength: u.strength + added,
   points: u.points,
 });
 
@@ -135,8 +138,9 @@ const identityOf = (u, stats, army) => ({
  */
 function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const id = u.id;
-  // Stats from units.js (source of truth)
-  const stats = resolveStats(id, u.name, ruleset);
+  // Stats from units.js (source of truth), with the models the list counts
+  const counts = countedModelsOf(u, resolveStats(id, u.name, ruleset));
+  const stats = counts.stats;
   const { shared, equipment, byModel } = listKitSplit(u, stats);
   const armour = [...u.armour];
   const rulesText = [...u.rules, u.options.join(", ")]
@@ -148,7 +152,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const weapons = resolveWeapons(equipment, listed.magicItemNames, ruleset, {
     army,
   });
-  const modelKit = modelKitOf(byModel, ruleset, army);
+  const modelKit = modelKitOf(byModel, ruleset, army, counts.kit);
   const magicItems = magicItemsOf(listed, ruleset);
   const specialRules = specialRulesOf({
     unit: u,
@@ -168,12 +172,15 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const runic = applyRunes({
     items: u.items,
     magicItems,
-    ...withCountedWeapons(u, { weapons, shootingWeapons }, ruleset, army),
+    ...withCountedWeapons(u, { weapons, shootingWeapons }, ruleset, {
+      army,
+      used: counts.used,
+    }),
   });
 
   /** @type {Omit<import("../types").Unit, "unitStrength">} */
   const unit = {
-    ...identityOf(u, stats, army),
+    ...identityOf(u, stats, army, counts.added),
     // weapons the list gives one model, by profile name
     ...(Object.keys(modelKit).length ? { modelKit } : {}),
     stats: withRuneStats(

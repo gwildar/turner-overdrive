@@ -126,8 +126,10 @@ export function listItemsOf(u, kit) {
  * @param {Record<string, string[]>} byModel - the kit the list gives each model
  * @param {import("../resolve.js").Ruleset} ruleset
  * @param {string} army
+ * @param {Record<string, import("../../types").CountedOption[]>} [counted] -
+ *   kit some of a profile's models carry ("Packmaster, Whip" ×1)
  */
-export function modelKitOf(byModel, ruleset, army) {
+export function modelKitOf(byModel, ruleset, army, counted = {}) {
   /** @type {Record<string, any[]>} */
   const modelKit = {};
   for (const [profile, parts] of Object.entries(byModel)) {
@@ -138,6 +140,11 @@ export function modelKitOf(byModel, ruleset, army) {
     );
     if (own.length) modelKit[profile] = own;
   }
+  for (const [profile, parts] of Object.entries(counted))
+    for (const { name, count } of parts)
+      for (const w of resolveWeapons([name], [], ruleset, { army }))
+        if (w.name !== "Hand Weapon")
+          (modelKit[profile] ??= []).push({ ...w, models: count });
   return modelKit;
 }
 
@@ -219,12 +226,15 @@ export function listKitSplit(u, stats) {
  * @param {import("../../types").ListUnit} u
  * @param {{ weapons: import("../../types").ResolvedWeapon[], shootingWeapons: import("../../types").ResolvedShootingWeapon[] }} whole - the unit's own
  * @param {import("../resolve.js").Ruleset} ruleset
- * @param {string} army
+ * @param {{ army: string, used: Set<string> }} opts - the list's army; the
+ *   options a profile's counted models took (countedModelsOf)
  */
-export function withCountedWeapons(u, whole, ruleset, army) {
+export function withCountedWeapons(u, whole, ruleset, { army, used }) {
   const weapons = [...whole.weapons];
   const shootingWeapons = [...whole.shootingWeapons];
   for (const { name, count } of u.counted ?? []) {
+    // a profile's own (the Packmasters' Whip): on its row, not the unit's
+    if (used.has(name)) continue;
     const lower = name.toLowerCase();
     // only a name a weapon has: resolveWeapons gives a model with none a
     // hand weapon

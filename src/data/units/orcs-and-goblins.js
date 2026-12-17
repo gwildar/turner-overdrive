@@ -667,6 +667,7 @@ const UNITS = {
         Ld: "-",
         WS: "3",
         Name: "Giant Wolves (x2)",
+        countedBy: ["third giant wolf"],
         equipment: ["hand weapons"],
       },
     ],

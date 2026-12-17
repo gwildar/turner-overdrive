@@ -962,10 +962,15 @@ const UNITS = {
         "Squigs Go Wild",
         "Warband",
       ],
-      equipment: ["hand weapons", "Huge gobs"],
+      equipment: [],
       troopType: ["RI"],
       magic: [],
       optionalRules: [],
+      // its Herders and Squigs (Battle Builder counts both; Old World
+      // Builder its Squigs as the unit's size, its Herders as an option)
+      sizeFromCounts: true,
+      // each profile's equipment is its own, not the unit's
+      profileKit: true,
     },
     stats: [
       {
@@ -979,6 +984,9 @@ const UNITS = {
         Ld: "6",
         WS: "2",
         Name: "Squig Herder",
+        equipment: ["hand weapons"],
+        countedBy: ["squig herder"],
+        addsModels: true,
       },
       {
         A: "2",
@@ -991,6 +999,10 @@ const UNITS = {
         Ld: "3",
         WS: "4",
         Name: "Cave Squig",
+        equipment: ["Huge gobs"],
+        countedBy: ["cave squig"],
+        addsModels: true,
+        listedModels: true,
       },
     ],
   },

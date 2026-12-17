@@ -98,7 +98,9 @@ function displayNameOf(unit, stats) {
     name = stats[0].Name;
     // the first profile is a rider whose name isn't the unit's: Bloodcrushers
     // of Khorne are Bloodletters on Juggernauts
-    if (unit.name && !sharesAWord(name, unit.name))
+    // or a unit of counted kinds (a Squig Herd's Herders and Squigs) isn't
+    // one of them
+    if (unit.name && (!sharesAWord(name, unit.name) || stats[0].sizeFromCounts))
       name = formatUnitName(unit.name);
     // a variant's profile (resolveStats): the list's name says more,
     // "Empire Knights of Morr" (a Knightly Order's) for "Empire Knight"

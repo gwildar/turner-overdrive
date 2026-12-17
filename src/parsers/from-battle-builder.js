@@ -358,7 +358,10 @@ function withTraits(unit, u, { catalog, template }, strength) {
     const t = catalog.traits[id];
     if (!t) continue;
     const cost = template.t?.[id] ?? t.c;
-    unit.items.push({ name: t.n, type: t.k });
+    // taken again (three Runes of Fury): counted, as Old World Builder does
+    const again = unit.items.find((i) => i.name === t.n && !i.holder);
+    if (again) again.count = (again.count ?? 1) + 1;
+    else unit.items.push({ name: t.n, type: t.k });
     unit.points += t.pm ? cost * strength : cost;
   }
 }
@@ -368,6 +371,21 @@ function withTraits(unit, u, { catalog, template }, strength) {
  * force template (which changes the catalog's entries)
  * @typedef {{ army: string, catalog: any, template: any }} BbList
  */
+
+/**
+ * What its models cost: each kind's own (a Squig Herd's Herders 3, Cave
+ * Squigs 10) when the list counts them, else the unit's per model
+ * @param {{ b: number, mp?: Record<string, number> }} entry
+ * @param {{ modelQuantities?: Record<string, number> }} u
+ * @param {number} strength
+ */
+const modelsCost = (entry, u, strength) =>
+  entry.mp && u.modelQuantities
+    ? Object.entries(u.modelQuantities).reduce(
+        (sum, [key, n]) => sum + (entry.mp?.[key] ?? entry.b) * n,
+        0,
+      )
+    : entry.b * strength;
 
 /**
  * A profile's name from its modelQuantities key:
@@ -402,7 +420,7 @@ function bbUnit(u, entry, index, list) {
         ? entry.c
         : "core",
     strength,
-    points: entry.b * strength,
+    points: modelsCost(entry, u, strength),
     equipment: [],
     armour: [],
     options: [],

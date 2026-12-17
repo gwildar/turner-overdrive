@@ -105,7 +105,7 @@ describe("a real Orc & Goblin list with squigs", async () => {
   it("keeps the herders and Oddnobs in charge and movement, without NaN", () => {
     const charge = text(renderChargeContext(list));
     const move = text(renderMovementStatsContext(list));
-    expect(charge).toContain("Squig Herders");
+    expect(charge).toContain("Night Goblin Squig Herd");
     expect(move).toMatch(/Oddnob (?:\S+ [A-Z]+ )*Move 4" · March 8"/);
     for (const html of [charge, move]) {
       expect(html).not.toMatch(/Hopper|Mangler/);

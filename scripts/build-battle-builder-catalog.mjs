@@ -103,6 +103,15 @@ function compactUnit(u) {
     c: u.categoryId,
     b: u.baseCost ?? 0,
     ...(u.minQuantity > 1 || u.maxQuantity !== 1 ? { pm: 1 } : {}),
+    // each kind of model's cost, when it has its own (a Squig Herd's
+    // Herders 3, Cave Squigs 10), keyed as a list's modelQuantities
+    ...(u.modelPools?.length
+      ? {
+          mp: Object.fromEntries(
+            u.modelPools.map((p) => [p.profileId, p.baseCost ?? 0]),
+          ),
+        }
+      : {}),
     r: rulesFrom(u.tags || []),
     // equipment every model has, outside any option group
     ...(u.defaultEquipmentRefs?.length

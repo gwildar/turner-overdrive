@@ -19,6 +19,9 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Night Goblin Squig Herds: the Herders and the Cave Squigs each have their own row with how many, the Squigs fight with their Huge Gobs (not hand weapons), the Herders take the thrusting spears, and the unit counts both (an Old World Builder herd of 13 Squigs and 5 Herders is 18 models, not 13).`,
+  `Battle Builder lists: models that cost their own are charged their own (a Squig Herd's Herders 3 and Squigs 10, not 0; Ungors 6, Horse Archers 11, Kroxigor 49).`,
+  `A rune taken more than once from a Battle Builder list counts once per time it was taken: three Runes of Fury give +3 Attacks, not +9. Kit taken twice shows once with how many ("Favour of the Gods (x2)").`,
   `Primal Warherds, from either builder: the Gors and Ungors each have their own row (with how many), weapons and save ("none (10: 6+)" when only the Ungors have shields); the Foe-render's and a Gor Herd True-horn's great weapon are theirs alone.`,
   `A shield with no armour gives a 6+ save (Gors, Ungors, Cutthroats, a Doombull with only a shield had none), and so does barding (a Vampire Count's Nightmare).`,
   `Battle Builder lists: kit only some models carry (2 Additional Hand Weapons, 10 Great Weapons) is shown with how many, and charged per model taken, as Battle Builder does; cohorts have their Warriors and Archers with their own weapons; Borri Forkbeard's great weapon is his alone. Kit every model takes is the whole unit's, its champion's too.`,

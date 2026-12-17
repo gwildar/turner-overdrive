@@ -368,7 +368,8 @@ export function fightersOf(unit) {
 
 /**
  * A model the list gives its own weapons ("Dragonblade (Prince Ulther)"):
- * those, beside the unit's; a magic one replaces its mundane weapons. Only
+ * those, beside the unit's; a magic one, or its data's own kit, replaces
+ * them. Only
  * the unit's own models: a crewed beast's kit is its crew row's
  * @param {import("../types").Fighter[]} fighters - changed in place
  * @param {import("../types").Unit} unit
@@ -380,12 +381,20 @@ function withOwnKit(fighters, unit, stats) {
     if (f.role === "rider" && stats.crewed) continue;
     const own = unit.modelKit?.[f.name ?? stats.Name];
     if (!own) continue;
-    f.weapons = own.some((w) => w.magical)
-      ? own
-      : [
-          ...f.weapons,
-          ...own.filter((w) => !f.weapons.some((x) => x.name === w.name)),
-        ];
+    // a profile's own kit from its data is all it has, with kit some of
+    // them carry: a Cave Squig's Huge Gob, no hand weapon
+    const line = unit.stats.find((l) => l.Name === f.name);
+    if (own.some((w) => w.magical)) f.weapons = own;
+    else if (line?.profileKit)
+      f.weapons = [
+        ...own,
+        ...f.weapons.filter((w) => /** @type {any} */ (w).models),
+      ];
+    else
+      f.weapons = [
+        ...f.weapons,
+        ...own.filter((w) => !f.weapons.some((x) => x.name === w.name)),
+      ];
   }
 }
 

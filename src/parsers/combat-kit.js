@@ -32,6 +32,16 @@ function buildItemNames(unit) {
   return names;
 }
 
+/**
+ * An item's name with how many the unit took, when more than one: "Favour
+ * of the Gods (x2)", two uses
+ * @param {import("../types").Unit} u
+ */
+const withCount = (u) => (/** @type {string} */ name) => {
+  const count = (u.magicItems || []).find((i) => i.name === name)?.count ?? 1;
+  return count > 1 ? `${name} (x${count})` : name;
+};
+
 /** @param {import("../types").Unit} u */
 function buildFilteredItems(u) {
   const suItems = detectSingleUseItems(u);
@@ -68,7 +78,12 @@ function buildFilteredItems(u) {
     if (itemTypeEntry(item.type)?.withSpells || item.boundSpell) return false;
     return true;
   });
-  return { itemNames, bannerNames, bannerLabels, singleUseItems: suItems };
+  return {
+    itemNames: itemNames.map(withCount(u)),
+    bannerNames,
+    bannerLabels,
+    singleUseItems: suItems,
+  };
 }
 
 /**

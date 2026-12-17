@@ -224,6 +224,11 @@ export function listKitSplit(u, stats) {
   // Herd's kit is split between herders and squigs)
   if (u.equipment.length === 0 && stats.length === 1 && stats[0]?.equipment)
     equipment.push(...stats[0].equipment);
+  // each profile's own kit, from its data (a Squig Herd's Herders' hand
+  // weapons, its Squigs' huge gobs), with what the list gives it
+  for (const l of stats)
+    if (l.profileKit && l.equipment)
+      byModel[l.Name] = [...l.equipment, ...(byModel[l.Name] ?? [])];
   return { shared, equipment, byModel };
 }
 

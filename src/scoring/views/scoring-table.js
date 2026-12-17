@@ -8,6 +8,30 @@ import { formatDuration } from "../../utils/format.js";
  */
 
 /**
+ * What the scenario scores: nothing (only turn times), its Strategic
+ * Locations, or objectives (0 to 4 a turn)
+ * @param {import("../../state/types").ScenarioOptions} scenarioOpts
+ */
+function scoringOf(scenarioOpts) {
+  const slOpts = scenarioOpts.strategicLocations;
+  const noObjectives =
+    !scenarioOpts.domination &&
+    !scenarioOpts.baggageTrains &&
+    !slOpts.enabled &&
+    !scenarioOpts.specialFeatures;
+  const maxScore = slOpts.enabled ? slOpts.count : 4;
+  return {
+    noObjectives,
+    scoreOptions: Array.from({ length: maxScore + 1 }, (_, i) => i),
+    scoreLabel: noObjectives
+      ? "Turn Times"
+      : slOpts.enabled
+        ? `Strategic Locations (${slOpts.count})`
+        : "Strategic Objectives",
+  };
+}
+
+/**
  * Renders the score/time table shared between the scoring panel and game-over screen.
  *
  * @param {object} opts
@@ -36,19 +60,7 @@ export function renderScoreTable({
   scenarioOpts,
   renderScoreCells,
 }) {
-  const slOpts = scenarioOpts.strategicLocations;
-  const noObjectives =
-    !scenarioOpts.domination &&
-    !scenarioOpts.baggageTrains &&
-    !slOpts.enabled &&
-    !scenarioOpts.specialFeatures;
-  const maxScore = slOpts.enabled ? slOpts.count : 4;
-  const scoreOptions = Array.from({ length: maxScore + 1 }, (_, i) => i);
-  const scoreLabel = noObjectives
-    ? "Turn Times"
-    : slOpts.enabled
-      ? `Strategic Locations (${slOpts.count})`
-      : "Strategic Objectives";
+  const { noObjectives, scoreOptions, scoreLabel } = scoringOf(scenarioOpts);
   /** @type {("you" | "opponent")[]} */
   const turnsInOrder =
     firstTurn === "opponent" ? ["opponent", "you"] : ["you", "opponent"];

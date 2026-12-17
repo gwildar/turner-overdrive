@@ -87,14 +87,12 @@ export function isBigMount(mount) {
 }
 
 /**
- * @param {string | import("../types").Mount | null | undefined} name
- * @param {Ruleset} [ruleset]
- * @returns {import("../types").Mount | null}
+ * A mount's entry in the unit data, by the list's name for it
+ * @param {string} name
+ * @param {Ruleset} ruleset
+ * @returns {import("../data/types").UnitEntry | null}
  */
-export function findMount(name, ruleset = CORE_RULESET) {
-  if (!name) return null;
-  if (typeof name === "object") return name;
-
+function mountEntryOf(name, ruleset) {
   // a model count isn't part of the name: "Skink Crew (x5)"
   const lower = name
     .replace(/\s*\(x?\d+\)$/i, "")
@@ -113,12 +111,53 @@ export function findMount(name, ruleset = CORE_RULESET) {
       key.replace(/-renegade$/, ""),
     ]),
   ];
-  /** @type {import("../data/types").UnitEntry | null} */
-  let entry = null;
   for (const c of candidates) {
-    entry = ruleset.units[c + "-renegade"] ?? ruleset.units[c] ?? UNIT_STATS[c];
-    if (entry) break;
+    const entry =
+      ruleset.units[c + "-renegade"] ?? ruleset.units[c] ?? UNIT_STATS[c];
+    if (entry) return entry;
   }
+  return null;
+}
+
+/**
+ * Its crew: the profiles after the first with attacks of their own
+ * @param {import("../data/types").UnitProfile[]} profiles
+ */
+const crewOf = (profiles) =>
+  profiles
+    .slice(1)
+    .filter((p) => p.A && p.A !== "-" && p.Name)
+    .map((p) => ({
+      name: p.Name,
+      i: p.I,
+      ws: p.WS,
+      bs: p.BS,
+      s: p.S,
+      a: p.A,
+      equipment: p.equipment || [],
+    }));
+
+/**
+ * Its Armour Bane (X), or null
+ * @param {import("../data/types").UnitProfile} profile
+ */
+function armourBaneOf(profile) {
+  const rule = profile.rules?.find((r) =>
+    hasWeaponRule({ rules: [r] }, "armour bane"),
+  );
+  return rule ? parseInt(rule.match(/\((\d+)/)?.[1] ?? "0", 10) : null;
+}
+
+/**
+ * @param {string | import("../types").Mount | null | undefined} name
+ * @param {Ruleset} [ruleset]
+ * @returns {import("../types").Mount | null}
+ */
+export function findMount(name, ruleset = CORE_RULESET) {
+  if (!name) return null;
+  if (typeof name === "object") return name;
+
+  const entry = mountEntryOf(name, ruleset);
   if (!entry) return null;
 
   const profiles = resolveUnitEntry(entry);
@@ -131,28 +170,9 @@ export function findMount(name, ruleset = CORE_RULESET) {
     profiles.find((p) => p.M && p.M !== "-" && !isNaN(parseInt(p.M, 10))) ??
     profile;
 
-  const armourBaneRule = profile.rules?.find((r) =>
-    hasWeaponRule({ rules: [r] }, "armour bane"),
-  );
-  const armourBane = armourBaneRule
-    ? parseInt(armourBaneRule.match(/\((\d+)/)?.[1] ?? "0", 10)
-    : null;
-
   const equipment = (profile.equipment ?? []).map((e) => e.toLowerCase());
 
-  // Crew profiles: subsequent stat lines with actual attacks (A != "-")
-  const crewProfiles = profiles
-    .slice(1)
-    .filter((p) => p.A && p.A !== "-" && p.Name)
-    .map((p) => ({
-      name: p.Name,
-      i: p.I,
-      ws: p.WS,
-      bs: p.BS,
-      s: p.S,
-      a: p.A,
-      equipment: p.equipment || [],
-    }));
+  const crewProfiles = crewOf(profiles);
 
   return {
     // The army list's name ("Scourgerunner Chariot", not the profile line's
@@ -180,7 +200,7 @@ export function findMount(name, ruleset = CORE_RULESET) {
     weapons: equipment,
     crew: crewProfiles.length > 0 ? crewProfiles : null,
     troopType: profile.troopType?.[0] ?? null,
-    armourBane,
+    armourBane: armourBaneOf(profile),
     f: profile.Fly ? parseInt(profile.Fly, 10) : null,
     breath: equipment.find((e) => ruleset.rangedWeapons[e]) ?? null,
     footprint: profile.footprint ?? null,

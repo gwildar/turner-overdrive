@@ -246,6 +246,35 @@ function render() {
     );
 }
 
+/**
+ * A number box with − and + (the target's files and ranks): kept in its
+ * range, saved, and the template redrawn
+ * @param {HTMLElement} el - the sheet
+ * @param {string} id
+ * @param {object} p
+ * @param {{ min: number, max: number }} p.range
+ * @param {"files" | "ranks"} p.key - the setting it changes
+ */
+function numberInput(el, id, { range: { min, max }, key }) {
+  const input = /** @type {HTMLInputElement} */ (el.querySelector(`#${id}`));
+  /** @param {unknown} v */
+  const apply = (v) => {
+    const n = clamp(Math.round(Number(v) || min), min, max);
+    input.value = String(n);
+    state.settings[key] = n;
+    save();
+    setOffset(state.offset.x, state.offset.y);
+  };
+  input.addEventListener("change", () => apply(input.value));
+  for (const b of el.querySelectorAll(`[data-step="${id}"]`))
+    b.addEventListener("click", () =>
+      apply(
+        Number(input.value) +
+          Number(/** @type {HTMLElement} */ (b).dataset.delta),
+      ),
+    );
+}
+
 /** @param {HTMLElement} el - the sheet */
 function bind(el) {
   find(el, "[data-close]").addEventListener("click", closeBlastTemplateTool);
@@ -264,32 +293,8 @@ function bind(el) {
       setOffset(state.offset.x, state.offset.y);
     });
 
-  /**
-   * @param {string} id
-   * @param {{ min: number, max: number }} range
-   * @param {"files" | "ranks"} key - the setting it changes
-   */
-  const numberInput = (id, { min, max }, key) => {
-    const input = /** @type {HTMLInputElement} */ (el.querySelector(`#${id}`));
-    /** @param {unknown} v */
-    const apply = (v) => {
-      const n = clamp(Math.round(Number(v) || min), min, max);
-      input.value = String(n);
-      state.settings[key] = n;
-      save();
-      setOffset(state.offset.x, state.offset.y);
-    };
-    input.addEventListener("change", () => apply(input.value));
-    for (const b of el.querySelectorAll(`[data-step="${id}"]`))
-      b.addEventListener("click", () =>
-        apply(
-          Number(input.value) +
-            Number(/** @type {HTMLElement} */ (b).dataset.delta),
-        ),
-      );
-  };
-  numberInput("blast-files", FILES, "files");
-  numberInput("blast-ranks", RANKS, "ranks");
+  numberInput(el, "blast-files", { range: FILES, key: "files" });
+  numberInput(el, "blast-ranks", { range: RANKS, key: "ranks" });
 
   find(el, "#blast-base").addEventListener(
     "change",

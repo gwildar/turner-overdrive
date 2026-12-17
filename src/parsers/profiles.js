@@ -507,6 +507,59 @@ const hitStrength = (s) => {
 };
 
 /**
+ * Its champions' profile lines: not a character's, nor a unit with
+ * detachments (a Beast Pack lists its animals there); crew lines aren't
+ * champions
+ * @param {import("../types").Unit} unit
+ * @param {import("../data/types").UnitProfile[]} crew
+ */
+const championLinesOf = (unit, crew) =>
+  unit.category !== "characters" && !unit.detachments?.length
+    ? findChampions(unit).filter((s) => !crew.includes(s))
+    : [];
+
+/** @param {import("../data/types").UnitProfile} stats */
+const isChariotLine = (stats) =>
+  Boolean(stats.troopType?.some((t) => t.endsWith("Ch")));
+
+/**
+ * @param {ReturnType<typeof mountProfile>} m
+ * @param {any[]} weapons
+ * @returns {import("../types").Fighter}
+ */
+const mountFighter = (m, weapons) => ({
+  role: "mount",
+  name: m.name,
+  i: m.i,
+  ws: m.ws,
+  s: m.s,
+  a: m.a,
+  weapons,
+  armourBane: m.armourBane,
+});
+
+/**
+ * The rank and file (or rider): its first profile's I, WS, S and A (with
+ * any extra Attacks), and its weapons
+ * @param {import("../types").Unit} unit
+ * @param {{ i: string, ws: string, s: string, weapons: any[] }} rider
+ * @param {boolean} named - its profile's name shown (beside champions)
+ * @returns {import("../types").Fighter}
+ */
+function riderFighter(unit, rider, named) {
+  const stats = unit.stats[0];
+  return {
+    role: "rider",
+    name: named ? stats.Name : null,
+    i: rider.i,
+    ws: rider.ws,
+    s: rider.s,
+    a: stats.A ? `${stats.A}${extraAttackBonus(unit) ?? ""}` : "?",
+    weapons: rider.weapons,
+  };
+}
+
+/**
  * A unit's fighters and fighting body, from its first profile (null for a
  * unit the app has no profile for)
  * @param {import("../types").Unit} unit
@@ -525,11 +578,7 @@ export function fightersOf(unit) {
     embedded?.statLine.A && embedded.statLine.A !== "-" ? embedded : null;
   // units with detachments (Beast Pack) list their animals there instead
   const crew = findCrewProfiles(unit);
-  // crew lines aren't champions
-  const champions =
-    unit.category !== "characters" && !unit.detachments?.length
-      ? findChampions(unit).filter((s) => !crew.includes(s))
-      : [];
+  const champions = championLinesOf(unit, crew);
   const { riderWeapons, mountWeapons } = riderAndMountWeapons(
     unit,
     stats,
@@ -546,9 +595,7 @@ export function fightersOf(unit) {
   const tw = mountedTW(parseInt(stats.T) || 0, parseInt(stats.W) || 0, mount);
   // a war machine (not a chariot) has the crew's Toughness
   const crewToughness =
-    stats.crewed &&
-    stats.A === "-" &&
-    !stats.troopType?.some((t) => t.endsWith("Ch"));
+    stats.crewed && stats.A === "-" && !isChariotLine(stats);
 
   /** @type {import("../types").Fighter[]} */
   const fighters = [
@@ -556,16 +603,8 @@ export function fightersOf(unit) {
       role: /** @type {const} */ ("champion"),
       ...c,
     })),
-    {
-      role: "rider",
-      // named on the card only beside its champions
-      name: champions.length > 0 ? stats.Name : null,
-      i: rider.i,
-      ws: rider.ws,
-      s: rider.s,
-      a: stats.A ? `${stats.A}${extraAttackBonus(unit) ?? ""}` : "?",
-      weapons: riderWeapons,
-    },
+    // named on the card only beside its champions
+    riderFighter(unit, rider, champions.length > 0),
     ...unitCrewProfiles(stats, crew, mount, isRiddenMonster).map((c) => ({
       role: /** @type {const} */ ("crew"),
       ...c,
@@ -573,16 +612,7 @@ export function fightersOf(unit) {
   ];
   // a mount that doesn't fight (a Cauldron of Blood's A "-") has no row
   if (mountWeapons.length || (mountStats.a != null && mountStats.a !== "-"))
-    fighters.push({
-      role: "mount",
-      name: mountStats.name,
-      i: mountStats.i,
-      ws: mountStats.ws,
-      s: mountStats.s,
-      a: mountStats.a,
-      weapons: mountWeapons,
-      armourBane: mountStats.armourBane,
-    });
+    fighters.push(mountFighter(mountStats, mountWeapons));
 
   withOwnKit(fighters, unit, stats);
   withArmyWeapons(fighters, unit);

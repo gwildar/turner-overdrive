@@ -61,6 +61,36 @@ function trophyStandard(unit) {
 }
 
 /**
+ * A war machine's crew: its own Wounds (lost in combat), or null
+ * @param {import("../../types").Unit} unit
+ * @param {Record<string, number>} all - every unit's losses
+ */
+function crewLosses(unit, all) {
+  const max = warMachineCrewWounds(unit);
+  if (max == null) return null;
+  const lost = Math.min(all[crewKey(unit.id)] ?? 0, max);
+  return { max, lost, left: max - lost };
+}
+
+/**
+ * Models beside the first, lost apart from it (Orion's Hounds), or null
+ * @param {import("../../types").Unit} unit
+ * @param {Record<string, number>} all - every unit's losses
+ */
+function companionLosses(unit, all) {
+  const profiles = companionsOf(unit);
+  const max = profiles.reduce((n, s) => n + (s.count ?? 1), 0);
+  if (!max) return null;
+  const lost = Math.min(all[companionsKey(unit.id)] ?? 0, max);
+  return {
+    max,
+    lost,
+    left: max - lost,
+    label: profiles[0].lossLabel ?? "Models",
+  };
+}
+
+/**
  * A unit's losses, status and the VP it gives away now
  * @param {import("../../types").Unit} unit
  * @param {{ unitFleeing?: boolean }} [opts] - a joined character flees
@@ -78,32 +108,11 @@ export function casualtiesOf(
   const max = kind === "models" ? (unit.strength ?? 1) : startingWounds(unit);
   const all = game.casualties;
   const lost = Math.min(all[unit.id] ?? 0, max);
-  // a war machine's crew has its own Wounds (lost in combat)
-  const crewMax = warMachineCrewWounds(unit);
-  const crew =
-    crewMax != null
-      ? (() => {
-          const crewLost = Math.min(all[crewKey(unit.id)] ?? 0, crewMax);
-          return { max: crewMax, lost: crewLost, left: crewMax - crewLost };
-        })()
-      : null;
+  const crew = crewLosses(unit, all);
   // the model goes when either is at zero; the fuller loss counts
   const left = Math.min(max - lost, crew ? crew.left * (max / crew.max) : max);
-  // models beside the first, lost apart from it (Orion's Hounds): the unit
-  // is gone when the first model and they all are
-  const profiles = companionsOf(unit);
-  const companionMax = profiles.reduce((n, s) => n + (s.count ?? 1), 0);
-  const companions = companionMax
-    ? (() => {
-        const gone = Math.min(all[companionsKey(unit.id)] ?? 0, companionMax);
-        return {
-          max: companionMax,
-          lost: gone,
-          left: companionMax - gone,
-          label: profiles[0].lossLabel ?? "Models",
-        };
-      })()
-    : null;
+  // the unit is gone when the first model and its companions all are
+  const companions = companionLosses(unit, all);
   const status = game.unitStatuses[unit.id] ?? {};
   const destroyed =
     Boolean(status.destroyed) || (left <= 0 && !(companions?.left ?? 0));

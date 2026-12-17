@@ -194,19 +194,23 @@ export function without(names, shown) {
   return names.filter((n) => !out.has(base(n)));
 }
 
+/**
+ * The model's Wounds left (Serrated Maws attack once per Wound)
+ * @param {import("../types").CombatCard} r
+ */
+const woundsLeftOf = (r) =>
+  r.casualties?.kind === "wounds"
+    ? r.casualties.max - r.casualties.lost
+    : parseInt(String(r.w)) || null;
+
 // Collects all weapon row descriptors for a full unit entry
 
 /**
  * @param {import("../types").CombatCard} r
  */
 export function collectWeaponRows(r) {
-  // the model's Wounds left (Serrated Maws attack once per Wound)
-  const woundsLeft =
-    r.casualties?.kind === "wounds"
-      ? r.casualties.max - r.casualties.lost
-      : parseInt(String(r.w)) || null;
   const rows = [];
-  const mods = { apMod: r.apMod || 0, woundsLeft };
+  const mods = { apMod: r.apMod || 0, woundsLeft: woundsLeftOf(r) };
   /** @type {(f: Parameters<typeof buildWeaponRow>[0], w: any, line: RowLine) => WeaponRow} */
   const row = (f, w, line) => buildWeaponRow(f, w, line, mods);
 

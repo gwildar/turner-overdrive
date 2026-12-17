@@ -130,6 +130,77 @@ function isNamed(u, rules, token) {
   );
 }
 
+/** @param {import("../../types").ResolvedRule[]} rules @param {string | null} id */
+const has = (rules, id) => rules.some((r) => r.id === id);
+
+/** A rule's name, or an item's (rules and items both block joining) */
+const name = (/** @type {{ displayName?: string, name?: string }} */ r) =>
+  r.displayName ?? r.name ?? "";
+
+/**
+ * The rulebook's pairs: Loner with Loner, Fly with Fly…, a rule that never
+ * joins; the names of those that block
+ * @param {import("../../types").ResolvedRule[]} charRules
+ * @param {import("../../types").ResolvedRule[]} unitRules
+ */
+function rulebookPairs(charRules, unitRules) {
+  /**
+   * @param {import("../../types").ResolvedRule[]} own
+   * @param {import("../../types").ResolvedRule[]} other
+   * @param {string} side - "character" or "unit"
+   */
+  const unmatched = (own, other, side) =>
+    own
+      .filter(
+        (r) =>
+          r.joining === "none" ||
+          ((r.joining === "both" || r.joining === side) && !has(other, r.id)),
+      )
+      .map(name);
+  return [
+    ...unmatched(charRules, unitRules, "character"),
+    ...unmatched(unitRules, charRules, "unit"),
+  ];
+}
+
+/**
+ * Marks of Chaos, Daemonic Alignment: a character with one only joins a
+ * unit with the same or none (Undivided goes with any)
+ * @param {import("../../types").ResolvedRule[]} charRules
+ * @param {import("../../types").ResolvedRule[]} unitRules
+ * @returns {string[]}
+ */
+function groupClashes(charRules, unitRules) {
+  return ["mark", "alignment"].flatMap((group) => {
+    /** @param {import("../../types").ResolvedRule[]} rules */
+    const own = (rules) =>
+      rules.filter(
+        (r) => r.joinRules?.group === group && !r.joinRules.wildcard,
+      );
+    const charOwn = own(charRules);
+    const unitOwn = own(unitRules);
+    return charOwn.length &&
+      unitOwn.length &&
+      !charOwn.some((r) => has(unitOwn, r.id))
+      ? [name(charOwn[0])]
+      : [];
+  });
+}
+
+/**
+ * Skirmishers take only a character of the same troop type (rulebook p.185)
+ * @param {import("../../types").Unit} char
+ * @param {import("../../types").Unit} unit
+ */
+function skirmishClash(char, unit) {
+  const formations = formationsOf(unit);
+  const skirmishOnly =
+    formations.includes("skirmish") &&
+    !formations.includes("close-order") &&
+    !formations.includes("open-order");
+  return skirmishOnly && modelTroopType(char) !== modelTroopType(unit);
+}
+
 /**
  * Why a character can't join a unit (the rulebook's Characters & Units,
  * and the rules each names): rule names, none if it may.
@@ -145,15 +216,10 @@ function isNamed(u, rules, token) {
 export function joinBlockers(char, unit) {
   const charRules = rulesOf(char);
   const unitRules = rulesOf(unit);
-  /** @param {import("../../types").ResolvedRule[]} rules @param {string | null} id */
-  const has = (rules, id) => rules.some((r) => r.id === id);
   /** @param {string} t */
   const charIs = (t) => isNamed(char, charRules, t);
   /** @param {string} t */
   const unitIs = (t) => isNamed(unit, unitRules, t);
-  /** a rule's name, or an item's (rules and items both block joining) */
-  const name = (/** @type {{ displayName?: string, name?: string }} */ r) =>
-    r.displayName ?? r.name ?? "";
   // the character's rules and items with joining rules, each with its name
   const charJoin = [...charRules, ...(char.magicItems ?? [])].flatMap((r) =>
     r.joinRules ? [{ name: name(r), j: r.joinRules }] : [],
@@ -175,23 +241,7 @@ export function joinBlockers(char, unit) {
   if (admits && admitted)
     return admitted.some(charIs) ? [] : [admits.displayName];
   const reasons = [
-    // rulebook pairs
-    ...charRules
-      .filter(
-        (r) =>
-          r.joining === "none" ||
-          ((r.joining === "both" || r.joining === "character") &&
-            !has(unitRules, r.id)),
-      )
-      .map(name),
-    ...unitRules
-      .filter(
-        (r) =>
-          r.joining === "none" ||
-          ((r.joining === "both" || r.joining === "unit") &&
-            !has(charRules, r.id)),
-      )
-      .map(name),
+    ...rulebookPairs(charRules, unitRules),
     // army rules: what the character may join, and what the unit takes
     ...charJoin
       .filter(
@@ -209,30 +259,8 @@ export function joinBlockers(char, unit) {
       )
       .map(name),
   ];
-  // Marks of Chaos, Daemonic Alignment: a character with one only joins a
-  // unit with the same or none (Undivided goes with any)
-  for (const group of ["mark", "alignment"]) {
-    /** @param {import("../../types").ResolvedRule[]} rules */
-    const own = (rules) =>
-      rules.filter(
-        (r) => r.joinRules?.group === group && !r.joinRules.wildcard,
-      );
-    const charOwn = own(charRules);
-    const unitOwn = own(unitRules);
-    if (
-      charOwn.length &&
-      unitOwn.length &&
-      !charOwn.some((r) => has(unitOwn, r.id))
-    )
-      reasons.push(name(charOwn[0]));
-  }
-  // Skirmishers: only a character of the same troop type (rulebook p.185)
-  const formations = formationsOf(unit);
-  const skirmishOnly =
-    formations.includes("skirmish") &&
-    !formations.includes("close-order") &&
-    !formations.includes("open-order");
-  if (skirmishOnly && modelTroopType(char) !== modelTroopType(unit))
+  reasons.push(...groupClashes(charRules, unitRules));
+  if (skirmishClash(char, unit))
     reasons.push("Skirmishers of another troop type");
   return [...new Set(reasons)];
 }

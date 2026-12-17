@@ -18,98 +18,107 @@ import { bindFormationModeButtons } from "../../core/views/formation-mode.js";
 import { fleeingLosesBlessing } from "../../combat/rules/blessing.js";
 
 /**
+ * Each button a selector finds: tapped, it acts, then the screen redraws
+ * @param {string} selector
+ * @param {(btn: HTMLButtonElement) => void} act
+ * @param {() => void} redraw
+ */
+function onTap(selector, act, redraw) {
+  /** @type {NodeListOf<HTMLButtonElement>} */ (
+    document.querySelectorAll(selector)
+  ).forEach((btn) =>
+    btn.addEventListener("click", () => {
+      act(btn);
+      redraw();
+    }),
+  );
+}
+
+/**
+ * A casualty stepper: models for a unit, Wounds for a single model
+ * @param {HTMLButtonElement} btn
+ */
+function recordLoss(btn) {
+  const id = dataOf(btn, "casualtyUnit");
+  const max = Number(btn.dataset.max) || 1;
+  const lost = getCasualties()[id] ?? 0;
+  saveCasualties(
+    id,
+    Math.max(0, Math.min(lost + Number(btn.dataset.delta), max)),
+  );
+}
+
+/**
+ * A War Hydra's regrown Wounds: the Wounds it has now
+ * @param {HTMLButtonElement} btn
+ */
+const regrow = (btn) =>
+  saveCasualties(
+    dataOf(btn, "regrowUnit"),
+    Number(btn.dataset.max) - Number(btn.dataset.wounds),
+  );
+
+/**
+ * Fleeing, Destroyed, Standard lost. A unit that flees loses the Blessing
+ * of the Lady (un-fleeing doesn't give it back: its toggle does)
+ * @param {import("../../types").Army} army
+ * @param {HTMLButtonElement} btn
+ */
+function setStatus(army, btn) {
+  const flag = /** @type {keyof import("../../types").UnitStatus} */ (
+    btn.dataset.status
+  );
+  const id = dataOf(btn, "statusUnit");
+  const on = btn.getAttribute("aria-pressed") !== "true";
+  const unit = army.units.find((u) => u.id === id);
+  if (flag === "fleeing" && on && unit && fleeingLosesBlessing(army, unit))
+    saveBlessingLost(id, true);
+  saveUnitStatus(id, flag, on);
+}
+
+/** @param {HTMLButtonElement} btn */
+function setBlessing(btn) {
+  const id = dataOf(btn, "blessingUnit");
+  const action = btn.dataset.blessingAction;
+  if (action === "gain") saveBlessingGained(id);
+  else saveBlessingLost(id, action === "lose");
+}
+
+/**
+ * A blunted Lance reforms into Close Order, one model per complete rank
+ * @param {HTMLButtonElement} btn
+ */
+const setBlunted = (btn) =>
+  saveBlunted(
+    dataOf(btn, "bluntedUnit"),
+    btn.getAttribute("aria-pressed") === "true"
+      ? null
+      : Number(btn.dataset.reformWidth),
+  );
+
+/** @param {HTMLButtonElement} btn */
+const setDisrupted = (btn) =>
+  saveDisrupted(
+    dataOf(btn, "disruptedUnit"),
+    btn.getAttribute("aria-pressed") !== "true",
+  );
+
+/**
  * Casualty steppers, and Disrupted and Blunted toggles, on combat cards
  * @param {import("../../types").Army} army
  * @param {(army: import("../../types").Army) => void} rerender
  */
 export function bindFormationControls(army, rerender) {
+  const redraw = () => rerender(army);
   bindLossFolds();
   // the formation a unit is in (Open Order | Skirmish), from its card
-  bindFormationModeButtons(() => rerender(army));
+  bindFormationModeButtons(redraw);
   // abilities and spells in effect: record, choose, target, end
-  bindEffectControls(() => rerender(army));
-  /** @type {NodeListOf<HTMLButtonElement>} */ (
-    document.querySelectorAll("[data-casualty-unit]")
-  ).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = dataOf(btn, "casualtyUnit");
-      // models for a unit, Wounds for a single model
-      const max = Number(btn.dataset.max) || 1;
-      const lost = getCasualties()[id] ?? 0;
-      saveCasualties(
-        id,
-        Math.max(0, Math.min(lost + Number(btn.dataset.delta), max)),
-      );
-      rerender(army);
-    });
-  });
-
-  // a War Hydra's regrown Wounds: the Wounds it has now
-  /** @type {NodeListOf<HTMLButtonElement>} */ (
-    document.querySelectorAll("[data-regrow-unit]")
-  ).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      saveCasualties(
-        dataOf(btn, "regrowUnit"),
-        Number(btn.dataset.max) - Number(btn.dataset.wounds),
-      );
-      rerender(army);
-    });
-  });
-
-  /** @type {NodeListOf<HTMLButtonElement>} */ (
-    document.querySelectorAll("[data-status-unit]")
-  ).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const flag = /** @type {keyof import("../../types").UnitStatus} */ (
-        btn.dataset.status
-      );
-      const id = dataOf(btn, "statusUnit");
-      const on = btn.getAttribute("aria-pressed") !== "true";
-      // a unit that flees loses the Blessing of the Lady (un-fleeing
-      // doesn't give it back: its toggle does)
-      const unit = army.units.find((u) => u.id === id);
-      if (flag === "fleeing" && on && unit && fleeingLosesBlessing(army, unit))
-        saveBlessingLost(id, true);
-      saveUnitStatus(id, flag, on);
-      rerender(army);
-    });
-  });
-
-  /** @type {NodeListOf<HTMLButtonElement>} */ (
-    document.querySelectorAll("[data-blessing-unit]")
-  ).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = dataOf(btn, "blessingUnit");
-      const action = btn.dataset.blessingAction;
-      if (action === "gain") saveBlessingGained(id);
-      else saveBlessingLost(id, action === "lose");
-      rerender(army);
-    });
-  });
-
-  /** @type {NodeListOf<HTMLButtonElement>} */ (
-    document.querySelectorAll("[data-blunted-unit]")
-  ).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const blunted = btn.getAttribute("aria-pressed") === "true";
-      // reforms into Close Order, one model per complete rank of the Lance
-      saveBlunted(
-        dataOf(btn, "bluntedUnit"),
-        blunted ? null : Number(btn.dataset.reformWidth),
-      );
-      rerender(army);
-    });
-  });
-  /** @type {NodeListOf<HTMLButtonElement>} */ (
-    document.querySelectorAll("[data-disrupted-unit]")
-  ).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      saveDisrupted(
-        dataOf(btn, "disruptedUnit"),
-        btn.getAttribute("aria-pressed") !== "true",
-      );
-      rerender(army);
-    });
-  });
+  bindEffectControls(redraw);
+  onTap("[data-casualty-unit]", recordLoss, redraw);
+  onTap("[data-regrow-unit]", regrow, redraw);
+  onTap("[data-status-unit]", (btn) => setStatus(army, btn), redraw);
+  onTap("[data-blessing-unit]", setBlessing, redraw);
+  onTap("[data-blunted-unit]", setBlunted, redraw);
+  onTap("[data-disrupted-unit]", setDisrupted, redraw);
 }

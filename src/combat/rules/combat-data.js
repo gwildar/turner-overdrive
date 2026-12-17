@@ -406,6 +406,41 @@ export function defenceOf(unit, joined, army, game = currentGame()) {
 }
 
 /**
+ * Its command group: champions by name, standard (and whether it's been
+ * lost), musician; not a character's
+ * @param {import("../../types").Unit} unit
+ * @param {import("../../state.js").GameState} game
+ */
+function commandOf(unit, game) {
+  if (isCharacter(unit)) return null;
+  return {
+    champions: (unit.fighters ?? [])
+      .filter((f) => f.role === "champion")
+      .map((f) => f.name ?? "Champion"),
+    standard: unit.hasStandard
+      ? { lost: Boolean(game.unitStatuses[unit.id]?.standardLost) }
+      : null,
+    musician: Boolean(unit.hasMusician),
+  };
+}
+
+/**
+ * Its rules, but not one that's only while companions are left, once
+ * they're gone (Spectral Hounds after Orion's last Hound)
+ * @param {string[]} rules
+ * @param {import("../../core/types").Casualties} casualties
+ */
+function rulesInPlay(rules, casualties) {
+  if (casualties.companions?.left) return rules;
+  return rules.filter(
+    (name) =>
+      !findRule(normaliseRuleName(name))?.phases.some(
+        (p) => typeof p === "object" && p.whileCompanions,
+      ),
+  );
+}
+
+/**
  * What every combat card has, whatever the unit: identity, defences,
  * items and banners (its joined characters' banners too), item bonuses,
  * joined characters and Unit Strength.
@@ -449,19 +484,7 @@ function cardBasics(unit, joined, army, game = currentGame()) {
       ld,
       ldWithRanks: warbandLd(unit, ld, formation),
       combatResult: staticCombatResult(unit, joined, unitStrengthNow, game),
-      // its command group: champions by name, standard (and whether it's
-      // been lost), musician; not a character's
-      command: isCharacter(unit)
-        ? null
-        : {
-            champions: (unit.fighters ?? [])
-              .filter((f) => f.role === "champion")
-              .map((f) => f.name ?? "Champion"),
-            standard: unit.hasStandard
-              ? { lost: Boolean(game.unitStatuses[unit.id]?.standardLost) }
-              : null,
-            musician: Boolean(unit.hasMusician),
-          },
+      command: commandOf(unit, game),
       formation,
       as: defence.as,
       mr: defence.mr,
@@ -472,16 +495,7 @@ function cardBasics(unit, joined, army, game = currentGame()) {
       itemNames: items.itemNames,
       bannerNames: items.bannerNames,
       bannerLabels: items.bannerLabels,
-      // not a rule that's only while companions are left, once they're gone
-      // (Spectral Hounds after Orion's last Hound)
-      combatRules: casualties.companions?.left
-        ? items.combatRules
-        : items.combatRules.filter(
-            (name) =>
-              !findRule(normaliseRuleName(name))?.phases.some(
-                (p) => typeof p === "object" && p.whileCompanions,
-              ),
-          ),
+      combatRules: rulesInPlay(items.combatRules, casualties),
       spells: combatSpellsOf(unit, game),
       castingExtras: castingExtrasOf(unit, "choose-fight"),
       apMod,

@@ -58,6 +58,7 @@ import {
   withoutFootnote,
   withoutBrackets,
 } from "../utils/kit.js";
+import { isWarMachine } from "../utils/unit-profile.js";
 
 // by the item resolver's key: "Spear of Kurnous" is "The Spear of Kurnous"
 const MAGIC_ITEM_NAMES = new Set(MAGIC_ITEMS.map((i) => itemKey(i.name)));
@@ -223,6 +224,23 @@ function shootingWeaponsOf({
   return weapons;
 }
 
+/** @param {unknown} n - a rule's name, as names are compared */
+const ruleBase = (n) => normaliseRuleName(String(n ?? "")).toLowerCase();
+
+/**
+ * The core rules a rules version's unit doesn't have (a v1.5.2.2
+ * Bloodwrack Medusa has no Frenzy), by ruleBase
+ * @param {import("../types").ListUnit} unit
+ * @param {string[]} versionRules - the version's unit's rules
+ * @returns {Set<string>}
+ */
+function droppedByVersion(unit, versionRules) {
+  const coreRules = resolveStats(unit.id, unit.name, CORE_RULESET)?.[0]?.rules;
+  if (!coreRules) return new Set();
+  const kept = new Set(versionRules.map(ruleBase));
+  return new Set(coreRules.map(ruleBase).filter((r) => !kept.has(r)));
+}
+
 /**
  * The unit's special rules: its list's text, then what the rules version,
  * its gifts, its items and its rules add, less what items take away
@@ -271,16 +289,9 @@ function specialRulesOf({ unit, rulesText, stats, magicItems, ruleset }) {
   const versionRules =
     Object.keys(ruleset.units).length > 0 ? stats[0]?.rules : null;
   if (versionRules && ruleset !== CORE_RULESET) {
-    const coreRules = resolveStats(unit.id, unit.name, CORE_RULESET)?.[0]
-      ?.rules;
-    if (coreRules) {
-      /** @param {unknown} n */
-      const base = (n) => normaliseRuleName(String(n)).toLowerCase();
-      const kept = new Set(versionRules.map(base));
-      const dropped = new Set(coreRules.map(base).filter((r) => !kept.has(r)));
-      if (dropped.size)
-        rules = rules.filter((r) => !dropped.has(base(r.displayName ?? "")));
-    }
+    const dropped = droppedByVersion(unit, versionRules);
+    if (dropped.size)
+      rules = rules.filter((r) => !dropped.has(ruleBase(r.displayName)));
   }
   for (const name of versionRules ?? []) addNamed(name, { needName: true });
 
@@ -850,6 +861,89 @@ function defencesOf(kit, ruleset) {
 }
 
 /**
+ * Its magic: whether it casts, at what level, its lores and how it picks
+ * its spells
+ * @param {import("../types").ListUnit} u
+ * @param {object} read - what's been read of it so far
+ * @param {import("../types").ResolvedRule[]} read.specialRules
+ * @param {any[]} read.magicItems
+ * @param {string[]} read.equipment
+ * @param {string} read.rulesText - its rules and options, as text
+ * @param {import("./resolve.js").Ruleset} ruleset
+ */
+function magicOf(
+  u,
+  { specialRules, magicItems, equipment, rulesText },
+  ruleset,
+) {
+  const spellSelectionMode = deriveSpellSelectionMode(magicItems, specialRules);
+  const { lores, isCaster, hatWizard } = castingOf(
+    u,
+    {
+      specialRules,
+      kitText: [...equipment, rulesText].join(", "),
+      spellSelectionMode,
+    },
+    ruleset,
+  );
+  return {
+    isCaster,
+    wizardLevel: hatWizard ? 1 : isCaster ? u.wizardLevel : null,
+    lores,
+    spellSelectionMode,
+    activeLore: u.activeLore || null,
+    factionLores: factionLoresOf(rulesText, ruleset.loreRemaps),
+  };
+}
+
+/**
+ * Its shooting weapons: the list's kit (each model's too), and those its
+ * profile gives it
+ * @param {import("../types").ListUnit} u
+ * @param {object} read - what's been read of it so far
+ * @param {string[]} read.equipment
+ * @param {Record<string, string[]>} read.byModel - kit the list gives one model
+ * @param {import("../data/types").UnitProfile[]} read.stats
+ * @param {string} read.rulesText
+ * @param {any[]} read.magicItems
+ * @param {import("../types").Mount | null} read.mount
+ * @param {import("./resolve.js").Ruleset} ruleset
+ */
+function unitShootingOf(u, read, ruleset) {
+  const listedKit = [...read.equipment, ...Object.values(read.byModel).flat()];
+  return shootingWeaponsOf({
+    equipment: [
+      ...listedKit,
+      ...profileShootingKit(listedKit, read.stats, ruleset),
+    ],
+    rulesText: read.rulesText,
+    isWarMachine: isWarMachine({ stats: read.stats }),
+    unitName: u.name || "",
+    magicItems: read.magicItems,
+    mount: read.mount,
+    ruleset,
+  });
+}
+
+/**
+ * Who the unit is: its id, army, name, size and points
+ * @param {import("../types").ListUnit} u
+ * @param {import("../data/types").UnitProfile[]} stats
+ * @param {string} army - the list's: a weapon can differ by army (Slashing
+ *   Talons)
+ */
+const identityOf = (u, stats, army) => ({
+  id: u.id,
+  army,
+  name: displayNameOf(u, stats),
+  // a name the player gave the unit, shown as written (not pluralised)
+  customName: Boolean(u.customName),
+  category: u.category,
+  strength: u.strength,
+  points: u.points,
+});
+
+/**
  * A unit of an army list, with the rules data applied
  * @param {import("../types").ListUnit} u
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
@@ -879,19 +973,12 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     magicItems,
     ruleset,
   });
-  const spellSelectionMode = deriveSpellSelectionMode(magicItems, specialRules);
-
   const mount = u.mount ? resolveMount(u.mount, ruleset) : null;
-  const listedKit = [...equipment, ...Object.values(byModel).flat()];
-  const shootingWeapons = shootingWeaponsOf({
-    equipment: [...listedKit, ...profileShootingKit(listedKit, stats, ruleset)],
-    rulesText,
-    isWarMachine: (stats[0]?.troopType ?? []).includes("WM"),
-    unitName: u.name || "",
-    magicItems,
-    mount,
+  const shootingWeapons = unitShootingOf(
+    u,
+    { equipment, byModel, stats, rulesText, magicItems, mount },
     ruleset,
-  });
+  );
   // Dwarf runes, inscribed on its weapon (parsers/runes.js)
   const runic = applyRunes({
     items: u.items,
@@ -900,29 +987,11 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     shootingWeapons,
   });
 
-  const { lores, isCaster, hatWizard } = castingOf(
-    u,
-    {
-      specialRules,
-      kitText: [...equipment, rulesText].join(", "),
-      spellSelectionMode,
-    },
-    ruleset,
-  );
-
   /** @type {Omit<import("../types").Unit, "unitStrength">} */
   const unit = {
-    id,
+    ...identityOf(u, stats, army),
     // weapons the list gives one model, by profile name
     ...(Object.keys(modelKit).length ? { modelKit } : {}),
-    // the list's army: a weapon can differ by army (Slashing Talons)
-    army,
-    name: displayNameOf(u, stats),
-    // a name the player gave the unit, shown as written (not pluralised)
-    customName: Boolean(u.customName),
-    category: u.category,
-    strength: u.strength,
-    points: u.points,
     stats: withRuneStats(
       withItemStatMods(withStatMods(stats, specialRules), magicItems),
       runic.statMods,
@@ -941,12 +1010,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     ),
     detachments: u.detachments.map((det) => parseDetachment(det, ruleset)),
     ...commandFlagsOf(u.command),
-    isCaster,
-    wizardLevel: hatWizard ? 1 : isCaster ? u.wizardLevel : null,
-    lores,
-    spellSelectionMode,
-    activeLore: u.activeLore || null,
-    factionLores: factionLoresOf(rulesText, ruleset.loreRemaps),
+    ...magicOf(u, { specialRules, magicItems, equipment, rulesText }, ruleset),
   };
 
   return { ...unit, unitStrength: computeUnitStrength(unit) };

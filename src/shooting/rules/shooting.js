@@ -143,6 +143,55 @@ const rowKey = (e) =>
   `${e.unitName}||${e.crewName ?? ""}||${e.weapon?.name || "other"}||${e.bs}`;
 
 /**
+ * Every unit a card stands for, by name (identical units share one)
+ * @param {import("../../types").Unit[]} units
+ * @returns {Map<string, string[]>}
+ */
+function idsByNameOf(units) {
+  const idsByName = new Map();
+  for (const u of units) {
+    let ids = idsByName.get(u.name);
+    if (!ids) idsByName.set(u.name, (ids = []));
+    ids.push(u.id);
+  }
+  return idsByName;
+}
+
+/**
+ * A unit with shooting characters joined: one card, the characters' names
+ * with their weapons, as a crew's are
+ * @param {import("../../types").Unit} host
+ * @param {import("../../types").Unit[]} chars - its characters who shoot
+ * @param {boolean} hostShoots - its weapon rows' type is inferred: merged rows
+ */
+function hostGroup(host, chars, hostShoots) {
+  const hostRows = mergeDuplicates(
+    [
+      ...(hostShoots ? unitShootingEntries(host) : []),
+      ...chars.flatMap((c) =>
+        unitShootingEntries(c).map((r) => ({
+          ...r,
+          unitName: host.name,
+          championBS: null,
+          crewName: r.crewName ? `${c.name}, ${r.crewName}` : c.name,
+        })),
+      ),
+    ],
+    rowKey,
+  );
+  return {
+    name: host.name,
+    unitIds: [host.id, ...chars.map((c) => c.id)],
+    strength: host.strength,
+    customName: host.customName,
+    championBS: getChampionBS(host),
+    host: true,
+    weapons: hostRows.filter(hasWeapon),
+    others: hostRows.filter((r) => !r.weapon),
+  };
+}
+
+/**
  * The army's shooting rows: weapon rows grouped by unit, and units that
  * shoot without a weapon the app knows ("other"). A character who has
  * joined a unit shoots with it: their weapons go on its card, named.
@@ -162,14 +211,7 @@ export function shootingRows(army, game = currentGame()) {
   const alone = shooters.filter((u) => !isJoined(u.id) && !hosts.includes(u));
   const rows = mergeDuplicates(alone.flatMap(unitShootingEntries), rowKey);
   const weaponRows = rows.filter(hasWeapon);
-  // every unit a card stands for (identical units share one)
-  /** @type {Map<string, string[]>} */
-  const idsByName = new Map();
-  for (const u of alone) {
-    let ids = idsByName.get(u.name);
-    if (!ids) idsByName.set(u.name, (ids = []));
-    ids.push(u.id);
-  }
+  const idsByName = idsByNameOf(alone);
   /** @type {Map<string, ShootingGroup>} */
   const groups = new Map();
   for (const r of weaponRows) {
@@ -190,34 +232,13 @@ export function shootingRows(army, game = currentGame()) {
     group.weapons.push(r);
   }
   for (const host of hosts) {
-    const chars = shootingChars(host.id);
-    const hostRows = mergeDuplicates(
-      [
-        ...(shooterIds.has(host.id) ? unitShootingEntries(host) : []),
-        // the character's name with the weapon, as a crew's is
-        ...chars.flatMap((c) =>
-          unitShootingEntries(c).map((r) => ({
-            ...r,
-            unitName: host.name,
-            championBS: null,
-            crewName: r.crewName ? `${c.name}, ${r.crewName}` : c.name,
-          })),
-        ),
-      ],
-      rowKey,
+    const group = hostGroup(
+      host,
+      shootingChars(host.id),
+      shooterIds.has(host.id),
     );
-    const weapons = hostRows.filter(hasWeapon);
-    weaponRows.push(...weapons);
-    groups.set(`id:${host.id}`, {
-      name: host.name,
-      unitIds: [host.id, ...chars.map((c) => c.id)],
-      strength: host.strength,
-      customName: host.customName,
-      championBS: getChampionBS(host),
-      host: true,
-      weapons,
-      others: hostRows.filter((r) => !r.weapon),
-    });
+    weaponRows.push(...group.weapons);
+    groups.set(`id:${host.id}`, group);
   }
   return { groups, weaponRows, otherRows: rows.filter((r) => !r.weapon) };
 }

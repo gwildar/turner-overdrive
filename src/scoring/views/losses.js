@@ -10,6 +10,50 @@ import { locationsHeld } from "../rules/victory-points.js";
 import { casualtyBand } from "../../core/views/casualty-band.js";
 
 /**
+ * @param {string} id
+ * @param {string} name
+ * @param {import("../../widgets/types").Pill[]} pills
+ * @param {import("../../widgets/types").Line[]} [lines]
+ * @returns {import("../../widgets/types").RowView}
+ */
+const row = (id, name, pills, lines = []) => ({
+  unitId: `status:${id}`,
+  name,
+  icons: "",
+  pills,
+  lines,
+  chips: [],
+  bands: [],
+  joined: [],
+});
+
+/**
+ * Locations held, yours and the opponent's (and their VP)
+ * @param {NonNullable<ReturnType<typeof locationsHeld>>} held
+ * @param {boolean} final - the game is over
+ */
+const heldRow = (held, final) =>
+  row(
+    "held",
+    `${held.label} held`,
+    [
+      {
+        label: "You",
+        value: `${held.total}${held.vpEach ? ` · ${held.total * held.vpEach} VP` : ""}`,
+        tint: "accent",
+        // for finding it
+        data: { locations: "" },
+      },
+      {
+        label: "Opp",
+        value: `${held.opponentTotal}${held.vpEach ? ` · ${held.opponentTotal * held.vpEach} VP` : ""}`,
+        tint: "muted",
+      },
+    ],
+    final ? [] : [{ text: `${held.now} held now`, tint: "muted" }],
+  );
+
+/**
  * The Scoring step's running totals as rows: points still on the table,
  * VP conceded (as if the game ended now), locations held, bonuses
  * @param {import("../../types").Army} army
@@ -20,23 +64,6 @@ export function armyStatusView(army, { final = false } = {}) {
   const game = currentGame();
   const { totalPoints, pointsLeft, conceded, bonuses } = armyLosses(army, game);
   const held = locationsHeld(game);
-  /**
-   * @param {string} id
-   * @param {string} name
-   * @param {import("../../widgets/types").Pill[]} pills
-   * @param {import("../../widgets/types").Line[]} [lines]
-   * @returns {import("../../widgets/types").RowView}
-   */
-  const row = (id, name, pills, lines = []) => ({
-    unitId: `status:${id}`,
-    name,
-    icons: "",
-    pills,
-    lines,
-    chips: [],
-    bands: [],
-    joined: [],
-  });
   return {
     colour: "scoring",
     title: final ? "Final Score" : "Current Score",
@@ -61,29 +88,7 @@ export function armyStatusView(army, { final = false } = {}) {
         ],
         final ? [] : [{ text: "if the game ended now", tint: "muted" }],
       ),
-      ...(held
-        ? [
-            row(
-              "held",
-              `${held.label} held`,
-              [
-                {
-                  label: "You",
-                  value: `${held.total}${held.vpEach ? ` · ${held.total * held.vpEach} VP` : ""}`,
-                  tint: "accent",
-                  // for finding it
-                  data: { locations: "" },
-                },
-                {
-                  label: "Opp",
-                  value: `${held.opponentTotal}${held.vpEach ? ` · ${held.opponentTotal * held.vpEach} VP` : ""}`,
-                  tint: "muted",
-                },
-              ],
-              final ? [] : [{ text: `${held.now} held now`, tint: "muted" }],
-            ),
-          ]
-        : []),
+      ...(held ? [heldRow(held, final)] : []),
       ...bonuses.map((b, n) =>
         row(`bonus:${n}`, b.label, [
           { label: "VP", value: `+${b.vp}`, tint: "shooting" },

@@ -750,6 +750,10 @@ const UNITS = {
   },
   "skeleton-cavalry-cohort": {
     shared: {
+      // the list names whose each weapon is ("Warbows (Archers)")
+      perModelKit: true,
+      // its models are those its list counts: Horsemen and Horse Archers
+      sizeFromCounts: true,
       rules: [
         "Arrows of Asaph",
         "Close Order",
@@ -785,6 +789,8 @@ const UNITS = {
         Ld: "5",
         WS: "2",
         Name: "Royal Host Horseman",
+        countedBy: ["royal host horsemen"],
+        addsModels: true,
         as: 5,
         Regen: "6+",
       },
@@ -799,6 +805,8 @@ const UNITS = {
         Ld: "5",
         WS: "2",
         Name: "Royal Host Horse Archer",
+        countedBy: ["royal host horse archer"],
+        addsModels: true,
         as: 5,
         Regen: "6+",
       },
@@ -1078,6 +1086,10 @@ const UNITS = {
   },
   "skeleton-infantry-cohort": {
     shared: {
+      // the list names whose each weapon is ("Warbows (Archers)")
+      perModelKit: true,
+      // its models are those its list counts: Warriors and Archers
+      sizeFromCounts: true,
       rules: [
         "Arrows of Asaph",
         "Close Order",
@@ -1111,6 +1123,8 @@ const UNITS = {
         Ld: "5",
         WS: "2",
         Name: "Royal Host Warrior",
+        countedBy: ["royal host warrior"],
+        addsModels: true,
         as: 5,
         Regen: "6+",
       },
@@ -1125,6 +1139,8 @@ const UNITS = {
         Ld: "5",
         WS: "2",
         Name: "Royal Host Archer",
+        countedBy: ["royal host archer"],
+        addsModels: true,
         as: 5,
         Regen: "6+",
       },

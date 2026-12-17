@@ -208,6 +208,14 @@ const woundsLeftOf = (r) =>
 // Collects all weapon row descriptors for a full unit entry
 
 /**
+ * A row's name with how many have its profile, when the list counts them:
+ * "Packmaster (x2)"
+ * @param {{ name: string | null, count?: number }} f
+ */
+const countedLabel = (f) =>
+  (f.count ?? 1) > 1 ? `${f.name} (x${f.count})` : f.name;
+
+/**
  * @param {import("../types").CombatCard} r
  */
 export function collectWeaponRows(r) {
@@ -222,10 +230,8 @@ export function collectWeaponRows(r) {
   // Champions
   for (const ch of fighters.filter((f) => f.role === "champion")) {
     const tags = ch.tags ?? r.riderTags;
-    // how many have its profile, when the list counts them: "Packmaster (x2)"
-    const label = (ch.count ?? 1) > 1 ? `${ch.name} (x${ch.count})` : ch.name;
     for (const w of ch.weapons)
-      rows.push(row(ch, w, { attacks: ch.a, label, tags }));
+      rows.push(row(ch, w, { attacks: ch.a, label: countedLabel(ch), tags }));
   }
 
   // Rank and file (or rider): a reserved weapon leaves the rest, as on
@@ -240,7 +246,7 @@ export function collectWeaponRows(r) {
         (w, a) =>
           row(rider, w, {
             attacks: a,
-            label: rider.name,
+            label: rider.name && countedLabel(rider),
             tags: mergeTagParts(r.riderTags, weaponPoisonTags(w)),
           }),
       ),

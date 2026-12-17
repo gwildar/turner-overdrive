@@ -408,7 +408,8 @@ function commandOf(unit, game) {
   if (isCharacter(unit)) return null;
   return {
     champions: (unit.fighters ?? [])
-      .filter((f) => f.role === "champion")
+      // not the models a list counts (2 Packmasters, 11 Archers)
+      .filter((f) => f.role === "champion" && f.count == null)
       .map((f) => f.name ?? "Champion"),
     standard: unit.hasStandard
       ? { lost: Boolean(game.unitStatuses[unit.id]?.standardLost) }

@@ -116,16 +116,45 @@ function profileShootingKit(listedKit, stats, ruleset) {
  */
 export function unitShootingOf(u, read, ruleset) {
   const listedKit = [...read.equipment, ...Object.values(read.byModel).flat()];
-  return shootingWeaponsOf({
-    equipment: [
-      ...listedKit,
-      ...profileShootingKit(listedKit, read.stats, ruleset),
-    ],
-    rulesText: read.rulesText,
-    isWarMachine: isWarMachine({ stats: read.stats }),
-    unitName: u.name || "",
-    magicItems: read.magicItems,
-    mount: read.mount,
+  return withProfileCounts(
+    shootingWeaponsOf({
+      equipment: [
+        ...listedKit,
+        ...profileShootingKit(listedKit, read.stats, ruleset),
+      ],
+      rulesText: read.rulesText,
+      isWarMachine: isWarMachine({ stats: read.stats }),
+      unitName: u.name || "",
+      magicItems: read.magicItems,
+      mount: read.mount,
+      ruleset,
+    }),
+    read,
     ruleset,
+  );
+}
+
+/**
+ * A weapon only one profile's models carry, when the list counts them:
+ * how many (a cohort's 11 Archers' Warbows)
+ * @param {import("../../types").ResolvedShootingWeapon[]} weapons
+ * @param {{ equipment: string[], byModel: Record<string, string[]>, stats: import("../../data/types").UnitProfile[] }} read
+ * @param {import("../resolve.js").Ruleset} ruleset
+ */
+function withProfileCounts(weapons, { equipment, byModel, stats }, ruleset) {
+  const shared = new Set(
+    resolveShootingWeapons(equipment, ruleset).map((w) => w.name),
+  );
+  return weapons.map((w) => {
+    if (shared.has(w.name)) return w;
+    const carriers = Object.entries(byModel).filter(([, parts]) =>
+      resolveShootingWeapons(parts, ruleset).some((x) => x.name === w.name),
+    );
+    const count = carriers.reduce(
+      (sum, [profile]) =>
+        sum + (stats.find((l) => l.Name === profile)?.count ?? NaN),
+      0,
+    );
+    return count > 0 ? { ...w, models: count } : w;
   });
 }

@@ -446,6 +446,8 @@ export type Fighter =
       /** Named on the card only beside its champions; with any extra
        * attacks in `a`, e.g. "2+1" */
       name: string | null;
+      /** How many, when the list counts them (a cohort's 11 Warriors) */
+      count?: number;
       i: string;
       ws: string;
       s: string;

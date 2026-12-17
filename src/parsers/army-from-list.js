@@ -18,6 +18,7 @@ import { resolveMount, computeImpactHits, mountKind } from "./mounts.js";
 import { computeWard } from "./defences.js";
 import { computeUnitStrength } from "./unit-strength.js";
 import { countedModelsOf } from "./list/counted-models.js";
+import { findRule } from "../data/special-rules.js";
 import {
   ARMY_COMPOSITIONS,
   ARMY_PHASE_CONFIG,
@@ -116,20 +117,33 @@ function displayNameOf(unit, stats) {
  * @param {import("../data/types").UnitProfile[]} stats
  * @param {string} army - the list's: a weapon can differ by army (Slashing
  *   Talons)
- * @param {number} added - models its counted options add
+ * @param {number} size - its models, with those its counted options add
  */
-const identityOf = (u, stats, army, added) => ({
+const identityOf = (u, stats, army, size) => ({
   id: u.id,
   army,
   name: displayNameOf(u, stats),
   // a name the player gave the unit, shown as written (not pluralised)
   customName: Boolean(u.customName),
   category: u.category,
-  // at least its smallest size (a list may give none), with the models
-  // its counted options add (2 Packmasters)
-  strength: Math.max(u.strength, stats[0]?.baseModels ?? 0) + added,
+  // its models, with those its counted options add (countedModelsOf)
+  strength: size,
   points: u.points,
 });
+
+/**
+ * The rules the list names for the unit: its own, its options', and those
+ * its counted options take (a cohort's Counter Charge, a point per horse)
+ * @param {import("../types").ListUnit} u
+ */
+const rulesTextOf = (u) =>
+  [
+    ...u.rules,
+    u.options.join(", "),
+    ...(u.counted ?? []).map((c) => c.name).filter((n) => findRule(n)),
+  ]
+    .filter(Boolean)
+    .join(", ");
 
 /**
  * A unit of an army list, with the rules data applied
@@ -144,9 +158,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const stats = counts.stats;
   const { shared, equipment, byModel } = listKitSplit(u, stats);
   const armour = [...u.armour];
-  const rulesText = [...u.rules, u.options.join(", ")]
-    .filter(Boolean)
-    .join(", ");
+  const rulesText = rulesTextOf(u);
   // magic items the list names (not the profile kit a list without any takes)
   const listed = listItemsOf(u, [...shared, ...armour]);
 
@@ -181,7 +193,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
 
   /** @type {Omit<import("../types").Unit, "unitStrength">} */
   const unit = {
-    ...identityOf(u, stats, army, counts.added),
+    ...identityOf(u, stats, army, counts.size),
     // weapons the list gives one model, by profile name
     ...(Object.keys(modelKit).length ? { modelKit } : {}),
     stats: withRuneStats(

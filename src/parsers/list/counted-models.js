@@ -61,8 +61,8 @@ function bySize(stats, strength) {
 }
 
 /**
- * The unit's profiles with the models its list counts, the models they add
- * beside its own, the kit each counted option gives its profile ("Packmaster,
+ * The unit's profiles with the models its list counts, its size (with the
+ * models they add), the kit each counted option gives its profile ("Packmaster,
  * Whip": the Packmasters' Whip, on one of them) and the options it used
  * @param {import("../../types").ListUnit} u
  * @param {import("../../data/types").UnitProfile[]} stats
@@ -74,13 +74,15 @@ export function countedModelsOf(u, stats) {
   /** @type {Set<string>} */
   const used = new Set();
   let added = 0;
-  if (!stats.some((l) => l.countedBy)) return { stats, added, kit, used };
+  const listed = Math.max(u.strength, stats[0]?.baseModels ?? 0);
+  if (!stats.some((l) => l.countedBy))
+    return { stats, size: listed, kit, used };
   // Battle Builder lists don't count models, but give the unit's size: a
   // profile that adds models has the ones the others don't take
   if (!counted)
     return {
       stats: keepingExtras(bySize(stats, u.strength), stats),
-      added,
+      size: listed,
       kit,
       used,
     };
@@ -101,5 +103,7 @@ export function countedModelsOf(u, stats) {
     });
     return [{ ...line, count: total }];
   });
-  return { stats: keepingExtras(lines, stats), added, kit, used };
+  // a cohort is its counted models; else they're beside the list's size
+  const size = stats[0]?.sizeFromCounts ? added : listed + added;
+  return { stats: keepingExtras(lines, stats), size, kit, used };
 }

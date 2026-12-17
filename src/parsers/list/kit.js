@@ -70,7 +70,15 @@ function splitModelKit(equipment, stats) {
   const profileFor = (/** @type {string} */ owner) =>
     models.find((l) => {
       const name = bare(l.Name ?? "");
-      return name && (name.startsWith(owner) || owner.startsWith(name));
+      // or the last words of its name, plural: "(Warriors)", "(Horsemen)"
+      // for a Royal Host Warrior, a Royal Host Horseman
+      const one = owner.replace(/men$/, "man").replace(/s$/, "");
+      return (
+        name &&
+        (name.startsWith(owner) ||
+          owner.startsWith(name) ||
+          name.endsWith(` ${one}`))
+      );
     })?.Name;
   /** @type {Record<string, string[]>} */
   const byModel = {};

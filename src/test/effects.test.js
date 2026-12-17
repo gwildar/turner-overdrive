@@ -27,7 +27,7 @@ beforeEach(() => localStorage.clear());
 
 describe("how long an effect lasts", () => {
   /** @param {import("../state.js").ActiveEffect["until"]} until */
-  const e = (until) => partial({ until, round: 2 });
+  const e = (until) => partial({ until, round: 2, opponentTurn: false });
   it("until the end of the turn: your turn only", () => {
     saveFirstTurn("you");
     at(2, false);
@@ -528,4 +528,30 @@ it("an effect is back when you step back into its turn", () => {
   expect(activeEffects(currentGame()).map((e) => e.name)).toContain(
     "Hold Fast",
   );
+});
+
+it("an effect isn't shown on a turn before the one it was recorded in", () => {
+  /** @type {import("../state.js").GameState} */
+  const opponentsTurn = partial({
+    round: 2,
+    isOpponentTurn: true,
+    firstTurn: "you",
+    activeEffects: [],
+  });
+  const [ward] = withEffect(
+    {
+      source: "spell",
+      ownerId: "w",
+      unitId: "y",
+      name: "Oaken Shield",
+      effect: "5+ Ward",
+      until: "next-start",
+    },
+    opponentsTurn,
+  );
+  expect(isActive(defined(ward), opponentsTurn)).toBe(true);
+  // Previous: back to your turn of the same round, before it was cast
+  expect(
+    isActive(defined(ward), { ...opponentsTurn, isOpponentTurn: false }),
+  ).toBe(false);
 });

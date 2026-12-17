@@ -137,8 +137,9 @@ export function saveDisrupted(unitId, disrupted) {
  * @typedef {{ id: string, source: "ability" | "spell", name: string,
  *   effect: string, ownerId: string, unitId: string,
  *   until: "turn" | "next-start" | "dispelled" | "moves",
- *   round: number, moves?: true }} ActiveEffect - moves: it changes how
- *   the unit moves (shown on the Movement and Charge panels)
+ *   round: number, opponentTurn: boolean, moves?: true }} ActiveEffect -
+ *   round and opponentTurn: the turn it was recorded in; moves: it
+ *   changes how the unit moves (shown on the Movement and Charge panels)
  */
 
 /** @returns {ActiveEffect[]} */

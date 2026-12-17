@@ -308,13 +308,14 @@ function detachmentProfiles(unit) {
  * The combat profile of a character who has joined a unit: their own
  * stats, weapons, mount and items, shown on the unit's card.
  * @param {import("../../types").Unit} char
- * @param {Set<string>} grantedRules - rules the unit's items give everyone
+ * @param {{ grantedRules: Set<string>, fleeing: boolean }} host - the unit
+ *   they joined: the rules its items give everyone, and whether it flees
  * @param {import("../../types").Army} army
- * @param {boolean} hostFleeing
  * @param {import("../../state.js").GameState} game
  * @returns {import("../../types").JoinedCharacterProfile}
  */
-function joinedCharacterProfile(char, grantedRules, army, hostFleeing, game) {
+function joinedCharacterProfile(char, host, army, game) {
+  const { grantedRules } = host;
   // their fighters, as on their own card (worked out when the army was read)
   const fighters = char.fighters ?? [];
   const body = char.combatBody ?? null;
@@ -358,7 +359,7 @@ function joinedCharacterProfile(char, grantedRules, army, hostFleeing, game) {
     spells: combatSpellsOf(char, game),
     castingExtras: castingExtrasOf(char, "choose-fight"),
     // a joined character flees with its unit
-    casualties: casualtiesOf(char, { unitFleeing: hostFleeing }, game),
+    casualties: casualtiesOf(char, { unitFleeing: host.fleeing }, game),
   };
 }
 
@@ -480,7 +481,12 @@ function cardBasics(unit, joined, army, game = currentGame()) {
       apMod,
       conditionalStrengthMods,
       assignedCharProfiles: joined.map((c) =>
-        joinedCharacterProfile(c, grantedRules, army, casualties.fleeing, game),
+        joinedCharacterProfile(
+          c,
+          { grantedRules, fleeing: casualties.fleeing },
+          army,
+          game,
+        ),
       ),
       unitStrength:
         unitStrengthNow +

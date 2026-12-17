@@ -6,7 +6,7 @@ import { RANGED_WEAPONS } from "../data/weapons.js";
 import { renderGameScreen } from "../screens/game.js";
 import { savePhaseIndex, saveCharacterAssignments } from "../state.js";
 import { getAllSubPhases } from "../phases.js";
-import { getShootingUnits } from "../army.js";
+import { canShoot } from "../utils/rules.js";
 import { isCharacter } from "../core/rules/characters.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
 
@@ -181,7 +181,7 @@ describe("a character who has joined a unit shoots with it", () => {
   it("the Shoot step has no Units panel for a joined character's rules and items", () => {
     localStorage.clear();
     const army = loadArmy("dark-elves");
-    const shooters = new Set(getShootingUnits(army).map((u) => u.id));
+    const shooters = new Set(army.units.filter(canShoot).map((u) => u.id));
     const host = defined(
       army.units.find(
         (u) => u.name === "Cold One Knight" && !shooters.has(u.id),
@@ -234,7 +234,7 @@ describe("your Shoot step leaves nothing for the Units panel", () => {
   function unitsPanel(fx, join) {
     localStorage.clear();
     const army = loadArmy(fx);
-    const shooters = new Set(getShootingUnits(army).map((u) => u.id));
+    const shooters = new Set(army.units.filter(canShoot).map((u) => u.id));
     const host = army.units.find((u) => !isCharacter(u) && !shooters.has(u.id));
     saveCharacterAssignments(
       join && host

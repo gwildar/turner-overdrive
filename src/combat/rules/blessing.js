@@ -33,7 +33,7 @@ export function canPray(army) {
  * Bretonnian Exiles: no praying; the Blessing is earned (Reclaimed Glory)
  * @param {import("../../types").Army} army
  */
-export function isExiles(army) {
+function isExiles(army) {
   return army.composition === "bretonnian-exiles";
 }
 
@@ -57,7 +57,7 @@ export function hasPrayed(army, game = currentGame()) {
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
  */
-export function isBlessed(army, unit, game = currentGame()) {
+function isBlessed(army, unit, game = currentGame()) {
   if (game.blessingLost.has(unit.id)) return false;
   return isExiles(army)
     ? game.blessingGained.has(unit.id)
@@ -69,7 +69,7 @@ export function isBlessed(army, unit, game = currentGame()) {
  * praying; Grail Vow models never lose it)
  * @param {import("../../types").Unit} unit
  */
-export function prayedForBlessing(unit) {
+function prayedForBlessing(unit) {
   return (
     hasRuleWith(unit, "prayedBlessing") && !hasRuleWith(unit, "keepsBlessing")
   );

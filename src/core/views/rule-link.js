@@ -13,11 +13,12 @@ import { normaliseRuleName } from "../../utils/rules.js";
  * the app has no text for it
  * @param {string} rule
  * @param {string} label
- * @param {string} hostId - the card's unit
- * @param {string} owner - whose rule
- * @param {string} [weapon] - the weapon it comes from, if only the weapon has it
+ * @param {object} at - where it's shown
+ * @param {string} at.hostId - the card's unit
+ * @param {string} at.owner - whose rule
+ * @param {string} [at.weapon] - the weapon it comes from, if only the weapon has it
  */
-export function ruleLinkFor(rule, label, hostId, owner, weapon = "") {
+export function ruleLinkFor(rule, label, { hostId, owner, weapon = "" }) {
   /** @param {string} n */
   const base = (n) => normaliseRuleName(n).toLowerCase();
   const chip =

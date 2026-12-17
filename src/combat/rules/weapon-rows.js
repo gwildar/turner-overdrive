@@ -37,25 +37,26 @@ function mergeStrength(baseS, weaponS) {
 }
 
 /**
+ * One row's own parts: the Attacks it makes, its label (a champion's or
+ * mount's name) and its tags
+ * @typedef {{ attacks: any, label?: string | null, tags?: any }} RowLine
+ */
+
+/**
+ * What changes every row on a card: an AP modifier, and the model's Wounds
+ * left (a War Hydra's Serrated Maws attack once per Wound)
+ * @typedef {{ apMod?: number, woundsLeft?: number | null }} CardMods
+ */
+
+/**
  * A plain descriptor for one weapon row — no HTML yet
  * @param {{ i?: any, ws?: any, s?: any }} f - the fighter's I, WS and S
- * @param {any} attacks
  * @param {any} weapon
- * @param {string | null | undefined} label
- * @param {any} tags
- * @param {number} [apMod]
- * @param {number | null} [woundsLeft] - the model's Wounds left: a War
- *   Hydra's Serrated Maws attack once per Wound
+ * @param {RowLine} line - its Attacks, label and tags
+ * @param {CardMods} [mods]
  */
-function buildWeaponRow(
-  f,
-  attacks,
-  weapon,
-  label,
-  tags,
-  apMod = 0,
-  woundsLeft = null,
-) {
+function buildWeaponRow(f, weapon, { attacks, label, tags }, mods = {}) {
+  const { apMod = 0, woundsLeft = null } = mods;
   return {
     i: f.i,
     // a weapon that hits automatically needs no WS
@@ -143,22 +144,18 @@ const weaponsOrHand = (weapons) => (weapons?.length ? weapons : [HAND_WEAPON]);
  * @param {Extract<import("../../types").Fighter, { role: "mount" }> | null | undefined} m
  * @param {{ i?: any, ws?: any } | undefined} rider - the mount's I and WS when it has
  *   none of its own
- * @param {number} apMod
- * @param {number | null} [woundsLeft]
+ * @param {CardMods} mods
  */
-function mountRows(m, rider, apMod, woundsLeft = null) {
+function mountRows(m, rider, mods) {
   if (!m) return [];
   const f = { i: m.i || rider?.i, ws: m.ws || rider?.ws, s: m.s };
   if (m.weapons?.length > 0)
     return budgetRows(m.weapons, m.a, splitA, (w, a) =>
       buildWeaponRow(
         f,
-        a,
         w,
-        m.name,
-        buildMountWeaponTags(w),
-        apMod,
-        woundsLeft,
+        { attacks: a, label: m.name, tags: buildMountWeaponTags(w) },
+        mods,
       ),
     );
   if (!m.a) return [];
@@ -169,7 +166,7 @@ function mountRows(m, rider, apMod, woundsLeft = null) {
     ap: "—",
     lineRules: m.armourBane ? [`Armour Bane (${m.armourBane})`] : [],
   };
-  return [buildWeaponRow(f, m.a, weapon, null, null, apMod, woundsLeft)];
+  return [buildWeaponRow(f, weapon, { attacks: m.a }, mods)];
 }
 
 /**
@@ -209,10 +206,9 @@ export function collectWeaponRows(r) {
       ? r.casualties.max - r.casualties.lost
       : parseInt(String(r.w)) || null;
   const rows = [];
-  const apMod = r.apMod || 0;
-  /** @type {(f: Parameters<typeof buildWeaponRow>[0], a: any, w: any, label: string | null | undefined, tags: any) => WeaponRow} */
-  const row = (f, a, w, label, tags) =>
-    buildWeaponRow(f, a, w, label, tags, apMod, woundsLeft);
+  const mods = { apMod: r.apMod || 0, woundsLeft };
+  /** @type {(f: Parameters<typeof buildWeaponRow>[0], w: any, line: RowLine) => WeaponRow} */
+  const row = (f, w, line) => buildWeaponRow(f, w, line, mods);
 
   const fighters = r.fighters;
   const rider = fighters.find((f) => f.role === "rider");
@@ -220,7 +216,8 @@ export function collectWeaponRows(r) {
   // Champions
   for (const ch of fighters.filter((f) => f.role === "champion")) {
     const tags = ch.tags ?? r.riderTags;
-    for (const w of ch.weapons) rows.push(row(ch, ch.a, w, ch.name, tags));
+    for (const w of ch.weapons)
+      rows.push(row(ch, w, { attacks: ch.a, label: ch.name, tags }));
   }
 
   // Rank and file (or rider): a reserved weapon leaves the rest, as on
@@ -233,13 +230,11 @@ export function collectWeaponRows(r) {
         rider.a,
         (freeA, _n, reserved) => (reserved ? freeA : rider.a),
         (w, a) =>
-          row(
-            rider,
-            a,
-            w,
-            rider.name,
-            mergeTagParts(r.riderTags, weaponPoisonTags(w)),
-          ),
+          row(rider, w, {
+            attacks: a,
+            label: rider.name,
+            tags: mergeTagParts(r.riderTags, weaponPoisonTags(w)),
+          }),
       ),
     );
 
@@ -252,7 +247,11 @@ export function collectWeaponRows(r) {
         (freeA, remaining, reserved) =>
           reserved ? splitA(freeA, remaining) : c.a,
         (w, a) =>
-          row(c, a, w, c.name, mergeTagParts(r.crewTags, weaponPoisonTags(w))),
+          row(c, w, {
+            attacks: a,
+            label: c.name,
+            tags: mergeTagParts(r.crewTags, weaponPoisonTags(w)),
+          }),
       ),
     );
   }
@@ -260,14 +259,13 @@ export function collectWeaponRows(r) {
   // Detachments
   for (const d of r.detachments || [])
     for (const w of weaponsOrHand(d.weapons))
-      rows.push(row(d, d.a, w, d.name, null));
+      rows.push(row(d, w, { attacks: d.a, label: d.name }));
 
   rows.push(
     ...mountRows(
       fighters.find((f) => f.role === "mount"),
       rider,
-      apMod,
-      woundsLeft,
+      mods,
     ),
   );
   return rows;
@@ -282,18 +280,22 @@ export function collectWeaponRows(r) {
 export function collectCharWeaponRows(ch, apMod = 0) {
   return [
     // their weapons all use their Attacks (no reserved split)
-    ...ch.weapons.map((w) => buildWeaponRow(ch, ch.a, w, null, ch.tags, apMod)),
-    ...mountRows(ch.mount, ch, apMod),
+    ...ch.weapons.map((w) =>
+      buildWeaponRow(ch, w, { attacks: ch.a, tags: ch.tags }, { apMod }),
+    ),
+    ...mountRows(ch.mount, ch, { apMod }),
     // crew (ridden monsters, chariots)
     ...ch.crew.flatMap((c) =>
       weaponsOrHand(c.weapons).map((w) =>
         buildWeaponRow(
           c,
-          c.a,
           w,
-          c.name,
-          mergeTagParts(ch.crewTags, weaponPoisonTags(w)),
-          apMod,
+          {
+            attacks: c.a,
+            label: c.name,
+            tags: mergeTagParts(ch.crewTags, weaponPoisonTags(w)),
+          },
+          { apMod },
         ),
       ),
     ),

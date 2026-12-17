@@ -99,7 +99,10 @@ function weaponLine(r, group) {
     // a magic weapon's name opens its item, on every step
     name:
       "magical" in w && w.magical
-        ? ruleLinkFor(w.name, label, group.unitIds[0] ?? "", r.unitName)
+        ? ruleLinkFor(w.name, label, {
+            hostId: group.unitIds[0] ?? "",
+            owner: r.unitName,
+          })
         : label,
     chips: [
       ...chips,

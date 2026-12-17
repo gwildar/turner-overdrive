@@ -7,7 +7,6 @@ import {
   saveCasualties,
   saveDisrupted,
   saveBlunted,
-  saveFormationMode,
   saveBlessingLost,
   saveBlessingGained,
   saveUnitStatus,
@@ -15,6 +14,7 @@ import {
 import { bindLossFolds } from "../../scoring/views/losses.js";
 import { bindEffectControls } from "./effects-panels.js";
 import { dataOf } from "../../dom.js";
+import { bindFormationModeButtons } from "../../core/views/formation-mode.js";
 import { fleeingLosesBlessing } from "../../combat/rules/blessing.js";
 
 /**
@@ -25,14 +25,7 @@ import { fleeingLosesBlessing } from "../../combat/rules/blessing.js";
 export function bindFormationControls(army, rerender) {
   bindLossFolds();
   // the formation a unit is in (Open Order | Skirmish), from its card
-  /** @type {NodeListOf<HTMLElement>} */ (
-    document.querySelectorAll("[data-formation-mode]")
-  ).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      saveFormationMode(dataOf(btn, "unit"), dataOf(btn, "formationMode"));
-      rerender(army);
-    });
-  });
+  bindFormationModeButtons(() => rerender(army));
   // abilities and spells in effect: record, choose, target, end
   bindEffectControls(() => rerender(army));
   /** @type {NodeListOf<HTMLButtonElement>} */ (

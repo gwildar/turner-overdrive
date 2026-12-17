@@ -8,7 +8,6 @@ import {
   getCharacterAssignments,
   saveCharacterAssignments,
   saveFormationWidth,
-  saveFormationMode,
 } from "../state.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { formationOf } from "../core/rules/formation.js";
@@ -28,6 +27,7 @@ import { byId, dataOf } from "../dom.js";
 import { renderPanel } from "../widgets/render.js";
 import { counter } from "../widgets/blocks.js";
 import { rowOf } from "../core/views/row-view.js";
+import { bindFormationModeButtons } from "../core/views/formation-mode.js";
 import { screenFrame, screenTitle } from "../widgets/screen.js";
 
 /**
@@ -492,14 +492,7 @@ function bindFormationsScreen(army) {
     });
   });
 
-  /** @type {NodeListOf<HTMLElement>} */ (
-    document.querySelectorAll("[data-formation-mode]")
-  ).forEach((btn) => {
-    btn.addEventListener("click", () => {
-      saveFormationMode(dataOf(btn, "unit"), dataOf(btn, "formationMode"));
-      renderUnitAssignmentScreen(army);
-    });
-  });
+  bindFormationModeButtons(() => renderUnitAssignmentScreen(army));
 
   /** @type {NodeListOf<HTMLElement>} */ (
     document.querySelectorAll("[data-set-width]")

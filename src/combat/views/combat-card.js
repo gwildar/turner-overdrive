@@ -48,17 +48,18 @@ function impactStompLine(
 ) {
   if (!stomp && !impactHits) return "";
   /** @param {string} rule @param {string} label */
-  const ruleLink = (rule, label) => ruleLinkFor(rule, label, hostId, owner);
+  const ruleLink = (rule, label) => ruleLinkFor(rule, label, { hostId, owner });
   // each opens its rule; its troop type's AP after it (Thunderstomp)
   /**
-   * @param {string} icon
-   * @param {string} label
-   * @param {string} rule
-   * @param {any} value
-   * @param {string | null | undefined} ap
-   * @param {string | null} s
+   * @param {object} p
+   * @param {string} p.icon
+   * @param {string} p.label
+   * @param {string} p.rule
+   * @param {any} p.value
+   * @param {string | null | undefined} p.ap
+   * @param {string | null} p.s
    */
-  const part = (icon, label, rule, value, ap, s) =>
+  const part = ({ icon, label, rule, value, ap, s }) =>
     `${ruleLink(rule, `${icon} ${label} ${value}${s ? ` S${s}` : ""}`)}${
       ap && troopHits
         ? ` ${ruleLink(troopHits.rule, `AP${ap}${troopHits.note ? ` (${troopHits.note})` : ""}`)}`
@@ -66,24 +67,24 @@ function impactStompLine(
     }`;
   return `<div class="text-xs text-wh-phase-combat mt-0.5">${[
     impactHits
-      ? part(
-          "\u{1F4A5}",
-          "Impact",
-          "Impact Hits",
-          impactHits,
-          troopHits?.impactAp,
-          impactS,
-        )
+      ? part({
+          icon: "\u{1F4A5}",
+          label: "Impact",
+          rule: "Impact Hits",
+          value: impactHits,
+          ap: troopHits?.impactAp,
+          s: impactS,
+        })
       : "",
     stomp
-      ? part(
-          "\u{1F9B6}",
-          "Stomp",
-          "Stomp Attacks",
-          stomp,
-          troopHits?.stompAp,
-          stompS,
-        )
+      ? part({
+          icon: "\u{1F9B6}",
+          label: "Stomp",
+          rule: "Stomp Attacks",
+          value: stomp,
+          ap: troopHits?.stompAp,
+          s: stompS,
+        })
       : "",
   ]
     .filter(Boolean)
@@ -257,13 +258,14 @@ function bannerBand(card, owner) {
   );
   /**
    * @param {string} name
-   * @param {string} by - whose chip it is
-   * @param {Record<string, string> | undefined} labels
-   * @param {boolean} struck
-   * @param {string} [bearer]
+   * @param {object} p
+   * @param {string} p.by - whose chip it is
+   * @param {Record<string, string> | undefined} p.labels
+   * @param {boolean} [p.struck]
+   * @param {string} [p.bearer]
    * @returns {import("../../types").Line}
    */
-  const line = (name, by, labels, struck, bearer = "") => {
+  const line = (name, { by, labels, struck = false, bearer = "" }) => {
     const chip = plainChip(name, by);
     if (chip) registerChip(chip);
     const what = labels?.[name] ?? chip?.text ?? "";
@@ -273,11 +275,11 @@ function bannerBand(card, owner) {
   };
   const lines = [
     ...(card.bannerNames || []).map((n) =>
-      line(n, owner, card.bannerLabels, lost),
+      line(n, { by: owner, labels: card.bannerLabels, struck: lost }),
     ),
     ...(card.assignedCharProfiles || []).flatMap((ch) =>
       (ch.bannerNames || []).map((n) =>
-        line(n, ch.name, ch.bannerLabels, false, ch.name),
+        line(n, { by: ch.name, labels: ch.bannerLabels, bearer: ch.name }),
       ),
     ),
   ];
@@ -357,24 +359,21 @@ function spellBands(ctx, spells = [], extras = [], unitId = "") {
  * On a chip step (your Choose & Fight): a model's rules and items as
  * chips, plus any other rule it has at this step; elsewhere its rules as
  * text
- * @param {string | undefined} hostId - the card's unit
- * @param {string} owner - the unit or joined character's name
- * @param {string[]} ruleNames
- * @param {string[]} itemNames
- * @param {string[]} ownLines - shown elsewhere on the card (single use,
- *   Impact and Stomp, the formation, weapons and banners)
- * @param {string[]} linked - names the card shows as links of their own
- * @param {string} [label]
+ * @param {object} who
+ * @param {string | undefined} who.hostId - the card's unit
+ * @param {string} who.owner - the unit or joined character's name
+ * @param {string} [who.label]
+ * @param {object} names
+ * @param {string[]} names.ruleNames
+ * @param {string[]} names.itemNames
+ * @param {string[]} names.ownLines - shown elsewhere on the card (single
+ *   use, Impact and Stomp, the formation, weapons and banners)
+ * @param {string[]} names.linked - names the card shows as links of their own
  * @returns {import("../../types").Band[]}
  */
 function rulesBands(
-  hostId,
-  owner,
-  ruleNames,
-  itemNames,
-  ownLines,
-  linked,
-  label = owner,
+  { hostId, owner, label = owner },
+  { ruleNames, itemNames, ownLines, linked },
 ) {
   const info = getStepInfo();
   if (!info || !hostId) {
@@ -463,18 +462,19 @@ function charRow(ctx, ch, apMod, hostId) {
           : {}),
       },
       ...rulesBands(
-        hostId,
-        ch.name,
-        ch.combatRules,
-        ch.itemNames || [],
-        [
-          ...(ch.singleUseItems || []).map((i) => i.name),
-          ...hitLines(ch.impactHits, null, ch.troopHits),
-          // a joined character is in its unit's formation
-          ...FORMATION_RULES,
-          ...linked,
-        ],
-        linked,
+        { hostId, owner: ch.name },
+        {
+          ruleNames: ch.combatRules,
+          itemNames: ch.itemNames || [],
+          ownLines: [
+            ...(ch.singleUseItems || []).map((i) => i.name),
+            ...hitLines(ch.impactHits, null, ch.troopHits),
+            // a joined character is in its unit's formation
+            ...FORMATION_RULES,
+            ...linked,
+          ],
+          linked,
+        },
       ),
       ...spellBands(ctx, ch.spells, ch.castingExtras, ch.id),
       ...(items.length
@@ -555,19 +555,19 @@ function cardRow(ctx, r) {
           : {}),
       },
       ...rulesBands(
-        r.unitId,
-        r.unitName,
-        r.combatRules,
-        r.itemNames,
-        [
-          ...(r.singleUseItems || []).map((i) => i.name),
-          ...hitLines(r.impactHits, r.stomp, r.troopHits),
-          // shown by the formation switch
-          ...(r.formationNow ? FORMATION_RULES : []),
-          ...linked,
-        ],
-        linked,
-        owner,
+        { hostId: r.unitId, owner: r.unitName, label: owner },
+        {
+          ruleNames: r.combatRules,
+          itemNames: r.itemNames,
+          ownLines: [
+            ...(r.singleUseItems || []).map((i) => i.name),
+            ...hitLines(r.impactHits, r.stomp, r.troopHits),
+            // shown by the formation switch
+            ...(r.formationNow ? FORMATION_RULES : []),
+            ...linked,
+          ],
+          linked,
+        },
       ),
       ...spellBands(ctx, r.spells, r.castingExtras, r.unitId),
       ...footerBands(r, linked),

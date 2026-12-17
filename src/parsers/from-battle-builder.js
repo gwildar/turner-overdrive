@@ -181,11 +181,10 @@ function compositionOf(forceTemplateId, army) {
  * @param {import("../types").ListUnit} unit - changed in place
  * @param {any} entry - the unit's catalog entry
  * @param {{ groupId: string, optionId: string }} sel - the option picked
- * @param {number} strength
- * @param {string} army
+ * @param {{ strength: number, army: string }} of - the unit's size and army
  * @returns {number | null} the Wizard level the option gives, if any
  */
-function withOption(unit, entry, sel, strength, army) {
+function withOption(unit, entry, sel, { strength, army }) {
   const group = entry.g[sel.groupId];
   const opt = group?.o[sel.optionId];
   if (!opt) return null; // an option from an older catalog version
@@ -285,11 +284,10 @@ function withDefaultKit(unit, entry, army) {
  * Magic items and the like (some cost per model: a unit's Chaotic Traits)
  * @param {import("../types").ListUnit} unit - changed in place
  * @param {BbListUnit} u - the list's unit
- * @param {any} catalog
- * @param {any} template - the list's force template
+ * @param {BbList} list
  * @param {number} strength
  */
-function withTraits(unit, u, catalog, template, strength) {
+function withTraits(unit, u, { catalog, template }, strength) {
   for (const id of u.traitIds || []) {
     const t = catalog.traits[id];
     if (!t) continue;
@@ -300,16 +298,21 @@ function withTraits(unit, u, catalog, template, strength) {
 }
 
 /**
+ * The list a unit is read from: its army, the catalog, and the list's
+ * force template (which changes the catalog's entries)
+ * @typedef {{ army: string, catalog: any, template: any }} BbList
+ */
+
+/**
  * One unit of a Battle Builder list as the app's list format
  * @param {BbListUnit} u - the list's unit: its entry id, options and traits
  * @param {any} entry - its catalog entry, as the force template changes it
  * @param {number} index - its place in the list (for a unique id)
- * @param {string} army
- * @param {any} catalog
- * @param {any} template - the list's force template
+ * @param {BbList} list
  * @returns {import("../types").ListUnit}
  */
-function bbUnit(u, entry, index, army, catalog, template) {
+function bbUnit(u, entry, index, list) {
+  const { army } = list;
   const strength = u.quantity || 1;
   /** @type {import("../types").ListUnit} */
   const unit = {
@@ -338,11 +341,11 @@ function bbUnit(u, entry, index, army, catalog, template) {
   /** @type {number | null} */
   let level = null;
   for (const sel of u.selectedOptions || []) {
-    const optionLevel = withOption(unit, entry, sel, strength, army);
+    const optionLevel = withOption(unit, entry, sel, { strength, army });
     level ??= optionLevel;
   }
   withDefaultKit(unit, entry, army);
-  withTraits(unit, u, catalog, template, strength);
+  withTraits(unit, u, list, strength);
 
   unit.rules = [...new Set(unit.rules)];
   unit.wizardLevel =
@@ -372,7 +375,7 @@ export function bbToList(json, catalog) {
         template.u?.[u.unitEntryId],
       );
       if (!entry) unknown.push(u.unitEntryId);
-      else units.push(bbUnit(u, entry, index, army, catalog, template));
+      else units.push(bbUnit(u, entry, index, { army, catalog, template }));
     },
   );
   if (unknown.length)

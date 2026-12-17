@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { stepInfo } from "../core/rules/step-chips.js";
-import { getShootingUnits } from "../army.js";
+import { canShoot } from "../utils/rules.js";
 import { loadArmy } from "./helpers.js";
 
 /**
@@ -18,7 +18,7 @@ describe("shooters-only rules at Shoot", () => {
 
   it("leaves Poisoned Attacks off a unit that can't shoot", () => {
     expect(warlocks).toBeDefined();
-    expect(getShootingUnits(army)).not.toContain(warlocks);
+    expect(army.units.filter(canShoot)).not.toContain(warlocks);
     expect(
       shootRules(army, /** @type {any} */ (warlocks).id).filter((n) =>
         n.startsWith("Poisoned Attacks"),
@@ -27,9 +27,11 @@ describe("shooters-only rules at Shoot", () => {
   });
 
   it("keeps it on a unit that shoots", () => {
-    const shooter = getShootingUnits(army).find((u) =>
-      shootRules(army, u.id).some((n) => n.startsWith("Poisoned Attacks")),
-    );
+    const shooter = army.units
+      .filter(canShoot)
+      .find((u) =>
+        shootRules(army, u.id).some((n) => n.startsWith("Poisoned Attacks")),
+      );
     expect(shooter).toBeDefined();
   });
 });

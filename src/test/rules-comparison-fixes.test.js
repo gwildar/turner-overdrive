@@ -25,9 +25,11 @@ describe("from the rules comparison (npm run compare:rules)", () => {
     // a list that names only the riders' armour still gets the barding
     expect(
       computeArmourSave(
-        ["Hand weapons", "lances"],
-        ["Heavy armour"],
-        [],
+        {
+          equipment: ["Hand weapons", "lances"],
+          armour: ["Heavy armour"],
+          magicItems: [],
+        },
         null,
         [],
         stats,

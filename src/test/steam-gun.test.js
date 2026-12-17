@@ -37,4 +37,17 @@ describe("the Steam Gun", () => {
     expect(names).toContain("Steam Gun (Dwarfs)");
     expect(names).not.toContain("Steam Gun (Empire)");
   });
+
+  it("a Gyrocopter whose list names no ranged weapon has the Dwarf one", () => {
+    const list = bbToList(dwarfsBb, catalog);
+    const gyrocopter = list.units.find((u) =>
+      /steam gun/i.test(u.equipment.join()),
+    );
+    if (!gyrocopter) throw new Error("no Steam Gun Gyrocopter in the fixture");
+    gyrocopter.equipment = ["Hand weapon"];
+    const unit = parseArmyList(list).units.find((u) => u.id === gyrocopter.id);
+    expect(unit?.shootingWeapons.map((w) => w.name)).toEqual([
+      "Steam Gun (Dwarfs)",
+    ]);
+  });
 });

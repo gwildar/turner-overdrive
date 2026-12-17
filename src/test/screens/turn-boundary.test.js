@@ -39,7 +39,7 @@ describe("turn boundaries", () => {
   };
 
   it.each(
-    /** @type {[import("../../types").FirstTurn, string][]} */ ([
+    /** @type {[import("../../state/types").FirstTurn, string][]} */ ([
       ["you", "/opponent/2/strategy"],
       ["opponent", "/opponent/3/strategy"],
     ]),
@@ -51,7 +51,7 @@ describe("turn boundaries", () => {
   });
 
   it.each(
-    /** @type {[import("../../types").FirstTurn, number][]} */ ([
+    /** @type {[import("../../state/types").FirstTurn, number][]} */ ([
       ["you", 3],
       ["opponent", 2],
     ]),
@@ -63,7 +63,7 @@ describe("turn boundaries", () => {
   });
 
   it.each(
-    /** @type {[import("../../types").FirstTurn, string][]} */ ([
+    /** @type {[import("../../state/types").FirstTurn, string][]} */ ([
       ["you", "/opponent/1/scoring"],
       ["opponent", "/opponent/2/scoring"],
     ]),
@@ -75,7 +75,7 @@ describe("turn boundaries", () => {
   });
 
   it.each(
-    /** @type {[import("../../types").FirstTurn, number][]} */ ([
+    /** @type {[import("../../state/types").FirstTurn, number][]} */ ([
       ["you", 2],
       ["opponent", 1],
     ]),

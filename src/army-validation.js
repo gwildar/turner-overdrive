@@ -1,10 +1,10 @@
 /**
  * Checks on an imported list: kit the app can't make sense of, or choices
  * that look like mistakes. Each returns warnings for the setup screen.
- * @typedef {import("./types").OwbList} OwbList
- * @typedef {import("./types").OwbOption} OwbOption
+ * @typedef {import("./parsers/types").OwbList} OwbList
+ * @typedef {import("./parsers/types").OwbOption} OwbOption
  * @typedef {import("./types").Army} Army
- * @typedef {import("./types").ImportWarning} ImportWarning
+ * @typedef {import("./parsers/types").ImportWarning} ImportWarning
  * @typedef {(rawJson: OwbList, army: Army) => ImportWarning[]} Check
  */
 

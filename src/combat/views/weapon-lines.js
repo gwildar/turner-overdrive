@@ -21,7 +21,7 @@ import { ruleLinkFor } from "../../core/views/rule-link.js";
  * @param {string} hostId - the card's unit
  * @param {string} owner - whose rule
  * @param {string} [weapon] - the weapon it comes from, if only the weapon has it
- * @returns {import("../../types").Chip | null}
+ * @returns {import("../../widgets/types").Chip | null}
  */
 function ruleChipFor(rule, hostId, owner, weapon = "") {
   /** @param {string} n */
@@ -42,7 +42,7 @@ function ruleChipFor(rule, hostId, owner, weapon = "") {
  * A combat weapon's rules: on a chip step, chips that open them (Armour
  * Bane, Multiple Wounds); off one, a line of text
  * @param {string[]} rules - "Armour Bane (1)", "Requires Two Hands"
- * @returns {{ chips: import("../../types").Chip[], notes: string[] }}
+ * @returns {{ chips: import("../../widgets/types").Chip[], notes: string[] }}
  */
 function weaponRules(rules) {
   if (!rules.length) return { chips: [], notes: [] };
@@ -60,7 +60,7 @@ function weaponRules(rules) {
  * @param {WeaponRow[]} rows
  * @param {string} hostId - the card's unit
  * @param {string} owner - whose weapons
- * @returns {import("../../types").WeaponLine[]}
+ * @returns {import("../../widgets/types").WeaponLine[]}
  */
 export function weaponLinesOf(rows, hostId, owner) {
   /** @type {string | null | undefined} */

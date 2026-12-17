@@ -14,7 +14,7 @@ import { cardContext, nameParts } from "./card-context.js";
 /**
  * @param {import("../../types").Army} army
  * @param {string} [title]
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  * @param {{ rally?: boolean }} [opts] - rally: a Rally list (a musician
  *   adds +1)
  */

@@ -57,10 +57,10 @@ export const partial = (value) => /** @type {T} */ (value);
  * isn't known until the parser walks it (Old World Builder files carry
  * much more than the app types)
  * @param {unknown} json
- * @returns {import("../types").OwbList}
+ * @returns {import("../parsers/types").OwbList}
  */
 export const owbList = (json) =>
-  /** @type {import("../types").OwbList} */ (json);
+  /** @type {import("../parsers/types").OwbList} */ (json);
 
 /**
  * A game with nothing recorded yet but these fields, for a rules function

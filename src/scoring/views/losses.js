@@ -14,7 +14,7 @@ import { casualtyBand } from "../../core/views/casualty-band.js";
  * VP conceded (as if the game ended now), locations held, bonuses
  * @param {import("../../types").Army} army
  * @param {{ final?: boolean }} [opts] - final: the game is over
- * @returns {import("../../types").PanelView}
+ * @returns {import("../../widgets/types").PanelView}
  */
 export function armyStatusView(army, { final = false } = {}) {
   const game = currentGame();
@@ -23,9 +23,9 @@ export function armyStatusView(army, { final = false } = {}) {
   /**
    * @param {string} id
    * @param {string} name
-   * @param {import("../../types").Pill[]} pills
-   * @param {import("../../types").Line[]} [lines]
-   * @returns {import("../../types").RowView}
+   * @param {import("../../widgets/types").Pill[]} pills
+   * @param {import("../../widgets/types").Line[]} [lines]
+   * @returns {import("../../widgets/types").RowView}
    */
   const row = (id, name, pills, lines = []) => ({
     unitId: `status:${id}`,
@@ -99,9 +99,9 @@ export const renderArmyStatus = (army, opts) =>
 
 /**
  * A unit on the Losses panel: what's left, and its casualty controls
- * @param {{ unit: import("../../types").Unit, c: import("../../types").Casualties }} r
+ * @param {{ unit: import("../../types").Unit, c: import("../../core/types").Casualties }} r
  * @param {"combat" | "shooting" | "any"} context
- * @returns {import("../../types").RowView}
+ * @returns {import("../../widgets/types").RowView}
  */
 function lossRow({ unit, c }, context) {
   return rowOf(unit, {
@@ -123,11 +123,11 @@ function lossRow({ unit, c }, context) {
  * @param {import("../../types").Army} army
  * @param {string} [title]
  * @param {"combat" | "shooting" | "any"} [context] - what can be hit now
- * @returns {import("../../types").PanelView}
+ * @returns {import("../../widgets/types").PanelView}
  */
 export function lossesView(army, title = "Losses", context = "any") {
   const { rows } = armyLosses(army);
-  /** @param {import("../../types").Casualties} c */
+  /** @param {import("../../core/types").Casualties} c */
   const hurt = (c) => c.lost > 0 || c.fleeing || c.destroyed || c.standardLost;
   const damaged = rows.filter((r) => hurt(r.c));
   const unharmed = rows.filter((r) => !hurt(r.c));
@@ -184,7 +184,7 @@ export function bindLossFolds() {
  * A War Hydra's heads (If One Head Is Severed…): Wounds left as pips, each
  * one lost a button to regrow it
  * @param {import("../../types").Unit} unit
- * @returns {import("../../types").Band[]}
+ * @returns {import("../../widgets/types").Band[]}
  */
 export function regrowBands(unit) {
   const { max, lost } = casualtiesOf(unit);

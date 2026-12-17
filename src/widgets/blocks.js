@@ -10,7 +10,7 @@ import { renderRulesTable } from "./rules-table.js";
 import { subFold } from "./panel.js";
 import { blastTemplateButton } from "../tools/launchers.js";
 
-/** @typedef {import("../types").Tint} Tint */
+/** @typedef {import("./types").Tint} Tint */
 
 /** Text colours, spelled out so Tailwind keeps them */
 const TEXT = {
@@ -36,7 +36,7 @@ const PILL = {
 
 /**
  * A labelled value: "LD 8", or "LD 6 ▸ 7" when something changed it
- * @param {import("../types").Pill} p
+ * @param {import("./types").Pill} p
  */
 export function pill(p) {
   const value = p.was
@@ -49,13 +49,13 @@ export function pill(p) {
 
 /**
  * Chips, with the must-not-miss rules' text under them
- * @param {import("../types").Chip[]} chips
+ * @param {import("./types").Chip[]} chips
  */
 export const chipStrip = (chips) => chipsHtml(chips);
 
 /**
  * Lines of text: an optional bold lead, then the text
- * @param {import("../types").Line[]} ls
+ * @param {import("./types").Line[]} ls
  */
 export function lines(ls) {
   return ls
@@ -69,7 +69,7 @@ export function lines(ls) {
 
 /**
  * A line as a span, in a row with others (a weapon's "Charge turn only")
- * @param {import("../types").Line} l
+ * @param {import("./types").Line} l
  */
 function inlineNote(l) {
   const body = `${l.icon ? `${l.icon} ` : ""}${l.lead ? `<span class="font-semibold">${l.lead}:</span> ` : ""}${l.text}`;
@@ -89,7 +89,7 @@ const hooks = (/** @type {Record<string, string>} */ data) =>
     .join(" ");
 
 /** A button's look, pressed or not */
-function lookOf(/** @type {import("../types").Control} */ c) {
+function lookOf(/** @type {import("./types").Control} */ c) {
   if (c.look === "lost") return "border-wh-border text-wh-muted line-through";
   if (c.look === "pending")
     return "border-dashed border-wh-border text-wh-muted";
@@ -105,7 +105,7 @@ function lookOf(/** @type {import("../types").Control} */ c) {
 
 /**
  * A button, with its hooks; a note after it ("lost")
- * @param {import("../types").Control} c
+ * @param {import("./types").Control} c
  */
 export function control(c) {
   if (c.options)
@@ -122,7 +122,7 @@ const STEP_BTN =
 
 /**
  * A − left + counter, or, without hooks, what's left of the most
- * @param {import("../types").Counter} c
+ * @param {import("./types").Counter} c
  */
 export function counter(c) {
   if (c.pips) return pips(c, c.pips);
@@ -136,8 +136,8 @@ export function counter(c) {
 
 /**
  * A counter as pips: filled to what's left, a button for each above
- * @param {import("../types").Counter} c
- * @param {NonNullable<import("../types").Counter["pips"]>} p
+ * @param {import("./types").Counter} c
+ * @param {NonNullable<import("./types").Counter["pips"]>} p
  */
 function pips(c, p) {
   const max = c.max ?? c.value;
@@ -154,7 +154,7 @@ function pips(c, p) {
 /**
  * Weapon profiles: a label over a model's or mount's, cells, the name,
  * its rules and notes after its name, in the same row
- * @param {import("../types").WeaponLine[]} ws
+ * @param {import("./types").WeaponLine[]} ws
  */
 export function weaponLines(ws) {
   // its rules and notes follow its name in the one row, wrapping only
@@ -169,7 +169,7 @@ export function weaponLines(ws) {
 
 /**
  * Entries in a list (spells, auras): a title, its detail, chips, buttons
- * @param {import("../types").Entry[]} es
+ * @param {import("./types").Entry[]} es
  */
 function entries(es) {
   return es
@@ -182,7 +182,7 @@ function entries(es) {
 
 /**
  * A band's contents
- * @param {import("../types").Band} b
+ * @param {import("./types").Band} b
  */
 export function bandBody(b) {
   switch (b.kind) {
@@ -220,7 +220,7 @@ export const GROUND = {
 
 /**
  * A band, on its own black line; nothing if it's empty
- * @param {import("../types").Band} b
+ * @param {import("./types").Band} b
  */
 export function band(b, ground = GROUND.unit) {
   const body = bandBody(b);

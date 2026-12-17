@@ -13,9 +13,9 @@ import {
  * Bretonnia: the unit's Blessing of the Lady. Having it: tap when it's
  * lost (it fled, or a character refused a challenge). Lost: tap to undo.
  * Exiles, not yet earned: tap when it's earned (Reclaimed Glory).
- * @param {import("../../types").BlessingState | null | undefined} blessing
+ * @param {import("../types").BlessingState | null | undefined} blessing
  * @param {string} [unitId]
- * @returns {import("../../types").Control | null}
+ * @returns {import("../../widgets/types").Control | null}
  */
 export function blessingControl(blessing, unitId) {
   if (!blessing || !unitId) return null;
@@ -42,14 +42,14 @@ export function blessingControl(blessing, unitId) {
  * A unit's formation: a switch of those it may adopt (Open Order |
  * Skirmish); its ranks and Rank Bonus as a line (a single formation opens
  * its rule there); Blunted and Disrupted
- * @param {import("../../types").CombatCard} card
- * @returns {{ controls: import("../../types").Control[], lines: import("../../types").Line[] }}
+ * @param {import("../types").CombatCard} card
+ * @returns {{ controls: import("../../widgets/types").Control[], lines: import("../../widgets/types").Line[] }}
  */
 export function formationParts(card) {
   const now = card.formationNow;
   const f = card.formation;
   const options = card.formationOptions ?? [];
-  /** @type {import("../../types").Control[]} */
+  /** @type {import("../../widgets/types").Control[]} */
   const controls =
     now && options.length >= 2
       ? options.map((o) => ({
@@ -63,7 +63,7 @@ export function formationParts(card) {
     now && options.length < 2
       ? `${ruleLinkFor(FORMATION_RULE[now], FORMATION_NAMES[now], { hostId: card.unitId ?? "", owner: card.unitName ?? "" })} · `
       : "";
-  /** @type {import("../../types").Line[]} */
+  /** @type {import("../../widgets/types").Line[]} */
   const lines = [];
   if (!f) {
     if (named || now === "skirmish")
@@ -111,10 +111,10 @@ export function formationParts(card) {
 /**
  * The controls band: casualties, the Blessing, the formation
  * @param {string | undefined} id
- * @param {import("../../types").Casualties | null | undefined} casualties
- * @param {import("../../types").BlessingState | null | undefined} blessing
+ * @param {import("../../core/types").Casualties | null | undefined} casualties
+ * @param {import("../types").BlessingState | null | undefined} blessing
  * @param {{ character?: boolean, formation?: ReturnType<typeof formationParts> }} [opts]
- * @returns {import("../../types").Band[]}
+ * @returns {import("../../widgets/types").Band[]}
  */
 export function controlsBand(
   id,

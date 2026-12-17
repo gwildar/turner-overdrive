@@ -109,7 +109,7 @@ const hitLines = (impactHits, stomp, troopHits) => [
  * A single model's Wounds once it has lost some: "1/3" (a war machine's
  * crew's, in combat)
  * @param {any} w
- * @param {import("../../types").Casualties} [c]
+ * @param {import("../../core/types").Casualties} [c]
  */
 function woundsLabel(w, c) {
   // a war machine fights with its crew's profile: their Wounds
@@ -122,8 +122,8 @@ function woundsLabel(w, c) {
 /**
  * The combat result pill: the static bonus, and with the unit's Rank
  * Bonus when it has one; tapped, the sum
- * @param {import("../../types").CombatCard} card
- * @returns {import("../../types").Pill | null}
+ * @param {import("../types").CombatCard} card
+ * @returns {import("../../widgets/types").Pill | null}
  */
 function crPill(card) {
   const cr = card.combatResult;
@@ -144,7 +144,7 @@ function crPill(card) {
   const withRanks = cr.total + ranks + lance;
   if (withRanks <= 0) return null;
   const name = card.unitName;
-  /** @type {import("../../types").Chip} */
+  /** @type {import("../../widgets/types").Chip} */
   const chip = {
     key: `cr:${card.unitId ?? name}`,
     name: `${name}: +${withRanks}`,
@@ -188,7 +188,7 @@ function crPill(card) {
  * @param {{ t: any, as?: any, mr?: any, ward?: any, regen?: any, points?: any }} p
  * @param {any} w - Wounds, as shown
  * @param {string | number | null} [us] - a unit's Unit Strength
- * @returns {import("../../types").Line}
+ * @returns {import("../../widgets/types").Line}
  */
 function defenceLine(p, w, us = null) {
   return {
@@ -200,9 +200,9 @@ function defenceLine(p, w, us = null) {
  * A unit's command group: its champions, standard and musician, each
  * opening its rule (its banners are on a strip of their own). A lost
  * Standard strikes through the Standard.
- * @param {import("../../types").CombatCard} card
+ * @param {import("../types").CombatCard} card
  * @param {string} owner
- * @returns {import("../../types").Line | null}
+ * @returns {import("../../widgets/types").Line | null}
  */
 function commandLineOf(card, owner) {
   const c = card.command;
@@ -248,9 +248,9 @@ function commandLineOf(card, owner) {
  * it does (its label, else its effect, cut short: tapped, the whole of it).
  * The unit's own first, struck through when its Standard is lost; then
  * those its joined characters carry (a BSB's), with the bearer.
- * @param {import("../../types").CombatCard} card
+ * @param {import("../types").CombatCard} card
  * @param {string} owner
- * @returns {import("../../types").Band[]}
+ * @returns {import("../../widgets/types").Band[]}
  */
 function bannerBand(card, owner) {
   const lost = Boolean(
@@ -263,7 +263,7 @@ function bannerBand(card, owner) {
    * @param {Record<string, string> | undefined} p.labels
    * @param {boolean} [p.struck]
    * @param {string} [p.bearer]
-   * @returns {import("../../types").Line}
+   * @returns {import("../../widgets/types").Line}
    */
   const line = (name, { by, labels, struck = false, bearer = "" }) => {
     const chip = plainChip(name, by);
@@ -291,7 +291,7 @@ function bannerBand(card, owner) {
 /**
  * One-use items (Charmed Shield…) on a card: each a line
  * @param {import("../../types").ResolvedMagicItem[]} [items]
- * @returns {import("../../types").Line[]}
+ * @returns {import("../../widgets/types").Line[]}
  */
 function singleUseLines(items = []) {
   return items.map((item) => {
@@ -314,10 +314,10 @@ function singleUseLines(items = []) {
  * A caster's spells on its card: its Level, its spells, and a Wizard's
  * Miscast table folded under them
  * @param {import("./card-context.js").CardContext} ctx
- * @param {import("../../types").CombatSpell[]} [spells]
+ * @param {import("../../magic/types").CombatSpell[]} [spells]
  * @param {{ name: string, text: string }[]} [extras]
  * @param {string} [unitId]
- * @returns {import("../../types").Band[]}
+ * @returns {import("../../widgets/types").Band[]}
  */
 function spellBands(ctx, spells = [], extras = [], unitId = "") {
   if (spells.length === 0) return [];
@@ -369,7 +369,7 @@ function spellBands(ctx, spells = [], extras = [], unitId = "") {
  * @param {string[]} names.ownLines - shown elsewhere on the card (single
  *   use, Impact and Stomp, the formation, weapons and banners)
  * @param {string[]} names.linked - names the card shows as links of their own
- * @returns {import("../../types").Band[]}
+ * @returns {import("../../widgets/types").Band[]}
  */
 function rulesBands(
   { hostId, owner, label = owner },
@@ -400,14 +400,14 @@ function rulesBands(
 /**
  * A card's last lines: Strength changes that only sometimes apply, and
  * its items as text (a chip step shows them as chips)
- * @param {import("../../types").CombatCard} r
+ * @param {import("../types").CombatCard} r
  * @param {string[]} linked
- * @returns {import("../../types").Band[]}
+ * @returns {import("../../widgets/types").Band[]}
  */
 function footerBands(r, linked) {
   const banners = new Set(r.bannerNames || []);
   const items = getStepInfo() ? [] : without(r.itemNames ?? [], linked);
-  /** @type {import("../../types").Line[]} */
+  /** @type {import("../../widgets/types").Line[]} */
   const lines = [
     ...(r.conditionalStrengthMods || [])
       .filter((m) => !banners.has(m.source))
@@ -425,10 +425,10 @@ function footerBands(r, linked) {
 /**
  * A joined character's row on its unit's card
  * @param {import("./card-context.js").CardContext} ctx
- * @param {import("../../types").JoinedCharacterProfile} ch
+ * @param {import("../types").JoinedCharacterProfile} ch
  * @param {number} apMod
  * @param {string} hostId - the unit it has joined
- * @returns {import("../../types").RowView}
+ * @returns {import("../../widgets/types").RowView}
  */
 function charRow(ctx, ch, apMod, hostId) {
   const rows = collectCharWeaponRows(ch, apMod);
@@ -501,8 +501,8 @@ function charRow(ctx, ch, apMod, hostId) {
  * what it lends, banners), its controls, weapons and rules, then any
  * joined characters
  * @param {import("./card-context.js").CardContext} ctx
- * @param {import("../../types").CombatCard} r
- * @returns {import("../../types").RowView}
+ * @param {import("../types").CombatCard} r
+ * @returns {import("../../widgets/types").RowView}
  */
 function cardRow(ctx, r) {
   const rows = collectWeaponRows(r);
@@ -583,7 +583,7 @@ function cardRow(ctx, r) {
  * The Combat Units panel: a card per unit, its spells under whoever casts
  * them (a Wizard's Miscast table under their spells)
  * @param {import("../../types").Army} army
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function combatView(army) {
   const game = currentGame();

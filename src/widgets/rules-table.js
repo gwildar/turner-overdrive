@@ -5,7 +5,7 @@
  */
 
 /**
- * @param {import("../types").RulesTable} table
+ * @param {import("../data/types").RulesTable} table
  * @param {{ tint?: string }} [opts] - tint: the roll column's text colour
  * @returns {string}
  */

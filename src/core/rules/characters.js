@@ -95,7 +95,7 @@ export function rulesOf(u) {
  * Whether any of a unit's rules has `field` set: what a rule does, read
  * from its data ("causesFear"), not its name
  * @param {import("../../types").Unit} u
- * @param {keyof import("../../types").SpecialRule} field
+ * @param {keyof import("../../data/types").SpecialRule} field
  */
 export function hasRuleWith(u, field) {
   return rulesOf(u).some((r) => Boolean(r[field]));

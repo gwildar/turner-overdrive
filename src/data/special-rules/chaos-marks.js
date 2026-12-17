@@ -1,4 +1,4 @@
-/** @type {import("../../types").SpecialRule[]} */
+/** @type {import("../types").SpecialRule[]} */
 const RULES = [
   {
     id: "mark of chaos undivided",

@@ -4,6 +4,7 @@
  */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
+import path from "node:path";
 import { appCode, parse, functionsIn } from "./code-files.js";
 
 const read = (/** @type {string} */ f) => fs.readFileSync(f, "utf8");
@@ -84,5 +85,50 @@ describe("long parameter lists", () => {
         ),
     );
     expect(long).toEqual([]);
+  });
+});
+
+describe("types live with their domain", () => {
+  it("the shared types file holds only what's shared", () => {
+    expect(read("src/types.d.ts").split("\n").length).toBeLessThan(650);
+  });
+
+  it.each(["data", "parsers", "state", "widgets"])(
+    "src/%s/types.d.ts holds that layer's types",
+    (dir) => {
+      expect(fs.existsSync(`src/${dir}/types.d.ts`)).toBe(true);
+    },
+  );
+
+  it("every JSDoc type names a type its file declares", () => {
+    /** @type {Map<string, Set<string>>} */
+    const declared = new Map();
+    /** @param {string} file */
+    const namesIn = (file) => {
+      if (!declared.has(file))
+        declared.set(
+          file,
+          new Set(
+            [...read(file).matchAll(/^export (?:interface|type) (\w+)/gm)].map(
+              (m) => m[1],
+            ),
+          ),
+        );
+      return /** @type {Set<string>} */ (declared.get(file));
+    };
+    const refs = appCode().flatMap(({ file, text }) =>
+      [...text.matchAll(/import\("([./]+(?:\w+\/)*types)"\)\.(\w+)/g)].map(
+        (m) => ({
+          file,
+          target: path.join(path.dirname(file), `${m[1]}.d.ts`),
+          name: m[2],
+        }),
+      ),
+    );
+    expect(refs.length).toBeGreaterThan(500);
+    const wrong = refs
+      .filter(({ target, name }) => !namesIn(target).has(name))
+      .map(({ file, target, name }) => `${file}: ${name} not in ${target}`);
+    expect(wrong).toEqual([]);
   });
 });

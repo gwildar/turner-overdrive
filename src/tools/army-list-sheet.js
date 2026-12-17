@@ -147,7 +147,7 @@ const weaponText = (profiles) =>
  * this army has it), or armour, a shield or barding; null for the rest
  * @param {string} entry - as listed ("lances")
  * @param {import("../types").Unit} u
- * @returns {import("../types").Chip | null}
+ * @returns {import("../widgets/types").Chip | null}
  */
 function kitChip(entry, u) {
   const chip = (/** @type {string} */ id, /** @type {string} */ text) => ({
@@ -262,7 +262,7 @@ function kitLine(u) {
  * Its shooting weapons, each then its other profiles (a Cannon's
  * Grapeshot), and its mount's breath; each once
  * @param {import("../types").Unit} u
- * @returns {import("../types").RangedWeapon[]}
+ * @returns {import("../data/types").RangedWeapon[]}
  */
 const shootingWeaponsOf = (u) => {
   const breath = u.mount?.breath

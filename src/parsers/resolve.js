@@ -10,7 +10,7 @@ import { UNIT_STATS, UNIT_ALIASES } from "../data/units.js";
 import { withoutArmyTag, withoutFootnote } from "../utils/kit.js";
 
 // Index: lowercased id/alias → rule object. O(1) lookup in resolveSpecialRules.
-/** @param {import("../types").SpecialRule[]} rules */
+/** @param {import("../data/types").SpecialRule[]} rules */
 function buildRuleIndex(rules) {
   const map = new Map();
   for (const rule of rules) {
@@ -37,8 +37,8 @@ export const itemKey = (name) =>
 /**
  * Add items to a name → item map, keeping the first item for each name.
  * Callers add higher-priority items first.
- * @param {Record<string, import("../types").MagicItem>} map
- * @param {import("../types").MagicItem[]} items
+ * @param {Record<string, import("../data/types").MagicItem>} map
+ * @param {import("../data/types").MagicItem[]} items
  */
 function addItems(map, items) {
   for (const item of items) {
@@ -63,10 +63,10 @@ function addItems(map, items) {
  * @property {Record<string, any>} items - item key → magic item
  * @property {Record<string, any>} combatWeapons
  * @property {Record<string, any>} rangedWeapons
- * @property {Record<string, import("../types").UnitEntry>} [fallbackUnits] -
+ * @property {Record<string, import("../data/types").UnitEntry>} [fallbackUnits] -
  *   every version's units of the composition (newest winning), for a unit
  *   the chosen version has no profile for
- * @property {Record<string, import("../types").UnitEntry>} units -
+ * @property {Record<string, import("../data/types").UnitEntry>} units -
  *   supplement unit entries, checked before UNIT_STATS
  * @property {Record<string, string>} loreRemaps
  */
@@ -90,7 +90,7 @@ export function getRuleset(composition = "", versionId = null) {
 
   const layers = version?.layers ?? []; // highest priority first
   const lowestFirst = [...layers].reverse();
-  /** @type {Partial<import("../types").ArmyComposition>} */
+  /** @type {Partial<import("../data/types").ArmyComposition>} */
   const compConfig = ARMY_COMPOSITIONS[comp] || {};
 
   /** @type {Ruleset} */
@@ -138,8 +138,8 @@ export function getRuleset(composition = "", versionId = null) {
 export const CORE_RULESET = getRuleset();
 
 /**
- * @param {import("../types").UnitEntry} entry
- * @returns {import("../types").UnitProfile[]}
+ * @param {import("../data/types").UnitEntry} entry
+ * @returns {import("../data/types").UnitProfile[]}
  */
 export function resolveUnitEntry(entry) {
   return Array.isArray(entry)
@@ -148,7 +148,7 @@ export function resolveUnitEntry(entry) {
         // shared + per-line fields together form a full profile
         // (checked by "every unit profile is complete" in data-validity.test.js)
         (s) =>
-          /** @type {import("../types").UnitProfile} */ ({
+          /** @type {import("../data/types").UnitProfile} */ ({
             ...entry.shared,
             ...s,
           }),
@@ -159,7 +159,7 @@ export function resolveUnitEntry(entry) {
  * @param {string | null | undefined} id
  * @param {string | null | undefined} name
  * @param {Ruleset} [ruleset]
- * @returns {import("../types").UnitProfile[]}
+ * @returns {import("../data/types").UnitProfile[]}
  */
 export function resolveStats(id, name, ruleset = CORE_RULESET) {
   const baseId = (id || "").split(".")[0];

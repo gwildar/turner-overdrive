@@ -18,7 +18,7 @@ import { findMagicItem } from "../../data/magic-items.js";
 import { withoutFootnote } from "../../utils/kit.js";
 import { currentGame } from "../../state.js";
 
-/** @typedef {import("../../types").Chip} Chip */
+/** @typedef {import("../../widgets/types").Chip} Chip */
 
 /**
  * Each unit's rules and items at a step of your turn, by the unit they
@@ -92,7 +92,7 @@ function nameOnUnit(unit, rule) {
  * Rule entries and items as chips, by the unit they show on (a joined
  * character's on its unit)
  * @param {import("../../types").Army} army
- * @param {{ unit: import("../../types").Unit, rule: import("../../types").ResolvedRule, phase: import("../../types").RulePhase }[]} rules
+ * @param {{ unit: import("../../types").Unit, rule: import("../../types").ResolvedRule, phase: import("../../data/types").RulePhase }[]} rules
  * @param {import("../../state.js").GameState} game
  * @param {(item: any) => boolean} itemShown
  * @returns {Map<string, Chip[]>}

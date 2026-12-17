@@ -9,7 +9,7 @@
  * (de-renegade.js, ok-renegade.js, sk-renegade.js) are the opt-in override.
  */
 
-/** @type {import("../../types").Supplement} */
+/** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   // Renegade v1.5 unit profiles. Army lists name these units as usual
   // ("Great Taurus"); getRuleset() finds them by name + "-renegade".

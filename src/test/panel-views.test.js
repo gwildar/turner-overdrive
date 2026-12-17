@@ -51,7 +51,7 @@ afterEach(() => setStepInfo(null));
  * A step's view of the Exiles
  * @param {string} step
  * @param {import("../types").PhaseId} phase
- * @param {(army: import("../types").Army) => import("../types").PanelView | null} viewOf
+ * @param {(army: import("../types").Army) => import("../widgets/types").PanelView | null} viewOf
  */
 function exiles(step, phase, viewOf) {
   const army = loadArmy("bretonnian-exiles");
@@ -62,7 +62,7 @@ function exiles(step, phase, viewOf) {
   return view;
 }
 
-/** @param {import("../types").PanelView} view @param {string} name */
+/** @param {import("../widgets/types").PanelView} view @param {string} name */
 const rowNamed = (view, name) => {
   const row = view.rows.find((r) => r.name === name);
   if (!row) throw new Error(`no row ${name}: ${view.rows.map((r) => r.name)}`);
@@ -315,7 +315,7 @@ describe("Start of Turn Rolls", () => {
 
 describe("Shooting", () => {
   const view = () => exiles("shoot", "shooting", (a) => shootingView(a));
-  /** @param {import("../types").RowView | undefined} row */
+  /** @param {import("../widgets/types").RowView | undefined} row */
   const weaponsOf = (row) =>
     row?.bands.flatMap((b) => (b.kind === "weapons" ? b.weapons : [])) ?? [];
 
@@ -367,7 +367,7 @@ describe("Magic", () => {
       chooseAllSpells(a);
       return magicView(a, step, types);
     })?.rows.find((r) => r.name === "Outcast Wizard");
-  /** @param {import("../types").RowView | undefined} row */
+  /** @param {import("../widgets/types").RowView | undefined} row */
   const spellsOf = (row) =>
     row?.bands.flatMap((b) => (b.kind === "entries" ? b.entries : [])) ?? [];
 
@@ -427,7 +427,7 @@ describe("Combat cards", () => {
       .replace(/<[^>]+>/g, " ")
       .replace(/\s+/g, " ")
       .trim();
-  /** @param {import("../types").RowView | undefined} row */
+  /** @param {import("../widgets/types").RowView | undefined} row */
   const weaponsOf = (row) =>
     row?.bands.flatMap((b) => (b.kind === "weapons" ? b.weapons : [])) ?? [];
 
@@ -448,7 +448,7 @@ describe("Combat cards", () => {
 
   it("bands in order: controls, weapons, then rules", () => {
     const kinds = rowOf("Paladin")?.bands.map((b) => b.kind) ?? [];
-    const at = (/** @type {import("../types").Band["kind"]} */ k) =>
+    const at = (/** @type {import("../widgets/types").Band["kind"]} */ k) =>
       kinds.indexOf(k);
     expect(at("controls")).toBeGreaterThanOrEqual(0);
     expect(at("controls")).toBeLessThan(at("weapons"));
@@ -509,7 +509,7 @@ describe("Combat cards", () => {
     expect(bowmen?.map((r) => r.count)).toEqual(["x12", "x12"]);
   });
 
-  /** @param {import("../types").RowView | undefined} row */
+  /** @param {import("../widgets/types").RowView | undefined} row */
   const commandOf = (row) => {
     const d = document.createElement("div");
     d.innerHTML = row?.lines.map((l) => l.text).join("") ?? "";

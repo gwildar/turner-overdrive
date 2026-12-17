@@ -14,12 +14,12 @@ const companionsLeft = (unit, game) =>
 
 /**
  * A rule's text for a step, with the units that have it.
- * @typedef {{ ruleName: string, description: string, table: import("../../types").RulesTable | null, units: string[] }} RuleGroup
+ * @typedef {{ ruleName: string, description: string, table: import("../../data/types").RulesTable | null, units: string[] }} RuleGroup
  */
 
 /**
  * A step's entry of a rule, with its text
- * @typedef {import("../../types").RulePhase & { description: string }} PhaseEntry
+ * @typedef {import("../../data/types").RulePhase & { description: string }} PhaseEntry
  */
 
 /**

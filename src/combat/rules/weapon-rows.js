@@ -197,7 +197,7 @@ export function without(names, shown) {
 // Collects all weapon row descriptors for a full unit entry
 
 /**
- * @param {import("../../types").CombatCard} r
+ * @param {import("../types").CombatCard} r
  */
 export function collectWeaponRows(r) {
   // the model's Wounds left (Serrated Maws attack once per Wound)
@@ -274,7 +274,7 @@ export function collectWeaponRows(r) {
 // Collects weapon row descriptors for an assigned character profile
 
 /**
- * @param {import("../../types").JoinedCharacterProfile} ch
+ * @param {import("../types").JoinedCharacterProfile} ch
  * @param {number} [apMod]
  */
 export function collectCharWeaponRows(ch, apMod = 0) {

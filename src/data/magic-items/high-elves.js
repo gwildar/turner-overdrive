@@ -1,4 +1,4 @@
-/** @type {import("../../types").MagicItem[]} */
+/** @type {import("../types").MagicItem[]} */
 const ITEMS = [
   // ─── High Elves ─────────────────────────────────────────────────────
   {

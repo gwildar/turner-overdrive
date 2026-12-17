@@ -73,7 +73,7 @@ export const renderStartOfTurnRolls = (army) =>
  * @param {Record<string, import("../../data/buffs.js").Buff>} table
  * @param {{ title: string, intro: string }} heading
  * @param {(unit: import("../../types").Unit) => [string, import("../../data/buffs.js").Buff][]} [extra]
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 function abilitiesView(army, table, { title, intro }, extra = () => []) {
   const game = currentGame();
@@ -140,7 +140,7 @@ const isRoll = (/** @type {import("../../data/buffs.js").Buff} */ b) =>
  * @param {[string, import("../../data/buffs.js").Buff]} ability - its rule's id, and its effect
  * @param {{ effects: ActiveEffect[], hostId: string }} at - the effects in
  *   play, and the unit its chips are on
- * @returns {import("../../types").RowView}
+ * @returns {import("../../widgets/types").RowView}
  */
 function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
   const name = findRule(ruleId)?.displayName ?? ruleId;
@@ -159,7 +159,7 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
     until: buff.until,
     ...(buff.moves ? { moves: true } : {}),
   };
-  /** @type {import("../../types").Control} */
+  /** @type {import("../../widgets/types").Control} */
   let control;
   if (buff.target === "other") {
     // the unit it goes on

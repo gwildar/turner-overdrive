@@ -55,7 +55,7 @@ describe("layers", () => {
   });
 
   it("a tapped chip opens its rule's text", () => {
-    /** @type {import("../types").Chip} */
+    /** @type {import("../widgets/types").Chip} */
     const chip = /** @type {any} */ ({
       key: "rule:fear",
       kind: "rule",
@@ -73,7 +73,7 @@ describe("layers", () => {
   it("resetCoverage forgets the last step's shown chips", async () => {
     const { setStepInfo, markShown, remainingChips, resetCoverage } =
       await import("../core/views/chip-coverage.js");
-    /** @type {import("../types").Chip} */
+    /** @type {import("../widgets/types").Chip} */
     const fear = /** @type {any} */ ({
       key: "rule:fear",
       kind: "rule",
@@ -150,7 +150,8 @@ describe("layers", () => {
       expect(
         fs
           .readdirSync(`src/${d}`)
-          .filter((f) => !["rules", "views"].includes(f)),
+          // types.d.ts: the domain's types, not code
+          .filter((f) => !["rules", "views", "types.d.ts"].includes(f)),
         `${d} has a folder the layer tests don't read`,
       ).toEqual([]);
     expect(layerFiles("rules").length).toBeGreaterThan(0);

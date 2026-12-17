@@ -83,7 +83,7 @@ describe("River of Bones: army special rules", () => {
     const [rule] = resolveSpecialRules("Honour Thy King");
     const command = defined(
       rule.phases.find(
-        /** @returns {p is import("../types").RulePhase} */
+        /** @returns {p is import("../data/types").RulePhase} */
         (p) => typeof p === "object" && p.subPhaseId === "command",
       ),
     );

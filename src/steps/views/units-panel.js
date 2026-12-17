@@ -10,16 +10,16 @@ import {
   unitChipList,
 } from "../../core/views/chip-coverage.js";
 
-/** @typedef {import("../../types").Chip} Chip */
+/** @typedef {import("../../widgets/types").Chip} Chip */
 
 /**
  * Units with rules or items at this step that no panel showed
  * @param {import("../../types").Army} army
  * @param {Map<string, Chip[]>} info
  * @param {string} [title]
- * @param {{ extraBands?: (unit: import("../../types").Unit) => import("../../types").Band[] }} [opts] -
+ * @param {{ extraBands?: (unit: import("../../types").Unit) => import("../../widgets/types").Band[] }} [opts] -
  *   more for a unit's row (a War Hydra's heads on Command)
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function unitsView(
   army,

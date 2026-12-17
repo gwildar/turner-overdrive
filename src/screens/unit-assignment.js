@@ -33,7 +33,7 @@ import { screenFrame, screenTitle } from "../widgets/screen.js";
 /**
  * A unit's magic items, as a muted line
  * @param {import("../types").Unit} unit
- * @returns {import("../types").Line[]}
+ * @returns {import("../widgets/types").Line[]}
  */
 function itemLines(unit) {
   if (!unit.magicItems?.length) return [];
@@ -45,7 +45,7 @@ function itemLines(unit) {
 /**
  * A character on its own
  * @param {import("../types").Unit} char
- * @returns {import("../types").RowView}
+ * @returns {import("../widgets/types").RowView}
  */
 function charRow(char) {
   return rowOf(char, { chips: [], lines: itemLines(char) });
@@ -108,7 +108,7 @@ function renderAddCharacter(unit, characters, unitOf) {
 /**
  * A character with a unit, under it: Remove sends it off on its own
  * @param {import("../types").Unit} char
- * @returns {import("../types").RowView}
+ * @returns {import("../widgets/types").RowView}
  */
 function assignedRow(char) {
   return rowOf(char, {
@@ -137,7 +137,7 @@ const CHIP = "text-[10px] rounded-full border px-1.5 py-px";
  * The block as dots, one per model, rank by rank: the front rank (joined
  * characters in the middle of it) bright, ranks that count marked, ranks
  * too short to count faded. A Lance is drawn as its wedge.
- * @param {import("../types").Formation} f
+ * @param {import("../core/types").Formation} f
  */
 function renderFormationDots(f) {
   if (f.block) return renderBlockDots(f, f.block);
@@ -177,8 +177,8 @@ function renderFormationDots(f) {
  * The ranks with a big base in the middle (a Cauldron of Blood, a
  * Screaming Bell): one grid, the base a single tile across the places it
  * fills, rank and file in the rest, characters in the front rank beside it
- * @param {import("../types").Formation} f
- * @param {NonNullable<import("../types").Formation["block"]>} block
+ * @param {import("../core/types").Formation} f
+ * @param {NonNullable<import("../core/types").Formation["block"]>} block
  */
 function renderBlockDots(f, block) {
   const start = Math.floor((f.width - block.files) / 2);
@@ -245,7 +245,7 @@ function renderModeSwitch(unit) {
 /**
  * What +1 takes: two ranks of perRank, or with a big base perRank beside
  * it in a rank (5 beside a Cauldron: xx ▮▮▮ xxx, 8 wide)
- * @param {import("../types").Formation} f
+ * @param {import("../core/types").Formation} f
  */
 function firstBonusHint(f) {
   const { models, width } = firstBonus(f, f.block);
@@ -260,7 +260,7 @@ function firstBonusHint(f) {
  * The formation: Ranks or Lance, the width (in ranks), the block, its Rank
  * Bonus, width suggestions and how many casualties it can take
  * @param {import("../types").Unit} unit
- * @param {import("../types").Formation} f
+ * @param {import("../core/types").Formation} f
  */
 function renderFormation(unit, f) {
   const lance = f.mode === "lance";
@@ -362,7 +362,7 @@ function renderRankChips(unit) {
  * @param {import("../types").Unit} unit
  * @param {import("../types").Unit[]} assignedChars
  * @param {string} addCharacter - the unit's "+ Add character" control
- * @returns {import("../types").RowView}
+ * @returns {import("../widgets/types").RowView}
  */
 function unitRow(unit, assignedChars, addCharacter) {
   const formation = formationOf(unit, assignedChars, { atStart: true });

@@ -16,7 +16,7 @@ const LOOK_OUT_SIR_MODELS = 5;
 /**
  * The Look Out, Sir! data of a unit's rules
  * @param {import("../../types").Unit} unit
- * @returns {import("../../types").LookOutSirMod[]}
+ * @returns {import("../../data/types").LookOutSirMod[]}
  */
 function lookOutSirMods(unit) {
   return (unit.specialRules ?? [])
@@ -30,7 +30,7 @@ function lookOutSirMods(unit) {
  * @param {import("../../types").Unit} character
  * @param {import("../../types").Unit} unit - the unit it has joined
  * @param {number} rankAndFile - the unit's models left, champions included
- * @returns {import("../../types").LookOutSir}
+ * @returns {import("../../data/types").LookOutSir}
  */
 export function lookOutSir(character, unit, rankAndFile) {
   const mods = [...lookOutSirMods(character), ...lookOutSirMods(unit)];

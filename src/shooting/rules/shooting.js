@@ -19,17 +19,17 @@ import { joinedCharacters } from "../../core/rules/characters.js";
  * target); others: its firers with no weapon the app knows
  * @typedef {{ name: string, unitIds: string[], strength: number, merged?: boolean,
  *   customName?: boolean, championBS: string | null, host?: boolean,
- *   weapons: WeaponRow[], others?: import("../../types").ShootingRow[],
+ *   weapons: WeaponRow[], others?: import("../types").ShootingRow[],
  *   sharedRules?: Set<string>, specificRules?: Set<string> }} ShootingGroup
  */
 
 /**
  * A shooting row with a weapon the app knows
- * @typedef {import("../../types").ShootingRow & { weapon: NonNullable<import("../../types").ShootingRow["weapon"]> }} WeaponRow
+ * @typedef {import("../types").ShootingRow & { weapon: NonNullable<import("../types").ShootingRow["weapon"]> }} WeaponRow
  */
 
 /**
- * @template {import("../../types").ShootingRow} R
+ * @template {import("../types").ShootingRow} R
  * @param {R} r
  * @returns {r is R & WeaponRow}
  */
@@ -88,7 +88,7 @@ export function resolveStrength(weaponS, unitS) {
  * alternative profiles, e.g. grapeshot), or a weaponless "other" row.
  * Weapons are resolved at import, supplement versions included.
  * @param {import("../../types").Unit} u
- * @returns {import("../../types").ShootingRow[]}
+ * @returns {import("../types").ShootingRow[]}
  */
 function unitShootingEntries(u) {
   const bs = getBS(u);
@@ -117,7 +117,7 @@ function unitShootingEntries(u) {
     if (seen.has(weapon.name)) continue;
     seen.add(weapon.name);
     // a crew's weapon uses the crew's BS, and its champion doesn't apply
-    /** @param {import("../../types").ShootingRow["weapon"]} w */
+    /** @param {import("../types").ShootingRow["weapon"]} w */
     const entryFor = (w) => ({
       ...base,
       bs: weapon.crewBS || bs,
@@ -138,7 +138,7 @@ function unitShootingEntries(u) {
   return entries.length > 0 ? entries : [{ ...base, bs, weapon: null }];
 }
 
-/** @param {import("../../types").ShootingRow} e */
+/** @param {import("../types").ShootingRow} e */
 const rowKey = (e) =>
   `${e.unitName}||${e.crewName ?? ""}||${e.weapon?.name || "other"}||${e.bs}`;
 

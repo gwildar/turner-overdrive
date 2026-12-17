@@ -21,7 +21,7 @@ import {
 } from "../rules/charge.js";
 
 /** A charge modifier's colour, as a tint */
-/** @type {Record<string, import("../../types").Tint>} */
+/** @type {Record<string, import("../../widgets/types").Tint>} */
 const MOD_TINT = {
   green: "movement",
   orange: "combat",
@@ -33,7 +33,7 @@ const MOD_TINT = {
  * The charge's modifiers as lines (the opponent's turn, no chips):
  * "Swift +3\""
  * @param {import("../../types").ChargeMod[]} mods
- * @returns {import("../../types").Line[]}
+ * @returns {import("../../widgets/types").Line[]}
  */
 function chargeLines(mods) {
   return mods.map((m) => ({
@@ -48,7 +48,7 @@ function chargeLines(mods) {
  * at this step, as chips under its name
  * @param {import("../../types").Unit} u
  * @param {import("../../types").ChargeMod[]} mods
- * @returns {import("../../types").Chip[]}
+ * @returns {import("../../widgets/types").Chip[]}
  */
 function chargeChips(u, mods) {
   const info = getStepInfo();
@@ -106,7 +106,7 @@ const FEAR_TEST_NOTE = `<p class="text-xs text-wh-muted">Charging an enemy that 
  * @param {ReturnType<typeof chargeRowOf>} row
  * @param {import("../../types").Army} army
  * @param {{ fearNotes?: boolean }} [opts]
- * @returns {import("../../types").RowView}
+ * @returns {import("../../widgets/types").RowView}
  */
 function chargeRow(
   { u, groundCharge, flyCharge, chargeMods, joined },
@@ -146,7 +146,7 @@ function chargeRow(
  * @param {import("../../types").Army} army
  * @param {{ folded?: boolean }} [opts] - folded: closed until tapped (the
  *   opponent's turn)
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function chargeView(army, { folded = false } = {}) {
   const { isJoined, joinedTo } = joinedCharacters(army);

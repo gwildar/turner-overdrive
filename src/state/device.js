@@ -39,7 +39,7 @@ export function saveActiveLibraryId(id) {
   save(KEYS.activeLibraryId, id);
 }
 
-/** @type {import("../types").TemplateToolSettings} */
+/** @type {import("./types").TemplateToolSettings} */
 const DEFAULT_TEMPLATE_TOOL = {
   files: 5,
   ranks: 4,
@@ -48,13 +48,13 @@ const DEFAULT_TEMPLATE_TOOL = {
   legacy: false,
 };
 
-/** @returns {import("../types").TemplateToolSettings} */
+/** @returns {import("./types").TemplateToolSettings} */
 export function getTemplateToolSettings() {
   return { ...DEFAULT_TEMPLATE_TOOL, ...load(KEYS.templateTool, {}) };
 }
 
 /**
- * @param {import("../types").TemplateToolSettings} settings
+ * @param {import("./types").TemplateToolSettings} settings
  */
 export function saveTemplateToolSettings(settings) {
   save(KEYS.templateTool, settings);
@@ -64,7 +64,7 @@ export function saveTemplateToolSettings(settings) {
 // { "de-renegade": "v1.5.2.2", ... }. A composition with no entry uses its
 // default version (see SUPPLEMENT_VERSIONS in data/supplements/index.js).
 
-/** @returns {import("../types").SupplementVersions} */
+/** @returns {import("./types").SupplementVersions} */
 function getSupplementVersions() {
   return load(KEYS.supplementVersions, {});
 }

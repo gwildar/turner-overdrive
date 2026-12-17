@@ -20,11 +20,11 @@ import { roleTags } from "../utils/roles.js";
 import { dataOf } from "../dom.js";
 import { screenFrame } from "../widgets/screen.js";
 
-/** @type {import("../types").ArmyWarning[]} */
+/** @type {import("../state/types").ArmyWarning[]} */
 let currentWarnings = [];
 
 /**
- * @param {import("../types").ArmyWarning[]} w
+ * @param {import("../state/types").ArmyWarning[]} w
  */
 export function setCurrentWarnings(w) {
   currentWarnings = w;
@@ -146,7 +146,7 @@ function renderWhatsNew() {
 }
 
 /**
- * @param {import("../types").ArmyWarning[]} warnings
+ * @param {import("../state/types").ArmyWarning[]} warnings
  * @returns {string}
  */
 function renderWarningPanel(warnings) {
@@ -178,7 +178,7 @@ function renderWarningPanel(warnings) {
 
 /**
  * @param {import("../types").Army} army
- * @param {import("../types").ArmyWarning[]} [warnings]
+ * @param {import("../state/types").ArmyWarning[]} [warnings]
  * @returns {string}
  */
 export function renderArmySummary(army, warnings = []) {

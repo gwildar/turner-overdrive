@@ -26,7 +26,7 @@ function findSpell(name) {
  * A unit's rule as resolved at import (its army's supplement version), or
  * the core rule for a bare name
  * @param {any} r
- * @returns {import("../../types").SpecialRule | null}
+ * @returns {import("../../data/types").SpecialRule | null}
  */
 function resolvedRule(r) {
   if (!r?.id) return null;
@@ -38,7 +38,7 @@ function resolvedRule(r) {
  * @param {import("../../types").BoundSpell} b
  * @param {string} source - the item or rule it comes from
  * @param {import("../../types").SpellType[]} types
- * @returns {import("../../types").CombatSpell[]}
+ * @returns {import("../types").CombatSpell[]}
  */
 function boundSpellOf(b, source, types) {
   const spell = b.spell ? findSpell(b.spell) : null;
@@ -68,7 +68,7 @@ function boundSpellOf(b, source, types) {
  * @param {import("../../types").SpellType[]} types
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
- * @returns {import("../../types").CombatSpell[]}
+ * @returns {import("../types").CombatSpell[]}
  */
 export function castableSpells(model, types, game = currentGame()) {
   const known = model.isCaster
@@ -81,9 +81,7 @@ export function castableSpells(model, types, game = currentGame()) {
           range: s.range ?? null,
           template: s.template ?? null,
           effect: spellEffect(s.name),
-          bound: /** @type {import("../../types").CombatSpell["bound"]} */ (
-            null
-          ),
+          bound: /** @type {import("../types").CombatSpell["bound"]} */ (null),
         }))
     : [];
   const fromItems = (model.magicItems || []).flatMap((item) =>
@@ -104,7 +102,7 @@ export function castableSpells(model, types, game = currentGame()) {
  * @param {import("../../types").Unit} model
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
- * @returns {import("../../types").CombatSpell[]}
+ * @returns {import("../types").CombatSpell[]}
  */
 export function combatSpellsOf(model, game = currentGame()) {
   return castableSpells(model, ["assailment"], game);
@@ -124,7 +122,9 @@ export function castingExtrasOf(model, stepId) {
     const entry = (rule.phases || [])
       .map((p) =>
         typeof p === "string"
-          ? /** @type {import("../../types").RulePhase} */ ({ subPhaseId: p })
+          ? /** @type {import("../../data/types").RulePhase} */ ({
+              subPhaseId: p,
+            })
           : p,
       )
       .find((p) => p.subPhaseId === stepId && !p.opponentOnly);
@@ -153,12 +153,12 @@ export function castingExtrasOf(model, stepId) {
 /**
  * A spell as an entry: its type's colour, range and casting value, its
  * effect, a Bound spell's item, and a control to record it
- * @param {import("../../types").CombatSpell} s
- * @param {import("../../types").Control | null} control
- * @returns {import("../../types").Entry}
+ * @param {import("../types").CombatSpell} s
+ * @param {import("../../widgets/types").Control | null} control
+ * @returns {import("../../widgets/types").Entry}
  */
 export function spellEntry(s, control) {
-  /** @type {import("../../types").Line[]} */
+  /** @type {import("../../widgets/types").Line[]} */
   const notes = s.bound
     ? [
         {

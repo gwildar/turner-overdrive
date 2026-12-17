@@ -7,7 +7,7 @@ import { renderPanel } from "../../widgets/render.js";
 /**
  * Random Movers: each unit that moves by dice, its dice in the pill
  * @param {import("../../types").Army} army
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function randomMoverView(army) {
   const movers = army.units.flatMap((u) => {

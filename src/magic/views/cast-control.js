@@ -13,7 +13,7 @@ import { activeEffects } from "../../core/rules/effects.js";
  * @param {import("../../types").Unit} caster
  * @param {{ name: string, effect?: string | null, range?: string | null }} spell
  * @param {"turn" | "next-start" | "dispelled"} until
- * @returns {import("../../types").Control}
+ * @returns {import("../../widgets/types").Control}
  */
 export function spellCastControl(army, caster, spell, until) {
   const effects = activeEffects();

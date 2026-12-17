@@ -10,7 +10,7 @@ import { fleeRoll } from "../rules/flee.js";
  * Flee Rolls: one row per kind of roll that differs from 2D6, its dice in
  * the pill and the units that make it under
  * @param {import("../../types").Army} army
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function fleeView(army) {
   const { isJoined, joinedTo } = joinedCharacters(army);

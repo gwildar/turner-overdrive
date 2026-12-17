@@ -21,7 +21,7 @@ import {
 /**
  * Look Out, Sir! on a joined character's line: 2+ (⟳ a re-roll), or
  * greyed out with why not
- * @param {import("../../types").LookOutSir | null | undefined} los
+ * @param {import("../../data/types").LookOutSir | null | undefined} los
  * @returns {string}
  */
 export function lookOutSirBadge(los) {
@@ -43,7 +43,7 @@ export function lookOutSirBadge(los) {
  * characters after it with theirs and Look Out, Sir!
  * @param {import("../../types").Army} army
  * @param {{ intro?: string }} [opts]
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function defensiveView(
   army,
@@ -64,15 +64,15 @@ export function defensiveView(
   /**
    * shot at: a war machine loses the machine's Wounds, not the crew's
    * @param {string} w
-   * @param {import("../../types").Casualties | undefined} c
+   * @param {import("../../core/types").Casualties | undefined} c
    */
   const machineWounds = (w, c) =>
     c?.kind === "wounds" && c.lost ? woundsFraction(c.max - c.lost, c.max) : w;
   /**
-   * @param {import("../../types").DefensiveStats} p
-   * @param {import("../../types").Casualties | undefined} c
+   * @param {import("../types").DefensiveStats} p
+   * @param {import("../../core/types").Casualties | undefined} c
    * @param {string} [extra]
-   * @returns {import("../../types").Line}
+   * @returns {import("../../widgets/types").Line}
    */
   const defences = (p, c, extra = "") => ({
     text: `<span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${p.t}</span><span class="font-mono text-sm">W:${machineWounds(p.w, c)}</span>${defenceBadges(p)}${p.hasEvasive ? '<span class="text-wh-regen font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}${extra}</span>`,

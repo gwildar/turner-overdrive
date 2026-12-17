@@ -61,14 +61,14 @@ export function saveIsOpponentTurn(value) {
 
 // First turn (who goes first: 'you' or 'opponent')
 /**
- * @returns {import("../types").FirstTurn}
+ * @returns {import("./types").FirstTurn}
  */
 export function getFirstTurn() {
   return load(KEYS.firstTurn, null);
 }
 
 /**
- * @param {import("../types").FirstTurn} value
+ * @param {import("./types").FirstTurn} value
  */
 export function saveFirstTurn(value) {
   save(KEYS.firstTurn, value);
@@ -76,14 +76,14 @@ export function saveFirstTurn(value) {
 
 // Scores: { [round]: { you: { you: N, opponent: N }, opponent: { you: N, opponent: N } } }
 /**
- * @returns {import("../types").Scores}
+ * @returns {import("./types").Scores}
  */
 export function getScores() {
   return load(KEYS.scores, {});
 }
 
 /**
- * @param {import("../types").Scores} scores
+ * @param {import("./types").Scores} scores
  */
 function saveScores(scores) {
   save(KEYS.scores, scores);
@@ -110,14 +110,14 @@ export function updateScore(round, isOpponentTurn, player, score) {
 
 // Timings: { [round]: { you: { [phaseIdx]: duration }, opponent: { [phaseIdx]: duration } } }
 /**
- * @returns {import("../types").Timings}
+ * @returns {import("./types").Timings}
  */
 export function getTimings() {
   return load(KEYS.timings, {});
 }
 
 /**
- * @param {import("../types").Timings} timings
+ * @param {import("./types").Timings} timings
  */
 export function saveTimings(timings) {
   save(KEYS.timings, timings);
@@ -211,7 +211,7 @@ export function canGoBackToPreviousTurn() {
 
 // Scenario options
 /**
- * @returns {import("../types").ScenarioOptions}
+ * @returns {import("./types").ScenarioOptions}
  */
 export function getScenarioOptions() {
   // Options saved before a setting existed get its default
@@ -219,7 +219,7 @@ export function getScenarioOptions() {
 }
 
 /**
- * @param {Partial<import("../types").ScenarioOptions>} opts
+ * @param {Partial<import("./types").ScenarioOptions>} opts
  */
 export function saveScenarioOptions(opts) {
   save(KEYS.scenario, opts);

@@ -119,7 +119,7 @@ export function wardWithBlessing(army, unit, game = currentGame()) {
  * Bretonnian)
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} unit
- * @returns {import("../../types").BlessingState | null}
+ * @returns {import("../types").BlessingState | null}
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
  */

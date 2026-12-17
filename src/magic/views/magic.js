@@ -71,19 +71,19 @@ function aurasAt(army, stepId, game) {
  * whom) and its casting rules and items
  * @param {import("../../types").Army} army
  * @param {string} stepId
- * @param {{ unit: import("../../types").Unit, spells: import("../../types").CombatSpell[], extras: { name: string, text: string }[] }} block
- * @returns {import("../../types").RowView}
+ * @param {{ unit: import("../../types").Unit, spells: import("../types").CombatSpell[], extras: { name: string, text: string }[] }} block
+ * @returns {import("../../widgets/types").RowView}
  */
 function casterRow(army, stepId, { unit, spells, extras }) {
   const level = unit.wizardLevel;
   const bonus = wizardryText(unit, { both: stepId === "conjuration" });
-  /** @param {import("../../types").CombatSpell} s */
+  /** @param {import("../types").CombatSpell} s */
   const control = (s) => {
     const until =
       s.type === "enchantment" ? spellDuration(s.effect ?? "") : null;
     return until ? spellCastControl(army, unit, s, until) : null;
   };
-  /** @type {import("../../types").Line[]} */
+  /** @type {import("../../widgets/types").Line[]} */
   const lines = [
     ...(bonus ? [{ text: bonus, tint: /** @type {const} */ ("magic") }] : []),
     ...(spells.length
@@ -126,7 +126,7 @@ function casterRow(army, stepId, { unit, spells, extras }) {
 /**
  * "Also affecting casting": the auras, with who has them
  * @param {ReturnType<typeof aurasAt>} around
- * @returns {import("../../types").RowView[]}
+ * @returns {import("../../widgets/types").RowView[]}
  */
 function aurasRows(around) {
   if (!around.size) return [];
@@ -158,7 +158,7 @@ function aurasRows(around) {
  * @param {import("../../types").Army} army
  * @param {string} stepId
  * @param {import("../../types").SpellType[]} types - the spells cast at this step
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function magicView(army, stepId, types) {
   const game = currentGame();
@@ -205,10 +205,10 @@ export const renderMagicPanel = (army, stepId, types) =>
  * Lodestones, Untutored Arcanist…), as chips, and the Miscast table folded
  * away. Those chips aren't repeated under the unit elsewhere.
  * @param {import("../../types").Army} army
- * @param {Map<string, import("../../types").Chip[]>} info - opponentPhaseInfo
+ * @param {Map<string, import("../../widgets/types").Chip[]>} info - opponentPhaseInfo
  * @param {{ showMR?: boolean }} [opts] - showMR: each unit's Magic
  *   Resistance (when no Your Units rows show it)
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function opponentMagicView(army, info, { showMR = true } = {}) {
   const { joinedTo } = joinedCharacters(army);
@@ -270,7 +270,7 @@ export function opponentMagicView(army, info, { showMR = true } = {}) {
 
 /**
  * @param {import("../../types").Army} army
- * @param {Map<string, import("../../types").Chip[]>} info
+ * @param {Map<string, import("../../widgets/types").Chip[]>} info
  * @param {{ showMR?: boolean }} [opts]
  */
 export const renderOpponentMagicPanel = (army, info, opts) =>

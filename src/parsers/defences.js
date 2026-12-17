@@ -46,7 +46,7 @@ export const clampSave = (n) => Math.max(2, Math.min(6, n));
  * @param {import("../types").ResolvedMagicItem[]} kit.magicItems
  * @param {import("../types").Mount | null | undefined} mount
  * @param {import("../types").ResolvedRule[]} specialRules
- * @param {import("../types").UnitProfile[] | null | undefined} stats
+ * @param {import("../data/types").UnitProfile[] | null | undefined} stats
  * @returns {string | null} - "4+", or null with no armour
  */
 export function computeArmourSave(

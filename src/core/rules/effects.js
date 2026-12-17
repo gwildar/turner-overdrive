@@ -52,8 +52,17 @@ export const activeEffects = (game) =>
   game.activeEffects.filter((e) => isActive(e, game));
 
 /**
- * The effects in play with one more recorded (replacing the same ability
- * or spell from the same source): for the caller to save
+ * Whether an effect is the one in play now with this id
+ * @param {string} id
+ * @param {import("../../state.js").GameState} game
+ */
+const isLive = (id, game) => (/** @type {ActiveEffect} */ x) =>
+  x.id === id && isActive(x, game);
+
+/**
+ * Every recorded effect with one more (replacing the same ability or spell
+ * from the same source, if it's in play): for the caller to save. Ended
+ * ones are kept, so stepping back into their turn brings them back
  * @param {Omit<ActiveEffect, "id" | "round">} e
  * @param {import("../../state.js").GameState} game
  * @returns {ActiveEffect[]}
@@ -61,19 +70,20 @@ export const activeEffects = (game) =>
 export function withEffect(e, game) {
   const id = `${e.source}:${e.ownerId}:${e.name}`;
   return [
-    ...activeEffects(game).filter((x) => x.id !== id),
+    ...game.activeEffects.filter((x) => !isLive(id, game)(x)),
     { ...e, id, round: game.round },
   ];
 }
 
 /**
- * The effects in play without one: for the caller to save
+ * Every recorded effect without the one in play with this id: for the
+ * caller to save
  * @param {string} id
  * @param {import("../../state.js").GameState} game
  * @returns {ActiveEffect[]}
  */
 export const withoutEffect = (id, game) =>
-  activeEffects(game).filter((x) => x.id !== id);
+  game.activeEffects.filter((x) => !isLive(id, game)(x));
 
 /**
  * Effects on a unit and the characters with it

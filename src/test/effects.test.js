@@ -489,7 +489,7 @@ it("a War Hydra's Wounds can be set higher on the Command step only", async () =
   expect(getApp().querySelector("[data-regrow-unit]")).toBeNull();
 });
 
-it("an effect that has ended stays ended when you step back a turn", () => {
+it("an effect is back when you step back into its turn", () => {
   const army = loadArmy("dark-elves");
   startGame(army);
   saveRound(2);
@@ -507,8 +507,25 @@ it("an effect that has ended stays ended when you step back a turn", () => {
     ),
   );
   saveIsOpponentTurn(true);
-  renderGameScreen(army); // the effect has ended: it's dropped
+  renderGameScreen(army);
+  expect(activeEffects(currentGame())).toEqual([]); // ended
+  // the opponent's turn records something of its own
+  saveActiveEffects(
+    withEffect(
+      {
+        source: "spell",
+        ownerId: "w",
+        unitId: "y",
+        name: "Oaken Shield",
+        effect: "5+ Ward",
+        until: "next-start",
+      },
+      currentGame(),
+    ),
+  );
   saveIsOpponentTurn(false); // Previous: back to your turn
   renderGameScreen(army);
-  expect(activeEffects(currentGame())).toEqual([]);
+  expect(activeEffects(currentGame()).map((e) => e.name)).toContain(
+    "Hold Fast",
+  );
 });

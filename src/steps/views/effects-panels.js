@@ -22,6 +22,7 @@ import { claimChip } from "../../core/views/chip-coverage.js";
 
 import {
   activeEffects,
+  isActive,
   withEffect,
   withoutEffect,
   isMonster,
@@ -284,10 +285,16 @@ export function bindEffectControls(rerender) {
   ).forEach((sel) =>
     sel.addEventListener("change", () => {
       const e = parse(sel.dataset.effectChoice);
-      // one choice at a time: clear the earlier one
+      // one choice at a time: clear the earlier one (in play now)
+      const game = currentGame();
       saveActiveEffects(
-        live().filter(
-          (x) => !(x.ownerId === e.ownerId && x.name.startsWith(e.name)),
+        game.activeEffects.filter(
+          (x) =>
+            !(
+              x.ownerId === e.ownerId &&
+              x.name.startsWith(e.name) &&
+              isActive(x, game)
+            ),
         ),
       );
       const choice = e.choices[Number(sel.value)];

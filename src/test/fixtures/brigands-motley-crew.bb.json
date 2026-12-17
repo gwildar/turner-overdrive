@@ -1,0 +1,63 @@
+{
+  "id": "2890af45-c84b-4403-8dca-3fa68e14e427",
+  "name": "Kingdom of Bretonnia 2000",
+  "factionId": "tow/kingdom-of-bretonnia",
+  "forceTemplateId": "tow/kingdom-of-bretonnia/bretonnian-exiles",
+  "pointsLimit": 2000,
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.4"
+  },
+  "units": [
+    {
+      "id": "9274bde7-390c-440e-8422-60787ce29460",
+      "unitEntryId": "tow/kingdom-of-bretonnia/border-princes-brigands",
+      "quantity": 10,
+      "selectedOptions": [
+        {
+          "groupId": "border-princes-brigands-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "border-princes-brigands-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "border-princes-brigands-close-combat-weapons",
+          "optionId": "additional-hand-weapon",
+          "quantity": 2
+        },
+        {
+          "groupId": "border-princes-brigands-close-combat-weapons",
+          "optionId": "shields",
+          "quantity": 1
+        },
+        {
+          "groupId": "border-princes-brigands-missile-weapons",
+          "optionId": "pistol",
+          "quantity": 1
+        },
+        {
+          "groupId": "border-princes-brigands-missile-weapons",
+          "optionId": "blunderbuss",
+          "quantity": 1
+        },
+        {
+          "groupId": "border-princes-brigands-missile-weapons",
+          "optionId": "crossbow",
+          "quantity": 1
+        },
+        {
+          "groupId": "border-princes-brigands-skirmisher-upgrade",
+          "optionId": "ambushers"
+        },
+        {
+          "groupId": "border-princes-brigands-formation",
+          "optionId": "skirmishers"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "builderEditedAt": "2026-12-17T13:50:51.209Z"
+}

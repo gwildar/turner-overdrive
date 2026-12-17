@@ -194,7 +194,7 @@ export function kitOf(u, stats) {
     // kit some of its models carry: "Pistols ×3"
     ...(u.counted ?? [])
       .filter((c) => namesKit(c.name))
-      .map((c) => `${c.name} ×${c.count}`),
+      .map((c) => (c.count < u.strength ? `${c.name} ×${c.count}` : c.name)),
   ].filter(
     (p) =>
       !MAGIC_ITEM_NAMES.has(itemKey(p)) &&
@@ -231,28 +231,31 @@ export function listKitSplit(u, stats) {
  * The unit's weapons, then those some of its models carry, each saying
  * how many (a Motley Crew's 5 additional hand weapons, 3 pistols); not a
  * weapon the whole unit has
- * @param {import("../../types").ListUnit} u
+ * @param {{ counted: import("../../types").CountedOption[], strength: number }} kitCounts
+ *   - its counts that are kit, and its models (countedModelsOf)
  * @param {{ weapons: import("../../types").ResolvedWeapon[], shootingWeapons: import("../../types").ResolvedShootingWeapon[] }} whole - the unit's own
- * @param {import("../resolve.js").Ruleset} ruleset
- * @param {{ army: string, used: Set<string> }} opts - the list's army; the
- *   options a profile's counted models took (countedModelsOf)
+ * @param {{ ruleset: import("../resolve.js").Ruleset, army: string }} of
  */
-export function withCountedWeapons(u, whole, ruleset, { army, used }) {
+export function withCountedWeapons(
+  { counted, strength },
+  whole,
+  { ruleset, army },
+) {
   const weapons = [...whole.weapons];
   const shootingWeapons = [...whole.shootingWeapons];
-  for (const { name, count } of u.counted ?? []) {
-    // a profile's own (the Packmasters' Whip): on its row, not the unit's
-    if (used.has(name)) continue;
+  for (const { name, count } of counted) {
     const lower = name.toLowerCase();
+    // how many carry it, unless every model does (4 great weapons, 4 Minotaurs)
+    const some = count < strength ? { models: count } : {};
     // only a name a weapon has: resolveWeapons gives a model with none a
     // hand weapon
     if (Object.keys(ruleset.combatWeapons).some((k) => lower.includes(k)))
       for (const w of resolveWeapons([name], [], ruleset, { army }))
         if (!weapons.some((x) => x.name === w.name))
-          weapons.push({ ...w, models: count });
+          weapons.push({ ...w, ...some });
     for (const w of resolveShootingWeapons([name], ruleset))
       if (!shootingWeapons.some((x) => x.name === w.name))
-        shootingWeapons.push({ ...w, models: count });
+        shootingWeapons.push({ ...w, ...some });
   }
   return { weapons, shootingWeapons };
 }

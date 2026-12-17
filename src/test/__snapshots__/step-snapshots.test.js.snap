@@ -158,7 +158,7 @@ exports[`trolls > the opponent's turn 1`] = `
 "## strategy 4a5a6d4d5982c7fc
 ## movement 225f1e341ce27cf0
 ## shooting c84e0e4a29a8f245
-## combat d314a74232f3e7e8
+## combat 0f0348ab6aec6143
 ## scoring 3beeec93177c1785"
 `;
 
@@ -171,8 +171,8 @@ exports[`trolls > your turn 1`] = `
 ## movement / compulsory-moves dc6b7e5c0617e949
 ## movement / remaining-moves c37efb26d769d9c7
 ## shooting / shoot e382c2a1ef70c299
-## shooting / reserve-moves 446cf581c5a353d3
-## combat / choose-fight 994cf3a08d5ae05c
+## shooting / reserve-moves d95ca3d9b02c19b4
+## combat / choose-fight 6fb43464a9816b28
 ## scoring / scoring b480027eba362353"
 `;
 

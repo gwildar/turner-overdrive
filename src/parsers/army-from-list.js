@@ -185,10 +185,11 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
   const runic = applyRunes({
     items: u.items,
     magicItems,
-    ...withCountedWeapons(u, { weapons, shootingWeapons }, ruleset, {
-      army,
-      used: counts.used,
-    }),
+    ...withCountedWeapons(
+      counts.kitCounts,
+      { weapons, shootingWeapons },
+      { ruleset, army },
+    ),
   });
 
   /** @type {Omit<import("../types").Unit, "unitStrength">} */
@@ -209,7 +210,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     specialRules,
     mount: mount || null,
     ...defencesOf(
-      { equipment, armour, magicItems, mount, specialRules, stats, unit: u },
+      { equipment, armour, magicItems, mount, specialRules, stats, counts },
       ruleset,
     ),
     detachments: u.detachments.map((det) => parseDetachment(det, ruleset)),

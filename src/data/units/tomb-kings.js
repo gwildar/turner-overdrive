@@ -331,6 +331,7 @@ const UNITS = {
         Ld: "8",
         WS: "3",
         Name: "Tomb Guard Crew (x2)",
+        countedBy: ["tomb guard crew"],
         Regen: "6+",
         equipment: ["Hand weapons", "cavalry spears", "shortbows"],
       },

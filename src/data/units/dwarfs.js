@@ -1245,6 +1245,7 @@ const UNITS = {
         Ld: "10",
         WS: "5",
         Name: "Giant Slayer",
+        countedBy: ["giant slayer"],
         "Magic-Res": "-2",
       },
     ],

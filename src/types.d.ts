@@ -515,6 +515,9 @@ export interface ChampionProfile {
   s: string;
   a: string;
   weapons: (CombatWeapon | ResolvedWeapon)[];
+  /** How many models have this profile, when a list counts them (2
+   * Packmasters) */
+  count?: number;
   /** Markers for the champion's own magic weapon; null if they use the unit's. */
   tags: WeaponTags | null;
 }

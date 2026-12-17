@@ -48,7 +48,7 @@ exports[`dwarfs-runes > the opponent's turn 1`] = `
 "## strategy e6cafad642f46c29
 ## movement cf94214144d9ee1f
 ## shooting 93221937ecc7880a
-## combat 10fd9cfc3ca61327
+## combat 759c62a243ef1f15
 ## scoring 18279f3106c22912"
 `;
 
@@ -61,8 +61,8 @@ exports[`dwarfs-runes > your turn 1`] = `
 ## movement / compulsory-moves b3762ee8aff826c8
 ## movement / remaining-moves 828168e6b73846df
 ## shooting / shoot 5814991aeecfce8d
-## shooting / reserve-moves 6055d9bda60fa0d8
-## combat / choose-fight 9c0c15e3d77a0556
+## shooting / reserve-moves e2c7d6b329e73d15
+## combat / choose-fight efe2699f1b4d1eea
 ## scoring / scoring 3b9144956c764c32"
 `;
 

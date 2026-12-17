@@ -1,0 +1,134 @@
+/**
+ * Models a list counts: Old World Builder's "Any model may…" options that
+ * add models (Packmasters), upgrade them (Giant Slayers) or add to each
+ * (a Third Giant Wolf). The unit's data says which profile each counts.
+ */
+import { describe, it, expect } from "vitest";
+import { parseArmyList } from "../army.js";
+import { fightersOf } from "../parsers/profiles.js";
+import { defined } from "./typed.js";
+import { combatCardText } from "./helpers.js";
+import ratsList from "./fixtures/sk-renegade.owb.json";
+import slayersList from "./fixtures/slayer-host.owb.json";
+import goblinsList from "./fixtures/nomadic-waaagh.owb.json";
+import tombKingsList from "./fixtures/nehekharan-royal-hosts.owb.json";
+
+/**
+ * A list's unit, after changing its list entry
+ * @param {any} list
+ * @param {(u: any) => boolean} pick
+ * @param {(u: any) => void} [change]
+ */
+function unitOf(list, pick, change = () => {}) {
+  const json = structuredClone(list);
+  const raw = ["characters", "core", "special", "rare", "mercenaries"]
+    .flatMap((c) => json[c] ?? [])
+    .find(pick);
+  change(raw);
+  const army = parseArmyList(json);
+  return { army, unit: defined(army.units.find((u) => u.id === raw.id)) };
+}
+
+/** @param {any} unit */
+const rows = (unit) =>
+  defined(fightersOf(unit)).fighters.map((f) => [
+    f.name,
+    f.weapons.map((/** @type {any} */ w) =>
+      w.models ? `${w.name} ×${w.models}` : w.name,
+    ),
+  ]);
+
+/**
+ * @param {any} raw
+ * @param {string} name
+ * @param {number} count
+ */
+const setCount = (raw, name, count) => {
+  defined(
+    raw.options.find((/** @type {any} */ o) => o.name_en === name),
+  ).stackableCount = count;
+};
+
+describe("Packmasters: models beside the unit's, with their own kit", () => {
+  const rats = (/** @type {(u: any) => void} */ change = () => {}) =>
+    unitOf(ratsList, (u) => u.name_en.startsWith("Giant Rats"), change);
+
+  it("the Whip and Things-catcher are the Packmasters', not the rats'", () => {
+    expect(rows(rats().unit)).toEqual([
+      ["Packmaster", ["Hand Weapon", "Whip ×1", "Things-catcher ×1"]],
+      ["Giant Rat", ["Hand Weapon"]],
+    ]);
+  });
+
+  it("they add to the unit's models (10 rats, 2 Packmasters)", () => {
+    expect(rats().unit.strength).toBe(12);
+  });
+
+  it("the card says how many", () => {
+    const { army, unit } = rats();
+    expect(combatCardText(army, unit.name)).toContain("Packmaster (x2)");
+  });
+
+  it("none taken: no Packmaster row, no extra models", () => {
+    const { unit } = rats((u) => {
+      setCount(u, "Packmaster, Whip", 0);
+      setCount(u, "Packmaster, Things-catcher", 0);
+    });
+    expect(rows(unit).map(([name]) => name)).toEqual([null]);
+    expect(unit.strength).toBe(10);
+  });
+});
+
+describe("Giant Slayers: upgraded Troll Slayers", () => {
+  /** @param {number} strength */
+  const slayers = (strength) =>
+    unitOf(
+      slayersList,
+      (u) => u.name_en === "Slayers" && u.strength === strength,
+    );
+
+  it("4 of 18: the row says so, the unit keeps its 18", () => {
+    const { army, unit } = slayers(18);
+    expect(unit.strength).toBe(18);
+    expect(combatCardText(army, unit.name)).toContain("Giant Slayer (x4)");
+  });
+
+  it("none: no Giant Slayer row", () => {
+    expect(rows(slayers(5).unit).map(([name]) => name)).toEqual([null]);
+  });
+});
+
+describe("Counts that add to each model's", () => {
+  it("a Third Giant Wolf on each of 5 chariots: Giant Wolves (x3)", () => {
+    const { unit } = unitOf(goblinsList, (u) =>
+      u.name_en.startsWith("Goblin Wolf Chariots"),
+    );
+    expect(rows(unit).map(([name]) => name)).toContain("Giant Wolves (x3)");
+  });
+
+  it("on 2 of 5: (x2, x3 on 2)", () => {
+    const { unit } = unitOf(
+      goblinsList,
+      (u) => u.name_en.startsWith("Goblin Wolf Chariots"),
+      (u) => setCount(u, "Third Giant Wolf", 2),
+    );
+    expect(rows(unit).map(([name]) => name)).toContain(
+      "Giant Wolves (x2, x3 on 2)",
+    );
+  });
+
+  it("a Warsphinx with two more Tomb Guard Crew: (x4); none: (x2)", () => {
+    const sphinx = (/** @type {number} */ n) =>
+      unitOf(
+        tombKingsList,
+        (u) => u.name_en === "Khemrian Warsphinx",
+        (u) => setCount(u, "May add up to two additional Tomb Guard Crew", n),
+      );
+    expect(rows(sphinx(2).unit).map(([name]) => name)).toContain(
+      "Tomb Guard Crew (x4)",
+    );
+    expect(rows(sphinx(0).unit).map(([name]) => name)).toContain(
+      "Tomb Guard Crew (x2)",
+    );
+  });
+});

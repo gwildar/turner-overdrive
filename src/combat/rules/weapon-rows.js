@@ -222,8 +222,10 @@ export function collectWeaponRows(r) {
   // Champions
   for (const ch of fighters.filter((f) => f.role === "champion")) {
     const tags = ch.tags ?? r.riderTags;
+    // how many have its profile, when the list counts them: "Packmaster (x2)"
+    const label = (ch.count ?? 1) > 1 ? `${ch.name} (x${ch.count})` : ch.name;
     for (const w of ch.weapons)
-      rows.push(row(ch, w, { attacks: ch.a, label: ch.name, tags }));
+      rows.push(row(ch, w, { attacks: ch.a, label, tags }));
   }
 
   // Rank and file (or rider): a reserved weapon leaves the rest, as on

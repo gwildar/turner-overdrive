@@ -1,8 +1,10 @@
 name: Release tag
 
-# When an auto/issue-* PR merges, tag the merge commit v<package.json version>
-# (approving an issue also approves its release), then start the next queued
-# approved issue. Runs no repo code: it reads package.json through the API.
+# When a push to main changes package.json's version (a release PR merged,
+# from any branch), tag it v<version>; release.yml then publishes the GitHub
+# Release. An auto/issue-* PR is always tagged (approving an issue also
+# approves its release), and then the next queued approved issue starts.
+# Runs no repo code: it reads package.json through the API.
 
 on:
   push:
@@ -18,7 +20,7 @@ jobs:
       issues: write
       pull-requests: read
     outputs:
-      tagged: ${{ steps.tag.outputs.tagged }}
+      next: ${{ steps.tag.outputs.next }}
     steps:
       - id: tag
         env:
@@ -30,25 +32,35 @@ jobs:
           set -euo pipefail
           ref=$(gh api "repos/$GH_REPO/commits/$SHA/pulls" \
             --jq '[.[] | select(.merged_at != null and .merge_commit_sha == env.SHA)][0].head.ref // empty')
-          if ! [[ $ref =~ ^auto/issue-([0-9]+)$ ]]; then
-            echo "Not an automated merge: ${ref:-no PR}"; exit 0
-          fi
-          issue=${BASH_REMATCH[1]}
-          version=$(gh api "repos/$GH_REPO/contents/package.json?ref=$SHA" --jq .content | base64 -d | jq -r .version)
+          issue=""
+          if [[ $ref =~ ^auto/issue-([0-9]+)$ ]]; then issue=${BASH_REMATCH[1]}; fi
+          version_at() {
+            gh api "repos/$GH_REPO/contents/package.json?ref=$1" --jq .content | base64 -d | jq -r .version
+          }
+          version=$(version_at "$SHA")
           [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Bad version '$version'"; exit 1; }
+          if [[ -z $issue ]]; then
+            parent=$(gh api "repos/$GH_REPO/commits/$SHA" --jq '.parents[0].sha')
+            if [[ $(version_at "$parent") == "$version" ]]; then
+              echo "No release: version still $version (${ref:-no PR})"; exit 0
+            fi
+          fi
           if gh api "repos/$GH_REPO/git/ref/tags/v$version" > /dev/null 2>&1; then
-            gh issue edit "$issue" --add-label needs-gwildar
-            gh issue comment "$issue" --body "@gwildar, merged, but tag v$version already exists, so it wasn't tagged."
-            exit 1
+            if [[ -n $issue ]]; then
+              gh issue edit "$issue" --add-label needs-gwildar
+              gh issue comment "$issue" --body "@gwildar, merged, but tag v$version already exists, so it wasn't tagged."
+              exit 1
+            fi
+            echo "v$version is already tagged"; exit 0
           fi
           GH_TOKEN=$WRITE_TOKEN gh api -X POST "repos/$GH_REPO/git/refs" \
             -f "ref=refs/tags/v$version" -f "sha=$SHA" > /dev/null
           echo "Tagged v$version"
-          echo "tagged=true" >> "$GITHUB_OUTPUT"
+          if [[ -n $issue ]]; then echo "next=true" >> "$GITHUB_OUTPUT"; fi
 
   next:
     needs: tag
-    if: needs.tag.outputs.tagged == 'true'
+    if: needs.tag.outputs.next == 'true'
     runs-on: ubuntu-latest
     permissions:
       actions: write

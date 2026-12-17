@@ -29,6 +29,6 @@ Release only when asked. Then:
 2. `npm version X.Y.Z --no-git-tag-version`.
 3. Update `src/data/whats-new.js` (`WHATS_NEW`, `WHATS_NEW_FIXES`) for what's changed since the last release, then `npm run changelog`: it adds the release's section to `CHANGELOG.md` from what `whats-new.js` gained since the last tag.
 4. Open a PR, and merge it once the checks pass.
-5. Tag the merge on main `vX.Y.Z` and push the tag (`git tag -a vX.Y.Z -m vX.Y.Z <merge sha> && git push origin vX.Y.Z`: the local git config refuses a tag without a message). Every release is tagged. `release.yml` then publishes a GitHub Release with the version's `CHANGELOG.md` section as its notes.
+5. `release-tag.yml` tags the merge `vX.Y.Z` when it changes `package.json`'s version, from any branch, and `release.yml` then publishes a GitHub Release with the version's `CHANGELOG.md` section as its notes. Every release is tagged: check that the tag and the Release appeared (`gh release list`). If one didn't, tag the merge by hand (`git tag -a vX.Y.Z -m vX.Y.Z <merge sha> && git push origin vX.Y.Z`: the local git config refuses a tag without a message).
 
 Automated issues (`auto/issue-N` PRs) do steps 2–3 in the implementation PR, `npm run changelog` included. The PR doesn't merge itself: it links the branch's Workers preview, gwildar tests it and merges, and `release-tag.yml` tags the merge. See `docs/superpowers/specs/2026-12-07-issue-automation-design.md`.

@@ -388,7 +388,7 @@ export function defenceOf(unit, joined, army, game) {
   return {
     t: isRiddenMonster ? `${tw.t}` : stats?.T || "?",
     w: isRiddenMonster ? `${tw.w}` : stats?.W || "?",
-    as: unit.armourSave ?? null,
+    as: withOtherSaves(unit),
     ward: wardWithBlessing(army, unit, game),
     regen: unit.regen ?? null,
     mr: mr !== 0 ? `${mr}` : null,
@@ -608,4 +608,17 @@ export function buildCombatEntries(army, game) {
 
   // every unit records its own losses, so each has its own card
   return ownRows(entries).sort((a, b) => b.iNum - a.iNum);
+}
+
+/**
+ * The unit's armour save, with those only some of its models have: "6+
+ * (4: 5+)" (Motley Crew: the majority's counts)
+ * @param {import("../../types").Unit} unit
+ */
+function withOtherSaves(unit) {
+  if (!unit.otherSaves?.length) return unit.armourSave ?? null;
+  const others = unit.otherSaves
+    .map((o) => `${o.models}: ${o.save ?? "none"}`)
+    .join(", ");
+  return `${unit.armourSave ?? "none"} (${others})`;
 }

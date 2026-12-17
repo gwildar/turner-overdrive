@@ -778,10 +778,21 @@ const RULES = [
   {
     id: "motley crew",
     displayName: "Motley Crew",
-    passive: true,
-    phases: [],
+    phases: [
+      {
+        subPhaseId: "shoot",
+        opponentOnly: true,
+        description:
+          "Shot at: use the armour of the majority of the unit. Remove casualties as equally as possible between its different models.",
+      },
+      {
+        subPhaseId: "choose-fight",
+        description:
+          "Roll a batch of dice for each kind of model, in Initiative order. Use the armour of the majority of the fighting rank, and remove casualties from among them.",
+      },
+    ],
     description:
-      "Unit may include differently equipped models or mixed troop types. Separate attack rolls per type; casualties split evenly.",
+      "The unit may mix differently equipped models, or models of different types. Each kind rolls its own batch of dice, in Initiative order. Armour: the majority's (of the fighting rank in combat, of the unit against shooting). Casualties: split as equally as possible against shooting; from the fighting rank's majority in combat.",
   },
   {
     id: "monster handlers",

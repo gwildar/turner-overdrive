@@ -13,6 +13,8 @@ import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import { weaponLinesOf } from "../combat/views/weapon-lines.js";
 import { shootingView } from "../shooting/views/shooting.js";
 import brigandsList from "./fixtures/brigands-motley-crew.owb.json";
+import { findRule } from "../data/special-rules.js";
+import { combatCardText } from "./helpers.js";
 
 const army = () => parseArmyList(structuredClone(brigandsList));
 const brigands = () => defined(army().units[0]);
@@ -73,5 +75,48 @@ describe("counted kit (Border Princes Brigands, Motley Crew)", () => {
     const shooting = JSON.stringify(shootingView(a));
     for (const name of ["Pistol ×3", "Blunderbuss ×2", "Crossbow ×1"])
       expect(shooting).toContain(name);
+  });
+});
+
+/**
+ * The Brigands with this many of the 20 carrying shields
+ * @param {number} shields
+ */
+const withShields = (shields) => {
+  const list = structuredClone(brigandsList);
+  const option = list.rare[0].options.find((o) => o.name_en === "Shields");
+  if (option) option.stackableCount = shields;
+  return defined(parseArmyList(list).units[0]);
+};
+
+describe("Motley Crew: different armour", () => {
+  it("the majority's save; the rest beside it (4 of 20 with shields)", () => {
+    const unit = withShields(4);
+    expect(unit.armourSave).toBe("6+");
+    expect(unit.otherSaves).toEqual([{ models: 4, save: "5+" }]);
+  });
+
+  it("a majority with shields has their save (12 of 20)", () => {
+    const unit = withShields(12);
+    expect(unit.armourSave).toBe("5+");
+    expect(unit.otherSaves).toEqual([{ models: 8, save: "6+" }]);
+  });
+
+  it("no counted armour: one save", () => {
+    expect(withShields(0).otherSaves ?? []).toEqual([]);
+  });
+
+  it("the combat card shows both", () => {
+    const a = parseArmyList(structuredClone(brigandsList));
+    expect(combatCardText(a, a.units[0].name)).toContain("AS:6+ (4: 5+)");
+  });
+
+  it("the rule reminds you of armour and casualties where they matter", () => {
+    const rule = defined(findRule("motley crew"));
+    const steps = (rule.phases ?? []).map((p) =>
+      typeof p === "string" ? p : p.subPhaseId,
+    );
+    expect(steps).toEqual(expect.arrayContaining(["shoot", "choose-fight"]));
+    expect(rule.description).toMatch(/majority/);
   });
 });

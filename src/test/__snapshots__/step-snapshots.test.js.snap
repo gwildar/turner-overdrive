@@ -47,8 +47,8 @@ exports[`de-renegade > your turn 1`] = `
 exports[`dwarfs-runes > the opponent's turn 1`] = `
 "## strategy e6cafad642f46c29
 ## movement cf94214144d9ee1f
-## shooting b0501ba649f07005
-## combat 7fb211f10ecd63cd
+## shooting 93221937ecc7880a
+## combat 10fd9cfc3ca61327
 ## scoring 18279f3106c22912"
 `;
 
@@ -61,8 +61,8 @@ exports[`dwarfs-runes > your turn 1`] = `
 ## movement / compulsory-moves b3762ee8aff826c8
 ## movement / remaining-moves 828168e6b73846df
 ## shooting / shoot 5814991aeecfce8d
-## shooting / reserve-moves fb8eab327c57305a
-## combat / choose-fight 91df75159c61435a
+## shooting / reserve-moves 6055d9bda60fa0d8
+## combat / choose-fight 9c0c15e3d77a0556
 ## scoring / scoring 3b9144956c764c32"
 `;
 
@@ -157,8 +157,8 @@ exports[`ogre-kingdoms > your turn 1`] = `
 exports[`trolls > the opponent's turn 1`] = `
 "## strategy 4a5a6d4d5982c7fc
 ## movement 225f1e341ce27cf0
-## shooting b07d42c5b45547fe
-## combat 222899839386b474
+## shooting c84e0e4a29a8f245
+## combat d314a74232f3e7e8
 ## scoring 3beeec93177c1785"
 `;
 
@@ -171,8 +171,8 @@ exports[`trolls > your turn 1`] = `
 ## movement / compulsory-moves dc6b7e5c0617e949
 ## movement / remaining-moves c37efb26d769d9c7
 ## shooting / shoot e382c2a1ef70c299
-## shooting / reserve-moves a5e3f90bb0d0f561
-## combat / choose-fight 472836242a1c64b5
+## shooting / reserve-moves 446cf581c5a353d3
+## combat / choose-fight 994cf3a08d5ae05c
 ## scoring / scoring b480027eba362353"
 `;
 
@@ -201,8 +201,8 @@ exports[`warriors-of-chaos > your turn 1`] = `
 exports[`wood-elves > the opponent's turn 1`] = `
 "## strategy 9d9ba6101111ecee
 ## movement 75173243c6e1cfe4
-## shooting 4e5b7b7f5952fba1
-## combat 120bd5184886a3ea
+## shooting c6423f61951598a9
+## combat 180514564100cd9e
 ## scoring 7824b6518c5c549b"
 `;
 
@@ -216,6 +216,6 @@ exports[`wood-elves > your turn 1`] = `
 ## movement / remaining-moves 7deec36a7bde8a04
 ## shooting / shoot 8a69d53cc070ef99
 ## shooting / reserve-moves 551b6dd936d069ca
-## combat / choose-fight d56359aa6c2cf4ce
+## combat / choose-fight ff8e04898f361682
 ## scoring / scoring 0f11442d26d081f7"
 `;

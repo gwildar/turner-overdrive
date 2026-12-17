@@ -289,6 +289,9 @@ export interface Unit {
   specialRules: ResolvedRule[];
   mount: Mount | null;
   /** e.g. "4+", or null for no save. */
+  /** Saves only some of its models have (a Motley Crew's 4 with shields:
+   * 5+), when the majority's is armourSave */
+  otherSaves?: { models: number; save: string | null }[];
   armourSave: string | null;
   /** The mount's natural save makes the rider's mundane armour redundant. */
   armourSaveFromMount: boolean;

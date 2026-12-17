@@ -112,15 +112,44 @@ function trampleOf(stats, mount, specialRules, magicItems) {
 }
 
 /**
- * A unit's saves, its Poisoned Attacks and its Stomp and Impact Hits
+ * Its armour save when some models carry armour the rest don't (a Motley
+ * Crew's 4 shields of 20): the majority's, and the other saves with how
+ * many models have each
  * @param {Parameters<typeof armourSaveOf>[0]} kit
+ * @param {{ counted?: import("../../types").CountedOption[], strength: number }} unit
+ * @param {import("../resolve.js").Ruleset} ruleset
+ * @returns {{ armourSave: string | null, otherSaves: { models: number, save: string | null }[] }}
+ */
+function majorityArmourOf(kit, { counted = [], strength }, ruleset) {
+  const base = armourSaveOf(kit, ruleset);
+  const groups = counted
+    .map((c) => ({
+      models: c.count,
+      save: armourSaveOf({ ...kit, armour: [...kit.armour, c.name] }, ruleset),
+    }))
+    .filter((g) => g.save !== base);
+  const most = groups.find((g) => g.models > strength / 2);
+  if (!most) return { armourSave: base, otherSaves: groups };
+  return {
+    armourSave: most.save,
+    otherSaves: [
+      { models: strength - most.models, save: base },
+      ...groups.filter((g) => g !== most),
+    ],
+  };
+}
+
+/**
+ * A unit's saves, its Poisoned Attacks and its Stomp and Impact Hits
+ * @param {Parameters<typeof armourSaveOf>[0] & { unit: { counted?: import("../../types").CountedOption[], strength: number } }} kit
  * @param {import("../resolve.js").Ruleset} ruleset
  */
-export function defencesOf(kit, ruleset) {
+export function defencesOf({ unit, ...kit }, ruleset) {
   const { equipment, armour, magicItems, mount, specialRules, stats } = kit;
-  const armourSave = armourSaveOf(kit, ruleset);
+  const { armourSave, otherSaves } = majorityArmourOf(kit, unit, ruleset);
   return {
     armourSave,
+    ...(otherSaves.length ? { otherSaves } : {}),
     armourSaveFromMount: armourSaveIsMounts(
       armourSave,
       mount,

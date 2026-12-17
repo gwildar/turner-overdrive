@@ -189,7 +189,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     specialRules,
     mount: mount || null,
     ...defencesOf(
-      { equipment, armour, magicItems, mount, specialRules, stats },
+      { equipment, armour, magicItems, mount, specialRules, stats, unit: u },
       ruleset,
     ),
     detachments: u.detachments.map((det) => parseDetachment(det, ruleset)),

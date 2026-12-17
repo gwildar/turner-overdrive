@@ -70,7 +70,7 @@ describe("checkShieldInMultipleArrays", () => {
 
   it("does not count inactive equipment entries as a shield array", () => {
     // 'Great weapons (replace shields)' with active: null should not count
-    /** @type {import("../types").OwbList} */
+    /** @type {import("../parsers/types").OwbList} */
     const rawJson = partial({
       game: "the-old-world",
       core: [

@@ -5,7 +5,7 @@ import { itemTypeEntry } from "../data/item-types.js";
 import { renderRulesTable } from "./rules-table.js";
 import { findRule } from "../data/special-rules.js";
 
-/** @typedef {import("../types").Chip} Chip */
+/** @typedef {import("./types").Chip} Chip */
 
 /** @param {string} key - a chip's key */
 const ruleIdOf = (key) => (key.startsWith("rule:") ? key.split(":")[1] : "");

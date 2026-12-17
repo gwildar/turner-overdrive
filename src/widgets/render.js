@@ -10,7 +10,7 @@ import { pill, lines, chipStrip, band, BAND, GROUND } from "./blocks.js";
  * A unit's bands: its head (name, icons, count, pills, lines, chips), its
  * other bands, then each joined character's after a "↳ Joined:" strip,
  * shaded a step lighter than its unit (the strip a step more)
- * @param {import("../types").RowView} row
+ * @param {import("./types").RowView} row
  * @param {string} [ground] - its bands' ground
  * @returns {string}
  */
@@ -34,7 +34,7 @@ export function renderRow(row, ground = GROUND.unit) {
  * A character with the unit: its strip ("↳ Joined: Duke 👑", its pills on
  * the right) is its head, so its name shows once; what else it has
  * follows on the joined ground
- * @param {import("../types").RowView} c
+ * @param {import("./types").RowView} c
  */
 function joinedRow(c) {
   const name = `<span class="whitespace-nowrap${c.struck ? " line-through opacity-60" : ""}" data-row-name>${c.name}</span>${c.icons ? ` ${c.icons}` : ""}${c.count ? ` <span>${c.count}</span>` : ""}`;
@@ -53,7 +53,7 @@ function joinedRow(c) {
 /**
  * A panel: its title, a note, its units, and anything else it shows;
  * nothing when it has nothing to show
- * @param {import("../types").PanelView | null} view
+ * @param {import("./types").PanelView | null} view
  * @returns {string}
  */
 export function renderPanel(view) {

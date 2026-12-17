@@ -13,8 +13,8 @@ import { unitEffects } from "../rules/effects.js";
  * yet, unless the panel gives its own (then the unit isn't covered: the
  * Units panel may still show the rest)
  * @param {import("../../types").Unit} u
- * @param {Partial<import("../../types").RowView>} [over]
- * @returns {import("../../types").RowView}
+ * @param {Partial<import("../../widgets/types").RowView>} [over]
+ * @returns {import("../../widgets/types").RowView}
  */
 export function rowOf(u, over = {}) {
   return {
@@ -34,7 +34,7 @@ export function rowOf(u, over = {}) {
  * A character with a unit, named on the unit's row (its chips show on the
  * unit's)
  * @param {import("../../types").Unit} c
- * @returns {import("../../types").RowView}
+ * @returns {import("../../widgets/types").RowView}
  */
 export function joinedRow(c) {
   return rowOf(c, { chips: [] });
@@ -45,7 +45,7 @@ export function joinedRow(c) {
  * @param {import("../../types").Army} army
  * @param {string} unitId
  * @param {(e: import("../../state.js").ActiveEffect) => boolean} [only]
- * @returns {import("../../types").Band[]}
+ * @returns {import("../../widgets/types").Band[]}
  */
 export function effectsBands(army, unitId, only) {
   const effects = unitEffects(army, unitId, only);

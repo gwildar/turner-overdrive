@@ -5,7 +5,7 @@ import { crewKey, companionsKey } from "../rules/casualties.js";
 
 /**
  * What a unit's losses give away now, or how far it is from half
- * @param {import("../../types").Casualties} c
+ * @param {import("../types").Casualties} c
  */
 function vpLine(c) {
   const why = {
@@ -28,9 +28,9 @@ function vpLine(c) {
  * unit). context: "combat" or "shooting" lets a war machine lose only its
  * crew's or only the machine's Wounds; "any" both.
  * @param {string} unitId
- * @param {import("../../types").Casualties} c
+ * @param {import("../types").Casualties} c
  * @param {{ character?: boolean, context?: "combat" | "shooting" | "any" }} [opts]
- * @returns {Extract<import("../../types").Band, { kind: "controls" }>}
+ * @returns {Extract<import("../../widgets/types").Band, { kind: "controls" }>}
  */
 export function casualtyBand(
   unitId,
@@ -44,7 +44,7 @@ export function casualtyBand(
    * @param {string} key - the unit's id, or its crew's
    * @param {number} lost
    * @param {number} max
-   * @returns {import("../../types").Counter}
+   * @returns {import("../../widgets/types").Counter}
    */
   const stepper = (label, key, lost, max) => {
     const crew = label === "Crew" ? " (crew)" : "";
@@ -98,7 +98,7 @@ export function casualtyBand(
    * @param {string} label
    * @param {boolean} pressed
    * @param {"warn" | "danger"} look
-   * @returns {import("../../types").Control}
+   * @returns {import("../../widgets/types").Control}
    */
   const toggle = (status, label, pressed, look) => ({
     label,

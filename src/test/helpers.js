@@ -61,7 +61,7 @@ export function loadArmy(fixture) {
 
   // Initialise empty spell selections
   const casters = getCasters(army);
-  /** @type {import("../types").SpellSelections} */
+  /** @type {import("../state/types").SpellSelections} */
   const selections = partial({});
   for (const c of casters) {
     selections[c.id] = {};
@@ -86,7 +86,7 @@ export function withCombatProfiles(army) {
 
 /**
  * @param {import("../types").Army} army
- * @param {import("../types").FirstTurn} [firstTurn]
+ * @param {import("../state/types").FirstTurn} [firstTurn]
  */
 export function startGame(army, firstTurn = "you") {
   saveFirstTurn(firstTurn);

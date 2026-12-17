@@ -21,7 +21,7 @@ export function renderMiscastTable() {
 
 /**
  * The Miscast table as a band, folded away (under a caster's spells)
- * @returns {import("../../types").Band}
+ * @returns {import("../../widgets/types").Band}
  */
 export function miscastBand() {
   const table = activeTable();

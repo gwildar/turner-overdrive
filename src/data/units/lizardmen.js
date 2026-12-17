@@ -1,4 +1,4 @@
-/** @type {Record<string, import("../../types").UnitEntry>} */
+/** @type {Record<string, import("../types").UnitEntry>} */
 const UNITS = {
   "ancient-stegadon": {
     shared: {

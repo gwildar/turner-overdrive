@@ -137,7 +137,7 @@ function buildCrewTags(unit, externalGrantedRules = null) {
 }
 
 /**
- * @param {import("../../types").CombatWeapon | import("../../types").ResolvedWeapon} w
+ * @param {import("../../data/types").CombatWeapon | import("../../types").ResolvedWeapon} w
  * @returns {import("../../types").WeaponTags}
  */
 export function buildMountWeaponTags(w) {
@@ -145,7 +145,7 @@ export function buildMountWeaponTags(w) {
 }
 
 /**
- * @param {import("../../types").CombatWeapon | import("../../types").ResolvedWeapon} w
+ * @param {import("../../data/types").CombatWeapon | import("../../types").ResolvedWeapon} w
  * @returns {import("../../types").WeaponTags}
  */
 export function weaponPoisonTags(w) {
@@ -222,7 +222,7 @@ function unitLdLabel(u) {
  * ranks don't change it.
  * @param {import("../../types").Unit} unit
  * @param {string} ld
- * @param {import("../../types").Formation | null} formation
+ * @param {import("../../core/types").Formation | null} formation
  * @returns {string | null}
  */
 export function warbandLd(unit, ld, formation) {
@@ -240,7 +240,7 @@ export function warbandLd(unit, ld, formation) {
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} [joined] - characters with the unit
  * @param {number} [unitStrength] - after casualties (Close Order needs 10+)
- * @returns {import("../../types").StaticCombatResult}
+ * @returns {import("../types").StaticCombatResult}
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
  */
@@ -287,7 +287,7 @@ export function staticCombatResult(
 /**
  * A unit's detachments (e.g. the beasts in a Beast Pack), as combat profiles
  * @param {import("../../types").Unit} unit
- * @returns {import("../../types").DetachmentProfile[]}
+ * @returns {import("../types").DetachmentProfile[]}
  */
 function detachmentProfiles(unit) {
   return (unit.detachments || []).map((d) => {
@@ -312,7 +312,7 @@ function detachmentProfiles(unit) {
  *   they joined: the rules its items give everyone, and whether it flees
  * @param {import("../../types").Army} army
  * @param {import("../../state.js").GameState} game
- * @returns {import("../../types").JoinedCharacterProfile}
+ * @returns {import("../types").JoinedCharacterProfile}
  */
 function joinedCharacterProfile(char, host, army, game) {
   const { grantedRules } = host;
@@ -500,7 +500,7 @@ function cardBasics(unit, joined, army, game = currentGame()) {
  * A unit the app has no profile for: name, items and a hand weapon
  * @param {import("../../types").Unit} unit
  * @param {ReturnType<typeof cardBasics>} basics
- * @returns {import("../../types").CombatCard}
+ * @returns {import("../types").CombatCard}
  */
 function unitWithoutStatsCard(unit, { card, grantedRules }) {
   return {
@@ -532,7 +532,7 @@ function unitWithoutStatsCard(unit, { card, grantedRules }) {
  * crew, mount) and fighting body, with what the game changes on top.
  * @param {import("../../types").Unit} unit
  * @param {ReturnType<typeof cardBasics>} basics
- * @returns {import("../../types").CombatCard}
+ * @returns {import("../types").CombatCard}
  */
 function unitCard(unit, basics) {
   const { card, grantedRules } = basics;
@@ -579,7 +579,7 @@ function unitCard(unit, basics) {
  * @param {import("../../types").Army} army
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
- * @returns {import("../../types").CombatCard[]}
+ * @returns {import("../types").CombatCard[]}
  */
 export function buildCombatEntries(army, game = currentGame()) {
   if (army.units.length === 0) return [];

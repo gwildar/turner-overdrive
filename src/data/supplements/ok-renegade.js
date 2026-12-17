@@ -3,7 +3,7 @@
  * Draft v1.5.2.2 — community supplement.
  */
 
-/** @type {import("../../types").Supplement} */
+/** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
     // Tyrant/Bruiser: "Ogre Kingdoms Charge" replaces "Ogre Charge", +Ogre Club

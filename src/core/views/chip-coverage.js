@@ -4,7 +4,7 @@
 import { clearChipRegistry } from "../../widgets/chip.js";
 import { normaliseRuleName } from "../../utils/rules.js";
 
-/** @typedef {import("../../types").Chip} Chip */
+/** @typedef {import("../../widgets/types").Chip} Chip */
 
 /** The step being rendered (your turn, a chip step), for its panels */
 /** @type {Map<string, Chip[]> | null} */

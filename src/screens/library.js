@@ -72,7 +72,7 @@ export async function playArmy(entry) {
   validateArmy(json, parseArmyList(json));
   const army = importArmy(json, entry.file);
   setCurrentWarnings(validateArmy(json, army));
-  /** @type {import("../types").SpellSelections} */
+  /** @type {import("../state/types").SpellSelections} */
   const selections = {};
   for (const c of getCasters(army)) selections[c.id] = {};
   saveSpellSelections(selections);

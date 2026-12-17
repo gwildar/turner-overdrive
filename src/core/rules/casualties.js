@@ -64,7 +64,7 @@ function trophyStandard(unit) {
  * @param {import("../../types").Unit} unit
  * @param {{ unitFleeing?: boolean }} [opts] - a joined character flees
  *   with its unit
- * @returns {import("../../types").Casualties}
+ * @returns {import("../types").Casualties}
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
  */

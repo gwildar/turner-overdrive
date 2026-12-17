@@ -76,7 +76,7 @@ const DISASTROUS_MISCAST_ROWS = [
   },
 ];
 
-/** @type {{ miscast: import("../types").RulesTable, disastrous: import("../types").RulesTable }} */
+/** @type {{ miscast: import("./types").RulesTable, disastrous: import("./types").RulesTable }} */
 export const MISCAST_TABLES = {
   miscast: { name: "Miscast Table", dice: "2D6", rows: MISCAST_ROWS },
   disastrous: {

@@ -54,7 +54,7 @@ const GAME_OPTIONS = [
  * A scenario condition or game option's card: a checkbox (with a count of
  * strategic locations for that one)
  * @param {{ id: string, name: string, description: string, hasCount?: boolean }} condition
- * @param {import("../types").ScenarioOptions} opts
+ * @param {import("../state/types").ScenarioOptions} opts
  */
 function renderCard(condition, opts) {
   const checked = condition.hasCount

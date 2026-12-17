@@ -270,7 +270,7 @@ const SPELL_BOX = "spell-checkbox accent-wh-purple disabled:cursor-not-allowed";
 
 /**
  * A signature spell's checkbox
- * @param {{ loreKey: string, spell: import("../types").Spell }} sig
+ * @param {{ loreKey: string, spell: import("../data/types").Spell }} sig
  * @param {string} unitId
  * @param {Record<string, boolean>} unitSelections
  */
@@ -292,7 +292,7 @@ function signatureCheckbox({ loreKey, spell }, unitId, unitSelections) {
  * @param {string} p.unitId
  * @param {string} p.spellKey
  * @param {string | number} p.mark
- * @param {import("../types").Spell} p.spell
+ * @param {import("../data/types").Spell} p.spell
  * @param {string[]} p.flags - the checkbox's attributes: checked…
  */
 function spellRow({ unitId, spellKey, mark, spell, flags }) {
@@ -388,7 +388,7 @@ function renderCasterSpells(
 /**
  * A spell's checkbox
  * @param {string} loreKey
- * @param {import("../types").Spell} spell
+ * @param {import("../data/types").Spell} spell
  * @param {{ unitId: string, unitSelections: Record<string, boolean> }} pick
  *   - the caster, and the spells it has picked
  * @param {boolean} [hatPick] - the one spell a Wizarding Hat allows

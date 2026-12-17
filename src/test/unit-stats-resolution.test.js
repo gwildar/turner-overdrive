@@ -6,7 +6,7 @@ import { findMount } from "../parsers/mounts.js";
 
 describe("resolveUnitEntry", () => {
   it("returns array unchanged for non-crewed units", () => {
-    /** @type {import("../types").UnitEntry} */
+    /** @type {import("../data/types").UnitEntry} */
     const entry = partial([
       { Name: "Swordsman", A: "1", rules: ["Close Order"] },
     ]);
@@ -14,7 +14,7 @@ describe("resolveUnitEntry", () => {
   });
 
   it("merges shared fields into each profile for crewed units", () => {
-    /** @type {import("../types").UnitEntry} */
+    /** @type {import("../data/types").UnitEntry} */
     const entry = partial({
       shared: {
         crewed: true,
@@ -46,7 +46,7 @@ describe("resolveUnitEntry", () => {
   });
 
   it("per-profile equipment overrides shared (spread order)", () => {
-    /** @type {import("../types").UnitEntry} */
+    /** @type {import("../data/types").UnitEntry} */
     const entry = partial({
       shared: {
         crewed: true,

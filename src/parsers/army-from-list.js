@@ -467,7 +467,7 @@ function parseDetachment(det, ruleset) {
  * bracket names one of the unit's profiles go to that profile; the rest
  * ("Hand weapons (Hooves)", "Sword of Might (Champion)") stay the unit's.
  * @param {string[]} equipment - the list's kit strings
- * @param {import("../types").UnitProfile[]} stats - the unit's profiles
+ * @param {import("../data/types").UnitProfile[]} stats - the unit's profiles
  * @returns {{ shared: string[], byModel: Record<string, string[]> }}
  */
 function splitModelKit(equipment, stats) {
@@ -505,7 +505,7 @@ function splitModelKit(equipment, stats) {
 /**
  * A unit's profile with its runes' changes to their wielder (Rune of Fury:
  * +1 Attacks each, to a maximum of 10): its first line, the model itself
- * @param {import("../types").UnitProfile[]} stats
+ * @param {import("../data/types").UnitProfile[]} stats
  * @param {[string, number][]} mods
  */
 function withRuneStats(stats, mods) {
@@ -522,7 +522,7 @@ function withRuneStats(stats, mods) {
  * A unit's profiles with its items' characteristic changes (Virtue of the
  * Ideal: the bearer's first line; Pledge of Annihilation: every model of the
  * unit, not its mount), to a maximum of 10. Runes are applied separately.
- * @param {import("../types").UnitProfile[]} stats
+ * @param {import("../data/types").UnitProfile[]} stats
  * @param {import("../types").ResolvedMagicItem[]} items
  */
 function withItemStatMods(stats, items) {
@@ -547,7 +547,7 @@ function withItemStatMods(stats, items) {
 /**
  * A unit's profiles with its rules' characteristic changes (Celestial
  * Dragon Guard: +1 WS and Ld, to a maximum of 10); not a mount's line
- * @param {import("../types").UnitProfile[]} stats
+ * @param {import("../data/types").UnitProfile[]} stats
  * @param {import("../types").ResolvedRule[]} rules
  */
 function withStatMods(stats, rules) {
@@ -657,7 +657,7 @@ function magicItemsOf({ items, magicItemNames, commandItems }, ruleset) {
  * Mage's dragon's Dragon Fire); its other ranged weapons are the list's to
  * choose
  * @param {string[]} listedKit
- * @param {import("../types").UnitProfile[]} stats
+ * @param {import("../data/types").UnitProfile[]} stats
  * @param {import("./resolve.js").Ruleset} ruleset
  * @returns {string[]}
  */
@@ -686,7 +686,7 @@ function profileShootingKit(listedKit, stats, ruleset) {
  * @param {import("../types").ResolvedMagicItem[]} kit.magicItems
  * @param {any} kit.mount
  * @param {import("../types").ResolvedRule[]} kit.specialRules
- * @param {import("../types").UnitProfile[]} kit.stats
+ * @param {import("../data/types").UnitProfile[]} kit.stats
  * @param {import("./resolve.js").Ruleset} ruleset
  */
 function armourSaveOf(
@@ -715,7 +715,7 @@ function armourSaveOf(
  * war-hydra-renegade has D3+1 stomps vs legacy D3 in the OWB fixture
  * text). The rule's name says the same value (its sheet's title: "Stomp
  * Attacks (D3)", not the list's own text when the profile overrides it)
- * @param {import("../types").UnitProfile[]} stats
+ * @param {import("../data/types").UnitProfile[]} stats
  * @param {any} mount
  * @param {import("../types").ResolvedRule[]} specialRules
  * @param {import("../types").ResolvedMagicItem[]} magicItems
@@ -780,7 +780,7 @@ const namesKit = (name) => {
  * (its profile's when the list names none), and the options that are kit
  * ("Light armour"); not its magic items
  * @param {import("../types").ListUnit} u
- * @param {import("../types").UnitProfile[]} stats
+ * @param {import("../data/types").UnitProfile[]} stats
  * @returns {string[]}
  */
 function kitOf(u, stats) {
@@ -805,7 +805,7 @@ function kitOf(u, stats) {
  * The list's kit: what the unit shares (shared), with its profile's kit
  * when the list names none (equipment), and what one model has
  * @param {import("../types").ListUnit} u
- * @param {import("../types").UnitProfile[]} stats
+ * @param {import("../data/types").UnitProfile[]} stats
  */
 function listKitSplit(u, stats) {
   // kit the list gives one model ("Dragonblade (Prince Ulther)") is that
@@ -956,7 +956,7 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
  * Whether a composition's rule goes to this unit: one of its unit ids,
  * units with a rule, the General, every unit, units of a troop type (or
  * riding one), or units riding a mount
- * @param {import("../types").CompositionRule} bonus
+ * @param {import("../data/types").CompositionRule} bonus
  * @param {import("../types").Unit} unit
  */
 function compositionRuleApplies(bonus, unit) {

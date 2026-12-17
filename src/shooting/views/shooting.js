@@ -39,13 +39,13 @@ import { normaliseRuleName } from "../../utils/rules.js";
  * your Shoot step) or a note, and its template button
  * @param {WeaponRow} r
  * @param {{ championBS: string | null, unitIds: string[], sharedRules?: Set<string>, specificRules?: Set<string> }} group
- * @returns {import("../../types").WeaponLine}
+ * @returns {import("../../widgets/types").WeaponLine}
  */
 function weaponLine(r, group) {
   const w = r.weapon;
   // a breath weapon hits automatically: no BS to show
   const noBS = w.noBS || isBreath(w);
-  /** @type {import("../../types").WeaponLine["cells"]} */
+  /** @type {import("../../widgets/types").WeaponLine["cells"]} */
   const cells = [
     ...(r.bs && !noBS
       ? [{ text: `BS${r.bs}`, tint: /** @type {const} */ ("shooting") }]
@@ -71,7 +71,7 @@ function weaponLine(r, group) {
     group.sharedRules,
   );
   const text = [...ruleText, ...(w.notes ?? [])];
-  /** @type {import("../../types").Line[]} */
+  /** @type {import("../../widgets/types").Line[]} */
   const notes = [
     ...(text.length
       ? [{ text: text.join(" · "), tint: /** @type {const} */ ("muted") }]
@@ -117,7 +117,7 @@ function weaponLine(r, group) {
  * A weapon's rules: on your Shoot step, the ones the app knows are chips
  * that open their rule (Quick Shot, Volley Fire); the rest stay as text
  * @param {string[]} rules
- * @returns {{ chips: import("../../types").Chip[], text: string[] }}
+ * @returns {{ chips: import("../../widgets/types").Chip[], text: string[] }}
  */
 function weaponRules(rules, shared = new Set()) {
   if (!getStepInfo()) return { chips: [], text: rules };
@@ -134,14 +134,14 @@ function weaponRules(rules, shared = new Set()) {
  * @param {string[]} unitIds
  * @param {Set<string>} [shared] - weapon rules shown with the unit's name
  * @param {Set<string>} [specific] - rules only some weapons have (lower case)
- * @returns {import("../../types").Chip[]}
+ * @returns {import("../../widgets/types").Chip[]}
  */
 function groupChips(unitIds, shared = new Set(), specific = new Set()) {
   const info = getStepInfo();
   if (!info || unitIds.length === 0) return [];
   for (const id of unitIds) cover(id);
   // every unit the card stands for (one Glade Lord may carry a bow)
-  /** @type {import("../../types").Chip[]} */
+  /** @type {import("../../widgets/types").Chip[]} */
   const chips = [];
   for (const id of unitIds)
     for (const c of remainingChips(info, id))
@@ -166,7 +166,7 @@ function groupChips(unitIds, shared = new Set(), specific = new Set()) {
  * A shooting unit's row: its crews, its weapon rules and its weapons
  * @param {ShootingGroup} group
  * @param {import("../../types").Army} army
- * @returns {import("../../types").RowView}
+ * @returns {import("../../widgets/types").RowView}
  */
 function groupRow(group, army) {
   const unit =
@@ -206,8 +206,8 @@ function groupRow(group, army) {
 
 /**
  * The units that shoot without a weapon of their own
- * @param {import("../../types").ShootingRow[]} otherRows
- * @returns {import("../../types").RowView}
+ * @param {import("../types").ShootingRow[]} otherRows
+ * @returns {import("../../widgets/types").RowView}
  */
 function otherRow(otherRows) {
   return {
@@ -242,7 +242,7 @@ function otherRow(otherRows) {
  * weapons, which can't be used for it.
  * @param {import("../../types").Army} army
  * @param {{ chargeReaction?: boolean }} [opts]
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function shootingView(army, { chargeReaction = false } = {}) {
   const rows = shootingRows(army);
@@ -276,7 +276,7 @@ export function shootingView(army, { chargeReaction = false } = {}) {
     group.sharedRules = split.shared;
     group.specificRules = split.specific;
   }
-  /** @type {import("../../types").RowView[]} */
+  /** @type {import("../../widgets/types").RowView[]} */
   const unitRows = [...groups.values()].map((g) => groupRow(g, army));
 
   if (chargeReaction)
@@ -308,7 +308,7 @@ export const renderShootingContext = (army, opts) =>
 /**
  * The misfire tables of the army's weapons, a row each
  * @param {WeaponRow[]} weaponRows
- * @returns {import("../../types").RowView[]}
+ * @returns {import("../../widgets/types").RowView[]}
  */
 function misfireRows(weaponRows) {
   const keys = [

@@ -9,8 +9,10 @@ import { ITEM_TYPES } from "../data/item-types.js";
 import { defined } from "./typed.js";
 import { plainChip } from "../core/rules/step-chips.js";
 
-/** @returns {import("../types").RowView} */
-const row = (/** @type {Partial<import("../types").RowView>} */ over = {}) => ({
+/** @returns {import("../widgets/types").RowView} */
+const row = (
+  /** @type {Partial<import("../widgets/types").RowView>} */ over = {},
+) => ({
   unitId: "u1",
   name: "Pegasus Knights",
   count: "x6",
@@ -23,9 +25,9 @@ const row = (/** @type {Partial<import("../types").RowView>} */ over = {}) => ({
   ...over,
 });
 
-/** @returns {import("../types").PanelView} */
+/** @returns {import("../widgets/types").PanelView} */
 const view = (
-  /** @type {Partial<import("../types").PanelView>} */ over = {},
+  /** @type {Partial<import("../widgets/types").PanelView>} */ over = {},
 ) => ({
   colour: "movement",
   title: "Movement",

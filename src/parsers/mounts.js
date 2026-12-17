@@ -113,7 +113,7 @@ export function findMount(name, ruleset = CORE_RULESET) {
       key.replace(/-renegade$/, ""),
     ]),
   ];
-  /** @type {import("../types").UnitEntry | null} */
+  /** @type {import("../data/types").UnitEntry | null} */
   let entry = null;
   for (const c of candidates) {
     entry = ruleset.units[c + "-renegade"] ?? ruleset.units[c] ?? UNIT_STATS[c];

@@ -65,7 +65,7 @@ export function roleTagsFor(ctx, id) {
  * vow, a Troll's) as chips
  * @param {CardContext} ctx
  * @param {import("../../types").Unit | undefined} unit
- * @returns {{ icons: string, others: string, chips: { chip: import("../../types").Chip, icon: string, colour: string, role: boolean }[] }}
+ * @returns {{ icons: string, others: string, chips: { chip: import("../../widgets/types").Chip, icon: string, colour: string, role: boolean }[] }}
  *   icons: every role icon (for a row, whose chips carry none); others:
  *   the icons no aid chip stands for
  */
@@ -76,7 +76,7 @@ export function nameParts(ctx, unit) {
   const isGeneral = general?.id === unit.id;
   const isBSB = bsb?.id === unit.id;
   const vowChip = aids.vow.lenders.get(unit.id);
-  /** @type {{ chip: import("../../types").Chip, icon: string, colour: string, role: boolean }[]} */
+  /** @type {{ chip: import("../../widgets/types").Chip, icon: string, colour: string, role: boolean }[]} */
   const chips = [];
   if (isGeneral)
     chips.push({
@@ -131,7 +131,7 @@ export function nameParts(ctx, unit) {
  * Ld aids units may use besides their own, the army's units by id, the
  * effects in play, and who the General, BSB and Wizards are (alive or not)
  * @typedef {{
- *   aids: import("../../types").LeadershipAids,
+ *   aids: import("../types").LeadershipAids,
  *   units: Map<string, import("../../types").Unit>,
  *   effects: import("../../core/rules/effects.js").ActiveEffect[],
  *   roles: { general: string, bsb: string, wizards: Set<string> },
@@ -167,7 +167,7 @@ export function cardContext(army, lead, game = currentGame()) {
  * The Leadership pill: base, and with ranks (Warband) when they raise it
  * @param {string} ld
  * @param {string | null} [withRanks]
- * @returns {import("../../types").Pill}
+ * @returns {import("../../widgets/types").Pill}
  */
 export function ldPill(ld, withRanks = null) {
   return {
@@ -186,17 +186,17 @@ export function ldPill(ld, withRanks = null) {
  * (tapped, the rule); nothing while they're dead or fleeing
  * @param {CardContext} ctx
  * @param {string} id
- * @returns {import("../../types").Line[]}
+ * @returns {import("../../widgets/types").Line[]}
  */
 export function aidLinesOf(ctx, id) {
   const { general, bsb, vow, troll } = ctx.aids;
   const vowChip = vow.lenders.get(id);
   /**
-   * @param {import("../../types").Chip} chip
+   * @param {import("../../widgets/types").Chip} chip
    * @param {string} icon
-   * @param {import("../../types").Tint | undefined} tint
+   * @param {import("../../widgets/types").Tint | undefined} tint
    * @param {string} text
-   * @returns {import("../../types").Line}
+   * @returns {import("../../widgets/types").Line}
    */
   const line = (chip, icon, tint, text) => {
     registerChip(chip);
@@ -256,7 +256,7 @@ export function aidLinesOf(ctx, id) {
  * The effects in play on these units, as a band
  * @param {CardContext} ctx
  * @param {string[]} ids
- * @returns {import("../../types").Band[]}
+ * @returns {import("../../widgets/types").Band[]}
  */
 export const effectsBand = (ctx, ids) => {
   const effects = ctx.effects.filter((e) => ids.includes(e.unitId));

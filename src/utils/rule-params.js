@@ -10,7 +10,7 @@ import { normaliseRuleName } from "./rules.js";
  * The bracketed numbers of the rules whose parameter is `param`
  * @param {(string | null | undefined)[]} names - rules as written,
  *   "Magic Resistance (-2)"
- * @param {NonNullable<import("../types").SpecialRule["param"]>} param
+ * @param {NonNullable<import("../data/types").SpecialRule["param"]>} param
  * @returns {number[]}
  */
 export function ruleParamValues(names, param) {

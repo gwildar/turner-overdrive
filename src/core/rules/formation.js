@@ -19,7 +19,7 @@ import { formationNow } from "./formations.js";
  * @param {import("../../types").Unit[]} [joined] - characters with the unit
  * @param {{ atStart?: boolean }} [opts] - atStart: as deployed, before any
  *   casualties, disruption or blunting (the Formations screen)
- * @returns {import("../../types").Formation | null} null for units that can't
+ * @returns {import("../types").Formation | null} null for units that can't
  *   claim a Rank Bonus (monsters, war machines, skirmishers, characters)
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)

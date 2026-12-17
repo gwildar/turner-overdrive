@@ -4,7 +4,7 @@
 import { escapeAttr, registerChip } from "../../widgets/chip.js";
 import { plainChip } from "../rules/step-chips.js";
 
-/** @typedef {import("../../types").Chip} Chip */
+/** @typedef {import("../../widgets/types").Chip} Chip */
 
 /**
  * An icon that opens a rule in the sheet (the 🎺 opens the musician's rule

@@ -13,7 +13,7 @@ import { defenceOf, ownRows, warbandLd } from "./combat-data.js";
  * @param {import("../../types").Army} army
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
- * @returns {import("../../types").DefensiveRow[]}
+ * @returns {import("../types").DefensiveRow[]}
  */
 export function buildDefensiveStatsEntries(army, game = currentGame()) {
   if (army.units.length === 0) return [];

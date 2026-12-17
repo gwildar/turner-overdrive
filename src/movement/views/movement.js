@@ -19,7 +19,7 @@ import { renderPanel } from "../../widgets/render.js";
  * Movement: each unit's fly, Movement and march, fastest first (random
  * movers move in Compulsory Moves, not here)
  * @param {import("../../types").Army} army
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function movementStatsView(army) {
   const { isJoined, joinedTo } = joinedCharacters(army);
@@ -120,7 +120,7 @@ function packMovement(u) {
  * Reserve Moves: the units that can make one, prominent, with how far, and
  * the rule (it's short)
  * @param {import("../../types").Army} army
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function reserveMoveView(army) {
   const { isJoined } = joinedCharacters(army);

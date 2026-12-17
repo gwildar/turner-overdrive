@@ -57,7 +57,7 @@ export const SPECIAL_RULES = [...CORE_RULES, ...SUPPLEMENT_RULES];
 /**
  * Look up a specific rule by name (case-insensitive).
  * @param {string} name
- * @returns {import("../types").SpecialRule | undefined}
+ * @returns {import("./types").SpecialRule | undefined}
  */
 export function findRule(name) {
   if (!name) return undefined;
@@ -78,17 +78,17 @@ const ruleKey = (name) =>
     .replace(/^\*+|\*+$/g, "")
     .trim();
 
-/** @type {Map<string, import("../types").SpecialRule> | null} */
+/** @type {Map<string, import("./types").SpecialRule> | null} */
 let index = null;
 /** Every rule by its id, display name and aliases (first one wins) */
 function ruleIndex() {
   if (index) return index;
-  /** @type {Map<string, import("../types").SpecialRule>} */
+  /** @type {Map<string, import("./types").SpecialRule>} */
   const built = new Map();
   index = built;
   /**
    * @param {string | undefined} key
-   * @param {import("../types").SpecialRule} rule
+   * @param {import("./types").SpecialRule} rule
    */
   const add = (key, rule) => {
     if (key && !built.has(ruleKey(key))) built.set(ruleKey(key), rule);

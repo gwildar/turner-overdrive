@@ -7,7 +7,7 @@ import { renderPanel } from "../../widgets/render.js";
  * Bretonnian Pledges of Honour sworn in this army, for the Scoring step:
  * most win or lose Victory Points at the end of the battle.
  * @param {import("../../types").Army} army
- * @returns {import("../../types").PanelView | null}
+ * @returns {import("../../widgets/types").PanelView | null}
  */
 export function pledgesView(army) {
   /** @type {Map<string, { item: import("../../types").ResolvedMagicItem, units: string[] }>} */

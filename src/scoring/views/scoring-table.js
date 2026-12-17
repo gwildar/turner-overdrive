@@ -3,7 +3,7 @@ import { formatDuration } from "../../utils/format.js";
 /**
  * What a row's score cells are drawn from
  * @typedef {{ r: number, turn: "you" | "opponent",
- *   s: import("../../types").TurnScore, isCurrent: boolean, isFuture: boolean,
+ *   s: import("../../state/types").TurnScore, isCurrent: boolean, isFuture: boolean,
  *   scoreOptions: number[], noObjectives: boolean }} ScoreCellsArgs
  */
 
@@ -11,14 +11,14 @@ import { formatDuration } from "../../utils/format.js";
  * Renders the score/time table shared between the scoring panel and game-over screen.
  *
  * @param {object} opts
- * @param {import("../../types").Scores} opts.scores - from getScores()
+ * @param {import("../../state/types").Scores} opts.scores - from getScores()
  * @param {number} opts.round           - current round
- * @param {import("../../types").FirstTurn} opts.firstTurn - "you" | "opponent"
+ * @param {import("../../state/types").FirstTurn} opts.firstTurn - "you" | "opponent"
  * @param {"you" | "opponent" | null} opts.turnKey - active turn for highlighting;
  *                                        null on game-over (no active turn)
- * @param {import("../../types").Timings} opts.timings - from getTimings()
+ * @param {import("../../state/types").Timings} opts.timings - from getTimings()
  * @param {number|null} opts.deploymentTime - ms
- * @param {import("../../types").ScenarioOptions} opts.scenarioOpts - from getScenarioOptions()
+ * @param {import("../../state/types").ScenarioOptions} opts.scenarioOpts - from getScenarioOptions()
  * @param {(cells: ScoreCellsArgs) => string} opts.renderScoreCells
  *   Called per data row. Returns HTML string for the score columns (empty
  *   string when noObjectives).
@@ -66,7 +66,7 @@ export function renderScoreTable({
 
   /**
    * @param {{ r: number, turn: "you" | "opponent",
-   *   s: import("../../types").TurnScore }} row
+   *   s: import("../../state/types").TurnScore }} row
    */
   const turnRow = ({ r, turn, s }) => {
     const isCurrent = turnKey !== null && r === round && turn === turnKey;

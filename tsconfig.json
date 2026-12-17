@@ -25,6 +25,7 @@
   // tsconfig.scripts.json.
   "include": [
     "src/types.d.ts",
+    "src/*/types.d.ts",
     "src/*.js",
     "src/data/**/*.js",
     "src/parsers/**/*.js",

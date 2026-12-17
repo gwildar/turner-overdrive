@@ -184,7 +184,7 @@ function unmatchedWeapons(keys, matched) {
 }
 
 /**
- * @param {import("../types").CombatWeapon | import("../types").ResolvedWeapon} w
+ * @param {import("../data/types").CombatWeapon | import("../types").ResolvedWeapon} w
  * @returns {boolean}
  */
 export function isWeaponMagical(w) {
@@ -193,7 +193,7 @@ export function isWeaponMagical(w) {
 
 /**
  * A profile line for a mount: T "-" or "(+N)", Ld "-"
- * @param {import("../types").UnitProfile} s
+ * @param {import("../data/types").UnitProfile} s
  */
 const isMountLine = (s) =>
   s.Ld === "-" && (s.T === "-" || s.T?.startsWith("(+"));
@@ -271,7 +271,7 @@ const extraAttackBonus = (unit) =>
 
 /**
  * A mount's combat profile from a profile line and its mount data
- * @param {import("../types").UnitProfile} line
+ * @param {import("../data/types").UnitProfile} line
  * @param {import("../types").Mount | null} mountData
  */
 const mountFromLine = (line, mountData) => ({
@@ -290,7 +290,7 @@ const mountFromLine = (line, mountData) => ({
  * whose first line is the beast or vehicle, or a mount line embedded in
  * the unit's profiles that fights (Knights Errant's warhorses). All null
  * if none.
- * @param {import("../types").UnitProfile} stats
+ * @param {import("../data/types").UnitProfile} stats
  * @param {import("../types").Mount | null} mount
  * @param {boolean} isRiddenMonster
  * @param {any} fightingMount - the embedded mount line, if it fights
@@ -342,8 +342,8 @@ const weaponsFromKeys = (keys) =>
  * Everyone fighting alongside the unit's own models: the beast of a crewed
  * unit (when it has its own weapons), crew profiles (chariot crew, war
  * machine crew), and the crew of a ridden monster (Cauldron of Blood).
- * @param {import("../types").UnitProfile} stats
- * @param {import("../types").UnitProfile[]} crew
+ * @param {import("../data/types").UnitProfile} stats
+ * @param {import("../data/types").UnitProfile[]} crew
  * @param {import("../types").Mount | null} mount
  * @param {boolean} isRiddenMonster
  * @returns {import("../types").CrewProfile[]}
@@ -401,8 +401,8 @@ export const MAGIC_TAGS = { markers: [], rules: ["Magical Attacks"] };
  * Champions (Lordling, Herald…): their own stats where they differ from
  * the rank and file, and their own weapons if they have any.
  * @param {import("../types").Unit} unit
- * @param {import("../types").UnitProfile[]} champions
- * @param {{ i: string, ws: string, s: string, weapons: (import("../types").CombatWeapon | import("../types").ResolvedWeapon)[] }} rankAndFile
+ * @param {import("../data/types").UnitProfile[]} champions
+ * @param {{ i: string, ws: string, s: string, weapons: (import("../data/types").CombatWeapon | import("../types").ResolvedWeapon)[] }} rankAndFile
  * @returns {import("../types").ChampionProfile[]}
  */
 function championProfiles(unit, champions, rankAndFile) {
@@ -440,8 +440,8 @@ function championProfiles(unit, champions, rankAndFile) {
  * with an embedded mount line (Knights Errant) takes the mount's weapons
  * from the mount data when its kit names none.
  * @param {import("../types").Unit} unit
- * @param {import("../types").UnitProfile} stats
- * @param {import("../types").UnitProfile[]} crew
+ * @param {import("../data/types").UnitProfile} stats
+ * @param {import("../data/types").UnitProfile[]} crew
  * @param {any} embedded
  */
 function riderAndMountWeapons(unit, stats, crew, embedded) {
@@ -478,9 +478,9 @@ function handWeaponAs(unit, weapons) {
  *   doesn't fight: none;
  * - other crewed units: not the weapons the crew carry;
  * - anything else with attacks falls back to a hand weapon.
- * @param {import("../types").UnitProfile} stats
- * @param {(import("../types").CombatWeapon | import("../types").ResolvedWeapon)[]} weapons
- * @param {import("../types").UnitProfile[]} crew
+ * @param {import("../data/types").UnitProfile} stats
+ * @param {(import("../data/types").CombatWeapon | import("../types").ResolvedWeapon)[]} weapons
+ * @param {import("../data/types").UnitProfile[]} crew
  */
 function riderWeaponsOf(stats, weapons, crew) {
   if (stats.crewed && (stats.weapons || stats.equipment || stats.A === "-"))
@@ -607,7 +607,7 @@ export function fightersOf(unit) {
  * the unit's own models: a crewed beast's kit is its crew row's
  * @param {import("../types").Fighter[]} fighters - changed in place
  * @param {import("../types").Unit} unit
- * @param {import("../types").UnitProfile} stats - its first profile
+ * @param {import("../data/types").UnitProfile} stats - its first profile
  */
 function withOwnKit(fighters, unit, stats) {
   for (const f of fighters) {
@@ -645,12 +645,12 @@ function withArmyWeapons(fighters, unit) {
  * The unit's fighting body: its mount, Toughness and Wounds, Initiative,
  * and its Stomp and Impact hits with their Strength
  * @param {import("../types").Unit} unit
- * @param {import("../types").UnitProfile} stats - its first profile
+ * @param {import("../data/types").UnitProfile} stats - its first profile
  * @param {object} parts - what fightersOf worked out
  * @param {any} parts.mount
  * @param {boolean} parts.isRiddenMonster
  * @param {any} parts.embedded
- * @param {import("../types").UnitProfile[]} parts.crew
+ * @param {import("../data/types").UnitProfile[]} parts.crew
  * @param {boolean | undefined} parts.crewToughness
  * @param {{ t: number, w: number }} parts.tw
  * @param {string} parts.riderI

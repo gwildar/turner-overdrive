@@ -23,7 +23,7 @@ function hasLargeTarget(unit) {
  * @param {import("../../types").Army} army
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
- * @returns {import("../../types").LeadershipData}
+ * @returns {import("../types").LeadershipData}
  */
 export function buildCombatLeadershipData(army, game = currentGame()) {
   if (army.units.length === 0) {
@@ -88,7 +88,7 @@ export function buildCombatLeadershipData(army, game = currentGame()) {
 /**
  * A field of a unit's rules' data, from the first rule that has it
  * @param {import("../../types").Unit} unit
- * @param {keyof import("../../types").SpecialRule} field
+ * @param {keyof import("../../data/types").SpecialRule} field
  * @returns {{ rule: any, value: any } | null}
  */
 function ruleField(unit, field) {
@@ -195,7 +195,7 @@ function trollAid(army, { down, ldOf }) {
 /**
  * The General's Inspiring Presence, unless they are dead or fleeing (or a
  * Slayer Host's Slayer General: Worst Among Equals)
- * @param {import("../../types").LeadershipData} lead
+ * @param {import("../types").LeadershipData} lead
  * @param {AidContext} ctx
  */
 function generalAid({ general, generalLd, generalRange }, { down }) {
@@ -221,7 +221,7 @@ function generalAid({ general, generalLd, generalRange }, { down }) {
 /**
  * The Battle Standard's Hold Your Ground (or a rule that replaces it: a
  * Wight Banner), unless its bearer is dead or fleeing
- * @param {import("../../types").LeadershipData} lead
+ * @param {import("../types").LeadershipData} lead
  * @param {AidContext} ctx
  */
 function bsbAid({ bsb, bsbRange }, { down }) {
@@ -252,10 +252,10 @@ function bsbAid({ bsb, bsbRange }, { down }) {
  * units; a vow-bearer's for peasants. Nothing from a model that's dead or
  * fleeing.
  * @param {import("../../types").Army} army
- * @param {import("../../types").LeadershipData} [built] - already built
+ * @param {import("../types").LeadershipData} [built] - already built
  * @param {import("../../state.js").GameState} [game] - the game
  *   (else the saved one)
- * @returns {import("../../types").LeadershipAids}
+ * @returns {import("../types").LeadershipAids}
  */
 export function buildLeadershipAids(army, built, game = currentGame()) {
   const lead = built ?? buildCombatLeadershipData(army, game);

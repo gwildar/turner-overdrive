@@ -78,7 +78,7 @@ function renderExplainer() {
  * A unit's row: each of these rules of its, named, with what it says
  * @param {import("../types").Unit} unit
  * @param {import("../types").ResolvedRule[]} rules
- * @returns {import("../types").RowView}
+ * @returns {import("../widgets/types").RowView}
  */
 function deploymentRow(unit, rules) {
   return rowOf(unit, {
@@ -92,7 +92,7 @@ function deploymentRow(unit, rules) {
 }
 
 /**
- * @param {import("../types").DeploymentCard} card
+ * @param {import("../data/types").DeploymentCard} card
  * @returns {string}
  */
 function renderDeploymentCard(card) {

@@ -92,14 +92,14 @@ export function applyActiveLores(army) {
 
 // Character assignments: { [characterId]: unitId }
 /**
- * @returns {import("../types").CharacterAssignments}
+ * @returns {import("./types").CharacterAssignments}
  */
 export function getCharacterAssignments() {
   return load(KEYS.assignments, {});
 }
 
 /**
- * @param {import("../types").CharacterAssignments} assignments
+ * @param {import("./types").CharacterAssignments} assignments
  */
 export function saveCharacterAssignments(assignments) {
   save(KEYS.assignments, assignments);
@@ -107,14 +107,14 @@ export function saveCharacterAssignments(assignments) {
 
 // Spell selections: { [unitId]: [spellKey, ...] }
 /**
- * @returns {import("../types").SpellSelections}
+ * @returns {import("./types").SpellSelections}
  */
 export function getSpellSelections() {
   return load(KEYS.spellSelections, {});
 }
 
 /**
- * @param {import("../types").SpellSelections} selections
+ * @param {import("./types").SpellSelections} selections
  */
 export function saveSpellSelections(selections) {
   save(KEYS.spellSelections, selections);

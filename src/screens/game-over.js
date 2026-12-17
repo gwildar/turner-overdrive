@@ -149,7 +149,7 @@ function scenarioCard(title, body) {
 
 /**
  * Victory points for the scenario options in play, to score by hand
- * @param {import("../types").ScenarioOptions} opts
+ * @param {import("../state/types").ScenarioOptions} opts
  * @param {import("../types").Army} army
  * @returns {string}
  */

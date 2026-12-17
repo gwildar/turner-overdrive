@@ -1,0 +1,520 @@
+/**
+ * Types for src/data/: see src/types.d.ts for how they're used
+ */
+
+import type {
+  BoundSpell,
+  ChargeMod,
+  MountKind,
+  PhaseId,
+  RulePhaseId,
+  SaveValue,
+  SpellType,
+  SpellsEffect,
+  SubPhaseId,
+  TroopType,
+} from "../types";
+
+// ─── Special rules (src/data/special-rules/, supplements) ──────────────────────
+
+export interface RulePhase {
+  subPhaseId: RulePhaseId;
+  /** What it does at this step; the rule's description when left out. */
+  description?: string;
+  yourTurnOnly?: boolean;
+  opponentOnly?: boolean;
+  /** Only shown from this round onwards. */
+  fromRound?: number;
+  /** Only on units that can shoot (a shooting weapon or a breath attack):
+   * Poisoned Attacks at Shoot means nothing to Doomfire Warlocks. */
+  shootersOnly?: boolean;
+  /** Only while one of the unit's companions is left: Spectral Hounds
+   *  means nothing once Orion's last Hound is gone. */
+  whileCompanions?: boolean;
+  /** Left out while this Start of Turn roll is recorded on the unit: the
+   *  Green Knight that stays asleep needs no placing. */
+  unlessRecorded?: string;
+  table?: RulesTable;
+}
+
+/**
+ * A rules table: a roll, its result and that result's effect (a Giant's
+ * attacks, a misfire, a miscast). Drawn by renderRulesTable.
+ */
+export interface RulesTable {
+  name?: string;
+  /** Heads the roll column ("D6", "2D6"); none: no roll column */
+  dice?: string;
+  /** The result column's heading; "Result" by default */
+  resultLabel?: string;
+  /** The effect column's heading; "Effect" by default */
+  effectLabel?: string;
+  rows: { roll?: string; result: string; effect?: string }[];
+}
+
+/**
+ * An army rule on joining. Each list names rule ids, magic items (an Elven
+ * Honour), "general" or a unit ("slayers").
+ */
+export interface JoinRules {
+  /** A character with it only joins units that are one of these (Zealot) */
+  joinsOnly?: string[];
+  /** A character with it can't join units that are one of these (a vow: peasants) */
+  joinsNot?: string[];
+  /** A unit with it only takes characters that are one of these (Sons of Caledor) */
+  joinedOnlyBy?: string[];
+  /** A unit with it doesn't take characters that are one of these */
+  joinedNotBy?: string[];
+  /** A character with it may join these whatever their rules (Ungrim and Slayers) */
+  mayJoin?: string[];
+  /** A unit with it takes these characters and no others, whatever their rules (Fanatical Zeal) */
+  admits?: string[];
+  /** Rules a model with it no longer has (the Grail Vow replaces the Knight's Vow) */
+  replaces?: string[];
+  /** A character in a group only joins units of the same one, or none */
+  group?: "mark" | "alignment";
+  /** In its group but goes with any (Mark of Chaos Undivided) */
+  wildcard?: boolean;
+}
+
+export interface SpecialRule {
+  /** What the rule's bracketed number is: "Magic Resistance (-2)" is a
+   *  Magic Resistance (mr) of -2; "Armoured Hide (1)" improves armour by 1 */
+  param?: "mr" | "armouredHide";
+  /** Its chip's icon, so it doesn't stand out by colour alone (red and
+   *  orange look alike to many colour-blind players) */
+  icon?: string;
+  /** Its chip's colour, a Tailwind text class (Terror red) */
+  tint?: string;
+  /** Easy to forget and costly: its text shows under the chips too */
+  mustNotMiss?: true;
+  /** A General of these units (by unit key) has no Inspiring Presence
+   *  (Worst Among Equals: a Daemon Slayer or Dragon Slayer) */
+  notInspiringFor?: string[];
+  /** A mount with this rule is this kind (a Howdah) */
+  mountKind?: MountKind;
+  /** Its units' Leadership shows for rallying on Command (Rallying Cry) */
+  rallyLeadership?: true;
+  /** Its units have a Reserve Moves step */
+  reserveMove?: true;
+  /** It regrows Wounds on Command (If One Head Is Severed) */
+  regrowsWounds?: true;
+  /** How it changes its Wizard's spells (Cursed Coven) */
+  spells?: SpellsEffect;
+  /** What the rule does, read by code instead of its name */
+  causesFear?: true;
+  causesTerror?: true;
+  immuneToPsychology?: true;
+  /** A unit that includes one such model must test to charge */
+  impetuous?: true;
+  /** The model's attacks are Magical Attacks */
+  magicalAttacks?: true;
+  /** A vow listed with the combat card's items (The Grail Vow) */
+  combatVow?: true;
+  /** A mount's charge rule the rider's combat card shows */
+  mountChargeRule?: true;
+  /** The unit re-rolls natural 1s on Flee rolls */
+  fleeRerollOnes?: true;
+  /** Its models pray for the Blessing of the Lady */
+  prayedBlessing?: true;
+  /** A model that never loses the Blessing */
+  keepsBlessing?: true;
+  /** The rule's ward save holds only with the Blessing */
+  wardNeedsBlessing?: true;
+  /**
+   * About spells, dispelling or miscasts: shown in the Magic panel. true: a
+   * caster's own rule (under that unit); "aura": affects Wizards around it.
+   */
+  magic?: boolean | "aura";
+  /** Grants a spell to choose or roll for (shown as text in the Magic panel) */
+  grantsSpell?: boolean;
+  /** Bound spells the rule lets the unit cast */
+  boundSpells?: BoundSpell[];
+  /** Lowercase lookup key, matched against rule names in the army file. */
+  id: string;
+  displayName: string;
+  /** Steps the reminder appears on. A bare id uses the rule-level description and flags. */
+  phases: (RulePhaseId | RulePhase)[];
+  description?: string;
+  passive?: boolean;
+  yourTurnOnly?: boolean;
+  opponentOnly?: boolean;
+  /** The rider's or handler's alone, not its mount's or beasts' (Elven Reflexes) */
+  riderOnly?: boolean;
+  /** On the model's combat card whatever its steps: it changes its attacks (Armour Bane) */
+  combatCard?: boolean;
+  fromRound?: number;
+  aliases?: string[];
+  ward?: SaveValue;
+  /** The army list gives its Ward save in brackets ("Chaos Armour (5+)") */
+  wardInBrackets?: boolean;
+  /** Changes to its models' characteristics (Celestial Dragon Guard: +1 WS and Ld, max 10) */
+  statMods?: Partial<
+    Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
+  >;
+  chargeMod?: ChargeMod;
+  /** Always applied to the armour value (negative = better). Conditional bonuses go in the description. */
+  armourMod?: number;
+  /** Rule ids this rule also grants (e.g. The Exile's Vow → Stubborn, Veteran). */
+  grantsRules?: string[];
+  /** Extra attacks shown beside the profile's, e.g. "+D3" (Rune of Khaine) */
+  extraAttacks?: string;
+  /** Units whose name has this may use the bearer's Ld (Motherly Love: "troll") */
+  lendsLdTo?: string;
+  /** The army's units with this rule may also use these units' Ld (Oi! Dis Way!: Shamans) */
+  ldFromUnits?: string[];
+  /** A unit with this rule may use the Ld of a model with one of these (Peasantry: the vows) */
+  ldFromRules?: string[];
+  /** The Battle Standard's aid is this rule instead of Hold Your Ground (Wight Banner) */
+  replacesHoldYourGround?: boolean;
+  /**
+   * Who may join whom: "both" (a character with it only joins units with
+   * it, and vice versa: Loner, Fly), "unit" (a unit with it is only joined
+   * by characters with it: Clumsy), "character" (a character with it only
+   * joins units with it: Peasantry), "none" (never joins or is joined:
+   * Lumbering)
+   */
+  joining?: "both" | "unit" | "character" | "none";
+  /** Army rules on who may join whom: see JoinRules */
+  joinRules?: JoinRules;
+  /** The formation this rule lets a unit adopt (Close Order: "close-order") */
+  formation?: "close-order" | "open-order" | "skirmish" | "lance";
+  /** Changes Look Out, Sir! for a character joined to the unit (or with the rule) */
+  lookOutSir?: LookOutSirMod;
+  /** A single non-magical hand weapon becomes this weapon (Ensorcelled Weapons) */
+  handWeaponBecomes?: string;
+}
+
+/** A rule's change to Look Out, Sir! (Look-out Gnoblar, Protect Da Boss) */
+export interface LookOutSirMod {
+  /** Rank and file models needed, instead of 5 */
+  minRankAndFile?: number;
+  /** A failed roll may be re-rolled: once per turn, or with this many rank and file */
+  reroll?: { oncePerTurn?: boolean; minRankAndFile?: number };
+}
+
+/** Whether a joined character may use Look Out, Sir! now */
+export interface LookOutSir {
+  can: boolean;
+  /** Rank and file models needed */
+  need: number;
+  /** Why it can't, when it can't */
+  reason: string | null;
+  reroll: "once-per-turn" | "always" | null;
+}
+// ─── Magic items (src/data/magic-items/, supplements) ──────────────────────────
+
+export type MagicItemType =
+  | "weapon"
+  | "armour"
+  | "talisman"
+  | "arcane-item"
+  | "enchanted-item"
+  | "banner"
+  | "standard"
+  | "virtue"
+  /** A Bretonnian Pledge of Honour (Questing Host) */
+  | "pledge";
+
+export interface WeaponProfile {
+  name: string;
+  s: string;
+  ap: string;
+  rules: string[];
+  /** Text that isn't a rule, shown as written */
+  notes?: string[];
+  attacks?: string | null;
+}
+
+export interface MagicItem {
+  name: string;
+  /** A missile weapon's range, when it has no `ranged` profile ('30"') */
+  range?: string;
+  /** Its Command buff changes how a unit moves (Storm Banner) */
+  moves?: true;
+  /** How it changes its Wizard's spells (Lore Familiar) */
+  spells?: SpellsEffect;
+  /** Its bearer's unit re-rolls natural 1s on Flee rolls */
+  fleeRerollOnes?: true;
+  /** Who its bearer may join (the Virtue of Empathy: peasants) */
+  joinRules?: JoinRules;
+  /** Other names lists use for it ("Blessings of the Oak") */
+  aliases?: string[];
+  type: MagicItemType;
+  points: number;
+  effect: string;
+  phases: (PhaseId | "passive")[];
+  subPhases?: SubPhaseId[];
+  yourTurnOnly?: boolean;
+  opponentOnly?: boolean;
+  /**
+   * Rules the item's holder gains, listed with its special rules (unlike
+   * grantsRules, not applied to the whole unit's weapons on combat cards)
+   */
+  gainsRules?: string[];
+  /** A single-use ward against one wound (Charmed Shield), shown with the item */
+  singleUseWard?: string;
+  /** Its Magic Resistance adds up with copies of it (Obsidian Lodestone) */
+  mrStacks?: boolean;
+  /** Phases where it only matters on your turn (a charge item that also fights) */
+  yourTurnPhases?: PhaseId[];
+  /**
+   * A spell the bearer can cast as a Bound spell: a lore spell by name, or
+   * the item's own (name, type, Casting Value, range)
+   */
+  boundSpell?: BoundSpell;
+  extremely?: boolean;
+  singleUse?: boolean;
+  maxPerModel?: number;
+  /** Short label shown next to a banner, e.g. "+1 Combat Res". */
+  label?: string;
+  // Weapon stats
+  /** A lance: used only on the turn its wielder charged, a hand weapon otherwise */
+  chargeOnly?: boolean;
+  /** A Dwarf rune, inscribed on a weapon: a Weapon rune (hand or great weapon) or an Engineers' rune (crossbow or handgun) */
+  rune?: "weapon" | "engineer";
+  /** What a rune does to the weapon it's on, for each one inscribed */
+  runeMod?: { s?: number; ap?: number; rules?: string[]; notes?: string[] };
+  /** Changes to its wielder's characteristics, for each one (Rune of Fury: +1 A) */
+  statMods?: Partial<
+    Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
+  >;
+  /** Its shooting profile, when it also fights in combat or its text holds it (Lifetaker: 24", S3, AP -1) */
+  ranged?: {
+    range: string;
+    s: string;
+    ap: string;
+    rules?: string[];
+    notes?: string[];
+  };
+  s?: string;
+  ap?: string;
+  attacks?: string;
+  reservedAttacks?: number;
+  /** A weapon's rules (names only) and notes, for its weapon line; its
+   * effect stays for the item sheet */
+  rules?: string[];
+  notes?: string[];
+  /** Multi-profile weapons (each profile becomes its own weapon row). */
+  profiles?: WeaponProfile[];
+  // Effects the app computes with
+  ward?: SaveValue;
+  regen?: SaveValue;
+  mr?: number;
+  armourBase?: number;
+  armourMod?: number;
+  armourBane?: number;
+  apMod?: number;
+  /** e.g. "+1" or "+1 when charging". */
+  strengthMod?: string;
+  impactHits?: string;
+  combatResBonus?: number;
+  chargeMod?: ChargeMod;
+  grantsRules?: string[];
+  removesRules?: string[];
+}
+// ─── Weapons (src/data/weapons.js) ─────────────────────────────────────────────
+
+export interface CombatWeapon {
+  /** Used only on the turn its wielder charged (a lance) */
+  chargeOnly?: boolean;
+  name: string;
+  /** "S", "S+1", "S-1" or a fixed value such as "4". */
+  s: string;
+  ap: string;
+  rules: string[];
+  /** Text that isn't a rule, shown as written */
+  notes?: string[];
+  /** Items on it: a runic weapon's runes */
+  items?: string[];
+  attacks?: string | null;
+  /** Attacks that must be made with this weapon (split from the model's A). */
+  reservedAttacks?: number | null;
+  /** "wounds": as many attacks as the model has Wounds left (Serrated Maws). */
+  attacksFrom?: "wounds";
+  /** Attacks on top of the model's own, made with this weapon (Troll Vomit: 1) */
+  bonusAttacks?: number | string;
+  /** Hits automatically: no roll To Hit, so no WS */
+  autoHit?: boolean;
+  range?: string;
+  /** Read from its rules at import (withRuleFlags): shown as tags */
+  magicalAttacks?: boolean;
+  poisonedAttacks?: boolean;
+  /** The rules its line shows: not those its tags or A already show */
+  lineRules?: string[];
+  /** Attacks the model may make with it instead (Goring Horns: one); the rest keep the full count */
+  optionalAttacks?: number;
+  /** One of a weapon's profiles (a polearm's): the weapon it's from */
+  choiceOf?: string;
+  /** Its profiles, each a row; the unit chooses one (a polearm) */
+  profiles?: {
+    name: string;
+    s: string;
+    ap?: string;
+    /** Its own extra Attacks (a Great Blade's Scything Blow: "+2D3") */
+    attacks?: string;
+    rules?: string[];
+    notes?: string[];
+  }[];
+  /** What's different in a given army's list ("lizardmen": a Carnosaur's) */
+  byArmy?: Record<string, Partial<CombatWeapon>>;
+}
+
+export interface RangedWeapon {
+  name: string;
+  range: string;
+  s: string;
+  ap: string;
+  rules: string[];
+  /** Text that isn't a rule, shown as written */
+  notes?: string[];
+  /** Templates and the like — no BS shown. */
+  noBS?: boolean;
+  /** Key into MISFIRE_TABLES. */
+  misfireTable?: string;
+  /** RANGED_WEAPONS keys for alternative profiles (e.g. grapeshot). */
+  altProfiles?: string[];
+}
+
+/** A misfire table: a rules table with its name and dice */
+export type MisfireTable = RulesTable & { name: string; dice: string };
+// ─── Unit profiles (src/data/units/, supplements) ──────────────────────────────
+
+/**
+ * One stat line. Characteristic values are strings because the data uses
+ * "-" (none) and "(+1)" (mount bonus to the rider) as well as numbers.
+ */
+export interface UnitProfile {
+  Name: string;
+  /** The list gives each model its own kit, named in brackets ("Dragonblade (Prince Ulther)") */
+  perModelKit?: boolean;
+  M: string;
+  WS: string;
+  BS: string;
+  S: string;
+  T: string;
+  W: string;
+  I: string;
+  A: string;
+  Ld: string;
+  rules?: string[];
+  equipment?: string[];
+  troopType?: TroopType[];
+  /** Lore keys this caster can choose from. */
+  magic?: string[];
+  optionalRules?: string[];
+  /** Combat weapon keys (crewed units). */
+  weapons?: string[];
+  /** Armour save from the model's own equipment, as a number (6 = 6+). */
+  as?: number;
+  /** Natural armour value for vehicles and monsters, e.g. "4". */
+  AS?: string;
+  armourMod?: number;
+  crewed?: boolean;
+  /** A model that fights beside the first in its own row (Orion's Hounds) */
+  companion?: boolean;
+  /** How many companion models of this profile (2 Hounds of Orion) */
+  count?: number;
+  /** The companions' name on the casualty stepper ("Hounds") */
+  lossLabel?: string;
+  Fly?: string;
+  Regen?: string;
+  "Magic-Res"?: string;
+  "Impact-Hits"?: string;
+  Stomps?: string;
+  /** Toughness/Wounds this model adds to a character riding it ("(+1)"), when its own profile shows plain T/W. */
+  mountT?: string;
+  mountW?: string;
+  /** Places its base fills in a unit it joins (Cauldron of Blood, Screaming Bell) */
+  footprint?: Footprint;
+  /** Units it may join though Lumbering (unit keys: "clanrats") */
+  joins?: string[];
+}
+
+/** Places a big base fills in a unit's ranks: files wide, ranks deep */
+export interface Footprint {
+  files: number;
+  ranks: number;
+}
+
+/**
+ * A unit's profiles: either a plain list, or shared fields plus per-line
+ * overrides (each stat line is `{ ...shared, ...line }`).
+ */
+export type UnitEntry =
+  | UnitProfile[]
+  | {
+      shared: Partial<UnitProfile>;
+      stats: Partial<UnitProfile>[];
+      /** Other ids a list gives it (Old World Builder's "steam-tank") */
+      aliases?: string[];
+    };
+// ─── Spells (src/data/spells.js) ───────────────────────────────────────────────
+
+export interface Spell {
+  /** "S" for signature spells, otherwise 1–6. */
+  num: "S" | number;
+  name: string;
+  type: SpellType;
+  cv: string;
+  range: string;
+  /** Blast template size the spell places (3" or 5"), if any */
+  template?: 3 | 5;
+}
+
+export interface Lore {
+  name: string;
+  spells: Spell[];
+  faction?: string;
+  signatureOnly?: boolean;
+  /** Bound spells: always known, no selection. */
+  bound?: boolean;
+}
+// ─── Army compositions (src/data/army-compositions.js) ─────────────────────────
+
+export interface DeploymentCard {
+  title: string;
+  colour: string;
+  description: string;
+  items: string[];
+}
+
+/**
+ * A rule an Army of Infamy gives to units: those whose id starts with one
+ * of unitIds, that have withRule, the General, every unit, units of a troop
+ * type (or riding one), or units riding a mount
+ */
+export interface CompositionRule {
+  /** The rule's name, as a list would write it ("Impact Hits (1)") */
+  rule?: string;
+  unitIds?: string[];
+  withRule?: string;
+  general?: boolean;
+  all?: boolean;
+  troopTypes?: ("cavalry" | "chariot")[];
+  /** A mount's name, or part of it ("war boar") */
+  withMount?: string;
+  /** Units with a shooting weapon whose name matches (a regex: "handgun|pistol") */
+  withShooting?: string;
+  /** Rule ids taken away from those units instead (Solitary Fighters) */
+  removes?: string[];
+}
+
+export interface ArmyComposition {
+  name: string;
+  /** Rules the composition gives (or takes away from) some of its units */
+  rules: CompositionRule[];
+  deploymentCards?: DeploymentCard[];
+  /** Lore keys swapped for this composition (the v1.5 lores for Renegade armies). */
+  loreRemaps?: Record<string, string>;
+}
+// ─── Supplements (src/data/supplements/) ───────────────────────────────────────
+
+export interface Supplement {
+  units?: Record<string, UnitEntry>;
+  specialRules?: SpecialRule[];
+  magicItems?: MagicItem[];
+  spells?: Record<string, Lore>;
+  ranged_weapons?: Record<string, RangedWeapon>;
+  combat_weapons?: Record<string, CombatWeapon>;
+}

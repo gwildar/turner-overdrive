@@ -20,7 +20,7 @@ import lmRenegade from "./lm-renegade.js";
 import vcRenegade from "./vc-renegade.js";
 import docRenegade from "./doc-renegade.js";
 
-/** @typedef {import("../../types").Supplement} Supplement */
+/** @typedef {import("../types").Supplement} Supplement */
 
 /**
  * @typedef {object} SupplementVersion

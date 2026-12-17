@@ -91,7 +91,7 @@ export function weaponLinesOf(rows, hostId, owner) {
         { text: `S${row.displayS}`, tint: "muted" },
         { text: row.ap !== "—" ? `AP${row.ap}` : "-", tint: "muted" },
       ],
-      name: `${ruleLinkFor(row.name, row.name, hostId, who)}${inline}`,
+      name: `${ruleLinkFor(row.name, row.name, { hostId, owner: who })}${inline}`,
       chips: [...attack, ...chips, ...itemChips(row.items ?? [], who)],
       ...(notes.length
         ? {

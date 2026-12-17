@@ -701,9 +701,7 @@ function armourSaveOf(
         .find((m) => m && ["monster", "howdah"].includes(mountKind(m) ?? ""));
   return (
     computeArmourSave(
-      equipment,
-      armour,
-      magicItems,
+      { equipment, armour, magicItems },
       mount ?? profileMonster ?? null,
       specialRules,
       stats,
@@ -740,12 +738,13 @@ function trampleOf(stats, mount, specialRules, magicItems) {
  * Hat makes its wearer a Level 1 Wizard (a real Wizard keeps their own
  * lores and level)
  * @param {import("../types").ListUnit} u
- * @param {import("../types").ResolvedRule[]} specialRules
- * @param {string} kitText - its equipment and rules, as text
- * @param {any} spellSelectionMode - set here: wizardingHat, spellLimit
+ * @param {object} read - what's been read of it so far
+ * @param {import("../types").ResolvedRule[]} read.specialRules
+ * @param {string} read.kitText - its equipment and rules, as text
+ * @param {any} read.spellSelectionMode - set here: wizardingHat, spellLimit
  * @param {import("./resolve.js").Ruleset} ruleset
  */
-function castingOf(u, specialRules, kitText, spellSelectionMode, ruleset) {
+function castingOf(u, { specialRules, kitText, spellSelectionMode }, ruleset) {
   const lores = loresOf(u, specialRules, kitText, ruleset.loreRemaps);
   const hatWizard = spellSelectionMode.wizardingHat && lores.length === 0;
   if (hatWizard) lores.push(...HAT_LORES);
@@ -903,9 +902,11 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
 
   const { lores, isCaster, hatWizard } = castingOf(
     u,
-    specialRules,
-    [...equipment, rulesText].join(", "),
-    spellSelectionMode,
+    {
+      specialRules,
+      kitText: [...equipment, rulesText].join(", "),
+      spellSelectionMode,
+    },
     ruleset,
   );
 

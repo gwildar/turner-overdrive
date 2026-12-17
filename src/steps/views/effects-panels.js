@@ -38,8 +38,11 @@ function commandAbilitiesView(army) {
   return abilitiesView(
     army,
     COMMAND_BUFFS,
-    "Command Abilities",
-    "Record a passed test or an item used: the effect shows on the unit until it ends.",
+    {
+      title: "Command Abilities",
+      intro:
+        "Record a passed test or an item used: the effect shows on the unit until it ends.",
+    },
     itemBuffs,
   );
 }
@@ -49,12 +52,11 @@ function commandAbilitiesView(army) {
  * @param {import("../../types").Army} army
  */
 export function startOfTurnRollsView(army) {
-  return abilitiesView(
-    army,
-    START_OF_TURN_ROLLS,
-    "Start of Turn Rolls",
-    "Record a failed test or the roll: the effect shows on the unit until it ends.",
-  );
+  return abilitiesView(army, START_OF_TURN_ROLLS, {
+    title: "Start of Turn Rolls",
+    intro:
+      "Record a failed test or the roll: the effect shows on the unit until it ends.",
+  });
 }
 
 /** @param {import("../../types").Army} army */
@@ -69,12 +71,11 @@ export const renderStartOfTurnRolls = (army) =>
  * A panel of abilities, each with a control to record its result
  * @param {import("../../types").Army} army
  * @param {Record<string, import("../../data/buffs.js").Buff>} table
- * @param {string} title
- * @param {string} intro
+ * @param {{ title: string, intro: string }} heading
  * @param {(unit: import("../../types").Unit) => [string, import("../../data/buffs.js").Buff][]} [extra]
  * @returns {import("../../types").PanelView | null}
  */
-function abilitiesView(army, table, title, intro, extra = () => []) {
+function abilitiesView(army, table, { title, intro }, extra = () => []) {
   const game = currentGame();
   // a joined character's Stupidity is its unit's: one test, on the unit
   const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
@@ -103,7 +104,10 @@ function abilitiesView(army, table, title, intro, extra = () => []) {
     title,
     intro: `<p class="text-xs text-wh-muted">${intro}</p>`,
     rows: rows.map(({ unit, id, buff }) =>
-      abilityRow(army, unit, id, buff, effects, hostOf.get(unit.id) ?? unit.id),
+      abilityRow(army, unit, [id, buff], {
+        effects,
+        hostId: hostOf.get(unit.id) ?? unit.id,
+      }),
     ),
   };
 }
@@ -133,13 +137,12 @@ const isRoll = (/** @type {import("../../data/buffs.js").Buff} */ b) =>
 /**
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} unit
- * @param {string} ruleId
- * @param {import("../../data/buffs.js").Buff} buff
- * @param {ActiveEffect[]} effects
- * @param {string} hostId - the unit its chips are on
+ * @param {[string, import("../../data/buffs.js").Buff]} ability - its rule's id, and its effect
+ * @param {{ effects: ActiveEffect[], hostId: string }} at - the effects in
+ *   play, and the unit its chips are on
  * @returns {import("../../types").RowView}
  */
-function abilityRow(army, unit, ruleId, buff, effects, hostId) {
+function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
   const name = findRule(ruleId)?.displayName ?? ruleId;
   const current = effects.find(
     (e) =>

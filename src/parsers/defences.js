@@ -40,18 +40,17 @@ export const clampSave = (n) => Math.max(2, Math.min(6, n));
 /**
  * Compute armour save from equipment, armour, magic items, mount, special
  * rules, and stats
- * @param {string[]} equipmentStrings
- * @param {string[]} armourStrings
- * @param {import("../types").ResolvedMagicItem[]} magicItems
+ * @param {object} kit
+ * @param {string[]} kit.equipment
+ * @param {string[]} kit.armour
+ * @param {import("../types").ResolvedMagicItem[]} kit.magicItems
  * @param {import("../types").Mount | null | undefined} mount
  * @param {import("../types").ResolvedRule[]} specialRules
  * @param {import("../types").UnitProfile[] | null | undefined} stats
  * @returns {string | null} - "4+", or null with no armour
  */
 export function computeArmourSave(
-  equipmentStrings,
-  armourStrings,
-  magicItems,
+  { equipment: equipmentStrings, armour: armourStrings, magicItems },
   mount,
   specialRules,
   stats,

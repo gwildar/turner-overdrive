@@ -197,13 +197,10 @@ function renderAllLoresCasterSection(caster, unitSelections) {
               <div class="space-y-1">
                 ${lore.spells
                   .map((spell) =>
-                    renderSpellCheckbox(
-                      loreKey,
-                      spell,
-                      caster.id,
+                    renderSpellCheckbox(loreKey, spell, {
+                      unitId: caster.id,
                       unitSelections,
-                      false,
-                    ),
+                    }),
                   )
                   .join("")}
               </div>
@@ -261,7 +258,7 @@ function hatSpells(loreKey, caster, unitSelections) {
   return `
     <p class="text-xs text-wh-muted mb-2">Pick the spell you rolled, or the signature spell instead (one only).</p>
     <div class="space-y-1">
-      ${lore.spells.map((spell) => renderSpellCheckbox(loreKey, spell, caster.id, unitSelections, false, true)).join("")}
+      ${lore.spells.map((spell) => renderSpellCheckbox(loreKey, spell, { unitId: caster.id, unitSelections }, true)).join("")}
     </div>
   `;
 }
@@ -296,7 +293,7 @@ function signatureCheckbox({ loreKey, spell }, unitId, unitSelections) {
  * @param {string} p.spellKey
  * @param {string | number} p.mark
  * @param {import("../types").Spell} p.spell
- * @param {string[]} p.flags - the checkbox's attributes: checked, disabled…
+ * @param {string[]} p.flags - the checkbox's attributes: checked…
  */
 function spellRow({ unitId, spellKey, mark, spell, flags }) {
   return `
@@ -338,7 +335,7 @@ function renderCasterSpells(
   ) {
     return `
       <div class="space-y-1">
-        ${coreLore.spells.map((spell) => renderSpellCheckbox(coreLoreKey, spell, caster.id, unitSelections, false)).join("")}
+        ${coreLore.spells.map((spell) => renderSpellCheckbox(coreLoreKey, spell, { unitId: caster.id, unitSelections })).join("")}
       </div>
     `;
   }
@@ -380,7 +377,7 @@ function renderCasterSpells(
       <div>
         <div class="text-xs text-wh-muted mb-1">Spells (${coreLore.name}):</div>
         <div class="space-y-1">
-          ${numberedSpells.map((spell) => renderSpellCheckbox(coreLoreKey, spell, caster.id, unitSelections, false)).join("")}
+          ${numberedSpells.map((spell) => renderSpellCheckbox(coreLoreKey, spell, { unitId: caster.id, unitSelections })).join("")}
         </div>
       </div>
     `;
@@ -392,17 +389,14 @@ function renderCasterSpells(
  * A spell's checkbox
  * @param {string} loreKey
  * @param {import("../types").Spell} spell
- * @param {string} unitId
- * @param {Record<string, boolean>} unitSelections
- * @param {boolean} disabled
+ * @param {{ unitId: string, unitSelections: Record<string, boolean> }} pick
+ *   - the caster, and the spells it has picked
  * @param {boolean} [hatPick] - the one spell a Wizarding Hat allows
  */
 function renderSpellCheckbox(
   loreKey,
   spell,
-  unitId,
-  unitSelections,
-  disabled,
+  { unitId, unitSelections },
   hatPick = false,
 ) {
   const spellKey = `${loreKey}:${spell.num}:${spell.name}`;
@@ -413,11 +407,7 @@ function renderSpellCheckbox(
     spellKey,
     mark: spell.num,
     spell,
-    flags: [
-      hatPick ? "data-hat-pick" : "",
-      isChecked ? "checked" : "",
-      disabled ? "disabled" : "",
-    ],
+    flags: [hatPick ? "data-hat-pick" : "", isChecked ? "checked" : ""],
   });
 }
 

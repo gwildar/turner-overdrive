@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import { appCode } from "./code-files.js";
+import { appCode, parse, functionsIn } from "./code-files.js";
 
 const read = (/** @type {string} */ f) => fs.readFileSync(f, "utf8");
 
@@ -68,5 +68,21 @@ describe("duplicated code", () => {
   it("spell selection draws a caster's section frame once", () => {
     const text = read("src/screens/spell-selection.js");
     expect(text.match(/mb-6 last:mb-0 pb-4/g)).toHaveLength(1);
+  });
+});
+
+describe("long parameter lists", () => {
+  it("no function takes more than four parameters", () => {
+    const code = appCode();
+    expect(code.length).toBeGreaterThan(50);
+    const long = code.flatMap(({ file, text }) =>
+      functionsIn(parse(text))
+        .filter(({ node }) => node.params.length > 4)
+        .map(
+          ({ name, line, node }) =>
+            `${name} ${file}:${line} (${node.params.length})`,
+        ),
+    );
+    expect(long).toEqual([]);
   });
 });

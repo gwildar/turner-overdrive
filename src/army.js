@@ -1,4 +1,3 @@
-import { canShoot } from "./utils/rules.js";
 import { checkOwbList, fromOwb } from "./parsers/from-owb.js";
 import {
   isBattleBuilderList,
@@ -155,10 +154,4 @@ export function loadStoredArmy() {
 export function getCasters(army) {
   if (!army) return [];
   return army.units.filter((u) => u.isCaster);
-}
-
-/** @param {import("./types").Army} army */
-export function getShootingUnits(army) {
-  if (!army) return [];
-  return army.units.filter(canShoot);
 }

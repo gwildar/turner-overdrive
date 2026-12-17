@@ -34,9 +34,6 @@ const PILL = {
   muted: "border-wh-border",
 };
 
-/** @param {Tint | undefined} tint */
-export const textOf = (tint) => TEXT[tint ?? "muted"];
-
 /**
  * A labelled value: "LD 8", or "LD 6 ▸ 7" when something changed it
  * @param {import("../types").Pill} p

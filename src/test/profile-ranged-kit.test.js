@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { getShootingUnits, importArmy } from "../army.js";
+import { importArmy } from "../army.js";
+import { canShoot } from "../utils/rules.js";
 import realmsJson from "./fixtures/wood-elf-realms.owb.json";
 import highElvesJson from "./fixtures/high-elf-realms.owb.json";
 import dwarfsJson from "./fixtures/dwarfs.owb.json";
@@ -17,7 +18,7 @@ describe("a profile's own ranged weapon", () => {
   });
 
   it("lists it on the Shooting phase", () => {
-    expect(getShootingUnits(army)).toContain(waystalker);
+    expect(army.units.filter(canShoot)).toContain(waystalker);
   });
 
   it("keeps the hand weapon out of its shooting weapons", () => {

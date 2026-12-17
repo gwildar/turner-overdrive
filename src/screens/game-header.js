@@ -6,7 +6,7 @@ import { dataOf } from "../dom.js";
 
 // Phase colour maps — full class names so Tailwind can detect them at build time
 /** @type {Record<string, string>} */
-export const PHASE_BG = {
+const PHASE_BG = {
   "wh-phase-strategy": "bg-wh-phase-strategy",
   "wh-phase-movement": "bg-wh-phase-movement",
   "wh-phase-shooting": "bg-wh-phase-shooting",

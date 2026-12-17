@@ -289,7 +289,11 @@ function owbUnit(raw, category, composition) {
       name: det.name_en ?? "Detachment",
       strength: det.strength || 1,
       points: det.points || 0,
-      equipment: collectActive(det.equipment),
+      // ticked, or counted (a Warherd's Gors: "Hand weapons, Shields" ×11)
+      equipment: [
+        ...collectActive(det.equipment),
+        ...collectCounted(det.equipment).map((c) => c.name),
+      ],
       rules: det.specialRules?.name_en ? [det.specialRules.name_en] : [],
     })),
   };

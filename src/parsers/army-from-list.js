@@ -17,7 +17,10 @@ import {
 import { resolveMount, computeImpactHits, mountKind } from "./mounts.js";
 import { computeWard } from "./defences.js";
 import { computeUnitStrength } from "./unit-strength.js";
-import { countedModelsOf } from "./list/counted-models.js";
+import {
+  countedModelsOf,
+  withDetachmentsCounted,
+} from "./list/counted-models.js";
 import { findRule } from "../data/special-rules.js";
 import {
   ARMY_COMPOSITIONS,
@@ -146,17 +149,37 @@ const rulesTextOf = (u) =>
     .join(", ");
 
 /**
+ * A list's unit read with its profiles (from units.js, the source of
+ * truth): its detachments that are its own models counted (a Warherd's
+ * Gors), the models it counts, and its kit split by model (with which the
+ * counts see each profile's save)
+ * @param {import("../types").ListUnit} fromList
+ * @param {import("./resolve.js").Ruleset} ruleset
+ */
+function readUnit(fromList, ruleset) {
+  const resolved = resolveStats(fromList.id, fromList.name, ruleset);
+  const u = withDetachmentsCounted(fromList, resolved);
+  const counts = countedModelsOf(u, resolved);
+  const split = listKitSplit(u, counts.stats);
+  return {
+    u,
+    counts: { ...counts, byModel: split.byModel },
+    stats: counts.stats,
+    ...split,
+  };
+}
+
+/**
  * A unit of an army list, with the rules data applied
- * @param {import("../types").ListUnit} u
+ * @param {import("../types").ListUnit} fromList
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
  * @returns {import("../types").Unit}
  */
-function unitFromList(u, ruleset = CORE_RULESET, army = "") {
-  const id = u.id;
-  // Stats from units.js (source of truth), with the models the list counts
-  const counts = countedModelsOf(u, resolveStats(id, u.name, ruleset));
-  const stats = counts.stats;
-  const { shared, equipment, byModel } = listKitSplit(u, stats);
+function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
+  const { u, counts, stats, shared, equipment, byModel } = readUnit(
+    fromList,
+    ruleset,
+  );
   const armour = [...u.armour];
   const rulesText = rulesTextOf(u);
   // magic items the list names (not the profile kit a list without any takes)

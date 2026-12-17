@@ -134,6 +134,50 @@ function majorityArmourOf(kit, { counted = [], strength }, ruleset) {
       save: armourSaveOf({ ...kit, armour: [...kit.armour, c.name] }, ruleset),
     }))
     .filter((g) => g.save !== base && g.models > 0);
+  return majorityOf(base, groups, strength);
+}
+
+/**
+ * Its armour save when it's models of profiles the list counts, each with
+ * kit of its own (a Warherd's 11 Gors with additional hand weapons, 10
+ * Ungors with shields): each profile's save from its own kit, the
+ * majority's for the unit. Null when it isn't
+ * @param {Parameters<typeof armourSaveOf>[0]} kit
+ * @param {{ byModel?: Record<string, string[]> }} counts
+ * @param {import("../resolve.js").Ruleset} ruleset
+ */
+function profileArmourOf(kit, { byModel = {} }, ruleset) {
+  const lines = kit.stats.filter((l) => l.count && byModel[l.Name]);
+  if (lines.length < 2) return null;
+  // its own kit, not the profile's kit every model would have
+  const bare = kit.stats.map((l) => ({ ...l, equipment: [] }));
+  const groups = lines.map((l) => ({
+    models: /** @type {number} */ (l.count),
+    save: armourSaveOf(
+      {
+        ...kit,
+        stats: bare,
+        equipment: [...kit.equipment, ...byModel[l.Name]],
+      },
+      ruleset,
+    ),
+  }));
+  // the most models' (on a tie, the first profile's); the others beside it
+  const [first] = [...groups].sort((a, b) => b.models - a.models);
+  return {
+    armourSave: first.save,
+    otherSaves: groups.filter((g) => g !== first && g.save !== first.save),
+  };
+}
+
+/**
+ * The majority's save, and the others with how many models have each
+ * @param {string | null} base - the save of the models not in a group
+ * @param {{ models: number, save: string | null }[]} groups
+ * @param {number} strength - the unit's models
+ * @returns {{ armourSave: string | null, otherSaves: { models: number, save: string | null }[] }}
+ */
+function majorityOf(base, groups, strength) {
   const most = groups.find((g) => g.models > strength / 2);
   if (!most) return { armourSave: base, otherSaves: groups };
   return {
@@ -148,17 +192,15 @@ function majorityArmourOf(kit, { counted = [], strength }, ruleset) {
 
 /**
  * A unit's saves, its Poisoned Attacks and its Stomp and Impact Hits
- * @param {Parameters<typeof armourSaveOf>[0] & { counts: { kitCounts: { counted?: import("../../types").CountedOption[], strength: number } } }} kit
+ * @param {Parameters<typeof armourSaveOf>[0] & { counts: { byModel?: Record<string, string[]>, kitCounts: { counted?: import("../../types").CountedOption[], strength: number } } }} kit
  *   - with its counts (countedModelsOf): the kit some of its models carry
  * @param {import("../resolve.js").Ruleset} ruleset
  */
 export function defencesOf({ counts, ...kit }, ruleset) {
   const { equipment, armour, magicItems, mount, specialRules, stats } = kit;
-  const { armourSave, otherSaves } = majorityArmourOf(
-    kit,
-    counts.kitCounts,
-    ruleset,
-  );
+  const { armourSave, otherSaves } =
+    profileArmourOf(kit, counts, ruleset) ??
+    majorityArmourOf(kit, counts.kitCounts, ruleset);
   return {
     armourSave,
     ...(otherSaves.length ? { otherSaves } : {}),

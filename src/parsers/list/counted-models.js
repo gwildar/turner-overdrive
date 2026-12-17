@@ -14,9 +14,22 @@ import { singular } from "../../utils/kit.js";
 const countsFor = (line, counted) =>
   counted.filter((c) =>
     (line.countedBy ?? []).some((w) =>
-      singular(c.name.toLowerCase()).includes(singular(w)),
+      wordsOf(c.name).includes(` ${wordsOf(w).trim()} `),
     ),
   );
+
+/**
+ * A name's words, singular and space-bounded, to match whole words: "gor"
+ * names a Gor, not an Ungor
+ * @param {string} name
+ */
+const wordsOf = (name) =>
+  ` ${singular(
+    name
+      .toLowerCase()
+      .replace(/[^a-z]+/g, " ")
+      .trim(),
+  )} `;
 
 /**
  * A count of one of the unit's profiles ("Royal Host Warrior": Battle
@@ -140,5 +153,39 @@ export function countedModelsOf(u, stats) {
       counted: counted.filter((c) => !used.has(c.name)),
       strength: size,
     },
+  };
+}
+
+/**
+ * Its detachments that are models of its own profiles (Old World Builder's
+ * Primal Warherd: Gors and Ungors), as counted models with their kit named
+ * for them ("Shields (Gors)"), as a Battle Builder list gives them; other
+ * detachments (a Beast Pack's beasts) stay
+ * @param {import("../../types").ListUnit} u
+ * @param {import("../../data/types").UnitProfile[]} stats
+ * @returns {import("../../types").ListUnit}
+ */
+export function withDetachmentsCounted(u, stats) {
+  const ours = u.detachments.filter((d) =>
+    stats.some(
+      (l) => countsFor(l, [{ name: d.name, count: d.strength }]).length,
+    ),
+  );
+  if (!ours.length) return u;
+  return {
+    ...u,
+    counted: [
+      ...(u.counted ?? []),
+      ...ours.map((d) => ({ name: d.name, count: d.strength })),
+    ],
+    equipment: [
+      ...u.equipment,
+      ...ours.flatMap((d) =>
+        d.equipment.flatMap((e) =>
+          e.split(/,\s*/).map((part) => `${part} (${d.name})`),
+        ),
+      ),
+    ],
+    detachments: u.detachments.filter((d) => !ours.includes(d)),
   };
 }

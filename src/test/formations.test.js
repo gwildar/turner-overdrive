@@ -7,6 +7,7 @@ import {
 } from "../core/rules/formations.js";
 import { formationOf } from "../core/rules/formation.js";
 import { staticCombatResult } from "../combat/rules/combat-data.js";
+import { currentGame } from "../state.js";
 
 const rule = (name) => ({ id: name.toLowerCase(), displayName: name });
 const unit = (rules, over = {}) =>
@@ -29,10 +30,10 @@ describe("a unit's formation (rulebook, Formation Types)", () => {
     // the switch lists them in rulebook order…
     expect(formationsOf(wardens)).toEqual(["open-order", "skirmish"]);
     // …but one that may skirmish starts as Skirmishers
-    expect(formationNow(wardens)).toBe("skirmish");
-    expect(formationNow(unit(["Close Order", "Lance Formation"]))).toBe(
-      "lance",
-    );
+    expect(formationNow(wardens, currentGame())).toBe("skirmish");
+    expect(
+      formationNow(unit(["Close Order", "Lance Formation"]), currentGame()),
+    ).toBe("lance");
   });
 
   it("Skirmishers claim no Rank Bonus; Open Order does", () => {

@@ -5,6 +5,7 @@ import { renderCombatWeaponsContext } from "../combat/views/combat-card.js";
 import { resolveMagicItems } from "../parsers/resolve.js";
 import { saveSpellSelections, saveCharacterAssignments } from "../state.js";
 import { loadArmy } from "./helpers.js";
+import { currentGame } from "../state.js";
 
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
@@ -19,7 +20,7 @@ describe("assailment spells on the combat cards", () => {
       name: "Noble",
       magicItems: resolveMagicItems(["Ring of Fury"]),
     });
-    expect(combatSpellsOf(hero)).toEqual([
+    expect(combatSpellsOf(hero, currentGame())).toEqual([
       {
         name: "Hammerhand",
         type: "assailment",
@@ -37,7 +38,7 @@ describe("assailment spells on the combat cards", () => {
       name: "Necromancer",
       magicItems: resolveMagicItems(["Hand of Dust"]),
     });
-    expect(combatSpellsOf(necro)[0]).toMatchObject({
+    expect(combatSpellsOf(necro, currentGame())[0]).toMatchObject({
       name: "Hand of Dust",
       cv: "9+",
       bound: { powerLevel: 2 },
@@ -49,7 +50,7 @@ describe("assailment spells on the combat cards", () => {
       name: "Hero",
       magicItems: resolveMagicItems(["Ruby Ring of Ruin"]),
     });
-    expect(combatSpellsOf(hero)).toEqual([]);
+    expect(combatSpellsOf(hero, currentGame())).toEqual([]);
   });
 
   it("a Wizard's chosen assailment spell, under the Wizard on its card", () => {

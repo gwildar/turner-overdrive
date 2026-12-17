@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
 import { buildCombatEntries } from "../combat/rules/combat-data.js";
+import { currentGame } from "../state.js";
 
 describe("Skink Priest on Ancient Stegadon (Howdah chariot split profile)", () => {
   let army;
@@ -10,7 +11,7 @@ describe("Skink Priest on Ancient Stegadon (Howdah chariot split profile)", () =
   beforeEach(() => {
     army = loadArmy("lizardmen");
     skinkPriest = army.units.find((u) => u.id.startsWith("skink-priest"));
-    combatEntry = buildCombatEntries(army).find(
+    combatEntry = buildCombatEntries(army, currentGame()).find(
       (e) => e.unitName === "Skink Priest",
     );
   });

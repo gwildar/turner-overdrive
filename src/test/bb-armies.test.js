@@ -21,6 +21,7 @@ import { getAllSubPhases, PHASES } from "../phases.js";
 import { findRule } from "../data/special-rules.js";
 import { renderCombatWeaponsContext } from "../combat/views/combat-card.js";
 import { getApp, startGame } from "./helpers.js";
+import { currentGame } from "../state.js";
 
 const dir = path.join(
   path.dirname(new URL(import.meta.url).pathname),
@@ -121,7 +122,12 @@ describe("Battle Builder lists from many armies", () => {
         const names = findAll(getApp(), "[data-info]").map((b) =>
           b.textContent.trim(),
         );
-        for (const [, chips] of stepInfo(army, subPhase.id, phase.id))
+        for (const [, chips] of stepInfo(
+          army,
+          subPhase.id,
+          phase.id,
+          currentGame(),
+        ))
           for (const c of chips)
             if (
               !FORMATION_RULES.includes(c.name.replace(/ \(.*\)$/, "")) &&
@@ -140,7 +146,7 @@ describe("Battle Builder lists from many armies", () => {
         const names = findAll(getApp(), "[data-info]").map((b) =>
           b.textContent.trim(),
         );
-        for (const [, chips] of opponentPhaseInfo(army, phase))
+        for (const [, chips] of opponentPhaseInfo(army, phase, currentGame()))
           for (const c of chips)
             if (
               !FORMATION_RULES.includes(c.name.replace(/ \(.*\)$/, "")) &&

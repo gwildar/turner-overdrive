@@ -6,7 +6,7 @@ import { opponentPhaseInfo } from "../core/rules/step-chips.js";
 
 /** The rules your opponent's turn shows for a phase, as chip names */
 const opponentRules = (army, phase) =>
-  [...opponentPhaseInfo(army, phase).values()]
+  [...opponentPhaseInfo(army, phase, currentGame()).values()]
     .flat()
     .map((c) => c.name)
     .join(", ");
@@ -14,6 +14,7 @@ import { PHASES } from "../phases.js";
 import { resolveSpecialRules } from "../parsers/resolve.js";
 import { computeWard } from "../parsers/defences.js";
 import { loadArmy } from "./helpers.js";
+import { currentGame } from "../state.js";
 
 function makeVeteranArmy() {
   return testArmy({

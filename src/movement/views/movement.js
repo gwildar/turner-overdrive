@@ -15,6 +15,7 @@ import { movesUnit } from "../../core/rules/effects.js";
 import { rowOf, joinedRow, effectsBands } from "../../core/views/row-view.js";
 import { renderPanel } from "../../widgets/render.js";
 import { mainProfile, isWarMachine } from "../../utils/unit-profile.js";
+import { currentGame } from "../../state.js";
 
 /**
  * Movement: each unit's fly, Movement and march, fastest first (random
@@ -23,7 +24,7 @@ import { mainProfile, isWarMachine } from "../../utils/unit-profile.js";
  * @returns {import("../../widgets/types").PanelView | null}
  */
 export function movementStatsView(army) {
-  const { isJoined, joinedTo } = joinedCharacters(army);
+  const { isJoined, joinedTo } = joinedCharacters(army, {}, currentGame());
   const rows = army.units
     .filter((u) => !(isCharacter(u) && isJoined(u.id)) && !randomMovement(u))
     .map((u) => ({ u, ...movementOf(u) }))
@@ -124,7 +125,7 @@ function packMovement(u) {
  * @returns {import("../../widgets/types").PanelView | null}
  */
 export function reserveMoveView(army) {
-  const { isJoined } = joinedCharacters(army);
+  const { isJoined } = joinedCharacters(army, {}, currentGame());
   const units = army.units.filter(
     (u) =>
       !(isCharacter(u) && isJoined(u.id)) &&

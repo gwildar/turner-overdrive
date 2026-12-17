@@ -22,8 +22,8 @@ import { claimChip } from "../../core/views/chip-coverage.js";
 
 import {
   activeEffects,
-  addEffect,
-  endEffect,
+  withEffect,
+  withoutEffect,
   isMonster,
 } from "../../core/rules/effects.js";
 
@@ -252,13 +252,19 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
  */
 export function bindEffectControls(rerender) {
   const parse = (/** @type {string | undefined} */ s) => JSON.parse(s ?? "{}");
+  // the rules work out the list; the saving is done here
+  const live = () => activeEffects(currentGame());
+  const addEffect = (/** @type {any} */ e) =>
+    saveActiveEffects(withEffect(e, currentGame()));
+  const endEffect = (/** @type {string} */ id) =>
+    saveActiveEffects(withoutEffect(id, currentGame()));
   /** @type {NodeListOf<HTMLButtonElement>} */ (
     document.querySelectorAll("[data-effect-toggle]")
   ).forEach((btn) =>
     btn.addEventListener("click", () => {
       const e = parse(btn.dataset.effectToggle);
       const id = `${e.source}:${e.ownerId}:${e.name}`;
-      if (activeEffects().some((x) => x.id === id)) endEffect(id);
+      if (live().some((x) => x.id === id)) endEffect(id);
       else addEffect(e);
       rerender();
     }),
@@ -280,7 +286,7 @@ export function bindEffectControls(rerender) {
       const e = parse(sel.dataset.effectChoice);
       // one choice at a time: clear the earlier one
       saveActiveEffects(
-        activeEffects().filter(
+        live().filter(
           (x) => !(x.ownerId === e.ownerId && x.name.startsWith(e.name)),
         ),
       );

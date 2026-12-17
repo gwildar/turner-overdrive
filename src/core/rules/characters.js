@@ -1,5 +1,4 @@
 import { formationsOf } from "./formations.js";
-import { currentGame } from "../../state.js";
 import { casualtiesOf } from "./casualties.js";
 import { findRule } from "../../data/special-rules.js";
 import { troopTypeEntry } from "../../data/troop-types.js";
@@ -19,21 +18,16 @@ export function isCharacter(unit) {
  * Which characters have joined which units (chosen on the Unit Assignment
  * screen).
  *
- *   const { isJoined, joinedTo } = joinedCharacters(army);
+ *   const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
  *   if (isJoined(unit.id)) continue;       // shown with their unit instead
  *   for (const char of joinedTo(unit.id))  // characters with this unit
  *
  * @param {import("../../types").Army} army
- * @param {{ keepDestroyed?: boolean }} [opts] - keepDestroyed: the
+ * @param {{ keepDestroyed?: boolean }} opts - keepDestroyed: the
  *   assignments as saved (the Formations screen), dead units and all
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function joinedCharacters(
-  army,
-  { keepDestroyed = false } = {},
-  game = currentGame(),
-) {
+export function joinedCharacters(army, { keepDestroyed = false }, game) {
   const unitById = new Map(army.units.map((u) => [u.id, u]));
   const joinedIds = new Set();
   /** @type {Map<string, import("../../types").Unit[]>} */

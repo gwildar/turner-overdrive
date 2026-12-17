@@ -4,12 +4,16 @@ import { computeUnitStrength } from "../parsers/unit-strength.js";
 import { loadArmy } from "./helpers.js";
 import { renderCombatWeaponsContext } from "../combat/views/combat-card.js";
 import { staticCombatResult } from "../combat/rules/combat-data.js";
-import { saveCharacterAssignments } from "../state.js";
+import { saveCharacterAssignments, currentGame } from "../state.js";
 import { renderArmySummary } from "../screens/setup.js";
 
 /** Every unit's static combat result bonuses, as text */
 const combatBonusText = (army) =>
-  army.units.map((u) => staticCombatResult(u).bonuses.join(", ")).join("; ");
+  army.units
+    .map((u) =>
+      staticCombatResult(u, [], undefined, currentGame()).bonuses.join(", "),
+    )
+    .join("; ");
 
 /**
  * @param {import("../types").TroopType[]} troopTypes

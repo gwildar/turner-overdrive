@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { stepInfo } from "../core/rules/step-chips.js";
 import { canShoot } from "../utils/rules.js";
 import { loadArmy } from "./helpers.js";
+import { currentGame } from "../state.js";
 
 /**
  * Attack rules a melee unit can have (Poisoned Attacks on Doomfire
@@ -10,7 +11,9 @@ import { loadArmy } from "./helpers.js";
  * @param {string} unitId
  */
 const shootRules = (army, unitId) =>
-  (stepInfo(army, "shoot", "shooting").get(unitId) ?? []).map((c) => c.name);
+  (stepInfo(army, "shoot", "shooting", currentGame()).get(unitId) ?? []).map(
+    (c) => c.name,
+  );
 
 describe("shooters-only rules at Shoot", () => {
   const army = loadArmy("dark-elves");

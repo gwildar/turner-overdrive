@@ -22,7 +22,6 @@ import {
   castingExtrasOf,
 } from "../../magic/rules/combat-spells.js";
 import { blessingOf, wardWithBlessing } from "./blessing.js";
-import { currentGame } from "../../state.js";
 import { findRule } from "../../data/special-rules.js";
 import {
   formationNow,
@@ -240,25 +239,20 @@ export function warbandLd(unit, ld, formation) {
  * too); and whether it has a musician (which counts when the result is a
  * draw). Characters and ridden monsters get no Close Order bonus.
  * @param {import("../../types").Unit} unit
- * @param {import("../../types").Unit[]} [joined] - characters with the unit
- * @param {number} [unitStrength] - after casualties (Close Order needs 10+)
+ * @param {import("../../types").Unit[]} joined - characters with the unit
+ * @param {number | undefined} unitStrength - after casualties (Close Order
+ *   needs 10+); undefined: its starting Unit Strength
  * @returns {import("../types").StaticCombatResult}
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function staticCombatResult(
-  unit,
-  joined = [],
-  unitStrength = unit.unitStrength,
-  game = currentGame(),
-) {
+export function staticCombatResult(unit, joined, unitStrength, game) {
   const bonuses = [];
   let total = 0;
   // in Close Order (a Lance too), not Open Order or Skirmishing
   const closeOrder =
     hasRule(unit, "close order") &&
     !["open-order", "skirmish"].includes(formationNow(unit, game) ?? "");
-  if (closeOrder && unitStrength >= 10) {
+  if (closeOrder && (unitStrength ?? unit.unitStrength ?? 0) >= 10) {
     bonuses.push("Close Order +1");
     total += 1;
   }
@@ -373,10 +367,9 @@ function joinedCharacterProfile(char, host, army, game) {
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} joined - characters in it
  * @param {import("../../types").Army} army
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function defenceOf(unit, joined, army, game = currentGame()) {
+export function defenceOf(unit, joined, army, game) {
   const stats = mainProfile(unit);
   const mount = unit.mount ?? null;
   const isRiddenMonster = isBigMount(mount);
@@ -447,10 +440,9 @@ function rulesInPlay(rules, casualties) {
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} joined
  * @param {import("../../types").Army} army
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-function cardBasics(unit, joined, army, game = currentGame()) {
+function cardBasics(unit, joined, army, game) {
   const defence = defenceOf(unit, joined, army, game);
   const { apMod, conditionalStrengthMods, grantedRules } = detectItemBonuses([
     unit,
@@ -597,11 +589,10 @@ function unitCard(unit, basics) {
  * One combat card per unit (joined characters shown with their unit),
  * identical units on one card, fastest Initiative first.
  * @param {import("../../types").Army} army
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  * @returns {import("../types").CombatCard[]}
  */
-export function buildCombatEntries(army, game = currentGame()) {
+export function buildCombatEntries(army, game) {
   if (army.units.length === 0) return [];
   const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
 

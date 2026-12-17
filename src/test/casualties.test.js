@@ -14,6 +14,7 @@ import {
   resetGame,
 } from "../state.js";
 import { loadArmy } from "./helpers.js";
+import { currentGame } from "../state.js";
 
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
@@ -119,7 +120,10 @@ describe("the army's running totals", () => {
     );
     saveUnitStatus(general.id, "destroyed", true);
     saveUnitStatus(knights.id, "standardLost", true);
-    const { conceded, bonuses, totalPoints, pointsLeft } = armyLosses(army);
+    const { conceded, bonuses, totalPoints, pointsLeft } = armyLosses(
+      army,
+      currentGame(),
+    );
     expect(bonuses.map((b) => b.vp)).toEqual([100, 50]);
     expect(conceded).toBe(general.points + 150);
     expect(pointsLeft).toBe(totalPoints - general.points);
@@ -130,9 +134,12 @@ describe("the army's running totals", () => {
     const army = loadArmy("bretonnian-exiles");
     const yeomen = defined(army.units.find((u) => u.name === "Yeoman Guard"));
     saveUnitStatus(yeomen.id, "standardLost", true);
-    expect(armyLosses(army).bonuses).toEqual([]);
+    expect(armyLosses(army, currentGame()).bonuses).toEqual([]);
     // and no Standard lost button for it
-    const row = casualtyControlsHtml(yeomen.id, casualtiesOf(yeomen));
+    const row = casualtyControlsHtml(
+      yeomen.id,
+      casualtiesOf(yeomen, {}, currentGame()),
+    );
     expect(row).not.toContain("Standard lost");
   });
 
@@ -149,12 +156,14 @@ describe("the army's running totals", () => {
     const yeomen = defined(army.units.find((u) => u.name === "Mounted Yeoman"));
     saveCasualties(yeomen.id, 2);
     const card = defined(
-      buildCombatEntries(army).find((c) => c.unitId === yeomen.id),
+      buildCombatEntries(army, currentGame()).find(
+        (c) => c.unitId === yeomen.id,
+      ),
     );
     expect(card.strength).toBe(4);
     expect(card.unitStrength).toBe(8); // 2 per model
     resetGame();
-    expect(casualtiesOf(yeomen).lost).toBe(0);
+    expect(casualtiesOf(yeomen, {}, currentGame()).lost).toBe(0);
   });
 });
 
@@ -196,14 +205,20 @@ describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", 
   it("two counters; either at zero destroys it", async () => {
     const { crewKey } = await import("../core/rules/casualties.js");
     const b = bombard();
-    expect(casualtiesOf(b)).toMatchObject({
+    expect(casualtiesOf(b, {}, currentGame())).toMatchObject({
       max: 3,
       crew: { max: 3, lost: 0 },
     });
     saveCasualties(b.id, 2); // shot at: the machine
-    expect(casualtiesOf(b)).toMatchObject({ lost: 2, destroyed: false });
+    expect(casualtiesOf(b, {}, currentGame())).toMatchObject({
+      lost: 2,
+      destroyed: false,
+    });
     saveCasualties(crewKey(b.id), 3); // combat: the crew
-    expect(casualtiesOf(b)).toMatchObject({ destroyed: true, vp: b.points });
+    expect(casualtiesOf(b, {}, currentGame())).toMatchObject({
+      destroyed: true,
+      vp: b.points,
+    });
   });
 
   it("on the combat card: the crew's Wounds, and -1 Attack per Wound lost", async () => {
@@ -212,7 +227,9 @@ describe("war machines: the machine's Wounds and the crew's (rulebook p. 197)", 
     const b = defined(army.units.find((u) => u.name === "Bombard"));
     saveCasualties(crewKey(b.id), 1);
     const card = defined(
-      buildCombatEntries(army).find((c) => c.unitName === "Bombard"),
+      buildCombatEntries(army, currentGame()).find(
+        (c) => c.unitName === "Bombard",
+      ),
     );
     expect(card.fighters.filter((f) => f.role === "crew")[0].a).toBe("2");
   });
@@ -229,7 +246,7 @@ describe("war machines: what can be hit now", () => {
     const b = defined(
       loadArmy("bretonnian-exiles").units.find((u) => u.name === "Bombard"),
     );
-    const c = casualtiesOf(b);
+    const c = casualtiesOf(b, {}, currentGame());
     const combat = casualtyControlsHtml(b.id, c, { context: "combat" });
     expect(combat).toContain("One more lost (crew)");
     expect(combat).not.toContain('aria-label="One more lost"');
@@ -266,7 +283,7 @@ describe("the casualty row counts down", () => {
   it("shows what's left of the start; − loses one, + takes one back", () => {
     saveCasualties("u.1", 3);
     const u = unit();
-    const html = casualtyControlsHtml(u.id, casualtiesOf(u));
+    const html = casualtyControlsHtml(u.id, casualtiesOf(u, {}, currentGame()));
     expect(text(html)).toMatch(/Models − 17 \+/);
     const div = document.createElement("div");
     div.innerHTML = html;
@@ -279,8 +296,10 @@ describe("the casualty row counts down", () => {
   it("a single model counts its Wounds down", () => {
     saveCasualties("u.1", 1);
     const hero = unit({ strength: 1, unitStrength: 1, stats: [{ W: "3" }] });
-    expect(text(casualtyControlsHtml(hero.id, casualtiesOf(hero)))).toMatch(
-      /Wounds − 2 \+/,
-    );
+    expect(
+      text(
+        casualtyControlsHtml(hero.id, casualtiesOf(hero, {}, currentGame())),
+      ),
+    ).toMatch(/Wounds − 2 \+/);
   });
 });

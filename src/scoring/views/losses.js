@@ -131,7 +131,7 @@ function lossRow({ unit, c }, context) {
  * @returns {import("../../widgets/types").PanelView}
  */
 export function lossesView(army, title = "Losses", context = "any") {
-  const { rows } = armyLosses(army);
+  const { rows } = armyLosses(army, currentGame());
   /** @param {import("../../core/types").Casualties} c */
   const hurt = (c) => c.lost > 0 || c.fleeing || c.destroyed || c.standardLost;
   const damaged = rows.filter((r) => hurt(r.c));
@@ -192,7 +192,7 @@ export function bindLossFolds() {
  * @returns {import("../../widgets/types").Band[]}
  */
 export function regrowBands(unit) {
-  const { max, lost } = casualtiesOf(unit);
+  const { max, lost } = casualtiesOf(unit, {}, currentGame());
   return [
     {
       kind: "controls",

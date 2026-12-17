@@ -16,6 +16,7 @@ import { bindEffectControls } from "./effects-panels.js";
 import { dataOf } from "../../dom.js";
 import { bindFormationModeButtons } from "../../core/views/formation-mode.js";
 import { fleeingLosesBlessing } from "../../combat/rules/blessing.js";
+import { currentGame } from "../../state.js";
 
 /**
  * Each button a selector finds: tapped, it acts, then the screen redraws
@@ -71,7 +72,12 @@ function setStatus(army, btn) {
   const id = dataOf(btn, "statusUnit");
   const on = btn.getAttribute("aria-pressed") !== "true";
   const unit = army.units.find((u) => u.id === id);
-  if (flag === "fleeing" && on && unit && fleeingLosesBlessing(army, unit))
+  if (
+    flag === "fleeing" &&
+    on &&
+    unit &&
+    fleeingLosesBlessing(army, unit, currentGame())
+  )
     saveBlessingLost(id, true);
   saveUnitStatus(id, flag, on);
 }

@@ -4,6 +4,7 @@ import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import { buildDefensiveStatsEntries } from "../combat/rules/your-units-data.js";
 import { saveCharacterAssignments, saveCasualties } from "../state.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
+import { currentGame } from "../state.js";
 
 /** The exiles list, its Paladin carrying `n` Obsidian Lodestones */
 function withLodestones(/** @type {number} */ n) {
@@ -48,14 +49,18 @@ describe("Magic Resistance", () => {
       army.units.find((u) => u.name === "Pegasus Knight")
     );
     const card = () =>
-      buildCombatEntries(army).find((c) => c.unitId === knights.id);
+      buildCombatEntries(army, currentGame()).find(
+        (c) => c.unitId === knights.id,
+      );
     expect(card()?.mr ?? null).toBeNull();
 
     saveCharacterAssignments({ [paladin.id]: knights.id });
     expect(card()?.mr).toBe("-2");
 
     const row = () =>
-      buildDefensiveStatsEntries(army).find((r) => r.id === knights.id);
+      buildDefensiveStatsEntries(army, currentGame()).find(
+        (r) => r.id === knights.id,
+      );
     expect(row()?.mr).toBe("-2");
 
     // the Paladin slain: the knights have only their own again

@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { renderPanel } from "../widgets/render.js";
-import { saveUnitStatus } from "../state.js";
+import { saveUnitStatus, currentGame } from "../state.js";
 import { loadArmy, startGame, getApp, chooseAllSpells } from "./helpers.js";
 import {
   saveCharacterAssignments,
@@ -56,7 +56,7 @@ afterEach(() => setStepInfo(null));
 function exiles(step, phase, viewOf) {
   const army = loadArmy("bretonnian-exiles");
   resetCoverage();
-  setStepInfo(stepInfo(army, step, phase));
+  setStepInfo(stepInfo(army, step, phase, currentGame()));
   const view = viewOf(army);
   if (!view) throw new Error("no view");
   return view;
@@ -100,7 +100,7 @@ describe("Rally Leadership, with the General and BSB joined", () => {
       [id((u) => Boolean(u.isBSB))]: knights,
     });
     resetCoverage();
-    setStepInfo(stepInfo(army, "rally", "strategy"));
+    setStepInfo(stepInfo(army, "rally", "strategy", currentGame()));
     const view = leadershipView(army, "Rally Leadership", { rally: true });
     const row = view?.rows.find((r) => r.unitId === knights);
     expect(row?.joined.map((j) => [j.name, j.chips.map((c) => c.key)])).toEqual(
@@ -171,7 +171,7 @@ describe("Max Declarable Charge", () => {
       army.units.find((u) => u.name === "Knight of the Realm")?.id ?? "";
     saveCharacterAssignments({ [baron]: knights });
     resetCoverage();
-    setStepInfo(stepInfo(army, "declare-charges", "movement"));
+    setStepInfo(stepInfo(army, "declare-charges", "movement", currentGame()));
     const row = chargeView(army)?.rows.find((r) => r.unitId === knights);
     expect(row?.joined.map((j) => j.name)).toEqual(["Baron"]);
     expect(row?.lines.map((l) => l.text).join(" ")).not.toContain("Baron");
@@ -266,7 +266,7 @@ describe("Units: the units no other panel showed", () => {
   it("has no pills: there's no number for the step", () => {
     const army = loadArmy("trolls");
     resetCoverage();
-    const info = stepInfo(army, "command", "strategy");
+    const info = stepInfo(army, "command", "strategy", currentGame());
     setStepInfo(info);
     expect(unitsView(army, info)?.rows.flatMap((r) => r.pills)).toEqual([]);
   });
@@ -300,7 +300,7 @@ describe("Start of Turn Rolls", () => {
   it("each roll's unit, its rule as a chip, and a button to record it", () => {
     const army = loadArmy("trolls");
     resetCoverage();
-    setStepInfo(stepInfo(army, "start-of-turn", "strategy"));
+    setStepInfo(stepInfo(army, "start-of-turn", "strategy", currentGame()));
     const v = startOfTurnRollsView(army);
     expect(v?.rows.length).toBeGreaterThan(0);
     for (const row of v?.rows ?? []) {
@@ -411,7 +411,10 @@ describe("Magic", () => {
     const army = loadArmy("bretonnian-exiles");
     const phase = PHASES.find((p) => p.id === "strategy");
     if (!phase) throw new Error("no phase");
-    const v = opponentMagicView(army, opponentPhaseInfo(army, phase));
+    const v = opponentMagicView(
+      army,
+      opponentPhaseInfo(army, phase, currentGame()),
+    );
     const row = v?.rows.find((r) => r.name === "Outcast Wizard");
     expect(row?.pills[0]).toEqual({ label: "Lvl", value: "3", tint: "magic" });
     expect(row?.lines[0].text).toMatch(/^\+2 to dispel/);
@@ -539,7 +542,7 @@ describe("Combat cards", () => {
     const pegasus = army.units.find((u) => u.name.startsWith("Pegasus"));
     saveUnitStatus(pegasus?.id ?? "", "standardLost", true);
     resetCoverage();
-    setStepInfo(stepInfo(army, "choose-fight", "combat"));
+    setStepInfo(stepInfo(army, "choose-fight", "combat", currentGame()));
     const command = commandOf(
       combatView(army)?.rows.find((r) => r.name.startsWith("Pegasus")),
     );

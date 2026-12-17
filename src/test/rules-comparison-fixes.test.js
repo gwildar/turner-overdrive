@@ -18,6 +18,7 @@ import { saveSupplementVersion } from "../state.js";
 import { startGame, combatCardText } from "./helpers.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { itemShownAt } from "../core/rules/items.js";
+import { currentGame } from "../state.js";
 
 describe("from the rules comparison (npm run compare:rules)", () => {
   it("Silver Helms' steeds have barding: heavy armour 5+, barding 4+", () => {
@@ -730,19 +731,25 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
     startGame(army);
     const o = defined(army.units.find((u) => /Orion/.test(u.name)));
     const card = () =>
-      defined(buildCombatEntries(army).find((c) => c.unitId === o.id));
+      defined(
+        buildCombatEntries(army, currentGame()).find((c) => c.unitId === o.id),
+      );
     const hounds = () =>
       (card().fighters ?? []).find((f) => /Hound/.test(f.name ?? ""));
-    expect(casualtiesOf(o).companions).toMatchObject({
+    expect(casualtiesOf(o, {}, currentGame()).companions).toMatchObject({
       max: 2,
       lost: 0,
       left: 2,
     });
     expect(card().unitStrength).toBe(5);
     // a stepper for the Hounds beside his Wounds
-    const html = casualtyControlsHtml(o.id, casualtiesOf(o), {
-      character: true,
-    });
+    const html = casualtyControlsHtml(
+      o.id,
+      casualtiesOf(o, {}, currentGame()),
+      {
+        character: true,
+      },
+    );
     expect(html).toContain("Hounds");
     expect(html).toContain(`data-casualty-unit="${o.id}:companions"`);
 
@@ -753,15 +760,15 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
     saveCasualties(`${o.id}:companions`, 2);
     expect(card().unitStrength).toBe(3);
     expect(hounds()).toBeUndefined();
-    expect(casualtiesOf(o).destroyed).toBe(false);
+    expect(casualtiesOf(o, {}, currentGame()).destroyed).toBe(false);
 
     // Orion slain, a Hound left: the unit isn't gone
     saveCasualties(`${o.id}:companions`, 1);
     saveCasualties(o.id, 5);
-    expect(casualtiesOf(o).destroyed).toBe(false);
+    expect(casualtiesOf(o, {}, currentGame()).destroyed).toBe(false);
     expect(card().unitStrength).toBe(1);
     saveCasualties(`${o.id}:companions`, 2);
-    expect(casualtiesOf(o).destroyed).toBe(true);
+    expect(casualtiesOf(o, {}, currentGame()).destroyed).toBe(true);
   });
 
   it("Spectral Hounds shows while a Hound remains, and goes with the last", async () => {
@@ -779,11 +786,11 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
     const o = defined(army.units.find((u) => /Orion/.test(u.name)));
     const shooting = defined(PHASES.find((p) => p.id === "shooting"));
     const atTheirShoot = () =>
-      [...opponentPhaseInfo(army, shooting).values()]
+      [...opponentPhaseInfo(army, shooting, currentGame()).values()]
         .flat()
         .some((c) => c.name.startsWith("Spectral Hounds"));
     const inCombat = () =>
-      yourRulesAt(army, "choose-fight").some(
+      yourRulesAt(army, "choose-fight", currentGame()).some(
         ({ unit, rule }) =>
           unit.id === o.id && rule.displayName === "Spectral Hounds",
       );
@@ -798,7 +805,7 @@ describe("Orion: his Hounds fight in their own row, and his Spear of Kurnous", (
     const { buildCombatEntries } =
       await import("../combat/rules/combat-data.js");
     const card = defined(
-      buildCombatEntries(army).find((c) => c.unitId === o.id),
+      buildCombatEntries(army, currentGame()).find((c) => c.unitId === o.id),
     );
     expect(card.combatRules?.join()).not.toMatch(/Spectral Hounds/);
   });

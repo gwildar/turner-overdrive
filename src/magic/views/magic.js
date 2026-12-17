@@ -90,7 +90,7 @@ function casterRow(army, stepId, { unit, spells, extras }) {
       ? []
       : [
           {
-            text: castableSpells(unit, ALL_TYPES).length
+            text: castableSpells(unit, ALL_TYPES, currentGame()).length
               ? "No Enchantment or Hex spells to cast now."
               : `No spells chosen. <a href="/spell-selection" class="text-wh-accent hover:underline">Choose spells</a>`,
             tint: /** @type {const} */ ("muted"),
@@ -211,7 +211,7 @@ export const renderMagicPanel = (army, stepId, types) =>
  * @returns {import("../../widgets/types").PanelView | null}
  */
 export function opponentMagicView(army, info, { showMR = true } = {}) {
-  const { joinedTo } = joinedCharacters(army);
+  const { joinedTo } = joinedCharacters(army, {}, currentGame());
   /** @type {Map<string, string>} */
   const hostOf = new Map();
   for (const u of army.units) {

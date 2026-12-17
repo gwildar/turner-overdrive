@@ -16,6 +16,7 @@ import {
   saveScenarioOptions,
 } from "../../state.js";
 import { getAllSubPhases, subPhaseToIndex } from "../../phases.js";
+import { currentGame } from "../../state.js";
 
 describe("Game Screen", () => {
   let army;
@@ -1779,7 +1780,7 @@ describe("Skeleton Horde army — Casket of Souls", () => {
 
   it("getKnownSpells returns both bound spells without user selection", () => {
     const casket = army.units.find((u) => u.name === "Casket of Souls");
-    const spells = getKnownSpells(casket);
+    const spells = getKnownSpells(casket, currentGame());
     expect(spells.map((s) => s.name)).toContain("Light of Death");
     expect(spells.map((s) => s.name)).toContain("Light of Protection");
   });

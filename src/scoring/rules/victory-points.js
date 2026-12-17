@@ -1,7 +1,6 @@
 /**
  * Victory Points from the scenario: Strategic Locations held at the end of a turn
  */
-import { currentGame } from "../../state.js";
 
 /** Strategic Locations: VP for each location held at the end of a turn */
 const STRATEGIC_LOCATION_VP = 30;
@@ -11,10 +10,9 @@ const STRATEGIC_LOCATION_VP = 30;
  * side's total, from the per-turn table on the Scoring step
  * Strategic Locations: 30 VP per location held at the end of each turn.
  * @returns {{ label: string, now: number, total: number, opponentTotal: number, vpEach: number | null } | null}
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function locationsHeld(game = currentGame()) {
+export function locationsHeld(game) {
   const opts = game.scenarioOptions;
   const sl = opts.strategicLocations;
   if (

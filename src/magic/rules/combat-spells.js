@@ -6,7 +6,6 @@
 import { LORES } from "../../data/spells.js";
 import { itemTypeEntry } from "../../data/item-types.js";
 import { getKnownSpells } from "./caster.js";
-import { currentGame } from "../../state.js";
 import { spellEffect } from "../../data/spell-effects.js";
 import { findRule } from "../../data/special-rules.js";
 
@@ -66,11 +65,10 @@ function boundSpellOf(b, source, types) {
  * spells, and bound spells from its items and special rules
  * @param {import("../../types").Unit} model
  * @param {import("../../types").SpellType[]} types
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  * @returns {import("../types").CombatSpell[]}
  */
-export function castableSpells(model, types, game = currentGame()) {
+export function castableSpells(model, types, game) {
   const known = model.isCaster
     ? getKnownSpells(model, game)
         .filter((s) => types.includes(s.type))
@@ -100,11 +98,10 @@ export function castableSpells(model, types, game = currentGame()) {
 /**
  * A model's spells for the Combat phase (assailment)
  * @param {import("../../types").Unit} model
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  * @returns {import("../types").CombatSpell[]}
  */
-export function combatSpellsOf(model, game = currentGame()) {
+export function combatSpellsOf(model, game) {
   return castableSpells(model, ["assailment"], game);
 }
 

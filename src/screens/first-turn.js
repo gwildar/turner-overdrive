@@ -8,6 +8,7 @@ import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId } from "../dom.js";
 import { screenFrame } from "../widgets/screen.js";
+import { currentGame } from "../state.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -19,7 +20,7 @@ export function renderFirstTurnScreen(army) {
     // Bretonnia may kneel and pray instead of rolling off: the opponent
     // then takes the first turn
     const prayable = canPray(army);
-    const praying = prayable && hasPrayed(army);
+    const praying = prayable && hasPrayed(army, currentGame());
     getApp().innerHTML = `
       ${screenFrame({
         header: renderSetupHeader(army, "first-turn"),

@@ -7,6 +7,7 @@ import { defenceOf } from "../combat/rules/combat-data.js";
 import { parseArmyList } from "../army.js";
 import { saveCasualties } from "../state.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
+import { currentGame } from "../state.js";
 
 beforeEach(() => localStorage.clear());
 
@@ -71,7 +72,7 @@ describe("defenceOf: a unit's defences, worked out once", () => {
 
   it("its own: T, W, saves, Ld", () => {
     const { a, knights } = army();
-    const d = defenceOf(knights, [], a);
+    const d = defenceOf(knights, [], a, currentGame());
     expect(Object.keys(d).sort()).toEqual(
       [
         "as",
@@ -91,8 +92,8 @@ describe("defenceOf: a unit's defences, worked out once", () => {
 
   it("Magic Resistance: the best of anyone living in it", () => {
     const { a, paladin, knights } = army();
-    expect(defenceOf(knights, [paladin], a).mr).toBe("-2");
+    expect(defenceOf(knights, [paladin], a, currentGame()).mr).toBe("-2");
     saveCasualties(paladin.id, 99);
-    expect(defenceOf(knights, [paladin], a).mr).toBeNull();
+    expect(defenceOf(knights, [paladin], a, currentGame()).mr).toBeNull();
   });
 });

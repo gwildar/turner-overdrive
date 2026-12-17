@@ -16,7 +16,6 @@ import { isMachineWeaponRule, normaliseRuleName } from "../../utils/rules.js";
 import { present } from "../../utils/present.js";
 import { findMagicItem } from "../../data/magic-items.js";
 import { withoutFootnote } from "../../utils/kit.js";
-import { currentGame } from "../../state.js";
 
 /** @typedef {import("../../widgets/types").Chip} Chip */
 
@@ -26,11 +25,10 @@ import { currentGame } from "../../state.js";
  * @param {import("../../types").Army} army
  * @param {string} stepId
  * @param {import("../../types").PhaseId} phaseId
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  * @returns {Map<string, Chip[]>}
  */
-export function stepInfo(army, stepId, phaseId, game = currentGame()) {
+export function stepInfo(army, stepId, phaseId, game) {
   const rules = yourRulesAt(army, stepId, game).filter(
     ({ unit, rule }) =>
       // casting rules live with the spells (Magic panel, combat cards)
@@ -57,11 +55,10 @@ export function stepInfo(army, stepId, phaseId, game = currentGame()) {
  * Each unit's rules and items in a phase of your opponent's turn
  * @param {import("../../types").Army} army
  * @param {{ id: import("../../types").PhaseId, subPhases: { id: string }[] }} phase
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  * @returns {Map<string, Chip[]>}
  */
-export function opponentPhaseInfo(army, phase, game = currentGame()) {
+export function opponentPhaseInfo(army, phase, game) {
   const rules = opponentRulesIn(army, phase, game).filter(
     ({ unit, rule }) =>
       !(phase.id === "combat" && isMachineWeaponRule(unit, rule.displayName)),

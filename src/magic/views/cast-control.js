@@ -6,6 +6,7 @@ import { spellMoves } from "../../data/spell-effects.js";
 import { plainLabel } from "../../utils/unit-name.js";
 
 import { activeEffects } from "../../core/rules/effects.js";
+import { currentGame } from "../../state.js";
 
 /**
  * A spell's control on your casting step: cast on itself, or on a unit
@@ -16,7 +17,7 @@ import { activeEffects } from "../../core/rules/effects.js";
  * @returns {import("../../widgets/types").Control}
  */
 export function spellCastControl(army, caster, spell, until) {
-  const effects = activeEffects();
+  const effects = activeEffects(currentGame());
   const current = effects.find(
     (e) =>
       e.source === "spell" && e.ownerId === caster.id && e.name === spell.name,

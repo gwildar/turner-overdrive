@@ -2,7 +2,7 @@ import { defined, testUnit, findAll, partial } from "./typed.js";
 import { byId, find } from "../dom.js";
 import { addCombatProfile } from "../parsers/army-from-list.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { isActive, addEffect, activeEffects } from "../core/rules/effects.js";
+import { isActive, withEffect, activeEffects } from "../core/rules/effects.js";
 import { spellCastControl } from "../magic/views/cast-control.js";
 import { spellDuration } from "../data/buffs.js";
 import {
@@ -15,6 +15,7 @@ import {
 import { renderGameScreen } from "../screens/game.js";
 import { getAllSubPhases } from "../phases.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
+import { currentGame } from "../state.js";
 
 const all = getAllSubPhases();
 const at = (round, opponent) => {
@@ -30,29 +31,29 @@ describe("how long an effect lasts", () => {
   it("until the end of the turn: your turn only", () => {
     saveFirstTurn("you");
     at(2, false);
-    expect(isActive(e("turn"))).toBe(true);
+    expect(isActive(e("turn"), currentGame())).toBe(true);
     at(2, true);
-    expect(isActive(e("turn"))).toBe(false);
+    expect(isActive(e("turn"), currentGame())).toBe(false);
   });
   it("until your next Start of Turn, going first: through their turn", () => {
     saveFirstTurn("you");
     at(2, true);
-    expect(isActive(e("next-start"))).toBe(true);
+    expect(isActive(e("next-start"), currentGame())).toBe(true);
     at(3, false);
-    expect(isActive(e("next-start"))).toBe(false);
+    expect(isActive(e("next-start"), currentGame())).toBe(false);
   });
   it("until your next Start of Turn, going second: their next turn", () => {
     saveFirstTurn("opponent");
     at(2, true); // their turn before yours
-    expect(isActive(e("next-start"))).toBe(false);
+    expect(isActive(e("next-start"), currentGame())).toBe(false);
     at(3, true); // their turn after yours
-    expect(isActive(e("next-start"))).toBe(true);
+    expect(isActive(e("next-start"), currentGame())).toBe(true);
     at(3, false);
-    expect(isActive(e("next-start"))).toBe(false);
+    expect(isActive(e("next-start"), currentGame())).toBe(false);
   });
   it("Remains in Play: until ended", () => {
     at(5, true);
-    expect(isActive(e("dispelled"))).toBe(true);
+    expect(isActive(e("dispelled"), currentGame())).toBe(true);
   });
 });
 
@@ -108,34 +109,39 @@ it("Eternal Taskmaster: recorded on Command, shown on its combat card, ended wit
   );
   expect(toggle).toBeTruthy();
   toggle.click();
-  expect(activeEffects().map((e) => e.name)).toContain("Eternal Taskmaster");
+  expect(activeEffects(currentGame()).map((e) => e.name)).toContain(
+    "Eternal Taskmaster",
+  );
 
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
   expect(getApp().textContent).toContain("Eternal Taskmaster:");
   expect(getApp().textContent).toContain("Hatred");
   find(getApp(), "[data-effect-end]").click();
-  expect(activeEffects()).toEqual([]);
+  expect(activeEffects(currentGame())).toEqual([]);
 });
 
-it("an effect is recorded once per source", () => {
-  addEffect({
-    source: "spell",
+it("an effect is recorded once per source (no saved game needed)", () => {
+  const spell = {
+    source: /** @type {const} */ ("spell"),
     ownerId: "w",
-    unitId: "a",
     name: "Oaken Shield",
     effect: "5+ Ward",
-    until: "next-start",
+    until: /** @type {const} */ ("next-start"),
+  };
+  /** @type {import("../state.js").GameState} */
+  const game = partial({
+    round: 1,
+    isOpponentTurn: false,
+    firstTurn: "you",
+    activeEffects: [],
   });
-  addEffect({
-    source: "spell",
-    ownerId: "w",
-    unitId: "b",
-    name: "Oaken Shield",
-    effect: "5+ Ward",
-    until: "next-start",
-  });
-  expect(activeEffects().map((e) => e.unitId)).toEqual(["b"]);
+  const first = withEffect({ ...spell, unitId: "a" }, game);
+  const both = withEffect(
+    { ...spell, unitId: "b" },
+    { ...game, activeEffects: first },
+  );
+  expect(both.map((e) => e.unitId)).toEqual(["b"]);
 });
 
 it("Stupidity failed on Start of Turn shows on the unit's Movement row", () => {
@@ -206,9 +212,9 @@ describe("Green Knight stays asleep", () => {
         defined(b.dataset.effectToggle).includes("Guardian of the Sacred"),
       ),
     ).click();
-    expect(activeEffects()).toHaveLength(1);
+    expect(activeEffects(currentGame())).toHaveLength(1);
     saveIsOpponentTurn(true);
-    expect(activeEffects()).toEqual([]);
+    expect(activeEffects(currentGame())).toEqual([]);
     saveRound(3);
     saveIsOpponentTurn(false);
     goTo(army, "compulsory-moves");
@@ -435,7 +441,9 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
       ),
     );
     const hydra = defined(army.units.find((u) => /hydra/i.test(u.name)));
-    const chips = (stepInfo(army, "command", "strategy").get(hydra.id) ?? [])
+    const chips = (
+      stepInfo(army, "command", "strategy", currentGame()).get(hydra.id) ?? []
+    )
       .map((c) => c.name)
       .filter((n) => /one head is severed/i.test(n));
     expect(chips, `version ${v ?? "v1.5"}`).toHaveLength(1);

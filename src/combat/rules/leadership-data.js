@@ -7,7 +7,6 @@ import {
   rulesOf,
 } from "../../core/rules/characters.js";
 import { hasRule } from "../../utils/rules.js";
-import { currentGame } from "../../state.js";
 
 import { armyLosses } from "../../core/rules/casualties.js";
 import { findRule } from "../../data/special-rules.js";
@@ -21,11 +20,10 @@ function hasLargeTarget(unit) {
 
 /**
  * @param {import("../../types").Army} army
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  * @returns {import("../types").LeadershipData}
  */
-export function buildCombatLeadershipData(army, game = currentGame()) {
+export function buildCombatLeadershipData(army, game) {
   if (army.units.length === 0) {
     return {
       rows: [],
@@ -252,12 +250,12 @@ function bsbAid({ bsb, bsbRange }, { down }) {
  * units; a vow-bearer's for peasants. Nothing from a model that's dead or
  * fleeing.
  * @param {import("../../types").Army} army
- * @param {import("../types").LeadershipData} [built] - already built
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../types").LeadershipData | undefined} built - already
+ *   built, else built here
+ * @param {import("../../state.js").GameState} game
  * @returns {import("../types").LeadershipAids}
  */
-export function buildLeadershipAids(army, built, game = currentGame()) {
+export function buildLeadershipAids(army, built, game) {
   const lead = built ?? buildCombatLeadershipData(army, game);
   /** @type {AidContext} */
   const ctx = {

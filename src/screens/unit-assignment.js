@@ -29,6 +29,7 @@ import { counter } from "../widgets/blocks.js";
 import { rowOf } from "../core/views/row-view.js";
 import { bindFormationModeButtons } from "../core/views/formation-mode.js";
 import { screenFrame, screenTitle } from "../widgets/screen.js";
+import { currentGame } from "../state.js";
 
 /**
  * A unit's magic items, as a muted line
@@ -232,7 +233,7 @@ function renderBlockDots(f, block) {
 function renderModeSwitch(unit) {
   const options = formationsOf(unit);
   if (options.length < 2) return "";
-  const now = formationNow(unit);
+  const now = formationNow(unit, currentGame());
   return `<div class="inline-flex rounded border border-wh-border overflow-hidden" role="group" aria-label="Formation">${options
     .map((o) => {
       const on = o === now;
@@ -365,14 +366,19 @@ function renderRankChips(unit) {
  * @returns {import("../widgets/types").RowView}
  */
 function unitRow(unit, assignedChars, addCharacter) {
-  const formation = formationOf(unit, assignedChars, { atStart: true });
+  const formation = formationOf(
+    unit,
+    assignedChars,
+    { atStart: true },
+    currentGame(),
+  );
   const chips = formation ? renderRankChips(unit) : "";
   // the formation is this screen's own drawing: a band of its own
   const drawing = formation
     ? renderFormation(unit, formation)
     : // no ranks to count (Skirmishers): what it may switch to
       renderModeSwitch(unit)
-      ? `<div class="space-y-1.5">${renderModeSwitch(unit)}<div class="text-xs font-mono text-wh-muted">${FORMATION_NAMES[formationNow(unit) ?? ""] ?? ""} · no Rank Bonus</div></div>`
+      ? `<div class="space-y-1.5">${renderModeSwitch(unit)}<div class="text-xs font-mono text-wh-muted">${FORMATION_NAMES[formationNow(unit, currentGame()) ?? ""] ?? ""} · no Rank Bonus</div></div>`
       : "";
   return rowOf(unit, {
     chips: [],
@@ -399,9 +405,11 @@ function unitRow(unit, assignedChars, addCharacter) {
  */
 export function renderUnitAssignmentScreen(army) {
   renderScreen(() => {
-    const { isJoined, joinedTo } = joinedCharacters(army, {
-      keepDestroyed: true,
-    });
+    const { isJoined, joinedTo } = joinedCharacters(
+      army,
+      { keepDestroyed: true },
+      currentGame(),
+    );
 
     const characters = army.units.filter(isCharacter);
     const regularUnits = army.units.filter((u) => !isCharacter(u));
@@ -479,9 +487,14 @@ function bindFormationsScreen(army) {
       const unit = army.units.find((u) => u.id === btn.dataset.widthUnit);
       // with its characters: a big base sets the narrowest it can be
       const joined = unit
-        ? joinedCharacters(army, { keepDestroyed: true }).joinedTo(unit.id)
+        ? joinedCharacters(
+            army,
+            { keepDestroyed: true },
+            currentGame(),
+          ).joinedTo(unit.id)
         : [];
-      const f = unit && formationOf(unit, joined, { atStart: true });
+      const f =
+        unit && formationOf(unit, joined, { atStart: true }, currentGame());
       if (!f) return;
       const width = f.width + Number(btn.dataset.delta);
       // one rank at most: every model, and the block's places

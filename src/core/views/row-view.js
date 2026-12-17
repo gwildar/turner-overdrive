@@ -7,6 +7,7 @@ import { unitNameParts } from "../../utils/unit-name.js";
 import { roleTags } from "../../utils/roles.js";
 import { takeUnitChips } from "./chip-coverage.js";
 import { unitEffects } from "../rules/effects.js";
+import { currentGame } from "../../state.js";
 
 /**
  * A unit's row: name, count, role icons, and its chips no panel showed
@@ -48,6 +49,11 @@ export function joinedRow(c) {
  * @returns {import("../../widgets/types").Band[]}
  */
 export function effectsBands(army, unitId, only) {
-  const effects = unitEffects(army, unitId, only);
+  const effects = unitEffects(
+    army,
+    unitId,
+    only ?? (() => true),
+    currentGame(),
+  );
   return effects.length ? [{ kind: "effects", effects }] : [];
 }

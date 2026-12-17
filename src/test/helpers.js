@@ -11,6 +11,7 @@ import {
   saveRound,
   saveFirstTurn,
   saveIsOpponentTurn,
+  currentGame,
 } from "../state.js";
 import { getCasters } from "../army.js";
 import { LORES } from "../data/spells.js";
@@ -111,8 +112,8 @@ export function combatCardText(army, unitName, { opponent = false } = {}) {
   const combat = defined(PHASES.find((p) => p.id === "combat"));
   setStepInfo(
     opponent
-      ? opponentPhaseInfo(army, combat)
-      : stepInfo(army, "choose-fight", "combat"),
+      ? opponentPhaseInfo(army, combat, currentGame())
+      : stepInfo(army, "choose-fight", "combat", currentGame()),
   );
   const div = document.createElement("div");
   div.innerHTML = renderCombatWeaponsContext(army);

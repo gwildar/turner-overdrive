@@ -27,6 +27,7 @@ import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { openArmyList } from "../tools/army-list-sheet.js";
 import { startGame } from "./helpers.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
+import { currentGame } from "../state.js";
 
 /** @param {any} over */
 const ruleset = (over) => /** @type {any} */ ({ ...CORE_RULESET, ...over });
@@ -123,12 +124,12 @@ describe("screens show a weapon's notes", () => {
 
   it("the combat card", () => {
     const army = loadArmy("dark-elves");
-    const first = buildCombatEntries(army)[0];
+    const first = buildCombatEntries(army, currentGame())[0];
     const unit = defined(army.units.find((u) => u.id === first.unitId));
     unit.weapons = unit.weapons.map((w) => ({ ...w, notes: ["Combat note."] }));
     addCombatProfile(unit);
     const entry = defined(
-      buildCombatEntries(army).find((r) => r.unitId === unit.id),
+      buildCombatEntries(army, currentGame()).find((r) => r.unitId === unit.id),
     );
     const lines = weaponLinesOf(collectWeaponRows(entry), unit.id, unit.name);
     expect(JSON.stringify(lines)).toContain("Combat note.");

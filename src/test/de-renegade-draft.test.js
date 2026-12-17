@@ -21,6 +21,7 @@ import {
   saveCharacterAssignments,
   saveSupplementVersion,
 } from "../state.js";
+import { currentGame } from "../state.js";
 
 describe("de-renegade-draft fixture", () => {
   let army;
@@ -149,7 +150,7 @@ describe("Death Hag on Cauldron of Blood", () => {
   beforeEach(() => {
     army = loadArmy("de-renegade-draft");
     deathHag = army.units.find((u) => u.id.startsWith("death-hag"));
-    combatEntry = buildCombatEntries(army).find(
+    combatEntry = buildCombatEntries(army, currentGame()).find(
       (e) => e.unitName === "Death Hag",
     );
   });
@@ -231,7 +232,7 @@ describe("Death Hag assigned to Witch Elves", () => {
       army.units.find((u) => u.id.startsWith("witch-elves")),
     );
     saveCharacterAssignments({ [deathHag.id]: witchElves.id });
-    witchElvesEntry = buildCombatEntries(army).find(
+    witchElvesEntry = buildCombatEntries(army, currentGame()).find(
       (e) => e.unitName === witchElves.name,
     );
     deathHagProfile = witchElvesEntry?.assignedCharProfiles?.find(
@@ -275,7 +276,7 @@ describe("High Beastmaster on Scourgerunner Chariot", () => {
     highBeastmaster = army.units.find((u) =>
       u.id.startsWith("high-beastmaster"),
     );
-    combatEntry = buildCombatEntries(army).find(
+    combatEntry = buildCombatEntries(army, currentGame()).find(
       (e) => e.unitName === "High Beastmaster",
     );
   });

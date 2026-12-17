@@ -1,4 +1,3 @@
-import { currentGame } from "../../state.js";
 import { canShoot, normaliseRuleName } from "../../utils/rules.js";
 import { getRuleset } from "../../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
@@ -236,10 +235,9 @@ export function inMagicPanel(rule, stepId) {
  * opponent's-turn-only ones left out)
  * @param {import("../../types").Army} army
  * @param {string} stepId
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function yourRulesAt(army, stepId, game = currentGame()) {
+export function yourRulesAt(army, stepId, game) {
   const round = game.round;
   return [...ruleEntries(army)].filter(
     ({ unit, phase }) =>
@@ -265,11 +263,10 @@ const recordedOn = (unit, name, game) =>
  * Magic rules at a step of your turn, with the units that have them
  * @param {import("../../types").Army} army
  * @param {string} stepId
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  * @returns {{ unit: import("../../types").Unit, rule: RuleWithEntries, description: string }[]}
  */
-export function magicRulesAt(army, stepId, game = currentGame()) {
+export function magicRulesAt(army, stepId, game) {
   return yourRulesAt(army, stepId, game)
     .filter(({ rule }) => rule.magic)
     .map(({ unit, rule, phase }) => ({
@@ -283,10 +280,9 @@ export function magicRulesAt(army, stepId, game = currentGame()) {
  * Your rule entries in a whole phase of the opponent's turn, step by step
  * @param {import("../../types").Army} army
  * @param {{ subPhases: { id: string }[] }} phase
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function opponentRulesIn(army, phase, game = currentGame()) {
+export function opponentRulesIn(army, phase, game) {
   const round = game.round;
   const all = [...ruleEntries(army)].filter(
     ({ unit, phase: p }) =>

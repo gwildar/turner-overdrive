@@ -15,7 +15,7 @@ import {
 import { renderGameScreen } from "../screens/game.js";
 import { getAllSubPhases } from "../phases.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
-import { currentGame } from "../state.js";
+import { currentGame, saveActiveEffects } from "../state.js";
 
 const all = getAllSubPhases();
 const at = (round, opponent) => {
@@ -487,4 +487,28 @@ it("a War Hydra's Wounds can be set higher on the Command step only", async () =
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "shoot"));
   renderGameScreen(army);
   expect(getApp().querySelector("[data-regrow-unit]")).toBeNull();
+});
+
+it("an effect that has ended stays ended when you step back a turn", () => {
+  const army = loadArmy("dark-elves");
+  startGame(army);
+  saveRound(2);
+  saveActiveEffects(
+    withEffect(
+      {
+        source: "ability",
+        ownerId: "x",
+        unitId: "y",
+        name: "Hold Fast",
+        effect: "+1 Ld",
+        until: "turn",
+      },
+      currentGame(),
+    ),
+  );
+  saveIsOpponentTurn(true);
+  renderGameScreen(army); // the effect has ended: it's dropped
+  saveIsOpponentTurn(false); // Previous: back to your turn
+  renderGameScreen(army);
+  expect(activeEffects(currentGame())).toEqual([]);
 });

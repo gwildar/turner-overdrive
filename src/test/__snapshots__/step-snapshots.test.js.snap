@@ -67,25 +67,25 @@ exports[`dwarfs-runes > your turn 1`] = `
 `;
 
 exports[`empire-grand-army > the opponent's turn 1`] = `
-"## strategy cec7d074c6a66cf5
-## movement 86d6b7206242c66d
-## shooting 93277a5cc30a53ea
-## combat 2ead89b8b5379122
-## scoring 245e5b5295ffde5e"
+"## strategy 2c5a3a7d7001daee
+## movement 3ccd4d81cc7a6a91
+## shooting 3208c2f29e7b716a
+## combat 4b2726126037b653
+## scoring 3a2651d2ebd91081"
 `;
 
 exports[`empire-grand-army > your turn 1`] = `
-"## strategy / start-of-turn ad497dc6988da3c5
-## strategy / command 835da11a78b16127
-## strategy / conjuration cf07d342a1333279
-## strategy / rally a9d475deb4a5a1ba
-## movement / declare-charges 10f6dcafa9eca4ad
+"## strategy / start-of-turn acc03486e846f89d
+## strategy / command ec24039dcc47718c
+## strategy / conjuration 9d84f7b9ecd2fc2d
+## strategy / rally 611d73c58391d646
+## movement / declare-charges f77ddf4ae1632bee
 ## movement / compulsory-moves c745bed3afe09af3
-## movement / remaining-moves f8d4218d78507ba3
-## shooting / shoot 37bf50fd08795d3e
-## shooting / reserve-moves 712cca0949df534e
-## combat / choose-fight 14b19c0eb11a5841
-## scoring / scoring 6f1c06571a67769d"
+## movement / remaining-moves 05d8857c2902fe97
+## shooting / shoot d2aac992ab9fdd0e
+## shooting / reserve-moves f8bf95823a567d70
+## combat / choose-fight 5bd19f49c8f774c4
+## scoring / scoring f87cf52101f7582a"
 `;
 
 exports[`high-elf-realms > the opponent's turn 1`] = `

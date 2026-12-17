@@ -78,6 +78,19 @@ describe("Battle Builder lists from many armies", () => {
         ).toEqual([]);
   });
 
+  it("an Empire list's Engineer is the Empire Engineer, not the Dwarf one", () => {
+    const engineer = defined(
+      loadBB("empire-nuln").units.find((u) =>
+        u.id.startsWith("empire-engineer"),
+      ),
+    );
+    expect(engineer.stats[0]).toMatchObject({
+      Name: "Empire Engineer",
+      T: "3",
+      BS: "4",
+    });
+  });
+
   it("the Empire rules from these lists are known", () => {
     for (const n of [
       "“Hold the Line!”",

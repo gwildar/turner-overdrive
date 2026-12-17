@@ -19,6 +19,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `An Empire Engineer from a Battle Builder list has the Empire Engineer's profile, not the Dwarf Engineer's.`,
   `A Plague Drone's Rot Fly fights with hand weapons, not the Vampire Counts' AP -1 Filth-encrusted Claws.`,
   `Renegade Daemons (v1.5.2.1 draft): a Rot Fly may make all its attacks with its Venom Sting, not just one a turn.`,
   `A shooting weapon's rules no longer show in the combat steps (Irondrakes, Chameleon Skinks).`,

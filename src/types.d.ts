@@ -111,6 +111,9 @@ export interface ResolvedWeapon {
   name: string;
   /** Used only on the turn its wielder charged (a lance) */
   chargeOnly?: boolean;
+  /** How many of the unit's models carry it, when not all of them (a
+   * Motley Crew's 5 additional hand weapons) */
+  models?: number;
   s: string;
   ap: string;
   rules: string[];
@@ -152,6 +155,8 @@ export type ResolvedShootingWeapon = RangedWeapon & {
   /** Set when the weapon belongs to a mount's crew (uses the crew's BS). */
   crewBS?: string | null;
   crewName?: string;
+  /** How many of the unit's models carry it, when not all of them */
+  models?: number;
 };
 
 /** A crew member riding a mount (e.g. a chariot's charioteers). */
@@ -356,6 +361,9 @@ export interface ListUnit {
   armour: string[];
   /** Options chosen (upgrades, attachments): their names may be rules */
   options: string[];
+  /** Options some of its models take, with how many ("Any model may
+   * take…": 3 Pistols); Old World Builder lists only */
+  counted?: CountedOption[];
   /** Special rules as listed (one entry may hold several, comma-separated) */
   rules: string[];
   /** Magic items, and the like chosen as items (Gifts of Khaine) */
@@ -369,6 +377,12 @@ export interface ListUnit {
   /** The Level of Wizardry the list gives, if any */
   wizardLevel: number | null;
   detachments: ListDetachment[];
+}
+
+/** An option some of a unit's models take, and how many do */
+export interface CountedOption {
+  name: string;
+  count: number;
 }
 
 export interface ListItem {

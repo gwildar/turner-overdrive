@@ -47,6 +47,29 @@ function collectActive(arr) {
 }
 
 /**
+ * Options some of a unit's models take, with how many ("Any model may
+ * take…": Old World Builder's stackable options, 3 Pistols)
+ * @param {...(import("./types").OwbOption[] | null | undefined)} groups
+ * @returns {{ name: string, count: number }[]}
+ */
+function collectCounted(...groups) {
+  return groups.flatMap((arr) =>
+    Array.isArray(arr)
+      ? arr.flatMap((item) =>
+          item.stackable && (item.stackableCount ?? 0) > 0 && item.name_en
+            ? [
+                {
+                  name: item.name_en,
+                  count: /** @type {number} */ (item.stackableCount),
+                },
+              ]
+            : [],
+        )
+      : [],
+  );
+}
+
+/**
  * The points of a list's options: active ones (per model if they say so),
  * and those taken several times
  * @param {import("./types").OwbOption[] | null | undefined} items
@@ -227,6 +250,7 @@ function owbUnit(raw, category, composition) {
     equipment: collectActive(raw.equipment),
     armour: collectActive(raw.armor),
     options,
+    counted: collectCounted(raw.equipment, raw.armor, raw.options),
     rules: listed ? [listed] : [],
     // (a nameless item is left out)
     items: [
@@ -275,7 +299,7 @@ function owbUnit(raw, category, composition) {
  *   (checked by checkOwbList)
  * @returns {import("../types").ListArmy}
  */
-function owbToList(json) {
+export function owbToList(json) {
   const composition = json.armyComposition || "";
   return {
     format: "list",

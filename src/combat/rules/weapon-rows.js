@@ -72,6 +72,8 @@ function buildWeaponRow(f, weapon, { attacks, label, tags }, mods = {}) {
             : `${attacks}`,
     label: label || null,
     name: weapon.name,
+    /** @type {number | null} how many models carry it, when not all */
+    models: weapon.models ?? null,
     ap: applyApMod(weapon.ap, apMod),
     /** @type {string[]} */
     rules: weapon.lineRules ?? [],

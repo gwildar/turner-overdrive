@@ -1,0 +1,260 @@
+{
+  "name": "Renegade Crowns",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "renegade-crowns",
+  "characters": [],
+  "core": [],
+  "special": [],
+  "rare": [
+    {
+      "name_en": "Border Princes Brigands",
+      "name_cn": "边境亲王领盗贼",
+      "name_de": "Briganten der Grenzgrafschaften",
+      "name_es": "Border Princes Brigands",
+      "name_fr": "Brigands des Principautés Frontalières",
+      "id": "border-princes-brigands.ipvktzsw",
+      "magicItemsArmy": "kingdom-of-bretonnia",
+      "points": 4,
+      "minimum": 10,
+      "maximum": 0,
+      "command": [
+        {
+          "name_en": "Desperado (champion)",
+          "name_cn": "匪首(冠军)",
+          "name_de": "Rädelsführer",
+          "name_es": "Desperado (champion)",
+          "name_fr": "Desperado (champion)",
+          "points": 7,
+          "magic": {
+            "types": ["weapon", "armor", "talisman", "enchanted-item"],
+            "maxPoints": 50
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_fr": "Porte-étendard",
+          "name_de": "Standartenträger",
+          "name_es": "Standard bearer",
+          "points": 5,
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_fr": "Musicien",
+          "name_de": "Musiker",
+          "name_es": "Musician",
+          "points": 5,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons",
+          "name_cn": "单手武器",
+          "name_de": "Handwaffen",
+          "name_es": "Hand weapons",
+          "name_fr": "Armes de base",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "id": 0
+        }
+      ],
+      "armor": [
+        {
+          "name_en": "Light armour",
+          "name_cn": "轻甲",
+          "name_de": "Leichte Rüstung",
+          "name_fr": "Armure légère",
+          "name_es": "Light armour",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "activeDefault": true,
+          "id": 0
+        }
+      ],
+      "options": [
+        {
+          "name_en": "Additional hand weapon",
+          "name_cn": "额外单手武器",
+          "name_de": "zusätzliche Handwaffe",
+          "name_fr": "Arme de base additionnelle",
+          "name_es": "Additional hand weapon",
+          "points": 2,
+          "stackable": true,
+          "id": 0,
+          "stackableCount": 5
+        },
+        {
+          "name_en": "Shields",
+          "name_cn": "盾牌",
+          "name_de": "Schild",
+          "name_fr": "Boucliers",
+          "name_es": "Shields",
+          "points": 1,
+          "stackable": true,
+          "id": 1,
+          "stackableCount": 4
+        },
+        {
+          "name_en": "Pistols",
+          "name_cn": "手枪",
+          "name_de": "Pistole",
+          "name_es": "Pistols",
+          "name_fr": "Pistolets",
+          "points": 2,
+          "stackable": true,
+          "id": 2,
+          "stackableCount": 3
+        },
+        {
+          "name_en": "Blunderbusses",
+          "name_cn": "喇叭枪",
+          "name_de": "Donnerbüchse",
+          "name_es": "Blunderbusses",
+          "name_fr": "Tromblons",
+          "points": 4,
+          "stackable": true,
+          "id": 3,
+          "stackableCount": 2
+        },
+        {
+          "name_en": "Crossbows",
+          "name_cn": "十字弩",
+          "name_de": "Armbrust",
+          "name_es": "Crossbows",
+          "name_fr": "Arbalètes",
+          "points": 3,
+          "stackable": true,
+          "id": 4,
+          "stackableCount": 1
+        },
+        {
+          "name_en": "Formation",
+          "name_cn": "阵型",
+          "name_de": "Formation",
+          "name_fr": "Formation",
+          "name_es": "Formation",
+          "points": 0,
+          "active": true,
+          "alwaysActive": true,
+          "options": [
+            {
+              "name_en": "Open Order",
+              "name_cn": "开放阵型",
+              "name_it": "Formazione Aperta",
+              "name_de": "Offene Ränge",
+              "name_fr": "Ordre Dispersé",
+              "points": 0,
+              "active": true,
+              "perModel": true,
+              "exclusive": true
+            },
+            {
+              "name_en": "Close Order",
+              "name_cn": "紧密阵型",
+              "name_it": "Close Order",
+              "name_de": "Close Order",
+              "name_fr": "Ordre Serré",
+              "points": 0,
+              "perModel": true,
+              "exclusive": true,
+              "notes": {
+                "name_en": "0-1 Close Order per 1000 points",
+                "name_cn": "0-1 Close Order per 1000 points",
+                "name_fr": "0-1 Ordre Serré par tranche de 1000 points"
+              }
+            },
+            {
+              "name_en": "Skirmishers",
+              "name_cn": "散兵",
+              "name_de": "Plänkler",
+              "name_fr": "Tirailleurs",
+              "points": 0,
+              "perModel": true,
+              "exclusive": true,
+              "notes": {
+                "name_en": "0-1 Skirmishers per 1000 points",
+                "name_cn": "0-1 Skirmishers per 1000 points",
+                "name_fr": "0-1 Tirailleurs par tranche de 1000 points"
+              }
+            }
+          ],
+          "id": 5
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_es": "Ambushers",
+          "name_fr": "Embusqueurs",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "If Skirmishers",
+            "name_cn": "若为散兵",
+            "name_de": "Wenn Plänkler",
+            "name_fr": "Si Tirailleurs",
+            "name_es": "If Skirmishers"
+          },
+          "id": 6
+        },
+        {
+          "name_en": "Scouts",
+          "name_cn": "侦察",
+          "name_de": "Kundschafter",
+          "name_es": "Scouts",
+          "name_fr": "Éclaireurs",
+          "points": 1,
+          "perModel": true,
+          "notes": {
+            "name_en": "If Skirmishers",
+            "name_cn": "若为散兵",
+            "name_de": "Wenn Plänkler",
+            "name_fr": "Si Tirailleurs",
+            "name_es": "If Skirmishers"
+          },
+          "id": 7
+        },
+        {
+          "name_en": "+1 to Weapon Skill",
+          "name_cn": "+1武器技能",
+          "name_de": "+1 to Weapon Skill",
+          "name_fr": "+1 à la Capacité de Combat",
+          "name_es": "+1 to Weapon Skill",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 unit for each character with the Wandering Diestro Infamous Origin",
+            "name_cn": "每有一个游荡决斗家恶名起源角色则0-1单位",
+            "name_fr": "0-1 unité pour chaque personnage avec l’Origine d’Exilé le Diestro Errant"
+          },
+          "id": 8
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Horde, Impetuous, Levies, Motley Crew, Open Order, Warband",
+        "name_cn": "部群, 鲁莽, 炮灰, 散兵游勇, 开放阵型, 战帮",
+        "name_de": "Horde, Impetuous, Levies, Motley Crew, Open Order, Warband",
+        "name_es": "Horde, Impetuous, Levies, Motley Crew, Open Order, Warband",
+        "name_fr": "Horde, Impétueux, Conscrits, Bande Hétéroclite, Ordre Dispersé, Bande de Guerre"
+      },
+      "strength": 20
+    }
+  ],
+  "mercenaries": [],
+  "allies": [],
+  "id": "jrtfin",
+  "armyComposition": "renegade-crowns",
+  "compositionRule": "open-war"
+}

@@ -218,7 +218,11 @@ function championProfiles(unit, champions, rankAndFile) {
     ws: plus("WS", champion.WS || rankAndFile.ws),
     s: plus("S", champion.S || rankAndFile.s),
     a: plus("A", champion.A || "?"),
-    weapons: ownWeapons || rankAndFile.weapons,
+    // not the weapons only some of the rank and file carry (×5): the
+    // list doesn't say if the champion is one of them
+    weapons:
+      ownWeapons ||
+      rankAndFile.weapons.filter((/** @type {any} */ w) => !w.models),
     tags,
   }));
 }

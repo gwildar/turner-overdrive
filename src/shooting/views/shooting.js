@@ -104,7 +104,9 @@ function weaponLine(r, group) {
         ]
       : []),
   ];
-  const label = r.crewName ? `${w.name} (${r.crewName})` : w.name;
+  // how many models carry it, when not all (a Motley Crew's 3 pistols)
+  const models = "models" in w && w.models ? ` ×${w.models}` : "";
+  const label = `${r.crewName ? `${w.name} (${r.crewName})` : w.name}${models}`;
   return {
     cells,
     // a magic weapon's name opens its item, on every step

@@ -29,6 +29,7 @@ import { displayUnitName } from "../utils/unit-name.js";
 import { withoutArmyTag } from "../utils/kit.js";
 import {
   commandFlagsOf,
+  withCountedWeapons,
   kitOf,
   listItemsOf,
   listKitSplit,
@@ -162,12 +163,12 @@ function unitFromList(u, ruleset = CORE_RULESET, army = "") {
     { equipment, byModel, stats, rulesText, magicItems, mount },
     ruleset,
   );
-  // Dwarf runes, inscribed on its weapon (parsers/runes.js)
+  // Dwarf runes, inscribed on its weapon (parsers/runes.js), and the
+  // weapons some of its models carry ("Any model may take…")
   const runic = applyRunes({
     items: u.items,
     magicItems,
-    weapons,
-    shootingWeapons,
+    ...withCountedWeapons(u, { weapons, shootingWeapons }, ruleset, army),
   });
 
   /** @type {Omit<import("../types").Unit, "unitStrength">} */

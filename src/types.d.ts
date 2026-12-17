@@ -734,6 +734,7 @@ export interface ResolvedWeapon {
   bonusAttacks?: number | string;
   /** Hits automatically: no roll To Hit, so no WS */
   autoHit?: boolean;
+  /** Its profiles, each a row; the unit chooses one (a polearm) */
   profiles?: WeaponProfile[] | null;
   /** Read from its rules at import (withRuleFlags): shown as tags */
   magicalAttacks?: boolean;
@@ -744,8 +745,6 @@ export interface ResolvedWeapon {
   optionalAttacks?: number;
   /** One of a weapon's profiles (a polearm's): the weapon it's from */
   choiceOf?: string;
-  /** Its profiles, each a row; the unit chooses one (a polearm) */
-  profiles?: { name: string; s: string; ap?: string; rules?: string[] }[];
   /** What's different in a given army's list */
   byArmy?: Record<string, any>;
 }

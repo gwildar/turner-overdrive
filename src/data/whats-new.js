@@ -19,6 +19,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Kit only some of a unit's models carry (Old World Builder's counts: 3 Pistols, 8 Great weapons) shows on the combat card, the shooting panel and the army list sheet, with how many carry it.`,
   `An Empire Engineer from a Battle Builder list has the Empire Engineer's profile, not the Dwarf Engineer's.`,
   `A Plague Drone's Rot Fly fights with hand weapons, not the Vampire Counts' AP -1 Filth-encrusted Claws.`,
   `Renegade Daemons (v1.5.2.1 draft): a Rot Fly may make all its attacks with its Venom Sting, not just one a turn.`,

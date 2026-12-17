@@ -5,7 +5,7 @@
 
 import { RANGED_WEAPONS, COMBAT_WEAPONS } from "../../data/weapons.js";
 import { ARMOUR } from "../../data/equipment.js";
-import { resolveWeapons } from "../weapons.js";
+import { resolveWeapons, resolveShootingWeapons } from "../weapons.js";
 import { resolveSpecialRules, resolveStats, itemKey } from "../resolve.js";
 import {
   withoutArmyTag,
@@ -150,9 +150,9 @@ const namesKit = (name) => {
   const lower = withoutArmyTag(name).toLowerCase();
   return [COMBAT_WEAPONS, RANGED_WEAPONS, ARMOUR].some((table) =>
     Object.keys(table).some((k) =>
-      new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}s?\\b`).test(
-        lower,
-      ),
+      new RegExp(
+        `\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:e?s)?\\b`,
+      ).test(lower),
     ),
   );
 };
@@ -176,6 +176,10 @@ export function kitOf(u, stats) {
   return [
     ...pieces([...equipment, ...u.armour]),
     ...pieces(u.options).filter(namesKit),
+    // kit some of its models carry: "Pistols ×3"
+    ...(u.counted ?? [])
+      .filter((c) => namesKit(c.name))
+      .map((c) => `${c.name} ×${c.count}`),
   ].filter(
     (p) =>
       !MAGIC_ITEM_NAMES.has(itemKey(p)) &&
@@ -206,4 +210,31 @@ export function listKitSplit(u, stats) {
   if (u.equipment.length === 0 && stats.length === 1 && stats[0]?.equipment)
     equipment.push(...stats[0].equipment);
   return { shared, equipment, byModel };
+}
+
+/**
+ * The unit's weapons, then those some of its models carry, each saying
+ * how many (a Motley Crew's 5 additional hand weapons, 3 pistols); not a
+ * weapon the whole unit has
+ * @param {import("../../types").ListUnit} u
+ * @param {{ weapons: import("../../types").ResolvedWeapon[], shootingWeapons: import("../../types").ResolvedShootingWeapon[] }} whole - the unit's own
+ * @param {import("../resolve.js").Ruleset} ruleset
+ * @param {string} army
+ */
+export function withCountedWeapons(u, whole, ruleset, army) {
+  const weapons = [...whole.weapons];
+  const shootingWeapons = [...whole.shootingWeapons];
+  for (const { name, count } of u.counted ?? []) {
+    const lower = name.toLowerCase();
+    // only a name a weapon has: resolveWeapons gives a model with none a
+    // hand weapon
+    if (Object.keys(ruleset.combatWeapons).some((k) => lower.includes(k)))
+      for (const w of resolveWeapons([name], [], ruleset, { army }))
+        if (!weapons.some((x) => x.name === w.name))
+          weapons.push({ ...w, models: count });
+    for (const w of resolveShootingWeapons([name], ruleset))
+      if (!shootingWeapons.some((x) => x.name === w.name))
+        shootingWeapons.push({ ...w, models: count });
+  }
+  return { weapons, shootingWeapons };
 }

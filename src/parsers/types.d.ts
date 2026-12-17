@@ -11,6 +11,8 @@ export interface OwbOption {
   points?: number;
   /** Its points are for each model */
   perModel?: boolean;
+  /** Taken by some of the models, a count of them (stackableCount) */
+  stackable?: boolean;
   /** Taken this many times (its points each time), whether or not active */
   stackableCount?: number;
   /** Options under this one (a Wizard's level under "Wizard") */

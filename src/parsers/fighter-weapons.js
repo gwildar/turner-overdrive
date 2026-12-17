@@ -148,6 +148,7 @@ function matchRiderWeapons(unit) {
           notes: weapon.notes ?? [],
           attacks: weapon.attacks || null,
           reservedAttacks: weapon.reservedAttacks || null,
+          ...(weapon.models ? { models: weapon.models } : {}),
           ...(weapon.optionalAttacks
             ? { optionalAttacks: weapon.optionalAttacks }
             : {}),

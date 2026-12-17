@@ -3,6 +3,7 @@ import { canShoot, normaliseRuleName } from "../../utils/rules.js";
 import { getRuleset } from "../../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
 import { activeEffects } from "./effects.js";
+import { troopTypesOf } from "../../utils/unit-profile.js";
 
 /**
  * Whether any of a unit's companions are left (Orion's Hounds)
@@ -90,7 +91,7 @@ function injectTerrorFear(unitRules) {
  * @param {import("../../types").Unit} unit
  */
 function injectUnitTroopTypeRules(unitRules, unit) {
-  const troopType = unit.stats?.[0]?.troopType?.[0];
+  const troopType = troopTypesOf(unit)[0];
   if (!troopType) return;
   const rules = TROOP_TYPE_RULES[troopType] || [];
   for (const rule of rules) {

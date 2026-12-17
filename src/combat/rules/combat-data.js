@@ -29,6 +29,7 @@ import {
   formationsOf,
   characterFormation,
 } from "../../core/rules/formations.js";
+import { mainProfile } from "../../utils/unit-profile.js";
 
 /**
  * What a unit carries into combat, worked out when the army was read (or
@@ -192,8 +193,9 @@ export function getUnitLd(u) {
 // Returns null when there is only one distinct Ld value.
 /** @param {import("../../types").Unit} u */
 export function getCrewedLds(u) {
-  if (!u.stats || u.stats.length < 2 || !u.stats[0].crewed) return null;
-  const beastLd = u.stats[0].Ld && u.stats[0].Ld !== "-" ? u.stats[0].Ld : null;
+  const beast = mainProfile(u);
+  if (!beast?.crewed || u.stats.length < 2) return null;
+  const beastLd = beast.Ld && beast.Ld !== "-" ? beast.Ld : null;
   /** @type {string | null} */
   let crewLd = null;
   for (let i = 1; i < u.stats.length; i++) {
@@ -291,7 +293,7 @@ export function staticCombatResult(
  */
 function detachmentProfiles(unit) {
   return (unit.detachments || []).map((d) => {
-    const dStats = d.stats?.[0];
+    const dStats = mainProfile(d);
     return {
       name: d.name,
       strength: d.strength,
@@ -375,10 +377,14 @@ function joinedCharacterProfile(char, host, army, game) {
  *   (else the saved one)
  */
 export function defenceOf(unit, joined, army, game = currentGame()) {
-  const stats = unit.stats?.[0];
+  const stats = mainProfile(unit);
   const mount = unit.mount ?? null;
   const isRiddenMonster = isBigMount(mount);
-  const tw = mountedTW(parseInt(stats?.T) || 0, parseInt(stats?.W) || 0, mount);
+  const tw = mountedTW(
+    parseInt(stats?.T ?? "") || 0,
+    parseInt(stats?.W ?? "") || 0,
+    mount,
+  );
   const mr = Math.min(
     0,
     ...[
@@ -589,7 +595,7 @@ export function buildCombatEntries(army, game = currentGame()) {
   for (const unit of army.units) {
     if (isCharacter(unit) && isJoined(unit.id)) continue;
     const basics = cardBasics(unit, joinedTo(unit.id), army, game);
-    const stats = unit.stats?.[0];
+    const stats = mainProfile(unit);
     entries.push(
       stats ? unitCard(unit, basics) : unitWithoutStatsCard(unit, basics),
     );

@@ -132,3 +132,22 @@ describe("types live with their domain", () => {
     expect(wrong).toEqual([]);
   });
 });
+
+describe("message chains", () => {
+  it("only utils/unit-profile.js reaches into a unit's profiles", () => {
+    const code = appCode().filter(
+      ({ file }) =>
+        !file.startsWith("src/parsers/") &&
+        file !== "src/utils/unit-profile.js",
+    );
+    expect(code.length).toBeGreaterThan(50);
+    const reach = code.flatMap(({ file, text }) =>
+      text
+        .split("\n")
+        .map((l, i) => ({ l, at: `${file}:${i + 1}` }))
+        .filter(({ l }) => /\bstats(\?\.)?\[\d\]/.test(l))
+        .map(({ at }) => at),
+    );
+    expect(reach).toEqual([]);
+  });
+});

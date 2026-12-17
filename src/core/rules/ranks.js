@@ -12,6 +12,7 @@ import { troopTypeEntry, troopTypeIn } from "../../data/troop-types.js";
 import { isCharacter } from "./characters.js";
 import { formationNow, formationsOf } from "./formations.js";
 import { currentGame } from "../../state.js";
+import { troopTypesOf } from "../../utils/unit-profile.js";
 
 /**
  * A model's troop type ("RI", "HC"…), ignoring the character marker
@@ -19,8 +20,7 @@ import { currentGame } from "../../state.js";
  * @returns {string | null}
  */
 export function troopTypeOf(unit) {
-  const types = unit.stats?.[0]?.troopType ?? [];
-  return troopTypeIn(types);
+  return troopTypeIn(troopTypesOf(unit));
 }
 
 const INFANTRY = new Set(["RI", "HI", "MI"]);

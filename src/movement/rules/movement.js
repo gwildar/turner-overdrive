@@ -3,6 +3,7 @@
  */
 import { hasRule } from "../../utils/rules.js";
 import { isDiceMovement } from "../../parsers/resolve.js";
+import { mainProfile } from "../../utils/unit-profile.js";
 
 /**
  * A random mover's dice (Random Movement): `null` if the unit moves
@@ -36,7 +37,7 @@ export function randomMovement(unit) {
  */
 export function baseMovement(unit) {
   if (unit.mount) return unit.mount.m;
-  const own = unit.stats?.[0]?.M;
+  const own = mainProfile(unit)?.M;
   if (own && own !== "-") return Number(own);
   const mountLine = (unit.stats ?? [])
     .slice(1)

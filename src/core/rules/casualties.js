@@ -15,16 +15,17 @@ import { joinedCharacters } from "./characters.js";
 import { isBigMount, mountedTW } from "../../parsers/mounts.js";
 import { companionsOf, companionUS } from "../../parsers/unit-strength.js";
 import { hasRule } from "../../utils/rules.js";
+import { mainProfile } from "../../utils/unit-profile.js";
 
 /**
  * A single model's starting Wounds (a ridden monster's with its mount's)
  * @param {import("../../types").Unit} unit
  */
 function startingWounds(unit) {
-  const stats = unit.stats?.[0];
-  const w = parseInt(stats?.W) || 1;
+  const stats = mainProfile(unit);
+  const w = parseInt(stats?.W ?? "") || 1;
   if (!isBigMount(unit.mount)) return w;
-  return mountedTW(parseInt(stats?.T) || 0, w, unit.mount).w || w;
+  return mountedTW(parseInt(stats?.T ?? "") || 0, w, unit.mount).w || w;
 }
 
 /**

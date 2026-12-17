@@ -2,6 +2,7 @@
  * Whether a unit or weapon has a rule, by its id or name as the list writes it
  */
 import { findRule } from "../data/special-rules.js";
+import { isWarMachine } from "./unit-profile.js";
 
 /**
  * @param {string} name
@@ -66,7 +67,7 @@ export function hasRule(unit, id) {
  * @param {string} ruleName
  */
 export function isMachineWeaponRule(unit, ruleName) {
-  if (!unit.stats?.[0]?.troopType?.includes("WM")) return false;
+  if (!isWarMachine(unit)) return false;
   /** @param {string} n */
   const base = (n) => normaliseRuleName(String(n)).toLowerCase();
   const target = base(ruleName);

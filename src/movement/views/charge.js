@@ -19,6 +19,7 @@ import {
   detectChargeMods,
   fearImmunity,
 } from "../rules/charge.js";
+import { isWarMachine } from "../../utils/unit-profile.js";
 
 /** A charge modifier's colour, as a tint */
 /** @type {Record<string, import("../../widgets/types").Tint>} */
@@ -151,12 +152,7 @@ function chargeRow(
 export function chargeView(army, { folded = false } = {}) {
   const { isJoined, joinedTo } = joinedCharacters(army);
   const rows = army.units
-    .filter(
-      (u) =>
-        !isJoined(u.id) &&
-        !u.stats?.[0]?.troopType?.includes("WM") &&
-        !randomMovement(u),
-    )
+    .filter((u) => !isJoined(u.id) && !isWarMachine(u) && !randomMovement(u))
     .map((u) => chargeRowOf(u, joinedTo(u.id)))
     .sort((a, b) => b.maxCharge - a.maxCharge);
   if (rows.length === 0) return null;

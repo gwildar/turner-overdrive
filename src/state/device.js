@@ -13,7 +13,7 @@ import { KEYS, load, save } from "./storage.js";
  * don't need it. The saved-army library (IndexedDB, library.js) isn't
  * affected.
  */
-export const STORAGE_VERSION = "13";
+export const STORAGE_VERSION = "14";
 
 /**
  * @returns {string | null}

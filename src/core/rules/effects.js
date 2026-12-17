@@ -28,11 +28,25 @@ export const isMonster = (unit) =>
   isMonsterType(unit.mount?.troopType);
 
 /**
- * Whether an effect still applies now
+ * A turn's place in the game: 0 for the first turn of round 1, 1 for the
+ * second, 2 for the first of round 2 and so on
+ * @param {number} round
+ * @param {boolean} opponentTurn
+ * @param {import("../../state.js").GameState["firstTurn"]} firstTurn
+ */
+const turnNumber = (round, opponentTurn, firstTurn) =>
+  (round - 1) * 2 + (opponentTurn === (firstTurn === "opponent") ? 0 : 1);
+
+/**
+ * Whether an effect applies on the turn shown (not before the turn it was
+ * recorded in: stepping back past it hides it)
  * @param {ActiveEffect} e
  * @param {import("../../state.js").GameState} game
  */
 export function isActive(e, game) {
+  const { firstTurn } = game;
+  const now = turnNumber(game.round, game.isOpponentTurn, firstTurn);
+  if (now < turnNumber(e.round, e.opponentTurn, firstTurn)) return false;
   // these last until you end them
   if (e.until === "dispelled" || e.until === "moves") return true;
   const round = game.round;
@@ -63,7 +77,7 @@ const isLive = (id, game) => (/** @type {ActiveEffect} */ x) =>
  * Every recorded effect with one more (replacing the same ability or spell
  * from the same source, if it's in play): for the caller to save. Ended
  * ones are kept, so stepping back into their turn brings them back
- * @param {Omit<ActiveEffect, "id" | "round">} e
+ * @param {Omit<ActiveEffect, "id" | "round" | "opponentTurn">} e
  * @param {import("../../state.js").GameState} game
  * @returns {ActiveEffect[]}
  */
@@ -71,7 +85,7 @@ export function withEffect(e, game) {
   const id = `${e.source}:${e.ownerId}:${e.name}`;
   return [
     ...game.activeEffects.filter((x) => !isLive(id, game)(x)),
-    { ...e, id, round: game.round },
+    { ...e, id, round: game.round, opponentTurn: game.isOpponentTurn },
   ];
 }
 

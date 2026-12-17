@@ -124,8 +124,8 @@ describe("the active library entry and a game in progress", () => {
     expect(getActiveLibraryId()).toBeNull();
   });
 
-  it("the storage version is 13", () => {
-    expect(STORAGE_VERSION).toBe("13");
+  it("the storage version is 14", () => {
+    expect(STORAGE_VERSION).toBe("14");
   });
 
   it("a full wipe of saved games leaves the army library", async () => {

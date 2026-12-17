@@ -72,6 +72,8 @@ const UNIT_KEYS = {
   "tow/dwarfen-mountain-holds/cannon": "cannon-dwarfs",
   "tow/dwarfen-mountain-holds/dwarf-engineer": "engineer",
   "tow/dwarfen-mountain-holds/dwarf-engineer-sappers": "engineer-sapper",
+  // "engineer" is the Dwarf Engineer's key
+  "tow/empire-of-man/engineer": "empire-engineer",
   "tow/empire-of-man/great-cannon": "great-cannon-empire",
   "tow/empire-of-man/mortar": "mortar-empire",
   "tow/kingdom-of-bretonnia/sergeants-at-arms": "sergeant-at-arms",

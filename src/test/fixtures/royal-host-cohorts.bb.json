@@ -1,0 +1,74 @@
+{
+  "id": "66662379-b74e-4d31-881e-f9d6e0bd1e01",
+  "name": "Tomb Kings of Khemri 2000",
+  "factionId": "tow/tomb-kings-of-khemri",
+  "forceTemplateId": "tow/tomb-kings-of-khemri/nehekharan-royal-hosts",
+  "pointsLimit": 2000,
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.4"
+  },
+  "units": [
+    {
+      "id": "4421ed44-8ac4-40da-bf38-5ea3e3183294",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-cavalry-cohorts",
+      "quantity": 12,
+      "modelQuantities": {
+        "skeleton-cavalry-cohorts/royal-host-horseman": 6,
+        "skeleton-cavalry-cohorts/royal-host-horse-archer": 6
+      },
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-cavalry-cohorts-horsemen-armour",
+          "optionId": "light-armour-shields"
+        },
+        {
+          "groupId": "skeleton-cavalry-cohorts-archers-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "skeleton-cavalry-cohorts-horsemen-weapons",
+          "optionId": "cavalry-spears"
+        },
+        {
+          "groupId": "skeleton-cavalry-cohorts-archers-weapons",
+          "optionId": "warbows"
+        },
+        {
+          "groupId": "skeleton-cavalry-cohorts-counter-charge",
+          "optionId": "counter-charge"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "36c1a448-d65c-47f7-ab76-21023dd954fd",
+      "unitEntryId": "tow/tomb-kings-of-khemri/skeleton-infantry-cohorts",
+      "quantity": 22,
+      "modelQuantities": {
+        "skeleton-infantry-cohorts/royal-host-warrior": 11,
+        "skeleton-infantry-cohorts/royal-host-archer": 11
+      },
+      "selectedOptions": [
+        {
+          "groupId": "skeleton-infantry-cohorts-light-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "skeleton-infantry-cohorts-warrior-shields",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "skeleton-infantry-cohorts-warrior-weapons",
+          "optionId": "thrusting-spears"
+        },
+        {
+          "groupId": "skeleton-infantry-cohorts-archer-weapons",
+          "optionId": "warbows"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "builderEditedAt": "2026-12-17T13:50:05.209Z"
+}

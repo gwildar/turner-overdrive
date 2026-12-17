@@ -12,12 +12,14 @@
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS } from "../data/weapons.js";
 import { wizardLevelIn } from "./list/casting.js";
+import { singular } from "../utils/kit.js";
 
 /**
  * A unit in a .bb.json list: its catalog entry, size, and what was picked
  * @typedef {{ unitEntryId: string, quantity?: number, customName?: string,
  *   categoryOverride?: string, traitIds?: string[],
- *   selectedOptions?: { groupId: string, optionId: string }[] }} BbListUnit
+ *   modelQuantities?: Record<string, number>,
+ *   selectedOptions?: { groupId: string, optionId: string, quantity?: number }[] }} BbListUnit
  */
 
 /** @param {any} json */
@@ -178,11 +180,62 @@ function compositionOf(forceTemplateId, army) {
 }
 
 /**
+ * Kit a group gives some of a unit's models, named for them as an Old World
+ * Builder list does ("Warbows (Archers)", "Great weapon (Borri Forkbeard)"),
+ * so it goes to their profile: the group's id names the models
+ * ("skeleton-infantry-cohorts-archer-weapons"), a profile it counts or one
+ * of its command group (Borri)
+ * @param {string} kit
+ * @param {string} groupId
+ * @param {import("../types").ListUnit} unit - its counted profiles so far
+ * @param {any} entry - its catalog entry: its command options
+ */
+function ownersKit(kit, groupId, unit, entry) {
+  const words = groupId.split("-");
+  const word = words.at(-2) ?? "";
+  const one = singular(word);
+  // not the unit's own name ("chaos-marauders-marauders-weapons")
+  if (words.slice(0, -2).some((w) => singular(w) === one)) return kit;
+  const named =
+    // a profile it counts ("royal host archer")
+    (unit.counted ?? []).some((c) =>
+      singular(c.name.toLowerCase()).endsWith(` ${one}`),
+    ) ||
+    // a command model, by first name ("borri-forkbeard")
+    Object.values(entry.g).some(
+      (/** @type {any} */ g) =>
+        g.l === "command" &&
+        Object.keys(g.o).some((id) => id.startsWith(`${word}-`)),
+    );
+  if (!named) return kit;
+  const owner = word.charAt(0).toUpperCase() + word.slice(1);
+  return kit
+    .split(/,\s*/)
+    .map((k) => `${k} (${owner})`)
+    .join(", ");
+}
+
+/**
+ * What an option is: its group's kind, or armour or a weapon by its kit. A
+ * command group member is one, whatever kit the catalog lists with it
+ * (Battle Builder gives the Mounted Yeomen's musician a shield)
+ * @param {any} group
+ * @param {any} opt
+ */
+const kindOf = (group, opt) =>
+  !opt.e?.length || group.l === "mount" || group.l === "command"
+    ? group.l
+    : opt.e.every((/** @type {string} */ e) => ARMOUR_RE.test(e))
+      ? "armour"
+      : "weapon";
+
+/**
  * One option a Battle Builder unit takes, added to the unit: its mount,
  * command, armour, kit, lore or upgrade, and its points
  * @param {import("../types").ListUnit} unit - changed in place
  * @param {any} entry - the unit's catalog entry
- * @param {{ groupId: string, optionId: string }} sel - the option picked
+ * @param {{ groupId: string, optionId: string, quantity?: number }} sel -
+ *   the option picked (how many models take it, if some do)
  * @param {{ strength: number, army: string }} of - the unit's size and army
  * @returns {number | null} the Wizard level the option gives, if any
  */
@@ -190,17 +243,20 @@ function withOption(unit, entry, sel, { strength, army }) {
   const group = entry.g[sel.groupId];
   const opt = group?.o[sel.optionId];
   if (!opt) return null; // an option from an older catalog version
+  // taken by some of its models, each paid for: 2 Additional Hand Weapons
+  if (sel.quantity) {
+    (unit.counted ??= []).push({ name: opt.n, count: sel.quantity });
+    unit.points += (opt.c || 0) * sel.quantity;
+    return null;
+  }
   const cost = (opt.c || 0) * (opt.pm ? strength : 1);
-  const kitName = (opt.e?.length ? opt.e : [opt.n]).join(", ");
-  // a command group member is one, whatever kit the catalog lists with
-  // it (Battle Builder gives the Mounted Yeomen's musician a shield)
-  const kind =
-    !opt.e?.length || group.l === "mount" || group.l === "command"
-      ? group.l
-      : opt.e.every((/** @type {string} */ e) => ARMOUR_RE.test(e))
-        ? "armour"
-        : "weapon";
-  switch (kind) {
+  const kitName = ownersKit(
+    (opt.e?.length ? opt.e : [opt.n]).join(", "),
+    sel.groupId,
+    unit,
+    entry,
+  );
+  switch (kindOf(group, opt)) {
     case "mount":
       if (sel.optionId !== "on-foot") {
         unit.mount ??= opt.n;
@@ -306,6 +362,17 @@ function withTraits(unit, u, { catalog, template }, strength) {
  */
 
 /**
+ * A profile's name from its modelQuantities key:
+ * "skeleton-infantry-cohorts/royal-host-warrior" is "Royal Host Warrior"
+ * @param {string} key
+ */
+const profileName = (key) =>
+  (key.split("/").pop() ?? key)
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
+/**
  * One unit of a Battle Builder list as the app's list format
  * @param {BbListUnit} u - the list's unit: its entry id, options and traits
  * @param {any} entry - its catalog entry, as the force template changes it
@@ -340,6 +407,9 @@ function bbUnit(u, entry, index, list) {
     wizardLevel: null,
     detachments: [],
   };
+  // the models of each profile it counts (a cohort's 11 Warriors)
+  for (const [key, count] of Object.entries(u.modelQuantities ?? {}))
+    (unit.counted ??= []).push({ name: profileName(key), count });
   /** @type {number | null} */
   let level = null;
   for (const sel of u.selectedOptions || []) {

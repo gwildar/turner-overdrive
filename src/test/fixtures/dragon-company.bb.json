@@ -1,0 +1,58 @@
+{
+  "id": "e1f708ec-9c09-4441-8fa3-554e243bebe0",
+  "name": "Dwarfen Mountain Holds 2000",
+  "factionId": "tow/dwarfen-mountain-holds",
+  "forceTemplateId": "tow/dwarfen-mountain-holds/grand-army",
+  "pointsLimit": 2000,
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.4"
+  },
+  "units": [
+    {
+      "id": "733f7bab-3196-4439-8fad-3156c695c185",
+      "unitEntryId": "tow/dwarfen-mountain-holds/prince-ulthers-dragon-company",
+      "quantity": 14,
+      "selectedOptions": [
+        {
+          "groupId": "prince-ulthers-dragon-company-command",
+          "optionId": "prince-ulther-stonehammer"
+        },
+        {
+          "groupId": "prince-ulthers-dragon-company-command",
+          "optionId": "borri-forkbeard"
+        },
+        {
+          "groupId": "prince-ulthers-dragon-company-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "prince-ulthers-dragon-company-command",
+          "optionId": "musician"
+        },
+        {
+          "groupId": "prince-ulthers-dragon-company-default-equipment",
+          "optionId": "hand-weapons"
+        },
+        {
+          "groupId": "prince-ulthers-dragon-company-default-equipment",
+          "optionId": "brace-of-pistols"
+        },
+        {
+          "groupId": "prince-ulthers-dragon-company-borri-weapon",
+          "optionId": "great-weapon"
+        },
+        {
+          "groupId": "prince-ulthers-dragon-company-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "prince-ulthers-dragon-company-default-armour",
+          "optionId": "shields"
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "builderEditedAt": "2026-12-17T13:49:20.493Z"
+}

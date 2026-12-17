@@ -4,6 +4,7 @@
  * "Third Giant Wolf" per chariot). The unit's data says which profile each
  * counts (countedBy), so nothing here knows a unit by name.
  */
+import { singular } from "../../utils/kit.js";
 
 /**
  * The counted options that give a profile its models
@@ -12,7 +13,20 @@
  */
 const countsFor = (line, counted) =>
   counted.filter((c) =>
-    (line.countedBy ?? []).some((w) => c.name.toLowerCase().includes(w)),
+    (line.countedBy ?? []).some((w) =>
+      singular(c.name.toLowerCase()).includes(singular(w)),
+    ),
+  );
+
+/**
+ * A count of one of the unit's profiles ("Royal Host Warrior": Battle
+ * Builder's modelQuantities), not kit
+ * @param {import("../../types").CountedOption} c
+ * @param {import("../../data/types").UnitProfile[]} stats
+ */
+const namesProfile = (c, stats) =>
+  stats.some(
+    (l) => singular(l.Name.toLowerCase()) === singular(c.name.toLowerCase()),
   );
 
 /**
@@ -76,7 +90,17 @@ export function countedModelsOf(u, stats) {
   let added = 0;
   const listed = Math.max(u.strength, stats[0]?.baseModels ?? 0);
   if (!stats.some((l) => l.countedBy))
-    return { stats, size: listed, kit, used };
+    return {
+      stats,
+      size: listed,
+      kit,
+      used,
+      // not a count of one of its profiles (a Warherd's 10 Gor): models
+      kitCounts: {
+        counted: (u.counted ?? []).filter((c) => !namesProfile(c, stats)),
+        strength: listed,
+      },
+    };
   // Battle Builder lists don't count models, but give the unit's size: a
   // profile that adds models has the ones the others don't take
   if (!counted)
@@ -85,6 +109,7 @@ export function countedModelsOf(u, stats) {
       size: listed,
       kit,
       used,
+      kitCounts: { counted: [], strength: listed },
     };
   const lines = stats.flatMap((line) => {
     if (!line.countedBy) return [line];
@@ -105,5 +130,15 @@ export function countedModelsOf(u, stats) {
   });
   // a cohort is its counted models; else they're beside the list's size
   const size = stats[0]?.sizeFromCounts ? added : listed + added;
-  return { stats: keepingExtras(lines, stats), size, kit, used };
+  return {
+    stats: keepingExtras(lines, stats),
+    size,
+    kit,
+    used,
+    // its counts that are kit, not models, of its models
+    kitCounts: {
+      counted: counted.filter((c) => !used.has(c.name)),
+      strength: size,
+    },
+  };
 }

@@ -26,3 +26,14 @@ export const withoutFootnote = (name) => name.replace(/^\*+|\*+$/g, "").trim();
  */
 export const withoutBrackets = (name) =>
   name.replace(/\s*\([^)]*\)/g, "").trim();
+
+/**
+ * Words in the singular, as list kit names a profile: "horsemen" a
+ * horseman, "archers" an archer
+ * @param {string} text
+ */
+export const singular = (text) =>
+  text
+    .split(" ")
+    .map((w) => w.replace(/men$/, "man").replace(/s$/, ""))
+    .join(" ");

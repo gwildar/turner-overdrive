@@ -11,6 +11,16 @@ import { version } from "../../package.json";
 import { checkFeedback, MAX_LENGTH } from "../feedback-rules.js";
 import { screenFrame, backHeader } from "../widgets/screen.js";
 
+/** The screen's own state: it lasts from one render to the next */
+const ui = {
+  /** The Turnstile widget on screen, once rendered */
+  widgetId: /** @type {string | null} */ (null),
+  /** Whether the check failed to load, until it's tried again */
+  failed: false,
+  /** Keeps Send's label in step with the connection; one at a time */
+  connectionListener: /** @type {(() => void) | null} */ (null),
+};
+
 /**
  * Turnstile's public site key for turner-overdrive.fun and its previews
  * (the widget's hostnames: turner-overdrive.fun and the workers.dev
@@ -43,31 +53,24 @@ export function turnstileSiteKey(hostname) {
 /** @returns {Turnstile | undefined} */
 const turnstile = () => /** @type {any} */ (window).turnstile;
 
-/** The widget on screen, once rendered */
-/** @type {string | null} */
-let widgetId = null;
-
 const CANT_LOAD =
   "The spam check couldn't load: check your connection or content blocker.";
 
-/** Whether the check failed to load, until it's tried again */
-let failed = false;
-
 /** Say why Send can't work yet, on the screen if it's still showing */
 function cantLoad() {
-  failed = true;
+  ui.failed = true;
   const status = document.getElementById("feedback-status");
   if (status) status.textContent = CANT_LOAD;
 }
 
 /** Draw the Turnstile widget, loading its script the first time */
 function showTurnstile() {
-  widgetId = null;
-  failed = false;
+  ui.widgetId = null;
+  ui.failed = false;
   const draw = () => {
     if (!document.getElementById("turnstile-box")) return; // left already
-    if (widgetId) return; // drawn already
-    widgetId =
+    if (ui.widgetId) return; // drawn already
+    ui.widgetId =
       turnstile()?.render("#turnstile-box", {
         sitekey: turnstileSiteKey(location.hostname),
         theme: "dark",
@@ -153,10 +156,6 @@ async function postFeedback(body) {
   }
 }
 
-/** Keeps Send's label in step with the connection; one at a time */
-/** @type {(() => void) | null} */
-let connectionListener = null;
-
 /**
  * The form's fields, and whether it's sending
  * @typedef {{ box: HTMLTextAreaElement, email: HTMLInputElement,
@@ -181,11 +180,11 @@ const feedbackFields = () => ({
  * @param {() => void} showConnection
  */
 function watchConnection(showConnection) {
-  if (connectionListener) {
-    window.removeEventListener("online", connectionListener);
-    window.removeEventListener("offline", connectionListener);
+  if (ui.connectionListener) {
+    window.removeEventListener("online", ui.connectionListener);
+    window.removeEventListener("offline", ui.connectionListener);
   }
-  connectionListener = showConnection;
+  ui.connectionListener = showConnection;
   window.addEventListener("online", showConnection);
   window.addEventListener("offline", showConnection);
   showConnection();
@@ -206,9 +205,9 @@ async function sendFeedback(form, showConnection) {
     form.status.textContent = reason;
     return;
   }
-  const token = widgetId ? turnstile()?.getResponse(widgetId) : undefined;
+  const token = ui.widgetId ? turnstile()?.getResponse(ui.widgetId) : undefined;
   if (!token) {
-    form.status.textContent = failed
+    form.status.textContent = ui.failed
       ? CANT_LOAD
       : "One moment: the spam check is still loading.";
     return;
@@ -232,7 +231,7 @@ async function sendFeedback(form, showConnection) {
     }
   } finally {
     form.sending = false;
-    if (widgetId) turnstile()?.reset(widgetId);
+    if (ui.widgetId) turnstile()?.reset(ui.widgetId);
     showConnection();
   }
 }
@@ -253,11 +252,11 @@ export function renderFeedbackScreen() {
     const showConnection = () => {
       if (!document.body.contains(send)) return;
       // back online after Turnstile couldn't load: try it again
-      if (navigator.onLine && !widgetId) showTurnstile();
+      if (navigator.onLine && !ui.widgetId) showTurnstile();
       send.disabled = form.sending || !navigator.onLine;
       send.textContent = navigator.onLine ? "Send" : "You're offline";
     };
-    widgetId = null; // a new screen: its widget is drawn below
+    ui.widgetId = null; // a new screen: its widget is drawn below
     watchConnection(showConnection);
 
     box.addEventListener("input", () => {

@@ -163,3 +163,23 @@ describe("large modules", () => {
     expect(large).toEqual([]);
   });
 });
+
+describe("mutable data", () => {
+  it("no screen keeps state in a module-level let", () => {
+    const screens = appCode().filter(({ file }) =>
+      file.startsWith("src/screens/"),
+    );
+    expect(screens.length).toBeGreaterThan(10);
+    const lets = screens.flatMap(({ file, text }) =>
+      parse(text)
+        .body.filter(
+          (/** @type {any} */ s) =>
+            s.type === "VariableDeclaration" && s.kind === "let",
+        )
+        .flatMap((/** @type {any} */ s) =>
+          s.declarations.map((/** @type {any} */ d) => `${file}: ${d.id.name}`),
+        ),
+    );
+    expect(lets).toEqual([]);
+  });
+});

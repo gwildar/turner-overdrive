@@ -20,14 +20,17 @@ import { roleTags } from "../utils/roles.js";
 import { dataOf } from "../dom.js";
 import { screenFrame } from "../widgets/screen.js";
 
-/** @type {import("../state/types").ArmyWarning[]} */
-let currentWarnings = [];
+/** The screen's own state: it lasts from one render to the next */
+const ui = {
+  /** The army's import warnings, shown on the summary */
+  currentWarnings: /** @type {import("../state/types").ArmyWarning[]} */ ([]),
+};
 
 /**
  * @param {import("../state/types").ArmyWarning[]} w
  */
 export function setCurrentWarnings(w) {
-  currentWarnings = w;
+  ui.currentWarnings = w;
 }
 
 /**
@@ -73,7 +76,7 @@ export function renderSetupScreen() {
     return;
   }
   renderScreen(() => {
-    getApp().innerHTML = homeShell(renderArmySummary(army, currentWarnings));
+    getApp().innerHTML = homeShell(renderArmySummary(army, ui.currentWarnings));
     bindArmyActions();
     bindHomeShell();
 
@@ -298,7 +301,7 @@ function bindArmyActions() {
   document
     .getElementById("dismiss-warnings-btn")
     ?.addEventListener("click", () => {
-      currentWarnings = [];
+      ui.currentWarnings = [];
       renderSetupScreen();
     });
 }

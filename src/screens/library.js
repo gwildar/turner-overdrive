@@ -42,6 +42,16 @@ import { getApp, renderScreen } from "./_app.js";
 import { homeShell, bindHomeShell, setCurrentWarnings } from "./setup.js";
 import { renderUploadSection, bindUpload } from "./upload.js";
 
+/** The screen's own state: it lasts from one render to the next */
+const ui = {
+  /** A dropped file being saved: a second drop is ignored */
+  uploading: false,
+  /** A problem to show at the top of the library on its next render */
+  problem: "",
+  /** An army being opened: a double tap does nothing */
+  busy: false,
+};
+
 /** @typedef {import("../library.js").ArmyEntry} ArmyEntry */
 /** @typedef {import("../library.js").FolderEntry} FolderEntry */
 /** @typedef {import("../library.js").LibraryEntry} LibraryEntry */
@@ -99,16 +109,14 @@ async function mayEndGame() {
  * @param {any} original - the file as uploaded
  */
 export async function handleUpload(original) {
-  if (uploading) return; // a second drop while the first is saved
-  uploading = true;
+  if (ui.uploading) return; // a second drop while the first is saved
+  ui.uploading = true;
   try {
     await saveAndPlay(original);
   } finally {
-    uploading = false;
+    ui.uploading = false;
   }
 }
-
-let uploading = false;
 
 /** Ask the browser to keep the library under storage pressure */
 function keepLibrary() {
@@ -341,9 +349,6 @@ async function removeFolder(folder, entries) {
 const BUTTON =
   "px-3 py-1.5 rounded-lg border border-wh-border text-sm text-wh-muted hover:border-wh-accent hover:text-wh-accent transition-colors";
 
-/** A problem to show at the top of the library on its next render */
-let problem = "";
-
 /**
  * Run a tap's work; if it fails, say so on the library rather than with
  * the app's error overlay (a saved file that no longer loads, a failed
@@ -353,21 +358,19 @@ let problem = "";
  *   fails, online or not)
  */
 async function guarded(work, message) {
-  if (busy) return; // a double tap
-  busy = true;
+  if (ui.busy) return; // a double tap
+  ui.busy = true;
   try {
     await work();
   } catch (err) {
     console.warn(message, err);
-    problem = typeof message === "function" ? message() : message;
-    busy = false;
+    ui.problem = typeof message === "function" ? message() : message;
+    ui.busy = false;
     await renderLibraryScreen();
   } finally {
-    busy = false;
+    ui.busy = false;
   }
 }
-
-let busy = false;
 
 /** The army library screen */
 export async function renderLibraryScreen() {
@@ -380,13 +383,13 @@ export async function renderLibraryScreen() {
     entries = await listEntries();
   } catch (err) {
     console.warn("Army library unavailable:", err);
-    problem ||=
+    ui.problem ||=
       "Saved armies aren't available in this browser: an army you upload can't be saved, but you can still play it.";
   }
   // left for another screen while the library loaded
   if (location.pathname !== path) return;
-  const shown = problem;
-  problem = "";
+  const shown = ui.problem;
+  ui.problem = "";
   const hasArmies = entries.some((e) => e.type === "army");
   const wasRecovered = sessionStorage.getItem("tow-recovered");
   sessionStorage.removeItem("tow-recovered");

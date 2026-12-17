@@ -10,9 +10,9 @@ import {
   HAND_WEAPON,
   findMagicWeapon,
   isWeaponMagical,
-  MAGIC_TAGS,
   withRuleFlags,
-} from "../../parsers/profiles.js";
+} from "../../parsers/fighter-weapons.js";
+import { MAGIC_TAGS } from "../../parsers/profiles.js";
 import { combatKitOf } from "../../parsers/combat-kit.js";
 
 import { formationOf } from "../../core/rules/formation.js";
@@ -29,6 +29,7 @@ import {
   formationsOf,
   characterFormation,
 } from "../../core/rules/formations.js";
+import { mainProfile } from "../../utils/unit-profile.js";
 
 /**
  * What a unit carries into combat, worked out when the army was read (or
@@ -192,8 +193,9 @@ export function getUnitLd(u) {
 // Returns null when there is only one distinct Ld value.
 /** @param {import("../../types").Unit} u */
 export function getCrewedLds(u) {
-  if (!u.stats || u.stats.length < 2 || !u.stats[0].crewed) return null;
-  const beastLd = u.stats[0].Ld && u.stats[0].Ld !== "-" ? u.stats[0].Ld : null;
+  const beast = mainProfile(u);
+  if (!beast?.crewed || u.stats.length < 2) return null;
+  const beastLd = beast.Ld && beast.Ld !== "-" ? beast.Ld : null;
   /** @type {string | null} */
   let crewLd = null;
   for (let i = 1; i < u.stats.length; i++) {
@@ -291,7 +293,7 @@ export function staticCombatResult(
  */
 function detachmentProfiles(unit) {
   return (unit.detachments || []).map((d) => {
-    const dStats = d.stats?.[0];
+    const dStats = mainProfile(d);
     return {
       name: d.name,
       strength: d.strength,
@@ -375,10 +377,14 @@ function joinedCharacterProfile(char, host, army, game) {
  *   (else the saved one)
  */
 export function defenceOf(unit, joined, army, game = currentGame()) {
-  const stats = unit.stats?.[0];
+  const stats = mainProfile(unit);
   const mount = unit.mount ?? null;
   const isRiddenMonster = isBigMount(mount);
-  const tw = mountedTW(parseInt(stats?.T) || 0, parseInt(stats?.W) || 0, mount);
+  const tw = mountedTW(
+    parseInt(stats?.T ?? "") || 0,
+    parseInt(stats?.W ?? "") || 0,
+    mount,
+  );
   const mr = Math.min(
     0,
     ...[
@@ -397,6 +403,41 @@ export function defenceOf(unit, joined, army, game = currentGame()) {
     hasEvasive: hasRule(unit, "evasive"),
     mount: isRiddenMonster ? (mount?.name ?? null) : null,
   };
+}
+
+/**
+ * Its command group: champions by name, standard (and whether it's been
+ * lost), musician; not a character's
+ * @param {import("../../types").Unit} unit
+ * @param {import("../../state.js").GameState} game
+ */
+function commandOf(unit, game) {
+  if (isCharacter(unit)) return null;
+  return {
+    champions: (unit.fighters ?? [])
+      .filter((f) => f.role === "champion")
+      .map((f) => f.name ?? "Champion"),
+    standard: unit.hasStandard
+      ? { lost: Boolean(game.unitStatuses[unit.id]?.standardLost) }
+      : null,
+    musician: Boolean(unit.hasMusician),
+  };
+}
+
+/**
+ * Its rules, but not one that's only while companions are left, once
+ * they're gone (Spectral Hounds after Orion's last Hound)
+ * @param {string[]} rules
+ * @param {import("../../core/types").Casualties} casualties
+ */
+function rulesInPlay(rules, casualties) {
+  if (casualties.companions?.left) return rules;
+  return rules.filter(
+    (name) =>
+      !findRule(normaliseRuleName(name))?.phases.some(
+        (p) => typeof p === "object" && p.whileCompanions,
+      ),
+  );
 }
 
 /**
@@ -443,19 +484,7 @@ function cardBasics(unit, joined, army, game = currentGame()) {
       ld,
       ldWithRanks: warbandLd(unit, ld, formation),
       combatResult: staticCombatResult(unit, joined, unitStrengthNow, game),
-      // its command group: champions by name, standard (and whether it's
-      // been lost), musician; not a character's
-      command: isCharacter(unit)
-        ? null
-        : {
-            champions: (unit.fighters ?? [])
-              .filter((f) => f.role === "champion")
-              .map((f) => f.name ?? "Champion"),
-            standard: unit.hasStandard
-              ? { lost: Boolean(game.unitStatuses[unit.id]?.standardLost) }
-              : null,
-            musician: Boolean(unit.hasMusician),
-          },
+      command: commandOf(unit, game),
       formation,
       as: defence.as,
       mr: defence.mr,
@@ -466,16 +495,7 @@ function cardBasics(unit, joined, army, game = currentGame()) {
       itemNames: items.itemNames,
       bannerNames: items.bannerNames,
       bannerLabels: items.bannerLabels,
-      // not a rule that's only while companions are left, once they're gone
-      // (Spectral Hounds after Orion's last Hound)
-      combatRules: casualties.companions?.left
-        ? items.combatRules
-        : items.combatRules.filter(
-            (name) =>
-              !findRule(normaliseRuleName(name))?.phases.some(
-                (p) => typeof p === "object" && p.whileCompanions,
-              ),
-          ),
+      combatRules: rulesInPlay(items.combatRules, casualties),
       spells: combatSpellsOf(unit, game),
       castingExtras: castingExtrasOf(unit, "choose-fight"),
       apMod,
@@ -589,7 +609,7 @@ export function buildCombatEntries(army, game = currentGame()) {
   for (const unit of army.units) {
     if (isCharacter(unit) && isJoined(unit.id)) continue;
     const basics = cardBasics(unit, joinedTo(unit.id), army, game);
-    const stats = unit.stats?.[0];
+    const stats = mainProfile(unit);
     entries.push(
       stats ? unitCard(unit, basics) : unitWithoutStatsCard(unit, basics),
     );

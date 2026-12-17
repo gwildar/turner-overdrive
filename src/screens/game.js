@@ -26,6 +26,59 @@ import { screenFrame } from "../widgets/screen.js";
 const allSubPhases = getAllSubPhases();
 
 /**
+ * The saved step, or, when this army skips it (a saved game, another
+ * army's step, a link), the next one it has: saved, and said in the
+ * address bar
+ * @param {import("../types").Army} army
+ * @param {number} round
+ */
+function shownStepIndex(army, round) {
+  const phaseIdx = getPhaseIndex();
+  if (!shouldSkipSubPhase(army, allSubPhases[phaseIdx].subPhase))
+    return phaseIdx;
+  const next = nextVisibleIdx(army, phaseIdx, 1);
+  if (next < 0) return phaseIdx;
+  savePhaseIndex(next);
+  const step = allSubPhases[next];
+  replacePath(`/game/${round}/${step.phase.id}/${step.subPhase.id}`);
+  return next;
+}
+
+/**
+ * A line of the Rules Summary: a bullet under the rule before it, or a rule
+ * @param {string} rule
+ * @param {import("../types").Phase} phase
+ */
+function ruleItem(rule, phase) {
+  if (rule.startsWith("•")) {
+    return `<li class="flex gap-2 text-sm ml-5">
+                      <span class="text-wh-muted mt-0.5 shrink-0">•</span>
+                      <span>${rule.slice(1).trim()}</span>
+                    </li>`;
+  }
+  return `<li class="flex gap-2 text-sm">
+                    <span class="${PHASE_TEXT[phase.colour]} mt-0.5 shrink-0">&#9654;</span>
+                    <span>${rule}</span>
+                  </li>`;
+}
+
+/**
+ * Back (to the opponent's turn, from the first step) and Next (End Turn,
+ * from the last)
+ * @param {boolean} isFirst
+ * @param {boolean} isLast
+ */
+const gameFooter = (isFirst, isLast) =>
+  navFooter({
+    back:
+      isFirst && canGoBackToPreviousTurn()
+        ? "&#8592; Opponent Turn"
+        : "&#8592; Previous",
+    backDisabled: isFirst && !canGoBackToPreviousTurn(),
+    next: isLast ? "End Turn &#10226;" : "Next &#8594;",
+  });
+
+/**
  * @param {import("../types").Army} army
  */
 export function renderGameScreen(army) {
@@ -33,19 +86,8 @@ export function renderGameScreen(army) {
     if (getStartTime() === null) {
       resetStartTime();
     }
-    let phaseIdx = getPhaseIndex();
     const round = getRound();
-    // a step this army skips (a saved game, another army's step, a link):
-    // show the next one it has, and say so in the address bar
-    if (shouldSkipSubPhase(army, allSubPhases[phaseIdx].subPhase)) {
-      const next = nextVisibleIdx(army, phaseIdx, 1);
-      if (next >= 0) {
-        phaseIdx = next;
-        savePhaseIndex(next);
-        const step = allSubPhases[next];
-        replacePath(`/game/${round}/${step.phase.id}/${step.subPhase.id}`);
-      }
-    }
+    const phaseIdx = shownStepIndex(army, round);
     const { phase, subPhase } = allSubPhases[phaseIdx];
     // the first step this army shows (Start of Turn may be skipped)
     const isFirst = nextVisibleIdx(army, phaseIdx, -1) < 0;
@@ -85,20 +127,7 @@ export function renderGameScreen(army) {
             <summary>Rules Summary</summary>
             <div class="bg-wh-surface rounded-lg border border-wh-border p-4 mt-1 mb-4">
               <ul class="space-y-2">
-                ${subPhase.rules
-                  .map((rule) => {
-                    if (rule.startsWith("•")) {
-                      return `<li class="flex gap-2 text-sm ml-5">
-                      <span class="text-wh-muted mt-0.5 shrink-0">•</span>
-                      <span>${rule.slice(1).trim()}</span>
-                    </li>`;
-                    }
-                    return `<li class="flex gap-2 text-sm">
-                    <span class="${PHASE_TEXT[phase.colour]} mt-0.5 shrink-0">&#9654;</span>
-                    <span>${rule}</span>
-                  </li>`;
-                  })
-                  .join("")}
+                ${subPhase.rules.map((rule) => ruleItem(rule, phase)).join("")}
               </ul>
             </div>
             </details>
@@ -112,14 +141,7 @@ export function renderGameScreen(army) {
           </div>
         `,
         mainClass: "flex-1 overflow-y-auto p-4",
-        footer: navFooter({
-          back:
-            isFirst && canGoBackToPreviousTurn()
-              ? "&#8592; Opponent Turn"
-              : "&#8592; Previous",
-          backDisabled: isFirst && !canGoBackToPreviousTurn(),
-          next: isLast ? "End Turn &#10226;" : "Next &#8594;",
-        }),
+        footer: gameFooter(isFirst, isLast),
       })}
     `;
 

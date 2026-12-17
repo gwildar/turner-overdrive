@@ -38,6 +38,68 @@ export function lookOutSirBadge(los) {
 }
 
 /**
+ * Role icons, as every panel's rows have them
+ * @param {import("./card-context.js").CardContext} ctx
+ * @param {string} id
+ */
+function iconsOf(ctx, id) {
+  const unit = ctx.units.get(id);
+  return unit ? roleTags(unit) : "";
+}
+
+/**
+ * Shot at: a war machine loses the machine's Wounds, not the crew's
+ * @param {string} w
+ * @param {import("../../core/types").Casualties | undefined} c
+ */
+const machineWounds = (w, c) =>
+  c?.kind === "wounds" && c.lost ? woundsFraction(c.max - c.lost, c.max) : w;
+
+/**
+ * @param {import("../types").DefensiveStats} p
+ * @param {import("../../core/types").Casualties | undefined} c
+ * @param {string} [extra]
+ * @returns {import("../../widgets/types").Line}
+ */
+const defences = (p, c, extra = "") => ({
+  text: `<span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${p.t}</span><span class="font-mono text-sm">W:${machineWounds(p.w, c)}</span>${defenceBadges(p)}${p.hasEvasive ? '<span class="text-wh-regen font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}${extra}</span>`,
+});
+
+/**
+ * A character joined to the unit: its defences, Look Out, Sir! and losses
+ * @param {import("./card-context.js").CardContext} ctx
+ * @param {import("../types").DefensiveRow["chars"][number]} c
+ * @returns {import("../../widgets/types").RowView}
+ */
+function joinedRow(ctx, c) {
+  return {
+    unitId: c.id,
+    name: `${c.name}${c.mount ? ` (${c.mount})` : ""}`,
+    icons: iconsOf(ctx, c.id),
+    pills: c.ld ? [ldPill(c.ld)] : [],
+    lines: [
+      defences(
+        c,
+        c.casualties,
+        c.casualties?.destroyed ? "" : lookOutSirBadge(c.lookOutSir),
+      ),
+      ...aidLinesOf(ctx, c.id),
+    ],
+    chips: [],
+    bands: c.casualties
+      ? [
+          casualtyBand(c.id, c.casualties, {
+            character: true,
+            context: "shooting",
+          }),
+        ]
+      : [],
+    joined: [],
+    ...(c.casualties?.destroyed ? { struck: true } : {}),
+  };
+}
+
+/**
  * Your Units, in their Strategy and Shooting: each unit's Ld, defences and
  * loss controls (a war machine loses the machine's Wounds), its joined
  * characters after it with theirs and Look Out, Sir!
@@ -54,29 +116,6 @@ export function defensiveView(
   if (rows.length === 0) return null;
   // the Ld aids by each row (👑, 🚩, a vow's helm, 🧌), as on the cards
   const ctx = cardContext(army, undefined, game);
-  /** @param {string | undefined} id */
-  const unitOf = (id) => (id ? ctx.units.get(id) : undefined);
-  /** @param {string} id - role icons, as every panel's rows have them */
-  const iconsOf = (id) => {
-    const unit = unitOf(id);
-    return unit ? roleTags(unit) : "";
-  };
-  /**
-   * shot at: a war machine loses the machine's Wounds, not the crew's
-   * @param {string} w
-   * @param {import("../../core/types").Casualties | undefined} c
-   */
-  const machineWounds = (w, c) =>
-    c?.kind === "wounds" && c.lost ? woundsFraction(c.max - c.lost, c.max) : w;
-  /**
-   * @param {import("../types").DefensiveStats} p
-   * @param {import("../../core/types").Casualties | undefined} c
-   * @param {string} [extra]
-   * @returns {import("../../widgets/types").Line}
-   */
-  const defences = (p, c, extra = "") => ({
-    text: `<span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${p.t}</span><span class="font-mono text-sm">W:${machineWounds(p.w, c)}</span>${defenceBadges(p)}${p.hasEvasive ? '<span class="text-wh-regen font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}${extra}</span>`,
-  });
   return {
     colour: "phase",
     title: "Your Units",
@@ -84,7 +123,7 @@ export function defensiveView(
     rows: rows.map((r) => ({
       unitId: r.id,
       ...unitNameParts(r),
-      icons: iconsOf(r.id),
+      icons: iconsOf(ctx, r.id),
       pills: [ldPill(r.ld, r.ldWithRanks)],
       // the aids it lends on lines of their own, as on the combat cards
       lines: [defences(r, r.casualties), ...aidLinesOf(ctx, r.id)],
@@ -95,31 +134,7 @@ export function defensiveView(
           ? [casualtyBand(r.id, r.casualties, { context: "shooting" })]
           : []),
       ],
-      joined: (r.chars || []).map((c) => ({
-        unitId: c.id,
-        name: `${c.name}${c.mount ? ` (${c.mount})` : ""}`,
-        icons: iconsOf(c.id),
-        pills: c.ld ? [ldPill(c.ld)] : [],
-        lines: [
-          defences(
-            c,
-            c.casualties,
-            c.casualties?.destroyed ? "" : lookOutSirBadge(c.lookOutSir),
-          ),
-          ...aidLinesOf(ctx, c.id),
-        ],
-        chips: [],
-        bands: c.casualties
-          ? [
-              casualtyBand(c.id, c.casualties, {
-                character: true,
-                context: "shooting",
-              }),
-            ]
-          : [],
-        joined: [],
-        ...(c.casualties?.destroyed ? { struck: true } : {}),
-      })),
+      joined: (r.chars || []).map((c) => joinedRow(ctx, c)),
       ...(r.casualties?.destroyed ? { struck: true } : {}),
     })),
   };

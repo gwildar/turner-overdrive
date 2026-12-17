@@ -11,6 +11,16 @@ import { version } from "../../package.json";
 import { checkFeedback, MAX_LENGTH } from "../feedback-rules.js";
 import { screenFrame, backHeader } from "../widgets/screen.js";
 
+/** The screen's own state: it lasts from one render to the next */
+const ui = {
+  /** The Turnstile widget on screen, once rendered */
+  widgetId: /** @type {string | null} */ (null),
+  /** Whether the check failed to load, until it's tried again */
+  failed: false,
+  /** Keeps Send's label in step with the connection; one at a time */
+  connectionListener: /** @type {(() => void) | null} */ (null),
+};
+
 /**
  * Turnstile's public site key for turner-overdrive.fun and its previews
  * (the widget's hostnames: turner-overdrive.fun and the workers.dev
@@ -43,31 +53,24 @@ export function turnstileSiteKey(hostname) {
 /** @returns {Turnstile | undefined} */
 const turnstile = () => /** @type {any} */ (window).turnstile;
 
-/** The widget on screen, once rendered */
-/** @type {string | null} */
-let widgetId = null;
-
 const CANT_LOAD =
   "The spam check couldn't load: check your connection or content blocker.";
 
-/** Whether the check failed to load, until it's tried again */
-let failed = false;
-
 /** Say why Send can't work yet, on the screen if it's still showing */
 function cantLoad() {
-  failed = true;
+  ui.failed = true;
   const status = document.getElementById("feedback-status");
   if (status) status.textContent = CANT_LOAD;
 }
 
 /** Draw the Turnstile widget, loading its script the first time */
 function showTurnstile() {
-  widgetId = null;
-  failed = false;
+  ui.widgetId = null;
+  ui.failed = false;
   const draw = () => {
     if (!document.getElementById("turnstile-box")) return; // left already
-    if (widgetId) return; // drawn already
-    widgetId =
+    if (ui.widgetId) return; // drawn already
+    ui.widgetId =
       turnstile()?.render("#turnstile-box", {
         sitekey: turnstileSiteKey(location.hostname),
         theme: "dark",
@@ -153,9 +156,85 @@ async function postFeedback(body) {
   }
 }
 
-/** Keeps Send's label in step with the connection; one at a time */
-/** @type {(() => void) | null} */
-let connectionListener = null;
+/**
+ * The form's fields, and whether it's sending
+ * @typedef {{ box: HTMLTextAreaElement, email: HTMLInputElement,
+ *   honeypot: HTMLInputElement, send: HTMLButtonElement, status: HTMLElement,
+ *   openedAt: number, sending: boolean }} FeedbackForm
+ */
+
+/** @returns {FeedbackForm} */
+const feedbackFields = () => ({
+  box: /** @type {HTMLTextAreaElement} */ (byId("feedback-message")),
+  email: /** @type {HTMLInputElement} */ (byId("feedback-email")),
+  honeypot: /** @type {HTMLInputElement} */ (byId("feedback-website")),
+  send: /** @type {HTMLButtonElement} */ (byId("feedback-send")),
+  status: byId("feedback-status"),
+  openedAt: performance.now(),
+  sending: false,
+});
+
+/**
+ * Send's label follows the connection: one listener at a time, the last
+ * screen's taken off
+ * @param {() => void} showConnection
+ */
+function watchConnection(showConnection) {
+  if (ui.connectionListener) {
+    window.removeEventListener("online", ui.connectionListener);
+    window.removeEventListener("offline", ui.connectionListener);
+  }
+  ui.connectionListener = showConnection;
+  window.addEventListener("online", showConnection);
+  window.addEventListener("offline", showConnection);
+  showConnection();
+}
+
+/**
+ * Send: checked, then posted with the spam check's token; a used-up token
+ * can't be sent again, so a fresh one after
+ * @param {FeedbackForm} form
+ * @param {() => void} showConnection
+ */
+async function sendFeedback(form, showConnection) {
+  if (form.sending) return;
+  const message = form.box.value;
+  const email = form.email.value;
+  const reason = checkFeedback({ message, email });
+  if (reason) {
+    form.status.textContent = reason;
+    return;
+  }
+  const token = ui.widgetId ? turnstile()?.getResponse(ui.widgetId) : undefined;
+  if (!token) {
+    form.status.textContent = ui.failed
+      ? CANT_LOAD
+      : "One moment: the spam check is still loading.";
+    return;
+  }
+  form.sending = true;
+  showConnection();
+  form.status.textContent = "Sending…";
+  try {
+    const result = await postFeedback({
+      message,
+      email,
+      version,
+      turnstileToken: token,
+      website: form.honeypot.value,
+      elapsedMs: Math.round(performance.now() - form.openedAt),
+    });
+    form.status.textContent = result.reply;
+    if (result.sent) {
+      form.box.value = "";
+      form.box.dispatchEvent(new Event("input"));
+    }
+  } finally {
+    form.sending = false;
+    if (ui.widgetId) turnstile()?.reset(ui.widgetId);
+    showConnection();
+  }
+}
 
 export function renderFeedbackScreen() {
   renderScreen(() => {
@@ -168,80 +247,23 @@ export function renderFeedbackScreen() {
       })}
     `;
 
-    const openedAt = performance.now();
-    const box = /** @type {HTMLTextAreaElement} */ (byId("feedback-message"));
-    const emailInput = /** @type {HTMLInputElement} */ (byId("feedback-email"));
-    const honeypot = /** @type {HTMLInputElement} */ (byId("feedback-website"));
-    const send = /** @type {HTMLButtonElement} */ (byId("feedback-send"));
-    const status = byId("feedback-status");
-    let sending = false;
-
+    const form = feedbackFields();
+    const { box, send } = form;
     const showConnection = () => {
       if (!document.body.contains(send)) return;
       // back online after Turnstile couldn't load: try it again
-      if (navigator.onLine && !widgetId) showTurnstile();
-      send.disabled = sending || !navigator.onLine;
+      if (navigator.onLine && !ui.widgetId) showTurnstile();
+      send.disabled = form.sending || !navigator.onLine;
       send.textContent = navigator.onLine ? "Send" : "You're offline";
     };
-    if (connectionListener) {
-      window.removeEventListener("online", connectionListener);
-      window.removeEventListener("offline", connectionListener);
-    }
-    connectionListener = showConnection;
-    widgetId = null; // a new screen: its widget is drawn below
-    window.addEventListener("online", showConnection);
-    window.addEventListener("offline", showConnection);
-    showConnection();
+    ui.widgetId = null; // a new screen: its widget is drawn below
+    watchConnection(showConnection);
 
     box.addEventListener("input", () => {
       byId("feedback-count").textContent =
         `${box.value.length} / ${MAX_LENGTH}`;
     });
-
-    /** A used-up token can't be sent again: get a fresh one */
-    const freshToken = () => {
-      if (widgetId) turnstile()?.reset(widgetId);
-    };
-
-    send.addEventListener("click", async () => {
-      if (sending) return;
-      const message = box.value;
-      const email = emailInput.value;
-      const reason = checkFeedback({ message, email });
-      if (reason) {
-        status.textContent = reason;
-        return;
-      }
-      const token = widgetId ? turnstile()?.getResponse(widgetId) : undefined;
-      if (!token) {
-        status.textContent = failed
-          ? CANT_LOAD
-          : "One moment: the spam check is still loading.";
-        return;
-      }
-      sending = true;
-      showConnection();
-      status.textContent = "Sending…";
-      try {
-        const result = await postFeedback({
-          message,
-          email,
-          version,
-          turnstileToken: token,
-          website: honeypot.value,
-          elapsedMs: Math.round(performance.now() - openedAt),
-        });
-        status.textContent = result.reply;
-        if (result.sent) {
-          box.value = "";
-          box.dispatchEvent(new Event("input"));
-        }
-      } finally {
-        sending = false;
-        freshToken();
-        showConnection();
-      }
-    });
+    send.addEventListener("click", () => sendFeedback(form, showConnection));
 
     byId("back-btn").addEventListener("click", () => {
       if (history.length > 1) history.back();

@@ -5,7 +5,8 @@
  * option's cost, a composition's own rules. armyFromList does the rest.
  */
 
-import { armyFromList, wizardLevelIn } from "./army-from-list.js";
+import { armyFromList } from "./army-from-list.js";
+import { wizardLevelIn } from "./list/casting.js";
 
 /**
  * A Wizard's Level of Wizardry: from the active "Level N Wizard" option
@@ -46,79 +47,87 @@ function collectActive(arr) {
 }
 
 /**
+ * The points of a list's options: active ones (per model if they say so),
+ * and those taken several times
+ * @param {import("./types").OwbOption[] | null | undefined} items
+ * @param {number} strength - the unit's models
+ * @param {boolean} [recurse] - count active options' own options too
+ * @returns {number}
+ */
+function optionPoints(items, strength, recurse = false) {
+  if (!Array.isArray(items)) return 0;
+  let pts = 0;
+  for (const item of items) {
+    if (item.active && item.points)
+      pts += item.perModel ? item.points * strength : item.points;
+    else if (item.stackableCount && item.points)
+      pts += item.points * item.stackableCount;
+    if (recurse && item.active && Array.isArray(item.options))
+      pts += optionPoints(item.options, strength, true);
+  }
+  return pts;
+}
+
+/**
+ * Its command group's points: each model, what it's given (a Grail Monk's
+ * Blessed Triptych) and its magic items
+ * @param {import("./types").OwbUnit} raw
+ * @param {number} strength
+ */
+function commandPoints(raw, strength) {
+  let pts = 0;
+  for (const cmd of Array.isArray(raw.command) ? raw.command : []) {
+    if (!cmd.active) continue;
+    pts += (cmd.points || 0) + optionPoints(cmd.options, strength);
+    for (const item of Array.isArray(cmd.magic?.selected)
+      ? cmd.magic.selected
+      : [])
+      pts += item.points || 0;
+  }
+  return pts;
+}
+
+/**
+ * Its magic items' points (some per model)
+ * @param {import("./types").OwbUnit} raw
+ * @param {number} strength
+ */
+function itemPoints(raw, strength) {
+  let pts = 0;
+  for (const slot of Array.isArray(raw.items) ? raw.items : [])
+    for (const item of Array.isArray(slot.selected) ? slot.selected : [])
+      pts +=
+        item.perModel && item.perModelPoints != null
+          ? item.perModelPoints * strength
+          : (item.points || 0) * (item.amount || 1);
+  return pts;
+}
+
+/**
  * Calculate unit points from OWB raw data
  * @param {import("./types").OwbUnit} raw
  */
 function calculateUnitPoints(raw) {
-  let pts = (raw.points || 0) * (raw.strength || 1);
-
-  /**
-   * @param {import("./types").OwbOption[] | null | undefined} items
-   * @param {boolean} [recurse] - count active options' own options too
-   */
-  const addActivePoints = (items, recurse = false) => {
-    if (!Array.isArray(items)) return;
-    for (const item of items) {
-      if (item.active && item.points) {
-        pts += item.perModel ? item.points * (raw.strength || 1) : item.points;
-      } else if (item.stackableCount && item.points) {
-        pts += item.points * item.stackableCount;
-      }
-      if (recurse && item.active && Array.isArray(item.options)) {
-        addActivePoints(item.options, true);
-      }
-    }
-  };
-
-  addActivePoints(raw.equipment);
-  addActivePoints(raw.armor);
-  addActivePoints(raw.options, true);
-  addActivePoints(raw.mounts);
-
-  // Mount options (e.g. barding)
-  if (Array.isArray(raw.mounts)) {
-    for (const mount of raw.mounts) {
-      if (mount.active) {
-        addActivePoints(mount.options);
-      }
-    }
-  }
-
-  if (Array.isArray(raw.command)) {
-    for (const cmd of raw.command) {
-      if (cmd.active) {
-        if (cmd.points) pts += cmd.points;
-        // what the model is given: a Grail Monk's Blessed Triptych
-        addActivePoints(cmd.options);
-        if (Array.isArray(cmd.magic?.selected)) {
-          for (const item of cmd.magic.selected) {
-            pts += item.points || 0;
-          }
-        }
-      }
-    }
-  }
-
-  if (Array.isArray(raw.items)) {
-    for (const slot of raw.items) {
-      if (Array.isArray(slot.selected)) {
-        for (const item of slot.selected) {
-          if (item.perModel && item.perModelPoints != null) {
-            pts += item.perModelPoints * (raw.strength || 1);
-          } else {
-            pts += (item.points || 0) * (item.amount || 1);
-          }
-        }
-      }
-    }
-  }
-
-  // Detachments (e.g. beasts in a Wood Elf Beast Pack)
-  for (const det of raw.detachments || []) {
-    pts += (det.points || 0) * (det.strength || 1);
-  }
-
-  return pts;
+  const strength = raw.strength || 1;
+  const activeMounts = Array.isArray(raw.mounts)
+    ? raw.mounts.filter((m) => m.active)
+    : [];
+  return (
+    (raw.points || 0) * strength +
+    optionPoints(raw.equipment, strength) +
+    optionPoints(raw.armor, strength) +
+    optionPoints(raw.options, strength, true) +
+    optionPoints(raw.mounts, strength) +
+    // mount options (barding)
+    activeMounts.reduce((n, m) => n + optionPoints(m.options, strength), 0) +
+    commandPoints(raw, strength) +
+    itemPoints(raw, strength) +
+    // detachments (the beasts in a Wood Elf Beast Pack)
+    (raw.detachments || []).reduce(
+      (n, det) => n + (det.points || 0) * (det.strength || 1),
+      0,
+    )
+  );
 }
 
 /**

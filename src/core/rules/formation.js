@@ -15,6 +15,17 @@ import {
 import { formationNow } from "./formations.js";
 
 /**
+ * A big base in the middle of a unit's ranks (a Cauldron of Blood, a
+ * Screaming Bell), from a joined character's mount: never wider than the
+ * unit
+ * @param {import("../../types").Unit[]} joined
+ */
+function bigBaseOf(joined) {
+  const mount = joined.find((c) => c.mount?.footprint)?.mount;
+  return mount?.footprint ? { name: mount.name, ...mount.footprint } : null;
+}
+
+/**
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} [joined] - characters with the unit
  * @param {{ atStart?: boolean }} [opts] - atStart: as deployed, before any
@@ -47,13 +58,7 @@ export function formationOf(
   const bluntedWidth =
     !atStart && chosen === "lance" ? (game.blunted[unit.id] ?? null) : null;
   const mode = chosen === "lance" && bluntedWidth == null ? "lance" : "ranks";
-  // a big base in the middle (a Cauldron of Blood, a Screaming Bell): in
-  // ranks only, and never wider than the unit
-  const bigBase = joined.find((c) => c.mount?.footprint)?.mount;
-  const block =
-    mode === "ranks" && bigBase?.footprint
-      ? { name: bigBase.name, ...bigBase.footprint }
-      : null;
+  const block = mode === "ranks" ? bigBaseOf(joined) : null;
   const width = Math.max(
     bluntedWidth ?? game.formations[unit.id] ?? rules.perRank,
     block?.files ?? 1,

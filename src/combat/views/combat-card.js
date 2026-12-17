@@ -497,6 +497,49 @@ function charRow(ctx, ch, apMod, hostId) {
 }
 
 /**
+ * How a unit fights: its weapons (with Impact Hits and Stomp under them),
+ * then its rules and items
+ * @param {import("../types").CombatCard} r
+ * @param {object} shown
+ * @param {import("../rules/weapon-rows.js").WeaponRow[]} shown.rows
+ * @param {string[]} shown.linked - names its weapons and banners show
+ * @param {string} shown.owner - its name, as its chips say it
+ * @returns {import("../../widgets/types").Band[]}
+ */
+function fightBands(r, { rows, linked, owner }) {
+  const hits = impactStompLine(r.impactHits, r.stomp, r.troopHits, {
+    hostId: r.unitId,
+    owner: r.unitName,
+    impactS: r.impactS,
+    stompS: r.stompS,
+  });
+  return [
+    {
+      kind: "weapons",
+      weapons: weaponLinesOf(rows, r.unitId ?? "", owner),
+      ...(hits
+        ? { lines: [{ text: hits, tint: /** @type {const} */ ("combat") }] }
+        : {}),
+    },
+    ...rulesBands(
+      { hostId: r.unitId, owner: r.unitName, label: owner },
+      {
+        ruleNames: r.combatRules,
+        itemNames: r.itemNames,
+        ownLines: [
+          ...(r.singleUseItems || []).map((i) => i.name),
+          ...hitLines(r.impactHits, r.stomp, r.troopHits),
+          // shown by the formation switch
+          ...(r.formationNow ? FORMATION_RULES : []),
+          ...linked,
+        ],
+        linked,
+      },
+    ),
+  ];
+}
+
+/**
  * One unit's combat card: its head (name, CR and Ld, defences, command,
  * what it lends, banners), its controls, weapons and rules, then any
  * joined characters
@@ -514,12 +557,6 @@ function cardRow(ctx, r) {
   });
   const command = commandLineOf(r, owner);
   const cr = crPill(r);
-  const hits = impactStompLine(r.impactHits, r.stomp, r.troopHits, {
-    hostId: r.unitId,
-    owner: r.unitName,
-    impactS: r.impactS,
-    stompS: r.stompS,
-  });
   return {
     unitId: r.unitId ?? `card:${r.unitName}`,
     ...unitNameParts({
@@ -547,28 +584,7 @@ function cardRow(ctx, r) {
       ...controlsBand(r.unitId, r.casualties, r.blessing, {
         formation: formationParts(r),
       }),
-      {
-        kind: "weapons",
-        weapons: weaponLinesOf(rows, r.unitId ?? "", owner),
-        ...(hits
-          ? { lines: [{ text: hits, tint: /** @type {const} */ ("combat") }] }
-          : {}),
-      },
-      ...rulesBands(
-        { hostId: r.unitId, owner: r.unitName, label: owner },
-        {
-          ruleNames: r.combatRules,
-          itemNames: r.itemNames,
-          ownLines: [
-            ...(r.singleUseItems || []).map((i) => i.name),
-            ...hitLines(r.impactHits, r.stomp, r.troopHits),
-            // shown by the formation switch
-            ...(r.formationNow ? FORMATION_RULES : []),
-            ...linked,
-          ],
-          linked,
-        },
-      ),
+      ...fightBands(r, { rows, linked, owner }),
       ...spellBands(ctx, r.spells, r.castingExtras, r.unitId),
       ...footerBands(r, linked),
     ],

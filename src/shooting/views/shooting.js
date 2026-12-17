@@ -35,18 +35,14 @@ import { normaliseRuleName } from "../../utils/rules.js";
 /** @typedef {import("../rules/shooting.js").ShootingGroup} ShootingGroup */
 
 /**
- * One weapon of a unit: BS, range, S, AP as cells, its rules as chips (on
- * your Shoot step) or a note, and its template button
+ * A weapon's cells: BS (none when it hits automatically), range, S and AP
  * @param {WeaponRow} r
- * @param {{ championBS: string | null, unitIds: string[], sharedRules?: Set<string>, specificRules?: Set<string> }} group
- * @returns {import("../../widgets/types").WeaponLine}
+ * @param {boolean} noBS
+ * @returns {import("../../widgets/types").WeaponLine["cells"]}
  */
-function weaponLine(r, group) {
+function weaponCells(r, noBS) {
   const w = r.weapon;
-  // a breath weapon hits automatically: no BS to show
-  const noBS = w.noBS || isBreath(w);
-  /** @type {import("../../widgets/types").WeaponLine["cells"]} */
-  const cells = [
+  return [
     ...(r.bs && !noBS
       ? [{ text: `BS${r.bs}`, tint: /** @type {const} */ ("shooting") }]
       : []),
@@ -66,6 +62,20 @@ function weaponLine(r, group) {
       ? [{ text: `AP${w.ap}`, tint: /** @type {const} */ ("muted") }]
       : []),
   ];
+}
+
+/**
+ * One weapon of a unit: BS, range, S, AP as cells, its rules as chips (on
+ * your Shoot step) or a note, and its template button
+ * @param {WeaponRow} r
+ * @param {{ championBS: string | null, unitIds: string[], sharedRules?: Set<string>, specificRules?: Set<string> }} group
+ * @returns {import("../../widgets/types").WeaponLine}
+ */
+function weaponLine(r, group) {
+  const w = r.weapon;
+  // a breath weapon hits automatically: no BS to show
+  const noBS = w.noBS || isBreath(w);
+  const cells = weaponCells(r, noBS);
   const { chips, text: ruleText } = weaponRules(
     w.rules ?? [],
     group.sharedRules,

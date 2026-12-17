@@ -13,6 +13,7 @@ import { currentGame, saveActiveEffects } from "../../state.js";
 import { joinedCharacters } from "./characters.js";
 
 import { troopTypeEntry } from "../../data/troop-types.js";
+import { troopTypesOf } from "../../utils/unit-profile.js";
 
 /** @typedef {import("../../state.js").ActiveEffect} ActiveEffect */
 
@@ -29,7 +30,7 @@ const isMonsterType = (/** @type {string | null | undefined} */ t) =>
  * @param {import("../../types").Unit} unit
  */
 export const isMonster = (unit) =>
-  (unit.stats?.[0]?.troopType ?? []).some(isMonsterType) ||
+  troopTypesOf(unit).some(isMonsterType) ||
   isMonsterType(unit.mount?.troopType);
 
 /**

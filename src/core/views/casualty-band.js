@@ -22,51 +22,44 @@ function vpLine(c) {
 }
 
 /**
- * The casualty row: models (or Wounds) left, counting down from the
- * start, and Fleeing / Destroyed / Standard lost, and what the losses give
- * away. A joined character: its Wounds and Slain only (it flees with its
- * unit). context: "combat" or "shooting" lets a war machine lose only its
- * crew's or only the machine's Wounds; "any" both.
+ * A stepper counting down from the start: what's left (− loses one, +
+ * takes one back)
+ * @param {string} label
+ * @param {string} key - the unit's id, or its crew's
+ * @param {number} lost
+ * @param {number} max
+ * @returns {import("../../widgets/types").Counter}
+ */
+function stepper(label, key, lost, max) {
+  const crew = label === "Crew" ? " (crew)" : "";
+  const hook = (/** @type {string} */ delta) => ({
+    casualtyUnit: key,
+    delta,
+    max: String(max),
+  });
+  return {
+    label,
+    value: max - lost,
+    max,
+    minus: hook("1"),
+    plus: hook("-1"),
+    aria: { minus: `One more lost${crew}`, plus: `One fewer lost${crew}` },
+  };
+}
+/** @param {string} label @param {number} left @param {number} max */
+const fixed = (label, left, max) => ({ label, value: left, max });
+
+/**
+ * Its steppers: models or Wounds (and companions); a war machine's machine
+ * and crew, where only the crew can be hit in combat, only the machine
+ * when shot at: the other is shown, not edited
  * @param {string} unitId
  * @param {import("../types").Casualties} c
- * @param {{ character?: boolean, context?: "combat" | "shooting" | "any" }} [opts]
- * @returns {Extract<import("../../widgets/types").Band, { kind: "controls" }>}
+ * @param {"combat" | "shooting" | "any"} context
+ * @returns {import("../../widgets/types").Counter[]}
  */
-export function casualtyBand(
-  unitId,
-  c,
-  { character = false, context = "any" } = {},
-) {
-  /**
-   * a stepper counting down from the start: what's left (− loses one, +
-   * takes one back)
-   * @param {string} label
-   * @param {string} key - the unit's id, or its crew's
-   * @param {number} lost
-   * @param {number} max
-   * @returns {import("../../widgets/types").Counter}
-   */
-  const stepper = (label, key, lost, max) => {
-    const crew = label === "Crew" ? " (crew)" : "";
-    const hook = (/** @type {string} */ delta) => ({
-      casualtyUnit: key,
-      delta,
-      max: String(max),
-    });
-    return {
-      label,
-      value: max - lost,
-      max,
-      minus: hook("1"),
-      plus: hook("-1"),
-      aria: { minus: `One more lost${crew}`, plus: `One fewer lost${crew}` },
-    };
-  };
-  // only the crew can be hit in combat, only the machine when shot at:
-  // the other is shown, not edited
-  /** @param {string} label @param {number} left @param {number} max */
-  const fixed = (label, left, max) => ({ label, value: left, max });
-  const counters = c.crew
+function countersOf(unitId, c, context) {
+  return c.crew
     ? [
         context === "combat"
           ? fixed("Machine", c.max - c.lost, c.max)
@@ -93,6 +86,25 @@ export function casualtyBand(
             ]
           : []),
       ];
+}
+
+/**
+ * The casualty row: models (or Wounds) left, counting down from the
+ * start, and Fleeing / Destroyed / Standard lost, and what the losses give
+ * away. A joined character: its Wounds and Slain only (it flees with its
+ * unit). context: "combat" or "shooting" lets a war machine lose only its
+ * crew's or only the machine's Wounds; "any" both.
+ * @param {string} unitId
+ * @param {import("../types").Casualties} c
+ * @param {{ character?: boolean, context?: "combat" | "shooting" | "any" }} [opts]
+ * @returns {Extract<import("../../widgets/types").Band, { kind: "controls" }>}
+ */
+export function casualtyBand(
+  unitId,
+  c,
+  { character = false, context = "any" } = {},
+) {
+  const counters = countersOf(unitId, c, context);
   /**
    * @param {string} status
    * @param {string} label

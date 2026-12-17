@@ -110,6 +110,55 @@ function isChecked(id) {
   return input?.checked ?? false;
 }
 
+const ACTIVE = "bg-wh-purple text-white border-wh-purple";
+const IDLE =
+  "bg-wh-surface text-wh-muted border-wh-border hover:border-wh-purple hover:text-wh-purple";
+
+/**
+ * The Strategic Locations count buttons: one lit, the one tapped
+ * @param {(count: number) => void} onPick
+ */
+function bindCountPicker(onPick) {
+  const buttons = /** @type {NodeListOf<HTMLElement>} */ (
+    document.querySelectorAll(".count-btn")
+  );
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const count = parseInt(dataOf(btn, "count"), 10);
+      onPick(count);
+      buttons.forEach((b) => {
+        const active = parseInt(dataOf(b, "count"), 10) === count;
+        b.className = b.className
+          .replace(
+            /bg-wh-purple text-white border-wh-purple|bg-wh-surface text-wh-muted border-wh-border hover:border-wh-purple hover:text-wh-purple/g,
+            "",
+          )
+          .trim();
+        b.className += ` ${active ? ACTIVE : IDLE}`;
+      });
+    });
+  });
+}
+
+/**
+ * The options ticked on the screen
+ * @param {number} count - Strategic Locations
+ * @returns {import("../state/types").ScenarioOptions}
+ */
+const chosenOptions = (count) => ({
+  domination: isChecked("toggle-domination"),
+  baggageTrains: isChecked("toggle-baggageTrains"),
+  strategicLocations: {
+    enabled: isChecked("toggle-strategicLocations"),
+    count,
+  },
+  specialFeatures: isChecked("toggle-specialFeatures"),
+  // Channelling needs the Disastrous Miscast table
+  disastrousMiscasts:
+    isChecked("toggle-disastrousMiscasts") || isChecked("toggle-channelling"),
+  channelling: isChecked("toggle-channelling"),
+});
+
 /**
  * @param {import("../types").Army} army
  */
@@ -136,27 +185,8 @@ export function renderScenarioSetupScreen(army) {
     // Track current count in memory so count buttons work without re-rendering
     let currentCount = opts.strategicLocations.count;
 
-    // Count picker buttons
-    /** @type {NodeListOf<HTMLElement>} */ (
-      document.querySelectorAll(".count-btn")
-    ).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        currentCount = parseInt(dataOf(btn, "count"), 10);
-        /** @type {NodeListOf<HTMLElement>} */ (
-          document.querySelectorAll(".count-btn")
-        ).forEach((b) => {
-          const active = parseInt(dataOf(b, "count"), 10) === currentCount;
-          b.className = b.className
-            .replace(
-              /bg-wh-purple text-white border-wh-purple|bg-wh-surface text-wh-muted border-wh-border hover:border-wh-purple hover:text-wh-purple/g,
-              "",
-            )
-            .trim();
-          b.className += active
-            ? " bg-wh-purple text-white border-wh-purple"
-            : " bg-wh-surface text-wh-muted border-wh-border hover:border-wh-purple hover:text-wh-purple";
-        });
-      });
+    bindCountPicker((count) => {
+      currentCount = count;
     });
 
     // Strategic locations toggle shows/hides count picker
@@ -173,21 +203,7 @@ export function renderScenarioSetupScreen(army) {
     });
 
     byId("next-btn").addEventListener("click", () => {
-      const newOpts = {
-        domination: isChecked("toggle-domination"),
-        baggageTrains: isChecked("toggle-baggageTrains"),
-        strategicLocations: {
-          enabled: isChecked("toggle-strategicLocations"),
-          count: currentCount,
-        },
-        specialFeatures: isChecked("toggle-specialFeatures"),
-        // Channelling needs the Disastrous Miscast table
-        disastrousMiscasts:
-          isChecked("toggle-disastrousMiscasts") ||
-          isChecked("toggle-channelling"),
-        channelling: isChecked("toggle-channelling"),
-      };
-      saveScenarioOptions(newOpts);
+      saveScenarioOptions(chosenOptions(currentCount));
       navigate("/deployment");
     });
 

@@ -89,6 +89,51 @@ function nameOnUnit(unit, rule) {
 }
 
 /**
+ * Which unit each model's chips show on: its own, or the unit a character
+ * joined
+ * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} game
+ * @returns {Map<string, string>}
+ */
+function hostsOf(army, game) {
+  const { joinedTo } = joinedCharacters(army, {}, game);
+  const hostOf = new Map();
+  for (const u of army.units) {
+    hostOf.set(u.id, u.id);
+    for (const c of joinedTo(u.id)) hostOf.set(c.id, u.id);
+  }
+  return hostOf;
+}
+
+/**
+ * A chip on a unit's list: one per rule, so a unit's model adds its name
+ * to a chip already there. A rule with an entry for each step of the phase
+ * (Peasantry in Start of Turn and Command) shows both texts in one
+ * @param {Chip[]} list - changed in place
+ * @param {import("../../types").Unit} unit
+ * @param {Chip} chip
+ */
+function addChip(list, unit, chip) {
+  const label = plainLabel(unit);
+  /** @param {Chip} c */
+  const andThisUnit = (c) => {
+    if (!c.units.includes(unit.name)) c.units.push(unit.name);
+    if (!c.labels?.includes(label)) c.labels?.push(label);
+  };
+  const same = list.find((c) => c.key === chip.key);
+  if (same) return andThisUnit(same);
+  const named = list.find((c) => c.kind === chip.kind && c.name === chip.name);
+  if (named) {
+    if (chip.text && !named.text.includes(chip.text))
+      named.text = named.text ? `${named.text} ${chip.text}` : chip.text;
+    named.table ??= chip.table;
+    named.inline ||= chip.inline;
+    return andThisUnit(named);
+  }
+  list.push({ ...chip, units: [unit.name], labels: [label] });
+}
+
+/**
  * Rule entries and items as chips, by the unit they show on (a joined
  * character's on its unit)
  * @param {import("../../types").Army} army
@@ -98,13 +143,7 @@ function nameOnUnit(unit, rule) {
  * @returns {Map<string, Chip[]>}
  */
 function collectInfo(army, rules, game, itemShown) {
-  const { joinedTo } = joinedCharacters(army, {}, game);
-  /** @type {Map<string, string>} */
-  const hostOf = new Map();
-  for (const u of army.units) {
-    hostOf.set(u.id, u.id);
-    for (const c of joinedTo(u.id)) hostOf.set(c.id, u.id);
-  }
+  const hostOf = hostsOf(army, game);
   /** @type {Map<string, Chip[]>} */
   const byHost = new Map();
   /** @param {import("../../types").Unit} unit @param {Chip} chip */
@@ -115,28 +154,7 @@ function collectInfo(army, rules, game, itemShown) {
       list = [];
       byHost.set(host, list);
     }
-    const label = plainLabel(unit);
-    const same = list.find((c) => c.key === chip.key);
-    if (same) {
-      if (!same.units.includes(unit.name)) same.units.push(unit.name);
-      if (!same.labels?.includes(label)) same.labels?.push(label);
-      return;
-    }
-    // one chip per rule: a rule with an entry for each step of the phase
-    // (Peasantry in Start of Turn and Command) shows both texts in one
-    const named = list.find(
-      (c) => c.kind === chip.kind && c.name === chip.name,
-    );
-    if (named) {
-      if (chip.text && !named.text.includes(chip.text))
-        named.text = named.text ? `${named.text} ${chip.text}` : chip.text;
-      named.table ??= chip.table;
-      named.inline ||= chip.inline;
-      if (!named.units.includes(unit.name)) named.units.push(unit.name);
-      if (!named.labels?.includes(label)) named.labels?.push(label);
-      return;
-    }
-    list.push({ ...chip, units: [unit.name], labels: [label] });
+    addChip(list, unit, chip);
   };
   for (const { unit, rule, phase } of rules) {
     const name = nameOnUnit(unit, rule);

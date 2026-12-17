@@ -132,3 +132,54 @@ describe("types live with their domain", () => {
     expect(wrong).toEqual([]);
   });
 });
+
+describe("message chains", () => {
+  it("only utils/unit-profile.js reaches into a unit's profiles", () => {
+    const code = appCode().filter(
+      ({ file }) =>
+        !file.startsWith("src/parsers/") &&
+        file !== "src/utils/unit-profile.js",
+    );
+    expect(code.length).toBeGreaterThan(50);
+    const reach = code.flatMap(({ file, text }) =>
+      text
+        .split("\n")
+        .map((l, i) => ({ l, at: `${file}:${i + 1}` }))
+        .filter(({ l }) => /\bstats(\?\.)?\[\d\]/.test(l))
+        .map(({ at }) => at),
+    );
+    expect(reach).toEqual([]);
+  });
+});
+
+describe("large modules", () => {
+  it("no module is over 700 lines", () => {
+    const code = appCode();
+    expect(code.length).toBeGreaterThan(50);
+    const large = code
+      .map(({ file, text }) => ({ file, n: text.split("\n").length }))
+      .filter(({ n }) => n > 700)
+      .map(({ file, n }) => `${file} (${n})`);
+    expect(large).toEqual([]);
+  });
+});
+
+describe("mutable data", () => {
+  it("no screen keeps state in a module-level let", () => {
+    const screens = appCode().filter(({ file }) =>
+      file.startsWith("src/screens/"),
+    );
+    expect(screens.length).toBeGreaterThan(10);
+    const lets = screens.flatMap(({ file, text }) =>
+      parse(text)
+        .body.filter(
+          (/** @type {any} */ s) =>
+            s.type === "VariableDeclaration" && s.kind === "let",
+        )
+        .flatMap((/** @type {any} */ s) =>
+          s.declarations.map((/** @type {any} */ d) => `${file}: ${d.id.name}`),
+        ),
+    );
+    expect(lets).toEqual([]);
+  });
+});

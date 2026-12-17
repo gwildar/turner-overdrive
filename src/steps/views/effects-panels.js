@@ -135,35 +135,21 @@ const isRoll = (/** @type {import("../../data/buffs.js").Buff} */ b) =>
   Object.values(START_OF_TURN_ROLLS).includes(b);
 
 /**
+ * An ability's control: the unit it targets, the bonus it chose, or a
+ * toggle for a test passed (or failed)
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} unit
- * @param {[string, import("../../data/buffs.js").Buff]} ability - its rule's id, and its effect
- * @param {{ effects: ActiveEffect[], hostId: string }} at - the effects in
- *   play, and the unit its chips are on
- * @returns {import("../../widgets/types").RowView}
+ * @param {import("../../data/buffs.js").Buff} buff
+ * @param {object} p
+ * @param {string} p.name - the ability's
+ * @param {object} p.base - what every effect it records has
+ * @param {ActiveEffect | undefined} p.current - its effect now
+ * @returns {import("../../widgets/types").Control}
  */
-function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
-  const name = findRule(ruleId)?.displayName ?? ruleId;
-  const current = effects.find(
-    (e) =>
-      e.source === "ability" &&
-      e.ownerId === unit.id &&
-      e.name.startsWith(name),
-  );
-  // the step's own chip, so the Units panel doesn't show it again
-  const chip =
-    claimChip(hostId, name) ?? plainChip(name, unit.name, plainLabel(unit));
-  const base = {
-    source: "ability",
-    ownerId: unit.id,
-    until: buff.until,
-    ...(buff.moves ? { moves: true } : {}),
-  };
-  /** @type {import("../../widgets/types").Control} */
-  let control;
+function abilityControl(army, unit, buff, { name, base, current }) {
   if (buff.target === "other") {
     // the unit it goes on
-    control = {
+    return {
       label: `${name}: target unit`,
       data: {
         effectTarget: JSON.stringify({ ...base, name, effect: buff.effect }),
@@ -181,7 +167,7 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
     };
   } else if (buff.choices) {
     const choices = buff.choices;
-    control = {
+    return {
       label: `${name}: bonus`,
       data: {
         effectChoice: JSON.stringify({
@@ -206,7 +192,7 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
     };
   } else {
     const on = Boolean(current);
-    control = {
+    return {
       label: toggleLabel(buff.test, on, buff.asleep),
       data: {
         effectToggle: JSON.stringify({
@@ -220,6 +206,34 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
       look: buff.test === "failed" ? "danger" : "good",
     };
   }
+}
+
+/**
+ * @param {import("../../types").Army} army
+ * @param {import("../../types").Unit} unit
+ * @param {[string, import("../../data/buffs.js").Buff]} ability - its rule's id, and its effect
+ * @param {{ effects: ActiveEffect[], hostId: string }} at - the effects in
+ *   play, and the unit its chips are on
+ * @returns {import("../../widgets/types").RowView}
+ */
+function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
+  const name = findRule(ruleId)?.displayName ?? ruleId;
+  const current = effects.find(
+    (e) =>
+      e.source === "ability" &&
+      e.ownerId === unit.id &&
+      e.name.startsWith(name),
+  );
+  // the step's own chip, so the Units panel doesn't show it again
+  const chip =
+    claimChip(hostId, name) ?? plainChip(name, unit.name, plainLabel(unit));
+  const base = {
+    source: "ability",
+    ownerId: unit.id,
+    until: buff.until,
+    ...(buff.moves ? { moves: true } : {}),
+  };
+  const control = abilityControl(army, unit, buff, { name, base, current });
   return rowOf(unit, {
     chips: chip ? [chip] : [],
     lines: chip ? [] : [{ text: name }],

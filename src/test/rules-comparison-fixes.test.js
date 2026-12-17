@@ -9,7 +9,8 @@ import {
 } from "../parsers/weapons.js";
 import { resolveStats } from "../parsers/resolve.js";
 import { computeArmourSave } from "../parsers/defences.js";
-import { fightersOf, findMagicWeapon } from "../parsers/profiles.js";
+import { fightersOf } from "../parsers/profiles.js";
+import { findMagicWeapon } from "../parsers/fighter-weapons.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import { findRule } from "../data/special-rules.js";

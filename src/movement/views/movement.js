@@ -14,6 +14,7 @@ import { roleTags } from "../../utils/roles.js";
 import { movesUnit } from "../../core/rules/effects.js";
 import { rowOf, joinedRow, effectsBands } from "../../core/views/row-view.js";
 import { renderPanel } from "../../widgets/render.js";
+import { mainProfile, isWarMachine } from "../../utils/unit-profile.js";
 
 /**
  * Movement: each unit's fly, Movement and march, fastest first (random
@@ -68,8 +69,8 @@ export const renderMovementStatsContext = (army) =>
  * @returns {{ baseMv: number | null, march: number | null, flyMv: number | null }}
  */
 function movementOf(u) {
-  if (u.stats?.[0]?.crewed === true) {
-    const isWM = u.stats[0].troopType?.includes("WM");
+  if (mainProfile(u)?.crewed === true) {
+    const isWM = isWarMachine(u);
     const crewAt = u.stats.findIndex((s) => s.Ld && s.Ld !== "-");
     /** @param {typeof u.stats} profiles */
     const mOf = (profiles) => profiles.find((s) => s.M && s.M !== "-")?.M;
@@ -103,7 +104,7 @@ function packMovement(u) {
   const mCounts = {};
   let beasts = 0;
   for (const d of u.detachments) {
-    const dM = d.stats?.[0]?.M;
+    const dM = mainProfile(d)?.M;
     if (dM && dM !== "-") {
       const count = d.strength || 1;
       beasts += count;

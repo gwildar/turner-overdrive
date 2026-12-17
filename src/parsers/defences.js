@@ -38,6 +38,43 @@ export function armourBaseOf(armour, { gromril = true } = {}) {
 export const clampSave = (n) => Math.max(2, Math.min(6, n));
 
 /**
+ * A shield's -1 (a magic shield, like the Charmed Shield, or a mundane one:
+ * only one counts), and barding's -1
+ * @param {string[]} kit - its list's equipment and armour, and its profile's
+ * @param {import("../types").ResolvedMagicItem[]} magicItems
+ * @param {import("../types").Mount | null | undefined} mount
+ */
+function shieldAndBarding(kit, magicItems, mount) {
+  const hasMagicShield = magicItems.some(
+    (item) => item.type === "armour" && item.effect?.startsWith("Shield."),
+  );
+  /** @param {string} word */
+  const kitHas = (word) => kit.some((k) => k.toLowerCase().includes(word));
+  return (
+    (hasMagicShield || kitHas("shield") ? -1 : 0) +
+    (kitHas("barding") || mount?.weapons?.includes("barding") ? -1 : 0)
+  );
+}
+
+/**
+ * A ridden monster, chariot or howdah: the mount's armour value if it's
+ * better than the rider's (with the rider's shield and the like), else
+ * null. A cavalry mount uses the rider's; magic armour's save takes
+ * precedence
+ * @param {import("../types").Mount | null | undefined} mount
+ * @param {import("../types").ResolvedMagicItem[]} magicItems
+ * @param {number | null} rider - the rider's save, or null with none
+ * @returns {number | null}
+ */
+function mountSave(mount, magicItems, rider) {
+  if (!mount?.as) return null;
+  const kind = mount.kind ?? mountKindOf(mount.troopType, mount.rules);
+  if (kind === "cavalry") return null;
+  if (magicItems.some((item) => item.armourBase !== undefined)) return null;
+  return rider === null || mount.as < rider ? mount.as : null;
+}
+
+/**
  * Compute armour save from equipment, armour, magic items, mount, special
  * rules, and stats
  * @param {object} kit
@@ -90,22 +127,11 @@ export function computeArmourSave(
     if (item.armourMod) modifier += item.armourMod;
   }
 
-  // Shield bonus (magic shield, equipment, or armour strings — at most once).
-  // A magic shield (e.g. Charmed Shield, Enchanted Shield) and a mundane shield are
-  // mutually exclusive; only one -1 applies regardless of how many sources detect a shield.
-  const hasMagicShield = magicItems.some(
-    (item) => item.type === "armour" && item.effect?.startsWith("Shield."),
+  modifier += shieldAndBarding(
+    [...equipmentStrings, ...armourStrings, ...statsEquipment],
+    magicItems,
+    mount,
   );
-  // the unit's kit: its list's equipment and armour, and its profile's
-  const kit = [
-    ...equipmentStrings.map((e) => e.toLowerCase()),
-    ...armourStrings.map((a) => a.toLowerCase()),
-    ...statsEquipment,
-  ];
-  /** @param {string} word */
-  const kitHas = (word) => kit.some((k) => k.includes(word));
-  if (hasMagicShield || kitHas("shield")) modifier -= 1;
-  if (kitHas("barding") || mount?.weapons?.includes("barding")) modifier -= 1;
 
   // Rules that always change the armour value (e.g. the Chaos Dwarf draft's
   // Blackshard Armour: "improves their armour value by 1"). Conditional
@@ -123,24 +149,9 @@ export function computeArmourSave(
     else modifier -= x;
   }
 
-  // Ridden monster, chariot or howdah: use the mount's armour value if it's
-  // better than the rider's (including any shield or equipment bonus already
-  // accumulated in modifier). A cavalry mount uses the rider's armour value.
-  // Exception: magic armour items provide a specific save that takes precedence.
-  const mountKind =
-    mount && (mount.kind ?? mountKindOf(mount.troopType, mount.rules));
-  if (mount?.as && mountKind !== "cavalry") {
-    const hasMagicArmourItem = magicItems.some(
-      (item) => item.armourBase !== undefined,
-    );
-    if (!hasMagicArmourItem) {
-      const riderFinalAS = baseAS !== null ? baseAS + modifier : null;
-      if (riderFinalAS === null || mount.as < riderFinalAS)
-        return `${clampSave(mount.as)}+`;
-    }
-  }
-
-  return baseAS === null ? null : `${clampSave(baseAS + modifier)}+`;
+  const rider = baseAS === null ? null : baseAS + modifier;
+  const save = mountSave(mount, magicItems, rider) ?? rider;
+  return save === null ? null : `${clampSave(save)}+`;
 }
 
 /**

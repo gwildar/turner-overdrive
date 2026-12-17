@@ -3,7 +3,6 @@
  * its ranks, casualties and disruption this game, and the Rank Bonus that
  * gives.
  */
-import { currentGame } from "../../state.js";
 import {
   rankRules,
   blockRanks,
@@ -27,20 +26,14 @@ function bigBaseOf(joined) {
 
 /**
  * @param {import("../../types").Unit} unit
- * @param {import("../../types").Unit[]} [joined] - characters with the unit
- * @param {{ atStart?: boolean }} [opts] - atStart: as deployed, before any
+ * @param {import("../../types").Unit[]} joined - characters with the unit
+ * @param {{ atStart?: boolean }} opts - atStart: as deployed, before any
  *   casualties, disruption or blunting (the Formations screen)
  * @returns {import("../types").Formation | null} null for units that can't
  *   claim a Rank Bonus (monsters, war machines, skirmishers, characters)
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function formationOf(
-  unit,
-  joined = [],
-  { atStart = false } = {},
-  game = currentGame(),
-) {
+export function formationOf(unit, joined, { atStart = false }, game) {
   const rules = rankRules(unit, game);
   if (!rules) return null;
   const charactersInRanks = joined.filter((c) => joinsRanks(c, unit)).length;

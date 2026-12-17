@@ -18,6 +18,7 @@ import {
   resetGame,
 } from "../state.js";
 import { loadArmy } from "./helpers.js";
+import { currentGame } from "../state.js";
 
 const RI = { perRank: 5, max: 2 };
 const RI_HORDE = { perRank: 5, max: 3 };
@@ -78,13 +79,15 @@ describe("width suggestions", () => {
 
 describe("rankRules", () => {
   it("by troop type, Horde +1 to the maximum", () => {
-    expect(rankRules(unit("HC"))).toEqual({
+    expect(rankRules(unit("HC"), currentGame())).toEqual({
       perRank: 4,
       max: 1,
       horde: false,
       canLance: false,
     });
-    expect(rankRules(unit("RI", { specialRules: [rule("horde")] }))).toEqual({
+    expect(
+      rankRules(unit("RI", { specialRules: [rule("horde")] }), currentGame()),
+    ).toEqual({
       perRank: 5,
       max: 3,
       horde: true,
@@ -93,12 +96,17 @@ describe("rankRules", () => {
   });
 
   it("none for monsters, war machines, skirmishers and characters", () => {
-    expect(rankRules(unit("MCr"))).toBeNull();
-    expect(rankRules(unit("WM"))).toBeNull();
+    expect(rankRules(unit("MCr"), currentGame())).toBeNull();
+    expect(rankRules(unit("WM"), currentGame())).toBeNull();
     expect(
-      rankRules(unit("RI", { specialRules: [rule("skirmishers")] })),
+      rankRules(
+        unit("RI", { specialRules: [rule("skirmishers")] }),
+        currentGame(),
+      ),
     ).toBeNull();
-    expect(rankRules(unit("RI", { category: "characters" }))).toBeNull();
+    expect(
+      rankRules(unit("RI", { category: "characters" }), currentGame()),
+    ).toBeNull();
   });
 });
 
@@ -127,7 +135,7 @@ describe("formationOf", () => {
   });
 
   it("starts at the troop type's minimum width", () => {
-    const f = defined(formationOf(unit("RI")));
+    const f = defined(formationOf(unit("RI"), [], {}, currentGame()));
     expect(f).toMatchObject({ width: 5, models: 20, ranks: 4, bonus: 2 });
   });
 
@@ -154,7 +162,9 @@ describe("formationOf", () => {
       strength: 1,
       stats: [{ troopType: ["RI", "Ch"] }],
     });
-    const f = defined(formationOf(unit("RI", { strength: 9 }), [hero]));
+    const f = defined(
+      formationOf(unit("RI", { strength: 9 }), [hero], {}, currentGame()),
+    );
     expect(f).toMatchObject({ charactersInRanks: 1, models: 10, bonus: 1 });
   });
 
@@ -168,19 +178,24 @@ describe("formationOf", () => {
 
   it("Disrupted: for this combat phase only", () => {
     saveDisrupted("u.1", true);
-    expect(formationOf(unit("RI"))).toMatchObject({
+    expect(formationOf(unit("RI"), [], {}, currentGame())).toMatchObject({
       disrupted: true,
       bonus: 0,
     });
     localStorage.setItem("tow-round", "2"); // the next round's combat
-    expect(defined(formationOf(unit("RI"))).disrupted).toBe(false);
+    expect(
+      defined(formationOf(unit("RI"), [], {}, currentGame())).disrupted,
+    ).toBe(false);
   });
 
   it("a new game clears casualties and keeps the width", () => {
     saveFormationWidth("u.1", 10);
     saveCasualties("u.1", 3);
     resetGame();
-    expect(formationOf(unit("RI"))).toMatchObject({ width: 10, lost: 0 });
+    expect(formationOf(unit("RI"), [], {}, currentGame())).toMatchObject({
+      width: 10,
+      lost: 0,
+    });
   });
 });
 
@@ -197,7 +212,9 @@ describe("Warband", () => {
     localStorage.clear();
     const army = loadArmy("bretonnian-exiles");
     const card = defined(
-      buildCombatEntries(army).find((c) => c.unitName === "Yeoman Guard"),
+      buildCombatEntries(army, currentGame()).find(
+        (c) => c.unitName === "Yeoman Guard",
+      ),
     );
     expect(card.formation).toMatchObject({ max: 3, bonus: 3 });
     expect(card.ld).toBe("6");
@@ -211,7 +228,9 @@ describe("Warband", () => {
     const yeomen = defined(army.units.find((u) => u.name === "Yeoman Guard"));
     saveCasualties(yeomen.id, 25);
     const card = defined(
-      buildCombatEntries(army).find((c) => c.unitId === yeomen.id),
+      buildCombatEntries(army, currentGame()).find(
+        (c) => c.unitId === yeomen.id,
+      ),
     );
     expect(card.strength).toBe(8);
     expect(card.unitStrength).toBe(8);
@@ -253,7 +272,7 @@ describe("Lance Formation", () => {
   });
 
   it("units with Lance Formation start in a Lance, with +1 at Unit Strength 5+", () => {
-    const f = defined(formationOf(knights()));
+    const f = defined(formationOf(knights(), [], {}, currentGame()));
     expect(f).toMatchObject({
       mode: "lance",
       rankSizes: [1, 2, 3, 4],
@@ -293,15 +312,21 @@ describe("Lance Formation", () => {
 
   it("a new game clears the blunting", () => {
     saveBlunted("k.1", 4);
-    expect(defined(formationOf(knights())).blunted).toBe(true);
+    expect(defined(formationOf(knights(), [], {}, currentGame())).blunted).toBe(
+      true,
+    );
     resetGame();
-    expect(defined(formationOf(knights())).blunted).toBe(false);
+    expect(defined(formationOf(knights(), [], {}, currentGame())).blunted).toBe(
+      false,
+    );
   });
 
   it("the Grail Knights' card: Lance +1 in the combat result", () => {
     const army = loadArmy("bretonnia");
     const card = defined(
-      buildCombatEntries(army).find((c) => c.unitName === "Grail Knight"),
+      buildCombatEntries(army, currentGame()).find(
+        (c) => c.unitName === "Grail Knight",
+      ),
     );
     expect(card.formation).toMatchObject({
       mode: "lance",

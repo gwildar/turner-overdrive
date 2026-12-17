@@ -8,8 +8,6 @@
  *   turn)
  * - "dispelled": Remains in Play, until you end it
  */
-import { currentGame, saveActiveEffects } from "../../state.js";
-
 import { joinedCharacters } from "./characters.js";
 
 import { troopTypeEntry } from "../../data/troop-types.js";
@@ -22,10 +20,6 @@ const isMonsterType = (/** @type {string | null | undefined} */ t) =>
   troopTypeEntry(t)?.group === "monster";
 
 /**
- * A monster: a monstrous creature or behemoth, or a model riding one
- * @param {import("../../types").Unit} unit
- */
-/**
  * A monstrous creature or behemoth, or a model riding one
  * @param {import("../../types").Unit} unit
  */
@@ -36,10 +30,9 @@ export const isMonster = (unit) =>
 /**
  * Whether an effect still applies now
  * @param {ActiveEffect} e
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function isActive(e, game = currentGame()) {
+export function isActive(e, game) {
   // these last until you end them
   if (e.until === "dispelled" || e.until === "moves") return true;
   const round = game.round;
@@ -51,51 +44,46 @@ export function isActive(e, game = currentGame()) {
   return round === e.round + 1 && opponent && game.firstTurn === "opponent";
 }
 
-/** Effects in play now (the ended ones are dropped) * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+/**
+ * Effects in play now (not the ended ones)
+ * @param {import("../../state.js").GameState} game
  */
-export function activeEffects(game = currentGame()) {
-  const all = game.activeEffects;
-  const live = all.filter((e) => isActive(e, game));
-  if (live.length !== all.length) saveActiveEffects(live);
-  return live;
+export const activeEffects = (game) =>
+  game.activeEffects.filter((e) => isActive(e, game));
+
+/**
+ * The effects in play with one more recorded (replacing the same ability
+ * or spell from the same source): for the caller to save
+ * @param {Omit<ActiveEffect, "id" | "round">} e
+ * @param {import("../../state.js").GameState} game
+ * @returns {ActiveEffect[]}
+ */
+export function withEffect(e, game) {
+  const id = `${e.source}:${e.ownerId}:${e.name}`;
+  return [
+    ...activeEffects(game).filter((x) => x.id !== id),
+    { ...e, id, round: game.round },
+  ];
 }
 
 /**
- * Record an effect (replacing the same ability or spell from the same
- * source)
- * @param {Omit<ActiveEffect, "id" | "round">} e
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * The effects in play without one: for the caller to save
+ * @param {string} id
+ * @param {import("../../state.js").GameState} game
+ * @returns {ActiveEffect[]}
  */
-export function addEffect(e, game = currentGame()) {
-  const id = `${e.source}:${e.ownerId}:${e.name}`;
-  saveActiveEffects([
-    ...activeEffects(game).filter((x) => x.id !== id),
-    { ...e, id, round: game.round },
-  ]);
-}
-
-/** @param {string} id */
-export function endEffect(id) {
-  saveActiveEffects(activeEffects().filter((x) => x.id !== id));
-}
+export const withoutEffect = (id, game) =>
+  activeEffects(game).filter((x) => x.id !== id);
 
 /**
  * Effects on a unit and the characters with it
  * @param {import("../../types").Army} army
  * @param {string} unitId
- * @param {(e: ActiveEffect) => boolean} [only]
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {(e: ActiveEffect) => boolean} only - which of its effects
+ * @param {import("../../state.js").GameState} game
  * @returns {ActiveEffect[]}
  */
-export function unitEffects(
-  army,
-  unitId,
-  only = () => true,
-  game = currentGame(),
-) {
+export function unitEffects(army, unitId, only, game) {
   const { joinedTo } = joinedCharacters(army, {}, game);
   const ids = [unitId, ...joinedTo(unitId).map((c) => c.id)];
   return activeEffects(game).filter((e) => ids.includes(e.unitId) && only(e));

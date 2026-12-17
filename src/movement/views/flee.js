@@ -5,6 +5,7 @@ import { isCharacter, joinedCharacters } from "../../core/rules/characters.js";
 import { plainLabel } from "../../utils/unit-name.js";
 import { renderPanel } from "../../widgets/render.js";
 import { fleeRoll } from "../rules/flee.js";
+import { currentGame } from "../../state.js";
 
 /**
  * Flee Rolls: one row per kind of roll that differs from 2D6, its dice in
@@ -13,7 +14,7 @@ import { fleeRoll } from "../rules/flee.js";
  * @returns {import("../../widgets/types").PanelView | null}
  */
 export function fleeView(army) {
-  const { isJoined, joinedTo } = joinedCharacters(army);
+  const { isJoined, joinedTo } = joinedCharacters(army, {}, currentGame());
   /** @type {Map<string, { roll: NonNullable<ReturnType<typeof fleeRoll>>, names: string[] }>} */
   const groups = new Map();
   for (const u of army.units) {

@@ -14,6 +14,7 @@ import {
   saveBlessingLost,
   saveCharacterAssignments,
   resetGame,
+  currentGame,
 } from "../state.js";
 import { resolveSpecialRules } from "../parsers/resolve.js";
 import { getApp, loadArmy } from "./helpers.js";
@@ -24,12 +25,14 @@ beforeEach(() => {
 });
 
 const card = (army, name) =>
-  defined(buildCombatEntries(army).find((c) => c.unitName === name));
+  defined(
+    buildCombatEntries(army, currentGame()).find((c) => c.unitName === name),
+  );
 
 describe("Blessings of the Lady", () => {
   it("Bretonnia prays by default; the Exiles can't pray", () => {
-    expect(hasPrayed(loadArmy("bretonnia"))).toBe(true);
-    expect(hasPrayed(loadArmy("bretonnian-exiles"))).toBe(false);
+    expect(hasPrayed(loadArmy("bretonnia"), currentGame())).toBe(true);
+    expect(hasPrayed(loadArmy("bretonnian-exiles"), currentGame())).toBe(false);
   });
 
   it("praying: knights show the 6+ (5+ vs S5+) ward, with a toggle", () => {
@@ -53,14 +56,16 @@ describe("Blessings of the Lady", () => {
     const id = card(army, "Knight of the Realm").unitId;
     saveBlessingLost(id, true);
     const knights = defined(
-      buildCombatEntries(army).find((c) => c.unitId === id),
+      buildCombatEntries(army, currentGame()).find((c) => c.unitId === id),
     );
     expect(knights.ward).toBeNull();
     expect(knights.blessing).toMatchObject({ has: false, lost: true });
     // a new game: blessed again
     resetGame();
     expect(
-      defined(buildCombatEntries(army).find((c) => c.unitId === id)).blessing,
+      defined(
+        buildCombatEntries(army, currentGame()).find((c) => c.unitId === id),
+      ).blessing,
     ).toMatchObject({ has: true });
   });
 
@@ -83,9 +88,9 @@ describe("Blessings of the Lady", () => {
       ward: "5+",
     });
     const army = testArmy({ composition: "questing-host", units: [questing] });
-    expect(wardWithBlessing(army, questing)).toBe("5+");
+    expect(wardWithBlessing(army, questing, currentGame())).toBe("5+");
     savePrayed(false);
-    expect(wardWithBlessing(army, questing)).toBeNull();
+    expect(wardWithBlessing(army, questing, currentGame())).toBeNull();
   });
 });
 

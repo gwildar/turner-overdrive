@@ -183,3 +183,20 @@ describe("mutable data", () => {
     expect(lets).toEqual([]);
   });
 });
+
+describe("global data", () => {
+  it("no rules module reads or writes the saved game itself", () => {
+    const rules = appCode().filter(({ file }) =>
+      /^src\/\w+\/rules\//.test(file),
+    );
+    expect(rules.length).toBeGreaterThan(20);
+    const reads = rules
+      .filter(
+        ({ text }) =>
+          /from "(\.\.\/)+state(\.js|\/)/.test(text) ||
+          /\bcurrentGame\b/.test(text),
+      )
+      .map(({ file }) => file);
+    expect(reads).toEqual([]);
+  });
+});

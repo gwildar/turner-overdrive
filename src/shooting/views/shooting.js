@@ -30,6 +30,7 @@ import {
   splitWeaponRules,
 } from "../rules/shooting.js";
 import { normaliseRuleName } from "../../utils/rules.js";
+import { currentGame } from "../../state.js";
 
 /** @typedef {import("../rules/shooting.js").WeaponRow} WeaponRow */
 /** @typedef {import("../rules/shooting.js").ShootingGroup} ShootingGroup */
@@ -255,7 +256,7 @@ function otherRow(otherRows) {
  * @returns {import("../../widgets/types").PanelView | null}
  */
 export function shootingView(army, { chargeReaction = false } = {}) {
-  const rows = shootingRows(army);
+  const rows = shootingRows(army, currentGame());
   const { weaponRows, otherRows } = rows;
   let { groups } = rows;
   if (chargeReaction) {

@@ -12,6 +12,7 @@ import { findMount } from "../parsers/mounts.js";
 import { getRuleset, resolveSpecialRules } from "../parsers/resolve.js";
 import { joinBlockers } from "../core/rules/characters.js";
 import { defined, testUnit, testGame } from "./typed.js";
+import { currentGame } from "../state.js";
 
 describe("big-base mounts", () => {
   it.each([
@@ -185,7 +186,9 @@ describe("formationOf with a big base", () => {
 
   it("a joined Cauldron is a 3 × 4 block that fills its places", () => {
     const { hag, witchElves } = pieces();
-    const f = defined(formationOf(witchElves, [hag], { atStart: true }));
+    const f = defined(
+      formationOf(witchElves, [hag], { atStart: true }, currentGame()),
+    );
     expect(f.block).toEqual({ name: "Cauldron of Blood", files: 3, ranks: 4 });
     expect(f.bonus).toBe(
       blockRanks(witchElves.strength, f.width, f, f.block).bonus,
@@ -217,7 +220,7 @@ describe("formationOf with a big base", () => {
     const { hag, witchElves } = pieces();
     startGame(loadArmy("de-renegade-draft"));
     saveCasualties(witchElves.id, 2);
-    const f = defined(formationOf(witchElves, [hag]));
+    const f = defined(formationOf(witchElves, [hag], {}, currentGame()));
     expect(f.models).toBe(witchElves.strength - 2);
     expect(f.block?.files).toBe(3);
   });
@@ -234,6 +237,8 @@ describe("formationOf with a big base", () => {
 
   it("no block without the Cauldron", () => {
     const { witchElves } = pieces();
-    expect(formationOf(witchElves, [], { atStart: true })?.block).toBeNull();
+    expect(
+      formationOf(witchElves, [], { atStart: true }, currentGame())?.block,
+    ).toBeNull();
   });
 });

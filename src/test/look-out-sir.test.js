@@ -8,6 +8,7 @@ import {
   renderDefensiveStatsContext,
 } from "../combat/views/your-units.js";
 import { saveCharacterAssignments, saveCasualties } from "../state.js";
+import { currentGame } from "../state.js";
 
 /** @returns {any} */
 const model = (troopType, rules = [], extra = {}) => ({
@@ -91,7 +92,9 @@ describe("Look Out, Sir! on the Your Units panel", () => {
 
   const tyrantRow = () =>
     defined(
-      buildDefensiveStatsEntries(army).find((r) => r.id === ironguts.id),
+      buildDefensiveStatsEntries(army, currentGame()).find(
+        (r) => r.id === ironguts.id,
+      ),
     ).chars?.find((c) => c.id === tyrant.id);
 
   it("counts the unit's models left (champion included)", () => {
@@ -108,7 +111,7 @@ describe("Look Out, Sir! on the Your Units panel", () => {
 
   it("none once the unit is destroyed: the character is on its own", () => {
     saveCasualties(ironguts.id, 10);
-    const rows = buildDefensiveStatsEntries(army);
+    const rows = buildDefensiveStatsEntries(army, currentGame());
     expect(rows.find((r) => r.id === tyrant.id)).toBeDefined();
     expect(rows.flatMap((r) => r.chars).some((c) => c.lookOutSir)).toBe(false);
   });

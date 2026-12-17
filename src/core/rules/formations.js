@@ -7,7 +7,6 @@
  */
 import { findRule } from "../../data/special-rules.js";
 import { normaliseRuleName } from "../../utils/rules.js";
-import { currentGame } from "../../state.js";
 import { isCharacter } from "./characters.js";
 import { mountKind } from "../../parsers/mounts.js";
 
@@ -74,10 +73,9 @@ export function formationsOf(unit) {
  * rules name none
  * @param {import("../../types").Unit} unit
  * @returns {string | null}
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function formationNow(unit, game = currentGame()) {
+export function formationNow(unit, game) {
   const options = formationsOf(unit);
   const chosen = game.formationModes[unit.id];
   if (options.includes(chosen)) return chosen;

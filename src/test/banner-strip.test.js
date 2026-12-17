@@ -5,7 +5,11 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
 import { defined, findAll } from "./typed.js";
-import { saveCharacterAssignments, saveUnitStatus } from "../state.js";
+import {
+  saveCharacterAssignments,
+  saveUnitStatus,
+  currentGame,
+} from "../state.js";
 import { setStepInfo, resetCoverage } from "../core/views/chip-coverage.js";
 import { stepInfo } from "../core/rules/step-chips.js";
 import { combatView } from "../combat/views/combat-card.js";
@@ -15,7 +19,7 @@ import { renderPanel } from "../widgets/render.js";
 /** @param {string} name */
 const cardOf = (army, name) => {
   resetCoverage();
-  setStepInfo(stepInfo(army, "choose-fight", "combat"));
+  setStepInfo(stepInfo(army, "choose-fight", "combat", currentGame()));
   const d = document.createElement("div");
   d.innerHTML = renderPanel(combatView(army));
   return defined(

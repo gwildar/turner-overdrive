@@ -9,6 +9,7 @@ import { getAllSubPhases } from "../phases.js";
 import { canShoot } from "../utils/rules.js";
 import { isCharacter } from "../core/rules/characters.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
+import { currentGame } from "../state.js";
 
 function armyWith(weaponKey, S = "3") {
   return testArmy({
@@ -29,7 +30,10 @@ function armyWith(weaponKey, S = "3") {
 
 describe("shooting rules", () => {
   it("decides a weapon's Strength as data, before any drawing (Throwing Axe on S3 is S4)", () => {
-    const { weaponRows } = shootingRows(armyWith("throwing axe", "3"));
+    const { weaponRows } = shootingRows(
+      armyWith("throwing axe", "3"),
+      currentGame(),
+    );
     expect(
       weaponRows.map((r) => resolveStrength(String(r.weapon.s), r.unitS)),
     ).toEqual(["4"]);

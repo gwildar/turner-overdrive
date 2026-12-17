@@ -6,16 +6,14 @@ import { isCharacter, joinedCharacters } from "../../core/rules/characters.js";
 import { formationOf } from "../../core/rules/formation.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";
 import { lookOutSir } from "./look-out-sir.js";
-import { currentGame } from "../../state.js";
 import { defenceOf, ownRows, warbandLd } from "./combat-data.js";
 
 /**
  * @param {import("../../types").Army} army
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  * @returns {import("../types").DefensiveRow[]}
  */
-export function buildDefensiveStatsEntries(army, game = currentGame()) {
+export function buildDefensiveStatsEntries(army, game) {
   if (army.units.length === 0) return [];
 
   const { isJoined, joinedTo } = joinedCharacters(army, {}, game);

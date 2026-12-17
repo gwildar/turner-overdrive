@@ -20,6 +20,7 @@ import {
   fearImmunity,
 } from "../rules/charge.js";
 import { isWarMachine } from "../../utils/unit-profile.js";
+import { currentGame } from "../../state.js";
 
 /** A charge modifier's colour, as a tint */
 /** @type {Record<string, import("../../widgets/types").Tint>} */
@@ -150,7 +151,7 @@ function chargeRow(
  * @returns {import("../../widgets/types").PanelView | null}
  */
 export function chargeView(army, { folded = false } = {}) {
-  const { isJoined, joinedTo } = joinedCharacters(army);
+  const { isJoined, joinedTo } = joinedCharacters(army, {}, currentGame());
   const rows = army.units
     .filter((u) => !isJoined(u.id) && !isWarMachine(u) && !randomMovement(u))
     .map((u) => chargeRowOf(u, joinedTo(u.id)))

@@ -10,7 +10,6 @@
  * Units track models lost; single models (characters, monsters, war
  * machines) track Wounds lost.
  */
-import { currentGame } from "../../state.js";
 import { joinedCharacters } from "./characters.js";
 import { isBigMount, mountedTW } from "../../parsers/mounts.js";
 import { companionsOf, companionUS } from "../../parsers/unit-strength.js";
@@ -93,17 +92,12 @@ function companionLosses(unit, all) {
 /**
  * A unit's losses, status and the VP it gives away now
  * @param {import("../../types").Unit} unit
- * @param {{ unitFleeing?: boolean }} [opts] - a joined character flees
+ * @param {{ unitFleeing?: boolean }} opts - a joined character flees
  *   with its unit
  * @returns {import("../types").Casualties}
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function casualtiesOf(
-  unit,
-  { unitFleeing = false } = {},
-  game = currentGame(),
-) {
+export function casualtiesOf(unit, { unitFleeing = false }, game) {
   const kind = (unit.strength ?? 1) > 1 ? "models" : "wounds";
   const max = kind === "models" ? (unit.strength ?? 1) : startingWounds(unit);
   const all = game.casualties;
@@ -180,10 +174,9 @@ function unitStrengthLeft(unit, left, companionsLeft) {
  * The army's running totals: points still on the table, VP conceded and
  * the bonuses in it, and each unit's losses
  * @param {import("../../types").Army} army
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function armyLosses(army, game = currentGame()) {
+export function armyLosses(army, game) {
   const { joinedTo } = joinedCharacters(army, {}, game);
   /** @type {Map<string, string>} character id → its unit's id */
   const hostOf = new Map();

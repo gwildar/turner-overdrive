@@ -3,6 +3,7 @@ import { joinedCharacters, isCharacter } from "../core/rules/characters.js";
 import { mergeDuplicates } from "../utils/merge-duplicates.js";
 import { panel } from "../widgets/panel.js";
 import { saveCharacterAssignments } from "../state.js";
+import { currentGame } from "../state.js";
 
 describe("joinedCharacters", () => {
   beforeEach(() => localStorage.clear());
@@ -16,7 +17,7 @@ describe("joinedCharacters", () => {
 
   it("knows who joined which unit", () => {
     saveCharacterAssignments({ lord: "spears", hero: null });
-    const { isJoined, joinedTo } = joinedCharacters(army);
+    const { isJoined, joinedTo } = joinedCharacters(army, {}, currentGame());
     expect(isJoined("lord")).toBe(true);
     expect(isJoined("hero")).toBe(false);
     expect(joinedTo("spears").map((u) => u.id)).toEqual(["lord"]);

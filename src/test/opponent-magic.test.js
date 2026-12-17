@@ -4,12 +4,16 @@ import { PHASES } from "../phases.js";
 import { opponentPhaseInfo } from "../core/rules/step-chips.js";
 import { renderOpponentMagicPanel } from "../magic/views/magic.js";
 import { loadArmy } from "./helpers.js";
+import { currentGame } from "../state.js";
 
 const phase = (id) => defined(PHASES.find((p) => p.id === id));
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 /** The Magic panel on your opponent's turn, as the screen draws it */
 const magicPanel = (army, id) =>
-  renderOpponentMagicPanel(army, opponentPhaseInfo(army, phase(id)));
+  renderOpponentMagicPanel(
+    army,
+    opponentPhaseInfo(army, phase(id), currentGame()),
+  );
 
 beforeEach(() => localStorage.clear());
 

@@ -1,7 +1,6 @@
 /**
  * Who shoots and with what: each unit's (and joined character's) shooting weapons at their BS and Strength, grouped as the panel shows them; which weapon rules a unit's weapons share; Cumbersome and Breath Weapon
  */
-import { currentGame } from "../../state.js";
 import {
   hasWeaponRule,
   canShoot,
@@ -196,10 +195,9 @@ function hostGroup(host, chars, hostShoots) {
  * shoot without a weapon the app knows ("other"). A character who has
  * joined a unit shoots with it: their weapons go on its card, named.
  * @param {import("../../types").Army} army
- * @param {import("../../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * @param {import("../../state.js").GameState} game
  */
-export function shootingRows(army, game = currentGame()) {
+export function shootingRows(army, game) {
   const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
   const shooters = army.units.filter(canShoot);
   const shooterIds = new Set(shooters.map((u) => u.id));

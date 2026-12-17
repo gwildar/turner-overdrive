@@ -13,6 +13,7 @@ import {
   saveCharacterAssignments,
   saveIsOpponentTurn,
   getPhaseIndex,
+  currentGame,
 } from "../state.js";
 import { getAllSubPhases } from "../phases.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
@@ -60,7 +61,7 @@ it("every rule and item of your opponent's phase is a chip on the page", () => {
       savePhaseIndex(i);
       renderOpponentTurnScreen(army);
       const { keys, names } = pageChips();
-      for (const [, chips] of opponentPhaseInfo(army, phase))
+      for (const [, chips] of opponentPhaseInfo(army, phase, currentGame()))
         for (const c of chips)
           if (
             !FORMATION_RULES.includes(c.name.replace(/ \(.*\)$/, "")) &&
@@ -97,7 +98,7 @@ it("every rule and item of a chip step is a chip on the page", () => {
           b.textContent.trim().replace(/^\S+\s(?=Charmed)/u, ""),
         ),
       );
-      const info = stepInfo(army, step, all[idx].phase.id);
+      const info = stepInfo(army, step, all[idx].phase.id, currentGame());
       for (const [, chips] of info)
         for (const c of chips)
           if (
@@ -140,7 +141,9 @@ it("a war machine's cannon rules aren't on its combat card (its crew fight)", as
   const army = loadArmy("bretonnian-exiles");
   startGame(army);
   const card = defined(
-    buildCombatEntries(army).find((c) => c.unitName === "Bombard"),
+    buildCombatEntries(army, currentGame()).find(
+      (c) => c.unitName === "Bombard",
+    ),
   );
   expect(card.combatRules.join()).not.toMatch(/Multiple Wounds/);
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
@@ -252,12 +255,14 @@ it("a destroyed unit's characters go on alone, and rejoin if the losses are undo
   const ch = defined(army.units.find((u) => /paladin/i.test(u.name)));
   saveCharacterAssignments({ [ch.id]: host.id });
   startGame(army);
-  expect(joinedCharacters(army).isJoined(ch.id)).toBe(true);
+  expect(joinedCharacters(army, {}, currentGame()).isJoined(ch.id)).toBe(true);
   saveUnitStatus(host.id, "destroyed", true);
-  expect(joinedCharacters(army).isJoined(ch.id)).toBe(false);
-  expect(joinedCharacters(army, { keepDestroyed: true }).isJoined(ch.id)).toBe(
-    true,
-  );
+  expect(joinedCharacters(army, {}, currentGame()).isJoined(ch.id)).toBe(false);
+  expect(
+    joinedCharacters(army, { keepDestroyed: true }, currentGame()).isJoined(
+      ch.id,
+    ),
+  ).toBe(true);
   // its own combat card
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
   renderGameScreen(army);
@@ -267,7 +272,7 @@ it("a destroyed unit's characters go on alone, and rejoin if the losses are undo
   expect(cards.length).toBeGreaterThan(0);
   // a mistake: undone, it's back with its unit
   saveUnitStatus(host.id, "destroyed", false);
-  expect(joinedCharacters(army).isJoined(ch.id)).toBe(true);
+  expect(joinedCharacters(army, {}, currentGame()).isJoined(ch.id)).toBe(true);
 });
 
 it("a unit with both the General and the BSB: their edges, tags and lines", () => {
@@ -308,7 +313,9 @@ it("a war machine's combat card has We're Not Paid to Fight", async () => {
   const army = loadArmy("bretonnian-exiles");
   startGame(army);
   const card = defined(
-    buildCombatEntries(army).find((c) => c.unitName === "Bombard"),
+    buildCombatEntries(army, currentGame()).find(
+      (c) => c.unitName === "Bombard",
+    ),
   );
   expect(card.combatRules).toContain("We're Not Paid to Fight");
   savePhaseIndex(all.findIndex((s) => s.subPhase.id === "choose-fight"));
@@ -641,7 +648,8 @@ it("Peasantry: the Exile's Vow lends no Ld (it replaces the Knight's Vow); a Gra
   const { buildLeadershipAids } =
     await import("../combat/rules/leadership-data.js");
   const exiles = loadArmy("bretonnian-exiles");
-  const lenders = buildLeadershipAids(exiles).vow.lenders;
+  const lenders = buildLeadershipAids(exiles, undefined, currentGame()).vow
+    .lenders;
   const lends = (/** @type {RegExp} */ name) =>
     lenders.has(defined(exiles.units.find((u) => name.test(u.name))).id);
   expect(lends(/^Baron/)).toBe(false);
@@ -667,7 +675,9 @@ it("Peasantry: the Exile's Vow lends no Ld (it replaces the Knight's Vow); a Gra
   ).toBeTruthy();
   const bret = loadArmy("bretonnia");
   const grail = defined(bret.units.find((u) => /Grail Knight/.test(u.name)));
-  expect(buildLeadershipAids(bret).vow.lenders.get(grail.id)?.name).toBe(
-    "The Grail Vow",
-  );
+  expect(
+    buildLeadershipAids(bret, undefined, currentGame()).vow.lenders.get(
+      grail.id,
+    )?.name,
+  ).toBe("The Grail Vow");
 });

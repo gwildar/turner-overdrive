@@ -9,6 +9,7 @@ import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import { getCasters } from "../army.js";
 import { fromOwb } from "../parsers/from-owb.js";
 import chaosJson from "./fixtures/chaos.own.json";
+import { currentGame } from "../state.js";
 
 beforeEach(() => {
   saveCharacterAssignments({});
@@ -376,7 +377,7 @@ describe("a joined character's item that poisons the whole unit", () => {
     addCombatProfile(baron); // re-worked out, as when the army is read
     saveCharacterAssignments({ [baron.id]: knights.id });
     const card = defined(
-      buildCombatEntries(army).find(
+      buildCombatEntries(army, currentGame()).find(
         (e) => e.unitName === "Knight of the Realm",
       ),
     );

@@ -10,6 +10,7 @@ import {
 import { buildCombatLeadershipData } from "../combat/rules/leadership-data.js";
 import { buildDefensiveStatsEntries } from "../combat/rules/your-units-data.js";
 import { saveCharacterAssignments } from "../state.js";
+import { currentGame } from "../state.js";
 
 describe("buildCombatEntries", () => {
   let army;
@@ -19,14 +20,16 @@ describe("buildCombatEntries", () => {
   });
 
   it("a card's weapon rows are data: name, S, AP and attacks, no markup", () => {
-    const rows = buildCombatEntries(army).flatMap((r) => collectWeaponRows(r));
+    const rows = buildCombatEntries(army, currentGame()).flatMap((r) =>
+      collectWeaponRows(r),
+    );
     expect(rows.length).toBeGreaterThan(0);
     expect(rows.every((r) => typeof r.name === "string" && r.name)).toBe(true);
     expect(JSON.stringify(rows)).not.toMatch(/<[a-z]/);
   });
 
   it("returns entries sorted by initiative descending", () => {
-    const rows = buildCombatEntries(army);
+    const rows = buildCombatEntries(army, currentGame());
     expect(rows.length).toBeGreaterThan(0);
     for (let i = 1; i < rows.length; i++) {
       expect(rows[i].iNum).toBeLessThanOrEqual(rows[i - 1].iNum);
@@ -34,7 +37,7 @@ describe("buildCombatEntries", () => {
   });
 
   it("each entry has required shape", () => {
-    const rows = buildCombatEntries(army);
+    const rows = buildCombatEntries(army, currentGame());
     const entry = rows[0];
     expect(entry).toHaveProperty("unitName");
     const rider = defined(entry.fighters.find((f) => f.role === "rider"));
@@ -47,7 +50,7 @@ describe("buildCombatEntries", () => {
 
   it("identical units get a card each: each records its own losses", () => {
     army = loadArmy("bretonnian-exiles");
-    const rows = buildCombatEntries(army);
+    const rows = buildCombatEntries(army, currentGame());
     const bombards = rows.filter((r) => r.unitName === "Bombard");
     expect(bombards).toHaveLength(2);
     expect(new Set(bombards.map((r) => r.unitId)).size).toBe(2);
@@ -55,7 +58,7 @@ describe("buildCombatEntries", () => {
 
   it("keeps identical units with ranks apart: each tracks its own casualties", () => {
     army = loadArmy("bretonnia");
-    const rows = buildCombatEntries(army);
+    const rows = buildCombatEntries(army, currentGame());
     const peasants = rows.filter((r) => r.unitName === "Peasant Bowman");
     expect(peasants).toHaveLength(2);
     expect(new Set(peasants.map((r) => r.unitId)).size).toBe(2);
@@ -69,7 +72,7 @@ describe("buildCombatLeadershipData", () => {
 
   it("returns rows sorted by leadership descending", () => {
     const army = loadArmy("dark-elves");
-    const { rows } = buildCombatLeadershipData(army);
+    const { rows } = buildCombatLeadershipData(army, currentGame());
     expect(rows.length).toBeGreaterThan(0);
     for (let i = 1; i < rows.length; i++) {
       expect(rows[i].ldNum).toBeLessThanOrEqual(rows[i - 1].ldNum);
@@ -78,7 +81,7 @@ describe("buildCombatLeadershipData", () => {
 
   it("returns the expected data shape", () => {
     const army = loadArmy("dark-elves");
-    const data = buildCombatLeadershipData(army);
+    const data = buildCombatLeadershipData(army, currentGame());
     expect(data).toHaveProperty("rows");
     expect(data).toHaveProperty("general");
     expect(data).toHaveProperty("generalLd");
@@ -88,7 +91,10 @@ describe("buildCombatLeadershipData", () => {
   });
 
   it("returns empty rows for empty army", () => {
-    const { rows } = buildCombatLeadershipData(testArmy({ units: [] }));
+    const { rows } = buildCombatLeadershipData(
+      testArmy({ units: [] }),
+      currentGame(),
+    );
     expect(rows).toEqual([]);
   });
 });
@@ -113,6 +119,8 @@ describe("staticCombatResult", () => {
           magicItems: [partial({ name: "War Banner", combatResBonus: 1 })],
         }),
       ],
+      undefined,
+      currentGame(),
     );
     expect(cr).toEqual({
       total: 3,
@@ -125,13 +133,20 @@ describe("staticCombatResult", () => {
     /** @type {import("../types").Unit} */
     const bsb = partial({ isBSB: true, hasStandard: true, magicItems: [] });
     expect(
-      staticCombatResult(unit({ hasStandard: true }), [bsb]),
+      staticCombatResult(
+        unit({ hasStandard: true }),
+        [bsb],
+        undefined,
+        currentGame(),
+      ),
     ).toMatchObject({
       total: 2,
       bonuses: ["Standard +1", "Battle Standard +1"],
     });
     // the BSB on its own: +1, not counted twice
-    expect(staticCombatResult(unit(bsb))).toMatchObject({
+    expect(
+      staticCombatResult(unit(bsb), [], undefined, currentGame()),
+    ).toMatchObject({
       total: 1,
       bonuses: ["Battle Standard +1"],
     });
@@ -143,6 +158,9 @@ describe("staticCombatResult", () => {
         unitStrength: 9,
         specialRules: [{ id: "close order", displayName: "Close Order" }],
       }),
+      [],
+      undefined,
+      currentGame(),
     );
     expect(cr).toEqual({ total: 0, bonuses: [], musician: false });
   });
@@ -151,7 +169,7 @@ describe("staticCombatResult", () => {
 describe("buildDefensiveStatsEntries", () => {
   it("returns entries with defensive stat shape", () => {
     const army = loadArmy("dark-elves");
-    const rows = buildDefensiveStatsEntries(army);
+    const rows = buildDefensiveStatsEntries(army, currentGame());
     expect(rows.length).toBeGreaterThan(0);
     const entry = rows[0];
     expect(entry).toHaveProperty("name");
@@ -163,14 +181,16 @@ describe("buildDefensiveStatsEntries", () => {
 
   it("sorts by leadership descending", () => {
     const army = loadArmy("dark-elves");
-    const rows = buildDefensiveStatsEntries(army);
+    const rows = buildDefensiveStatsEntries(army, currentGame());
     for (let i = 1; i < rows.length; i++) {
       expect(rows[i].ldNum).toBeLessThanOrEqual(rows[i - 1].ldNum);
     }
   });
 
   it("returns empty array for empty army", () => {
-    expect(buildDefensiveStatsEntries(testArmy({ units: [] }))).toEqual([]);
+    expect(
+      buildDefensiveStatsEntries(testArmy({ units: [] }), currentGame()),
+    ).toEqual([]);
   });
 });
 
@@ -180,7 +200,9 @@ describe("buildCombatLeadershipData — Large Target mounts extend command range
     expect(
       defined(defined(army.units.find((u) => u.isGeneral)).mount).name,
     ).toBe("Black Dragon");
-    expect(buildCombatLeadershipData(army).generalRange).toBe(18);
+    expect(buildCombatLeadershipData(army, currentGame()).generalRange).toBe(
+      18,
+    );
   });
 
   it('a BSB on a Large Target mount (Griffon) has an 18" Hold Your Ground', () => {
@@ -188,7 +210,7 @@ describe("buildCombatLeadershipData — Large Target mounts extend command range
     expect(defined(defined(army.units.find((u) => u.isBSB)).mount).name).toBe(
       "Griffon",
     );
-    expect(buildCombatLeadershipData(army).bsbRange).toBe(18);
+    expect(buildCombatLeadershipData(army, currentGame()).bsbRange).toBe(18);
   });
 
   it('a General without Large Target keeps 12"', () => {
@@ -196,13 +218,17 @@ describe("buildCombatLeadershipData — Large Target mounts extend command range
     const general = defined(army.units.find((u) => u.isGeneral));
     general.mount = null;
     addCombatProfile(general); // re-worked out, as when the army is read
-    expect(buildCombatLeadershipData(army).generalRange).toBe(12);
+    expect(buildCombatLeadershipData(army, currentGame()).generalRange).toBe(
+      12,
+    );
   });
 });
 
 describe("buildCombatEntries — combat rules granted by the mount", () => {
   const entryFor = (army, name) =>
-    defined(buildCombatEntries(army).find((e) => e.unitName === name));
+    defined(
+      buildCombatEntries(army, currentGame()).find((e) => e.unitName === name),
+    );
 
   it("a Baron on a Bretonnian Warhorse shows Counter Charge and First Charge", () => {
     const army = loadArmy("bretonnia");
@@ -250,15 +276,16 @@ describe("buildCombatEntries — sorting by Initiative", () => {
       army.units.find((u) => u.mount?.name === "Cauldron of Blood"),
     );
     expect(defined(hag?.mount).i).toBe("-");
-    for (const e of buildCombatEntries(army)) {
+    for (const e of buildCombatEntries(army, currentGame())) {
       expect(Number.isFinite(e.iNum)).toBe(true);
     }
   });
 
   it("sorts combat entries from highest to lowest Initiative", () => {
-    const iNums = buildCombatEntries(loadArmy("de-renegade-draft")).map(
-      (e) => e.iNum,
-    );
+    const iNums = buildCombatEntries(
+      loadArmy("de-renegade-draft"),
+      currentGame(),
+    ).map((e) => e.iNum);
     expect(iNums).toEqual([...iNums].sort((a, b) => b - a));
   });
 });
@@ -267,7 +294,9 @@ describe("a mount that doesn't fight", () => {
   it("a Cauldron of Blood (A -) has no weapon row of its own", () => {
     const army = loadArmy("de-renegade-draft");
     const hag = defined(
-      buildCombatEntries(army).find((e) => /Death Hag/.test(e.unitName)),
+      buildCombatEntries(army, currentGame()).find((e) =>
+        /Death Hag/.test(e.unitName),
+      ),
     );
     expect(hag.fighters.some((f) => f.role === "mount")).toBe(false);
     // its crew still fight
@@ -282,7 +311,7 @@ describe("a joined character's own mount", () => {
     const host = defined(army.units.find((u) => u.category !== "characters"));
     saveCharacterAssignments({ [lady.id]: host.id });
     const card = defined(
-      buildCombatEntries(army).find((e) => e.unitId === host.id),
+      buildCombatEntries(army, currentGame()).find((e) => e.unitId === host.id),
     );
     const profile = defined(
       card.assignedCharProfiles.find((c) => c.id === lady.id),

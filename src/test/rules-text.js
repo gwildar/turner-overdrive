@@ -9,6 +9,7 @@ import { itemShownAt } from "../core/rules/items.js";
 import { renderRulesTable } from "../widgets/rules-table.js";
 import { casualtyBand } from "../core/views/casualty-band.js";
 import { bandBody } from "../widgets/blocks.js";
+import { currentGame } from "../state.js";
 
 /**
  * Your special rules at a step (less the Magic panel's): each rule's name,
@@ -19,7 +20,11 @@ import { bandBody } from "../widgets/blocks.js";
 export function rulesAtText(army, subPhase) {
   /** @type {Map<string, { name: string, text: string, table: any, units: string[] }>} */
   const groups = new Map();
-  for (const { unit, rule, phase } of yourRulesAt(army, subPhase.id)) {
+  for (const { unit, rule, phase } of yourRulesAt(
+    army,
+    subPhase.id,
+    currentGame(),
+  )) {
     if (inMagicPanel(rule, subPhase.id)) continue;
     const key = `${rule.displayName}||${phase.description}`;
     const g = groups.get(key) ?? {

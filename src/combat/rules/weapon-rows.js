@@ -2,7 +2,7 @@
  * A model's weapons as rows: S and AP (with modifiers), the Attacks shared out between them, a mount's own, and the names a card already shows
  */
 import { normaliseRuleName } from "../../utils/rules.js";
-import { HAND_WEAPON } from "../../parsers/profiles.js";
+import { HAND_WEAPON } from "../../parsers/fighter-weapons.js";
 import {
   buildMountWeaponTags,
   weaponPoisonTags,

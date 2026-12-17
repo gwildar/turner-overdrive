@@ -151,3 +151,15 @@ describe("message chains", () => {
     expect(reach).toEqual([]);
   });
 });
+
+describe("large modules", () => {
+  it("no module is over 700 lines", () => {
+    const code = appCode();
+    expect(code.length).toBeGreaterThan(50);
+    const large = code
+      .map(({ file, text }) => ({ file, n: text.split("\n").length }))
+      .filter(({ n }) => n > 700)
+      .map(({ file, n }) => `${file} (${n})`);
+    expect(large).toEqual([]);
+  });
+});

@@ -10,9 +10,9 @@ import {
   HAND_WEAPON,
   findMagicWeapon,
   isWeaponMagical,
-  MAGIC_TAGS,
   withRuleFlags,
-} from "../../parsers/profiles.js";
+} from "../../parsers/fighter-weapons.js";
+import { MAGIC_TAGS } from "../../parsers/profiles.js";
 import { combatKitOf } from "../../parsers/combat-kit.js";
 
 import { formationOf } from "../../core/rules/formation.js";

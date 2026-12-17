@@ -5,7 +5,8 @@
  * option's cost, a composition's own rules. armyFromList does the rest.
  */
 
-import { armyFromList, wizardLevelIn } from "./army-from-list.js";
+import { armyFromList } from "./army-from-list.js";
+import { wizardLevelIn } from "./list/casting.js";
 
 /**
  * A Wizard's Level of Wizardry: from the active "Level N Wizard" option

@@ -11,7 +11,7 @@
 
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS } from "../data/weapons.js";
-import { wizardLevelIn } from "./army-from-list.js";
+import { wizardLevelIn } from "./list/casting.js";
 
 /**
  * A unit in a .bb.json list: its catalog entry, size, and what was picked

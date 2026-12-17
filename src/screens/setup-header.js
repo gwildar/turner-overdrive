@@ -1,5 +1,5 @@
 import { confirmNewGame } from "./game-header.js";
-import { armyListButton } from "../tools/launchers.js";
+import { headerFrame } from "../widgets/header.js";
 
 const SETUP_PHASES = [
   { id: "spells", label: "Select Spells", bg: "bg-wh-setup-spells" },
@@ -16,27 +16,15 @@ const SETUP_PHASES = [
  */
 export function renderSetupHeader(army, currentPhaseId) {
   const currentIdx = SETUP_PHASES.findIndex((p) => p.id === currentPhaseId);
-  return `
-    <header class="bg-wh-surface border-b border-wh-border p-3">
-      <div class="flex justify-between items-center mb-2">
-        <div class="flex items-center gap-2">
-          <span class="font-mono font-black text-wh-accent">Setup</span>
-          <span class="text-wh-muted text-sm hidden sm:inline">|</span>
-          <span class="text-sm text-wh-accent hidden sm:inline">${army.name}</span>
-        </div>
-        <div class="flex items-center gap-3">
-          ${armyListButton()}
-          <button id="setup-new-game-btn"
-            class="text-xs text-wh-muted hover:text-wh-red border border-wh-border px-2 py-1 rounded transition-colors">
-            New Game
-          </button>
-        </div>
-      </div>
-      <div class="flex gap-1">
-        ${SETUP_PHASES.map((phase, idx) => {
-          const isCurrent = idx === currentIdx;
-          const isPast = idx < currentIdx;
-          return `<div class="flex-1 text-center">
+  return headerFrame({
+    title: [`<span class="font-mono font-black text-wh-accent">Setup</span>`],
+    name: `<span class="text-sm text-wh-accent hidden sm:inline">${army.name}</span>`,
+    tools: [],
+    newGameId: "setup-new-game-btn",
+    bar: SETUP_PHASES.map((phase, idx) => {
+      const isCurrent = idx === currentIdx;
+      const isPast = idx < currentIdx;
+      return `<div class="flex-1 text-center">
             <div class="h-1.5 rounded-full mb-1 transition-all ${
               isCurrent
                 ? phase.bg
@@ -46,10 +34,8 @@ export function renderSetupHeader(army, currentPhaseId) {
             }"></div>
             <span class="text-[10px] ${isCurrent ? "text-wh-text font-semibold" : "text-wh-muted"}">${phase.label}</span>
           </div>`;
-        }).join("")}
-      </div>
-    </header>
-  `;
+    }).join(""),
+  });
 }
 
 /** No Home button: the first screen's Back goes to the start screen */

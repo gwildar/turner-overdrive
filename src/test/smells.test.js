@@ -42,3 +42,31 @@ function filesInTests() {
         .map((f) => ({ file: f, text: read(`src/test/${f}`) }))
     : [];
 }
+
+describe("duplicated code", () => {
+  /** @param {RegExp} re */
+  const filesWith = (re) =>
+    appCode()
+      .filter(({ text }) => re.test(text))
+      .map(({ file }) => file);
+
+  it("one place binds the formation-mode buttons", () => {
+    expect(filesWith(/\[data-formation-mode\]/)).toHaveLength(1);
+  });
+
+  it("one place draws a header's title row, with its New Game button", () => {
+    expect(
+      filesWith(/<div class="flex justify-between items-center mb-2">/),
+    ).toEqual(["src/widgets/header.js"]);
+  });
+
+  it("spell selection draws a spell's row once", () => {
+    const text = read("src/screens/spell-selection.js");
+    expect(text.match(/spell-type-\$\{/g)).toHaveLength(1);
+  });
+
+  it("spell selection draws a caster's section frame once", () => {
+    const text = read("src/screens/spell-selection.js");
+    expect(text.match(/mb-6 last:mb-0 pb-4/g)).toHaveLength(1);
+  });
+});

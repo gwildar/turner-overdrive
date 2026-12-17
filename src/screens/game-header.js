@@ -1,4 +1,5 @@
-import { blastTemplateButton, armyListButton } from "../tools/launchers.js";
+import { blastTemplateButton } from "../tools/launchers.js";
+import { headerFrame } from "../widgets/header.js";
 import { PHASES } from "../phases.js";
 import { resetGame } from "../state.js";
 import { navigate } from "../navigate.js";
@@ -61,27 +62,24 @@ export function renderGameHeader({
     ${isCurrent ? "</div>" : "</button>"}`;
   }).join("");
 
-  return `
-    <header class="bg-wh-surface border-b border-wh-border p-3">
-      <div class="flex justify-between items-center mb-2">
-        <div class="flex items-center gap-2">
-          <span class="font-mono ${isOpponentTurn ? "" : "font-black "}text-wh-accent">Round ${round}</span>
-          ${isOpponentTurn ? `<span class="text-xs text-wh-red font-semibold border border-wh-red px-2 py-0.5 rounded">Opp</span>` : ""}
-          <span class="text-wh-muted text-sm hidden sm:inline">|</span>
-          <span class="text-sm ${isOpponentTurn ? "text-wh-muted" : "text-wh-accent"} hidden sm:inline">${army.name}</span>
-        </div>
-        <div class="flex items-center gap-3">
-          ${armyListButton()}
-          ${blastTemplateButton({ label: "&#9678;", className: "text-base leading-none text-wh-muted hover:text-wh-accent border border-wh-border px-2 py-1 rounded transition-colors" })}
-          <button id="new-game-btn"
-            class="text-xs text-wh-muted hover:text-wh-red border border-wh-border px-2 py-1 rounded transition-colors">
-            New Game
-          </button>
-        </div>
-      </div>
-      <div class="flex gap-1">${progressBar}</div>
-    </header>
-  `;
+  return headerFrame({
+    title: [
+      `<span class="font-mono ${isOpponentTurn ? "" : "font-black "}text-wh-accent">Round ${round}</span>`,
+      isOpponentTurn
+        ? `<span class="text-xs text-wh-red font-semibold border border-wh-red px-2 py-0.5 rounded">Opp</span>`
+        : "",
+    ],
+    name: `<span class="text-sm ${isOpponentTurn ? "text-wh-muted" : "text-wh-accent"} hidden sm:inline">${army.name}</span>`,
+    tools: [
+      blastTemplateButton({
+        label: "&#9678;",
+        className:
+          "text-base leading-none text-wh-muted hover:text-wh-accent border border-wh-border px-2 py-1 rounded transition-colors",
+      }),
+    ],
+    newGameId: "new-game-btn",
+    bar: progressBar,
+  });
 }
 
 /** "New Game": after a confirm, clear the game (not the army) and go home */

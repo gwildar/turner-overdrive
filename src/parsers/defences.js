@@ -81,13 +81,20 @@ function mountSave(mount, magicItems, rider) {
  * @param {string[]} kit.equipment
  * @param {string[]} kit.armour
  * @param {import("../types").ResolvedMagicItem[]} kit.magicItems
+ * @param {boolean} [kit.bare] - with no armour, a shield or barding still
+ *   improves it, to 6+ (false: null, for a caller with a better guess)
  * @param {import("../types").Mount | null | undefined} mount
  * @param {import("../types").ResolvedRule[]} specialRules
  * @param {import("../data/types").UnitProfile[] | null | undefined} stats
  * @returns {string | null} - "4+", or null with no armour
  */
 export function computeArmourSave(
-  { equipment: equipmentStrings, armour: armourStrings, magicItems },
+  {
+    equipment: equipmentStrings,
+    armour: armourStrings,
+    magicItems,
+    bare = true,
+  },
   mount,
   specialRules,
   stats,
@@ -149,7 +156,23 @@ export function computeArmourSave(
     else modifier -= x;
   }
 
-  const rider = baseAS === null ? null : baseAS + modifier;
+  return finalSave(baseAS, modifier, { bare, mount, magicItems });
+}
+
+/**
+ * The save from its armour value and what improves it; with no armour, a
+ * shield or barding still gives 6+ (when bare). A mount's, if better
+ * @param {number | null} baseAS
+ * @param {number} modifier
+ * @param {{ bare: boolean, mount: import("../types").Mount | null | undefined, magicItems: import("../types").ResolvedMagicItem[] }} of
+ */
+function finalSave(baseAS, modifier, { bare, mount, magicItems }) {
+  const rider =
+    baseAS === null
+      ? bare && modifier < 0
+        ? 7 + modifier
+        : null
+      : baseAS + modifier;
   const save = mountSave(mount, magicItems, rider) ?? rider;
   return save === null ? null : `${clampSave(save)}+`;
 }

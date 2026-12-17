@@ -78,13 +78,19 @@ function armourSaveOf(
         .slice(1)
         .map((l) => findMount(l.Name, ruleset))
         .find((m) => m && ["monster", "howdah"].includes(mountKind(m) ?? ""));
-  return (
+  const save = (/** @type {boolean} */ bare) =>
     computeArmourSave(
-      { equipment, armour, magicItems },
+      { equipment, armour, magicItems, bare },
       mount ?? profileMonster ?? null,
       specialRules,
       stats,
-    ) ?? (armour.length > 0 && stats[0]?.as ? `${stats[0].as}+` : null)
+    );
+  // armour the app doesn't know: the unit's data's save, before a save
+  // from a shield alone
+  return (
+    save(false) ??
+    (armour.length > 0 && stats[0]?.as ? `${stats[0].as}+` : null) ??
+    save(true)
   );
 }
 

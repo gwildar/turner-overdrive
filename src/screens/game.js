@@ -1,6 +1,5 @@
 import { setPanelPhase } from "../widgets/panel.js";
-import { currentGame, saveActiveEffects } from "../state.js";
-import { activeEffects } from "../core/rules/effects.js";
+import { currentGame } from "../state.js";
 import { PHASES, getAllSubPhases, subPhaseToIndex } from "../phases.js";
 import {
   getPhaseIndex,
@@ -80,16 +79,6 @@ const gameFooter = (isFirst, isLast) =>
   });
 
 /**
- * Forget the effects that have ended, so stepping back a turn can't
- * bring one back
- */
-function dropEndedEffects() {
-  const game = currentGame();
-  const live = activeEffects(game);
-  if (live.length !== game.activeEffects.length) saveActiveEffects(live);
-}
-
-/**
  * @param {import("../types").Army} army
  */
 export function renderGameScreen(army) {
@@ -97,7 +86,6 @@ export function renderGameScreen(army) {
     if (getStartTime() === null) {
       resetStartTime();
     }
-    dropEndedEffects();
     const round = getRound();
     const phaseIdx = shownStepIndex(army, round);
     const { phase, subPhase } = allSubPhases[phaseIdx];

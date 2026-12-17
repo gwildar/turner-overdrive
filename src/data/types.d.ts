@@ -431,6 +431,12 @@ export interface UnitProfile {
   /** Its counted models are beside the unit's own (Packmasters with Giant
    * Rats), not upgrades of them (Giant Slayers) */
   addsModels?: boolean;
+  /** Each profile's equipment is its own (a Squig Herd's Herders have hand
+   * weapons, its Squigs huge gobs), not the whole unit's */
+  profileKit?: boolean;
+  /** When the list doesn't count its models, they're the list's unit size
+   * (Old World Builder's Squig Herd: its Squigs, the Herders an option) */
+  listedModels?: boolean;
   /** The companions' name on the casualty stepper ("Hounds") */
   lossLabel?: string;
   Fly?: string;

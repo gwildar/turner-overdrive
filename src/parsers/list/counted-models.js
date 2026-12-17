@@ -7,20 +7,21 @@
 import { singular } from "../../utils/kit.js";
 
 /**
- * The counted options that give a profile its models
+ * The counted options that give a profile its models: those naming it, in
+ * whole words ("gor" names a Gor, not an Ungor), not as kit's owner
+ * ("Thrusting spears for Squig Herder" are the Herders' spears)
  * @param {import("../../data/types").UnitProfile} line
  * @param {import("../../types").CountedOption[]} counted
  */
 const countsFor = (line, counted) =>
   counted.filter((c) =>
     (line.countedBy ?? []).some((w) =>
-      wordsOf(c.name).includes(` ${wordsOf(w).trim()} `),
+      wordsOf(c.name.split(/\sfor\s/i)[0]).includes(` ${wordsOf(w).trim()} `),
     ),
   );
 
 /**
- * A name's words, singular and space-bounded, to match whole words: "gor"
- * names a Gor, not an Ungor
+ * A name's words, singular and space-bounded, to match whole words
  * @param {string} name
  */
 const wordsOf = (name) =>
@@ -128,7 +129,12 @@ export function countedModelsOf(u, stats) {
     if (!line.countedBy) return [line];
     const mine = countsFor(line, counted);
     for (const c of mine) used.add(c.name);
-    const n = mine.reduce((sum, c) => sum + c.count, 0);
+    // uncounted, the list's size may be its models (a Squig Herd's Squigs)
+    const n = mine.length
+      ? mine.reduce((sum, c) => sum + c.count, 0)
+      : line.listedModels
+        ? u.strength
+        : 0;
     const base = parseInt(/\(x(\d+)\)/.exec(line.Name)?.[1] ?? "", 10);
     if (base) return [n ? perModelLine(line, base, n, u.strength || 1) : line];
     // the models it always has (count), and those the list adds

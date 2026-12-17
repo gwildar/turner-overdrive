@@ -180,7 +180,7 @@ exports[`warriors-of-chaos > the opponent's turn 1`] = `
 "## strategy 904d8e36606b21a3
 ## movement 8fd966be324ad656
 ## shooting 6cc4182982f0e1f5
-## combat 2634f654ca2dc7ee
+## combat 941f287c70f8a155
 ## scoring 617d201b5ce2eed4"
 `;
 
@@ -193,8 +193,8 @@ exports[`warriors-of-chaos > your turn 1`] = `
 ## movement / compulsory-moves fc91ec54d1eda5fe
 ## movement / remaining-moves b5655b4b246cdb52
 ## shooting / shoot e4008a123c547635
-## shooting / reserve-moves f95197b95816bf5b
-## combat / choose-fight 68e2075398d53e1a
+## shooting / reserve-moves 91f3cdc4c06e5c4f
+## combat / choose-fight 00b3f96075f40682
 ## scoring / scoring c8ceb7ae414ea2e9"
 `;
 

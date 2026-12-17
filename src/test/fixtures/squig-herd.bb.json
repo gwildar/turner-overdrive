@@ -1,0 +1,31 @@
+{
+  "id": "58e463c5-e65a-40f8-a3e7-52594621fdb1",
+  "name": "Orc & Goblin Tribes 2000",
+  "factionId": "tow/orc-and-goblin-tribes",
+  "forceTemplateId": "tow/orc-and-goblin-tribes/grand-army",
+  "pointsLimit": 2000,
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.4"
+  },
+  "units": [
+    {
+      "id": "5ede117c-c76b-482b-9acf-838f875dd6ea",
+      "unitEntryId": "tow/orc-and-goblin-tribes/night-goblin-squig-herds",
+      "quantity": 12,
+      "modelQuantities": {
+        "night-goblin-squig-herds/squig-herder": 4,
+        "night-goblin-squig-herds/cave-squig": 8
+      },
+      "selectedOptions": [
+        {
+          "groupId": "night-goblin-squig-herds-herder-equipment",
+          "optionId": "thrusting-spear",
+          "quantity": 3
+        }
+      ],
+      "traitIds": []
+    }
+  ],
+  "builderEditedAt": "2026-12-17T15:10:59.581Z"
+}

@@ -275,7 +275,7 @@ function owbUnit(raw, category, composition) {
  *   (checked by checkOwbList)
  * @returns {import("../types").ListArmy}
  */
-function owbToList(json) {
+export function owbToList(json) {
   const composition = json.armyComposition || "";
   return {
     format: "list",

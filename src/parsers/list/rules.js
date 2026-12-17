@@ -118,6 +118,18 @@ export function specialRulesOf({
   let rules = resolveSpecialRules(rulesText, ruleset).filter(
     (r) => r.id || !isNotARule(r.displayName),
   );
+  // PROTOTYPE (not for commit): the data's rules, plus the list's chosen
+  // optional ones
+  if (/** @type {any} */ (globalThis).__RULES_FROM_DATA) {
+    const bare = (/** @type {string} */ n) =>
+      ruleBase(n).replace(/\s*\(.*\)$/, "");
+    const optional = new Set((stats[0]?.optionalRules ?? []).map(bare));
+    const chosen = rules.filter((r) => optional.has(bare(r.displayName)));
+    rules = resolveSpecialRules((stats[0]?.rules ?? []).join(", "), ruleset);
+    for (const r of chosen)
+      if (!rules.some((x) => sameName(x, r) || (r.id && x.id === r.id)))
+        rules.push(r);
+  }
   /**
    * rules something grants, unless the unit has one with that id
    * @param {string[]} [names]

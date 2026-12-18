@@ -6,6 +6,9 @@
 //   node scripts/crawl-tow-rules.mjs --subpages-only   # skip top-level re-fetch
 //   node scripts/crawl-tow-rules.mjs --units-only      # only phase 3 (linked unit pages)
 //   node scripts/crawl-tow-rules.mjs --armies-only     # only phase 4 (army pages)
+//   node scripts/crawl-tow-rules.mjs --index-only      # only phase 5 (what the
+//                                                      # site's index has and
+//                                                      # the snapshot hasn't)
 //
 // Output (default: ~/tow-rules/):
 //   index.json                      — route index
@@ -29,6 +32,13 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import crypto from "node:crypto";
+import {
+  findIndex,
+  idsIn,
+  missingEntries,
+  rawFileFor,
+  MIN_INDEX_ENTRIES,
+} from "./crawl/site-index.mjs";
 
 const BASE_URL = "https://tow.whfb.app";
 const USER_AGENT =
@@ -52,7 +62,8 @@ function parseArgs(argv) {
   const subpagesOnly = argv.includes("--subpages-only");
   const unitsOnly = argv.includes("--units-only");
   const armiesOnly = argv.includes("--armies-only");
-  return { outputDir, subpagesOnly, unitsOnly, armiesOnly };
+  const indexOnly = argv.includes("--index-only");
+  return { outputDir, subpagesOnly, unitsOnly, armiesOnly, indexOnly };
 }
 
 // ---------------------------------------------------------------------------
@@ -464,10 +475,84 @@ async function fetchArmyPages(rawDir, buildId) {
   return failed;
 }
 
-async function main() {
-  const { outputDir, subpagesOnly, unitsOnly, armiesOnly } = parseArgs(
-    process.argv.slice(2),
+/** Every .json file under a folder */
+function jsonFilesIn(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+    const p = path.join(dir, d.name);
+    if (d.isDirectory()) return jsonFilesIn(p);
+    return p.endsWith(".json") ? [p] : [];
+  });
+}
+
+/**
+ * Phase 5: the site's own index (an id → page map in one of its scripts,
+ * from which it builds its menus): fetch each entry the snapshot hasn't,
+ * whatever links to it or doesn't. The site's current buildId, from its
+ * homepage: the snapshot's may be older.
+ * @param {string} rawDir
+ * @returns {Promise<{ entries: number, fetched: string[], missing: { path: string, reason: string }[] }>}
+ */
+async function fetchFromIndex(rawDir) {
+  const html = await getWithRetry(`${BASE_URL}/`);
+  const { buildId } = extractNextData(html);
+  const scripts = [];
+  for (const [, src] of html.matchAll(/src="(\/_next\/static\/[^"]+\.js)"/g)) {
+    scripts.push(await getWithRetry(`${BASE_URL}${src}`));
+    await sleep(DELAY_MS);
+  }
+  const index = findIndex(scripts);
+  if (!index)
+    throw new Error(
+      `The site's index wasn't found in its scripts (fewer than ${MIN_INDEX_ENTRIES} entries): the crawl can't check for pages it missed`,
+    );
+  /** @type {Set<string>} */
+  const had = new Set();
+  for (const f of jsonFilesIn(rawDir))
+    for (const id of idsIn(JSON.parse(fs.readFileSync(f, "utf8")))) had.add(id);
+  const todo = missingEntries(index, had);
+  console.log(
+    `\nPhase 5: ${index.size} entries in the site's index, ${todo.length} missing`,
   );
+  const fetched = [];
+  const missing = [];
+  for (const { id, path: sitePath } of todo) {
+    const file = path.join(rawDir, rawFileFor(sitePath, slugFilename));
+    if (fs.existsSync(file)) {
+      missing.push({ path: sitePath, reason: "file exists, id not in it" });
+      continue;
+    }
+    try {
+      const json = JSON.parse(
+        await getWithRetry(`${BASE_URL}/_next/data/${buildId}${sitePath}.json`),
+      );
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, JSON.stringify(json, null, 2));
+      if (idsIn(json).has(id)) fetched.push(sitePath);
+      else missing.push({ path: sitePath, reason: "fetched, id not in page" });
+    } catch (err) {
+      missing.push({ path: sitePath, reason: errorMessage(err) });
+    }
+    await sleep(DELAY_MS);
+  }
+  for (const p of fetched) console.log(`    fetched ${p}`);
+  for (const m of missing) console.log(`    MISSING ${m.path}: ${m.reason}`);
+  console.log(
+    `  index: ${fetched.length} fetched${missing.length ? `, ${missing.length} still missing` : ""}`,
+  );
+  if (missing.length) process.exitCode = 1;
+  return { entries: index.size, fetched, missing };
+}
+
+/** What phase 5 found, as meta.json keeps it */
+const indexMeta = ({ entries, fetched, missing }) => ({
+  entries,
+  fetched: fetched.length,
+  missing,
+});
+
+async function main() {
+  const { outputDir, subpagesOnly, unitsOnly, armiesOnly, indexOnly } =
+    parseArgs(process.argv.slice(2));
   const rawDir = path.join(outputDir, "raw");
   const pagesDir = path.join(outputDir, "pages");
 
@@ -477,6 +562,14 @@ async function main() {
     const meta = readMeta(outputDir);
     if (!meta) throw new Error("No meta.json found — run a full crawl first");
     await fetchLinkedUnits(rawDir, meta.buildId);
+    return;
+  }
+
+  if (indexOnly) {
+    const meta = readMeta(outputDir);
+    if (!meta) throw new Error("No meta.json found — run a full crawl first");
+    const found = await fetchFromIndex(rawDir);
+    writeMeta(outputDir, { ...meta, index: indexMeta(found) });
     return;
   }
 
@@ -680,6 +773,8 @@ async function main() {
   // army pages before the linked units: their unit lists are scanned too
   const failedArmies = await fetchArmyPages(rawDir, buildId);
   const failedUnits = await fetchLinkedUnits(rawDir, buildId);
+  // last: what nothing linked to
+  const found = await fetchFromIndex(rawDir);
 
   fs.writeFileSync(
     path.join(outputDir, "index.json"),
@@ -689,6 +784,7 @@ async function main() {
     ...meta,
     completedAt: new Date().toISOString(),
     failedSubPages: failedSub + failedUnits + failedArmies,
+    index: indexMeta(found),
   });
 
   console.log(

@@ -29,8 +29,10 @@ export function findIndex(scripts) {
 }
 
 /**
- * Every entry id in a page's data (its own, and those of the entries it
- * holds: an army page's units)
+ * Every entry in a page's data (its own, and those of the entries it holds:
+ * an army page's units): an object whose sys is an Entry. Not one it only
+ * links to ({ sys: { type: "Link", linkType: "Entry", id } }), whose page
+ * the snapshot may not have
  * @param {unknown} json
  * @returns {Set<string>}
  */
@@ -39,8 +41,9 @@ export function idsIn(json) {
   const ids = new Set();
   (function walk(/** @type {unknown} */ n) {
     if (!n || typeof n !== "object") return;
-    const id = /** @type {{ id?: unknown }} */ (n).id;
-    if (typeof id === "string") ids.add(id);
+    const sys = /** @type {{ sys?: { type?: unknown, id?: unknown } }} */ (n)
+      .sys;
+    if (sys?.type === "Entry" && typeof sys.id === "string") ids.add(sys.id);
     for (const v of Object.values(n)) walk(v);
   })(json);
   return ids;
@@ -73,3 +76,13 @@ export function rawFileFor(sitePath, slugFilename) {
     ? `${section}/${slugFilename(rest.join("/"))}`
     : `${section}.json`;
 }
+
+/**
+ * Whether the index has more than a tenth fewer entries than last time:
+ * part of it may have moved to a script the homepage doesn't name, so what
+ * it says is missing can't be trusted
+ * @param {number} size - its entries now
+ * @param {number | undefined} previous - last time's (meta.json)
+ */
+export const indexShrank = (size, previous) =>
+  previous !== undefined && size < previous * 0.9;

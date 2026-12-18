@@ -35,6 +35,7 @@ import crypto from "node:crypto";
 import {
   findIndex,
   idsIn,
+  indexShrank,
   missingEntries,
   rawFileFor,
   MIN_INDEX_ENTRIES,
@@ -490,9 +491,10 @@ function jsonFilesIn(dir) {
  * whatever links to it or doesn't. The site's current buildId, from its
  * homepage: the snapshot's may be older.
  * @param {string} rawDir
+ * @param {number | undefined} previousEntries - the index's size last time
  * @returns {Promise<{ entries: number, fetched: string[], missing: { path: string, reason: string }[] }>}
  */
-async function fetchFromIndex(rawDir) {
+async function fetchFromIndex(rawDir, previousEntries) {
   const html = await getWithRetry(`${BASE_URL}/`);
   const { buildId } = extractNextData(html);
   const scripts = [];
@@ -504,6 +506,10 @@ async function fetchFromIndex(rawDir) {
   if (!index)
     throw new Error(
       `The site's index wasn't found in its scripts (fewer than ${MIN_INDEX_ENTRIES} entries): the crawl can't check for pages it missed`,
+    );
+  if (indexShrank(index.size, previousEntries))
+    throw new Error(
+      `The site's index has ${index.size} entries, ${previousEntries} last time: part of it may be in a script the homepage doesn't name, so what it says is missing can't be trusted`,
     );
   /** @type {Set<string>} */
   const had = new Set();
@@ -543,12 +549,27 @@ async function fetchFromIndex(rawDir) {
   return { entries: index.size, fetched, missing };
 }
 
-/** What phase 5 found, as meta.json keeps it */
-const indexMeta = ({ entries, fetched, missing }) => ({
-  entries,
-  fetched: fetched.length,
-  missing,
-});
+/**
+ * Phase 5, recorded in meta.json: what it found, or why it couldn't look.
+ * Either way the meta already written stays (a full crawl's completedAt).
+ * @param {string} outputDir
+ * @param {string} rawDir
+ */
+async function runIndexPhase(outputDir, rawDir) {
+  const meta = readMeta(outputDir);
+  try {
+    const { entries, fetched, missing } = await fetchFromIndex(
+      rawDir,
+      meta.index?.entries,
+    );
+    meta.index = { entries, fetched: fetched.length, missing };
+  } catch (err) {
+    console.error(`\nPhase 5 failed: ${errorMessage(err)}`);
+    meta.index = { error: errorMessage(err) };
+    process.exitCode = 1;
+  }
+  writeMeta(outputDir, meta);
+}
 
 async function main() {
   const { outputDir, subpagesOnly, unitsOnly, armiesOnly, indexOnly } =
@@ -566,10 +587,9 @@ async function main() {
   }
 
   if (indexOnly) {
-    const meta = readMeta(outputDir);
-    if (!meta) throw new Error("No meta.json found — run a full crawl first");
-    const found = await fetchFromIndex(rawDir);
-    writeMeta(outputDir, { ...meta, index: indexMeta(found) });
+    if (!readMeta(outputDir))
+      throw new Error("No meta.json found — run a full crawl first");
+    await runIndexPhase(outputDir, rawDir);
     return;
   }
 
@@ -773,8 +793,6 @@ async function main() {
   // army pages before the linked units: their unit lists are scanned too
   const failedArmies = await fetchArmyPages(rawDir, buildId);
   const failedUnits = await fetchLinkedUnits(rawDir, buildId);
-  // last: what nothing linked to
-  const found = await fetchFromIndex(rawDir);
 
   fs.writeFileSync(
     path.join(outputDir, "index.json"),
@@ -784,8 +802,9 @@ async function main() {
     ...meta,
     completedAt: new Date().toISOString(),
     failedSubPages: failedSub + failedUnits + failedArmies,
-    index: indexMeta(found),
   });
+  // last, once the crawl's record is written: what nothing linked to
+  await runIndexPhase(outputDir, rawDir);
 
   console.log(
     `\nDone. Sub-pages fetched: ${savedSub}${failedSub ? `, failed: ${failedSub}` : ""} → ${outputDir}`,

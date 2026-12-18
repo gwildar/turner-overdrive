@@ -6,6 +6,7 @@ import { describe, it, expect } from "vitest";
 import {
   findIndex,
   idsIn,
+  indexShrank,
   missingEntries,
   rawFileFor,
   MIN_INDEX_ENTRIES,
@@ -30,10 +31,30 @@ describe("findIndex", () => {
 });
 
 describe("idsIn", () => {
-  it("every id, nested ones too", () => {
+  it("every entry, nested ones too", () => {
     expect(
-      idsIn({ sys: { id: "a" }, fields: { units: [{ sys: { id: "b" } }] } }),
+      idsIn({
+        sys: { id: "a", type: "Entry" },
+        fields: { units: [{ sys: { id: "b", type: "Entry" } }] },
+      }),
     ).toEqual(new Set(["a", "b"]));
+  });
+
+  it("not an entry a page only links to, nor its content type", () => {
+    expect(
+      idsIn({
+        sys: {
+          id: "a",
+          type: "Entry",
+          contentType: {
+            sys: { type: "Link", linkType: "ContentType", id: "rule" },
+          },
+        },
+        fields: {
+          related: [{ sys: { type: "Link", linkType: "Entry", id: "c" } }],
+        },
+      }),
+    ).toEqual(new Set(["a"]));
   });
 });
 
@@ -62,5 +83,17 @@ describe("rawFileFor", () => {
     expect(rawFileFor("/unit/a-long-slug", () => "short.json")).toBe(
       "unit/short.json",
     );
+  });
+});
+
+describe("indexShrank", () => {
+  it("more than a tenth fewer entries than last time: part of it may be elsewhere", () => {
+    expect(indexShrank(3100, 3503)).toBe(true);
+    expect(indexShrank(3200, 3503)).toBe(false);
+    expect(indexShrank(3600, 3503)).toBe(false);
+  });
+
+  it("no count from last time: nothing to compare", () => {
+    expect(indexShrank(1500, undefined)).toBe(false);
   });
 });

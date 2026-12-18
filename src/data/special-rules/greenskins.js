@@ -319,6 +319,16 @@ const RULES = [
       "The unit has Impact Hits (D3), for the unit as a whole, not each model.",
     phases: ["choose-fight"],
   },
+  {
+    // a Black Orc Brawlerz army's Orc Mobs and Orc Boar Boy Mobs
+    id: "oi! watch dis!",
+    displayName: "Oi! Watch Dis!",
+    aliases: ["oi watch dis"],
+    description:
+      "Once a game, in its Command sub-phase: until the end of the turn the unit has +1 To Wound, and enemies fighting it have +1 To Hit.",
+    phases: ["command"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

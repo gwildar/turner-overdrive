@@ -277,6 +277,14 @@ const RULES = [
     description: "Spawn of Tzeentch have Flaming Attacks and Magical Attacks.",
     phases: ["choose-fight"],
   },
+  {
+    // a Ruinous Cults army's Chaos Marauders and Marauder Horsemen
+    id: "the eyes of chaos",
+    displayName: "The Eyes of Chaos",
+    description:
+      "While an Exalted Sorcerer has joined the unit, its champion has Gaze of the Gods.",
+    phases: ["choose-fight"],
+  },
 ];
 
 export default RULES;

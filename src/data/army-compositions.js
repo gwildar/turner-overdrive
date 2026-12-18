@@ -281,6 +281,54 @@ export const ARMY_COMPOSITIONS = {
     ],
     rules: [],
   },
+  // ── Battle March Armies of Infamy (Warhammer Community, Dec 2026) ───
+  // Battle Builder's force templates give these rules too: a rule a unit
+  // already has isn't added again
+  "guardians-of-the-underway": {
+    name: "Guardians of the Underway",
+    rules: [{ rule: "Collapse & Burn", general: true }],
+  },
+  "witchfinders-crusade": {
+    name: "Witchfinders' Crusade",
+    // Flaming Arrows: an Empire Archers option, given by the list
+    rules: [
+      // Pious Fury
+      {
+        rule: "Hatred (all enemies)",
+        unitIds: ["free-company-militia", "empire-road-wardens"],
+      },
+      {
+        rule: "Magic Resistance (-1)",
+        unitIds: ["free-company-militia", "empire-road-wardens"],
+      },
+    ],
+  },
+  "kinbands-of-fyr-darric": {
+    name: "Kinbands of Fyr Darric",
+    // Servants of Loec (Shimmering Quickness: a list option)
+    rules: [{ rule: "Dances of Loec", unitIds: ["shadowdancer"] }],
+  },
+  "black-orc-brawlerz": {
+    name: "Black Orc Brawlerz",
+    rules: [
+      { rule: "Oi! Watch Dis!", unitIds: ["orc-mob", "orc-boar-boy-mob"] },
+    ],
+  },
+  "ruinous-cults": {
+    name: "Ruinous Cults",
+    // Devotees of Ruin: how the list is written
+    rules: [
+      {
+        rule: "The Eyes of Chaos",
+        unitIds: ["chaos-marauders", "marauder-horsemen"],
+      },
+    ],
+  },
+  "centigor-warherds": {
+    name: "Centigor Warherds",
+    // Fury of Chaos and Primal Magic: options and lores the list takes
+    rules: [],
+  },
   // ── Renegade Legacy Pack v1.5 compositions ──────────────────────────
   // loreRemaps: the v1.5 lores. Draft versions set their own loreRemaps in
   // supplements/index.js (SUPPLEMENT_VERSIONS).

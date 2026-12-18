@@ -15,7 +15,7 @@ import {
   resolveStats,
 } from "./resolve.js";
 import { resolveMount, computeImpactHits, mountKind } from "./mounts.js";
-import { computeWard } from "./defences.js";
+import { computeWard, computeMR } from "./defences.js";
 import { computeUnitStrength } from "./unit-strength.js";
 import {
   countedModelsOf,
@@ -346,6 +346,12 @@ export function armyFromList(list, game = currentGame()) {
       );
       // e.g. Warriors of Faith: a 5+ Ward save; Hit 'em Fast: Impact Hits
       unit.ward = computeWard(unit.magicItems, unit.specialRules);
+      // Pious Fury: Magic Resistance (-1)
+      unit.magicResistance = computeMR(
+        unit.magicItems,
+        unit.specialRules,
+        unit.mount,
+      );
       unit.impactHits ??= computeImpactHits(unit.mount, unit.specialRules);
     }
   }

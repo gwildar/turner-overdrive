@@ -372,6 +372,15 @@ const RULES = [
     phases: ["start-of-turn"],
     yourTurnOnly: true,
   },
+  {
+    // a Guardians of the Underway army's
+    id: "collapse & burn",
+    displayName: "Collapse & Burn",
+    description:
+      "Once a game, at the Start of your Turn: roll a D6 to blow up a Treasure Trove. On 3+ it's removed, and the unit (either side's) that held it takes D3 S3 AP -1 hits.",
+    phases: ["start-of-turn"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

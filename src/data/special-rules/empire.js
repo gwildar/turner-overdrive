@@ -302,6 +302,13 @@ const RULES = [
     phases: ["shoot"],
     yourTurnOnly: true,
   },
+  {
+    // a Witchfinders' Crusade's Empire Archers (+0.5 points a model)
+    id: "flaming arrows",
+    displayName: "Flaming Arrows",
+    description: "The unit's warbows have Flaming Attacks.",
+    phases: ["shoot"],
+  },
 ];
 
 export default RULES;

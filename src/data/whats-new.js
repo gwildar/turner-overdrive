@@ -19,6 +19,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Battle Builder lists use Battle Builder's latest content: Peasant Levies who take warbows shoot with them, a Witch Hunter's specialism gives its rules, High Elf barded steeds have barding, and the Champion of Ruin's kit costs what it does now. The new Armies of Infamy's rules have chips: Flaming Arrows, Oi! Watch Dis! and The Eyes of Chaos.`,
   `Night Goblin Squig Herds: the Herders and the Cave Squigs each have their own row with how many, the Squigs fight with their Huge Gobs (not hand weapons), the Herders take the thrusting spears, and the unit counts both (an Old World Builder herd of 13 Squigs and 5 Herders is 18 models, not 13).`,
   `Battle Builder lists: models that cost their own are charged their own (a Squig Herd's Herders 3 and Squigs 10, not 0; Ungors 6, Horse Archers 11, Kroxigor 49).`,
   `A rune taken more than once from a Battle Builder list counts once per time it was taken: three Runes of Fury give +3 Attacks, not +9. Kit taken twice shows once with how many ("Favour of the Gods (x2)").`,

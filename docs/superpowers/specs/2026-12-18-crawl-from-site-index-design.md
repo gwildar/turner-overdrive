@@ -58,8 +58,7 @@ A new last phase, **Phase 5: the site's index**:
    to `raw/{path}.json`. An existing file is never overwritten.
 4. **Report.** Print what was fetched and what still isn't there (its path
    and why), and write both to `meta.json` (`index: { entries, fetched,
-missing: [{ path, reason }] }`). Entries still missing make the crawl
-   exit non-zero, as failed sub-pages do.
+missing: [{ path, reason }] }`). Entries still missing make the crawl exit non-zero (failed sub-pages only go in `meta.json`; a gap in the index is worth more noise).
 
 `--index-only` runs just this phase against an existing snapshot, so a gap
 can be filled without the 50-minute crawl.

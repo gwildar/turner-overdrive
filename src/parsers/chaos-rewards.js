@@ -2,13 +2,13 @@
  * Chaos Rewards (narrative play): who rolls on the table, how many times,
  * and the rewards taken applied to them for the game
  */
-import { applyApMod } from "../../combat/rules/weapon-rows.js";
-import { resolveSpecialRules, CORE_RULESET } from "../../parsers/resolve.js";
+import { applyApMod } from "../combat/rules/weapon-rows.js";
+import { resolveSpecialRules, CORE_RULESET } from "./resolve.js";
 
 /**
  * The unit's Chaos Rewards rule and how many times it rolls: the rule's
  * rolls and those its list bought; null if it doesn't roll
- * @param {import("../../types").Unit} unit
+ * @param {import("../types").Unit} unit
  */
 export function chaosRewardsOf(unit) {
   const rule = unit.specialRules.find((r) => r.rewards);
@@ -20,7 +20,7 @@ export function chaosRewardsOf(unit) {
 
 /**
  * The table row a roll gave, with its reward
- * @param {import("../../types").ResolvedRule} rule
+ * @param {import("../types").ResolvedRule} rule
  * @param {number} roll
  */
 export function rewardRow(rule, roll) {
@@ -34,7 +34,7 @@ export function rewardRow(rule, roll) {
  * characters, in place: characteristics (with their caps), rules gained
  * (one it already has: -1 Ld), and a D3 to Attacks or to its melee
  * weapons' AP
- * @param {import("../../types").Army} army
+ * @param {import("../types").Army} army
  * @param {Record<string, TakenReward[]>} taken - by unit id
  */
 export function applyChaosRewards(army, taken) {

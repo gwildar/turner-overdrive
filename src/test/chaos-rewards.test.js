@@ -5,10 +5,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { parseArmyList } from "../army.js";
-import {
-  chaosRewardsOf,
-  applyChaosRewards,
-} from "../core/rules/chaos-rewards.js";
+import { chaosRewardsOf, applyChaosRewards } from "../parsers/chaos-rewards.js";
 import { defined } from "./typed.js";
 import list from "./fixtures/heralds-of-darkness.owb.json";
 

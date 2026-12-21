@@ -14,7 +14,7 @@ import {
   saveSupplementVersion,
   getChaosRewards,
 } from "./state.js";
-import { applyChaosRewards } from "./core/rules/chaos-rewards.js";
+import { applyChaosRewards } from "./parsers/chaos-rewards.js";
 import { SUPPLEMENT_VERSIONS } from "./data/supplements/index.js";
 
 /**

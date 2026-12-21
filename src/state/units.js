@@ -154,7 +154,7 @@ export function saveActiveEffects(effects) {
 
 /**
  * Chaos Rewards taken this game, by unit id
- * @returns {Record<string, import("../core/rules/chaos-rewards.js").TakenReward[]>}
+ * @returns {Record<string, import("../parsers/chaos-rewards.js").TakenReward[]>}
  */
 export function getChaosRewards() {
   return load(KEYS.chaosRewards, {});
@@ -162,7 +162,7 @@ export function getChaosRewards() {
 
 /**
  * @param {string} unitId
- * @param {import("../core/rules/chaos-rewards.js").TakenReward[]} taken
+ * @param {import("../parsers/chaos-rewards.js").TakenReward[]} taken
  */
 export function saveChaosRewards(unitId, taken) {
   save(KEYS.chaosRewards, { ...getChaosRewards(), [unitId]: taken });

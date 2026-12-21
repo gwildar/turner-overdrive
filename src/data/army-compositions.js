@@ -78,6 +78,23 @@ export const ARMY_COMPOSITIONS = {
         ],
       },
       { rule: "Earn Your Spurs", unitIds: ["knights-errant"] },
+      {
+        rule: "The Crusader's Vow",
+        optional: true,
+        unitIds: [
+          "baron",
+          "battle-pilgrims",
+          "grail-knights",
+          "knights-errant",
+          "knights-of-the-realm",
+          "knights-of-the-realm-on-foot",
+          "mounted-knights-of-the-realm",
+          "mounted-yeomen",
+          "paladin",
+          "pegasus-knights",
+          "questing-knights",
+        ],
+      },
     ],
   },
   "orions-wild-hunt": {
@@ -189,6 +206,7 @@ export const ARMY_COMPOSITIONS = {
         rule: "Handgun Drill",
         unitIds: ["state-missile-troops", "nuln-state-missile-troops"],
       },
+      { rule: "Veteran Outriders", optional: true, unitIds: ["outriders"] },
     ],
   },
   "nehekharan-royal-hosts": {
@@ -197,7 +215,22 @@ export const ARMY_COMPOSITIONS = {
   },
   "bretonnian-exiles": {
     name: "Bretonnian Exiles",
-    rules: [{ rule: "Reclaimed Glory", withRule: "blessings of the lady" }],
+    rules: [
+      { rule: "Reclaimed Glory", withRule: "blessings of the lady" },
+      {
+        rule: "The Exile's Vow",
+        optional: true,
+        unitIds: [
+          "baron",
+          "knights-errant",
+          "knights-of-the-realm",
+          "knights-of-the-realm-on-foot",
+          "mounted-knights-of-the-realm",
+          "paladin",
+          "pegasus-knights",
+        ],
+      },
+    ],
   },
   "royal-clan": {
     name: "Royal Clans",
@@ -246,7 +279,13 @@ export const ARMY_COMPOSITIONS = {
         ],
       },
     ],
-    rules: [],
+    rules: [
+      {
+        rule: "Expeditionary Marksmen",
+        optional: true,
+        unitIds: ["thunderers"],
+      },
+    ],
   },
   "barrow-kingdoms": {
     name: "Barrow Kingdoms",
@@ -386,6 +425,11 @@ export const ARMY_COMPOSITIONS = {
       {
         rule: "Warriors of the Wilderness",
         unitIds: ["prince", "noble", "archmage", "mage"],
+      },
+      {
+        rule: "Lion Cloak",
+        optional: true,
+        unitIds: ["elven-spearmen", "elven-archers"],
       },
     ],
   },

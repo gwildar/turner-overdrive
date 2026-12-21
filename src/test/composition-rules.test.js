@@ -249,6 +249,29 @@ describe("Army of Infamy rules the lists don't carry", () => {
     expect(hasRule(a.units[0], "earn your spurs")).toBe(true);
   });
 
+  // Battle Builder's ids, which aren't Old World Builder's
+  it("Errantry Crusade: Crusader's Zeal on mounted Knights of the Realm and Battle Pilgrims", () => {
+    const a = army("kingdom-of-bretonnia", "errantry-crusades", [
+      "mounted-knights-of-the-realm",
+      "battle-pilgrims-grail-reliquae",
+    ]);
+    for (const u of a.units)
+      expect(hasRule(u, "crusader's zeal"), u.name).toBe(true);
+  });
+
+  it("Questing Host: Acts of Gallantry on Battle Pilgrims", () => {
+    const a = army("kingdom-of-bretonnia", "questing-host", [
+      "battle-pilgrims-grail-reliquae",
+    ]);
+    expect(hasRule(a.units[0], "acts of gallantry")).toBe(true);
+  });
+
+  it("Witchfinders' Crusade: Hatred and Magic Resistance on Road Wardens (Pious Fury)", () => {
+    const a = army("empire-of-man", "witchfinders-crusade", ["road-wardens"]);
+    expect(hasRule(a.units[0], "hatred")).toBe(true);
+    expect(a.units[0].magicResistance).toBe("-1");
+  });
+
   it("Royal Clans: Ancestral Fury on every unit", () => {
     const a = army("dwarfen-mountain-holds", "royal-clan", ["dwarf-warriors"]);
     expect(hasRule(a.units[0], "ancestral fury")).toBe(true);

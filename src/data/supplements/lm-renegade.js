@@ -597,7 +597,6 @@ const SUPPLEMENT = {
           "Cold Blooded",
           "Immune to Psychology",
           "Large Target",
-          "Lore of Lustria",
           "Predatory Fighter (Troglodon only)",
           "Primeval Roar",
           "Skink Riders",
@@ -606,7 +605,7 @@ const SUPPLEMENT = {
           "Terror",
         ],
         troopType: ["MCr"],
-        magic: ["battle magic", "illusion"],
+        magic: ["battle magic", "illusion", "lore of lustria"],
         optionalRules: [],
       },
       stats: [

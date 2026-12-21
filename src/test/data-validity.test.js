@@ -9,6 +9,7 @@ import { SUPPLEMENT_RULES } from "../data/supplements/index.js";
 import { UNIT_STATS } from "../data/units.js";
 import { SUPPLEMENT_UNITS } from "../data/supplements/index.js";
 import { resolveUnitEntry } from "../parsers/resolve.js";
+import { LORE_NAME_TO_KEY } from "../data/spells.js";
 
 const PHASE_IDS = PHASES.map((p) => p.id);
 /** Every sub-phase id rules and items may name, merged ones included */
@@ -153,6 +154,21 @@ describe("unit profile data", () => {
             (c) => `${key}[${i}] missing ${c}`,
           ),
         ),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  it("a Wizard's lores are in its magic, each a known lore, none in its rules", () => {
+    const bad = Object.entries({ ...UNIT_STATS, ...SUPPLEMENT_UNITS }).flatMap(
+      ([key, entry]) =>
+        resolveUnitEntry(entry).flatMap((profile, i) => [
+          ...(profile.rules ?? [])
+            .filter((r) => /^lore of /i.test(r))
+            .map((r) => `${key}[${i}] has the rule ${r}`),
+          ...(profile.magic ?? [])
+            .filter((m) => !LORE_NAME_TO_KEY[m])
+            .map((m) => `${key}[${i}] has an unknown lore ${m}`),
+        ]),
     );
     expect(bad).toEqual([]);
   });

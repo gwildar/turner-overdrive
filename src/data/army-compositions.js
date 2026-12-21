@@ -56,8 +56,12 @@ export const ARMY_COMPOSITIONS = {
   "questing-host": {
     name: "Questing Host",
     rules: [
-      // the Grail Reliquae is part of a Battle Pilgrims unit
-      { rule: "Acts of Gallantry", unitIds: ["battle-pilgrims"] },
+      // the Grail Reliquae is part of a Battle Pilgrims unit (Battle Builder:
+      // battle-pilgrims-grail-reliquae)
+      {
+        rule: "Acts of Gallantry",
+        unitIds: ["battle-pilgrims", "battle-pilgrims-grail-reliquae"],
+      },
       { rule: "Holy Weapons", withRule: "the questing vow" },
       { rule: "Warriors of Faith", withRule: "the questing vow" },
       // knights and characters with a Chivalrous Vow (they have the Blessing)
@@ -73,8 +77,10 @@ export const ARMY_COMPOSITIONS = {
           "baron",
           "paladin",
           "knights-of-the-realm",
+          "mounted-knights-of-the-realm",
           "knights-of-the-realm-on-foot",
           "battle-pilgrims",
+          "battle-pilgrims-grail-reliquae",
           "knights-errant",
           "questing-knights",
           "grail-knights",
@@ -89,6 +95,7 @@ export const ARMY_COMPOSITIONS = {
         unitIds: [
           "baron",
           "battle-pilgrims",
+          "battle-pilgrims-grail-reliquae",
           "grail-knights",
           "knights-errant",
           "knights-of-the-realm",
@@ -499,11 +506,19 @@ export const ARMY_COMPOSITIONS = {
       // Pious Fury
       {
         rule: "Hatred (all enemies)",
-        unitIds: ["free-company-militia", "empire-road-wardens"],
+        unitIds: [
+          "free-company-militia",
+          "empire-road-wardens",
+          "road-wardens",
+        ],
       },
       {
         rule: "Magic Resistance (-1)",
-        unitIds: ["free-company-militia", "empire-road-wardens"],
+        unitIds: [
+          "free-company-militia",
+          "empire-road-wardens",
+          "road-wardens",
+        ],
       },
       { rule: "Flaming Arrows", optional: true, unitIds: ["empire-archers"] },
     ],

@@ -575,7 +575,7 @@ const UNITS = {
 
       troopType: ["WM"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Veteran"],
       crewed: true,
     },
     stats: [
@@ -909,7 +909,7 @@ const UNITS = {
 
       troopType: ["WM"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Veteran"],
       crewed: true,
     },
     stats: [
@@ -1176,7 +1176,7 @@ const UNITS = {
       ],
       troopType: ["LC"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Vanguard"],
       optionalWeapons: ["Grenade Launching Blunderbuss"],
     },
     stats: [

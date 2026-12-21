@@ -342,7 +342,7 @@ const UNITS = {
       ],
       troopType: ["LCh"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Bugman's Cart", "Miner's Cart"],
     },
     stats: [
       {

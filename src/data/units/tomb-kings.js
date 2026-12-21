@@ -1183,7 +1183,7 @@ const UNITS = {
       equipment: ["Hand weapons"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Ambushers"],
     },
   ],
   "skeleton-warriors-tomb-kings": {

@@ -37,7 +37,7 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["The Questing Vow", "The Grail Vow"],
     },
   ],
   "battle-pilgrims": {
@@ -874,7 +874,7 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["The Questing Vow", "The Grail Vow"],
     },
   ],
   "peasant-bowmen": {

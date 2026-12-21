@@ -689,7 +689,7 @@ const UNITS = {
       equipment: ["Hand weapons", "shields", "hand weapons"],
       troopType: ["LC"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Feigned Flight", "Reserve Move"],
     },
     stats: [
       {
@@ -1479,7 +1479,7 @@ const UNITS = {
       equipment: ["Hand weapon"],
       troopType: ["RI", "Ch"],
       magic: ["battle magic", "elementalism", "waaagh! magic", "lore of gork"],
-      optionalRules: [],
+      optionalRules: ["Frenzy", "Warpaint"],
     },
   ],
   "orc-weirdnob": [
@@ -1498,7 +1498,7 @@ const UNITS = {
       equipment: ["Hand weapon"],
       troopType: ["RI", "Ch"],
       magic: ["battle magic", "elementalism", "waaagh! magic", "lore of gork"],
-      optionalRules: [],
+      optionalRules: ["Frenzy", "Warpaint"],
     },
   ],
   "river-troll-mob": [

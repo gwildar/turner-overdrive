@@ -13,9 +13,20 @@ const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const STATS = ["M", "WS", "BS", "S", "T", "W", "I", "A", "Ld"];
 
-/** A reward waiting for its D3: { unitId, roll } */
-/** @type {{ unitId: string, roll: number } | null} */
-let pending = null;
+/**
+ * The 1/2/3 picker under a row whose reward needs a D3
+ * @param {string} unitId
+ * @param {number} roll
+ */
+const d3Picker = (unitId, roll) =>
+  `<div class="flex items-center gap-2 px-4 py-2 bg-wh-card border-b border-wh-border text-sm">Roll a D3:${[
+    1, 2, 3,
+  ]
+    .map(
+      (n) =>
+        `<button type="button" data-unit="${escapeHtml(unitId)}" data-roll-for="${roll}" data-d3="${n}" class="min-w-11 min-h-11 rounded border border-wh-accent text-wh-accent font-mono font-bold">${n}</button>`,
+    )
+    .join("")}</div>`;
 
 /**
  * @param {import("../types").Unit} unit
@@ -55,23 +66,12 @@ function characterOf(unit, rewards, taken) {
       const roll = Number(row.roll);
       const [name, effect] = row.result.split(/:\s*/);
       const count = taken.filter((t) => t.roll === roll).length;
-      const isPending = pending?.unitId === unit.id && pending.roll === roll;
-      const d3 = isPending
-        ? `<div class="flex items-center gap-2 px-4 py-2 bg-wh-card border-b border-wh-border text-sm">Roll a D3:${[
-            1, 2, 3,
-          ]
-            .map(
-              (n) =>
-                `<button type="button" data-unit="${escapeHtml(unit.id)}" data-d3="${n}" class="min-w-11 min-h-11 rounded border border-wh-accent text-wh-accent font-mono font-bold">${n}</button>`,
-            )
-            .join("")}</div>`
-        : "";
-      return `<button type="button" data-unit="${escapeHtml(unit.id)}" data-roll="${roll}"${rewardOf(roll)?.d3 ? " data-needs-d3" : ""} ${left <= 0 || pending ? "disabled" : ""}
+      return `<button type="button" data-unit="${escapeHtml(unit.id)}" data-roll="${roll}"${rewardOf(roll)?.d3 ? " data-needs-d3" : ""} ${left <= 0 ? "disabled" : ""}
         class="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] gap-3 items-center w-full text-left px-4 py-2 min-h-12 border-b border-wh-border disabled:opacity-45">
         <span class="font-mono font-bold text-wh-accent text-center">${roll}</span>
         <span class="text-sm text-wh-text">${escapeHtml(name)}<span class="block text-xs text-wh-muted">${escapeHtml(effect ?? "")}</span></span>
         <span class="font-mono text-xs text-wh-purple">${count ? `×${count}` : ""}</span>
-      </button>${d3}`;
+      </button>`;
     })
     .join("");
   const chips = taken
@@ -127,18 +127,18 @@ export function bindChaosRewardsPanel(rerender) {
     const unitId = b.dataset.unit ?? "";
     const taken = [...(getChaosRewards()[unitId] ?? [])];
     if (b.dataset.del) taken.splice(Number(b.dataset.del), 1);
-    else if (b.dataset.d3 && pending) {
-      taken.push({ roll: pending.roll, d3: Number(b.dataset.d3) });
-      pending = null;
-    } else if (b.dataset.roll) {
-      const roll = Number(b.dataset.roll);
-      if (b.hasAttribute("data-needs-d3")) {
-        pending = { unitId, roll };
-        rerender();
-        return;
-      }
-      taken.push({ roll });
-    }
+    else if (b.dataset.d3)
+      taken.push({ roll: Number(b.dataset.rollFor), d3: Number(b.dataset.d3) });
+    else if (b.hasAttribute("data-needs-d3")) {
+      // wait for the D3: the picker goes under the row, the rows wait
+      b.insertAdjacentHTML(
+        "afterend",
+        d3Picker(unitId, Number(b.dataset.roll)),
+      );
+      for (const row of document.querySelectorAll("#chaos-rewards [data-roll]"))
+        /** @type {HTMLButtonElement} */ (row).disabled = true;
+      return;
+    } else if (b.dataset.roll) taken.push({ roll: Number(b.dataset.roll) });
     saveChaosRewards(unitId, taken);
     rerender();
   });

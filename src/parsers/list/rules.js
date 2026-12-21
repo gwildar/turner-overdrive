@@ -11,7 +11,7 @@ import {
   getWeapon,
 } from "../../data/weapons.js";
 import { resolveSpecialRules, CORE_RULESET, resolveStats } from "../resolve.js";
-import { findRule } from "../../data/special-rules.js";
+import { findRule, SPECIAL_RULES } from "../../data/special-rules.js";
 
 /**
  * Some lists put a unit's kit among its special rules ("Shields",
@@ -153,6 +153,18 @@ export function specialRulesOf({
   for (const item of magicItems) grant(item.grantsRules);
   for (const item of magicItems) grant(item.gainsRules);
   for (const rule of [...rules]) grant(rule.grantsRules);
+
+  // Rules its kind of model always has (each Champion of Ruin rolls for
+  // Chaos Rewards), with the rolls its list bought
+  const key = unit.id.split(".")[0];
+  for (const rule of SPECIAL_RULES)
+    if (rule.rewards?.units.includes(key)) grant([rule.id]);
+  rules = rules.map((r) => {
+    const count = r.rewards
+      ? unit.counted?.find((c) => c.name === r.rewards?.bought)?.count
+      : undefined;
+    return count ? { ...r, count } : r;
+  });
 
   // Rules items take away (Da Thinkin' Orc's 'At: no Impetuous), and
   // rules another of its rules replaces (The Exile's Vow: the Knight's Vow)

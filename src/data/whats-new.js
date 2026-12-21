@@ -5,6 +5,10 @@
  */
 export const WHATS_NEW = [
   {
+    title: `Chaos Rewards`,
+    text: `Narrative play: on the Deployment screen, tap the Chaos Reward each roll gave your Champions and Chieftains of Ruin (3 rolls, plus those your list bought). Their profile, combat card and reminders change for the game.`,
+  },
+  {
     title: `Battle March Armies of Infamy`,
     text: `The six new Armies of Infamy (Guardians of the Underway, Witchfinders' Crusade, Kinbands of Fyr Darric, Black Orc Brawlerz, Ruinous Cults and Centigor Warherds) give their units their rules, from Old World Builder and Battle Builder lists alike.`,
   },

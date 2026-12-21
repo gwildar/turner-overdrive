@@ -12,7 +12,9 @@ import {
   clearArmy,
   applyActiveLores,
   saveSupplementVersion,
+  getChaosRewards,
 } from "./state.js";
+import { applyChaosRewards } from "./parsers/chaos-rewards.js";
 import { SUPPLEMENT_VERSIONS } from "./data/supplements/index.js";
 
 /**
@@ -141,7 +143,10 @@ export function loadStoredArmy() {
   const list = storedListToParse(source);
   if (!list) return null; // a Battle Builder list not converted yet
   try {
-    return applyActiveLores(parseArmyList(list));
+    return applyChaosRewards(
+      applyActiveLores(parseArmyList(list)),
+      getChaosRewards(),
+    );
   } catch (err) {
     console.warn("Stored army could not be parsed and was cleared:", err);
     clearArmy();

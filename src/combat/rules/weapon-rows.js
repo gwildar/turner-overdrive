@@ -14,7 +14,7 @@ import {
  * @param {number} mod
  * @returns {string}
  */
-function applyApMod(ap, mod) {
+export function applyApMod(ap, mod) {
   if (!mod) return ap;
   if (!ap || ap === "—") return `${mod}`;
   const result = parseInt(ap, 10) + mod;

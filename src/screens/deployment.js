@@ -12,6 +12,11 @@ import { byId } from "../dom.js";
 import { renderPanel } from "../widgets/render.js";
 import { rowOf } from "../core/views/row-view.js";
 import { screenFrame, screenTitle } from "../widgets/screen.js";
+import {
+  renderChaosRewardsPanel,
+  bindChaosRewardsPanel,
+} from "./chaos-rewards-panel.js";
+import { loadStoredArmy } from "../army.js";
 
 const DEPLOYMENT_RULE_IDS = [
   "scouts",
@@ -163,6 +168,7 @@ export function renderDeploymentScreen(army) {
         header: renderSetupHeader(army, "deploy"),
         main: `
           ${screenTitle("Deployment", "The order of deployment, and your units with deployment rules.")}
+          ${renderChaosRewardsPanel(army)}
           ${renderDeploymentCards(army)}
           ${renderExplainer()}
           ${renderDeploymentUnits(army)}
@@ -183,5 +189,9 @@ export function renderDeploymentScreen(army) {
       navigate("/first-turn");
     });
     bindSetupHeaderEvents();
+    // a reward changes the character: read the army again, with it applied
+    bindChaosRewardsPanel(() =>
+      renderDeploymentScreen(loadStoredArmy() ?? army),
+    );
   });
 }

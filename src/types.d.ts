@@ -96,7 +96,11 @@ export type UnitCategory =
  * A special rule on a parsed unit. Rules the app doesn't know about are kept
  * as bare entries with `id: null` so their names still display.
  */
-export type ResolvedRule = Omit<SpecialRule, "id"> & { id: string | null };
+export type ResolvedRule = Omit<SpecialRule, "id"> & {
+  id: string | null;
+  /** How many times the list took it, when it is a counted option (2 bought Chaos Rewards) */
+  count?: number;
+};
 
 /** A magic item on a parsed unit. */
 export type ResolvedMagicItem = MagicItem & {

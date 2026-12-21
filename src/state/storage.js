@@ -34,6 +34,8 @@ export const KEY_SCOPES = {
     blessing: "tow-blessing",
     // abilities and spells in effect (Eternal Taskmaster, Oaken Shield…)
     effects: "tow-active-effects",
+    // Chaos Rewards taken this game (narrative play): { [unitId]: [{ roll, d3? }] }
+    chaosRewards: "tow-chaos-rewards",
   },
   /** The game: where it is, its score and its scenario; cleared by a new game */
   game: {

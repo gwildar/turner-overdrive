@@ -13,6 +13,7 @@ import slayersList from "./fixtures/slayer-host.owb.json";
 import squigHerdBb from "./fixtures/squig-herd.bb.json";
 import runeOfFuryBb from "./fixtures/rune-of-fury.bb.json";
 import beastmenB from "./fixtures/beastmen-b.bb.json";
+import dwarfRunes from "./fixtures/dwarfs-runes.owb.json";
 
 /** @param {any} unit */
 const rows = (unit) =>
@@ -119,5 +120,14 @@ describe("a rune taken three times on the combat card", () => {
     const text = combatCardText(army, "King");
     expect(text).toContain("A7 ");
     expect(text.split("Rune of Fury ×3").length - 1).toBe(1);
+  });
+});
+
+describe("a weapon's runes on the combat card", () => {
+  it("Old World Builder's Longbeard Elder: each rune once, on his weapon", () => {
+    const army = parseArmyList(structuredClone(dwarfRunes));
+    const text = combatCardText(army, "Longbeard");
+    for (const rune of ["Rune of Banishment", "Rune of Fury"])
+      expect(text.split(rune).length - 1).toBe(1);
   });
 });

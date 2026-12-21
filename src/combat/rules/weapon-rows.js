@@ -172,14 +172,15 @@ function mountRows(m, rider, mods) {
 }
 
 /**
- * What a card shows as links of their own (weapons, their attack rules,
- * banners): its rules and items leave them out. Poisoned Attacks always:
- * it's under each weapon that has it (a magic weapon doesn't)
+ * What a card shows as links of their own (weapons, their attack rules and
+ * items such as runes, banners): its rules and items leave them out.
+ * Poisoned Attacks always: it's under each weapon that has it (a magic
+ * weapon doesn't)
  * @param {WeaponRow[]} rows
  * @param {string[]} [banners]
  */
 export const linkedNames = (rows, banners = []) => [
-  ...rows.flatMap((r) => [r.name, ...(r.tags?.rules ?? [])]),
+  ...rows.flatMap((r) => [r.name, ...(r.tags?.rules ?? []), ...r.items]),
   ...banners,
   "Poisoned Attacks",
 ];

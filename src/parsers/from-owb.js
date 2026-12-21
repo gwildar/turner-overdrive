@@ -35,14 +35,21 @@ function levelOfWizardry(options, rulesText) {
 
 /**
  * The names of the active options in a list (none if it isn't a list; a
- * nameless option is left out)
+ * nameless option is left out), each followed by the choices active in it
+ * ("Mark of Chaos": "Mark of Khorne"; "Formation": "Open Order"), but not a
+ * choice of nothing ("None")
  * @param {import("./types").OwbOption[] | null | undefined} arr
  * @returns {string[]}
  */
 function collectActive(arr) {
   if (!Array.isArray(arr)) return [];
   return arr.flatMap((item) =>
-    item.active && item.name_en ? [item.name_en] : [],
+    item.active && item.name_en
+      ? [
+          item.name_en,
+          ...collectActive(item.options).filter((n) => n !== "None"),
+        ]
+      : [],
   );
 }
 

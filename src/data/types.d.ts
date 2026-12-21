@@ -157,6 +157,8 @@ export interface SpecialRule {
   armourMod?: number;
   /** Rule ids this rule also grants (e.g. The Exile's Vow → Stubborn, Veteran). */
   grantsRules?: string[];
+  /** Rules some of the unit's weapons gain, by weapon name (Flaming Arrows: { Warbow: ["Flaming Attacks"] }) */
+  weaponRules?: Record<string, string[]>;
   /** Extra attacks shown beside the profile's, e.g. "+D3" (Rune of Khaine) */
   extraAttacks?: string;
   /** Units whose name has this may use the bearer's Ld (Motherly Love: "troll") */

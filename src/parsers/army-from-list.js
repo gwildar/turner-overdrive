@@ -172,6 +172,23 @@ function readUnit(fromList, ruleset) {
 }
 
 /**
+ * Its weapons with the rules its special rules give them (Flaming Arrows:
+ * its Warbows have Flaming Attacks)
+ * @template {{ name: string, rules?: string[] }} W
+ * @param {W[]} weapons
+ * @param {import("../types").ResolvedRule[]} specialRules
+ * @returns {W[]}
+ */
+function withRuleWeaponRules(weapons, specialRules) {
+  return weapons.map((w) => {
+    const gained = specialRules.flatMap((r) => r.weaponRules?.[w.name] ?? []);
+    const rules = w.rules ?? [];
+    const added = gained.filter((g) => !rules.includes(g));
+    return added.length ? { ...w, rules: [...rules, ...added] } : w;
+  });
+}
+
+/**
  * A unit of an army list, with the rules data applied
  * @param {import("../types").ListUnit} fromList
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
@@ -226,8 +243,8 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
       withItemStatMods(withStatMods(stats, specialRules), magicItems),
       runic.statMods,
     ),
-    weapons: runic.weapons,
-    shootingWeapons: runic.shootingWeapons,
+    weapons: withRuleWeaponRules(runic.weapons, specialRules),
+    shootingWeapons: withRuleWeaponRules(runic.shootingWeapons, specialRules),
     kit: kitOf(u, stats),
     // its champion's runes: its weapon and characteristics
     ...(runic.champion ? { championRunes: runic.champion } : {}),

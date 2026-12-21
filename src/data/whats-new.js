@@ -19,6 +19,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Empire Archers with Flaming Arrows shoot their warbows with Flaming Attacks.`,
   `A weapon's runes show once on the combat card, under the weapon, not again in the card's item list.`,
   `The six new Battle March Armies of Infamy give their rules from an Old World Builder list too: Guardians of the Underway (Collapse & Burn), Witchfinders' Crusade (Pious Fury: Hatred and Magic Resistance (-1) for the militias), Kinbands of Fyr Darric (a Shadowdancer's Dances of Loec), Black Orc Brawlerz (Oi! Watch Dis!), Ruinous Cults (The Eyes of Chaos) and Centigor Warherds.`,
   `Battle Builder lists use Battle Builder's latest content: Peasant Levies who take warbows shoot with them, a Witch Hunter's specialism gives its rules, High Elf barded steeds have barding, and the Champion of Ruin's kit costs what it does now. The new Armies of Infamy's rules have chips: Flaming Arrows, Oi! Watch Dis! and The Eyes of Chaos.`,

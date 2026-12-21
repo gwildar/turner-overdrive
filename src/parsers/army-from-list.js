@@ -338,6 +338,8 @@ export function armyFromList(list, game = currentGame()) {
 
   // Apply Army of Infamy composition bonuses if applicable
   for (const bonus of ARMY_COMPOSITIONS[composition]?.rules ?? []) {
+    // a rule units may take comes from the list, not from the composition
+    if (bonus.optional) continue;
     for (const unit of units) {
       if (!compositionRuleApplies(bonus, unit)) continue;
       // a rule the composition takes away (Solitary Fighters: a Black Orc

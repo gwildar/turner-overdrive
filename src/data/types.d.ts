@@ -532,6 +532,9 @@ export interface CompositionRule {
   withShooting?: string;
   /** Rule ids taken away from those units instead (Solitary Fighters) */
   removes?: string[];
+  /** A rule those units may take, not one they all have (Bretonnian Exiles:
+   * The Exile's Vow): the list says which took it */
+  optional?: boolean;
 }
 
 export interface ArmyComposition {

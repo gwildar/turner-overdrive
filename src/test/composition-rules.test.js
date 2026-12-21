@@ -293,6 +293,29 @@ describe("Army of Infamy rules the lists don't carry", () => {
     expect(hasRule(guns, "cathayan black powder")).toBe(true);
     expect(hasRule(bows, "cathayan black powder")).toBe(false);
   });
+
+  it("Jade Fleet: Mercenary Handgun Drill on State Missile Troops; Unity & Harmony on Jade Warriors and Jade Lancers", () => {
+    const a = mixed("grand-cathay", "jade-fleet", [
+      ["tow/empire-of-man/state-missile-troops", {}],
+      ["tow/grand-cathay/jade-warriors", {}],
+      ["tow/grand-cathay/jade-lancers", {}],
+    ]);
+    /** @param {string} key */
+    const unit = (key) =>
+      defined(a.units.find((u) => u.id.split(".")[0] === key));
+    const missile = unit("state-missile-troops");
+    const warriors = unit("jade-warriors");
+    const lancers = unit("jade-lancers");
+    expect(hasRule(missile, "mercenary handgun drill")).toBe(true);
+    expect(hasRule(warriors, "unity and harmony")).toBe(true);
+    expect(hasRule(lancers, "unity and harmony")).toBe(true);
+    expect(hasRule(missile, "unity and harmony")).toBe(false);
+  });
+
+  it("City-state of Nuln: Big Guns Know No Fear on Engineers", () => {
+    const a = army("empire-of-man", "city-state-of-nuln", ["engineer"]);
+    expect(hasRule(a.units[0], "big guns know no fear")).toBe(true);
+  });
 });
 
 describe("a City-state of Nuln list from Old World Builder", () => {

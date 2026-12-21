@@ -207,6 +207,11 @@ export const ARMY_COMPOSITIONS = {
         unitIds: ["state-missile-troops", "nuln-state-missile-troops"],
       },
       { rule: "Veteran Outriders", optional: true, unitIds: ["outriders"] },
+      // Engineers in Battle Builder, Empire Engineers in Old World Builder
+      {
+        rule: "Big Guns Know No Fear",
+        unitIds: ["engineer", "empire-engineer"],
+      },
     ],
   },
   "nehekharan-royal-hosts": {
@@ -301,11 +306,22 @@ export const ARMY_COMPOSITIONS = {
   },
   "warriors-of-wind-and-field": {
     name: "Warriors of Wind & Field",
-    rules: [{ rule: "Discipline of the Dragon", unitIds: ["sky-lantern"] }],
+    rules: [
+      { rule: "Discipline of the Dragon", unitIds: ["sky-lantern"] },
+      { rule: "Warriors of the Field", unitIds: ["peasant-levy"] },
+      { rule: "Warriors of the Land", unitIds: ["peasant-levy"] },
+    ],
   },
   "jade-fleet": {
     name: "Jade Fleet",
-    rules: [{ rule: "Cathayan Black Powder", withShooting: "handgun|pistol" }],
+    rules: [
+      { rule: "Cathayan Black Powder", withShooting: "handgun|pistol" },
+      { rule: "Mercenary Handgun Drill", unitIds: ["state-missile-troops"] },
+      {
+        rule: "Unity & Harmony",
+        unitIds: ["jade-warriors", "jade-lancers", "jade-lancers-core"],
+      },
+    ],
   },
   "sea-guard-garrison": {
     name: "Sea Guard Garrison",
@@ -318,7 +334,8 @@ export const ARMY_COMPOSITIONS = {
         items: [],
       },
     ],
-    rules: [],
+    // Pride of the Fleet
+    rules: [{ rule: "Regimental Unit", unitIds: ["lothern-sea-guard"] }],
   },
   // ── Battle March Armies of Infamy (Warhammer Community, Dec 2026) ───
   // Battle Builder's force templates give these rules too: a rule a unit

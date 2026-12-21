@@ -49,7 +49,12 @@ export interface RulesTable {
   resultLabel?: string;
   /** The effect column's heading; "Effect" by default */
   effectLabel?: string;
-  rows: { roll?: string; result: string; effect?: string }[];
+  rows: {
+    roll?: string;
+    result: string;
+    effect?: string;
+    reward?: TableReward;
+  }[];
 }
 
 /**
@@ -157,6 +162,8 @@ export interface SpecialRule {
   armourMod?: number;
   /** Rule ids this rule also grants (e.g. The Exile's Vow → Stubborn, Veteran). */
   grantsRules?: string[];
+  /** Units that roll on its table (Chaos Rewards): how many times, and the list option that buys more rolls */
+  rewards?: { units: string[]; rolls: number; bought: string };
   /** Rules some of the unit's weapons gain, by weapon name (Flaming Arrows: { Warbow: ["Flaming Attacks"] }) */
   weaponRules?: Record<string, string[]>;
   /** Extra attacks shown beside the profile's, e.g. "+D3" (Rune of Khaine) */
@@ -541,4 +548,17 @@ export interface Supplement {
   spells?: Record<string, Lore>;
   ranged_weapons?: Record<string, RangedWeapon>;
   combat_weapons?: Record<string, CombatWeapon>;
+}
+
+/** What a table row gives the model that rolled it, for the game (a Chaos Reward) */
+export interface TableReward {
+  statMods?: Partial<
+    Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
+  >;
+  /** Rules gained; one it already has gives -1 Ld instead */
+  rules?: string[];
+  /** Needs a D3: added to Attacks, or to its melee weapons' AP */
+  d3?: "A" | "AP";
+  /** Highest a characteristic may go (Toughness 7) */
+  max?: Partial<Record<"T" | "A", number>>;
 }

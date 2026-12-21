@@ -984,6 +984,11 @@ const RULES = [
   {
     id: "chaos rewards",
     displayName: "Chaos Rewards",
+    rewards: {
+      units: ["champion-of-ruin", "chieftain-of-ruin"],
+      rolls: 3,
+      bought: "Chaos Rewards",
+    },
     description:
       "Narrative play: after sharing muster lists, roll 2D6 three times (plus any bought rolls) for each Champion or Chieftain of Ruin.",
     phases: [
@@ -994,25 +999,60 @@ const RULES = [
         table: {
           dice: "2D6",
           rows: [
-            { roll: "2", result: "Curse of Ambition: Stupidity (or -1 Ld)" },
+            {
+              roll: "2",
+              result: "Curse of Ambition: Stupidity (or -1 Ld)",
+              reward: { rules: ["Stupidity"] },
+            },
             {
               roll: "3",
               result: "Flare of Anger: Impetuous (or -1 Ld for it)",
+              reward: { rules: ["Impetuous"] },
             },
             {
               roll: "4",
               result: "Deadly Precision: weapons' AP +D3 in combat",
+              reward: { d3: "AP" },
             },
-            { roll: "5", result: "Grisly Fortitude: +1 Wounds" },
-            { roll: "6", result: "Dark Executioner: +1 WS" },
-            { roll: "7", result: "Daemonic Swiftness: +1 Initiative" },
-            { roll: "8", result: "Unchecked Fury: Hatred (all enemies)" },
-            { roll: "9", result: "Iron Fortitude: +1 Toughness (max 7)" },
-            { roll: "10", result: "Strength of Chaos: +1 Strength" },
-            { roll: "11", result: "Ruinous Blessings: Regeneration (5+)" },
+            {
+              roll: "5",
+              result: "Grisly Fortitude: +1 Wounds",
+              reward: { statMods: { W: 1 } },
+            },
+            {
+              roll: "6",
+              result: "Dark Executioner: +1 WS",
+              reward: { statMods: { WS: 1 } },
+            },
+            {
+              roll: "7",
+              result: "Daemonic Swiftness: +1 Initiative",
+              reward: { statMods: { I: 1 } },
+            },
+            {
+              roll: "8",
+              result: "Unchecked Fury: Hatred (all enemies)",
+              reward: { rules: ["Hatred (all enemies)"] },
+            },
+            {
+              roll: "9",
+              result: "Iron Fortitude: +1 Toughness (max 7)",
+              reward: { statMods: { T: 1 }, max: { T: 7 } },
+            },
+            {
+              roll: "10",
+              result: "Strength of Chaos: +1 Strength",
+              reward: { statMods: { S: 1 } },
+            },
+            {
+              roll: "11",
+              result: "Ruinous Blessings: Regeneration (5+)",
+              reward: { rules: ["Regeneration (5+)"] },
+            },
             {
               roll: "12",
               result: "Champion of the Gods: +D3 Attacks (max 7), +1 Ld",
+              reward: { d3: "A", statMods: { Ld: 1 }, max: { A: 7 } },
             },
           ],
         },

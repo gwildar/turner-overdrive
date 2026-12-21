@@ -46,6 +46,11 @@ export const ARMY_COMPOSITIONS = {
         rule: "Harmonious Incantations",
         unitIds: ["mortuary-priest", "high-priest"],
       },
+      {
+        rule: "The Terrors Below",
+        optional: true,
+        unitIds: ["tomb-scorpion", "necroserpents"],
+      },
     ],
   },
   "questing-host": {
@@ -111,7 +116,36 @@ export const ARMY_COMPOSITIONS = {
         ],
       },
     ],
-    rules: [{ rule: "Worthy of Kurnous", all: true }],
+    rules: [
+      { rule: "Worthy of Kurnous", all: true },
+      // Chieftains of the Hunter-King: Wood Elf Nobles
+      {
+        rule: "Talismanic Tattoos",
+        optional: true,
+        unitIds: ["glade-lord", "glade-captain"],
+      },
+      // The Spirit of Kurnous
+      {
+        rule: "Furious Charge",
+        optional: true,
+        unitIds: [
+          "glade-riders",
+          "warhawk-riders",
+          "wood-elf-beast-pack",
+          "beast-pack",
+        ],
+      },
+      {
+        rule: "Impetuous",
+        optional: true,
+        unitIds: [
+          "glade-riders",
+          "warhawk-riders",
+          "wood-elf-beast-pack",
+          "beast-pack",
+        ],
+      },
+    ],
   },
   "wolves-of-the-sea": {
     name: "Wolves of the Sea",
@@ -130,7 +164,15 @@ export const ARMY_COMPOSITIONS = {
         ],
       },
     ],
-    rules: [{ rule: "Favour of the Gods", all: true }],
+    rules: [
+      { rule: "Favour of the Gods", all: true },
+      // Sea-Born Raiders
+      {
+        rule: "Ambushers",
+        optional: true,
+        unitIds: ["chaos-marauders", "marauder-horsemen", "aspiring-champion"],
+      },
+    ],
   },
   // ── Armies of Infamy (tow.whfb.app/warhammer-armies) ────────────────
   "minotaur-blood-herd": {
@@ -148,6 +190,20 @@ export const ARMY_COMPOSITIONS = {
     name: "Wild Herd",
     rules: [
       { rule: "Dark Coven", unitIds: ["bray-shaman", "great-bray-shaman"] },
+      // Roaming Warbands: herds, and Beastmen and Centigor Chieftains
+      {
+        rule: "Ambushers",
+        optional: true,
+        unitIds: [
+          "gor-herd",
+          "ungor-herd",
+          "primal-warherd",
+          "centigor-herd",
+          "beastlord",
+          "wargor",
+          "centigor-chieftain",
+        ],
+      },
     ],
   },
   "host-of-talsyn": {
@@ -156,6 +212,19 @@ export const ARMY_COMPOSITIONS = {
       // Ancient Enemies
       { rule: "Hatred (Beastmen Brayherds)", all: true },
       { rule: "Protectors of the Ancient Wood", all: true },
+      // The Awakened Wood (and Battle Builder's Treemen)
+      {
+        rule: "Ambushers",
+        optional: true,
+        unitIds: [
+          "dryads",
+          "tree-kin",
+          "treeman",
+          "treeman-ancient",
+          "treemen",
+          "treemen-ancient",
+        ],
+      },
     ],
   },
   "heralds-of-darkness": {
@@ -185,6 +254,20 @@ export const ARMY_COMPOSITIONS = {
         removes: ["da boyz", "quell impetuosity"],
         unitIds: ["black-orc-bigboss", "black-orc-warboss"],
       },
+      // Cunning Hunters: Wolf Rider Mobs, and Goblin Bosses and Shamans on Giant Wolves
+      {
+        rule: "Ambushers",
+        optional: true,
+        unitIds: ["goblin-wolf-rider-mob"],
+        withMount: "giant wolf",
+      },
+      // Hunting Packs: in place of Open Order and Skirmishers
+      {
+        rule: "Close Order",
+        optional: true,
+        unitIds: ["goblin-wolf-rider-mob"],
+      },
+      { rule: "Horde", optional: true, unitIds: ["goblin-wolf-rider-mob"] },
     ],
   },
   "city-state-of-nuln": {
@@ -212,11 +295,46 @@ export const ARMY_COMPOSITIONS = {
         rule: "Big Guns Know No Fear",
         unitIds: ["engineer", "empire-engineer"],
       },
+      // Gun Limbers
+      {
+        rule: "Vanguard",
+        optional: true,
+        unitIds: [
+          "great-cannon-empire",
+          "mortar-empire",
+          "great-cannon",
+          "mortar",
+          "helblaster-volley-gun",
+          "helstorm-rocket-battery",
+        ],
+      },
+      {
+        rule: "Veteran",
+        optional: true,
+        unitIds: [
+          "great-cannon-empire",
+          "mortar-empire",
+          "great-cannon",
+          "mortar",
+          "helblaster-volley-gun",
+          "helstorm-rocket-battery",
+        ],
+      },
     ],
   },
   "nehekharan-royal-hosts": {
     name: "Nehekharan Royal Host",
-    rules: [{ rule: "Grind Them Down!", general: true }],
+    rules: [
+      { rule: "Grind Them Down!", general: true },
+      // Lay In Wait
+      { rule: "Ambushers", optional: true, unitIds: ["skeleton-skirmishers"] },
+      // Masterful Outriders
+      {
+        rule: "Chariot Runners",
+        optional: true,
+        unitIds: ["skeleton-horse-archers"],
+      },
+    ],
   },
   "bretonnian-exiles": {
     name: "Bretonnian Exiles",
@@ -267,7 +385,19 @@ export const ARMY_COMPOSITIONS = {
         ],
       },
     ],
-    rules: [{ rule: "Worst Among Equals", general: true }],
+    rules: [
+      { rule: "Worst Among Equals", general: true },
+      // From the Wilds
+      { rule: "Ambushers", optional: true, unitIds: ["slayers"] },
+      { rule: "Skirmishers", optional: true, unitIds: ["slayers"] },
+      // Troll Hunters
+      {
+        rule: "Scouts",
+        optional: true,
+        unitIds: ["daemon-slayer", "dragon-slayer"],
+      },
+      { rule: "Wards of Grimnir", optional: true, unitIds: ["slayers"] },
+    ],
   },
   "expeditionary-force": {
     name: "Expeditionary Force",
@@ -310,6 +440,11 @@ export const ARMY_COMPOSITIONS = {
       { rule: "Discipline of the Dragon", unitIds: ["sky-lantern"] },
       { rule: "Warriors of the Field", unitIds: ["peasant-levy"] },
       { rule: "Warriors of the Land", unitIds: ["peasant-levy"] },
+      // Warriors of the Field
+      { rule: "Move Through Cover", optional: true, unitIds: ["peasant-levy"] },
+      // Warriors of the Wind
+      { rule: "Reserve Move", optional: true, unitIds: ["peasant-levy"] },
+      { rule: "Scouts", optional: true, unitIds: ["peasant-levy"] },
     ],
   },
   "jade-fleet": {
@@ -321,6 +456,8 @@ export const ARMY_COMPOSITIONS = {
         rule: "Unity & Harmony",
         unitIds: ["jade-warriors", "jade-lancers", "jade-lancers-core"],
       },
+      // War Balloons
+      { rule: "Ambushers", optional: true, unitIds: ["sky-lantern"] },
     ],
   },
   "sea-guard-garrison": {
@@ -335,7 +472,18 @@ export const ARMY_COMPOSITIONS = {
       },
     ],
     // Pride of the Fleet
-    rules: [{ rule: "Regimental Unit", unitIds: ["lothern-sea-guard"] }],
+    rules: [
+      { rule: "Regimental Unit", unitIds: ["lothern-sea-guard"] },
+      // Pride of the Fleet
+      { rule: "Drilled", optional: true, unitIds: ["lothern-sea-guard"] },
+      // From the Storm Clouds, Old World Rangers
+      {
+        rule: "Ambushers",
+        optional: true,
+        unitIds: ["lothern-skycutter", "shadow-warriors"],
+        withMount: "skycutter",
+      },
+    ],
   },
   // ── Battle March Armies of Infamy (Warhammer Community, Dec 2026) ───
   // Battle Builder's force templates give these rules too: a rule a unit
@@ -357,12 +505,21 @@ export const ARMY_COMPOSITIONS = {
         rule: "Magic Resistance (-1)",
         unitIds: ["free-company-militia", "empire-road-wardens"],
       },
+      { rule: "Flaming Arrows", optional: true, unitIds: ["empire-archers"] },
     ],
   },
   "kinbands-of-fyr-darric": {
     name: "Kinbands of Fyr Darric",
     // Servants of Loec (Shimmering Quickness: a list option)
-    rules: [{ rule: "Dances of Loec", unitIds: ["shadowdancer"] }],
+    rules: [
+      { rule: "Dances of Loec", unitIds: ["shadowdancer"] },
+      // Shimmering Quickness
+      {
+        rule: "Reserve Move",
+        optional: true,
+        unitIds: ["wardancers", "shadowdancer"],
+      },
+    ],
   },
   "black-orc-brawlerz": {
     name: "Black Orc Brawlerz",
@@ -382,8 +539,25 @@ export const ARMY_COMPOSITIONS = {
   },
   "centigor-warherds": {
     name: "Centigor Warherds",
-    // Fury of Chaos and Primal Magic: options and lores the list takes
-    rules: [],
+    // Primal Magic: a lore the list takes
+    rules: [
+      // Fury of Chaos: in place of Drunken
+      {
+        rule: "Furious Charge",
+        optional: true,
+        unitIds: ["warhoof", "centigor-herd"],
+      },
+      {
+        rule: "Impetuous",
+        optional: true,
+        unitIds: ["warhoof", "centigor-herd"],
+      },
+      {
+        rule: "Hatred (all enemies)",
+        optional: true,
+        unitIds: ["warhoof", "centigor-herd"],
+      },
+    ],
   },
   // ── Renegade Legacy Pack v1.5 compositions ──────────────────────────
   // loreRemaps: the v1.5 lores. Draft versions set their own loreRemaps in
@@ -445,6 +619,12 @@ export const ARMY_COMPOSITIONS = {
       },
       {
         rule: "Lion Cloak",
+        optional: true,
+        unitIds: ["elven-spearmen", "elven-archers"],
+      },
+      // Hidden Trails
+      {
+        rule: "Move Through Cover",
         optional: true,
         unitIds: ["elven-spearmen", "elven-archers"],
       },

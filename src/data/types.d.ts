@@ -409,7 +409,7 @@ export interface UnitProfile {
   rules?: string[];
   equipment?: string[];
   troopType?: TroopType[];
-  /** Lore keys this caster can choose from. */
+  /** The Lores of Magic this caster can choose from, by lower-case name ("battle magic", "lore of the lady"). */
   magic?: string[];
   optionalRules?: string[];
   /** Combat weapon keys (crewed units). */

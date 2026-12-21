@@ -350,7 +350,8 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon", "light armour"],
         troopType: ["RI"],
         magic: [],
-        optionalRules: ["Things-Catcher"],
+        optionalRules: [],
+        optionalWeapons: ["Things-Catcher"],
       },
       {
         A: "1",

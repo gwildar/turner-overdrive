@@ -17,7 +17,8 @@ const UNITS = {
       ],
       troopType: ["Be"],
       magic: [],
-      optionalRules: ["Giant Blowpipes", "Engine of the Gods"],
+      optionalRules: ["Engine of the Gods"],
+      optionalWeapons: ["Giant Blowpipes"],
     },
     stats: [
       {
@@ -629,7 +630,8 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: ["Blowpipe"],
+      optionalRules: [],
+      optionalWeapons: ["Blowpipe"],
     },
   ],
   "skink-priest": [
@@ -663,7 +665,8 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Blowpipes", "Scouts", "Vanguard"],
+      optionalRules: ["Scouts", "Vanguard"],
+      optionalWeapons: ["Blowpipes"],
     },
     stats: [
       {
@@ -744,7 +747,8 @@ const UNITS = {
       ],
       troopType: ["Be"],
       magic: [],
-      optionalRules: ["Giant Blowpipes"],
+      optionalRules: [],
+      optionalWeapons: ["Giant Blowpipes"],
     },
     stats: [
       {
@@ -879,7 +883,8 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour", "javelins", "hand weapon"],
       troopType: ["MCa"],
       magic: [],
-      optionalRules: ["Fireleech Bolas"],
+      optionalRules: [],
+      optionalWeapons: ["Fireleech Bolas"],
     },
     stats: [
       {

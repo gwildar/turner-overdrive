@@ -196,7 +196,8 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour", "shield"],
       troopType: ["HI", "Ch"],
       magic: [],
-      optionalRules: ["Celestial Blade", "Cathayan Lance"],
+      optionalRules: [],
+      optionalWeapons: ["Celestial Blade", "Cathayan Lance"],
     },
   ],
   "gate-master": [
@@ -216,7 +217,8 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour", "shield"],
       troopType: ["HI", "Ch"],
       magic: [],
-      optionalRules: ["Celestial Blade", "Cathayan Lance"],
+      optionalRules: [],
+      optionalWeapons: ["Celestial Blade", "Cathayan Lance"],
     },
   ],
   "jade-lancers": {
@@ -350,7 +352,8 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: ["Gunpowder Bombs", "Dragon Fire Bombs"],
+      optionalRules: [],
+      optionalWeapons: ["Gunpowder Bombs", "Dragon Fire Bombs"],
     },
   ],
   "miao-ying": {
@@ -424,7 +427,8 @@ const UNITS = {
       equipment: ["Hand weapons"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Long Spears", "Skirmishers", "Ambushers"],
+      optionalRules: ["Skirmishers", "Ambushers"],
+      optionalWeapons: ["Long Spears"],
     },
     stats: [
       {
@@ -474,7 +478,8 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: ["Gunpowder Bombs", "Dragon Fire Bombs"],
+      optionalRules: [],
+      optionalWeapons: ["Gunpowder Bombs", "Dragon Fire Bombs"],
     },
   ],
   "shugengan-general": {
@@ -492,7 +497,8 @@ const UNITS = {
       ],
       troopType: ["MCr", "Ch"],
       magic: ["battle magic", "elementalism", "illusion", "high magic"],
-      optionalRules: [
+      optionalRules: [],
+      optionalWeapons: [
         "Celestial Blade",
         "Cathayan Lance",
         "Dragon Fire Pistol",
@@ -547,7 +553,8 @@ const UNITS = {
       ],
       troopType: ["MCr", "Ch"],
       magic: ["battle magic", "elementalism", "illusion", "high magic"],
-      optionalRules: [
+      optionalRules: [],
+      optionalWeapons: [
         "Celestial Blade",
         "Cathayan Lance",
         "Dragon Fire Pistol",
@@ -606,7 +613,8 @@ const UNITS = {
       ],
       troopType: ["HCh"],
       magic: [],
-      optionalRules: [
+      optionalRules: [],
+      optionalWeapons: [
         "Sky Lantern Crane Gun",
         "Iron Hail Gun",
         "Gunpowder Bombs",
@@ -666,7 +674,8 @@ const UNITS = {
       equipment: ["Hand weapons", "iron hail guns", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Gunpowder Bombs"],
+      optionalRules: [],
+      optionalWeapons: ["Gunpowder Bombs"],
     },
     stats: [
       {

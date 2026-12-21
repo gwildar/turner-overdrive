@@ -138,13 +138,8 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [
-        "Blunderbuss",
-        "Close Order",
-        "Skirmishers",
-        "Ambushers",
-        "Scouts",
-      ],
+      optionalRules: ["Close Order", "Skirmishers", "Ambushers", "Scouts"],
+      optionalWeapons: ["Blunderbuss"],
     },
     stats: [
       {

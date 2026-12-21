@@ -651,7 +651,8 @@ const UNITS = {
       equipment: ["Hand weapon"],
       troopType: ["RI", "Ch"],
       magic: ["battle magic", "illusion"],
-      optionalRules: ["Spear of Loec", "Trickster's Blades"],
+      optionalRules: [],
+      optionalWeapons: ["Spear of Loec", "Trickster's Blades"],
     },
   ],
   "sisters-of-the-thorn": {

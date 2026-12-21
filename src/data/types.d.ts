@@ -411,7 +411,10 @@ export interface UnitProfile {
   troopType?: TroopType[];
   /** The Lores of Magic this caster can choose from, by lower-case name ("battle magic", "lore of the lady"). */
   magic?: string[];
+  /** Special rules the unit's options can give it (Ambushers, The Grail Vow) */
   optionalRules?: string[];
+  /** Weapons the unit's options can give it (Drakegun, Ogre pistol), by name */
+  optionalWeapons?: string[];
   /** Combat weapon keys (crewed units). */
   weapons?: string[];
   /** Armour save from the model's own equipment, as a number (6 = 6+). */

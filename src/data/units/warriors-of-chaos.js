@@ -679,12 +679,8 @@ const UNITS = {
       equipment: ["hand weapon", "heavy armour"],
       troopType: ["MCr"],
       magic: [],
-      optionalRules: [
-        "Regeneration (5+)",
-        "Flaming Breath",
-        "Poisoned Attacks",
-        "Fiend Tail",
-      ],
+      optionalRules: ["Regeneration (5+)", "Poisoned Attacks"],
+      optionalWeapons: ["Flaming Breath", "Fiend Tail"],
     },
   ],
   "chosen-chaos-chariot": {
@@ -1303,7 +1299,8 @@ const UNITS = {
       equipment: ["Wicked claws", "heavy armour"],
       troopType: ["MCr"],
       magic: [],
-      optionalRules: ["Venomous Tail"],
+      optionalRules: [],
+      optionalWeapons: ["Venomous Tail"],
     },
   ],
   "marauder-horsemen": {

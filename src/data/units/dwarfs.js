@@ -618,7 +618,8 @@ const UNITS = {
       equipment: ["Hand weapon", "steam gun {dwarfs}", "full plate armour"],
       troopType: ["MCr"],
       magic: [],
-      optionalRules: ["Brimstone Gun", "Clattergun"],
+      optionalRules: [],
+      optionalWeapons: ["Brimstone Gun", "Clattergun"],
     },
   ],
   gyrocopter: [
@@ -651,7 +652,8 @@ const UNITS = {
       equipment: ["Hand weapon", "steam gun {dwarfs}", "full plate armour"],
       troopType: ["MCa"],
       magic: [],
-      optionalRules: ["Brimstone Gun", "Clattergun"],
+      optionalRules: [],
+      optionalWeapons: ["Brimstone Gun", "Clattergun"],
     },
   ],
   hammerers: {
@@ -766,8 +768,8 @@ const UNITS = {
       equipment: ["Hand weapons", "full plate armour", "shields"],
       troopType: ["HI"],
       magic: [],
-      optionalRules: [
-        "Drilled",
+      optionalRules: ["Drilled"],
+      optionalWeapons: [
         "Brace of Drakefire Pistols",
         "Drakegun",
         "Cinderblast Bombs",
@@ -819,8 +821,8 @@ const UNITS = {
       equipment: ["Hand weapons", "drakeguns", "full plate armour"],
       troopType: ["HI"],
       magic: [],
-      optionalRules: [
-        "Drilled",
+      optionalRules: ["Drilled"],
+      optionalWeapons: [
         "Brace of Drakefire Pistols",
         "Trollhammer Torpedo",
         "Cinderblast Bombs",
@@ -949,12 +951,8 @@ const UNITS = {
       equipment: ["Hand weapons", "great weapons", "heavy armour"],
       troopType: ["HI"],
       magic: [],
-      optionalRules: [
-        "Blasting Charges",
-        "Steam Drill",
-        "Veteran",
-        "Open Order",
-      ],
+      optionalRules: ["Veteran", "Open Order"],
+      optionalWeapons: ["Blasting Charges", "Steam Drill"],
     },
     stats: [
       {
@@ -1330,7 +1328,8 @@ const UNITS = {
       equipment: ["Hand weapons", "shields", "heavy armour"],
       troopType: ["HI"],
       magic: [],
-      optionalRules: ["Gromril Great Axe", "Drilled", "Stubborn", "Veteran"],
+      optionalRules: ["Drilled", "Stubborn", "Veteran"],
+      optionalWeapons: ["Gromril Great Axe"],
     },
     stats: [
       {

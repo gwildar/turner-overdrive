@@ -127,7 +127,8 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon", "heavy armour"],
         troopType: ["Be", "Ch"],
         magic: [],
-        optionalRules: ["Bloodflail", "Great Axe", "Lash of Khorne"],
+        optionalRules: [],
+        optionalWeapons: ["Bloodflail", "Great Axe", "Lash of Khorne"],
       },
     ],
     "blue-horrors-of-tzeentch-renegade": {
@@ -229,7 +230,8 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon"],
         troopType: ["Be", "Ch"],
         magic: ["battle magic", "daemonology", "dark magic", "lore of daemons"],
-        optionalRules: ["Bilesword", "Plagueflail"],
+        optionalRules: [],
+        optionalWeapons: ["Bilesword", "Plagueflail"],
       },
     ],
     "hellflayer-of-slaanesh-renegade": {
@@ -373,7 +375,8 @@ const SUPPLEMENT = {
           "illusion",
           "lore of daemons",
         ],
-        optionalRules: ["Tzeentchian Wand"],
+        optionalRules: [],
+        optionalWeapons: ["Tzeentchian Wand"],
       },
     ],
     "palanquin-of-nurgle-renegade": [
@@ -427,7 +430,8 @@ const SUPPLEMENT = {
         equipment: ["Wicked claws", "heavy armour"],
         troopType: ["MCr"],
         magic: [],
-        optionalRules: ["Venomous Tail"],
+        optionalRules: [],
+        optionalWeapons: ["Venomous Tail"],
       },
     ],
     "slann-mage-priest-renegade": [
@@ -612,7 +616,8 @@ const SUPPLEMENT = {
         equipment: ["Hand weapons", "light armour"],
         troopType: ["RI"],
         magic: [],
-        optionalRules: [
+        optionalRules: [],
+        optionalWeapons: [
           "Doom-Flayer",
           "Poisoned Wind Mortar",
           "Ratling Gun",

@@ -942,7 +942,8 @@ const UNITS = {
       equipment: ["Wicked claws", "heavy armour"],
       troopType: ["MCr"],
       magic: [],
-      optionalRules: ["Venomous Tail"],
+      optionalRules: [],
+      optionalWeapons: ["Venomous Tail"],
     },
   ],
   "reaper-bolt-thrower": {

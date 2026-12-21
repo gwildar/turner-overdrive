@@ -228,7 +228,8 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["Be", "Ch"],
       magic: [],
-      optionalRules: ["Bloodflail", "Great Axe", "Lash of Khorne"],
+      optionalRules: [],
+      optionalWeapons: ["Bloodflail", "Great Axe", "Lash of Khorne"],
     },
   ],
   "blue-horrors-of-tzeentch": {
@@ -537,7 +538,8 @@ const UNITS = {
       equipment: ["Plaguesword"],
       troopType: ["RI", "Ch"],
       magic: ["battle magic", "daemonology", "dark magic", "lore of daemons"],
-      optionalRules: ["Death's Heads"],
+      optionalRules: [],
+      optionalWeapons: ["Death's Heads"],
     },
   ],
   "daemonic-herald-of-slaanesh": [
@@ -835,7 +837,8 @@ const UNITS = {
       equipment: ["Hand weapon"],
       troopType: ["Be", "Ch"],
       magic: ["battle magic", "daemonology", "dark magic", "lore of daemons"],
-      optionalRules: ["Bilesword", "Plagueflail"],
+      optionalRules: [],
+      optionalWeapons: ["Bilesword", "Plagueflail"],
     },
   ],
   "hellflayer-of-slaanesh": {
@@ -976,7 +979,8 @@ const UNITS = {
         "illusion",
         "lore of daemons",
       ],
-      optionalRules: ["Tzeentchian Wand"],
+      optionalRules: [],
+      optionalWeapons: ["Tzeentchian Wand"],
     },
   ],
   nurglings: [
@@ -1086,7 +1090,8 @@ const UNITS = {
       equipment: ["Plagueswords", "death's heads", "hand weapons"],
       troopType: ["MCa"],
       magic: [],
-      optionalRules: ["Plague Proboscis", "Venom Sting"],
+      optionalRules: ["Plague Proboscis"],
+      optionalWeapons: ["Venom Sting"],
     },
     stats: [
       {
@@ -1407,9 +1412,8 @@ const UNITS = {
         "Daemon of Nurgle",
         "Daemon of Slaanesh",
         "Daemon of Tzeentch",
-        "Baleful Torrent",
-        "Warp Gaze",
       ],
+      optionalWeapons: ["Baleful Torrent", "Warp Gaze"],
     },
   ],
   "steed-of-slaanesh": [

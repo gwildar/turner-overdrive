@@ -43,7 +43,8 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon", "Lash of Khorne", "full plate armour"],
         troopType: ["Be", "Ch"],
         magic: [],
-        optionalRules: ["Bloodflail", "Great Axe", "Lash of Khorne"],
+        optionalRules: [],
+        optionalWeapons: ["Bloodflail", "Great Axe", "Lash of Khorne"],
       },
     ],
     "daemonic-herald-of-khorne-renegade": [
@@ -384,7 +385,8 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon"],
         troopType: ["Be", "Ch"],
         magic: ["battle magic", "daemonology", "dark magic", "lore of daemons"],
-        optionalRules: ["Bilesword", "Plagueflail"],
+        optionalRules: [],
+        optionalWeapons: ["Bilesword", "Plagueflail"],
       },
     ],
     "daemonic-herald-of-nurgle-renegade": [
@@ -410,7 +412,8 @@ const SUPPLEMENT = {
         equipment: ["Plaguesword"],
         troopType: ["HI", "Ch"],
         magic: ["battle magic", "daemonology", "dark magic", "lore of daemons"],
-        optionalRules: ["Death's Heads"],
+        optionalRules: [],
+        optionalWeapons: ["Death's Heads"],
       },
     ],
     "plaguebearers-of-nurgle-renegade": {
@@ -504,7 +507,8 @@ const SUPPLEMENT = {
         equipment: ["Plagueswords", "death's heads", "hand weapons"],
         troopType: ["MCa"],
         magic: [],
-        optionalRules: ["Plague Proboscis", "Venom Sting"],
+        optionalRules: ["Plague Proboscis"],
+        optionalWeapons: ["Venom Sting"],
       },
       stats: [
         {
@@ -882,7 +886,8 @@ const SUPPLEMENT = {
           "illusion",
           "lore of daemons",
         ],
-        optionalRules: ["Tzeentchian Wand"],
+        optionalRules: [],
+        optionalWeapons: ["Tzeentchian Wand"],
       },
     ],
     "daemonic-herald-of-tzeentch-renegade": [
@@ -1132,9 +1137,8 @@ const SUPPLEMENT = {
           "Daemon of Nurgle",
           "Daemon of Slaanesh",
           "Daemon of Tzeentch",
-          "Baleful Torrent",
-          "Warp Gaze",
         ],
+        optionalWeapons: ["Baleful Torrent", "Warp Gaze"],
       },
     ],
   },

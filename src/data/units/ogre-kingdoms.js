@@ -14,7 +14,8 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["MI"],
       magic: [],
-      optionalRules: ["Ironfist"],
+      optionalRules: [],
+      optionalWeapons: ["Ironfist"],
     },
     stats: [
       {
@@ -102,7 +103,8 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["MI", "Ch"],
       magic: [],
-      optionalRules: ["Ironfist", "Ogre Pistol", "Brace of Ogre Pistols"],
+      optionalRules: [],
+      optionalWeapons: ["Ironfist", "Ogre Pistol", "Brace of Ogre Pistols"],
     },
   ],
   butcher: [
@@ -436,15 +438,13 @@ const UNITS = {
       troopType: ["MI"],
       magic: [],
       optionalRules: [
-        "Ironfist",
-        "Ogre Pistol",
-        "Brace of Ogre Pistols",
         "Look-out Gnoblar",
         "Immune to Psychology",
         "Poisoned Attacks",
         "Stubborn",
         "Vanguard",
       ],
+      optionalWeapons: ["Ironfist", "Ogre Pistol", "Brace of Ogre Pistols"],
     },
     stats: [
       {
@@ -510,7 +510,8 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour", "Monstrous tusks"],
       troopType: ["MCa"],
       magic: [],
-      optionalRules: ["Ironfists", "Brace of Ogre Pistols"],
+      optionalRules: [],
+      optionalWeapons: ["Ironfists", "Brace of Ogre Pistols"],
     },
     stats: [
       {
@@ -892,7 +893,8 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["MI", "Ch"],
       magic: [],
-      optionalRules: ["Ironfist", "Ogre Pistol", "Brace of Ogre Pistols"],
+      optionalRules: [],
+      optionalWeapons: ["Ironfist", "Ogre Pistol", "Brace of Ogre Pistols"],
     },
   ],
   yhetees: {
@@ -966,7 +968,8 @@ const UNITS = {
       equipment: ["Hand weapon", "great throwing spear", "light armour"],
       troopType: ["MI", "Ch"],
       magic: [],
-      optionalRules: ["Harpoon Launcher", "Ambushers", "Scouts", "Vanguard"],
+      optionalRules: ["Ambushers", "Scouts", "Vanguard"],
+      optionalWeapons: ["Harpoon Launcher"],
     },
   ],
   ironblaster: {

@@ -83,7 +83,8 @@ const UNITS = {
       equipment: ["Cleaving blades", "decapitating strike", "heavy armour"],
       troopType: ["Be"],
       magic: [],
-      optionalRules: ["Envenomed Sting"],
+      optionalRules: [],
+      optionalWeapons: ["Envenomed Sting"],
     },
   ],
   necrotect: [
@@ -300,7 +301,8 @@ const UNITS = {
       ],
       troopType: ["Be"],
       magic: [],
-      optionalRules: ["Envenomed Sting", "Fiery Roar"],
+      optionalRules: [],
+      optionalWeapons: ["Envenomed Sting", "Fiery Roar"],
     },
     stats: [
       {
@@ -1490,7 +1492,8 @@ const UNITS = {
       equipment: ["Hand weapons", "ritual blades", "heavy armour"],
       troopType: ["MI"],
       magic: [],
-      optionalRules: ["Greatbow"],
+      optionalRules: [],
+      optionalWeapons: ["Greatbow"],
     },
     stats: [
       {
@@ -1602,7 +1605,8 @@ const UNITS = {
       equipment: ["Wicked claws", "heavy armour"],
       troopType: ["Be"],
       magic: [],
-      optionalRules: ["Envenomed Sting", "Fiery Roar"],
+      optionalRules: [],
+      optionalWeapons: ["Envenomed Sting", "Fiery Roar"],
     },
   ],
   "arch-necrotect": [

@@ -33,7 +33,8 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon", "light armour"],
         troopType: ["MI", "Ch"],
         magic: [],
-        optionalRules: ["Ironfist", "Ogre Pistol", "Brace of Ogre Pistols"],
+        optionalRules: [],
+        optionalWeapons: ["Ironfist", "Ogre Pistol", "Brace of Ogre Pistols"],
       },
     ],
     "bruiser-renegade": [
@@ -62,7 +63,8 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon", "light armour"],
         troopType: ["MI", "Ch"],
         magic: [],
-        optionalRules: ["Ironfist", "Ogre Pistol", "Brace of Ogre Pistols"],
+        optionalRules: [],
+        optionalWeapons: ["Ironfist", "Ogre Pistol", "Brace of Ogre Pistols"],
       },
     ],
 
@@ -325,7 +327,8 @@ const SUPPLEMENT = {
         equipment: ["Hand weapons", "light armour", "Monstrous tusks"],
         troopType: ["MCa"],
         magic: [],
-        optionalRules: ["Ironfists", "Brace of Ogre Pistols"],
+        optionalRules: [],
+        optionalWeapons: ["Ironfists", "Brace of Ogre Pistols"],
       },
       stats: [
         {

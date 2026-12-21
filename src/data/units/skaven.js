@@ -311,7 +311,8 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Things-Catcher"],
+      optionalRules: [],
+      optionalWeapons: ["Things-Catcher"],
     },
     {
       A: "1",
@@ -841,7 +842,8 @@ const UNITS = {
       equipment: ["Hand weapon", "Warpstone Tokens"],
       troopType: ["RI", "Ch"],
       magic: ["battle magic", "elementalism", "lore of the horned rat"],
-      optionalRules: ["Warplock Musket", "Warplock Pistol"],
+      optionalRules: [],
+      optionalWeapons: ["Warplock Musket", "Warplock Pistol"],
     },
   ],
   "warp-lightning-cannon": {
@@ -926,7 +928,8 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [
+      optionalRules: [],
+      optionalWeapons: [
         "Doom-Flayer",
         "Poisoned Wind Mortar",
         "Ratling Gun",
@@ -959,7 +962,8 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Things-Catcher"],
+      optionalRules: [],
+      optionalWeapons: ["Things-Catcher"],
     },
     {
       A: "1",

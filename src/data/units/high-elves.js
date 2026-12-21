@@ -50,7 +50,8 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["HI", "Ch"],
       magic: [],
-      optionalRules: ["Chracian Great Blade"],
+      optionalRules: [],
+      optionalWeapons: ["Chracian Great Blade"],
     },
   ],
   "chracian-woodsmen": {
@@ -853,7 +854,8 @@ const UNITS = {
       ],
       troopType: ["HCh"],
       magic: [],
-      optionalRules: ["Eagle-eye Bolt Thrower"],
+      optionalRules: [],
+      optionalWeapons: ["Eagle-eye Bolt Thrower"],
     },
     stats: [
       {
@@ -949,7 +951,8 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: ["Bow of Avelorn"],
+      optionalRules: [],
+      optionalWeapons: ["Bow of Avelorn"],
     },
   ],
   "phoenix-guard": {
@@ -1510,7 +1513,8 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: ["Bow of Avelorn"],
+      optionalRules: [],
+      optionalWeapons: ["Bow of Avelorn"],
     },
   ],
   archmage: [

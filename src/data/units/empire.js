@@ -163,7 +163,8 @@ const UNITS = {
       equipment: ["Hand weapon"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: [
+      optionalRules: [],
+      optionalWeapons: [
         "Grenade Launching Blunderbuss",
         "Hochland Long Rifle",
         "Pigeon Bombs",
@@ -342,7 +343,8 @@ const UNITS = {
       ],
       troopType: ["HCh"],
       magic: [],
-      optionalRules: ["Hochland Long Rifle", "Pigeon Bombs"],
+      optionalRules: [],
+      optionalWeapons: ["Hochland Long Rifle", "Pigeon Bombs"],
     },
     stats: [
       {
@@ -751,7 +753,8 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["MI"],
       magic: [],
-      optionalRules: ["Light Cannon", "Ogre Pistol"],
+      optionalRules: [],
+      optionalWeapons: ["Light Cannon", "Ogre Pistol"],
     },
     stats: [
       {
@@ -1109,7 +1112,8 @@ const UNITS = {
       ],
       troopType: ["LC"],
       magic: [],
-      optionalRules: ["Grenade Launching Blunderbuss"],
+      optionalRules: [],
+      optionalWeapons: ["Grenade Launching Blunderbuss"],
     },
     stats: [
       {
@@ -1172,7 +1176,8 @@ const UNITS = {
       ],
       troopType: ["LC"],
       magic: [],
-      optionalRules: ["Grenade Launching Blunderbuss"],
+      optionalRules: [],
+      optionalWeapons: ["Grenade Launching Blunderbuss"],
     },
     stats: [
       {

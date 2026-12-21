@@ -17,7 +17,8 @@ const UNITS = {
       ],
       troopType: ["Be"],
       magic: [],
-      optionalRules: ["Spidersilk Lobber"],
+      optionalRules: [],
+      optionalWeapons: ["Spidersilk Lobber"],
     },
     stats: [
       {

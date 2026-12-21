@@ -10,6 +10,8 @@ import { UNIT_STATS } from "../data/units.js";
 import { SUPPLEMENT_UNITS } from "../data/supplements/index.js";
 import { resolveUnitEntry } from "../parsers/resolve.js";
 import { LORE_NAME_TO_KEY } from "../data/spells.js";
+import { SUPPLEMENT_VERSIONS } from "../data/supplements/index.js";
+import { COMBAT_WEAPONS, RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
 
 const PHASE_IDS = PHASES.map((p) => p.id);
 /** Every sub-phase id rules and items may name, merged ones included */
@@ -168,6 +170,34 @@ describe("unit profile data", () => {
           ...(profile.magic ?? [])
             .filter((m) => !LORE_NAME_TO_KEY[m])
             .map((m) => `${key}[${i}] has an unknown lore ${m}`),
+        ]),
+    );
+    expect(bad).toEqual([]);
+  });
+
+  it("a unit's optional weapons are known weapons, and none is among its optional rules", () => {
+    const layers = Object.values(SUPPLEMENT_VERSIONS).flatMap((versions) =>
+      versions.flatMap((v) => v.layers),
+    );
+    const weapons = [
+      COMBAT_WEAPONS,
+      RANGED_WEAPONS,
+      ...layers.flatMap((l) => [
+        l.combat_weapons ?? {},
+        l.ranged_weapons ?? {},
+      ]),
+    ];
+    const isWeapon = (/** @type {string} */ name) =>
+      weapons.some((w) => getWeapon(w, name.toLowerCase()));
+    const bad = Object.entries({ ...UNIT_STATS, ...SUPPLEMENT_UNITS }).flatMap(
+      ([key, entry]) =>
+        resolveUnitEntry(entry).flatMap((profile, i) => [
+          ...(profile.optionalRules ?? [])
+            .filter(isWeapon)
+            .map((w) => `${key}[${i}] has the optional rule ${w}`),
+          ...(profile.optionalWeapons ?? [])
+            .filter((w) => !isWeapon(w))
+            .map((w) => `${key}[${i}] has an unknown weapon ${w}`),
         ]),
     );
     expect(bad).toEqual([]);

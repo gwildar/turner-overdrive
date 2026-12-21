@@ -308,6 +308,7 @@ const RULES = [
     displayName: "Flaming Arrows",
     description: "The unit's warbows have Flaming Attacks.",
     phases: ["shoot"],
+    weaponRules: { Warbow: ["Flaming Attacks"] },
   },
 ];
 

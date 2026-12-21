@@ -839,7 +839,7 @@ const UNITS = {
       equipment: ["Hand weapon", "whip", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Sea Dragon Cloak"],
     },
   ],
   "khainite-assassin": [

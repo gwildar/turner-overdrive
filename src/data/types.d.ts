@@ -157,6 +157,10 @@ export interface SpecialRule {
   statMods?: Partial<
     Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
   >;
+  /** Characteristics its models have, whatever their profile's (Campaign Yeomen: WS 3) */
+  statSets?: Partial<
+    Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
+  >;
   chargeMod?: ChargeMod;
   /** Always applied to the armour value (negative = better). Conditional bonuses go in the description. */
   armourMod?: number;

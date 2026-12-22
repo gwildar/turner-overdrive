@@ -254,6 +254,8 @@ const RULES = [
     displayName: "Campaign Yeomen",
     aliases: ["'campaign yeomen'"],
     passive: true,
+    statSets: { WS: 3 },
+    grantsRules: ["veteran"],
     description:
       "Questing Host (0-1 unit of Men-at-Arms): Weapon Skill 3 and the Veteran special rule.",
     phases: [],

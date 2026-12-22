@@ -166,6 +166,7 @@ const RULES = [
   {
     id: "cult of the carrion crow",
     displayName: "Cult of the Carrion Crow",
+    statMods: { T: 1 },
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description: "Models in this Chaotic Cult have +1 Toughness.",
   },

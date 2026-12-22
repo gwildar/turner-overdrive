@@ -197,18 +197,19 @@ export function withValue(rules, name, value) {
  * @param {import("../../types").ResolvedRule[]} rules
  */
 export function withStatMods(stats, rules) {
-  const mods = rules.flatMap((r) =>
-    Object.entries(
-      findRule(normaliseRuleName(r.displayName ?? ""))?.statMods ?? {},
-    ),
+  const data = rules.map((r) =>
+    findRule(normaliseRuleName(r.displayName ?? "")),
   );
-  if (mods.length === 0) return stats;
+  const mods = data.flatMap((d) => Object.entries(d?.statMods ?? {}));
+  const sets = data.flatMap((d) => Object.entries(d?.statSets ?? {}));
+  if (mods.length === 0 && sets.length === 0) return stats;
   return stats.map((line) => {
     if (line.Ld === "-") return line;
     const out = /** @type {any} */ ({ ...line });
+    for (const [stat, to] of sets) out[stat] = `${to}`;
     for (const [stat, by] of mods) {
       const n = parseInt(out[stat], 10);
-      if (!Number.isNaN(n)) out[stat] = `${Math.min(10, n + by)}`;
+      if (!Number.isNaN(n)) out[stat] = `${Math.max(1, Math.min(10, n + by))}`;
     }
     return out;
   });

@@ -233,6 +233,7 @@ const ITEMS = [
   },
   {
     name: "Tome of the Dark Gods",
+    magic: ["lore of chaos"],
     type: "arcane-item",
     points: 35,
     effect:

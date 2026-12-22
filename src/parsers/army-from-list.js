@@ -22,7 +22,6 @@ import {
   withDetachmentsCounted,
 } from "./list/counted-models.js";
 import { findRule } from "../data/special-rules.js";
-import { LORE_NAME_TO_KEY } from "../data/spells.js";
 import {
   ARMY_COMPOSITIONS,
   ARMY_PHASE_CONFIG,
@@ -45,7 +44,7 @@ import {
 import { magicItemsOf, withItemStatMods, withRuneStats } from "./list/items.js";
 import { specialRulesOf, withStatMods } from "./list/rules.js";
 import { defencesOf } from "./list/saves.js";
-import { magicOf } from "./list/casting.js";
+import { magicOf, withLores } from "./list/casting.js";
 import { unitShootingOf } from "./list/shooting.js";
 
 /**
@@ -322,21 +321,6 @@ export function addCombatProfile(unit) {
     unit.combatBody = profile.body;
   }
   unit.combatKit = combatKitOf(unit);
-}
-
-/**
- * A Wizard's lores and those a composition adds, as the app's lore keys
- * @param {string[]} lores - the lores it knows
- * @param {string[]} magic - the lores added, by lower-case name
- * @param {{ loreRemaps: Record<string, string> }} ruleset
- * @returns {string[]}
- */
-function withLores(lores, magic, ruleset) {
-  const added = magic.map((m) => {
-    const key = LORE_NAME_TO_KEY[m] ?? m;
-    return ruleset.loreRemaps[key] || key;
-  });
-  return [...new Set([...lores, ...added])];
 }
 
 /**

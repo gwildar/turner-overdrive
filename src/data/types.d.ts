@@ -243,6 +243,9 @@ export interface MagicItem {
   moves?: true;
   /** How it changes its Wizard's spells (Lore Familiar) */
   spells?: SpellsEffect;
+  /** Lores of Magic its Wizard may also know, by lower-case name
+   * (Da Hag's Brew: "lore of troll magic") */
+  magic?: string[];
   /** Its bearer's unit re-rolls natural 1s on Flee rolls */
   fleeRerollOnes?: true;
   /** Who its bearer may join (the Virtue of Empathy: peasants) */

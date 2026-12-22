@@ -98,6 +98,21 @@ function castingOf(u, { specialRules, kitText, spellSelectionMode }, ruleset) {
 }
 
 /**
+ * A Wizard's lores and those added (by a composition, an item), as the app's lore keys
+ * @param {string[]} lores - the lores it knows
+ * @param {string[]} magic - the lores added, by lower-case name
+ * @param {{ loreRemaps: Record<string, string> }} ruleset
+ * @returns {string[]}
+ */
+export function withLores(lores, magic, ruleset) {
+  const added = magic.map((m) => {
+    const key = LORE_NAME_TO_KEY[m] ?? m;
+    return ruleset.loreRemaps[key] || key;
+  });
+  return [...new Set([...lores, ...added])];
+}
+
+/**
  * Its magic: whether it casts, at what level, its lores and how it picks
  * its spells
  * @param {import("../../types").ListUnit} u
@@ -126,7 +141,15 @@ export function magicOf(
   return {
     isCaster,
     wizardLevel: hatWizard ? 1 : isCaster ? u.wizardLevel : null,
-    lores,
+    // with those an item lets it also know (Da Hag's Brew: Troll Magic)
+    lores:
+      isCaster && !hatWizard
+        ? withLores(
+            lores,
+            magicItems.flatMap((i) => i.magic ?? []),
+            ruleset,
+          )
+        : lores,
     spellSelectionMode,
     activeLore: u.activeLore || null,
     factionLores: factionLoresOf(rulesText, ruleset.loreRemaps),

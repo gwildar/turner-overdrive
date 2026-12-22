@@ -257,6 +257,7 @@ const ITEMS = [
   },
   {
     name: "Goretooth",
+    magic: ["lore of primal magic"],
     type: "arcane-item",
     points: 15,
     effect: "The bearer may also know spells from the Lore of Primal Magic.",

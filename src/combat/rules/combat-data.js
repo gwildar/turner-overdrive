@@ -164,19 +164,6 @@ export function mergeTagParts(t1, t2) {
   };
 }
 
-/**
- * @param {import("../../types").Unit} u
- * @returns {string}
- */
-/**
- * Rows for panels that once merged identical units: every unit now
- * records its own losses, so each keeps its own row
- * @template T
- * @param {T[]} entries
- */
-export const ownRows = (entries) =>
-  entries.map((e) => ({ ...e, merged: false }));
-
 /** @param {import("../../types").Unit} u */
 export function getUnitLd(u) {
   if (u.stats) {
@@ -608,7 +595,7 @@ export function buildCombatEntries(army, game) {
   }
 
   // every unit records its own losses, so each has its own card
-  return ownRows(entries).sort((a, b) => b.iNum - a.iNum);
+  return entries.sort((a, b) => b.iNum - a.iNum);
 }
 
 /**

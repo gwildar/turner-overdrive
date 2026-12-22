@@ -5,7 +5,7 @@
  */
 
 import { formatSlug } from "../utils/format.js";
-import { hasRule, normaliseRuleName } from "../utils/rules.js";
+import { hasRule, ruleKey } from "../utils/rules.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { resolveWeapons } from "./weapons.js";
 import {
@@ -31,6 +31,7 @@ import { fightersOf } from "./profiles.js";
 import { combatKitOf } from "./combat-kit.js";
 import { applyRunes } from "./runes.js";
 import { displayUnitName } from "../utils/unit-name.js";
+import { isUnit } from "../utils/unit-key.js";
 import { withoutArmyTag } from "../utils/kit.js";
 import {
   commandFlagsOf,
@@ -286,14 +287,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
 function compositionRuleApplies(bonus, unit) {
   if (bonus.all) return true;
   if (bonus.general && unit.isGeneral) return true;
-  // its unit key: Battle Builder's is often plural ("gor-herds")
-  const key = unit.id.split(".")[0];
-  if (
-    (bonus.unitIds ?? []).some(
-      (id) => key === id || key === `${id}s` || key.replace(/s$/, "") === id,
-    )
-  )
-    return true;
+  if ((bonus.unitIds ?? []).some((id) => isUnit(unit, id))) return true;
   if (bonus.withRule && hasRule(unit, bonus.withRule)) return true;
   if (
     bonus.withMount &&
@@ -371,7 +365,7 @@ function forgetUnknownLore(unit) {
  */
 function replaceRules(bonuses, units) {
   for (const { replaces, ...bonus } of bonuses) {
-    const id = normaliseRuleName(bonus.rule ?? "").toLowerCase();
+    const id = ruleKey(bonus.rule);
     if (!replaces || !id) continue;
     for (const unit of units)
       if (compositionRuleApplies(bonus, unit) && hasRule(unit, id))

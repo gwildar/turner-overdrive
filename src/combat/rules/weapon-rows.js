@@ -1,7 +1,7 @@
 /**
  * A model's weapons as rows: S and AP (with modifiers), the Attacks shared out between them, a mount's own, and the names a card already shows
  */
-import { normaliseRuleName } from "../../utils/rules.js";
+import { ruleKey } from "../../utils/rules.js";
 import { HAND_WEAPON } from "../../parsers/fighter-weapons.js";
 import { applyApMod } from "../../parsers/weapons.js";
 import {
@@ -187,10 +187,8 @@ export const linkedNames = (rows, banners = []) => [
  * @param {string[]} shown
  */
 export function without(names, shown) {
-  /** @param {string} n */
-  const base = (n) => normaliseRuleName(n).toLowerCase();
-  const out = new Set(shown.map(base));
-  return names.filter((n) => !out.has(base(n)));
+  const out = new Set(shown.map(ruleKey));
+  return names.filter((n) => !out.has(ruleKey(n)));
 }
 
 /**

@@ -18,6 +18,12 @@ export function normaliseRuleName(name) {
 }
 
 /**
+ * A rule's name as names are compared: "Armour Bane (2)" → "armour bane"
+ * @param {string | null | undefined} name
+ */
+export const ruleKey = (name) => normaliseRuleName(name ?? "").toLowerCase();
+
+/**
  * A rule's name as shown: with the profiles that have it, when not all the
  * unit's do ("Verminous Valour (Master Moulder only)")
  * @param {{ displayName: string, profiles?: string[] }} rule
@@ -50,8 +56,7 @@ export function hasWeaponRule(weapon, id) {
 export function isRule(rule, id) {
   if (!rule) return false;
   if (rule.id === id) return true;
-  if (normaliseRuleName(rule.displayName ?? "").toLowerCase() === id)
-    return true;
+  if (ruleKey(rule.displayName) === id) return true;
   return (rule.aliases ?? []).some((a) => a.toLowerCase() === id);
 }
 
@@ -64,9 +69,7 @@ export function isRule(rule, id) {
 export function hasRule(unit, id) {
   return (
     (unit.specialRules ?? []).some((r) => isRule(r, id)) ||
-    (unit.mount?.rules ?? []).some(
-      (name) => normaliseRuleName(name).toLowerCase() === id,
-    )
+    (unit.mount?.rules ?? []).some((name) => ruleKey(name) === id)
   );
 }
 
@@ -79,11 +82,9 @@ export function hasRule(unit, id) {
  */
 export function isMachineWeaponRule(unit, ruleName) {
   if (!isWarMachine(unit)) return false;
-  /** @param {string} n */
-  const base = (n) => normaliseRuleName(String(n)).toLowerCase();
-  const target = base(ruleName);
+  const target = ruleKey(ruleName);
   return (unit.shootingWeapons ?? []).some((w) =>
-    (w.rules ?? []).some((r) => base(r) === target),
+    (w.rules ?? []).some((r) => ruleKey(r) === target),
   );
 }
 

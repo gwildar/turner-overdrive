@@ -61,13 +61,13 @@ export const SPECIAL_RULES = [...CORE_RULES, ...SUPPLEMENT_RULES];
  */
 export function findRule(name) {
   if (!name) return undefined;
-  return ruleIndex().get(ruleKey(name));
+  return ruleIndex().get(indexKey(name));
 }
 
 /** A rule name as a lookup key: lower case, apostrophes ignored ("The
  * Exile's Vow", "the exile’s vow" and "the exiles vow" are one)
  * @param {string} name */
-const ruleKey = (name) =>
+const indexKey = (name) =>
   String(name)
     .toLowerCase()
     .replace(/['\u2019]/g, "")
@@ -91,7 +91,7 @@ function ruleIndex() {
    * @param {import("./types").SpecialRule} rule
    */
   const add = (key, rule) => {
-    if (key && !built.has(ruleKey(key))) built.set(ruleKey(key), rule);
+    if (key && !built.has(indexKey(key))) built.set(indexKey(key), rule);
   };
   // ids first, so an id always beats another rule's name or alias
   for (const r of SPECIAL_RULES) add(r.id, r);

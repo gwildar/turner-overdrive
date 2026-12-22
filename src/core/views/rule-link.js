@@ -5,7 +5,7 @@
 import { getStepInfo } from "./chip-coverage.js";
 import { plainChip } from "../rules/step-chips.js";
 import { registerChip, escapeAttr } from "../../widgets/chip.js";
-import { normaliseRuleName } from "../../utils/rules.js";
+import { ruleKey } from "../../utils/rules.js";
 
 /**
  * A word that opens a rule (dotted underline): on a chip step the unit's
@@ -19,13 +19,11 @@ import { normaliseRuleName } from "../../utils/rules.js";
  * @param {string} [at.weapon] - the weapon it comes from, if only the weapon has it
  */
 export function ruleLinkFor(rule, label, { hostId, owner, weapon = "" }) {
-  /** @param {string} n */
-  const base = (n) => normaliseRuleName(n).toLowerCase();
   const chip =
     // theirs, or their mount's (a Screaming Bell's Impact Hits)
     (getStepInfo()?.get(hostId) ?? []).find(
       (c) =>
-        base(c.name) === base(rule) &&
+        ruleKey(c.name) === ruleKey(rule) &&
         (c.units.includes(owner) || c.units.length > 0),
     ) ?? plainChip(rule, "", "", weapon);
   if (!chip) return label;

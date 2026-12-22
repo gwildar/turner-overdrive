@@ -1,6 +1,7 @@
 /**
  * Leadership: each unit's Ld (a crewed unit's two), the rows for a Rally list or Break Test, and the Ld the General, BSB, a vow or a Troll lends
  */
+import { isUnit } from "../../utils/unit-key.js";
 import {
   isCharacter,
   joinedCharacters,
@@ -10,7 +11,7 @@ import { hasRule } from "../../utils/rules.js";
 
 import { armyLosses } from "../../core/rules/casualties.js";
 import { findRule } from "../../data/special-rules.js";
-import { getCrewedLds, getUnitLd, ownRows } from "./combat-data.js";
+import { getCrewedLds, getUnitLd } from "./combat-data.js";
 
 // Large Target (own rule or from the mount) extends General/BSB range to 18".
 /** @param {import("../../types").Unit} unit */
@@ -67,7 +68,7 @@ export function buildCombatLeadershipData(army, game) {
   }
 
   // a row per unit (each has its own rules and losses)
-  const rows = ownRows(entries).sort((a, b) => b.ldNum - a.ldNum);
+  const rows = entries.sort((a, b) => b.ldNum - a.ldNum);
 
   const general = army.units.find((u) => u.isGeneral) ?? null;
   const bsb = army.units.find((u) => u.isBSB) ?? null;
@@ -103,8 +104,8 @@ function ruleField(unit, field) {
  * @param {import("../../types").Unit} general
  */
 const notInspiring = (general) =>
-  (ruleField(general, "notInspiringFor")?.value ?? []).includes(
-    general.id.split(".")[0],
+  (ruleField(general, "notInspiringFor")?.value ?? []).some(
+    (/** @type {string} */ id) => isUnit(general, id),
   );
 
 /**
@@ -167,7 +168,8 @@ function trollAid(army, { down, ldOf }) {
   const sources = army.units.filter(
     (u) =>
       !down.has(u.id) &&
-      (lenders.includes(u) || shamans?.value.includes(u.id.split(".")[0])),
+      (lenders.includes(u) ||
+        shamans?.value.some((/** @type {string} */ id) => isUnit(u, id))),
   );
   if (!sources.length) return null;
   const best = sources.reduce((a, b) =>

@@ -8,7 +8,7 @@ import {
   plainChip,
   chipsOrText,
 } from "../../core/rules/step-chips.js";
-import { normaliseRuleName } from "../../utils/rules.js";
+import { normaliseRuleName, ruleKey } from "../../utils/rules.js";
 import { ruleLinkFor } from "../../core/views/rule-link.js";
 
 /** @typedef {import("../rules/weapon-rows.js").WeaponRow} WeaponRow */
@@ -24,13 +24,11 @@ import { ruleLinkFor } from "../../core/views/rule-link.js";
  * @returns {import("../../widgets/types").Chip | null}
  */
 function ruleChipFor(rule, hostId, owner, weapon = "") {
-  /** @param {string} n */
-  const base = (n) => normaliseRuleName(n).toLowerCase();
   return (
     // theirs, or their mount's (a Screaming Bell's Impact Hits)
     (getStepInfo()?.get(hostId) ?? []).find(
       (c) =>
-        base(c.name) === base(rule) &&
+        ruleKey(c.name) === ruleKey(rule) &&
         (c.units.includes(owner) || c.units.length > 0),
     ) ??
     plainChip(rule, "", "", weapon) ??

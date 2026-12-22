@@ -8,7 +8,7 @@ import { spellEntry } from "../../magic/rules/combat-spells.js";
 import { getStepInfo, cover } from "../../core/views/chip-coverage.js";
 import { chipsForNames, plainChip } from "../../core/rules/step-chips.js";
 import { renderChip, registerChip, escapeAttr } from "../../widgets/chip.js";
-import { normaliseRuleName } from "../../utils/rules.js";
+import { ruleKey } from "../../utils/rules.js";
 import { plainLabel, unitNameParts } from "../../utils/unit-name.js";
 import { renderPanel } from "../../widgets/render.js";
 import { buildCombatEntries } from "../rules/combat-data.js";
@@ -388,11 +388,9 @@ function rulesBands(
     plainChip(name, owner, label),
   );
   const shown = new Set(named.map((c) => c.key));
-  /** @param {string} n */
-  const base = (n) => normaliseRuleName(n).toLowerCase();
-  const elsewhere = new Set(ownLines.map(base));
+  const elsewhere = new Set(ownLines.map(ruleKey));
   const chips = [...named, ...mine.filter((c) => !shown.has(c.key))].filter(
-    (c) => !elsewhere.has(base(c.name)),
+    (c) => !elsewhere.has(ruleKey(c.name)),
   );
   return chips.length ? [{ kind: "chips", chips }] : [];
 }
@@ -562,7 +560,6 @@ function cardRow(ctx, r) {
     ...unitNameParts({
       name: r.unitName,
       strength: r.strength,
-      merged: r.merged,
       mount: r.mount,
       customName: r.customName,
     }),

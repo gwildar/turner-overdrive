@@ -6,7 +6,7 @@ import { isCharacter, joinedCharacters } from "../../core/rules/characters.js";
 import { formationOf } from "../../core/rules/formation.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";
 import { lookOutSir } from "./look-out-sir.js";
-import { defenceOf, ownRows, warbandLd } from "./combat-data.js";
+import { defenceOf, warbandLd } from "./combat-data.js";
 
 /**
  * @param {import("../../types").Army} army
@@ -57,6 +57,6 @@ export function buildDefensiveStatsEntries(army, game) {
       })),
     });
   }
-  // every unit records its own losses: never merged
-  return ownRows(entries).sort((a, b) => b.ldNum - a.ldNum);
+  // every unit records its own losses, so has its own row
+  return entries.sort((a, b) => b.ldNum - a.ldNum);
 }

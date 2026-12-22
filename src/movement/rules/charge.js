@@ -4,7 +4,7 @@
  */
 import { hasRuleWith } from "../../core/rules/characters.js";
 import { SPECIAL_RULES } from "../../data/special-rules.js";
-import { normaliseRuleName } from "../../utils/rules.js";
+import { ruleKey } from "../../utils/rules.js";
 
 // Build lookup: normalised rule name → chargeMod object
 const CHARGE_MOD_RULES = new Map();
@@ -29,7 +29,7 @@ export function detectChargeMods(unit, mountData) {
 
   // From special rules (resolved array of objects)
   for (const rule of unit.specialRules || []) {
-    const norm = normaliseRuleName(rule.displayName || "").toLowerCase();
+    const norm = ruleKey(rule.displayName);
     const mod = CHARGE_MOD_RULES.get(rule.id) ?? CHARGE_MOD_RULES.get(norm);
     if (mod && !seen.has(mod.tag)) {
       seen.add(mod.tag);

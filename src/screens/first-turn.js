@@ -9,6 +9,11 @@ import { navFooter } from "./nav-footer.js";
 import { byId } from "../dom.js";
 import { screenFrame } from "../widgets/screen.js";
 import { currentGame } from "../state.js";
+import {
+  renderWeaponRollsPanel,
+  bindWeaponRollsPanel,
+} from "./weapon-rolls-panel.js";
+import { loadStoredArmy } from "../army.js";
 
 const allSubPhases = getAllSubPhases();
 
@@ -28,6 +33,7 @@ export function renderFirstTurnScreen(army) {
           <div class="max-w-md w-full text-center">
             <h2 class="text-2xl font-bold text-wh-text mb-2">Who goes first?</h2>
             <p class="text-wh-muted text-sm mb-8">${army.name} — Round 1</p>
+            ${renderWeaponRollsPanel(army)}
             ${
               prayable
                 ? `<label class="flex items-start gap-3 text-left p-3 mb-6 rounded-lg border ${praying ? "border-wh-ward/60 bg-wh-ward/10" : "border-wh-border bg-wh-surface"} cursor-pointer">
@@ -76,6 +82,8 @@ export function renderFirstTurnScreen(army) {
     });
 
     bindSetupHeaderEvents();
+    // a roll changes the weapon: read the army again, with it applied
+    bindWeaponRollsPanel(() => renderFirstTurnScreen(loadStoredArmy() ?? army));
 
     byId("prev-btn").addEventListener("click", () => {
       navigate("/deployment");

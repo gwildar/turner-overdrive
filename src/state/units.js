@@ -167,3 +167,23 @@ export function getChaosRewards() {
 export function saveChaosRewards(unitId, taken) {
   save(KEYS.chaosRewards, { ...getChaosRewards(), [unitId]: taken });
 }
+
+/**
+ * What each unit rolled for its weapon this game (a Darkforged weapon),
+ * by unit id
+ * @returns {Record<string, number>}
+ */
+export function getWeaponRolls() {
+  return load(KEYS.weaponRolls, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {number | null} roll - null takes it back
+ */
+export function saveWeaponRoll(unitId, roll) {
+  const rolls = { ...getWeaponRolls() };
+  if (roll) rolls[unitId] = roll;
+  else delete rolls[unitId];
+  save(KEYS.weaponRolls, rolls);
+}

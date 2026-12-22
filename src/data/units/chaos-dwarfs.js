@@ -138,8 +138,8 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["HI", "Ch"],
       magic: ["daemonology", "dark magic", "elementalism", "lore of hashut"],
-      optionalRules: ["Darkforged Weapon", "Blood of Hashut"],
-      optionalWeapons: ["Naptha Bombs"],
+      optionalRules: ["Blood of Hashut"],
+      optionalWeapons: ["Darkforged Weapon", "Naptha Bombs"],
     },
   ],
   "deathshrieker-rocket-launcher": {
@@ -288,8 +288,13 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["HI", "Ch"],
       magic: [],
-      optionalRules: ["Darkforged Weapon"],
-      optionalWeapons: ["Fireglaive", "Hailshot Blunderbuss", "Naptha Bombs"],
+      optionalRules: [],
+      optionalWeapons: [
+        "Darkforged Weapon",
+        "Fireglaive",
+        "Hailshot Blunderbuss",
+        "Naptha Bombs",
+      ],
     },
   ],
   "infernal-guard": {
@@ -409,8 +414,13 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["HI", "Ch"],
       magic: [],
-      optionalRules: ["Darkforged Weapon"],
-      optionalWeapons: ["Fireglaive", "Hailshot Blunderbuss", "Naptha Bombs"],
+      optionalRules: [],
+      optionalWeapons: [
+        "Darkforged Weapon",
+        "Fireglaive",
+        "Hailshot Blunderbuss",
+        "Naptha Bombs",
+      ],
     },
   ],
   "iron-daemon": {
@@ -609,8 +619,8 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["HI", "Ch"],
       magic: ["daemonology", "dark magic", "elementalism", "lore of hashut"],
-      optionalRules: ["Darkforged Weapon", "Blood of Hashut"],
-      optionalWeapons: ["Naptha Bombs"],
+      optionalRules: ["Blood of Hashut"],
+      optionalWeapons: ["Darkforged Weapon", "Naptha Bombs"],
     },
   ],
   "hobgoblin-bolt-thrower": {

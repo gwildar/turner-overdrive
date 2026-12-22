@@ -358,8 +358,13 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon", "heavy armour"],
         troopType: ["HI", "Ch"],
         magic: [],
-        optionalRules: ["Darkforged Weapon"],
-        optionalWeapons: ["Fireglaive", "Hailshot Blunderbuss", "Naptha Bombs"],
+        optionalRules: [],
+        optionalWeapons: [
+          "Darkforged Weapon",
+          "Fireglaive",
+          "Hailshot Blunderbuss",
+          "Naptha Bombs",
+        ],
       },
     ],
     "infernal-seneschal-renegade": [
@@ -386,8 +391,13 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon", "heavy armour"],
         troopType: ["HI", "Ch"],
         magic: [],
-        optionalRules: ["Darkforged Weapon"],
-        optionalWeapons: ["Fireglaive", "Hailshot Blunderbuss", "Naptha Bombs"],
+        optionalRules: [],
+        optionalWeapons: [
+          "Darkforged Weapon",
+          "Fireglaive",
+          "Hailshot Blunderbuss",
+          "Naptha Bombs",
+        ],
       },
     ],
     "infernal-castellan-renegade": [
@@ -415,8 +425,13 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon", "heavy armour"],
         troopType: ["HI", "Ch"],
         magic: [],
-        optionalRules: ["Darkforged Weapon"],
-        optionalWeapons: ["Fireglaive", "Hailshot Blunderbuss", "Naptha Bombs"],
+        optionalRules: [],
+        optionalWeapons: [
+          "Darkforged Weapon",
+          "Fireglaive",
+          "Hailshot Blunderbuss",
+          "Naptha Bombs",
+        ],
       },
     ],
     "chaos-dwarf-warriors-renegade": {

@@ -1,6 +1,14 @@
 /** @type {import("../types").SpecialRule[]} */
 const RULES = [
   {
+    // a Darkforged weapon's roll of 6, its bearer a Wizard
+    id: "spell-wrought",
+    displayName: "Spell-wrought",
+    magic: true,
+    description: "Darkforged weapon: +1 to Casting rolls.",
+    phases: ["conjuration", "shoot", "remaining-moves", "choose-fight"],
+  },
+  {
     id: "stampede",
     displayName: "Stampede",
     description: "Impact Hits caused by this model have AP -2.",

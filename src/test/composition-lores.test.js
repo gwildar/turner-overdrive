@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
-import { armyFromList } from "../parsers/army-from-list.js";
+import { parseArmyList } from "../army.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
 import { LORE_NAME_TO_KEY } from "../data/spells.js";
 
@@ -35,7 +35,7 @@ const casters = (faction, template, slugs, lore) => {
     /** @type {any} */ (catalog),
   );
   for (const u of list.units) u.lores = u.lores.filter((l) => l !== lore);
-  return armyFromList(list).units;
+  return parseArmyList(list).units;
 };
 
 // A lore an Army of Infamy lets its Wizards know comes from the

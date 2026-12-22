@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fromOwb } from "../parsers/from-owb.js";
+import { parseArmyList } from "../army.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
 import { findAnyRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "../utils/rules.js";
@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 
-const army = fromOwb(/** @type {any} */ (exiles));
+const army = parseArmyList(/** @type {any} */ (exiles));
 /** @param {string} id - the unit's id, before the dot */
 const ruleNames = (id) =>
   army.units

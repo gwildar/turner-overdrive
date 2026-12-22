@@ -25,7 +25,6 @@ import {
   ARMY_COMPOSITIONS,
   ARMY_PHASE_CONFIG,
 } from "../data/army-compositions.js";
-import { currentGame } from "../state.js";
 import { applyRunes } from "./runes.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { isUnit } from "../utils/unit-key.js";
@@ -395,11 +394,11 @@ function applyCompositionRules(bonuses, units, ruleset) {
 /**
  * An army list, with the rules data applied: the Army every screen reads
  * @param {import("../types").ListArmy} list
+ * @param {Pick<import("../state.js").GameState, "supplementVersion">} game -
+ *   which Renegade rules version is chosen for its composition
  * @returns {import("../types").Army}
- * @param {import("../state.js").GameState} [game] - the game
- *   (else the saved one)
  */
-export function armyFromList(list, game = currentGame()) {
+export function armyFromList(list, game) {
   const composition = list.composition || "";
   // Core data, plus the chosen supplement version for Renegade compositions
   const ruleset = getRuleset(composition, game.supplementVersion(composition));

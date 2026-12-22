@@ -2,16 +2,13 @@
  * Leadership: each unit's Ld (a crewed unit's two), the rows for a Rally list or Break Test, and the Ld the General, BSB, a vow or a Troll lends
  */
 import { isUnit } from "../../utils/unit-key.js";
-import {
-  isCharacter,
-  joinedCharacters,
-  rulesOf,
-} from "../../core/rules/characters.js";
+import { joinedCharacters, rulesOf } from "../../core/rules/characters.js";
 import { hasRule } from "../../utils/rules.js";
 
-import { armyLosses } from "../../core/rules/casualties.js";
 import { findRule } from "../../data/special-rules.js";
 import { getCrewedLds, getUnitLd } from "./combat-data.js";
+import { isCharacter } from "../../utils/unit-profile.js";
+import { armyLosses } from "../../core/rules/army-losses.js";
 
 // Large Target (own rule or from the mount) extends General/BSB range to 18".
 /** @param {import("../../types").Unit} unit */

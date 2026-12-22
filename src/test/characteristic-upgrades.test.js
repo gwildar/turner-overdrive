@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import { armyFromList } from "../parsers/army-from-list.js";
 import { parseArmyList } from "../army.js";
 
 /**
@@ -13,7 +12,7 @@ import { parseArmyList } from "../army.js";
  * @param {string} [kit.composition]
  */
 const listed = (army, id, { rules = [], items = [], composition = "" }) =>
-  armyFromList({
+  parseArmyList({
     format: "list",
     name: "test",
     army,

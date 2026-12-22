@@ -1,12 +1,13 @@
 /**
  * Your Units' rows: each unit's Ld and defences, its losses, and its joined characters with Look Out, Sir!
  */
-import { isCharacter, joinedCharacters } from "../../core/rules/characters.js";
+import { joinedCharacters } from "../../core/rules/characters.js";
 
 import { formationOf } from "../../core/rules/formation.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";
 import { lookOutSir } from "./look-out-sir.js";
 import { defenceOf, warbandLd } from "./combat-data.js";
+import { isCharacter } from "../../utils/unit-profile.js";
 
 /**
  * @param {import("../../types").Army} army

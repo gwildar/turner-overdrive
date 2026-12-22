@@ -7,8 +7,8 @@
  */
 import { findRule } from "../../data/special-rules.js";
 import { normaliseRuleName } from "../../utils/rules.js";
-import { isCharacter } from "./characters.js";
 import { mountKind } from "../../parsers/mounts.js";
+import { isCharacter } from "../../utils/unit-profile.js";
 
 /** Formations in rulebook order: the order the switch lists them */
 const FORMATIONS = /** @type {const} */ ([

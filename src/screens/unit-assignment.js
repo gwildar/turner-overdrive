@@ -1,5 +1,4 @@
 import {
-  isCharacter,
   joinedCharacters,
   joinBlockers,
   canBeJoined,
@@ -11,7 +10,7 @@ import {
 } from "../state.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { formationOf } from "../core/rules/formation.js";
-import { troopTypeOf, blockRanks, firstBonus } from "../core/rules/ranks.js";
+import { blockRanks, firstBonus } from "../core/rules/ranks.js";
 import {
   FORMATION_NAMES,
   formationNow,
@@ -30,6 +29,7 @@ import { rowOf } from "../core/views/row-view.js";
 import { bindFormationModeButtons } from "../core/views/formation-mode.js";
 import { screenFrame, screenTitle } from "../widgets/screen.js";
 import { currentGame } from "../state.js";
+import { isCharacter, troopTypeOf } from "../utils/unit-profile.js";
 
 /**
  * A unit's magic items, as a muted line

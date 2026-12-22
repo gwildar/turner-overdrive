@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { fromOwb, owbToList } from "../parsers/from-owb.js";
+import { parseArmyList } from "../army.js";
+import { owbToList } from "../parsers/from-owb.js";
 import heralds from "./fixtures/heralds-of-darkness.owb.json";
 
 const list = /** @type {any} */ (heralds);
 
-const army = fromOwb(list);
+const army = parseArmyList(list);
 /** @param {string} id - the unit's id, before the dot */
 const unit = (id) => {
   const u = army.units.find((x) => x.id.split(".")[0] === id);

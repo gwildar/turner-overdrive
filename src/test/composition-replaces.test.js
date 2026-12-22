@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { armyFromList } from "../parsers/army-from-list.js";
+import { parseArmyList } from "../army.js";
 
 /**
  * A one-unit list in an Army of Infamy, with the options it chose (its
@@ -10,7 +10,7 @@ import { armyFromList } from "../parsers/army-from-list.js";
  * @param {string[]} chosen - its options
  */
 const listed = (army, composition, id, chosen) =>
-  armyFromList({
+  parseArmyList({
     format: "list",
     name: "test",
     army,

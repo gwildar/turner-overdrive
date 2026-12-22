@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fromOwb } from "../parsers/from-owb.js";
+import { parseArmyList } from "../army.js";
 import { hasRule } from "../utils/rules.js";
 import seaGuard from "./fixtures/sea-guard-garrison.owb.json";
 import windAndField from "./fixtures/warriors-of-wind-and-field.owb.json";
@@ -11,7 +11,7 @@ import jadeFleet from "./fixtures/jade-fleet.owb.json";
  * @param {string[]} keys
  */
 const unitsOf = (list, keys) =>
-  fromOwb(list).units.filter((u) => keys.includes(u.id.split(".")[0]));
+  parseArmyList(list).units.filter((u) => keys.includes(u.id.split(".")[0]));
 
 // Old World Builder's lists don't name the rules an Army of Infamy gives:
 // the composition does

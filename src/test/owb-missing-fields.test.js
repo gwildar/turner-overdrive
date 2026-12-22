@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { fromOwb } from "../parsers/from-owb.js";
+import { parseArmyList } from "../army.js";
 
 /** An Orc Mob, with whatever the test adds */
 const orcMob = (extra = {}) => ({
@@ -22,14 +22,14 @@ const orcMob = (extra = {}) => ({
 // World Builder always writes: those are read as empty, not as undefined
 describe("an OWB list with fields missing", () => {
   it("reads a list without a name or points", () => {
-    const army = fromOwb({ core: [orcMob()] });
+    const army = parseArmyList({ core: [orcMob()] });
     expect(army.name).toBe("Unknown Army");
     expect(army.points).toBe(0);
     expect(army.units).toHaveLength(1);
   });
 
   it("leaves out an item or option without a name", () => {
-    const army = fromOwb({
+    const army = parseArmyList({
       core: [
         orcMob({
           options: [{ active: true }, { name_en: "Shields", active: true }],

@@ -1,8 +1,4 @@
-import {
-  isCharacter,
-  joinedCharacters,
-  hasRuleWith,
-} from "../../core/rules/characters.js";
+import { joinedCharacters, hasRuleWith } from "../../core/rules/characters.js";
 import { hasRule, normaliseRuleName } from "../../utils/rules.js";
 import { isBigMount, mountedTW } from "../../parsers/mounts.js";
 import { companionsOf } from "../../parsers/unit-strength.js";
@@ -28,7 +24,7 @@ import {
   formationsOf,
   characterFormation,
 } from "../../core/rules/formations.js";
-import { mainProfile } from "../../utils/unit-profile.js";
+import { mainProfile, isCharacter } from "../../utils/unit-profile.js";
 
 /**
  * What a unit carries into combat, worked out when the army was read (or

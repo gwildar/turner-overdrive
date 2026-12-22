@@ -5,15 +5,7 @@ import { troopTypeEntry } from "../../data/troop-types.js";
 import { normaliseRuleName } from "../../utils/rules.js";
 import { isUnit } from "../../utils/unit-key.js";
 import { present } from "../../utils/present.js";
-import { troopTypeOf } from "./ranks.js";
-
-/** Army list categories that hold characters */
-const CHARACTER_CATEGORIES = new Set(["characters", "lords", "heroes"]);
-
-/** @param {import("../../types").Unit} unit */
-export function isCharacter(unit) {
-  return CHARACTER_CATEGORIES.has(unit.category);
-}
+import { troopTypeOf } from "../../utils/unit-profile.js";
 
 /**
  * Which characters have joined which units (chosen on the Unit Assignment

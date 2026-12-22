@@ -1,7 +1,7 @@
 import { defined, testArmy, testGame, testUnit } from "./typed.js";
 import { itemsAtText, casualtyControlsHtml } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { casualtiesOf, armyLosses } from "../core/rules/casualties.js";
+import { casualtiesOf } from "../core/rules/casualties.js";
 import {
   renderArmyStatus,
   renderLossesPanel,
@@ -15,6 +15,7 @@ import {
 } from "../state.js";
 import { loadArmy } from "./helpers.js";
 import { currentGame } from "../state.js";
+import { armyLosses } from "../core/rules/army-losses.js";
 
 const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 

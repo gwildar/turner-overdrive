@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { importArmy, convertArmyFile } from "../army.js";
-import { armyFromList } from "../parsers/army-from-list.js";
+import { parseArmyList } from "../army.js";
 
 /**
  * A one-unit list
@@ -12,7 +12,7 @@ import { armyFromList } from "../parsers/army-from-list.js";
  * @param {{ rules?: string[], options?: string[], grantedRules?: string[] }} listed
  */
 const listed = (army, id, { rules = [], options = [], grantedRules }) =>
-  armyFromList({
+  parseArmyList({
     format: "list",
     name: "test",
     army,

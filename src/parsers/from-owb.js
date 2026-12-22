@@ -5,7 +5,6 @@
  * option's cost, a composition's own rules. armyFromList does the rest.
  */
 
-import { armyFromList } from "./army-from-list.js";
 import { wizardLevelIn } from "./list/casting.js";
 import { LORES } from "../data/spells.js";
 import { findAnyRule } from "../data/special-rules.js";
@@ -364,13 +363,4 @@ export function owbToList(json) {
         : [],
     ),
   };
-}
-
-/**
- * Convert OWB export JSON to the app's Army
- * @param {any} json
- * @returns {import("../types").Army}
- */
-export function fromOwb(json) {
-  return armyFromList(owbToList(json));
 }

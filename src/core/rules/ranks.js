@@ -8,19 +8,9 @@
  * and Disrupted units claim no Rank Bonus.
  */
 import { hasRule } from "../../utils/rules.js";
-import { troopTypeEntry, troopTypeIn } from "../../data/troop-types.js";
-import { isCharacter } from "./characters.js";
+import { troopTypeEntry } from "../../data/troop-types.js";
 import { formationNow, formationsOf } from "./formations.js";
-import { troopTypesOf } from "../../utils/unit-profile.js";
-
-/**
- * A model's troop type ("RI", "HC"…), ignoring the character marker
- * @param {import("../../types").Unit} unit
- * @returns {string | null}
- */
-export function troopTypeOf(unit) {
-  return troopTypeIn(troopTypesOf(unit));
-}
+import { isCharacter, troopTypeOf } from "../../utils/unit-profile.js";
 
 const INFANTRY = new Set(["RI", "HI", "MI"]);
 const CAVALRY = new Set(["LC", "HC", "MCa"]);

@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import { parseArmyList } from "../army.js";
-import { armyFromList } from "../parsers/army-from-list.js";
 import { UNIT_STATS } from "../data/units.js";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 
@@ -34,7 +33,7 @@ describe("the Blessed Triptych", () => {
   });
 
   it("as Battle Builder lists it: kit", () => {
-    const u = armyFromList({
+    const u = parseArmyList({
       format: "list",
       name: "test",
       army: "bretonnia",

@@ -340,6 +340,29 @@ export interface MagicItem {
 }
 // ─── Weapons (src/data/weapons.js) ─────────────────────────────────────────────
 
+/** What a weapon does this battle, on a roll of its table (a Darkforged
+ * weapon's Infernal Blade: Flaming Attacks) */
+export interface WeaponRollEffect {
+  /** What it does, in short, as the table shows it */
+  effect?: string;
+  /** Rules the weapon gains */
+  weaponRules?: string[];
+  /** Rules its bearer gains */
+  bearerRules?: string[];
+  /** Its Strength ("S+1") */
+  s?: string;
+  /** Added to its AP ("-1" improves it by 1) */
+  apMod?: number;
+}
+
+export interface WeaponRoll extends WeaponRollEffect {
+  roll: number;
+  name: string;
+  effect: string;
+  /** What it does instead if its bearer is a Wizard */
+  wizard?: WeaponRollEffect;
+}
+
 export interface CombatWeapon {
   /** Used only on the turn its wielder charged (a lance) */
   chargeOnly?: boolean;
@@ -371,6 +394,9 @@ export interface CombatWeapon {
   optionalAttacks?: number;
   /** One of a weapon's profiles (a polearm's): the weapon it's from */
   choiceOf?: string;
+  /** Its bearer rolls a D6 on this table after deployment, before the
+   * first turn: what the weapon does this battle (a Darkforged weapon) */
+  rollTable?: WeaponRoll[];
   /** Its profiles, each a row; the unit chooses one (a polearm) */
   profiles?: {
     name: string;

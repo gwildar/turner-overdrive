@@ -1376,6 +1376,51 @@ export const COMBAT_WEAPONS = {
     ap: "—",
     rules: [],
   },
+  // a hand weapon, and what it does this battle is rolled for after
+  // deployment (tow.whfb.app, Weapons of War)
+  "darkforged weapon": {
+    name: "Darkforged Weapon",
+    s: "S",
+    ap: "—",
+    rules: [],
+    rollTable: [
+      {
+        roll: 1,
+        name: "Infernal Blade",
+        effect: "Flaming Attacks",
+        weaponRules: ["Flaming Attacks"],
+      },
+      {
+        roll: 2,
+        name: "Malignant",
+        effect: "Its bearer has Hatred (all enemies)",
+        bearerRules: ["Hatred (all enemies)"],
+      },
+      {
+        roll: 3,
+        name: "Life Bane",
+        effect: "Multiple Wounds (D3)",
+        weaponRules: ["Multiple Wounds (D3)"],
+      },
+      {
+        roll: 4,
+        name: "Dweomer Leach",
+        effect: "Its bearer has Magic Resistance (-1)",
+        bearerRules: ["Magic Resistance (-1)"],
+      },
+      { roll: 5, name: "Hell-forged", effect: "S+1", s: "S+1" },
+      {
+        roll: 6,
+        name: "Spell-wrought",
+        effect: "AP improved by 1",
+        apMod: -1,
+        wizard: {
+          effect: "+1 to Casting rolls",
+          bearerRules: ["Spell-wrought"],
+        },
+      },
+    ],
+  },
   "great weapon": {
     name: "Great Weapon",
     s: "S+2",

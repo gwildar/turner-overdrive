@@ -36,6 +36,8 @@ export const KEY_SCOPES = {
     effects: "tow-active-effects",
     // Chaos Rewards taken this game (narrative play): { [unitId]: [{ roll, d3? }] }
     chaosRewards: "tow-chaos-rewards",
+    // A weapon's roll before the first turn (a Darkforged weapon): { [unitId]: roll }
+    weaponRolls: "tow-weapon-rolls",
   },
   /** The game: where it is, its score and its scenario; cleared by a new game */
   game: {

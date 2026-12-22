@@ -80,6 +80,8 @@ function addItems(map, items) {
  * @property {Record<string, import("../data/types").UnitEntry>} units -
  *   supplement unit entries, checked before UNIT_STATS
  * @property {Record<string, string>} loreRemaps
+ * @property {import("../data/types").CompositionRule[]} rules - the chosen
+ *   version's own rules for the army's units
  */
 
 /** @type {Map<string, Ruleset>} */
@@ -140,6 +142,7 @@ export function getRuleset(composition = "", versionId = null) {
       ),
     ),
     loreRemaps: version?.loreRemaps ?? compConfig.loreRemaps ?? {},
+    rules: version?.rules ?? [],
   };
   rulesets.set(cacheKey, ruleset);
   return ruleset;

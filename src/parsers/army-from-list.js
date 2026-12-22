@@ -355,20 +355,14 @@ function replaceRules(bonuses, units) {
 }
 
 /**
- * An army list, with the rules data applied: the Army every screen reads
- * @param {import("../types").ListArmy} list
- * @returns {import("../types").Army}
- * @param {import("../state.js").GameState} [game] - the game
- *   (else the saved one)
+ * Gives (or takes away) the rules a composition, or the rules version,
+ * gives the units each applies to
+ * @param {import("../data/types").CompositionRule[]} bonuses
+ * @param {import("../types").Unit[]} units
+ * @param {import("./resolve.js").Ruleset} ruleset
  */
-export function armyFromList(list, game = currentGame()) {
-  const composition = list.composition || "";
-  // Core data, plus the chosen supplement version for Renegade compositions
-  const ruleset = getRuleset(composition, game.supplementVersion(composition));
-  const units = list.units.map((u) => unitFromList(u, ruleset, list.army));
-
-  // Apply Army of Infamy composition bonuses if applicable
-  for (const bonus of ARMY_COMPOSITIONS[composition]?.rules ?? []) {
+function applyCompositionRules(bonuses, units, ruleset) {
+  for (const bonus of bonuses) {
     // a rule units may take comes from the list, not from the composition
     if (bonus.optional) continue;
     for (const unit of units) {
@@ -411,8 +405,30 @@ export function armyFromList(list, game = currentGame()) {
       unit.impactHits ??= computeImpactHits(unit.mount, unit.specialRules);
     }
   }
+}
 
-  replaceRules(ARMY_COMPOSITIONS[composition]?.rules ?? [], units);
+/**
+ * An army list, with the rules data applied: the Army every screen reads
+ * @param {import("../types").ListArmy} list
+ * @returns {import("../types").Army}
+ * @param {import("../state.js").GameState} [game] - the game
+ *   (else the saved one)
+ */
+export function armyFromList(list, game = currentGame()) {
+  const composition = list.composition || "";
+  // Core data, plus the chosen supplement version for Renegade compositions
+  const ruleset = getRuleset(composition, game.supplementVersion(composition));
+  const units = list.units.map((u) => unitFromList(u, ruleset, list.army));
+
+  // Apply Army of Infamy composition bonuses if applicable, and the
+  // rules version's own (Renegade v1.5: Monstrous Ranks)
+  const bonuses = [
+    ...(ARMY_COMPOSITIONS[composition]?.rules ?? []),
+    ...ruleset.rules,
+  ];
+  applyCompositionRules(bonuses, units, ruleset);
+
+  replaceRules(bonuses, units);
 
   // who fights and with what, worked out once (after the composition's
   // rules, which can change them)

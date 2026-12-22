@@ -72,19 +72,6 @@ const key = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 
-/** The names a rich-text field links to, as keys, sorted ("Fear") */
-const linkNames = (n) => {
-  const names = new Set();
-  (function links(x) {
-    if (!x || typeof x !== "object") return;
-    // a link's text may take the comma after it ("Dispersed Formation,")
-    if (x.nodeType === "entry-hyperlink")
-      names.add(key(text(x)).replace(/[,;]$/, ""));
-    for (const c of x.content || []) links(c);
-  })(n);
-  return [...names].sort();
-};
-
 /** The names an app unit's profiles give in a field, as keys, sorted */
 const appNames = (profiles, field) =>
   [...new Set(profiles.flatMap((p) => p[field] ?? []).map(key))].sort();
@@ -102,6 +89,44 @@ const pagesIn = (dir) =>
         .readdirSync(path.join(RAW, dir))
         .map((f) => readJson(path.join(RAW, dir, f)).pageProps)
     : [];
+
+/** Rule names by their entry's id, for links that give only the id */
+let ruleNames;
+const ruleNameOf = (id) => {
+  ruleNames ??= new Map(
+    pagesIn("special-rules")
+      .map((p) => p.entry)
+      .filter((e) => e?.sys?.id)
+      .map((e) => [e.sys.id, e.fields?.name]),
+  );
+  return ruleNames.get(id);
+};
+
+/**
+ * The rules a rich-text field links to, each as the names it may go by:
+ * its text, with the comma after it dropped ("Dispersed Formation,"), and
+ * the rule it links to with the text's value ("Armour Bane (1)"), when
+ * the text words it otherwise ("Curse by the Gods": Cursed by the Gods)
+ * @returns {string[][]}
+ */
+const linkNames = (n) => {
+  const found = new Map();
+  (function links(x) {
+    if (!x || typeof x !== "object") return;
+    if (x.nodeType === "entry-hyperlink") {
+      const shown = key(text(x)).replace(/[,;]$/, "");
+      const value = shown.match(/\s*\(.*\)$/)?.[0] ?? "";
+      const t = x.data?.target;
+      const target = t?.fields?.name ?? ruleNameOf(t?.sys?.id);
+      const named = target
+        ? key(target).replace(/\s*\(.*\)$/, "") + value
+        : shown;
+      found.set(shown, [...new Set([shown, named])]);
+    }
+    for (const c of x.content || []) links(c);
+  })(n);
+  return [...found.values()].sort();
+};
 
 /**
  * Every record of a content type in the given snapshot folders, keyed by id.
@@ -432,16 +457,26 @@ async function compareUnits() {
         [
           ...appNames(app, "optionalRules"),
           ...appNames(app, "optionalWeapons"),
+          // a model the site gives as an optional rule (a Grail Monk):
+          // the app has its profile
+          ...app.map((p) => key(p.Name)),
         ],
       ],
     ]) {
-      const siteSet = linkNames(site);
-      const onlySite = siteSet.filter(
-        (x) => !ours.includes(x.replace(/\s*\(.*\)$/, "")) && !ours.includes(x),
-      );
+      const siteNames = linkNames(site);
+      const siteSet = siteNames.flat();
+      const onlySite = siteNames
+        .filter((names) =>
+          names.every(
+            (x) =>
+              !ours.includes(x) && !ours.includes(x.replace(/\s*\(.*\)$/, "")),
+          ),
+        )
+        .map((names) => names[0]);
       const onlyApp = ours.filter(
         (x) =>
           !siteSet.includes(x) &&
+          !app.some((p) => key(p.Name) === x) &&
           (kind !== "special rules" || !appNames(app, "magic").includes(x)),
       );
       if (onlySite.length || onlyApp.length)

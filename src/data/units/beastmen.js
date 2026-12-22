@@ -995,6 +995,7 @@ const UNITS = {
       troopType: ["MCr"],
       magic: [],
       optionalRules: ["Poisoned Attacks"],
+      optionalWeapons: ["Acidic Vomit"],
     },
   ],
   cygor: [

@@ -2,7 +2,8 @@
  * Skaven Renegades supplement data.
  * Draft v1.5.2.2 — community supplement.
  */
-import { legacyWith } from "./legacy-with.js";
+import { legacyWith, withRuleChanges } from "./legacy-with.js";
+import RLP_V15 from "./rlp-v1.5.js";
 
 /**
  * The draft's Packmasters and Master Moulders: models that lead a unit of
@@ -60,6 +61,11 @@ function packLeaders(dregs) {
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
+    // Weapon Team: Skirmishers in place of v1.5's Open Order
+    "weapon-team-renegade": withRuleChanges(
+      RLP_V15.units?.["weapon-team-renegade"],
+      { replace: { "Open Order": "Skirmishers" } },
+    ),
     // Poisoned Wind Globadiers: +Life is Cheap
     "poisoned-wind-globadiers-renegade": legacyWith(
       "poisoned-wind-globadiers",

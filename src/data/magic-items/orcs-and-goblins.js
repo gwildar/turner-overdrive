@@ -287,6 +287,7 @@ const ITEMS = [
   },
   {
     name: "Da Hag's Brew",
+    magic: ["lore of troll magic"],
     type: "arcane-item",
     points: 25,
     effect:

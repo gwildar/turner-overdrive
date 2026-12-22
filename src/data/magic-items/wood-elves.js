@@ -285,6 +285,7 @@ const ITEMS = [
   },
   {
     name: "Heartwood Pendant",
+    magic: ["lore of the wilds"],
     type: "arcane-item",
     points: 15,
     effect:

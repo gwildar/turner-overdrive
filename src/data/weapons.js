@@ -131,12 +131,60 @@ export const RANGED_WEAPONS = {
   cannon: {
     name: "Cannon",
     range: '48"',
-    s: "—",
-    ap: "—",
-    rules: ["Multiple Wounds (D3)"],
+    s: "8",
+    ap: "-2",
+    rules: [
+      "Armour Bane (2)",
+      "Cannon Fire",
+      "Cumbersome",
+      "Move or Shoot",
+      "Multiple Wounds (D3)",
+    ],
     misfireTable: "black-powder",
     noBS: true,
     altProfiles: ["grapeshot"],
+  },
+  // the rulebook's larger cannon (an Empire Great Cannon)
+  "great cannon": {
+    name: "Great Cannon",
+    range: '60"',
+    s: "10",
+    ap: "-3",
+    rules: [
+      "Armour Bane (2)",
+      "Cannon Fire",
+      "Cumbersome",
+      "Move or Shoot",
+      "Multiple Wounds (D3+1)",
+    ],
+    misfireTable: "black-powder",
+    noBS: true,
+    altProfiles: ["grapeshot"],
+  },
+  // the rulebook's fire thrower (a Dwarf Flame Cannon)
+  "fire thrower": {
+    name: "Fire Thrower",
+    range: '12"',
+    s: "5",
+    ap: "-1",
+    rules: ["Cumbersome", "Flaming Attacks", "Move or Shoot"],
+    notes: [
+      "Shoots by Column of Fire, not the crew's BS. Black Powder Misfire table.",
+    ],
+    misfireTable: "black-powder",
+    noBS: true,
+  },
+  "flame cannon": {
+    name: "Fire Thrower",
+    range: '12"',
+    s: "5",
+    ap: "-1",
+    rules: ["Cumbersome", "Flaming Attacks", "Move or Shoot"],
+    notes: [
+      "Shoots by Column of Fire, not the crew's BS. Black Powder Misfire table.",
+    ],
+    misfireTable: "black-powder",
+    noBS: true,
   },
   grapeshot: {
     name: "Grapeshot",

@@ -157,6 +157,9 @@ export interface SpecialRule {
   statMods?: Partial<
     Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
   >;
+  /** The profiles its statMods and statSets change, by name, in place of
+   * its models' (Function Over Form: the war machine, not its crew) */
+  statModsOn?: string[];
   /** Characteristics its models have, whatever their profile's (Campaign Yeomen: WS 3) */
   statSets?: Partial<
     Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
@@ -181,6 +184,8 @@ export interface SpecialRule {
   rewards?: { units: string[]; rolls: number; bought: string };
   /** Rules some of the unit's weapons gain, by weapon name (Flaming Arrows: { Warbow: ["Flaming Attacks"] }) */
   weaponRules?: Record<string, string[]>;
+  /** Rules the unit's weapons no longer have (Function Over Form: Move or Shoot) */
+  weaponRulesRemoved?: string[];
   /** Extra attacks shown beside the profile's, e.g. "+D3" (Rune of Khaine) */
   extraAttacks?: string;
   /** Units whose name has this may use the bearer's Ld (Motherly Love: "troll") */

@@ -10,14 +10,25 @@ import { UNIT_STATS, UNIT_ALIASES } from "../data/units.js";
 import { withoutArmyTag, withoutFootnote } from "../utils/kit.js";
 
 // Index: lowercased id/alias → rule object. O(1) lookup in resolveSpecialRules.
-/** @param {import("../data/types").SpecialRule[]} rules */
-function buildRuleIndex(rules) {
+/**
+ * @param {import("../data/types").SpecialRule[]} rules - the core rules
+ * @param {import("../data/types").SpecialRule[]} [versionRules] - a rules
+ *   version's, lowest priority first
+ */
+function buildRuleIndex(rules, versionRules = []) {
   const map = new Map();
   for (const rule of rules) {
     map.set(rule.id.toLowerCase(), rule);
     if (rule.aliases) {
       for (const alias of rule.aliases) map.set(alias.toLowerCase(), rule);
     }
+  }
+  // a rules version's rule takes the place of the rule of its name (v1.5's
+  // Murderous is Murderous in its armies)
+  for (const rule of versionRules) {
+    map.set(rule.displayName.toLowerCase(), rule);
+    map.set(rule.id.toLowerCase(), rule);
+    for (const alias of rule.aliases ?? []) map.set(alias.toLowerCase(), rule);
   }
   return map;
 }
@@ -98,10 +109,10 @@ export function getRuleset(composition = "", versionId = null) {
     composition: version ? comp : "",
     version: version?.id ?? null,
     // Later entries win, so supplement rules replace core rules of the same id
-    ruleIndex: buildRuleIndex([
-      ...CORE_RULES,
-      ...lowestFirst.flatMap((l) => l.specialRules || []),
-    ]),
+    ruleIndex: buildRuleIndex(
+      CORE_RULES,
+      lowestFirst.flatMap((l) => l.specialRules || []),
+    ),
     items: addItems(
       addItems(
         {},

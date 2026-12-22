@@ -13,7 +13,7 @@ const UNITS = {
       WS: "2",
       Name: "Barded Skeletal Steed",
       armourMod: 1,
-      rules: ["Nehekharan Undead", "Swiftstride", "Vanguard"],
+      rules: ["Counter Charge", "Nehekharan Undead", "Swiftstride", "Vanguard"],
       equipment: ["hand weapon", "barding"],
       troopType: ["HC"],
       magic: [],

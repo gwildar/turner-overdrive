@@ -639,6 +639,7 @@ const UNITS = {
       "Impact-Hits": "D3",
       Fly: "9",
       rules: [
+        "Dispersed Formation",
         "Dive Bomb",
         "Fire & Flee",
         "Fly (9)",

@@ -41,8 +41,10 @@ const UNITS = {
       as: 6,
       Regen: "6+",
       rules: [
+        "Armour Bane (1)",
         "Fear",
         "Flammable",
+        "Furious Charge",
         "Immune to Psychology",
         "Magical Attacks",
         "Move Through Cover",
@@ -134,6 +136,7 @@ const UNITS = {
         "Armour Bane (1)",
         "Fear",
         "Flammable",
+        "Furious Charge",
         "Immune to Psychology",
         "Magical Attacks",
         "Move Through Cover",

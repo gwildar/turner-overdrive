@@ -32,6 +32,7 @@ const UNITS = {
       rules: [
         "Blood Rage",
         "Close Order",
+        "Furious Charge",
         "Mark of Chaos Undivided",
         "Primal Fury",
         "Warband",
@@ -249,6 +250,7 @@ const UNITS = {
       rules: [
         "Bestial Charge",
         "Blood Rage",
+        "Furious Charge",
         "Horde",
         "Mark of Chaos Undivided",
         "Move Through Cover",
@@ -457,6 +459,7 @@ const UNITS = {
         "Bestial Charge (Gors only)",
         "Blood Rage",
         "Close Order",
+        "Furious Charge (Gors only)",
         "Horde",
         "Impetuous",
         "Mark of Chaos Undivided",
@@ -859,6 +862,7 @@ const UNITS = {
         "Armoured Hide (1)",
         "Blessing of Chaos",
         "Blood Rage",
+        "Furious Charge",
         "Mark of Chaos Undivided",
         "Move Through Cover",
         "Open Order",

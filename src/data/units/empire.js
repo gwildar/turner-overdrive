@@ -173,7 +173,7 @@ const UNITS = {
   ],
   "empire-greatswords": {
     shared: {
-      rules: ["Close Order", "Regimental Unit", "Stubborn"],
+      rules: ["Close Order", "Furious Charge", "Regimental Unit", "Stubborn"],
       equipment: ["Hand weapons", "great weapons", "full plate armour"],
       troopType: ["RI"],
       magic: [],

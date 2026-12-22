@@ -1391,6 +1391,7 @@ const UNITS = {
       rules: [
         "Choppas",
         "Close Order",
+        "Furious Charge",
         "Ignore Goblin Panic",
         "Impetuous",
         "Warband",

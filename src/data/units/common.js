@@ -30,6 +30,7 @@ const UNITS = {
     shared: {
       rules: [
         "Detachment",
+        "Furious Charge",
         "Horde",
         "Impetuous",
         "Levies",

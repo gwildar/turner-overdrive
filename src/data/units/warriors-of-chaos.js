@@ -227,6 +227,7 @@ const UNITS = {
   "chaos-knights": {
     shared: {
       rules: [
+        "Chaos Armour (6+)",
         "Close Order",
         "Counter Charge",
         "Ensorcelled Weapons",
@@ -612,7 +613,14 @@ const UNITS = {
   },
   "chaos-warriors": {
     shared: {
-      rules: ["Close Order", "Ensorcelled Weapons", "Mark of Chaos Undivided"],
+      rules: [
+        "Close Order",
+        "Ensorcelled Weapons",
+        "Mark of Chaos Undivided",
+        // the errata's
+        "Chaos Armour (6+)",
+        "Furious Charge",
+      ],
       equipment: ["Hand weapons", "heavy armour"],
       troopType: ["HI"],
       magic: [],
@@ -827,6 +835,7 @@ const UNITS = {
         "Chaos Armour (6+)",
         "Close Order",
         "Ensorcelled Weapons",
+        "Furious Charge",
         "Mark of Chaos Undivided",
         "Stubborn",
       ],
@@ -892,6 +901,7 @@ const UNITS = {
         "Immune to Psychology",
         "Mark of Chaos Undivided",
         "Regeneration (5+)",
+        "Stomp Attacks (D3+1)",
         "Unbreakable",
         "Unstable",
         "Warp-spawned",

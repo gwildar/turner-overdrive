@@ -100,6 +100,9 @@ export type ResolvedRule = Omit<SpecialRule, "id"> & {
   id: string | null;
   /** How many times the list took it, when it is a counted option (2 bought Chaos Rewards) */
   count?: number;
+  /** The profiles that have it, when not all the unit's do (a Master
+   * Moulder's Verminous Valour) */
+  profiles?: string[];
 };
 
 /** A magic item on a parsed unit. */

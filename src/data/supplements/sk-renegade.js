@@ -3,6 +3,57 @@
  * Draft v1.5.2.2 — community supplement.
  */
 
+/**
+ * The draft's Packmasters and Master Moulders: models that lead a unit of
+ * Skaven Dregs, Rat Ogres or Giant Rats, with rules of their own (a
+ * profile's rules replace its unit's). Only a Master Moulder has Verminous
+ * Valour; with the Dregs, they lose Warband and gain Levies and Expendable.
+ * @param {boolean} dregs
+ */
+function packLeaders(dregs) {
+  const rules = [
+    "Close Order",
+    "Horde",
+    "Leader of the Pack",
+    "Motley Crew",
+    "Scurry Away",
+    ...(dregs ? ["Expendable", "Levies"] : ["Warband"]),
+  ];
+  const kit = { equipment: ["Hand weapons", "light armour"], as: 6 };
+  // with the Dregs, the list's command group takes it (one champion); else
+  // the list counts them
+  const packmaster = {
+    A: "1",
+    I: "4",
+    M: "6",
+    S: "3",
+    T: "3",
+    W: "1",
+    BS: "3",
+    Ld: "6",
+    WS: "3",
+    Name: "Packmaster",
+    ...(dregs ? {} : { countedBy: ["packmaster"], addsModels: true }),
+    rules,
+    ...kit,
+  };
+  const masterMoulder = {
+    A: "2",
+    I: "5",
+    M: "6",
+    S: "4",
+    T: "4",
+    W: "2",
+    BS: "3",
+    Ld: "7",
+    WS: "5",
+    Name: "Master Moulder",
+    rules: [...rules, "Verminous Valour"],
+    ...kit,
+  };
+  return [packmaster, masterMoulder];
+}
+
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
@@ -438,21 +489,7 @@ const SUPPLEMENT = {
           Name: "Rat Ogre",
           as: 5,
         },
-        {
-          A: "1",
-          I: "4",
-          M: "6",
-          S: "3",
-          T: "3",
-          W: "1",
-          BS: "3",
-          Ld: "6",
-          WS: "3",
-          Name: "Packmaster",
-          countedBy: ["packmaster"],
-          addsModels: true,
-          as: 5,
-        },
+        ...packLeaders(false),
       ],
     },
     "giant-rats-renegade": {
@@ -483,20 +520,7 @@ const SUPPLEMENT = {
           WS: "2",
           Name: "Giant Rat",
         },
-        {
-          A: "1",
-          I: "4",
-          M: "6",
-          S: "3",
-          T: "3",
-          W: "1",
-          BS: "3",
-          Ld: "6",
-          WS: "3",
-          Name: "Packmaster",
-          countedBy: ["packmaster"],
-          addsModels: true,
-        },
+        ...packLeaders(false),
       ],
     },
     "gutter-runners-renegade": {
@@ -634,6 +658,49 @@ const SUPPLEMENT = {
         },
       ],
     },
+    // Plague Monks: +Regimental Unit
+    "plague-monks-renegade": {
+      shared: {
+        rules: [
+          "Close Order",
+          "Frenzy",
+          "Horde",
+          "Regimental Unit",
+          "Scurry Away",
+          "Warband",
+        ],
+        equipment: ["Hand weapons"],
+        troopType: ["RI"],
+        magic: [],
+        optionalRules: [],
+      },
+      stats: [
+        {
+          A: "1",
+          I: "3",
+          M: "5",
+          S: "3",
+          T: "4",
+          W: "1",
+          BS: "3",
+          Ld: "5",
+          WS: "3",
+          Name: "Plague Monk",
+        },
+        {
+          A: "2",
+          I: "3",
+          M: "5",
+          S: "3",
+          T: "4",
+          W: "1",
+          BS: "3",
+          Ld: "5",
+          WS: "3",
+          Name: "Plague Deacon",
+        },
+      ],
+    },
     "skaven-dregs-renegade": {
       shared: {
         rules: [
@@ -663,6 +730,7 @@ const SUPPLEMENT = {
           WS: "2",
           Name: "Dreg-rat",
         },
+        ...packLeaders(true),
       ],
     },
   },

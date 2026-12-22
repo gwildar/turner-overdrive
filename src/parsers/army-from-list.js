@@ -15,7 +15,7 @@ import {
   resolveStats,
 } from "./resolve.js";
 import { resolveMount, computeImpactHits, mountKind } from "./mounts.js";
-import { computeWard, computeMR } from "./defences.js";
+import { computeWard, computeMR, computeRegen } from "./defences.js";
 import { computeUnitStrength } from "./unit-strength.js";
 import {
   countedModelsOf,
@@ -323,8 +323,8 @@ function compositionRuleApplies(bonus, unit) {
 /**
  * Work out what a unit's combat card shows that never changes in a game:
  * who fights and with what, its fighting body, what it carries into
- * combat. Done once when the army is read; a unit changed afterwards (only
- * tests do that) needs it again.
+ * combat. Done when the army is read; a unit changed afterwards needs it
+ * again (rederive).
  * @param {import("../types").Unit} unit
  */
 export function addCombatProfile(unit) {
@@ -334,6 +334,21 @@ export function addCombatProfile(unit) {
     unit.combatBody = profile.body;
   }
   unit.combatKit = combatKitOf(unit);
+}
+
+/**
+ * Works out again what follows from a unit's profile, weapons and rules,
+ * once something has changed them for the game (a Chaos Reward, a
+ * Darkforged weapon's roll)
+ * @param {import("../types").Unit} unit
+ */
+export function rederive(unit) {
+  const { magicItems, specialRules, mount } = unit;
+  unit.ward = computeWard(magicItems, specialRules);
+  unit.regen = computeRegen(magicItems, specialRules);
+  unit.magicResistance = computeMR(magicItems, specialRules, mount);
+  unit.unitStrength = computeUnitStrength(unit);
+  addCombatProfile(unit);
 }
 
 /**

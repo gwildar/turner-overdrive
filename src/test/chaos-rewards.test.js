@@ -6,6 +6,10 @@
 import { describe, it, expect } from "vitest";
 import { parseArmyList } from "../army.js";
 import { chaosRewardsOf, applyChaosRewards } from "../parsers/chaos-rewards.js";
+import { buildCombatEntries } from "../combat/rules/combat-data.js";
+import { collectWeaponRows } from "../combat/rules/weapon-rows.js";
+import { findMagicItem } from "../data/magic-items.js";
+import { currentGame } from "../state.js";
 import { defined } from "./typed.js";
 import list from "./fixtures/heralds-of-darkness.owb.json";
 
@@ -82,15 +86,73 @@ describe("rewards taken apply to the character for the game", () => {
     expect(stat(u, "A")).toBe("7");
   });
 
-  it("Deadly Precision (D3 2) improves melee weapons' AP, not shooting ones", () => {
-    const u = rewarded([{ roll: 4, d3: 2 }]);
-    expect(u.weapons.map((w) => w.ap)).toEqual(["-2"]);
-  });
-
   it("a stored unit that isn't in the army is ignored", () => {
     const { army } = heralds();
     expect(() =>
       applyChaosRewards(army, { "gone.x": [{ roll: 6 }] }),
     ).not.toThrow();
+  });
+});
+
+describe("the combat card shows the rewards taken", () => {
+  /**
+   * @param {{ roll: number, d3?: number }[]} taken
+   * @param {(u: import("../types").Unit) => void} [change]
+   */
+  const cardWith = (taken, change = () => {}) => {
+    const { army, champion } = heralds(2);
+    change(champion);
+    applyChaosRewards(army, { [champion.id]: taken });
+    const card = defined(
+      buildCombatEntries(army, currentGame()).find(
+        (c) => c.unitId === champion.id,
+      ),
+    );
+    const rider = defined(card.fighters.find((f) => f.role === "rider"));
+    return { card, rider, champion };
+  };
+
+  it.each([
+    [6, "ws", "7"],
+    [7, "i", "6"],
+    [10, "s", "5"],
+    [12, "a", "5"],
+  ])("roll %i: its %s is %s", (roll, stat, value) => {
+    const { rider } = cardWith([{ roll, d3: 2 }]);
+    expect(/** @type {any} */ (rider)[stat]).toBe(value);
+  });
+
+  it("rolls 5 and 9: W4 and T5", () => {
+    const { card } = cardWith([{ roll: 5 }, { roll: 9 }]);
+    expect([card.w, card.t]).toEqual(["4", "5"]);
+  });
+
+  it("roll 11: Regeneration (5+)", () => {
+    expect(cardWith([]).card.regen).toBeNull();
+    expect(cardWith([{ roll: 11 }]).card.regen).toBe("5+");
+  });
+
+  it("roll 4, Deadly Precision (D3 2): its Ensorcelled Weapon's AP -1 is -3", () => {
+    const { card, rider } = cardWith([{ roll: 4, d3: 2 }]);
+    expect(rider.weapons.map((w) => [w.name, w.ap])).toEqual([
+      ["Ensorcelled Weapon", "-3"],
+    ]);
+    expect(collectWeaponRows(card).map((r) => r.ap)).toEqual(["-3"]);
+  });
+
+  it("roll 4 taken twice adds up", () => {
+    const { rider } = cardWith([
+      { roll: 4, d3: 2 },
+      { roll: 4, d3: 1 },
+    ]);
+    expect(rider.weapons[0].ap).toBe("-4");
+  });
+
+  it("roll 4 improves a magic weapon's AP too", () => {
+    const sword = /** @type {any} */ (defined(findMagicItem("Ogre Blade")));
+    const arm = (/** @type {any} */ u) => u.magicItems.push(sword);
+    const ap = (/** @type {any[]} */ taken) =>
+      parseInt(cardWith(taken, arm).rider.weapons[0].ap) || 0;
+    expect(ap([{ roll: 4, d3: 2 }])).toBe((parseInt(sword.ap) || 0) - 2);
   });
 });

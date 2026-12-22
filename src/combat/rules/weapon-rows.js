@@ -3,23 +3,12 @@
  */
 import { normaliseRuleName } from "../../utils/rules.js";
 import { HAND_WEAPON } from "../../parsers/fighter-weapons.js";
+import { applyApMod } from "../../parsers/weapons.js";
 import {
   buildMountWeaponTags,
   weaponPoisonTags,
   mergeTagParts,
 } from "./combat-data.js";
-
-/**
- * @param {string} ap
- * @param {number} mod
- * @returns {string}
- */
-export function applyApMod(ap, mod) {
-  if (!mod) return ap;
-  if (!ap || ap === "—") return `${mod}`;
-  const result = parseInt(ap, 10) + mod;
-  return result >= 0 ? "—" : `${result}`;
-}
 
 /**
  * @param {string} baseS

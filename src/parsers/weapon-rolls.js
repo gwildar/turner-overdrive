@@ -3,7 +3,8 @@
  * Darkforged weapon), and the rolls applied to them for the game
  */
 import { COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
-import { applyApMod } from "../combat/rules/weapon-rows.js";
+import { rederive } from "./army-from-list.js";
+import { applyApMod } from "./weapons.js";
 import { resolveSpecialRules, CORE_RULESET } from "./resolve.js";
 
 /**
@@ -64,6 +65,7 @@ export function applyWeaponRolls(army, rolls) {
       for (const name of row.bearerRules ?? [])
         unit.specialRules.push(...resolveSpecialRules(name, CORE_RULESET));
     }
+    rederive(unit);
   }
   return army;
 }

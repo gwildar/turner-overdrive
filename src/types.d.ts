@@ -289,6 +289,9 @@ export interface Unit {
   /** Stat lines: the unit itself first, then champions, crew or embedded mounts. */
   stats: UnitProfile[];
   weapons: ResolvedWeapon[];
+  /** Added to the AP of every melee weapon it fights with, for the game (a
+   * Chaos Reward's -2) */
+  meleeApMod?: number;
   shootingWeapons: ResolvedShootingWeapon[];
   /** The weapons and armour the list gives it, a piece each ("Thrusting spears") */
   kit?: string[];

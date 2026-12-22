@@ -6,6 +6,18 @@ import { CORE_RULESET, lookupItem, normaliseItemName } from "./resolve.js";
 /** @typedef {import("./resolve.js").Ruleset} Ruleset */
 
 /**
+ * @param {string} ap
+ * @param {number} mod
+ * @returns {string}
+ */
+export function applyApMod(ap, mod) {
+  if (!mod) return ap;
+  if (!ap || ap === "—") return `${mod}`;
+  const result = parseInt(ap, 10) + mod;
+  return result >= 0 ? "—" : `${result}`;
+}
+
+/**
  * The list's magic combat weapon, if it has one (not a champion's)
  * @param {string[]} magicItemNames
  * @param {Ruleset} ruleset

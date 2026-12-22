@@ -9,11 +9,12 @@ import { armyFromList } from "../parsers/army-from-list.js";
  * @param {string[]} [magic.lores]
  * @param {number | null} [magic.wizardLevel]
  * @param {string | null} [magic.activeLore]
+ * @param {string[]} [magic.rules] - its special rules, as listed
  */
 const listed = (
   army,
   id,
-  { lores = [], wizardLevel = null, activeLore = null },
+  { lores = [], wizardLevel = null, activeLore = null, rules = [] },
 ) =>
   armyFromList({
     format: "list",
@@ -31,7 +32,7 @@ const listed = (
         equipment: [],
         armour: [],
         options: [],
-        rules: [],
+        rules,
         items: [],
         mount: null,
         command: [],
@@ -73,9 +74,20 @@ describe("a Wizard's lores, from the data", () => {
     expect(u.lores).toEqual([]);
   });
 
-  it("keeps the list's lores when the data gives none (a Wizard by option)", () => {
+  // Old World Builder gives a Tomb King Necromancy, but it can't be a
+  // Wizard (in Barrow Kingdoms only a Priest may buy a Wizard level)
+  it("isn't a Wizard when neither its data nor a rule gives it a lore", () => {
     const u = listed("tomb-kings", "tomb-king", { lores: ["necromancy"] });
-    expect(u.lores).toEqual(["necromancy"]);
+    expect(u.isCaster).toBe(false);
+    expect(u.lores).toEqual([]);
+  });
+
+  it("takes a coven's lores from its rule (Sisters of the Thorn)", () => {
+    const u = listed("wood-elves", "sisters-of-the-thorn", {
+      rules: ["Deepwood Coven"],
+    });
+    expect(u.isCaster).toBe(true);
+    expect(u.lores).toEqual(["battle-magic", "elementalism"]);
   });
 
   it("forgets a chosen lore it doesn't know", () => {

@@ -39,8 +39,8 @@ function dataLoresOf(unit, stats) {
 
 /**
  * The unit's lores: a rule's that names them (Cursed Coven, Vortex of
- * Souls); else, if the list makes it a Wizard (a level or a lore), its
- * data's, or its list's when the data gives it none (a Wizard by option);
+ * Souls, Deepwood Coven); else, if the list makes it a Wizard (a level
+ * or a lore), its data's (none for a unit that can't be one: a Tomb King);
  * a bound-spell engine's (Engine of the Gods, Solar Engine); each as the
  * chosen rules version names it ("naggaroth" → "naggaroth-renegade")
  * @param {import("../../types").ListUnit} unit
@@ -56,12 +56,7 @@ function loresOf(unit, { specialRules, kitText, stats }, loreRemaps) {
       (r) => (r.spells ?? findRule(r.id ?? r.displayName ?? "")?.spells)?.lores,
     )
     .find(Boolean);
-  const fromData = dataLoresOf(unit, stats);
-  const lores = ruleLores
-    ? [...ruleLores]
-    : fromData.length > 0
-      ? fromData
-      : [...unit.lores];
+  const lores = ruleLores ? [...ruleLores] : dataLoresOf(unit, stats);
   const text = kitText.toLowerCase();
   for (const [name, lore] of [
     ["engine of the gods", "engine-of-the-gods"],

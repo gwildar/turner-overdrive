@@ -2,8 +2,6 @@
 
 exports[`every test army's Wizards choose spells as before > limit, lores and mode 1`] = `
 [
-  "barrow-kingdoms.owb.json | Tomb King | limit null | necromancy",
-  "barrow-kingdoms.owb.json | Tomb Prince | limit null | necromancy",
   "barrow-kingdoms.owb.json | Mortuary Priest | limit 1 | elementalism,illusion,necromancy",
   "beastmen-a.bb.json | Great Bray-Shaman | limit 3 | daemonology,dark-magic,elementalism | choose",
   "beastmen-a.bb.json | Bray-Shaman | limit 1 | daemonology,dark-magic,elementalism",
@@ -64,7 +62,6 @@ exports[`every test army's Wizards choose spells as before > limit, lores and mo
   "mc-skeleton-horde.owb.json | High Priest | limit 3 | elementalism,illusion,necromancy | choose",
   "mc-skeleton-horde.owb.json | Mortuary Priest | limit 1 | elementalism,illusion,necromancy",
   "mc-skeleton-horde.owb.json | Mortuary Priest | limit 1 | elementalism,illusion,necromancy",
-  "mc-skeleton-horde.owb.json | Tomb Prince | limit null | necromancy",
   "mc-skeleton-horde.owb.json | Casket of Souls | limit null | vortex-of-souls",
   "nehekharan-royal-hosts.owb.json | Settra the Imperishable | limit 1 | necromancy",
   "nomadic-waaagh.owb.json | Goblin Oddnob | limit 3 | elementalism,waaagh-magic",
@@ -100,9 +97,9 @@ exports[`every test army's Wizards choose spells as before > limit, lores and mo
   "warriors-of-wind-and-field.owb.json | Shugengan General | limit 1 | battle-magic,elementalism,illusion,high-magic",
   "warriors-of-wind-and-field.owb.json | Astromancer | limit 1 | battle-magic,elementalism,high-magic,illusion",
   "wolves-of-the-sea.owb.json | Galrauch | limit 4 | dark-magic",
-  "wood-elf-realms.owb.json | Sister of the Thorn | limit null | battle-magic,elementalism",
+  "wood-elf-realms.owb.json | Sister of the Thorn | limit 1 | battle-magic,elementalism | max 1",
   "wood-elves.owb.json | Spellsinger | limit 2 | battle-magic,elementalism,high-magic,illusion",
-  "wood-elves.owb.json | Sister of the Thorn | limit null | battle-magic,elementalism",
-  "wood-elves.owb.json | Sister of the Thorn | limit null | battle-magic,elementalism",
+  "wood-elves.owb.json | Sister of the Thorn | limit 1 | battle-magic,elementalism | max 1",
+  "wood-elves.owb.json | Sister of the Thorn | limit 1 | battle-magic,elementalism | max 1",
 ]
 `;

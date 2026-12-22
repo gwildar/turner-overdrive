@@ -58,7 +58,13 @@ const UNITS = {
       ],
       troopType: ["MCa"],
       magic: [],
-      optionalRules: [],
+      optionalRules: [
+        "Order of the Blazing Sun",
+        "Order of the Fiery Heart",
+        "Order of the Knights of Morr",
+        "Order of the Knights Panther",
+        "Order of the White Wolf",
+      ],
     },
     stats: [
       {
@@ -220,7 +226,15 @@ const UNITS = {
       ],
       troopType: ["HC"],
       magic: [],
-      optionalRules: ["Drilled", "Stubborn"],
+      optionalRules: [
+        "Drilled",
+        "Stubborn",
+        "Order of the Blazing Sun",
+        "Order of the Fiery Heart",
+        "Order of the Knights of Morr",
+        "Order of the Knights Panther",
+        "Order of the White Wolf",
+      ],
     },
     stats: [
       {
@@ -566,7 +580,13 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["HC", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: [
+        "Order of the Blazing Sun",
+        "Order of the Fiery Heart",
+        "Order of the Knights of Morr",
+        "Order of the Knights Panther",
+        "Order of the White Wolf",
+      ],
     },
   ],
   "great-cannon-empire": {
@@ -808,7 +828,14 @@ const UNITS = {
       ],
       troopType: ["HC"],
       magic: [],
-      optionalRules: ["Stubborn"],
+      optionalRules: [
+        "Stubborn",
+        "Order of the Blazing Sun",
+        "Order of the Fiery Heart",
+        "Order of the Knights of Morr",
+        "Order of the Knights Panther",
+        "Order of the White Wolf",
+      ],
     },
     stats: [
       {
@@ -1546,7 +1573,13 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["HC", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: [
+        "Order of the Blazing Sun",
+        "Order of the Fiery Heart",
+        "Order of the Knights of Morr",
+        "Order of the Knights Panther",
+        "Order of the White Wolf",
+      ],
     },
   ],
   "high-priest-of-ulric": [

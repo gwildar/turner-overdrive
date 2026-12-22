@@ -166,6 +166,15 @@ export interface SpecialRule {
   armourMod?: number;
   /** Rule ids this rule also grants (e.g. The Exile's Vow → Stubborn, Veteran). */
   grantsRules?: string[];
+  /**
+   * Rules it grants only some units: a character, or a unit with a rule (a
+   * Knightly Order's Grand Master, Chapter Master and Inner Circle Knights)
+   */
+  grantsRulesTo?: {
+    rules: string[];
+    characters?: boolean;
+    withRule?: string;
+  }[];
   /** Units that roll on its table (Chaos Rewards): how many times, and the list option that buys more rolls */
   rewards?: { units: string[]; rolls: number; bought: string };
   /** Rules some of the unit's weapons gain, by weapon name (Flaming Arrows: { Warbow: ["Flaming Attacks"] }) */

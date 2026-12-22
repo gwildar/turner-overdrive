@@ -104,6 +104,38 @@ function addNamed(rules, name, { ruleset, needName = false }) {
 }
 
 /**
+ * Adds the rules something grants, unless the unit has one with that id or
+ * name (one "Hatred", whatever its brackets say)
+ * @param {import("../../types").ResolvedRule[]} rules - changed in place
+ * @param {string[] | undefined} names
+ * @param {import("../resolve.js").Ruleset} ruleset
+ */
+function grantRules(rules, names = [], ruleset) {
+  for (const name of names)
+    for (const r of resolveSpecialRules(name, ruleset))
+      if (
+        !rules.some(
+          (sr) =>
+            (r.id && sr.id === r.id) ||
+            ruleBase(sr.displayName) === ruleBase(r.displayName),
+        )
+      )
+        rules.push(r);
+}
+
+/**
+ * Whether a rule's grant reaches this unit: a character, or one with the
+ * rule it names
+ * @param {{ characters?: boolean, withRule?: string }} to
+ * @param {import("../../types").ResolvedRule[]} rules - the unit's
+ * @param {any[]} stats - its profiles
+ */
+function grantedTo(to, rules, stats) {
+  if (to.characters && (stats[0]?.troopType ?? []).includes("Ch")) return true;
+  return Boolean(to.withRule && rules.some((r) => r.id === to.withRule));
+}
+
+/**
  * The rules the list's text names, less the names that aren't rules: kit,
  * and an option that is an item the unit has (an Infamous Origin)
  * @param {string} rulesText
@@ -132,15 +164,8 @@ export function specialRulesOf({
   ruleset,
 }) {
   let rules = listedRules(rulesText, magicItems, ruleset);
-  /**
-   * rules something grants, unless the unit has one with that id
-   * @param {string[]} [names]
-   */
-  const grant = (names = []) => {
-    for (const name of names)
-      if (!rules.some((r) => r.id === name))
-        rules.push(...resolveSpecialRules(name, ruleset));
-  };
+  /** @param {string[]} [names] */
+  const grant = (names) => grantRules(rules, names, ruleset);
 
   // The rules version's own unit: rules its draft adds (a Renegade War
   // Hydra's "If One Head is Severed"), and drops those it takes away (the
@@ -167,6 +192,9 @@ export function specialRulesOf({
   for (const item of magicItems) grant(item.grantsRules);
   for (const item of magicItems) grant(item.gainsRules);
   for (const rule of [...rules]) grant(rule.grantsRules);
+  for (const rule of [...rules])
+    for (const to of rule.grantsRulesTo ?? [])
+      if (grantedTo(to, rules, stats)) grant(to.rules);
 
   // Rules its kind of model always has (each Champion of Ruin rolls for
   // Chaos Rewards), with the rolls its list bought

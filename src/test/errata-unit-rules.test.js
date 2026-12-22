@@ -40,6 +40,14 @@ const ERRATA = /** @type {[string, string][]} */ ([
   ["warped-gors", "Furious Charge"],
 ]);
 
+// Rules the units' pages list that the data had lost
+// (tow.whfb.app, each unit's page)
+describe("the units' pages' rules are in the data", () => {
+  it.each([["brotherhood-of-grimnir", "Deathblow"]])("%s: %s", (key, rule) => {
+    expect(rulesOf(key)).toContain(rule);
+  });
+});
+
 describe("the errata's rules are in the units' data", () => {
   it.each(ERRATA)("%s: %s", (key, rule) => {
     expect(rulesOf(key)).toContain(rule);

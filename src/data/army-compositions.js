@@ -224,12 +224,14 @@ export const ARMY_COMPOSITIONS = {
       // Ancient Enemies
       { rule: "Hatred (Beastmen Brayherds)", all: true },
       { rule: "Protectors of the Ancient Wood", all: true },
-      // In Tune With Nature: Wood Elf Mages, Treeman Ancients, Branchwraiths
+      // In Tune With Nature: Wood Elf Mages (Shadowdancers too), Treeman
+      // Ancients, Branchwraiths
       {
         magic: ["lore of the wilds"],
         unitIds: [
           "spellsinger",
           "spellweaver",
+          "shadowdancer",
           "treeman-ancient",
           "treemen-ancient",
           "branchwraith",

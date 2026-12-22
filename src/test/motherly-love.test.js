@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { findAll } from "./typed.js";
 import { parseArmyList } from "../army.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { renderGameScreen } from "../screens/game.js";
 import { getAllSubPhases } from "../phases.js";
 import { savePhaseIndex, saveCharacterAssignments } from "../state.js";
@@ -35,7 +35,7 @@ beforeEach(() => {
 
 describe("the Troll Hag (rulebook p.38-39)", () => {
   it("Motherly Love is her attack: Smother, Mother or Mither on a D6", () => {
-    const rule = findRule("motherly love");
+    const rule = findAnyRule("motherly love");
     const fight = /** @type {any[]} */ (rule?.phases ?? []).find(
       (p) => typeof p === "object" && p.subPhaseId === "choose-fight",
     );

@@ -17,15 +17,20 @@ import { ruleKey } from "../../utils/rules.js";
  * @param {string} at.hostId - the card's unit
  * @param {string} at.owner - whose rule
  * @param {string} [at.weapon] - the weapon it comes from, if only the weapon has it
+ * @param {string | null | undefined} at.version - the army's rulesVersion
  */
-export function ruleLinkFor(rule, label, { hostId, owner, weapon = "" }) {
+export function ruleLinkFor(
+  rule,
+  label,
+  { hostId, owner, weapon = "", version },
+) {
   const chip =
     // theirs, or their mount's (a Screaming Bell's Impact Hits)
     (getStepInfo()?.get(hostId) ?? []).find(
       (c) =>
         ruleKey(c.name) === ruleKey(rule) &&
         (c.units.includes(owner) || c.units.length > 0),
-    ) ?? plainChip(rule, "", "", weapon);
+    ) ?? plainChip(rule, { weapon, version });
   if (!chip) return label;
   registerChip(chip);
   // a magic item (a magic weapon's name, a banner) in the magic purple

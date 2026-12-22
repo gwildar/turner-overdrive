@@ -334,7 +334,10 @@ export function specialRulesOf({
   const removed = new Set([
     ...magicItems.flatMap((item) => item.removesRules || []),
     ...replacedByOptions(chosen, stats),
-    ...rules.flatMap((r) => findRule(r.id ?? "")?.joinRules?.replaces ?? []),
+    ...rules.flatMap(
+      (r) =>
+        findRule(r.id ?? "", ruleset.rulesVersion)?.joinRules?.replaces ?? [],
+    ),
   ]);
   return removed.size ? rules.filter((r) => !removed.has(r.id)) : rules;
 }
@@ -359,10 +362,11 @@ export function withValue(rules, name, value) {
  * Dragon Guard: +1 WS and Ld, to a maximum of 10); not a mount's line
  * @param {import("../../data/types").UnitProfile[]} stats
  * @param {import("../../types").ResolvedRule[]} rules
+ * @param {string | null} version - the army's rulesVersion
  */
-export function withStatMods(stats, rules) {
+export function withStatMods(stats, rules, version) {
   const data = rules
-    .map((r) => findRule(normaliseRuleName(r.displayName ?? "")))
+    .map((r) => findRule(normaliseRuleName(r.displayName ?? ""), version))
     .filter((d) => d?.statMods || d?.statSets);
   if (data.length === 0) return stats;
   // its models' lines, not a mount's (Ld "-") unless it says so; or the

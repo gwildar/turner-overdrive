@@ -18,34 +18,37 @@ import { ruleLinkFor } from "../../core/views/rule-link.js";
  * it ("Stomp Attacks (D3+1)"), else the rule's; null if the app has no
  * text for it
  * @param {string} rule
- * @param {string} hostId - the card's unit
- * @param {string} owner - whose rule
- * @param {string} [weapon] - the weapon it comes from, if only the weapon has it
+ * @param {At} at
+ * @param {string} weapon - the weapon it comes from, if only the weapon has it
  * @returns {import("../../widgets/types").Chip | null}
  */
-function ruleChipFor(rule, hostId, owner, weapon = "") {
+function ruleChipFor(rule, { hostId, who, version }, weapon) {
   return (
     // theirs, or their mount's (a Screaming Bell's Impact Hits)
     (getStepInfo()?.get(hostId) ?? []).find(
       (c) =>
         ruleKey(c.name) === ruleKey(rule) &&
-        (c.units.includes(owner) || c.units.length > 0),
+        (c.units.includes(who) || c.units.length > 0),
     ) ??
-    plainChip(rule, "", "", weapon) ??
+    plainChip(rule, { weapon, version }) ??
     null
   );
 }
+
+/** Where weapons are shown: the card's unit, whose they are, and their rulesVersion
+ * @typedef {{ hostId: string, who: string, version: string | null | undefined }} At */
 
 /**
  * A combat weapon's rules: on a chip step, chips that open them (Armour
  * Bane, Multiple Wounds); off one, a line of text
  * @param {string[]} rules - "Armour Bane (1)", "Requires Two Hands"
+ * @param {string | null | undefined} version
  * @returns {{ chips: import("../../widgets/types").Chip[], notes: string[] }}
  */
-function weaponRules(rules) {
+function weaponRules(rules, version) {
   if (!rules.length) return { chips: [], notes: [] };
   if (!getStepInfo()) return { chips: [], notes: [rules.join(", ")] };
-  const { chips, rest } = chipsOrText(rules);
+  const { chips, rest } = chipsOrText(rules, version);
   return rest.length
     ? { chips, notes: [rest.join(", ")] }
     : { chips, notes: [] };
@@ -131,9 +134,10 @@ function weaponsKey(model) {
  * @param {WeaponRow[]} rows
  * @param {string} hostId - the card's unit
  * @param {string} owner - whose weapons
+ * @param {string | null | undefined} version - the card's rulesVersion
  * @returns {import("../../widgets/types").WeaponLine[]}
  */
-export function weaponLinesOf(rows, hostId, owner) {
+export function weaponLinesOf(rows, hostId, owner, version) {
   const models = runsOf(rows, (a, b) => a.label === b.label);
   const sharing = runsOf(models, (a, b) => {
     const key = weaponsKey(a);
@@ -146,11 +150,15 @@ export function weaponLinesOf(rows, hostId, owner) {
       const [line, ...rest] = profileLines(
         first,
         (r) => [...modelCells(r), ...weaponCells(r)],
-        { hostId, who: label ?? owner },
+        { hostId, who: label ?? owner, version },
       );
       return [{ ...(label ? { label } : {}), ...line }, ...rest];
     }
-    const weapons = profileLines(first, weaponCells, { hostId, who: owner });
+    const weapons = profileLines(first, weaponCells, {
+      hostId,
+      who: owner,
+      version,
+    });
     // the next model's (a mount's) aren't among the weapons they share
     if (g < sharing.length - 1) weapons[weapons.length - 1].divide = true;
     return [
@@ -171,7 +179,7 @@ export function weaponLinesOf(rows, hostId, owner) {
  * name, with the notes they all have, over them
  * @param {WeaponRow[]} rows
  * @param {(row: WeaponRow) => import("../../widgets/types").WeaponLine["cells"]} cellsOf
- * @param {{ hostId: string, who: string }} at
+ * @param {At} at
  * @returns {import("../../widgets/types").WeaponLine[]}
  */
 function profileLines(rows, cellsOf, at) {
@@ -192,6 +200,7 @@ function profileLines(rows, cellsOf, at) {
         name: ruleLinkFor(choiceOf, choiceOf, {
           hostId: at.hostId,
           owner: at.who,
+          version: at.version,
         }),
         chips: [],
         ...notesLine(shared),
@@ -225,24 +234,29 @@ function shortName({ name, choiceOf }) {
  * attack rules and other rules
  * @param {WeaponRow} row
  * @param {import("../../widgets/types").WeaponLine["cells"]} cells
- * @param {{ hostId: string, who: string }} at
+ * @param {At} at
  * @returns {import("../../widgets/types").WeaponLine}
  */
-function profileLine(row, cells, { hostId, who }) {
+function profileLine(row, cells, at) {
+  const { hostId, who, version } = at;
   const { markers = [], rules: attackRules = [] } = row.tags ?? {};
   const inline = /** @type {string[]} */ (markers)
     .map((m) => `<span class="text-wh-phase-combat font-mono ml-1">${m}</span>`)
     .join("");
   const attack = /** @type {string[]} */ (attackRules)
-    .map((rule) => ruleChipFor(rule, hostId, who, row.name))
+    .map((rule) => ruleChipFor(rule, at, row.name))
     .filter((c) => c !== null)
     // under its weapon, just the rule's name (not "… (X and Y only)")
     .map((c) => ({ ...c, name: normaliseRuleName(c.name) }));
-  const { chips, notes: ruleNotes } = weaponRules(row.rules ?? []);
+  const { chips, notes: ruleNotes } = weaponRules(row.rules ?? [], version);
   return {
     cells,
-    name: `${ruleLinkFor(row.name, shortName(row), { hostId, owner: who })}${row.models ? ` ×${row.models}` : ""}${inline}`,
-    chips: [...attack, ...chips, ...itemChips(row.items ?? [], who)],
+    name: `${ruleLinkFor(row.name, shortName(row), { hostId, owner: who, version })}${row.models ? ` ×${row.models}` : ""}${inline}`,
+    chips: [
+      ...attack,
+      ...chips,
+      ...itemChips(row.items ?? [], { owner: who, version }),
+    ],
     ...notesLine([...ruleNotes, ...(row.notes ?? [])]),
   };
 }

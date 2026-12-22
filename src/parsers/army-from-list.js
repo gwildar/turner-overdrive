@@ -20,7 +20,7 @@ import {
   countedModelsOf,
   withDetachmentsCounted,
 } from "./list/counted-models.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import {
   ARMY_COMPOSITIONS,
   ARMY_PHASE_CONFIG,
@@ -153,7 +153,7 @@ const chosenRulesTextOf = (u) =>
   [
     u.options.join(", "),
     ...(u.grantedRules ?? []),
-    ...(u.counted ?? []).map((c) => c.name).filter((n) => findRule(n)),
+    ...(u.counted ?? []).map((c) => c.name).filter((n) => findAnyRule(n)),
   ]
     .filter(Boolean)
     .join(", ");
@@ -199,6 +199,9 @@ function withRuleWeaponRules(weapons, specialRules) {
       : w;
   });
 }
+
+/** The rules version to look rules up in, if any @param {import("./resolve.js").Ruleset} ruleset */
+const versionOf = ({ rulesVersion }) => (rulesVersion ? { rulesVersion } : {});
 
 /**
  * A unit of an army list, with the rules data applied; what follows from
@@ -250,10 +253,14 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
 
   return {
     ...identityOf(u, stats, army, counts.size),
+    ...versionOf(ruleset),
     // weapons the list gives one model, by profile name
     ...(Object.keys(modelKit).length ? { modelKit } : {}),
     stats: withRuneStats(
-      withItemStatMods(withStatMods(stats, specialRules), magicItems),
+      withItemStatMods(
+        withStatMods(stats, specialRules, ruleset.rulesVersion),
+        magicItems,
+      ),
       runic.statMods,
     ),
     weapons: withRuleWeaponRules(runic.weapons, specialRules),
@@ -419,6 +426,7 @@ export function armyFromList(list, game = currentGame()) {
     points: list.points || 0,
     composition: composition || null,
     supplementVersion: ruleset.version,
+    ...versionOf(ruleset),
     units,
     skipPhases: ARMY_PHASE_CONFIG[list.army]?.skipPhases ?? [],
   };

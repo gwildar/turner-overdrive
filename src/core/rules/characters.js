@@ -71,15 +71,14 @@ const modelTroopType = (u) => u.mount?.troopType ?? troopTypeOf(u);
  * @returns {import("../../types").ResolvedRule[]}
  */
 export function rulesOf(u) {
+  const find = (/** @type {string} */ name) => findRule(name, u.rulesVersion);
   const all = [
     ...(u.specialRules ?? []).map(
       (r) =>
-        findRule(r.id ?? "") ??
-        findRule(normaliseRuleName(r.displayName ?? "")) ??
-        r,
+        find(r.id ?? "") ?? find(normaliseRuleName(r.displayName ?? "")) ?? r,
     ),
-    ...(u.mount?.rules ?? []).map((name) => findRule(normaliseRuleName(name))),
-    findRule(troopTypeEntry(modelTroopType(u))?.joiningRule ?? ""),
+    ...(u.mount?.rules ?? []).map((name) => find(normaliseRuleName(name))),
+    find(troopTypeEntry(modelTroopType(u))?.joiningRule ?? ""),
   ].filter(present);
   const replaced = new Set(all.flatMap((r) => r.joinRules?.replaces ?? []));
   const kept = all.filter((r) => !(r.id && replaced.has(r.id)));

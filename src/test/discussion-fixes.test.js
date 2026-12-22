@@ -75,9 +75,9 @@ describe("Fear test before charging (discussion #19)", () => {
 
 describe("rules used in the Command sub-phase are on the Command step", () => {
   it("Goad Beast and the Horn of Isha", async () => {
-    const { findRule } = await import("../data/special-rules.js");
+    const { findAnyRule } = await import("../data/special-rules.js");
     for (const id of ["goad beast", "horn of isha"]) {
-      const ids = defined(findRule(id)).phases.map((p) =>
+      const ids = defined(findAnyRule(id)).phases.map((p) =>
         typeof p === "string" ? p : p.subPhaseId,
       );
       expect(ids, id).toEqual(["command"]);

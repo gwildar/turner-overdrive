@@ -489,12 +489,12 @@ describe("combat cards show the rules that change a combat", () => {
   });
 });
 
-it("findRule: by name or alias, apostrophes and footnote marks ignored", async () => {
-  const { findRule } = await import("../data/special-rules.js");
-  expect(findRule("The Exile's Vow")?.id).toBe("exile's vow");
-  expect(findRule("the exile’s vow")?.id).toBe("exile's vow");
-  expect(findRule("The Knight's Vow")?.id).toBe("the knights vow");
-  expect(findRule("*Giant Attacks")?.displayName).toBe("Giant Attacks");
+it("findAnyRule: by name or alias, apostrophes and footnote marks ignored", async () => {
+  const { findAnyRule } = await import("../data/special-rules.js");
+  expect(findAnyRule("The Exile's Vow")?.id).toBe("exile's vow");
+  expect(findAnyRule("the exile’s vow")?.id).toBe("exile's vow");
+  expect(findAnyRule("The Knight's Vow")?.id).toBe("the knights vow");
+  expect(findAnyRule("*Giant Attacks")?.displayName).toBe("Giant Attacks");
 });
 
 it("combat cards: a vow-bearer's helm opens their vow", () => {

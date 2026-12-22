@@ -17,7 +17,7 @@ import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
 import { isNotARule } from "../parsers/list/rules.js";
 import { parseArmyList } from "../army.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { findMagicItem } from "../data/magic-items.js";
 import { renderGameScreen } from "../screens/game.js";
 import { renderOpponentTurnScreen } from "../screens/opponent-turn.js";
@@ -49,7 +49,7 @@ function missingRules() {
   const gaps = new Set();
   const check = (f, name) => {
     const b = base(name);
-    if (b && !isNotARule(b) && !findRule(b)) gaps.add(`rule ${f}: ${b}`);
+    if (b && !isNotARule(b) && !findAnyRule(b)) gaps.add(`rule ${f}: ${b}`);
   };
   const fromUnit = (f, u) => {
     for (const r of u?.r || []) check(f, r);
@@ -69,7 +69,7 @@ function missingItems() {
   const gaps = new Set();
   for (const t of Object.values(catalog.traits)) {
     const n = t.n.replace(/\*+$/, "").trim();
-    if (!findMagicItem(n) && !findRule(base(n)))
+    if (!findMagicItem(n) && !findAnyRule(base(n)))
       gaps.add(`item ${t.k ?? "?"}: ${n}`);
   }
   return gaps;

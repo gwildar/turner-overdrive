@@ -61,7 +61,7 @@ export function formationParts(card) {
       : [];
   const named =
     now && options.length < 2
-      ? `${ruleLinkFor(FORMATION_RULE[now], FORMATION_NAMES[now], { hostId: card.unitId ?? "", owner: card.unitName ?? "" })} · `
+      ? `${ruleLinkFor(FORMATION_RULE[now], FORMATION_NAMES[now], { hostId: card.unitId ?? "", owner: card.unitName ?? "", version: card.rulesVersion })} · `
       : "";
   /** @type {import("../../widgets/types").Line[]} */
   const lines = [];

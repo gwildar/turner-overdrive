@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { ruleParamValues } from "../utils/rule-params.js";
 import { defenceOf } from "../combat/rules/combat-data.js";
@@ -13,8 +13,8 @@ beforeEach(() => localStorage.clear());
 
 describe("a rule's parameter, by what the rule says it means", () => {
   it("Magic Resistance (X) and Armoured Hide (X) say so", () => {
-    expect(findRule("magic resistance")?.param).toBe("mr");
-    expect(findRule("armoured hide")?.param).toBe("armouredHide");
+    expect(findAnyRule("magic resistance")?.param).toBe("mr");
+    expect(findAnyRule("armoured hide")?.param).toBe("armouredHide");
   });
 
   it("reads the number of each rule whose parameter is that", () => {

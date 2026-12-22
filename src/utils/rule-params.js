@@ -3,7 +3,7 @@
  * Resistance (-2)" is a Magic Resistance of -2 because the Magic
  * Resistance rule has `param: "mr"`. No rule is named here.
  */
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "./rules.js";
 
 /**
@@ -15,7 +15,8 @@ import { normaliseRuleName } from "./rules.js";
  */
 export function ruleParamValues(names, param) {
   return names.flatMap((name) => {
-    if (!name || findRule(normaliseRuleName(name))?.param !== param) return [];
+    if (!name || findAnyRule(normaliseRuleName(name))?.param !== param)
+      return [];
     const n = /\(([-+]?\d+)\+?\)/.exec(name);
     return n ? [parseInt(n[1], 10)] : [];
   });

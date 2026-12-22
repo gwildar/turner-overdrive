@@ -23,7 +23,8 @@ function buildItemNames(unit) {
     const lower = rule.displayName?.toLowerCase();
     if (
       lower &&
-      findRule(rule.id ?? rule.displayName ?? "")?.combatVow &&
+      findRule(rule.id ?? rule.displayName ?? "", unit.rulesVersion)
+        ?.combatVow &&
       !names.some((n) => n.toLowerCase() === lower)
     ) {
       names.push(rule.displayName);
@@ -90,11 +91,12 @@ function buildFilteredItems(u) {
  * A unit's rule as the data has it: its own, or looked up by name when it
  * resolved without one ("Strike First (Orion)", "Chaos Armour (5+)")
  * @param {import("../types").ResolvedRule} rule
+ * @param {string | null | undefined} version - the unit's rulesVersion
  */
-const ruleData = (rule) =>
+const ruleData = (rule, version) =>
   rule.id
     ? rule
-    : (findRule(normaliseRuleName(rule.displayName ?? "")) ?? rule);
+    : (findRule(normaliseRuleName(rule.displayName ?? ""), version) ?? rule);
 
 /**
  * Whether a rule acts in combat: one of its steps is Choose & Fight
@@ -125,7 +127,7 @@ function extractCombatRules(unit) {
     const lower = withoutArmyTag(
       withoutBrackets(rule.displayName || ""),
     ).toLowerCase();
-    const data = ruleData(rule);
+    const data = ruleData(rule, unit.rulesVersion);
     // a rule changing its attacks is on the card however it's timed
     if (data.combatCard) {
       results.push(withoutArmyTag(rule.displayName));
@@ -151,7 +153,7 @@ function extractCombatRules(unit) {
   const mountRules = unit.mount?.rules ?? [];
   for (const name of mountRules) {
     if (
-      findRule(normaliseRuleName(name))?.mountChargeRule &&
+      findRule(normaliseRuleName(name), unit.rulesVersion)?.mountChargeRule &&
       !results.some((r) => r.toLowerCase().includes(name.toLowerCase()))
     ) {
       results.push(name);

@@ -2,7 +2,7 @@
  * A model's defences: armour save, ward, regeneration and Magic Resistance, from its kit and rules
  */
 import { ruleParamValues } from "../utils/rule-params.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "../utils/rules.js";
 import { mountKindOf } from "./mounts.js";
 
@@ -215,7 +215,8 @@ export function computeWard(magicItems, specialRules) {
  * @param {string | null | undefined} name
  */
 function wardFromRuleName(name) {
-  if (!name || !findRule(normaliseRuleName(name))?.wardInBrackets) return null;
+  if (!name || !findAnyRule(normaliseRuleName(name))?.wardInBrackets)
+    return null;
   return name.match(/\((\d\+)\)/)?.[1] ?? null;
 }
 

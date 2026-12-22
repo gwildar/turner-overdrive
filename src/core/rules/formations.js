@@ -46,11 +46,12 @@ export const FORMATION_RULES = Object.values(FORMATION_RULE);
 /**
  * The formations a model's rules allow, in FORMATIONS order
  * @param {string[]} ruleNames
+ * @param {string | null | undefined} version - the unit's rulesVersion
  */
-function formationsIn(ruleNames) {
+function formationsIn(ruleNames, version) {
   const found = new Set(
     ruleNames
-      .map((n) => findRule(normaliseRuleName(n))?.formation)
+      .map((n) => findRule(normaliseRuleName(n), version)?.formation)
       .filter(Boolean),
   );
   return FORMATIONS.filter((f) => found.has(f));
@@ -64,7 +65,10 @@ function formationsIn(ruleNames) {
  */
 export function formationsOf(unit) {
   if (isCharacter(unit)) return [];
-  return formationsIn((unit.specialRules ?? []).map((r) => r.displayName));
+  return formationsIn(
+    (unit.specialRules ?? []).map((r) => r.displayName),
+    unit.rulesVersion,
+  );
 }
 
 /**
@@ -92,5 +96,8 @@ export function characterFormation(char) {
   const ridden = ["monster", "howdah", "chariot"].includes(
     mountKind(char.mount) ?? "",
   );
-  return (ridden && formationsIn(char.mount?.rules ?? [])[0]) || "skirmish";
+  return (
+    (ridden && formationsIn(char.mount?.rules ?? [], char.rulesVersion)[0]) ||
+    "skirmish"
+  );
 }

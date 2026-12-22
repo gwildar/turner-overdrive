@@ -3,7 +3,7 @@ import { rulesAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 import { parseArmyList } from "../army.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { startGame } from "./helpers.js";
 
@@ -13,7 +13,7 @@ describe("rules an item says its holder gains", () => {
   it("every gainsRules entry is a known rule", () => {
     const unknown = MAGIC_ITEMS.flatMap((i) =>
       (i.gainsRules || [])
-        .filter((r) => !findRule(r))
+        .filter((r) => !findAnyRule(r))
         .map((r) => `${i.name}: ${r}`),
     );
     expect(unknown).toEqual([]);
@@ -39,6 +39,6 @@ describe("rules an item says its holder gains", () => {
 
 describe("Feigned Flight", () => {
   it("is a charge reaction: not on your Declare Charges step", () => {
-    expect(defined(findRule("feigned flight")).opponentOnly).toBe(true);
+    expect(defined(findAnyRule("feigned flight")).opponentOnly).toBe(true);
   });
 });

@@ -8,7 +8,7 @@
 import { describe, it, expect } from "vitest";
 import catalog from "../data/battle-builder-catalog.json";
 import { resolveStats, CORE_RULESET } from "../parsers/resolve.js";
-import { findRule, SPECIAL_RULES } from "../data/special-rules.js";
+import { findAnyRule, SPECIAL_RULES } from "../data/special-rules.js";
 import { isNotARule } from "../parsers/list/rules.js";
 import { findMagicItem } from "../data/magic-items.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
@@ -26,8 +26,8 @@ const base = (n) =>
 
 /** @param {string} n */
 const ruleOf = (n) =>
-  findRule(normaliseRuleName(n)) ??
-  findRule(normaliseRuleName(n).replace(/\s*\(.*\)$/, ""));
+  findAnyRule(normaliseRuleName(n)) ??
+  findAnyRule(normaliseRuleName(n).replace(/\s*\(.*\)$/, ""));
 
 /**
  * A rule and every rule it grants, as names

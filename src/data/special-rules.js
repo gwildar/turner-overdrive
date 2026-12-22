@@ -5,7 +5,7 @@
  * sorted by the army tow.whfb.app gives for the rule.
  */
 
-import { SUPPLEMENT_RULES } from "./supplements/index.js";
+import { SUPPLEMENT_RULES, VERSION_RULES } from "./supplements/index.js";
 import COMMON from "./special-rules/common.js";
 import CHAOS_MARKS from "./special-rules/chaos-marks.js";
 import BEASTMEN from "./special-rules/beastmen.js";
@@ -55,13 +55,29 @@ export const SPECIAL_RULES = [...CORE_RULES, ...SUPPLEMENT_RULES];
 // ─── Helpers ────────────────────────────────────────────────────────
 
 /**
- * Look up a specific rule by name (case-insensitive).
+ * A rule by its id, name or alias (case-insensitive), as a rules version
+ * has it: the version's own, else the legacy one
+ * @param {string} name
+ * @param {string | null | undefined} version - the army's or unit's
+ *   rulesVersion; none for the legacy rules
+ * @returns {import("./types").SpecialRule | undefined}
+ */
+export function findRule(name, version) {
+  if (!name) return undefined;
+  const key = indexKey(name);
+  return (version && indexOf(version).get(key)) || findAnyRule(name);
+}
+
+/**
+ * A rule by name, whatever the version: only for what's the same in all of
+ * them (what its bracketed value means, its icon) or whether the app knows
+ * it at all. A legacy rule comes before a version's
  * @param {string} name
  * @returns {import("./types").SpecialRule | undefined}
  */
-export function findRule(name) {
+export function findAnyRule(name) {
   if (!name) return undefined;
-  return ruleIndex().get(indexKey(name));
+  return indexOf(null).get(indexKey(name));
 }
 
 /** A rule name as a lookup key: lower case, apostrophes ignored ("The
@@ -78,14 +94,31 @@ const indexKey = (name) =>
     .replace(/^\*+|\*+$/g, "")
     .trim();
 
-/** @type {Map<string, import("./types").SpecialRule> | null} */
-let index = null;
-/** Every rule by its id, display name and aliases (first one wins) */
-function ruleIndex() {
-  if (index) return index;
+/** @type {Map<string | null, Map<string, import("./types").SpecialRule>>} */
+const indexes = new Map();
+
+/**
+ * A version's own rules by id, display name and aliases; every rule's for
+ * null
+ * @param {string | null} version
+ */
+function indexOf(version) {
+  const done = indexes.get(version);
+  if (done) return done;
+  const built = indexRules(
+    version ? (VERSION_RULES.get(version) ?? []) : SPECIAL_RULES,
+  );
+  indexes.set(version, built);
+  return built;
+}
+
+/**
+ * Rules by id, display name and aliases (first one wins)
+ * @param {import("./types").SpecialRule[]} rules
+ */
+function indexRules(rules) {
   /** @type {Map<string, import("./types").SpecialRule>} */
   const built = new Map();
-  index = built;
   /**
    * @param {string | undefined} key
    * @param {import("./types").SpecialRule} rule
@@ -94,8 +127,8 @@ function ruleIndex() {
     if (key && !built.has(indexKey(key))) built.set(indexKey(key), rule);
   };
   // ids first, so an id always beats another rule's name or alias
-  for (const r of SPECIAL_RULES) add(r.id, r);
-  for (const r of SPECIAL_RULES) {
+  for (const r of rules) add(r.id, r);
+  for (const r of rules) {
     add(r.displayName, r);
     for (const a of r.aliases ?? []) add(a, r);
   }

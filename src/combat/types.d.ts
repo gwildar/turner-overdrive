@@ -34,6 +34,8 @@ export interface DetachmentProfile {
 
 /** A character who has joined a unit, as a section of its combat card. */
 export interface JoinedCharacterProfile {
+  /** Its unit's (Unit.rulesVersion) */
+  rulesVersion: string | null | undefined;
   name: string;
   points: number;
   i: string;
@@ -78,6 +80,8 @@ export interface JoinedCharacterProfile {
 
 /** One unit's card on the Combat Units panel (buildCombatEntries). */
 export interface CombatCard {
+  /** Its unit's (Unit.rulesVersion) */
+  rulesVersion: string | null | undefined;
   /** Its command group (not a character's): champions by name, standard, musician */
   command?: {
     champions: string[];

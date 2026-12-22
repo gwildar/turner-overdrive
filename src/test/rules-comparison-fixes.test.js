@@ -13,7 +13,7 @@ import { fightersOf } from "../parsers/profiles.js";
 import { findMagicWeapon } from "../parsers/fighter-weapons.js";
 import catalog from "../data/battle-builder-catalog.json";
 import { bbToList } from "../parsers/from-battle-builder.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { saveSupplementVersion } from "../state.js";
 import { startGame, combatCardText } from "./helpers.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
@@ -140,7 +140,7 @@ describe("from the rules comparison (npm run compare:rules)", () => {
   });
 
   it("Deepwood Ambush names the Gargantuan Treemen Ancients", () => {
-    expect(findRule("deepwood ambush")?.description).toContain(
+    expect(findAnyRule("deepwood ambush")?.description).toContain(
       "Gargantuan Treemen Ancients",
     );
   });
@@ -703,13 +703,13 @@ describe("items and rules in the steps they act in (the rules index's phase page
 
   /** @param {string} id */
   const steps = (id) =>
-    (findRule(id)?.phases ?? []).map((p) =>
+    (findAnyRule(id)?.phases ?? []).map((p) =>
       typeof p === "string" ? p : p.subPhaseId,
     );
 
   it("Indiscriminate Hunger: Command, an enemy unit's Initiative test", () => {
     expect(steps("indiscriminate hunger")).toEqual(["command"]);
-    expect(findRule("indiscriminate hunger")?.description).toMatch(
+    expect(findAnyRule("indiscriminate hunger")?.description).toMatch(
       /Initiative test/,
     );
   });
@@ -890,6 +890,6 @@ describe("a combat card's rules come from the rules' data, not a list of names",
   });
 
   it("Armour Bane on a model's card however it's timed (combatCard)", () => {
-    expect(findRule("armour bane")?.combatCard).toBe(true);
+    expect(findAnyRule("armour bane")?.combatCard).toBe(true);
   });
 });

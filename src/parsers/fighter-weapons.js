@@ -256,7 +256,11 @@ export function riderAndMountWeapons(unit, stats, crew, embedded) {
  */
 export function handWeaponAs(unit, weapons) {
   const into = (unit.specialRules ?? [])
-    .map((r) => r.handWeaponBecomes ?? findRule(r.id ?? "")?.handWeaponBecomes)
+    .map(
+      (r) =>
+        r.handWeaponBecomes ??
+        findRule(r.id ?? "", unit.rulesVersion)?.handWeaponBecomes,
+    )
     .find(Boolean);
   const weapon = into && getWeapon(COMBAT_WEAPONS, into);
   if (!weapon) return weapons;

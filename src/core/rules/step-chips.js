@@ -206,15 +206,20 @@ const valueOf = (name) => name.match(/\s*(\([^)]*\))$/)?.[1] ?? "";
  * A chip for a rule or item a panel names that has no entry at this step
  * (a mount's Counter Charge, a vow): its general description
  * @param {string} name
- * @param {string} owner
- * @param {string} [label] - the owner as the sheet names it
- * @param {string} [weapon] - the weapon the rule comes from, when the unit
- *   has it only through that weapon
+ * @param {object} of
+ * @param {string} [of.owner]
+ * @param {string} [of.label] - the owner as the sheet names it
+ * @param {string} [of.weapon] - the weapon the rule comes from, when the
+ *   unit has it only through that weapon
+ * @param {string | null | undefined} of.version - the army's rulesVersion
  * @returns {Chip | null}
  */
-export function plainChip(name, owner, label = owner, weapon = "") {
+export function plainChip(
+  name,
+  { owner = "", label = owner, weapon = "", version },
+) {
   const base = normaliseRuleName(name);
-  const rule = findRule(base);
+  const rule = findRule(base, version);
   if (rule) {
     // a rule with only per-phase text still opens with that text
     const text =
@@ -251,15 +256,22 @@ export function plainChip(name, owner, label = owner, weapon = "") {
 }
 
 /**
+ * Whether the app has a rule or item of this name, to open
+ * @param {string} name
+ */
+export const hasChip = (name) => plainChip(name, { version: null }) !== null;
+
+/**
  * A weapon's items (a runic weapon's runes) as chips that open their
  * sheets: "Rune of Fury ×2" opens Rune of Fury
  * @param {string[]} names
- * @param {string} owner
+ * @param {{ owner: string, version: string | null | undefined }} of - version:
+ *   the army's rulesVersion
  * @returns {Chip[]}
  */
-export function itemChips(names, owner) {
+export function itemChips(names, { owner, version }) {
   return names.flatMap((name) => {
-    const chip = plainChip(name.replace(/ ×\d+$/, ""), owner);
+    const chip = plainChip(name.replace(/ ×\d+$/, ""), { owner, version });
     return chip ? [{ ...chip, name }] : [];
   });
 }
@@ -291,15 +303,16 @@ export function chipsForNames(available, names, fallback = () => null) {
  * chip that opens it, named as written ("Armour Bane (1)"); one it has no
  * text for stays as text
  * @param {string[]} rules
+ * @param {string | null | undefined} version - the army's rulesVersion
  * @returns {{ chips: Chip[], rest: string[] }}
  */
-export function chipsOrText(rules) {
+export function chipsOrText(rules, version) {
   /** @type {Chip[]} */
   const chips = [];
   /** @type {string[]} */
   const rest = [];
   for (const rule of rules) {
-    const chip = plainChip(rule, "");
+    const chip = plainChip(rule, { version });
     if (chip) chips.push({ ...chip, name: rule });
     else rest.push(rule);
   }

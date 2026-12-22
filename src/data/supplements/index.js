@@ -109,6 +109,29 @@ export function findSupplementVersion(composition, versionId) {
   return versions.find((v) => v.id === versionId) ?? versions[0] ?? null;
 }
 
+/**
+ * One rules version of one composition, as an army and its units name it:
+ * "de-renegade v1.5.2.2"; null for none (the legacy rules)
+ * @param {string} composition
+ * @param {SupplementVersion | null} version
+ */
+export const rulesVersionOf = (composition, version) =>
+  version ? `${composition} ${version.id}` : null;
+
+/**
+ * Each rules version's own rules, highest priority first, by the name
+ * rulesVersionOf gives it
+ * @type {Map<string | null, import("../types").SpecialRule[]>}
+ */
+export const VERSION_RULES = new Map(
+  Object.entries(SUPPLEMENT_VERSIONS).flatMap(([composition, versions]) =>
+    versions.map((v) => [
+      rulesVersionOf(composition, v),
+      v.layers.flatMap((l) => l.specialRules ?? []),
+    ]),
+  ),
+);
+
 const supplements = [
   rlpV15,
   deRenegade,

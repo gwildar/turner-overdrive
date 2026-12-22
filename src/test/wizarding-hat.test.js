@@ -25,6 +25,7 @@ describe("Wizarding Hat", () => {
     const mode = deriveSpellSelectionMode(
       resolveMagicItems(["Wizarding Hat"]),
       [],
+      null,
     );
     expect(mode.wizardingHat).toBe(true);
   });

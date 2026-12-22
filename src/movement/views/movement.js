@@ -40,7 +40,7 @@ export function movementStatsView(army) {
         icons:
           roleTags(u) +
           (u.hasMusician
-            ? ` ${ruleIcon("Quick Time", "\u{1F3BA}", 'Musician: Quick Time (+1 Ld to march within 8" of an enemy)', plainLabel(u))}`
+            ? ` ${ruleIcon("Quick Time", "\u{1F3BA}", 'Musician: Quick Time (+1 Ld to march within 8" of an enemy)', { owner: plainLabel(u), version: u.rulesVersion })}`
             : ""),
         pills: [
           {

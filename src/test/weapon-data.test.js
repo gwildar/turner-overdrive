@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { RANGED_WEAPONS, COMBAT_WEAPONS } from "../data/weapons.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "../utils/rules.js";
 import {
   SUPPLEMENT_VERSIONS,
@@ -24,7 +24,9 @@ const supplementRuleNames = new Set(
 /** @param {string} name */
 const known = (name) => {
   const base = normaliseRuleName(name);
-  return Boolean(findRule(base)) || supplementRuleNames.has(base.toLowerCase());
+  return (
+    Boolean(findAnyRule(base)) || supplementRuleNames.has(base.toLowerCase())
+  );
 };
 
 /** Every supplement layer any version uses, once each */

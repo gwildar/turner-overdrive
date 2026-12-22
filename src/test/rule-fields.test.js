@@ -7,7 +7,7 @@ import { describe, it, expect } from "vitest";
 import { SPECIAL_RULES } from "../data/special-rules.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { hasWeaponRule } from "../utils/rules.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import fs from "node:fs";
 import { LORES } from "../data/spells.js";
 import { spellEffect, spellMoves } from "../data/spell-effects.js";
@@ -179,7 +179,7 @@ describe("item behaviour from fields, not effect text", () => {
   });
 
   it("a howdah is a mount kind its rule names", () => {
-    expect(findRule("howdah")?.mountKind).toBe("howdah");
+    expect(findAnyRule("howdah")?.mountKind).toBe("howdah");
     const resolve = fs.readFileSync("src/parsers/resolve.js", "utf8");
     expect(resolve).not.toMatch(/\/\^howdah/i);
   });

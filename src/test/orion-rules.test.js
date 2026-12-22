@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { UNIT_STATS } from "../data/units.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { resolveUnitEntry } from "../parsers/resolve.js";
 
 // the profiles as the app reads them
@@ -52,6 +52,6 @@ describe("Orion's rules", () => {
 
   it("every rule is one the app knows", () => {
     for (const name of [...rulesOf(king), ...rulesOf(hound)])
-      expect(findRule(name.replace(/\s*\(.*\)$/, "")), name).toBeTruthy();
+      expect(findAnyRule(name.replace(/\s*\(.*\)$/, "")), name).toBeTruthy();
   });
 });

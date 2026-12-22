@@ -8,7 +8,7 @@
 import { armyFromList } from "./army-from-list.js";
 import { wizardLevelIn } from "./list/casting.js";
 import { LORES } from "../data/spells.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 
 /**
  * The app's key for a lore Old World Builder names: "lore-of-the-wilds" →
@@ -262,7 +262,7 @@ function optionsOf(raw, commandGroup) {
     ...collectActive(raw.options),
     ...collectActive(upgrades),
     ...commandGroup.flatMap((cmd) =>
-      collectActive(cmd.options).filter(findRule),
+      collectActive(cmd.options).filter(findAnyRule),
     ),
   ];
 }

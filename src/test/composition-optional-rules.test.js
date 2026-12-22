@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { fromOwb } from "../parsers/from-owb.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { normaliseRuleName } from "../utils/rules.js";
 import { UNIT_STATS, UNIT_ALIASES } from "../data/units.js";
 import { SUPPLEMENT_UNITS } from "../data/supplements/index.js";
@@ -54,7 +54,7 @@ describe("a composition's optional rule", () => {
         .filter(
           (r) =>
             r.optional &&
-            !findRule(normaliseRuleName(r.rule ?? "").toLowerCase()),
+            !findAnyRule(normaliseRuleName(r.rule ?? "").toLowerCase()),
         )
         .map((r) => `${id}: ${r.rule}`),
     );

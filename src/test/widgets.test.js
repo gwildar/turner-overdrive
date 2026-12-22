@@ -276,7 +276,14 @@ describe("a weapon line", () => {
                 {
                   cells: [{ text: "S6" }, { text: "AP-2" }],
                   name: "Lance",
-                  chips: [defined(plainChip("Armour Bane (1)", "Paladin"))],
+                  chips: [
+                    defined(
+                      plainChip("Armour Bane (1)", {
+                        owner: "Paladin",
+                        version: null,
+                      }),
+                    ),
+                  ],
                   notes: [{ text: "Charge turn only", tint: "muted" }],
                 },
               ],

@@ -354,12 +354,15 @@ export function withStatMods(stats, rules) {
     .map((r) => findRule(normaliseRuleName(r.displayName ?? "")))
     .filter((d) => d?.statMods || d?.statSets);
   if (data.length === 0) return stats;
-  // its models' lines, not a mount's (Ld "-"); or the lines it names
+  // its models' lines, not a mount's (Ld "-") unless it says so; or the
+  // lines it names
   const changes = (
     /** @type {import("../../data/types").UnitProfile} */ line,
   ) =>
     data.filter((d) =>
-      d?.statModsOn ? d.statModsOn.includes(line.Name) : line.Ld !== "-",
+      d?.statModsOn
+        ? d.statModsOn.includes(line.Name)
+        : line.Ld !== "-" || d?.statModsOnMounts,
     );
   return stats.map((line) => {
     const own = changes(line);

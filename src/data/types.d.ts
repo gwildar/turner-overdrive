@@ -160,6 +160,8 @@ export interface SpecialRule {
   /** The profiles its statMods and statSets change, by name, in place of
    * its models' (Function Over Form: the war machine, not its crew) */
   statModsOn?: string[];
+  /** Its statMods change its mounts' lines too (Kinbands of Cavaroc: +1 M) */
+  statModsOnMounts?: true;
   /** Characteristics its models have, whatever their profile's (Campaign Yeomen: WS 3) */
   statSets?: Partial<
     Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>

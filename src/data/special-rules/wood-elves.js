@@ -183,6 +183,8 @@ const RULES = [
     aliases: ["the kinbands of cavaroc"],
     description: "Vanguard, and +1 Movement for the unit and its mounts.",
     grantsRules: ["Vanguard"],
+    statMods: { M: 1 },
+    statModsOnMounts: true,
     phases: ["remaining-moves"],
     yourTurnOnly: true,
   },

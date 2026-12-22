@@ -301,8 +301,14 @@ export const ARMY_COMPOSITIONS = {
         rule: "Close Order",
         optional: true,
         unitIds: ["goblin-wolf-rider-mob"],
+        replaces: ["open order", "skirmishers"],
       },
-      { rule: "Horde", optional: true, unitIds: ["goblin-wolf-rider-mob"] },
+      {
+        rule: "Horde",
+        optional: true,
+        unitIds: ["goblin-wolf-rider-mob"],
+        replaces: ["open order", "skirmishers"],
+      },
     ],
   },
   "city-state-of-nuln": {
@@ -590,11 +596,13 @@ export const ARMY_COMPOSITIONS = {
         rule: "Furious Charge",
         optional: true,
         unitIds: ["warhoof", "centigor-herd"],
+        replaces: ["drunken"],
       },
       {
         rule: "Impetuous",
         optional: true,
         unitIds: ["warhoof", "centigor-herd"],
+        replaces: ["drunken"],
       },
       {
         rule: "Hatred (all enemies)",

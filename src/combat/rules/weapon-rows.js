@@ -61,6 +61,8 @@ function buildWeaponRow(f, weapon, { attacks, label, tags }, mods = {}) {
             : `${attacks}`,
     label: label || null,
     name: weapon.name,
+    /** @type {string | null} the weapon it's one of the profiles of */
+    choiceOf: weapon.choiceOf ?? null,
     /** @type {number | null} how many models carry it, when not all */
     models: weapon.models ?? null,
     ap: applyApMod(weapon.ap, apMod),
@@ -169,7 +171,12 @@ function mountRows(m, rider, mods) {
  * @param {string[]} [banners]
  */
 export const linkedNames = (rows, banners = []) => [
-  ...rows.flatMap((r) => [r.name, ...(r.tags?.rules ?? []), ...r.items]),
+  ...rows.flatMap((r) => [
+    r.name,
+    ...(r.choiceOf ? [r.choiceOf] : []),
+    ...(r.tags?.rules ?? []),
+    ...r.items,
+  ]),
   ...banners,
   "Poisoned Attacks",
 ];

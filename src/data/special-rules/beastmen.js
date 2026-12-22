@@ -177,11 +177,22 @@ const RULES = [
     yourTurnOnly: true,
   },
   {
+    // Ghorros Warhoof's: it lets a Centigor Herd take the upgrade below,
+    // and changes nothing of his own
     id: "the sons of ghorros",
     displayName: "The Sons of Ghorros",
-    statMods: { WS: 1, Ld: 1 },
     description:
       "Army building: 0-1 Centigor Herd may be Sons of Ghorros (+2 pts per model): +1 WS and Ld (max 10) and Armour Bane (1).",
+    passive: true,
+    phases: [],
+  },
+  {
+    // the Centigor Herd's upgrade
+    id: "sons of ghorros",
+    displayName: "Sons of Ghorros",
+    statMods: { WS: 1, Ld: 1 },
+    grantsRules: ["Armour Bane (1)"],
+    description: "+1 WS and Ld (max 10), and Armour Bane (1).",
     passive: true,
     phases: [],
   },

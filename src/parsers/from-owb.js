@@ -7,6 +7,17 @@
 
 import { armyFromList } from "./army-from-list.js";
 import { wizardLevelIn } from "./list/casting.js";
+import { LORES } from "../data/spells.js";
+
+/**
+ * The app's key for a lore Old World Builder names: "lore-of-the-wilds" →
+ * "the-wilds"
+ * @param {string} id
+ */
+function loreKey(id) {
+  const bare = id.replace(/^lore-of-/, "");
+  return !LORES[id] && LORES[bare] ? bare : id;
+}
 
 /**
  * A Wizard's Level of Wizardry: from the active "Level N Wizard" option
@@ -285,8 +296,8 @@ function owbUnit(raw, category, composition) {
     ],
     mount: mount && mount !== "On foot" ? mount : null,
     command: commandGroup.map((cmd) => cmd.name_en ?? ""),
-    lores: [...(raw.lores || [])],
-    activeLore: raw.activeLore || null,
+    lores: (raw.lores || []).map(loreKey),
+    activeLore: raw.activeLore ? loreKey(raw.activeLore) : null,
     wizardLevel: levelOfWizardry(
       raw.options,
       rulesTextOf(raw, composition, options),

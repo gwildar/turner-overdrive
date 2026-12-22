@@ -15,7 +15,7 @@ import {
 } from "../state.js";
 import { getCasters } from "../army.js";
 import { LORES } from "../data/spells.js";
-import { addCombatProfile } from "../parsers/army-from-list.js";
+import { addCombatProfile } from "../parsers/derive.js";
 
 import darkElvesJson from "./fixtures/dark-elves.owb.json";
 import deRenegadeJson from "./fixtures/de-renegade.owb.json";

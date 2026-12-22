@@ -2,7 +2,7 @@
  * Chaos Rewards (narrative play): who rolls on the table, how many times,
  * and the rewards taken applied to them for the game
  */
-import { rederive } from "./army-from-list.js";
+import { derive } from "./derive.js";
 import { resolveSpecialRules, CORE_RULESET } from "./resolve.js";
 
 /**
@@ -67,7 +67,7 @@ export function applyChaosRewards(army, taken) {
         else unit.specialRules.push(...resolveSpecialRules(name, CORE_RULESET));
       }
     }
-    rederive(unit);
+    derive(unit);
   }
   return army;
 }

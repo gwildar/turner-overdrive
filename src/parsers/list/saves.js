@@ -4,20 +4,8 @@
  */
 
 import { computePoisonedAttacks } from "../weapons.js";
-import {
-  computeStomp,
-  computeImpactHits,
-  mountKind,
-  findMount,
-} from "../mounts.js";
-import {
-  computeArmourSave,
-  computeWard,
-  computeRegen,
-  computeMR,
-  armourBaseOf,
-  clampSave,
-} from "../defences.js";
+import { computeStomp, impactHitsOf, mountKind, findMount } from "../mounts.js";
+import { computeArmourSave, armourBaseOf, clampSave } from "../defences.js";
 import { withValue } from "./rules.js";
 
 /**
@@ -95,7 +83,8 @@ function armourSaveOf(
 }
 
 /**
- * The unit's Stomp Attacks and Impact Hits. stats[0].Stomps and
+ * The unit's Stomp Attacks, and its rules' names with its Stomp's and
+ * Impact Hits' values. stats[0].Stomps and
  * stats[0]["Impact-Hits"] are authoritative for supplement overrides (e.g.
  * war-hydra-renegade has D3+1 stomps vs legacy D3 in the OWB fixture
  * text). The rule's name says the same value (its sheet's title: "Stomp
@@ -107,14 +96,10 @@ function armourSaveOf(
  */
 function trampleOf(stats, mount, specialRules, magicItems) {
   const stomp = stats?.[0]?.Stomps ?? computeStomp(mount, specialRules);
-  const impactHits =
-    stats?.[0]?.["Impact-Hits"] ??
-    computeImpactHits(mount, specialRules) ??
-    magicItems.find((item) => item.impactHits)?.impactHits ??
-    null;
+  const impactHits = impactHitsOf({ stats, mount, specialRules, magicItems });
   withValue(specialRules, "Stomp Attacks", stomp);
   withValue(specialRules, "Impact Hits", impactHits);
-  return { stomp, impactHits };
+  return { stomp };
 }
 
 /**
@@ -191,7 +176,8 @@ function majorityOf(base, groups, strength) {
 }
 
 /**
- * A unit's saves, its Poisoned Attacks and its Stomp and Impact Hits
+ * What a unit's list and kit alone decide: its armour save, its Poisoned
+ * Attacks and its Stomp (the rest: derive.js)
  * @param {Parameters<typeof armourSaveOf>[0] & { counts: { byModel?: Record<string, string[]>, kitCounts: { counted?: import("../../types").CountedOption[], strength: number } } }} kit
  *   - with its counts (countedModelsOf): the kit some of its models carry
  * @param {import("../resolve.js").Ruleset} ruleset
@@ -210,9 +196,6 @@ export function defencesOf({ counts, ...kit }, ruleset) {
       armour,
       equipment,
     ),
-    ward: computeWard(magicItems, specialRules),
-    regen: computeRegen(magicItems, specialRules),
-    magicResistance: computeMR(magicItems, specialRules, mount),
     poisonedAttacks: computePoisonedAttacks(specialRules, ruleset),
     ...trampleOf(stats, mount, specialRules, magicItems),
   };

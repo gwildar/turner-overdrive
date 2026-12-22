@@ -1,6 +1,6 @@
 import { defined, testUnit, findAll, partial } from "./typed.js";
 import { byId, find } from "../dom.js";
-import { addCombatProfile } from "../parsers/army-from-list.js";
+import { addCombatProfile } from "../parsers/derive.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { isActive, withEffect, activeEffects } from "../core/rules/effects.js";
 import { spellCastControl } from "../magic/views/cast-control.js";

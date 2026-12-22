@@ -2,6 +2,7 @@
  * Skaven Renegades supplement data.
  * Draft v1.5.2.2 — community supplement.
  */
+import { legacyWith } from "./legacy-with.js";
 
 /**
  * The draft's Packmasters and Master Moulders: models that lead a unit of
@@ -60,26 +61,10 @@ function packLeaders(dregs) {
 const SUPPLEMENT = {
   units: {
     // Poisoned Wind Globadiers: +Life is Cheap
-    "poisoned-wind-globadiers-renegade": [
-      {
-        A: "1",
-        I: "4",
-        M: "5",
-        S: "3",
-        T: "3",
-        W: "1",
-        BS: "3",
-        Ld: "5",
-        WS: "3",
-        Name: "Globadier",
-        as: 6,
-        rules: ["Life is Cheap", "Scurry Away", "Skirmishers", "Warband"],
-        equipment: ["Hand weapons", "Poisoned Wind globes", "light armour"],
-        troopType: ["RI"],
-        magic: [],
-        optionalRules: [],
-      },
-    ],
+    "poisoned-wind-globadiers-renegade": legacyWith(
+      "poisoned-wind-globadiers",
+      { add: ["Life is Cheap"] },
+    ),
     // Night Runners: +Regimental Unit, +Vanguard
     "night-runners-renegade": {
       shared: {

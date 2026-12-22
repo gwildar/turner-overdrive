@@ -2,177 +2,30 @@
  * Ogre Kingdoms Renegades supplement data.
  * Draft v1.5.2.2 — community supplement.
  */
+import { legacyWith } from "./legacy-with.js";
+
+// the draft's Ogre Kingdoms Charge in place of the legacy Ogre Charge
+const OK_CHARGE = { replace: { "Ogre Charge": "Ogre Kingdoms Charge" } };
 
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
     // Hunter: Ogre Kingdoms Charge replaces Ogre Charge, +Ogre Club, Vanguard standard (not optional)
-    "hunter-renegade": [
-      {
-        A: "4",
-        I: "3",
-        M: "6",
-        S: "5",
-        T: "5",
-        W: "4",
-        BS: "4",
-        Ld: "9",
-        WS: "5",
-        AS: "6",
-        Name: "Hunter",
-        as: 6,
-        "Impact-Hits": "1",
-        rules: [
-          "Armour Bane (1)",
-          "Fear",
-          "Impact Hits (1)",
-          "Loner",
-          "Move Through Cover",
-          "Ogre Club",
-          "Ogre Kingdoms Charge",
-          "Running with the Pack",
-          "Vanguard",
-        ],
-        equipment: ["Hand weapon", "great throwing spear", "light armour"],
-        troopType: ["MI", "Ch"],
-        magic: [],
-        optionalRules: ["Ambushers", "Scouts"],
-        optionalWeapons: ["Harpoon Launcher"],
-      },
-    ],
+    "hunter-renegade": legacyWith("hunter", {
+      replace: { "Ogre Charge": "Ogre Kingdoms Charge" },
+      add: ["Ogre Club", "Vanguard"],
+      optionalRules: ["Ambushers", "Scouts"],
+    }),
     // Firebelly: Ogre Kingdoms Charge replaces Ogre Charge
-    "firebelly-renegade": [
-      {
-        A: "3",
-        I: "2",
-        M: "6",
-        S: "4",
-        T: "5",
-        W: "4",
-        BS: "2",
-        Ld: "7",
-        WS: "3",
-        Name: "Firebelly",
-        "Impact-Hits": "1",
-        rules: [
-          "Armour Bane (1)",
-          "Blessings of the Volcano God",
-          "Fear",
-          "Flaming Attacks",
-          "Impact Hits (1)",
-          "Ogre Kingdoms Charge",
-        ],
-        equipment: ["Hand weapon", "flaming breath"],
-        troopType: ["MI", "Ch"],
-        magic: ["battle magic", "elementalism"],
-        optionalRules: [],
-      },
-    ],
+    "firebelly-renegade": legacyWith("firebelly", OK_CHARGE),
     // Butcher: Ogre Kingdoms Charge replaces Ogre Charge
-    "butcher-renegade": [
-      {
-        A: "3",
-        I: "2",
-        M: "6",
-        S: "4",
-        T: "5",
-        W: "4",
-        BS: "2",
-        Ld: "7",
-        WS: "3",
-        Name: "Butcher",
-        "Impact-Hits": "2",
-        rules: [
-          "Armour Bane (1)",
-          "Fear",
-          "Impact Hits (2)",
-          "Ogre Kingdoms Charge",
-        ],
-        equipment: ["Hand weapon"],
-        troopType: ["MI", "Ch"],
-        magic: [
-          "battle magic",
-          "elementalism",
-          "illusion",
-          "lore of the great maw",
-        ],
-        optionalRules: ["Butcher's Cauldron"],
-      },
-    ],
+    "butcher-renegade": legacyWith("butcher", OK_CHARGE),
     // Slaughtermaster: Ogre Kingdoms Charge replaces Ogre Charge
-    "slaughtermaster-renegade": [
-      {
-        A: "4",
-        I: "3",
-        M: "6",
-        S: "4",
-        T: "5",
-        W: "5",
-        BS: "3",
-        Ld: "8",
-        WS: "4",
-        Name: "Slaughtermaster",
-        "Impact-Hits": "2",
-        rules: [
-          "Armour Bane (1)",
-          "Fear",
-          "Impact Hits (2)",
-          "Ogre Kingdoms Charge",
-        ],
-        equipment: ["Hand weapon"],
-        troopType: ["MI", "Ch"],
-        magic: [
-          "battle magic",
-          "elementalism",
-          "illusion",
-          "lore of the great maw",
-        ],
-        optionalRules: ["Butcher's Cauldron"],
-      },
-    ],
+    "slaughtermaster-renegade": legacyWith("slaughtermaster", OK_CHARGE),
     // Gnoblar Trappers: +Entourage
-    "gnoblar-trappers-renegade": {
-      shared: {
-        rules: [
-          "Entourage",
-          "Largely Insignificant",
-          "Move Through Cover",
-          "Scouts",
-          "Skirmishers",
-          "Traps & Snares",
-        ],
-        equipment: ["hand weapons", "throwing weapons"],
-        troopType: ["RI"],
-        magic: [],
-        optionalRules: [],
-      },
-      stats: [
-        {
-          A: "1",
-          I: "3",
-          M: "4",
-          S: "2",
-          T: "3",
-          W: "1",
-          BS: "3",
-          Ld: "5",
-          WS: "2",
-          Name: "Gnoblar Trapper",
-        },
-        {
-          A: "1",
-          I: "3",
-          M: "4",
-          S: "2",
-          T: "3",
-          W: "1",
-          BS: "4",
-          Ld: "5",
-          WS: "2",
-          Name: "Snarefinger",
-        },
-      ],
-    },
+    "gnoblar-trappers-renegade": legacyWith("gnoblar-trappers", {
+      add: ["Entourage"],
+    }),
     // Tyrant/Bruiser: "Ogre Kingdoms Charge" replaces "Ogre Charge", +Ogre Club
     "tyrant-renegade": [
       {

@@ -124,6 +124,19 @@ function grantRules(rules, names = [], ruleset) {
 }
 
 /**
+ * Kit with a rule of its name brings the rule, whether or not the list
+ * names it: a Shugengan's Crown of Horns, a Bastiladon's Ark of Sotek
+ * @param {import("../../types").ResolvedRule[]} rules - changed in place
+ * @param {(string[] | undefined)[]} kits - the list's kit, and its
+ *   profiles' (a Shugengan always has its Crown of Horns)
+ * @param {import("../resolve.js").Ruleset} ruleset
+ */
+function addKitRules(rules, kits, ruleset) {
+  for (const name of new Set(kits.flatMap((kit) => kit ?? [])))
+    addNamed(rules, name, { ruleset });
+}
+
+/**
  * Whether a rule's grant reaches this unit: a character, or one with the
  * rule it names
  * @param {{ characters?: boolean, withRule?: string }} to
@@ -185,6 +198,12 @@ export function specialRulesOf({
   for (const item of unit.items)
     if (!item.holder && readAsRule(item.type))
       addNamed(rules, item.name, { ruleset });
+
+  addKitRules(
+    rules,
+    [unit.equipment, ...stats.map((s) => s.equipment)],
+    ruleset,
+  );
 
   // Rules items grant (Alter Kindred aspects) or say their holder gains
   // (Antlers of the Great Hunt: Move Through Cover), then rules that grant

@@ -111,7 +111,7 @@ exports[`high-elf-realms > your turn 1`] = `
 `;
 
 exports[`lizardmen > the opponent's turn 1`] = `
-"## strategy daa3dcf003b53ec1
+"## strategy 7242ea3f5432b7fc
 ## movement f73ef44523fb0122
 ## shooting 9accd2ab330e47e9
 ## combat 8d02c56f11cf9a49
@@ -121,12 +121,12 @@ exports[`lizardmen > the opponent's turn 1`] = `
 exports[`lizardmen > your turn 1`] = `
 "## strategy / start-of-turn 3898be737c3b4564
 ## strategy / command e9c390a983d85122
-## strategy / conjuration 16e1f32385b528ec
+## strategy / conjuration 09f94986e0684776
 ## strategy / rally 396859d84ea93c9c
 ## movement / declare-charges f2b933f033b59e0a
 ## movement / compulsory-moves 9c75aad414811f9c
 ## movement / remaining-moves 9bb9ac35b2c583c9
-## shooting / shoot a69ebf26740cbd9c
+## shooting / shoot 0f20518f515d2ed9
 ## shooting / reserve-moves 64b7575d88ed0cb1
 ## combat / choose-fight 94386e5c225c559d
 ## scoring / scoring ca019aa3ffdb980c"

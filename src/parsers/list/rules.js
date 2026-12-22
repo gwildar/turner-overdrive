@@ -104,6 +104,22 @@ function addNamed(rules, name, { ruleset, needName = false }) {
 }
 
 /**
+ * The rules the list's text names, less the names that aren't rules: kit,
+ * and an option that is an item the unit has (an Infamous Origin)
+ * @param {string} rulesText
+ * @param {{ name: string }[]} magicItems
+ * @param {import("../resolve.js").Ruleset} ruleset
+ */
+function listedRules(rulesText, magicItems, ruleset) {
+  const itemNames = new Set(magicItems.map((i) => ruleBase(i.name)));
+  return resolveSpecialRules(rulesText, ruleset).filter(
+    (r) =>
+      r.id ||
+      (!isNotARule(r.displayName) && !itemNames.has(ruleBase(r.displayName))),
+  );
+}
+
+/**
  * The unit's special rules: its list's text, then what the rules version,
  * its gifts, its items and its rules add, less what items take away
  * @param {{ unit: import("../../types").ListUnit, rulesText: string, stats: any[], magicItems: any[], ruleset: import("../resolve.js").Ruleset }} args
@@ -115,9 +131,7 @@ export function specialRulesOf({
   magicItems,
   ruleset,
 }) {
-  let rules = resolveSpecialRules(rulesText, ruleset).filter(
-    (r) => r.id || !isNotARule(r.displayName),
-  );
+  let rules = listedRules(rulesText, magicItems, ruleset);
   /**
    * rules something grants, unless the unit has one with that id
    * @param {string[]} [names]

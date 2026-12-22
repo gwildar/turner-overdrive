@@ -41,6 +41,8 @@ export interface OwbCommand {
   magic?: { selected?: OwbItem[] };
   /** What the model can be given: a Grail Monk's Blessed Triptych */
   options?: OwbOption[];
+  /** One of a set the unit picks one of: an upgrade, not a model (an Infamous Origin) */
+  exclusive?: boolean;
 }
 
 /** Models that come with a unit (a Beast Pack's beasts) */

@@ -451,6 +451,9 @@ const ITEMS = [
   {
     name: "The Might of Miragliano",
     type: "enchanted-item",
+    // an Infamous Origin (Renegade Crowns)
+    statMods: { Ld: 1 },
+    grantsRules: ["stubborn", "tilean stoicism"],
     points: 25,
     effect:
       "A model with the Might of Miragliano Infamous Origin: - Has a +1 modifier to their Leadership characteristic.; - Gains the Stubborn and Tilean Stoicism special rules..",
@@ -459,6 +462,9 @@ const ITEMS = [
   {
     name: "The Noble Outlaw",
     type: "enchanted-item",
+    // an Infamous Origin (Renegade Crowns)
+    statMods: { BS: 1, Ld: 1 },
+    grantsRules: ["hold the line!"],
     points: 20,
     effect:
       'A model with the Noble Outlaw Infamous Origin: - Has a +1 modifier to their Ballistic Skill and Leadership characteristics.; - Gains the "Hold the Line" special rule.; - May purchase magic items from the Empire of Man magic item lists in Forces of Fantasy and Arcane Journal - Empire of Man.; - May take one of the following: - Handgun (+6 points); - Repeater handgun (+8 points); - Repeater pistol (+8 points); - Shortbow (+2 points); - Longbow (+4 points).; - May take one of the following special rules: - Ambushers (+10 points); - Scouts (+10 points)..',
@@ -467,6 +473,9 @@ const ITEMS = [
   {
     name: "The Renegade Knight",
     type: "enchanted-item",
+    // an Infamous Origin (Renegade Crowns)
+    statMods: { WS: 1, S: 1 },
+    grantsRules: ["noble disdain", "veteran"],
     points: 25,
     effect:
       "A model with the Renegade Knight Infamous Origin: - Has a +1 modifier to their Weapon Skill and Strength characteristics.; - May purchase magic items from the Kingdom of Bretonnia magic item lists in Forces of Fantasy and Arcane Journal - Kingdom of Bretonnia.; - Gains the Noble Disdain and Veteran special rules..",
@@ -475,6 +484,9 @@ const ITEMS = [
   {
     name: "The Wandering Diestro",
     type: "enchanted-item",
+    // an Infamous Origin (Renegade Crowns)
+    statMods: { WS: 2 },
+    grantsRules: ["feint & dodge"],
     points: 20,
     effect:
       "A model with the Wandering Diestro Infamous Origin: - Has a +2 modifier to their Weapon Skill characteristic.; - Gains the Feint & Dodge special rule.; - May not take any weapons with the Strike Last special rule.; - May take an additional hand weapon (+3 points).",

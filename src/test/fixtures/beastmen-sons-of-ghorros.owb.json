@@ -1,0 +1,201 @@
+{
+  "name": "Beastmen Brayherds",
+  "description": "",
+  "game": "the-old-world",
+  "version": null,
+  "points": 2000,
+  "army": "beastmen-brayherds",
+  "characters": [],
+  "core": [],
+  "special": [
+    {
+      "name_en": "Centigor Herd",
+      "name_cn": "人马兽群",
+      "name_de": "Centigor Herd",
+      "name_es": "Zentigor-Herde",
+      "name_fr": "Harde de Centigor",
+      "id": "centigor-herds.nsbgtslc",
+      "points": 17,
+      "minimum": 5,
+      "maximum": 0,
+      "magicItemsArmy": "beastmen-brayherds",
+      "command": [
+        {
+          "name_en": "Gorehoof (champion)",
+          "name_cn": "血蹄",
+          "name_de": "Donnerhuf (Champion)",
+          "name_fr": "Éventreur (champion)",
+          "points": 8,
+          "magic": {
+            "types": ["enchanted-item", "talisman", "armor", "weapon"],
+            "maxPoints": 25
+          },
+          "id": 0
+        },
+        {
+          "name_en": "Standard bearer",
+          "name_cn": "旗手",
+          "name_de": "Standartenträger",
+          "name_fr": "Porte-étendard",
+          "points": 6,
+          "magic": { "types": ["banner"], "maxPoints": 50 },
+          "notes": {
+            "name_en": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_cn": "0-1单位/每1000分可以选择装备一个魔法战旗",
+            "name_it": "0-1 unit per 1000 points may purchase a magic standard",
+            "name_de": "0-1 Einheit pro 1000 Punkte darf eine Magische Standarte erwerben",
+            "name_fr": "0-1 unité par tranche de 1000 points peut acheter une bannière magique",
+            "name_es": "0-1 unidad cada 1.000 puntos puede adquirir un estandarte mágico"
+          },
+          "id": 1
+        },
+        {
+          "name_en": "Musician",
+          "name_cn": "乐手",
+          "name_de": "Musiker",
+          "name_fr": "Musicien",
+          "points": 6,
+          "id": 2
+        }
+      ],
+      "equipment": [
+        {
+          "name_en": "Hand weapons, Shields",
+          "name_cn": "单手武器, 盾牌",
+          "name_de": "Handwaffen, Schilde",
+          "points": 0,
+          "perModel": true,
+          "active": true,
+          "name_fr": "Armes de base, Boucliers",
+          "id": 0
+        },
+        {
+          "name_en": "Hand weapons, Cavalry spears, Shields",
+          "name_cn": "单手武器, 骑兵长矛, 盾牌",
+          "name_de": "Handwaffen, Kavalleriespeere, Schilde",
+          "points": 1,
+          "perModel": true,
+          "name_fr": "Armes de base, Lances de cavalerie, Boucliers",
+          "id": 1
+        },
+        {
+          "name_en": "Hand weapons, Throwing spears, Shields",
+          "name_cn": "单手武器, 投矛, 盾牌",
+          "name_de": "Handwaffen, Wurfspeere, Schilde",
+          "points": 1,
+          "perModel": true,
+          "name_fr": "Armes de base, Javelots, Boucliers",
+          "id": 2
+        },
+        {
+          "name_en": "Hand weapons, Great weapons",
+          "name_cn": "单手武器, 重型武器",
+          "name_de": "Handwaffen, Zweihandwaffen",
+          "points": 1,
+          "perModel": true,
+          "name_fr": "Armes de base, Armes lourdes",
+          "id": 3
+        }
+      ],
+      "armor": [],
+      "options": [
+        {
+          "name_en": "Throwing axes",
+          "name_cn": "飞斧",
+          "name_de": "Wurfäxte",
+          "name_fr": "Haches de lancer",
+          "points": 1,
+          "perModel": true,
+          "exclusive": true,
+          "id": 0
+        },
+        {
+          "name_en": "Javelins",
+          "name_cn": "标枪",
+          "name_de": "Wurfspieße",
+          "name_fr": "Javelines",
+          "points": 1,
+          "perModel": true,
+          "exclusive": true,
+          "id": 1
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_es": "Emboscada",
+          "name_fr": "Embusqueurs",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": ["beastmen-brayherds", "minotaur-blood-herd"],
+          "notes": {
+            "name_en": "0-1 per 1000 points",
+            "name_cn": "每1000分0-1",
+            "name_de": "0-1 pro 1000 Punkte",
+            "name_es": "0-1 por cada 1000 puntos",
+            "name_fr": "0-1 par tranche de 1000 points"
+          },
+          "id": 2
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_es": "Emboscada",
+          "name_fr": "Embusqueurs",
+          "points": 1,
+          "perModel": true,
+          "armyComposition": "wild-herd",
+          "id": 3
+        },
+        {
+          "name_en": "Ambushers",
+          "name_cn": "伏击",
+          "name_de": "Überfall",
+          "name_es": "Emboscada",
+          "name_fr": "Embusqueurs",
+          "points": 0,
+          "perModel": true,
+          "armyComposition": "wild-herd",
+          "notes": {
+            "name_en": "0-1 Gor Herd, Ungor Herd or Centigor Herd per 1000 points with a Unit Strength of 10 or less",
+            "name_de": "0-1 Gor-Herde, Ungor-Herde oder Zentigor-Herde pro 1000 Punkte mit einer Einheitenstärke von 10 oder weniger",
+            "name_fr": "0-1 Harde de Gor, Harde d’Ungor ou Harde de Centigor par tranche de 1000 points avec une Puissance d’Unité de 10 ou moins"
+          },
+          "id": 4
+        },
+        {
+          "name_en": "The Sons of Ghorros",
+          "points": 2,
+          "perModel": true,
+          "notes": {
+            "name_en": "0-1 Centigor Herd in the same muster list as Ghorros",
+            "name_de": "0-1 Zentigor-Herde in der selben Aufmarschliste wie Ghorros",
+            "name_fr": "0-1 Harde de Centigor dans la même liste d’armée que Ghorros"
+          },
+          "name_fr": "Les Fils de Ghorros",
+          "name_de": "Die Söhne des Ghorros",
+          "id": 5,
+          "active": true
+        }
+      ],
+      "mounts": [],
+      "items": [],
+      "lores": [],
+      "specialRules": {
+        "name_en": "Drunken, Fast Cavalry, Horde, Mark of Chaos Undivided, Move Through Cover, Open Order, Primal Fury, Skirmishers, Stomp Attacks (1), Swiftstride, Warband",
+        "name_cn": "醉酒, 快速骑兵, 部群, 混沌无分之印, 穿行掩体, 开放阵型, 原始狂怒, 散兵, 践踏攻击(1), 快速行进, 战帮",
+        "name_de": "Betrunken, Wendige Kavallerie, Horde, Mal des Ungeteilten Chaos, Durch Deckung bewegen, Offene Ränge, Urwut, Plänkler, Stampfattacken (1), Schnelle Bewegung, Kriegerschar",
+        "name_es": "",
+        "name_fr": "Ivres, Cavalerie Rapide, Horde, Marque du Chaos Universel, Mouvement à Couvert, Ordre Dispersé, Fureur Primale, Tirailleurs, Attaques de Piétinement (1), Rapide, Bande de Guerre"
+      },
+      "strength": 5
+    }
+  ],
+  "rare": [],
+  "mercenaries": [],
+  "allies": [],
+  "id": "ujuomtmh",
+  "armyComposition": "beastmen-brayherds",
+  "compositionRule": "open-war"
+}

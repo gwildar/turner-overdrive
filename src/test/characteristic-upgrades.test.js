@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
+import fs from "node:fs";
 import { armyFromList } from "../parsers/army-from-list.js";
+import { parseArmyList } from "../army.js";
 
 /**
  * A one-unit list: the unit with the rules and items the list gives it
@@ -62,6 +64,24 @@ describe("a rule that changes a characteristic", () => {
     const sons = listed("beastmen", "centigor-herd", {
       rules: ["Sons of Ghorros"],
     });
+    expect(Number(stat(sons, "WS"))).toBe(Number(stat(plain, "WS")) + 1);
+    expect(Number(stat(sons, "Ld"))).toBe(Number(stat(plain, "Ld")) + 1);
+    expect(sons.specialRules.map((r) => r.displayName)).toContain(
+      "Armour Bane (1)",
+    );
+  });
+
+  it("The Sons of Ghorros, as Old World Builder names the Centigors' option: the same upgrade", () => {
+    const army = parseArmyList(
+      JSON.parse(
+        fs.readFileSync(
+          "src/test/fixtures/beastmen-sons-of-ghorros.owb.json",
+          "utf8",
+        ),
+      ),
+    );
+    const sons = army.units[0];
+    const plain = listed("beastmen", "centigor-herd", {});
     expect(Number(stat(sons, "WS"))).toBe(Number(stat(plain, "WS")) + 1);
     expect(Number(stat(sons, "Ld"))).toBe(Number(stat(plain, "Ld")) + 1);
     expect(sons.specialRules.map((r) => r.displayName)).toContain(

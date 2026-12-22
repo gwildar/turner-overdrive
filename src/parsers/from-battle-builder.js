@@ -10,7 +10,8 @@
  */
 
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
-import { RANGED_WEAPONS, COMBAT_WEAPONS } from "../data/weapons.js";
+import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
+import { normaliseRuleName } from "../utils/rules.js";
 import { wizardLevelIn } from "./list/casting.js";
 import { singular } from "../utils/kit.js";
 
@@ -224,6 +225,57 @@ function ownersKit(kit, groupId, unit, entry) {
 }
 
 /**
+ * The weapon a kit name is ("Long spears": the Long Spear), if the app
+ * knows it
+ * @param {string} name
+ */
+const weaponNamed = (name) => {
+  const key = name.trim().toLowerCase();
+  return getWeapon(COMBAT_WEAPONS, key) ?? getWeapon(RANGED_WEAPONS, key);
+};
+
+/**
+ * An option's kit: the catalog's, with the weapons the option's name gives
+ * that it leaves out ("Hand weapons, Long spears" lists a hand weapon only)
+ * @param {any} opt
+ * @returns {string[]}
+ */
+function optionKit(opt) {
+  if (!opt.e?.length) return [opt.n];
+  const has = new Set(
+    opt.e.map((/** @type {string} */ e) => weaponNamed(e)?.name),
+  );
+  const named = opt.n
+    .split(/,\s*|\s+and\s+|\s+&\s+/)
+    .filter((/** @type {string} */ part) => {
+      const weapon = weaponNamed(part);
+      return weapon && !has.has(weapon.name);
+    });
+  return [...opt.e, ...named];
+}
+
+/**
+ * The rules an option lists for the unit, less its weapons' own: a long
+ * spear's Strike First is the spear's (against charging enemies only)
+ * @param {any} opt
+ * @param {string[]} kit - the option's kit
+ * @returns {string[]}
+ */
+function unitRulesOf(opt, kit) {
+  const weaponRules = new Set(
+    kit.flatMap((k) =>
+      (weaponNamed(k)?.rules ?? []).map((r) =>
+        normaliseRuleName(r).toLowerCase(),
+      ),
+    ),
+  );
+  return (opt.r ?? []).filter(
+    (/** @type {string} */ r) =>
+      !weaponRules.has(normaliseRuleName(r).toLowerCase()),
+  );
+}
+
+/**
  * What an option is: its group's kind, or armour or a weapon by its kit. A
  * command group member is one, whatever kit the catalog lists with it
  * (Battle Builder gives the Mounted Yeomen's musician a shield)
@@ -258,12 +310,8 @@ function withOption(unit, entry, sel, { strength, army }) {
     return null;
   }
   const cost = (opt.c || 0) * (opt.pm ? strength : 1);
-  const kitName = ownersKit(
-    (opt.e?.length ? opt.e : [opt.n]).join(", "),
-    sel.groupId,
-    unit,
-    entry,
-  );
+  const kit = optionKit(opt);
+  const kitName = ownersKit(kit.join(", "), sel.groupId, unit, entry);
   switch (kindOf(group, opt)) {
     case "mount":
       if (sel.optionId !== "on-foot") {
@@ -284,7 +332,7 @@ function withOption(unit, entry, sel, { strength, army }) {
     case "weapon":
     case "equipment":
       unit.equipment.push(withFactionTag(kitName, army));
-      unit.rules.push(...(opt.r || []));
+      unit.rules.push(...unitRulesOf(opt, kit));
       unit.points += cost;
       return null;
     case "magic":

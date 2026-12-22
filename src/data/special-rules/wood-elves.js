@@ -100,6 +100,8 @@ const RULES = [
   {
     id: "deepwood coven",
     grantsSpell: true,
+    // its one spell comes from one of these, cast as a Bound spell
+    spells: { count: 1, lores: ["battle-magic", "elementalism"] },
     magic: true,
     displayName: "Deepwood Coven",
     description:

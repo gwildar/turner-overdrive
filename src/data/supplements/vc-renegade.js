@@ -161,7 +161,7 @@ const SUPPLEMENT = {
         equipment: ["Hand weapons", "shields"],
         troopType: ["RI"],
         magic: [],
-        optionalRules: [],
+        optionalRules: ["Implacable Defence"],
       },
       stats: [
         {

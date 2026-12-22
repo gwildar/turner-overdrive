@@ -87,18 +87,6 @@ export function rankBonus(models, width, { perRank, max }) {
 }
 
 /**
- * Models in each rank of a block at a width, front first
- * @param {number} models
- * @param {number} width
- */
-export function rankSizes(models, width) {
-  const sizes = [];
-  for (let left = models; left > 0; left -= width)
-    sizes.push(Math.min(width, left));
-  return sizes;
-}
-
-/**
  * Ranks and Rank Bonus with a big base in the middle (a Cauldron of Blood,
  * a Screaming Bell): it fills block.files places in each of the first
  * block.ranks ranks and the rank and file fill the rest, front to back.

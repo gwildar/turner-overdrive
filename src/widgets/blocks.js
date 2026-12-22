@@ -107,7 +107,7 @@ function lookOf(/** @type {import("./types").Control} */ c) {
  * A button, with its hooks; a note after it ("lost")
  * @param {import("./types").Control} c
  */
-export function control(c) {
+function control(c) {
   if (c.options)
     return `<select ${hooks(c.data)} aria-label="${escapeAttr(c.label)}" class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-xs max-w-[12rem]">${c.options.map((o) => `<option value="${escapeAttr(o.value)}"${o.selected ? " selected" : ""}>${o.label}</option>`).join("")}</select>`;
   const btn = `<button type="button" ${hooks(c.data)}${c.pressed != null ? ` aria-pressed="${c.pressed}"` : ""}${c.title ? ` title="${escapeAttr(c.title)}"` : ""} class="px-2 h-6 rounded border text-[11px] ${lookOf(c)}">${c.label}</button>`;
@@ -156,7 +156,7 @@ function pips(c, p) {
  * its rules and notes after its name, in the same row
  * @param {import("./types").WeaponLine[]} ws
  */
-export function weaponLines(ws) {
+function weaponLines(ws) {
   // its rules and notes follow its name in the one row, wrapping only
   // when there's no room
   return ws

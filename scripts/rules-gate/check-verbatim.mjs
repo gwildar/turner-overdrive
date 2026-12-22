@@ -33,7 +33,7 @@ export function normalise(text) {
  * @param {number} [n]
  * @returns {Set<string>}
  */
-export function shingles(words, n = N) {
+function shingles(words, n = N) {
   const out = new Set();
   for (let i = 0; i + n <= words.length; i++)
     out.add(words.slice(i, i + n).join(" "));

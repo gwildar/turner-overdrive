@@ -138,8 +138,8 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["HI", "Ch"],
       magic: ["daemonology", "dark magic", "elementalism", "lore of hashut"],
-      optionalRules: ["Blood of Hashut"],
-      optionalWeapons: ["Darkforged Weapon", "Naptha Bombs"],
+      optionalRules: [],
+      optionalWeapons: ["Blood of Hashut", "Darkforged Weapon", "Naptha Bombs"],
     },
   ],
   "deathshrieker-rocket-launcher": {
@@ -619,8 +619,8 @@ const UNITS = {
       equipment: ["Hand weapon", "heavy armour"],
       troopType: ["HI", "Ch"],
       magic: ["daemonology", "dark magic", "elementalism", "lore of hashut"],
-      optionalRules: ["Blood of Hashut"],
-      optionalWeapons: ["Darkforged Weapon", "Naptha Bombs"],
+      optionalRules: [],
+      optionalWeapons: ["Blood of Hashut", "Darkforged Weapon", "Naptha Bombs"],
     },
   ],
   "hobgoblin-bolt-thrower": {

@@ -250,6 +250,14 @@ const RULES = [
     phases: ["declare-charges", "choose-fight"],
   },
   {
+    id: "blessed triptych",
+    displayName: "Blessed Triptych",
+    passive: true,
+    description: "Carried by the Grail Monk: his unit gains Stubborn.",
+    grantsRules: ["stubborn"],
+    phases: [],
+  },
+  {
     id: "campaign yeomen",
     displayName: "Campaign Yeomen",
     aliases: ["'campaign yeomen'"],

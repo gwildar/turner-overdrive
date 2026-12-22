@@ -87,7 +87,7 @@ const SUPPLEMENT = {
         equipment: ["Hand weapon"],
         troopType: ["RI", "Ch"],
         magic: [],
-        optionalRules: [],
+        optionalRules: ["Scouts", "Vanguard"],
         optionalWeapons: ["Blowpipe"],
       },
     ],
@@ -404,7 +404,7 @@ const SUPPLEMENT = {
         equipment: ["Hand weapons", "shields"],
         troopType: ["HI"],
         magic: [],
-        optionalRules: ["Shieldwall"],
+        optionalRules: ["Drilled", "Shieldwall"],
       },
       stats: [
         {
@@ -450,7 +450,7 @@ const SUPPLEMENT = {
         equipment: ["Hand weapons", "halberds", "light armour", "shields"],
         troopType: ["HI"],
         magic: [],
-        optionalRules: [],
+        optionalRules: ["Drilled"],
       },
       stats: [
         {
@@ -975,6 +975,7 @@ const SUPPLEMENT = {
         troopType: ["RI"],
         magic: [],
         optionalRules: [],
+        optionalWeapons: ["Blowpipes"],
       },
       stats: [
         {
@@ -1129,6 +1130,55 @@ const SUPPLEMENT = {
     },
   ],
   magicItems: [
+    // the draft's Disciplines of the Old Ones: three new, two repriced
+    {
+      name: "The Focused Rumination",
+      type: "enchanted-item",
+      points: 65,
+      effect:
+        "+1 to the Slann's Casting and Dispel rolls, and one more spell a turn than its Wizard level allows.",
+      phases: ["strategy"],
+      subPhases: ["conjuration"],
+    },
+    {
+      name: "Higher State of Consciousness",
+      grantsRules: ["Ethereal"],
+      type: "enchanted-item",
+      points: 60,
+      effect: "The Slann gains the Ethereal special rule.",
+      phases: ["passive"],
+    },
+    {
+      name: "Focus of Mystery",
+      type: "enchanted-item",
+      points: 45,
+      effect:
+        "The Slann knows every spell of its chosen lore, not random ones, and may swap up to two of them for Lore of Lustria spells or its lore's signature spell. Not with Wandering Deliberations.",
+      phases: ["passive"],
+    },
+    {
+      name: "Becalming Cogitation",
+      // against enemy spells: your opponent's turn
+      opponentOnly: true,
+      type: "enchanted-item",
+      points: 30,
+      effect:
+        'Once per turn, the Slann may re-roll one D6 of a Wizardly dispel attempt. Its Dispel range is 3" longer.',
+      phases: ["strategy"],
+      subPhases: ["conjuration"],
+    },
+    {
+      name: "Sorcerous Void",
+      // against enemy spells: your opponent's turn
+      opponentOnly: true,
+      type: "enchanted-item",
+      mr: -3,
+      points: 25,
+      effect:
+        "The Slann gains Magic Resistance (-D3). Roll the D3 before deployment.",
+      phases: ["strategy"],
+      subPhases: ["conjuration"],
+    },
     {
       name: "Shield of the Mirror Pool",
       type: "armour",

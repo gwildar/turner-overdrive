@@ -57,6 +57,8 @@ const RULES = [
     description:
       "A single ordinary hand weapon has Magical Attacks and AP -1. Not with two hand weapons or any other weapon.",
     phases: ["choose-fight"],
+    // never its mount's (a Plague Priest's Plague Furnace)
+    riderOnly: true,
   },
   {
     id: "eshin infiltration",

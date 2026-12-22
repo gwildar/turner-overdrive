@@ -313,7 +313,13 @@ const RULES = [
   {
     id: "the crusader's vow",
     displayName: "The Crusader's Vow",
-    joinRules: { joinsNot: ["peasantry"], joinedNotBy: ["peasantry"] },
+    aliases: ["the crusader's vow (replaces the knight's vow)"],
+    joinRules: {
+      joinsNot: ["peasantry"],
+      joinedNotBy: ["peasantry"],
+      replaces: ["the knights vow"],
+    },
+    grantsRules: ["veteran"],
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description:
       "The Crusader's Vow is a Chivalrous Vow. A model with this Chivalrous Vow has the Veteran special rule. In addition, a model with this Chivalrous Vow does not have to make a Panic test when a friendly unit with the Peasantry special rule is destroyed whilst within 6\" of it, or when it is fled through by a friendly unit with the Peasantry special rule. A unit with this Chivalrous Vow cannot be joined by a character with the Peasantry special rule. A character with this Chivalrous Vow cannot join a unit with the Peasantry special rule.",

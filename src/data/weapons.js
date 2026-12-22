@@ -1421,6 +1421,18 @@ export const COMBAT_WEAPONS = {
       },
     ],
   },
+  // vials: each one attack, made instead of the bearer's others
+  "blood of hashut": {
+    name: "Blood of Hashut",
+    s: "—",
+    ap: "—",
+    bonusAttacks: 1,
+    rules: ["Flaming Attacks", "Magical Attacks"],
+    notes: [
+      "Single use (one vial), instead of attacking normally: roll once To Hit; a hit is D6 hits, on a unit or one model.",
+      "To Wound: the armour value of the model hit. No armour save; Ward and Regeneration saves as normal.",
+    ],
+  },
   "great weapon": {
     name: "Great Weapon",
     s: "S+2",

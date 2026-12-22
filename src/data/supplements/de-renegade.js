@@ -473,6 +473,8 @@ const SUPPLEMENT = {
           rules: [
             "Armour Bane (1, Cold One only)",
             "Armoured Hide (1)",
+            // the knights' formation: a character's Cold One skirmishes
+            "Close Order",
             "Counter Charge",
             "Fear",
             "First Charge",

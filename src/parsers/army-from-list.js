@@ -217,6 +217,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     ruleset,
   });
   const mount = u.mount ? resolveMount(u.mount, ruleset) : null;
+  const read = { specialRules, magicItems, equipment, rulesText, stats };
   const shootingWeapons = unitShootingOf(
     u,
     { equipment, byModel, stats, rulesText, magicItems, mount },
@@ -257,7 +258,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     ),
     detachments: u.detachments.map((det) => parseDetachment(det, ruleset)),
     ...commandFlagsOf(u.command),
-    ...magicOf(u, { specialRules, magicItems, equipment, rulesText }, ruleset),
+    ...magicOf(u, read, ruleset),
   };
 
   return { ...unit, unitStrength: computeUnitStrength(unit) };
@@ -324,6 +325,16 @@ export function addCombatProfile(unit) {
 }
 
 /**
+ * Drops the lore a Wizard chose if it doesn't know it: a list may choose
+ * one its data, items or composition don't give
+ * @param {import("../types").Unit} unit
+ */
+function forgetUnknownLore(unit) {
+  if (unit.activeLore && !unit.lores.includes(unit.activeLore))
+    unit.activeLore = null;
+}
+
+/**
  * An army list, with the rules data applied: the Army every screen reads
  * @param {import("../types").ListArmy} list
  * @returns {import("../types").Army}
@@ -384,6 +395,7 @@ export function armyFromList(list, game = currentGame()) {
   // who fights and with what, worked out once (after the composition's
   // rules, which can change them)
   units.forEach(addCombatProfile);
+  units.forEach(forgetUnknownLore);
 
   return {
     name: list.name || "Unknown Army",

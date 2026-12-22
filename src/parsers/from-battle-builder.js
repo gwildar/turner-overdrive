@@ -12,6 +12,7 @@
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
 import { normaliseRuleName } from "../utils/rules.js";
+import { resolveStats, CORE_RULESET } from "./resolve.js";
 import { wizardLevelIn } from "./list/casting.js";
 import { singular } from "../utils/kit.js";
 
@@ -276,6 +277,62 @@ function unitRulesOf(opt, kit) {
 }
 
 /**
+ * An attachment that is a unit of its own in the data, as the unit's
+ * detachment (as Old World Builder gives it): a Weapon Team, its group
+ * "clanrats-weapon-team" naming the data's weapon-team, with the weapon
+ * the option names and the rules it lists. Null for any other option
+ * @param {import("../types").ListUnit} unit
+ * @param {{ groupId: string, quantity?: number }} sel
+ * @param {any} opt
+ * @returns {import("../types").ListDetachment | null}
+ */
+function attachmentOf(unit, sel, opt) {
+  const [key, n] = unit.id.split(".");
+  if (!opt.c || !sel.groupId.startsWith(`${key}-`)) return null;
+  const own = sel.groupId.slice(key.length + 1);
+  const stats = resolveStats(own, undefined, CORE_RULESET);
+  if (!stats.length) return null;
+  const weapon = weaponNamed(opt.n);
+  const kit = [
+    ...(stats[0].equipment ?? []).filter((e) => weaponNamed(e)),
+    ...(weapon ? [opt.n] : []),
+  ];
+  return {
+    id: `${own}.${n}`,
+    // a weapon names the team's kit, not the team ("Ratling Gun")
+    name: weapon
+      ? own
+          .split("-")
+          .map((w) => w[0].toUpperCase() + w.slice(1))
+          .join(" ")
+      : opt.n,
+    strength: sel.quantity || 1,
+    points: opt.c,
+    equipment: kit.length ? [kit.join(", ")] : [],
+    rules: [...new Set(/** @type {string[]} */ (opt.r ?? []))],
+  };
+}
+
+/**
+ * Adds the option as the unit's detachment, if it's an attachment that is a
+ * unit of its own (attachmentOf)
+ * @param {import("../types").ListUnit} unit - changed in place
+ * @param {any} entry - the unit's catalog entry
+ * @param {{ groupId: string, optionId: string, quantity?: number }} sel
+ * @returns {boolean} whether it was
+ */
+function withAttachment(unit, entry, sel) {
+  const group = entry.g[sel.groupId];
+  const opt = group?.o[sel.optionId];
+  const attachment =
+    group?.l === "attachment" && opt && attachmentOf(unit, sel, opt);
+  if (!attachment) return false;
+  unit.detachments.push(attachment);
+  unit.points += attachment.points * attachment.strength;
+  return true;
+}
+
+/**
  * What an option is: its group's kind, or armour or a weapon by its kit. A
  * command group member is one, whatever kit the catalog lists with it
  * (Battle Builder gives the Mounted Yeomen's musician a shield)
@@ -487,6 +544,7 @@ function bbUnit(u, entry, index, list) {
   /** @type {number | null} */
   let level = null;
   for (const sel of chosenOptions(u.selectedOptions || [], entry)) {
+    if (withAttachment(unit, entry, sel)) continue;
     const optionLevel = withOption(unit, entry, sel, { strength, army });
     level ??= optionLevel;
   }

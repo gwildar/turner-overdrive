@@ -661,7 +661,7 @@ const UNITS = {
       equipment: ["Hand weapons", "polearms", "light armour", "shields"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Grail Monk", "Blessed Triptych"],
+      optionalRules: ["Blessed Triptych"],
     },
     stats: [
       {
@@ -1230,7 +1230,7 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour", "shields"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Grail Monk", "Blessed Triptych"],
+      optionalRules: ["Blessed Triptych"],
     },
     stats: [
       {

@@ -8,6 +8,7 @@
 import { armyFromList } from "./army-from-list.js";
 import { wizardLevelIn } from "./list/casting.js";
 import { LORES } from "../data/spells.js";
+import { findRule } from "../data/special-rules.js";
 
 /**
  * The app's key for a lore Old World Builder names: "lore-of-the-wilds" →
@@ -248,6 +249,25 @@ export function checkOwbList(json) {
 }
 
 /**
+ * The options the unit took: its own, an exclusive "command" entry it
+ * picked (a Renegade Crowns character's Infamous Origin, not a model), and
+ * what a command model is given that is a rule (a Grail Monk's Blessed
+ * Triptych; not a champion's choice of weapon)
+ * @param {import("./types").OwbUnit} raw
+ * @param {NonNullable<import("./types").OwbUnit["command"]>} commandGroup
+ */
+function optionsOf(raw, commandGroup) {
+  const upgrades = (raw.command ?? []).filter((cmd) => cmd.exclusive);
+  return [
+    ...collectActive(raw.options),
+    ...collectActive(upgrades),
+    ...commandGroup.flatMap((cmd) =>
+      collectActive(cmd.options).filter(findRule),
+    ),
+  ];
+}
+
+/**
  * One unit of an Old World Builder list as the app's list format
  * @param {import("./types").OwbUnit} raw
  * @param {import("../types").UnitCategory} category
@@ -257,13 +277,12 @@ export function checkOwbList(json) {
 function owbUnit(raw, category, composition) {
   // an exclusive "command" entry is an upgrade the unit picks one of (a
   // Renegade Crowns character's Infamous Origin), not a model
-  const upgrades = (raw.command ?? []).filter((cmd) => cmd.exclusive);
-  const options = [...collectActive(raw.options), ...collectActive(upgrades)];
-  const listed = rulesTextOf(raw, composition, []);
-  const mount = raw.mounts?.find?.((m) => m.active)?.name_en;
   const commandGroup = (raw.command ?? []).filter(
     (cmd) => cmd.active && !cmd.exclusive,
   );
+  const options = optionsOf(raw, commandGroup);
+  const listed = rulesTextOf(raw, composition, []);
+  const mount = raw.mounts?.find?.((m) => m.active)?.name_en;
   return {
     id: raw.id || "unknown",
     // checkOwbList made sure every unit has one

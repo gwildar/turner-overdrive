@@ -183,11 +183,7 @@
       "items": [],
       "lores": [],
       "specialRules": {
-        "name_en": "Drunken, Fast Cavalry, Horde, Mark of Chaos Undivided, Move Through Cover, Open Order, Primal Fury, Skirmishers, Stomp Attacks (1), Swiftstride, Warband",
-        "name_cn": "醉酒, 快速骑兵, 部群, 混沌无分之印, 穿行掩体, 开放阵型, 原始狂怒, 散兵, 践踏攻击(1), 快速行进, 战帮",
-        "name_de": "Betrunken, Wendige Kavallerie, Horde, Mal des Ungeteilten Chaos, Durch Deckung bewegen, Offene Ränge, Urwut, Plänkler, Stampfattacken (1), Schnelle Bewegung, Kriegerschar",
-        "name_es": "",
-        "name_fr": "Ivres, Cavalerie Rapide, Horde, Marque du Chaos Universel, Mouvement à Couvert, Ordre Dispersé, Fureur Primale, Tirailleurs, Attaques de Piétinement (1), Rapide, Bande de Guerre"
+        "name_en": "Drunken, Fast Cavalry, Primal Fury, Swiftstride"
       },
       "strength": 5
     }

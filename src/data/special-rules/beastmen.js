@@ -179,6 +179,7 @@ const RULES = [
   {
     id: "the sons of ghorros",
     displayName: "The Sons of Ghorros",
+    statMods: { WS: 1, Ld: 1 },
     description:
       "Army building: 0-1 Centigor Herd may be Sons of Ghorros (+2 pts per model): +1 WS and Ld (max 10) and Armour Bane (1).",
     passive: true,

@@ -1,0 +1,85 @@
+import { describe, it, expect } from "vitest";
+import { armyFromList } from "../parsers/army-from-list.js";
+
+/**
+ * A one-unit list: the unit with the rules and items the list gives it
+ * @param {string} army
+ * @param {string} id - its unit key
+ * @param {object} kit
+ * @param {string[]} [kit.rules] - as listed
+ * @param {string[]} [kit.items] - magic items, by name
+ * @param {string} [kit.composition]
+ */
+const listed = (army, id, { rules = [], items = [], composition = "" }) =>
+  armyFromList({
+    format: "list",
+    name: "test",
+    army,
+    composition,
+    points: 100,
+    units: [
+      {
+        id: `${id}.1`,
+        name: id,
+        category: "core",
+        strength: 10,
+        points: 100,
+        equipment: [],
+        armour: [],
+        options: [],
+        rules,
+        items: items.map((name) => ({ name, type: "enchanted-item" })),
+        mount: null,
+        command: [],
+        lores: [],
+        activeLore: null,
+        wizardLevel: null,
+        detachments: [],
+      },
+    ],
+  }).units[0];
+
+/**
+ * A characteristic of the unit's first profile
+ * @param {import("../types").Unit} u
+ * @param {string} stat
+ */
+const stat = (u, stat) => /** @type {any} */ (u.stats[0])[stat];
+
+// Rules and items that change a unit's characteristics for the whole game
+// change its profile (tow.whfb.app)
+describe("a rule that changes a characteristic", () => {
+  it("Campaign Yeomen: Weapon Skill 3, and Veteran", () => {
+    const u = listed("bretonnia", "men-at-arms", {
+      rules: ["Campaign Yeomen"],
+    });
+    for (const line of u.stats) expect(line.WS, line.Name).toBe("3");
+    expect(u.specialRules.map((r) => r.id)).toContain("veteran");
+  });
+
+  it("The Sons of Ghorros: +1 Weapon Skill and Leadership", () => {
+    const plain = listed("beastmen", "centigor-herd", {});
+    const sons = listed("beastmen", "centigor-herd", {
+      rules: ["The Sons of Ghorros"],
+    });
+    expect(Number(stat(sons, "WS"))).toBe(Number(stat(plain, "WS")) + 1);
+    expect(Number(stat(sons, "Ld"))).toBe(Number(stat(plain, "Ld")) + 1);
+  });
+
+  it("Cult of the Carrion Crow: +1 Toughness", () => {
+    const plain = listed("warriors-of-chaos", "chaos-lord", {});
+    const crow = listed("warriors-of-chaos", "chaos-lord", {
+      rules: ["Cult of the Carrion Crow"],
+    });
+    expect(Number(stat(crow, "T"))).toBe(Number(stat(plain, "T")) + 1);
+  });
+
+  it("Aspect of the Bear: +1 Strength and Toughness", () => {
+    const plain = listed("wood-elves", "glade-captain", {});
+    const bear = listed("wood-elves", "glade-captain", {
+      items: ["Aspect of the Bear"],
+    });
+    expect(Number(stat(bear, "S"))).toBe(Number(stat(plain, "S")) + 1);
+    expect(Number(stat(bear, "T"))).toBe(Number(stat(plain, "T")) + 1);
+  });
+});

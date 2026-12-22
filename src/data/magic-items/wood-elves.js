@@ -419,7 +419,7 @@ const ITEMS = [
     effect:
       "Alter Kindred. Infantry or cavalry only. +1 Strength and +1 Toughness.",
     phases: ["passive"],
-    strengthMod: "+1",
+    statMods: { S: 1, T: 1 },
     grantsRules: ["aspect of the bear"],
   },
   {

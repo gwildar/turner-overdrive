@@ -20,22 +20,48 @@ export function wizardLevelIn(text) {
 }
 
 /**
+ * The core lores its data gives a unit the list makes a Wizard (a level or
+ * a lore): those it may choose from, not an army's own lore (that gives
+ * signature spells only). The list's own come first, in its order (the
+ * first is the lore a Troll Hag starts on)
+ * @param {import("../../types").ListUnit} unit
+ * @param {import("../../data/types").UnitProfile[]} stats - its profiles
+ * @returns {string[]}
+ */
+function dataLoresOf(unit, stats) {
+  if (unit.lores.length === 0 && unit.wizardLevel == null) return [];
+  const keys = stats
+    .flatMap((p) => p.magic ?? [])
+    .map((m) => LORE_NAME_TO_KEY[m] ?? m)
+    .filter((k) => LORES[k] && !LORES[k].signatureOnly);
+  return [...new Set([...unit.lores.filter((l) => keys.includes(l)), ...keys])];
+}
+
+/**
  * The unit's lores: a rule's that names them (Cursed Coven, Vortex of
- * Souls), else its list's;
+ * Souls); else, if the list makes it a Wizard (a level or a lore), its
+ * data's, or its list's when the data gives it none (a Wizard by option);
  * a bound-spell engine's (Engine of the Gods, Solar Engine); each as the
  * chosen rules version names it ("naggaroth" → "naggaroth-renegade")
  * @param {import("../../types").ListUnit} unit
- * @param {any[]} specialRules
- * @param {string} kitText - equipment and rules text
+ * @param {object} read - what's been read of it so far
+ * @param {any[]} read.specialRules
+ * @param {string} read.kitText - equipment and rules text
+ * @param {import("../../data/types").UnitProfile[]} read.stats - its profiles
  * @param {Record<string, string>} loreRemaps
  */
-function loresOf(unit, specialRules, kitText, loreRemaps) {
+function loresOf(unit, { specialRules, kitText, stats }, loreRemaps) {
   const ruleLores = specialRules
     .map(
       (r) => (r.spells ?? findRule(r.id ?? r.displayName ?? "")?.spells)?.lores,
     )
     .find(Boolean);
-  const lores = ruleLores ? [...ruleLores] : [...unit.lores];
+  const fromData = dataLoresOf(unit, stats);
+  const lores = ruleLores
+    ? [...ruleLores]
+    : fromData.length > 0
+      ? fromData
+      : [...unit.lores];
   const text = kitText.toLowerCase();
   for (const [name, lore] of [
     ["engine of the gods", "engine-of-the-gods"],
@@ -81,10 +107,19 @@ const HAT_LORES = Object.keys(LORES).filter(
  * @param {import("../../types").ResolvedRule[]} read.specialRules
  * @param {string} read.kitText - its equipment and rules, as text
  * @param {any} read.spellSelectionMode - set here: wizardingHat, spellLimit
+ * @param {import("../../data/types").UnitProfile[]} read.stats - its profiles
  * @param {import("../resolve.js").Ruleset} ruleset
  */
-function castingOf(u, { specialRules, kitText, spellSelectionMode }, ruleset) {
-  const lores = loresOf(u, specialRules, kitText, ruleset.loreRemaps);
+function castingOf(
+  u,
+  { specialRules, kitText, spellSelectionMode, stats },
+  ruleset,
+) {
+  const lores = loresOf(
+    u,
+    { specialRules, kitText, stats },
+    ruleset.loreRemaps,
+  );
   const hatWizard = spellSelectionMode.wizardingHat && lores.length === 0;
   if (hatWizard) lores.push(...HAT_LORES);
   else spellSelectionMode.wizardingHat = false;
@@ -121,11 +156,12 @@ export function withLores(lores, magic, ruleset) {
  * @param {any[]} read.magicItems
  * @param {string[]} read.equipment
  * @param {string} read.rulesText - its rules and options, as text
+ * @param {import("../../data/types").UnitProfile[]} read.stats - its profiles
  * @param {import("../resolve.js").Ruleset} ruleset
  */
 export function magicOf(
   u,
-  { specialRules, magicItems, equipment, rulesText },
+  { specialRules, magicItems, equipment, rulesText, stats },
   ruleset,
 ) {
   const spellSelectionMode = deriveSpellSelectionMode(magicItems, specialRules);
@@ -135,21 +171,23 @@ export function magicOf(
       specialRules,
       kitText: [...equipment, rulesText].join(", "),
       spellSelectionMode,
+      stats,
     },
     ruleset,
   );
+  // with those an item lets it also know (Da Hag's Brew: Troll Magic)
+  const withItems =
+    isCaster && !hatWizard
+      ? withLores(
+          lores,
+          magicItems.flatMap((i) => i.magic ?? []),
+          ruleset,
+        )
+      : lores;
   return {
     isCaster,
     wizardLevel: hatWizard ? 1 : isCaster ? u.wizardLevel : null,
-    // with those an item lets it also know (Da Hag's Brew: Troll Magic)
-    lores:
-      isCaster && !hatWizard
-        ? withLores(
-            lores,
-            magicItems.flatMap((i) => i.magic ?? []),
-            ruleset,
-          )
-        : lores,
+    lores: withItems,
     spellSelectionMode,
     activeLore: u.activeLore || null,
     factionLores: factionLoresOf(rulesText, ruleset.loreRemaps),

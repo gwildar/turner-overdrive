@@ -77,7 +77,6 @@ const SUPPLEMENT = {
           Ld: "7",
           WS: "4",
           Name: "K'daai Fireborn",
-          Regen: "5+",
         },
         {
           A: "4",
@@ -90,7 +89,6 @@ const SUPPLEMENT = {
           Ld: "8",
           WS: "4",
           Name: "Manburner",
-          Regen: "5+",
         },
       ],
     },
@@ -107,7 +105,6 @@ const SUPPLEMENT = {
         WS: "10",
         Name: "Bloodthirster",
         as: 5,
-        "Magic-Res": "-2",
         "Impact-Hits": "D3",
         Fly: "10",
         rules: [
@@ -185,7 +182,6 @@ const SUPPLEMENT = {
         WS: "5",
         Name: "Flesh Hound",
         as: 6,
-        "Magic-Res": "-2",
         rules: [
           "Armour Bane (1)",
           "Close Order",
@@ -214,7 +210,6 @@ const SUPPLEMENT = {
         Ld: "9",
         WS: "6",
         Name: "Great Unclean One",
-        Regen: "5+",
         Stomps: "D3+1",
         rules: [
           "Close Order",
@@ -656,7 +651,6 @@ const SUPPLEMENT = {
           Ld: "-",
           WS: "-",
           Name: "Black Coach",
-          Regen: "6+",
           "Impact-Hits": "D6+2",
           AS: "4",
           equipment: [],
@@ -672,7 +666,6 @@ const SUPPLEMENT = {
           Ld: "5",
           WS: "3",
           Name: "Wraith (x1)",
-          Regen: "6+",
           equipment: ["Spectral scythe"],
         },
         {
@@ -686,7 +679,6 @@ const SUPPLEMENT = {
           Ld: "-",
           WS: "3",
           Name: "Nightmares (x2)",
-          Regen: "6+",
           equipment: ["hand weapon"],
         },
       ],
@@ -703,7 +695,6 @@ const SUPPLEMENT = {
         Ld: "9",
         WS: "7",
         Name: "Vampire Count",
-        Regen: "5+",
         rules: [
           "Dark Vitality",
           "Flammable",
@@ -730,7 +721,6 @@ const SUPPLEMENT = {
         WS: "7",
         Name: "Daemon Prince",
         as: 4,
-        Regen: "5+",
         rules: [
           "Chaos Armour",
           "Daemonic",
@@ -756,7 +746,6 @@ const SUPPLEMENT = {
       id: "monstrous-ranks",
       displayName: "Monstrous Ranks",
       aliases: ["monstrous ranks"],
-      passive: true,
       description:
         "All Ogre Kingdoms Monstrous Infantry (except Yhetees) gain the Press of Battle and Massed Infantry special rules.",
       phases: [],
@@ -775,7 +764,6 @@ const SUPPLEMENT = {
       id: "born-of-fire",
       displayName: "Born of Fire",
       aliases: ["born of fire"],
-      passive: true,
       description:
         "K'daai Fireborn have a 3+ Ward save against any wounds suffered that were caused by an attack that has the Flaming Attacks special rule.",
       phases: [],
@@ -788,7 +776,6 @@ const SUPPLEMENT = {
       id: "altar of khaine",
       displayName: "Altar of Khaine",
       joinRules: { mayJoin: ["witch-elves"] },
-      passive: true,
       description:
         "A Death Hag on a Cauldron of Blood may join a unit of Witch Elves. (Renegade Legacy Pack v1.5)",
       phases: [],
@@ -800,7 +787,6 @@ const SUPPLEMENT = {
       id: "murderous-v1.5",
       displayName: "Murderous",
       aliases: ["Murderous {renegade}"],
-      passive: true,
       description:
         "In the first round of combat, a model with this special rule may re-roll any rolls To Wound of a natural 1. Only applies to non-magical weapons. Does not apply to a model's mount. (Renegade Legacy Pack v1.5)",
       phases: ["choose-fight"],
@@ -811,7 +797,6 @@ const SUPPLEMENT = {
       id: "cold blooded-v1.5",
       displayName: "Cold Blooded",
       aliases: ["cold blooded {renegade}"],
-      passive: true,
       description:
         "When making a Leadership or Break test, roll an extra D6 and discard the highest result. (Renegade Legacy Pack v1.5)",
       phases: ["command", "rally", "choose-fight"],
@@ -848,7 +833,6 @@ const SUPPLEMENT = {
       id: "dark-vitality",
       displayName: "Dark Vitality",
       aliases: ["dark vitality"],
-      passive: true,
       description:
         "A Vampire Count or Vampire Thrall Wizard with this special rule may wear armour or carry a shield without penalty — they may Cast and Dispel as normal.",
       phases: [],

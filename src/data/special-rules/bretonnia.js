@@ -223,7 +223,6 @@ const RULES = [
     displayName: "Retinue of the Saints",
     description:
       "Army may include one Grail Reliquae per character or unit with the Grail Vow.",
-    passive: true,
     phases: [],
   },
   {
@@ -252,7 +251,6 @@ const RULES = [
   {
     id: "blessed triptych",
     displayName: "Blessed Triptych",
-    passive: true,
     description: "Carried by the Grail Monk: his unit gains Stubborn.",
     grantsRules: ["stubborn"],
     phases: [],
@@ -261,7 +259,6 @@ const RULES = [
     id: "campaign yeomen",
     displayName: "Campaign Yeomen",
     aliases: ["'campaign yeomen'"],
-    passive: true,
     statSets: { WS: 3 },
     grantsRules: ["veteran"],
     description:
@@ -278,7 +275,6 @@ const RULES = [
   {
     id: "questing heroes",
     displayName: "Questing Heroes",
-    passive: true,
     description:
       "Questing Host: characters with a Chivalrous Vow may swear a Noble Pledge of Honour, and units with a Chivalrous Vow a Knightly Pledge of Honour. A unit that has lost the Blessing of the Lady regains it as soon as it completes its Pledge of Honour.",
     phases: [],

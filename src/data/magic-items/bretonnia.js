@@ -400,7 +400,6 @@ const ITEMS = [
     points: 5,
     effect: "Challenges issued by the bearer cannot be refused.",
     phases: ["combat"],
-    extremely: true,
   },
   {
     name: "Silver Mirror",
@@ -422,7 +421,6 @@ const ITEMS = [
     effect: "Single use. Add +2 to a single Casting roll.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
-    extremely: true,
   },
   {
     name: "Prayer Icon of Quenelles",

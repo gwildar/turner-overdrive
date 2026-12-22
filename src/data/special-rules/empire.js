@@ -36,7 +36,6 @@ const RULES = [
     displayName: "Feel No Pain",
     description:
       "6+ Ward save against wounds from non-magical enemy attacks; 5+ against those of Strength 5 or higher.",
-    passive: true,
     phases: [],
     ward: "6+ (5+ vs non-magical S5+)",
   },
@@ -52,7 +51,6 @@ const RULES = [
     displayName: "Symbol of Might",
     description:
       'A Lector of Sigmar on the War Altar has a 12" Command range (18" if General).',
-    passive: true,
     phases: [],
   },
   {
@@ -77,7 +75,6 @@ const RULES = [
     id: "the witch",
     displayName: "The Witch",
     grantsRules: ["Hatred (enemy Wizards)", "Magic Resistance (-2)"],
-    passive: true,
     phases: [],
   },
   {
@@ -86,7 +83,6 @@ const RULES = [
     id: "the revenant",
     displayName: "The Revenant",
     grantsRules: ["Hatred (Undead models)", "Flaming Attacks"],
-    passive: true,
     phases: [],
   },
   {
@@ -98,7 +94,6 @@ const RULES = [
       "Hatred (Warriors of Chaos & Beasts of Chaos)",
       "Magic Resistance (-1)",
     ],
-    passive: true,
     phases: [],
   },
   {
@@ -107,7 +102,6 @@ const RULES = [
     id: "the daemon",
     displayName: "The Daemon",
     grantsRules: ["Hatred (Daemonic models)", "Magical Attacks"],
-    passive: true,
     phases: [],
   },
   {
@@ -147,7 +141,6 @@ const RULES = [
     displayName: "Nuln State Troops",
     description:
       "Army building: a regimental unit of (Veteran) State Troops with halberds plus 1-2 detachments of State Missile Troops (handguns) and/or Swordsmen (hand weapons and shields). Detachments may upgrade a Sergeant for free.",
-    passive: true,
     phases: [],
   },
   {
@@ -179,7 +172,6 @@ const RULES = [
     displayName: "Zealot",
     joinRules: { joinsOnly: ["fanatical zeal"] },
     description: "Can only join a unit with the Fanatical Zeal rule.",
-    passive: true,
     phases: [],
   },
   {
@@ -188,7 +180,6 @@ const RULES = [
     joinRules: { admits: ["lector-of-sigmar", "priest-of-sigmar"] },
     description:
       "Can only be joined by a Lector or Priest of Sigmar, who becomes Unbreakable while with the unit.",
-    passive: true,
     phases: [],
   },
   {
@@ -202,7 +193,6 @@ const RULES = [
     id: "blessings of ulric",
     displayName: "Blessings of Ulric",
     description: "6+ Ward save against wounds from Flaming Attacks.",
-    passive: true,
     phases: [],
     ward: "6+ (Flaming Attacks)",
   },

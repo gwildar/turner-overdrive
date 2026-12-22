@@ -42,7 +42,6 @@ const SUPPLEMENT = {
           Ld: "7",
           WS: "4",
           Name: "K'daai Fireborn",
-          Regen: "5+",
           as: 5,
         },
         {
@@ -56,7 +55,6 @@ const SUPPLEMENT = {
           Ld: "8",
           WS: "4",
           Name: "Manburner",
-          Regen: "5+",
           as: 5,
         },
       ],
@@ -521,7 +519,6 @@ const SUPPLEMENT = {
       displayName: "Blackshard Armour",
       description:
         "Improves armour value by 1, and a 5+ Ward save against wounds from Flaming Attacks. A Wizard with this rule may wear armour without penalty.",
-      passive: true,
       phases: [],
       ward: "5+ (Flaming Attacks)",
       armourMod: -1,
@@ -610,7 +607,6 @@ const SUPPLEMENT = {
       name: "Mantle of Stone",
       type: "talisman",
       points: 30,
-      maxPerModel: 1,
       effect: "0-1 per model. +1 Toughness, -1 Initiative.",
       phases: ["passive"],
     },

@@ -3,7 +3,6 @@ const RULES = [
   {
     id: "dark runes",
     displayName: "Dark Runes",
-    passive: true,
     description:
       "5+ Ward save against any wound caused by a non-magical attack.",
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
@@ -70,7 +69,6 @@ const RULES = [
       note: "Cursed Coven: choose 1 spell from the selected lore.",
     },
     displayName: "Cursed Coven",
-    passive: true,
     description:
       "The unit knows one spell from Dark Magic or Daemonology (chosen before deployment). Power Level is 2 (US 10+ with Master), 1 (US ≤9 with Master), or 0 (no Master).",
     phases: [],
@@ -92,7 +90,6 @@ const RULES = [
   {
     id: "forbidden poisons",
     displayName: "Forbidden Poisons",
-    passive: true,
     description:
       "Khainite Assassin may select one poison: Black Lotus, Dark Venom, or Manbane.",
     phases: [],
@@ -100,7 +97,6 @@ const RULES = [
   {
     id: "gifts of khaine",
     displayName: "Gifts of Khaine",
-    passive: true,
     description:
       "Death Hag selects one gift: Cry of War, Rune of Khaine (Extra Attacks +D3), or Witchbrew.",
     // The list choice, not a rule in play: the gift taken shows on its own

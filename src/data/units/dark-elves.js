@@ -136,7 +136,6 @@ const UNITS = {
       WS: "5",
       Name: "Bloodwrack Medusa",
       as: 6,
-      "Magic-Res": "-1",
       rules: [
         "Close Order",
         "Elven Reflexes",
@@ -187,7 +186,6 @@ const UNITS = {
         Ld: "-",
         WS: "-",
         Name: "Bloodwrack Shrine",
-        "Magic-Res": "-1",
         "Impact-Hits": "D6+1",
         AS: "4",
         equipment: [],
@@ -203,7 +201,6 @@ const UNITS = {
         Ld: "8",
         WS: "4",
         Name: "Shrinekeeper (x2)",
-        "Magic-Res": "-1",
         equipment: ["Cavalry spears"],
       },
       {
@@ -217,7 +214,6 @@ const UNITS = {
         Ld: "-",
         WS: "5",
         Name: "Bloodwrack Medusa",
-        "Magic-Res": "-1",
         equipment: ["Cavalry spear", "petrifying gaze"],
       },
     ],
@@ -241,7 +237,6 @@ const UNITS = {
       Name: "Cauldron of Blood",
       "Impact-Hits": "D6+1",
       as: 4,
-      "Magic-Res": "-1",
       rules: [
         "Altar of Khaine",
         "Blessings of Khaine",
@@ -1277,7 +1272,6 @@ const UNITS = {
         WS: "4",
         Name: "War Hydra",
         AS: "5",
-        Regen: "5+",
         Stomps: "D3",
         equipment: [
           "Wicked claws",
@@ -1296,7 +1290,6 @@ const UNITS = {
         Ld: "8",
         WS: "4",
         Name: "Beastmaster Handlers (x2)",
-        Regen: "5+",
         equipment: ["Hand weapons", "whips"],
       },
     ],
@@ -1383,7 +1376,6 @@ const UNITS = {
         Name: "Cauldron of Blood",
         AS: "4",
         "Impact-Hits": "D6+1",
-        "Magic-Res": "-1",
         equipment: [],
       },
       {
@@ -1397,7 +1389,6 @@ const UNITS = {
         Ld: "9",
         WS: "4",
         Name: "Witch Elf Crew (x2)",
-        "Magic-Res": "-1",
         equipment: ["Two hand weapons"],
       },
     ],

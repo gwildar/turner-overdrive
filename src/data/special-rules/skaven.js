@@ -26,7 +26,6 @@ const RULES = [
     displayName: "Weapon Team Leadership",
     description:
       "Within 3\" of its parent unit, +Ld equal to that unit's current Rank Bonus (max 10).",
-    passive: true,
     phases: [],
   },
   {

@@ -27,7 +27,6 @@ const SUPPLEMENT = {
         WS: "10",
         Name: "Bloodthirster",
         as: 4,
-        "Magic-Res": "-2",
         "Impact-Hits": "D3+1",
         Fly: "10",
         rules: [
@@ -63,7 +62,6 @@ const SUPPLEMENT = {
         WS: "7",
         Name: "Herald of Khorne",
         as: 5,
-        "Magic-Res": "-1",
         rules: [
           "Daemonic",
           "Daemons of Khorne",
@@ -143,7 +141,6 @@ const SUPPLEMENT = {
           WS: "5",
           Name: "Bloodletter",
           as: 6,
-          "Magic-Res": "-1",
           "Impact-Hits": "2",
           armourMod: 1,
         },
@@ -159,7 +156,6 @@ const SUPPLEMENT = {
           WS: "5",
           Name: "Bloodreaper",
           as: 6,
-          "Magic-Res": "-1",
           armourMod: 1,
         },
         {
@@ -174,7 +170,6 @@ const SUPPLEMENT = {
           WS: "4",
           Name: "Juggernaut of Khorne",
           as: 6,
-          "Magic-Res": "-1",
           armourMod: 1,
         },
       ],
@@ -206,7 +201,6 @@ const SUPPLEMENT = {
           WS: "5",
           Name: "Bloodletter",
           as: 5,
-          "Magic-Res": "-1",
         },
         {
           A: "2",
@@ -220,7 +214,6 @@ const SUPPLEMENT = {
           WS: "5",
           Name: "Bloodreaper",
           as: 5,
-          "Magic-Res": "-1",
         },
       ],
     },
@@ -237,7 +230,6 @@ const SUPPLEMENT = {
         WS: "5",
         Name: "Flesh Hound",
         as: 5,
-        "Magic-Res": "-2",
         rules: [
           "Armour Bane (1)",
           "Close Order",
@@ -371,7 +363,6 @@ const SUPPLEMENT = {
         Ld: "9",
         WS: "6",
         Name: "Great Unclean One",
-        Regen: "5+",
         Stomps: "D3+1",
         rules: [
           "Close Order",
@@ -404,7 +395,6 @@ const SUPPLEMENT = {
         Ld: "8",
         WS: "5",
         Name: "Herald of Nurgle",
-        Regen: "6+",
         rules: [
           "Daemon of Nurgle",
           "Daemonic",
@@ -445,7 +435,6 @@ const SUPPLEMENT = {
           Ld: "7",
           WS: "3",
           Name: "Plaguebearer",
-          Regen: "6+",
         },
         {
           A: "2",
@@ -458,7 +447,6 @@ const SUPPLEMENT = {
           Ld: "7",
           WS: "3",
           Name: "Plagueridden",
-          Regen: "6+",
         },
       ],
     },
@@ -474,7 +462,6 @@ const SUPPLEMENT = {
         Ld: "7",
         WS: "3",
         Name: "Beast of Nurgle",
-        Regen: "5+",
         rules: [
           "Attention Seeker",
           "Close Order",
@@ -525,7 +512,6 @@ const SUPPLEMENT = {
           Ld: "7",
           WS: "3",
           Name: "Plaguebearer",
-          Regen: "5+",
           Fly: "9",
         },
         {
@@ -539,7 +525,6 @@ const SUPPLEMENT = {
           Ld: "7",
           WS: "3",
           Name: "Plagueridden",
-          Regen: "5+",
           Fly: "9",
         },
         {
@@ -553,7 +538,6 @@ const SUPPLEMENT = {
           Ld: "-",
           WS: "3",
           Name: "Rot Fly",
-          Regen: "5+",
           Fly: "9",
         },
       ],
@@ -1083,7 +1067,6 @@ const SUPPLEMENT = {
         WS: "7",
         Name: "Daemon Prince",
         as: 4,
-        Regen: "5+",
         rules: [
           "Chaos Armour",
           "Daemonic",
@@ -1202,7 +1185,6 @@ const SUPPLEMENT = {
       id: "singular essence",
       displayName: "Singular Essence",
       description: "Automatically passes Panic tests.",
-      passive: true,
       phases: [],
     },
     {
@@ -1232,7 +1214,6 @@ const SUPPLEMENT = {
       id: "locus of fecundity",
       displayName: "Locus of Fecundity",
       description: "The Herald and any unit it joins gain Regeneration (5+).",
-      passive: true,
       phases: [],
     },
     {
@@ -1287,7 +1268,6 @@ const SUPPLEMENT = {
       name: "Many Arms",
       type: "enchanted-item",
       points: 30,
-      maxPerModel: 2,
       effect: "0-2 per model. +1 Attacks.",
       phases: ["combat"],
     },
@@ -1295,7 +1275,6 @@ const SUPPLEMENT = {
       name: "Chromatic Tome",
       type: "arcane-item",
       points: 20,
-      maxPerModel: 1,
       effect:
         "0-1 per Wizard. Knows one more spell than normal for their Level (doesn't raise the Level).",
       phases: ["passive"],

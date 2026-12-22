@@ -1036,7 +1036,6 @@ const SUPPLEMENT = {
       displayName: "Aquatic",
       description:
         "Treats water features as open ground. Partial cover while at least half the unit is within a water feature.",
-      passive: true,
       phases: [],
     },
     {

@@ -225,7 +225,6 @@ const UNITS = {
       WS: "3",
       Name: "Common Troll",
       as: 6,
-      Regen: "5+",
       rules: [
         "Armour Bane (1)",
         "Close Order",
@@ -1517,7 +1516,6 @@ const UNITS = {
       WS: "3",
       Name: "River Troll",
       as: 6,
-      Regen: "5+",
       rules: [
         "Armour Bane (1)",
         "Close Order",
@@ -1619,8 +1617,6 @@ const UNITS = {
       WS: "3",
       Name: "Stone Troll",
       as: 6,
-      Regen: "5+",
-      "Magic-Res": "-1",
       rules: [
         "Armour Bane (1)",
         "Armoured Hide (1)",
@@ -1735,7 +1731,6 @@ const UNITS = {
       WS: "3",
       Name: "Troll Hag",
       as: 5,
-      Regen: "5+",
       Stomps: "D6",
       rules: [
         "Close Order",

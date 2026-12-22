@@ -169,7 +169,6 @@ const ITEMS = [
     effect:
       "Extremely Common. 0-1 per model. Single use. The bearer (but not their mount) can re-roll any failed rolls To Hit and/or To Wound made during the Combat phase.",
     phases: ["combat"],
-    extremely: true,
   },
   // Arcane Items
   {
@@ -200,7 +199,6 @@ const ITEMS = [
     effect:
       "Extremely Common. Any enemy model that directs its attacks against the owner during the Combat phase suffers a -1 modifier to its rolls To Hit.",
     phases: ["combat"],
-    extremely: true,
   },
   {
     name: "Seal of Xing Po",
@@ -210,7 +208,6 @@ const ITEMS = [
       "Extremely Common. 0-1 per model. The bearer may discard two randomly generated spells and instead select two signature spells from the Lore of Yang or the Lore of Yin.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
-    extremely: true,
   },
   {
     name: "Scrolls of Wei-jin",
@@ -229,7 +226,6 @@ const ITEMS = [
       "Extremely Common. The owner knows one more spell than is normal for their Level of Wizardry. This does not increase the Wizard's Level.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
-    extremely: true,
   },
   // Enchanted Items
   {
@@ -260,7 +256,6 @@ const ITEMS = [
     effect:
       "Extremely Common. The bearer causes Terror. The bearer may re-roll any rolls To Wound of a natural 1 against enemy models that are 'Daemonic' or 'Undead'.",
     phases: ["combat"],
-    extremely: true,
   },
   {
     name: "Ring of Jet",
@@ -288,7 +283,6 @@ const ITEMS = [
     points: 20,
     effect: "Extremely Common. 0-1 per model. Single use. Breath weapon.",
     phases: ["combat"],
-    extremely: true,
   },
   // Magic Standards
   {

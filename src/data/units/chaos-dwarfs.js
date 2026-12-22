@@ -505,7 +505,6 @@ const UNITS = {
         Ld: "7",
         WS: "4",
         Name: "K'daai Fireborn",
-        Regen: "5+",
       },
       {
         A: "4",
@@ -518,7 +517,6 @@ const UNITS = {
         Ld: "8",
         WS: "4",
         Name: "Manburner",
-        Regen: "5+",
       },
     ],
   },
@@ -534,7 +532,6 @@ const UNITS = {
       Ld: "-",
       WS: "4",
       Name: "Lammasu",
-      "Magic-Res": "-3",
       Stomps: "D3",
       Fly: "9",
       rules: [

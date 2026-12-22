@@ -53,7 +53,6 @@ const RULES = [
   {
     id: "stone skeleton",
     displayName: "Stone Skeleton",
-    passive: true,
     phases: [
       {
         subPhaseId: "choose-fight",
@@ -82,7 +81,6 @@ const RULES = [
     id: "largely insignificant",
     displayName: "Largely Insignificant",
     joining: "unit",
-    passive: true,
     phases: [],
     description:
       "Unit never causes friendly Panic tests. Cannot be joined by a character without this rule.",
@@ -90,7 +88,6 @@ const RULES = [
   {
     id: "running with the pack",
     displayName: "Running with the Pack",
-    passive: true,
     phases: [],
     description:
       "Hunter joining Sabretusks gains Swiftstride. Sabretusks lose Impetuous while the Hunter remains.",
@@ -107,7 +104,6 @@ const RULES = [
     id: "bellowers and musicians",
     displayName: "Bellowers & Musicians",
     aliases: ["bellowers & musicians"],
-    passive: true,
     phases: [],
     description:
       "Ogre musicians are Bellowers who use their voice instead of instruments. Function as standard musicians.",

@@ -71,7 +71,6 @@ const RULES = [
     id: "vortex of souls",
     spells: { lores: ["vortex-of-souls"] },
     displayName: "Vortex of Souls",
-    passive: true,
     description:
       'May cast Light of Death (Magic Missile, 7+, 36") or Light of Protection (Enchantment, 8+, Self, Remains in Play) as bound spells with Power Level 2. Light of Protection immediately expires if Light of Death is cast.',
     phases: [],
@@ -231,7 +230,6 @@ const RULES = [
     displayName: "Settra the Great",
     description:
       'Settra must be the General and the Hierophant. Command range 18".',
-    passive: true,
     phases: [],
   },
   {
@@ -250,7 +248,6 @@ const RULES = [
     displayName: "Battle Wizards",
     description:
       "Barrow Kingdoms: Liche Priests may also know spells from the Battle Magic and Dark Magic Lores.",
-    passive: true,
     phases: [],
   },
   {
@@ -282,7 +279,6 @@ const RULES = [
     displayName: "Vassals of the Great Land",
     description:
       "Barrow Kingdoms: all Royal Heralds gain the Honour Thy King special rule, whatever the game type or army size, even if not the General. The General may be mounted on a Necrolith Bone Dragon.",
-    passive: true,
     phases: [],
   },
 

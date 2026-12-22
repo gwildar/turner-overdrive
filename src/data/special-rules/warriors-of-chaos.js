@@ -3,7 +3,6 @@ const RULES = [
   {
     id: "warriors duel",
     displayName: "Warriors' Duel",
-    passive: true,
     phases: [],
     description:
       "Before the first-turn roll-off, either player may propose a Warriors' Duel. Each side nominates one champion (infantry or cavalry, exactly 1 Wound). Champions fight in a challenge until one falls — the winner's army takes the first turn. If both fall simultaneously, revert to a standard roll-off. If the opponent declines, Wolves of the Sea automatically takes the first turn.",
@@ -31,7 +30,6 @@ const RULES = [
     joinRules: { joinsOnly: ["dark pawns"] },
     description:
       "Cannot be your General and can only join a unit with the Dark Pawns rule.",
-    passive: true,
     phases: [],
   },
   {
@@ -74,7 +72,6 @@ const RULES = [
     id: "relentless warriors",
     displayName: "Relentless Warriors",
     description: "6+ Ward save against wounds from non-magical enemy attacks.",
-    passive: true,
     phases: [],
     ward: "6+ (non-magical)",
   },
@@ -136,7 +133,6 @@ const RULES = [
     displayName: "Handler",
     description:
       "Deploys with its Chaos Warhounds unit and can't leave it. Unless fleeing, friendly Chaos Warhound units within its Command range may use its Leadership.",
-    passive: true,
     phases: [],
   },
   {

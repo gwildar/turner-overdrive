@@ -34,7 +34,6 @@ const UNITS = {
         WS: "-",
         Name: "Anvil of Doom",
         as: 3,
-        "Magic-Res": "-3",
         equipment: [],
       },
       {
@@ -49,7 +48,6 @@ const UNITS = {
         WS: "6",
         Name: "Forgefather & Anvil Guard",
         as: 3,
-        "Magic-Res": "-3",
         equipment: ["Hand weapons", "heavy armour", "shields"],
       },
     ],
@@ -81,7 +79,6 @@ const UNITS = {
         WS: "-",
         Name: "Bolt Thrower",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["Bolt thrower"],
       },
       {
@@ -96,7 +93,6 @@ const UNITS = {
         WS: "3",
         Name: "Dwarf Crew",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["hand weapons", "light armour"],
       },
     ],
@@ -135,7 +131,6 @@ const UNITS = {
         Ld: "10",
         WS: "5",
         Name: "Shrine Guards",
-        "Magic-Res": "-2",
       },
       {
         A: "2",
@@ -148,7 +143,6 @@ const UNITS = {
         Ld: "10",
         WS: "6",
         Name: "Shrine Keeper",
-        "Magic-Res": "-2",
       },
     ],
   },
@@ -165,7 +159,6 @@ const UNITS = {
       WS: "5",
       Name: "Burlok Damminson",
       as: 4,
-      "Magic-Res": "-1",
       rules: [
         "Dwarf Crafted",
         "Gromril Armour",
@@ -210,7 +203,6 @@ const UNITS = {
         WS: "-",
         Name: "Cannon",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["Cannon"],
       },
       {
@@ -225,7 +217,6 @@ const UNITS = {
         WS: "3",
         Name: "Dwarf Crew",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["hand weapons", "light armour"],
       },
     ],
@@ -242,7 +233,6 @@ const UNITS = {
       Ld: "10",
       WS: "7",
       Name: "Daemon Slayer",
-      "Magic-Res": "-2",
       rules: [
         "Deathblow",
         "Gromril Weapons",
@@ -274,7 +264,6 @@ const UNITS = {
       Ld: "10",
       WS: "5",
       Name: "Doomseeker",
-      "Magic-Res": "-2",
       "Impact-Hits": "D3+1",
       rules: [
         "Deathblow",
@@ -311,7 +300,6 @@ const UNITS = {
       Ld: "10",
       WS: "6",
       Name: "Dragon Slayer",
-      "Magic-Res": "-2",
       rules: [
         "Deathblow",
         "Gromril Weapons",
@@ -357,7 +345,6 @@ const UNITS = {
         Ld: "-",
         WS: "-",
         Name: "Dwarf Cart",
-        "Magic-Res": "-1",
         "Impact-Hits": "D3",
         AS: "5",
         equipment: [],
@@ -373,7 +360,6 @@ const UNITS = {
         Ld: "8",
         WS: "4",
         Name: "Dwarf Crew (x1)",
-        "Magic-Res": "-1",
         equipment: ["Hand weapons"],
       },
       {
@@ -387,7 +373,6 @@ const UNITS = {
         Ld: "-",
         WS: "3",
         Name: "Draft Pony",
-        "Magic-Res": "-1",
         equipment: ["hand weapon"],
       },
     ],
@@ -419,7 +404,6 @@ const UNITS = {
         WS: "4",
         Name: "Dwarf Warrior",
         as: 5,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -433,7 +417,6 @@ const UNITS = {
         WS: "4",
         Name: "Veteran",
         as: 5,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -450,7 +433,6 @@ const UNITS = {
       WS: "4",
       Name: "Engineer",
       as: 4,
-      "Magic-Res": "-1",
       rules: [
         "Artillery Master",
         "Dwarf Crafted",
@@ -481,7 +463,6 @@ const UNITS = {
       WS: "4",
       Name: "Engineer Sapper",
       as: 4,
-      "Magic-Res": "-1",
       rules: [
         '"Dig In!"',
         "Dwarf Crafted",
@@ -525,7 +506,6 @@ const UNITS = {
         WS: "-",
         Name: "Flame Cannon",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["Fire thrower"],
       },
       {
@@ -540,7 +520,6 @@ const UNITS = {
         WS: "3",
         Name: "Dwarf Crew",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["hand weapons", "light armour"],
       },
     ],
@@ -571,7 +550,6 @@ const UNITS = {
         WS: "-",
         Name: "Grudge Thrower",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["Stone thrower"],
       },
       {
@@ -586,7 +564,6 @@ const UNITS = {
         WS: "3",
         Name: "Dwarf Crew",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["hand weapons", "light armour"],
       },
     ],
@@ -604,7 +581,6 @@ const UNITS = {
       WS: "4",
       Name: "Gyrobomber",
       as: 4,
-      "Magic-Res": "-1",
       "Impact-Hits": "D3+1",
       Fly: "8",
       rules: [
@@ -636,7 +612,6 @@ const UNITS = {
       WS: "4",
       Name: "Gyrocopter",
       as: 4,
-      "Magic-Res": "-1",
       "Impact-Hits": "D3",
       Fly: "9",
       rules: [
@@ -690,7 +665,6 @@ const UNITS = {
         WS: "5",
         Name: "Hammerer",
         as: 4,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -704,7 +678,6 @@ const UNITS = {
         WS: "5",
         Name: "Royal Champion",
         as: 4,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -735,7 +708,6 @@ const UNITS = {
         WS: "4",
         Name: "Warrior",
         as: 6,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -749,7 +721,6 @@ const UNITS = {
         WS: "4",
         Name: "Veteran",
         as: 6,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -790,7 +761,6 @@ const UNITS = {
         WS: "5",
         Name: "Ironbreaker",
         as: 3,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -804,7 +774,6 @@ const UNITS = {
         WS: "5",
         Name: "Ironbeard",
         as: 3,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -843,7 +812,6 @@ const UNITS = {
         WS: "4",
         Name: "Irondrake",
         as: 4,
-        "Magic-Res": "-1",
       },
       {
         A: "1",
@@ -857,7 +825,6 @@ const UNITS = {
         WS: "4",
         Name: "Ironwarden",
         as: 4,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -874,7 +841,6 @@ const UNITS = {
       WS: "7",
       Name: "King",
       as: 4,
-      "Magic-Res": "-1",
       rules: [
         "Ancestral Grudge",
         "Dwarf Crafted",
@@ -922,7 +888,6 @@ const UNITS = {
         WS: "5",
         Name: "Longbeard",
         as: 5,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -936,7 +901,6 @@ const UNITS = {
         WS: "5",
         Name: "Elder",
         as: 5,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -970,7 +934,6 @@ const UNITS = {
         WS: "4",
         Name: "Miner",
         as: 5,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -984,7 +947,6 @@ const UNITS = {
         WS: "4",
         Name: "Prospector",
         as: 5,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -1015,7 +977,6 @@ const UNITS = {
         WS: "3",
         Name: "Quarreller",
         as: 5,
-        "Magic-Res": "-1",
       },
       {
         A: "1",
@@ -1029,7 +990,6 @@ const UNITS = {
         WS: "3",
         Name: "Veteran",
         as: 5,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -1063,7 +1023,6 @@ const UNITS = {
         WS: "4",
         Name: "Ranger",
         as: 5,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -1077,7 +1036,6 @@ const UNITS = {
         WS: "4",
         Name: "Ol' Deadeye",
         as: 5,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -1094,7 +1052,6 @@ const UNITS = {
       WS: "6",
       Name: "Runelord",
       as: 4,
-      "Magic-Res": "-2",
       rules: [
         "Armour Bane (1)",
         "Forgefire",
@@ -1125,7 +1082,6 @@ const UNITS = {
       WS: "5",
       Name: "Runesmith",
       as: 4,
-      "Magic-Res": "-2",
       rules: [
         "Armour Bane (1)",
         "Forgefire",
@@ -1156,7 +1112,6 @@ const UNITS = {
       WS: "4",
       Name: "Scout Gyrocopters",
       as: 5,
-      "Magic-Res": "-1",
       "Impact-Hits": "D3",
       Fly: "10",
       rules: [
@@ -1234,7 +1189,6 @@ const UNITS = {
         Ld: "10",
         WS: "4",
         Name: "Troll Slayer",
-        "Magic-Res": "-2",
       },
       {
         A: "2",
@@ -1248,7 +1202,6 @@ const UNITS = {
         WS: "5",
         Name: "Giant Slayer",
         countedBy: ["giant slayer"],
-        "Magic-Res": "-2",
       },
     ],
   },
@@ -1265,7 +1218,6 @@ const UNITS = {
       WS: "6",
       Name: "Thane",
       as: 4,
-      "Magic-Res": "-1",
       rules: [
         "Ancestral Grudge",
         "Dwarf Crafted",
@@ -1296,7 +1248,6 @@ const UNITS = {
       WS: "6",
       Name: "Thorgrim Ulleksson",
       as: 3,
-      "Magic-Res": "-1",
       rules: [
         "Gromril Armour",
         "Grudgelore",
@@ -1348,7 +1299,6 @@ const UNITS = {
         WS: "4",
         Name: "Royal Clan Warrior",
         as: 3,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -1362,7 +1312,6 @@ const UNITS = {
         WS: "4",
         Name: "Royal Clan Veteran",
         as: 3,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -1393,7 +1342,6 @@ const UNITS = {
         WS: "3",
         Name: "Thunderer",
         as: 5,
-        "Magic-Res": "-1",
       },
       {
         A: "1",
@@ -1407,7 +1355,6 @@ const UNITS = {
         WS: "3",
         Name: "Veteran",
         as: 5,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -1424,7 +1371,6 @@ const UNITS = {
       WS: "9",
       Name: "Ungrim Ironfist",
       as: 4,
-      "Magic-Res": "-2",
       rules: [
         "Deathblow",
         "Gromril Armour",
@@ -1474,7 +1420,6 @@ const UNITS = {
         WS: "-",
         Name: "Organ Gun",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["Organ gun"],
       },
       {
@@ -1489,7 +1434,6 @@ const UNITS = {
         WS: "3",
         Name: "Dwarf Crew",
         as: 6,
-        "Magic-Res": "-1",
         equipment: ["hand weapons", "light armour"],
       },
     ],
@@ -1520,7 +1464,6 @@ const UNITS = {
         Ld: "-",
         WS: "-",
         Name: "Goblin-Hewer",
-        "Magic-Res": "-1",
         equipment: ["Goblin-Hewer"],
       },
       {
@@ -1534,7 +1477,6 @@ const UNITS = {
         Ld: "10",
         WS: "4",
         Name: "Slayer Crew",
-        "Magic-Res": "-1",
         equipment: ["hand weapons"],
       },
     ],

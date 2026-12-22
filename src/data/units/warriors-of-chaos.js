@@ -506,7 +506,6 @@ const UNITS = {
       WS: "3",
       Name: "Chaos Troll",
       as: 6,
-      Regen: "5+",
       rules: [
         "Armour Bane (1)",
         "Close Order",
@@ -905,7 +904,6 @@ const UNITS = {
       WS: "7",
       Name: "Daemon Prince",
       as: 4,
-      Regen: "5+",
       rules: [
         "Chaos Armour (4+)",
         "Ensorcelled Weapons",
@@ -1166,7 +1164,6 @@ const UNITS = {
       WS: "6",
       Name: "Galrauch",
       as: 4,
-      Regen: "5+",
       Stomps: "D6",
       Fly: "10",
       rules: [
@@ -1569,7 +1566,6 @@ const UNITS = {
         Ld: "7",
         WS: "5",
         Name: "Skin Wolf",
-        Regen: "5+",
       },
       {
         A: "4",
@@ -1582,7 +1578,6 @@ const UNITS = {
         Ld: "7",
         WS: "5",
         Name: "Skin Wolf Jarl",
-        Regen: "5+",
       },
     ],
   },
@@ -1655,8 +1650,6 @@ const UNITS = {
       WS: "6",
       Name: "Warpfire Dragon",
       as: 4,
-      Regen: "5+",
-      "Magic-Res": "-2",
       Stomps: "D6",
       Fly: "10",
       rules: [
@@ -1714,7 +1707,6 @@ const UNITS = {
         WS: "4",
         Name: "Hellcannon",
         AS: "4",
-        Regen: "6+",
         "Impact-Hits": "D6",
         equipment: ["Doomfire", "hand weapons"],
       },

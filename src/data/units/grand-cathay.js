@@ -405,7 +405,6 @@ const UNITS = {
         WS: "7",
         Name: "Human Form",
         as: 4,
-        "Magic-Res": "-1",
         Stomps: "D6",
         Fly: "9",
       },
@@ -421,7 +420,6 @@ const UNITS = {
         WS: "8",
         Name: "Dragon Form",
         as: 4,
-        "Magic-Res": "-1",
         Fly: "9",
       },
     ],
@@ -724,7 +722,6 @@ const UNITS = {
       Ld: "8",
       WS: "3",
       Name: "Astromancer",
-      "Magic-Res": "-1",
       rules: [
         "Magical Attacks",
         "Magic Resistance (-1)",
@@ -748,7 +745,6 @@ const UNITS = {
       Ld: "8",
       WS: "3",
       Name: "Supreme Astromancer",
-      "Magic-Res": "-1",
       rules: [
         "Magical Attacks",
         "Magic Resistance (-1)",

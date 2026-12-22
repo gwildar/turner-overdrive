@@ -79,7 +79,6 @@ const RULES = [
     id: "runes of warding",
     displayName: "Runes of Warding",
     description: "5+ Ward save against wounds from Flaming Attacks.",
-    passive: true,
     phases: [],
     ward: "5+ (Flaming Attacks)",
   },
@@ -88,7 +87,6 @@ const RULES = [
     displayName: "Ancestral Shield",
     description:
       "The Anvil of Doom and the Forgefather & Anvil Guard have a 5+ Ward save against any wounds suffered.",
-    passive: true,
     phases: [],
     ward: "5+",
   },
@@ -144,7 +142,6 @@ const RULES = [
     id: "runes of protection",
     displayName: "Runes of Protection",
     description: "6+ Ward save against wounds from non-magical enemy attacks.",
-    passive: true,
     phases: [],
     ward: "6+ (non-magical)",
   },
@@ -242,7 +239,6 @@ const RULES = [
     joinRules: { mayJoin: ["slayers", "hammerers"] },
     description:
       "Ungrim may join Hammerers or Slayers. Hammerers he joins gain Immune to Psychology and Unbreakable. As General of a Royal Clan army: Daemon and Dragon Slayers as Characters, 0-1 Slayers per 1,000 pts as Core, 0-4 Doomseekers per 1,000 pts as Special.",
-    passive: true,
     phases: [],
   },
   {
@@ -288,7 +284,6 @@ const RULES = [
     displayName: "Borne Aloft",
     description:
       "The character and three Shieldbearers form one model with a split profile (Split Profile (Cavalry)); otherwise heavy infantry.",
-    passive: true,
     phases: [],
   },
   {

@@ -42,7 +42,6 @@ const UNITS = {
       Ld: "3",
       WS: "3",
       Name: "Bat Swarm",
-      Regen: "6+",
       Fly: "7",
       rules: [
         "Fly (7)",
@@ -86,7 +85,6 @@ const UNITS = {
         Ld: "-",
         WS: "-",
         Name: "Black Coach",
-        Regen: "6+",
         "Impact-Hits": "D6+2",
         AS: "3",
         equipment: [],
@@ -102,7 +100,6 @@ const UNITS = {
         Ld: "5",
         WS: "3",
         Name: "Wraith (x1)",
-        Regen: "6+",
         equipment: ["Spectral scythe"],
       },
       {
@@ -116,7 +113,6 @@ const UNITS = {
         Ld: "-",
         WS: "3",
         Name: "Nightmares (x2)",
-        Regen: "6+",
         equipment: ["hand weapon"],
       },
     ],
@@ -149,7 +145,6 @@ const UNITS = {
         WS: "3",
         Name: "Black Knight",
         as: 4,
-        Regen: "6+",
       },
       {
         A: "2",
@@ -163,7 +158,6 @@ const UNITS = {
         WS: "3",
         Name: "Hell Knight",
         as: 4,
-        Regen: "6+",
       },
       {
         A: "1",
@@ -177,7 +171,6 @@ const UNITS = {
         WS: "2",
         Name: "Skeletal Steed",
         as: 4,
-        Regen: "6+",
       },
     ],
   },
@@ -221,7 +214,6 @@ const UNITS = {
         WS: "5",
         Name: "Blood Knight",
         as: 4,
-        Regen: "6+",
         armourMod: 1,
       },
       {
@@ -236,7 +228,6 @@ const UNITS = {
         WS: "5",
         Name: "Kastellan",
         as: 4,
-        Regen: "6+",
         armourMod: 1,
       },
       {
@@ -251,7 +242,6 @@ const UNITS = {
         WS: "3",
         Name: "Nightmare",
         as: 4,
-        Regen: "6+",
         armourMod: 1,
       },
     ],
@@ -268,7 +258,6 @@ const UNITS = {
       Ld: "6",
       WS: "4",
       Name: "Cairn Wraith",
-      Regen: "6+",
       rules: [
         "Ethereal",
         "Indomitable (1)",
@@ -311,7 +300,6 @@ const UNITS = {
         Ld: "-",
         WS: "-",
         Name: "Corpse Cart",
-        Regen: "6+",
         "Impact-Hits": "D3+1",
         AS: "4",
         equipment: [],
@@ -327,7 +315,6 @@ const UNITS = {
         Ld: "5",
         WS: "3",
         Name: "Corpsemaster (x1)",
-        Regen: "6+",
         equipment: ["Hand weapon"],
       },
       {
@@ -341,7 +328,6 @@ const UNITS = {
         Ld: "-",
         WS: "1",
         Name: "The Restless Dead",
-        Regen: "6+",
         equipment: ["Hand weapons"],
       },
     ],
@@ -378,7 +364,6 @@ const UNITS = {
         Ld: "-",
         WS: "-",
         Name: "Coven Throne",
-        Regen: "6+",
         "Impact-Hits": "D6+1",
         Fly: "8",
         AS: "4",
@@ -395,7 +380,6 @@ const UNITS = {
         Ld: "7",
         WS: "5",
         Name: "Pallid Handmaidens (x2)",
-        Regen: "6+",
         Fly: "8",
         equipment: ["Hand weapons", "lances"],
       },
@@ -410,7 +394,6 @@ const UNITS = {
         Ld: "-",
         WS: "3",
         Name: "Spirit Horde",
-        Regen: "6+",
         Fly: "8",
         equipment: ["Hand weapons"],
       },
@@ -444,7 +427,6 @@ const UNITS = {
         Ld: "5",
         WS: "3",
         Name: "Crypt Ghoul",
-        Regen: "6+",
       },
       {
         A: "3",
@@ -457,7 +439,6 @@ const UNITS = {
         Ld: "5",
         WS: "3",
         Name: "Crypt Ghast",
-        Regen: "6+",
       },
     ],
   },
@@ -488,7 +469,6 @@ const UNITS = {
         Ld: "5",
         WS: "3",
         Name: "Crypt Horror",
-        Regen: "6+",
         Stomps: "1",
       },
       {
@@ -502,7 +482,6 @@ const UNITS = {
         Ld: "5",
         WS: "3",
         Name: "Crypt Haunter",
-        Regen: "6+",
       },
     ],
   },
@@ -534,7 +513,6 @@ const UNITS = {
         Ld: "3",
         WS: "3",
         Name: "Dire Wolf",
-        Regen: "6+",
       },
       {
         A: "2",
@@ -547,7 +525,6 @@ const UNITS = {
         Ld: "3",
         WS: "3",
         Name: "Doom Wolf",
-        Regen: "6+",
       },
     ],
   },
@@ -563,7 +540,6 @@ const UNITS = {
       Ld: "3",
       WS: "3",
       Name: "Fell Bat",
-      Regen: "6+",
       Fly: "10",
       rules: [
         "Fly (10)",
@@ -605,7 +581,6 @@ const UNITS = {
         WS: "3",
         Name: "Grave Guard",
         as: 4,
-        Regen: "6+",
       },
       {
         A: "2",
@@ -619,7 +594,6 @@ const UNITS = {
         WS: "3",
         Name: "Seneschal",
         as: 4,
-        Regen: "6+",
       },
     ],
   },
@@ -654,7 +628,6 @@ const UNITS = {
         Ld: "5",
         WS: "3",
         Name: "Hexwraith",
-        Regen: "6+",
         Fly: "8",
       },
       {
@@ -668,7 +641,6 @@ const UNITS = {
         I: "2",
         A: "2",
         Ld: "5",
-        Regen: "6+",
         Fly: "8",
       },
       {
@@ -682,7 +654,6 @@ const UNITS = {
         I: "2",
         A: "1",
         Ld: "-",
-        Regen: "6+",
         Fly: "8",
       },
     ],
@@ -699,7 +670,6 @@ const UNITS = {
       Ld: "8",
       WS: "3",
       Name: "Master Necromancer",
-      Regen: "5+",
       rules: [
         "Dark Vitality",
         "Indomitable (1)",
@@ -746,7 +716,6 @@ const UNITS = {
         Ld: "-",
         WS: "-",
         Name: "Mortis Engine",
-        Regen: "6+",
         "Impact-Hits": "D6+1",
         Fly: "8",
         AS: "4",
@@ -763,7 +732,6 @@ const UNITS = {
         Ld: "5",
         WS: "3",
         Name: "Banshees (x3)",
-        Regen: "6+",
         Fly: "8",
         equipment: ["Hand weapons", "lances"],
       },
@@ -778,7 +746,6 @@ const UNITS = {
         Ld: "-",
         WS: "3",
         Name: "Spirit Horde",
-        Regen: "6+",
         Fly: "8",
         equipment: ["Hand weapons"],
       },
@@ -796,7 +763,6 @@ const UNITS = {
       Ld: "7",
       WS: "3",
       Name: "Necromantic Acolyte",
-      Regen: "5+",
       rules: [
         "Dark Vitality",
         "Indomitable (1)",
@@ -883,7 +849,6 @@ const UNITS = {
         WS: "2",
         Name: "Skeleton Warrior",
         as: 5,
-        Regen: "6+",
       },
       {
         A: "2",
@@ -897,7 +862,6 @@ const UNITS = {
         WS: "2",
         Name: "Skeleton Champion",
         as: 5,
-        Regen: "6+",
       },
     ],
   },
@@ -913,7 +877,6 @@ const UNITS = {
       Ld: "4",
       WS: "3",
       Name: "Spirit Host",
-      Regen: "6+",
       rules: [
         "Bound Spirits",
         "Ethereal",
@@ -941,7 +904,6 @@ const UNITS = {
       Ld: "8",
       WS: "6",
       Name: "Strigoi Ghoul King",
-      Regen: "5+",
       rules: [
         "Dark Vitality",
         "Flammable",
@@ -973,7 +935,6 @@ const UNITS = {
       mountT: "(+1)",
       mountW: "(+5)",
       as: 6,
-      Regen: "5+",
       Stomps: "D6",
       Fly: "9",
       rules: [
@@ -1008,7 +969,6 @@ const UNITS = {
       WS: "3",
       Name: "Terrorgheist (Mount)",
       as: 6,
-      Regen: "5+",
       Stomps: "D6",
       Fly: "9",
       rules: [
@@ -1042,7 +1002,6 @@ const UNITS = {
       Ld: "6",
       WS: "3",
       Name: "Tomb Banshee",
-      Regen: "6+",
       rules: [
         "Ethereal",
         "Indomitable (1)",
@@ -1074,7 +1033,6 @@ const UNITS = {
         Ld: "8",
         WS: "7",
         Name: "Vampire Count",
-        Regen: "5+",
         rules: [
           "Dark Vitality",
           "Flammable",
@@ -1101,7 +1059,6 @@ const UNITS = {
       Ld: "7",
       WS: "6",
       Name: "Vampire Thrall",
-      Regen: "5+",
       rules: [
         "Banner of the Count",
         "Dark Vitality",
@@ -1146,7 +1103,6 @@ const UNITS = {
         Ld: "7",
         WS: "4",
         Name: "Vargheist",
-        Regen: "6+",
         Fly: "9",
       },
       {
@@ -1160,7 +1116,6 @@ const UNITS = {
         Ld: "7",
         WS: "4",
         Name: "Vargoyle",
-        Regen: "6+",
         Fly: "9",
       },
     ],
@@ -1178,7 +1133,6 @@ const UNITS = {
       WS: "5",
       Name: "Varghulf",
       as: 6,
-      Regen: "5+",
       rules: [
         "Bestial Fury",
         "Close Order",
@@ -1211,7 +1165,6 @@ const UNITS = {
       WS: "5",
       Name: "Wight King",
       as: 5,
-      Regen: "5+",
       rules: [
         "Indomitable (1)",
         "Killing Blow",
@@ -1237,7 +1190,6 @@ const UNITS = {
       WS: "4",
       Name: "Wight Lord",
       as: 5,
-      Regen: "6+",
       rules: [
         "Killing Blow",
         "Necromantic Undead",
@@ -1293,7 +1245,6 @@ const UNITS = {
       Ld: "2",
       WS: "2",
       Name: "Zombies",
-      Regen: "6+",
       rules: [
         "Close Order",
         "Horde",

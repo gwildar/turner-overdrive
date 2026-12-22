@@ -85,7 +85,6 @@ const SUPPLEMENT = {
           Ld: "-",
           WS: "-",
           Name: "Bloodwrack Shrine",
-          "Magic-Res": "-1",
           "Impact-Hits": "D6+1",
           AS: "4",
           equipment: [],
@@ -101,7 +100,6 @@ const SUPPLEMENT = {
           Ld: "8",
           WS: "4",
           Name: "Shrinekeeper (x2)",
-          "Magic-Res": "-1",
           equipment: ["Cavalry spears"],
         },
         {
@@ -115,7 +113,6 @@ const SUPPLEMENT = {
           Ld: "-",
           WS: "5",
           Name: "Bloodwrack Medusa",
-          "Magic-Res": "-1",
           equipment: ["Cavalry spear", "petrifying gaze"],
         },
       ],
@@ -198,7 +195,6 @@ const SUPPLEMENT = {
           WS: "4",
           Name: "War Hydra",
           AS: "4",
-          Regen: "5+",
           Stomps: "D3+1",
           equipment: [
             "Wicked claws",
@@ -217,7 +213,6 @@ const SUPPLEMENT = {
           Ld: "8",
           WS: "4",
           Name: "Beastmaster Handlers (x2)",
-          Regen: "5+",
           equipment: ["Hand weapons", "whips"],
         },
       ],
@@ -587,7 +582,6 @@ const SUPPLEMENT = {
         WS: "5",
         Name: "Bloodwrack Medusa",
         as: 6,
-        "Magic-Res": "-1",
         rules: [
           "Close Order",
           "Elven Reflexes",
@@ -735,7 +729,6 @@ const SUPPLEMENT = {
       // v1.5.2.2: a 4+ Ward against any wounds (core: 5+ vs non-magical)
       id: "dark runes",
       displayName: "Dark Runes",
-      passive: true,
       description: "4+ Ward save against any wounds suffered.",
       phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
       ward: "4+",
@@ -749,7 +742,6 @@ const SUPPLEMENT = {
         note: "Cursed Coven: choose 1 spell from the selected lore.",
       },
       displayName: "Cursed Coven",
-      passive: true,
       description:
         "The unit knows one randomly generated spell from Dark Magic or Daemonology. May swap for the signature spell of its chosen Lore. Cast as a Bound spell: Power Level 2 (US 5+ with Master), Power Level 1 (any Master), Power Level 0 (no Master).",
       phases: [],
@@ -821,8 +813,6 @@ const SUPPLEMENT = {
       name: "Tome of Furion",
       type: "arcane-item",
       points: 15,
-      extremely: true,
-      maxPerModel: 1,
       effect:
         "0-1 per model. The bearer knows one more spell (chosen in the usual way) than is normal for their Level of Wizardry.",
       phases: ["passive"],
@@ -831,7 +821,6 @@ const SUPPLEMENT = {
       name: "Focus Familiar",
       type: "arcane-item",
       points: 10,
-      extremely: true,
       singleUse: true,
       effect:
         'Single use. When casting, place a marker within 12" of the bearer. Range, effects, and dispel range (unless a vortex) are measured from the marker with 360° LoS. If the spell remains in play, the marker stays on the board until dispelled.',

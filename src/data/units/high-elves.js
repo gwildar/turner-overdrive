@@ -1233,7 +1233,6 @@ const UNITS = {
         WS: "6",
         Name: "Swordmaster",
         as: 5,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -1247,7 +1246,6 @@ const UNITS = {
         WS: "6",
         Name: "Bladelord",
         as: 5,
-        "Magic-Res": "-1",
       },
     ],
   },

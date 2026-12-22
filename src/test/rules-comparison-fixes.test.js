@@ -91,7 +91,9 @@ describe("from the rules comparison (npm run compare:rules)", () => {
       getRuleset("doc-renegade", "v1.5.2.1"),
     );
     expect(stats[0].equipment).not.toContain("Filth-encrusted claws");
-    expect(stats.map((p) => p.Regen)).toEqual(["5+", "5+", "5+"]);
+    expect(
+      stats.map((p) => String(p.rules).includes("Regeneration (5+)")),
+    ).toEqual([true, true, true]);
   });
 
   it("a polearm's two profiles are rows the unit chooses between", () => {

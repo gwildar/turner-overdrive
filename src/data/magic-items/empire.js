@@ -204,7 +204,6 @@ const ITEMS = [
     effect:
       "Immune to Killing Blow; may attempt armour and Regeneration saves normally, losing only a single Wound if unsaved.",
     phases: ["combat", "shooting"],
-    extremely: true,
   },
   {
     name: "Witch Hunter's Ward",
@@ -214,7 +213,6 @@ const ITEMS = [
       "Magic Resistance (-2). Once per game, may re-roll a single failed Armour Save.",
     phases: ["combat", "shooting"],
     mr: -2,
-    extremely: true,
   },
   {
     name: "Slayer's Hourglass",
@@ -258,7 +256,6 @@ const ITEMS = [
     effect:
       "The bearer and their unit do not suffer -1 To Hit at Long Range. City-state of Nuln only.",
     phases: ["shooting"],
-    extremely: true,
   },
   {
     name: "Ring of Fortune",
@@ -436,7 +433,6 @@ const ITEMS = [
     effect: "The bearer gains a +1 modifier to Dispel rolls. 0-1 per Wizard.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
-    extremely: true,
   },
   {
     name: "Wizard's Staff",
@@ -446,7 +442,6 @@ const ITEMS = [
       "The bearer gains a +1 modifier to Casting rolls when casting Assailment spells or Magic Missiles. 0-1 per Wizard.",
     phases: ["strategy", "shooting"],
     subPhases: ["conjuration"],
-    extremely: true,
   },
   {
     name: "The Might of Miragliano",

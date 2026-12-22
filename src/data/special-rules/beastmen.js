@@ -185,7 +185,6 @@ const RULES = [
     grantsRulesTo: [{ units: ["centigor-herd"], rules: ["Sons of Ghorros"] }],
     description:
       "Army building: 0-1 Centigor Herd may be Sons of Ghorros (+2 pts per model): +1 WS and Ld (max 10) and Armour Bane (1).",
-    passive: true,
     phases: [],
   },
   {
@@ -195,7 +194,6 @@ const RULES = [
     statMods: { WS: 1, Ld: 1 },
     grantsRules: ["Armour Bane (1)"],
     description: "+1 WS and Ld (max 10), and Armour Bane (1).",
-    passive: true,
     phases: [],
   },
   {
@@ -247,7 +245,6 @@ const RULES = [
     id: "cursed by the gods",
     displayName: "Cursed by the Gods",
     phases: [],
-    passive: true,
     description:
       "Gigantic Spawn of Khorne: Impact Hits (D3), Killing Blow. Of Nurgle: Poisoned Attacks, Regeneration (5+). Of Slaanesh: Counter Charge, Strikes First. Of Tzeentch: Flaming Attacks, Magical Attacks, Magic Resistance (-2).",
   },
@@ -352,7 +349,6 @@ const RULES = [
     ward: "4+",
     description: "Kralmaw has a 4+ Ward save against any wounds suffered.",
     phases: ["shoot", "choose-fight"],
-    passive: true,
   },
 ];
 

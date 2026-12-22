@@ -191,7 +191,6 @@ const UNITS = {
       WS: "4",
       Name: "Ghorgon",
       as: 6,
-      Regen: "6+",
       Stomps: "D3",
       rules: [
         "Blood Greed",

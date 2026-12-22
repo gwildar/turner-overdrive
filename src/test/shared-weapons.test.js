@@ -33,7 +33,11 @@ function men(change = (rows) => rows) {
 const cells = (/** @type {import("../widgets/types").WeaponLine} */ l) =>
   l.cells.map((c) => c.text).join(" ");
 /** @param {string} html */
-const plain = (html) => html.replace(/<[^>]*>/g, "");
+function plain(html) {
+  const el = document.createElement("div");
+  el.innerHTML = html;
+  return el.textContent ?? "";
+}
 const count = (/** @type {string} */ text, /** @type {string} */ part) =>
   text.split(part).length - 1;
 

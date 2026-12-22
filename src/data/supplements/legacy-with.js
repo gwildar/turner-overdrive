@@ -1,14 +1,16 @@
 import { UNIT_STATS } from "../units.js";
 
+/** @typedef {{ add?: string[], remove?: string[], replace?: Record<string, string>, optionalRules?: string[] }} RuleChanges */
+
 /**
- * A legacy unit as a rules version changes it: a draft that changes only
+ * A unit as a rules version changes its rules: a version that changes only
  * a unit's rules names the changes, not a copy of the unit
- * @param {string} key - the legacy unit's key ("hunter")
- * @param {{ add?: string[], remove?: string[], replace?: Record<string, string>, optionalRules?: string[] }} changes
+ * @param {import("../types").UnitEntry | undefined} entry - the unit it changes
+ * @param {RuleChanges} changes
  * @returns {import("../types").UnitEntry}
  */
-export function legacyWith(
-  key,
+export function withRuleChanges(
+  entry,
   { add = [], remove = [], replace = {}, optionalRules },
 ) {
   /** @param {string[]} rules */
@@ -22,8 +24,7 @@ export function legacyWith(
     ...(p.rules ? { rules: changed(p.rules) } : {}),
     ...(optionalRules ? { optionalRules } : {}),
   });
-  const entry = /** @type {any} */ (UNIT_STATS)[key];
-  if (!entry) throw new Error(`no legacy unit "${key}"`);
+  if (!entry) throw new Error("no unit to change");
   return Array.isArray(entry)
     ? entry.map(withChanges)
     : {
@@ -34,3 +35,12 @@ export function legacyWith(
         ),
       };
 }
+
+/**
+ * A legacy unit as a rules version changes its rules
+ * @param {string} key - the legacy unit's key ("hunter")
+ * @param {RuleChanges} changes
+ * @returns {import("../types").UnitEntry}
+ */
+export const legacyWith = (key, changes) =>
+  withRuleChanges(/** @type {any} */ (UNIT_STATS)[key], changes);

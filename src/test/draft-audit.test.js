@@ -78,3 +78,15 @@ describe("Dark Elves draft v1.5.2.2", () => {
       allRules("de-renegade", "v1.5.2.2", "sisters-of-slaughter"),
     ).not.toContain("Loner"));
 });
+
+describe("Skaven draft v1.5.2.2 Weapon Teams", () => {
+  it("are Skirmishers, not Open Order", () => {
+    const rules = allRules("sk-renegade", "v1.5.2.2", "weapon-team");
+    expect(rules).toContain("Skirmishers");
+    expect(rules).not.toContain("Open Order");
+  });
+  it("are Open Order in v1.5", () =>
+    expect(allRules("sk-renegade", "v1.5", "weapon-team")).toContain(
+      "Open Order",
+    ));
+});

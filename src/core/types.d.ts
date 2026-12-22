@@ -20,7 +20,6 @@ export interface LeadershipRow {
   name: string;
   customName?: boolean;
   strength: number;
-  merged?: boolean;
   /** Highest Ld in the unit, joined characters included. */
   ld: string;
   /** A crewed monster's own Ld (used when its crew is gone). */

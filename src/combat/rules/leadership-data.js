@@ -11,7 +11,7 @@ import { hasRule } from "../../utils/rules.js";
 
 import { armyLosses } from "../../core/rules/casualties.js";
 import { findRule } from "../../data/special-rules.js";
-import { getCrewedLds, getUnitLd, ownRows } from "./combat-data.js";
+import { getCrewedLds, getUnitLd } from "./combat-data.js";
 
 // Large Target (own rule or from the mount) extends General/BSB range to 18".
 /** @param {import("../../types").Unit} unit */
@@ -68,7 +68,7 @@ export function buildCombatLeadershipData(army, game) {
   }
 
   // a row per unit (each has its own rules and losses)
-  const rows = ownRows(entries).sort((a, b) => b.ldNum - a.ldNum);
+  const rows = entries.sort((a, b) => b.ldNum - a.ldNum);
 
   const general = army.units.find((u) => u.isGeneral) ?? null;
   const bsb = army.units.find((u) => u.isBSB) ?? null;

@@ -560,7 +560,6 @@ function cardRow(ctx, r) {
     ...unitNameParts({
       name: r.unitName,
       strength: r.strength,
-      merged: r.merged,
       mount: r.mount,
       customName: r.customName,
     }),

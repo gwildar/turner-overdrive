@@ -92,8 +92,6 @@ export interface CombatCard {
   points: number;
   /** Number of models. */
   strength: number;
-  /** Set when the card stands for several identical units. */
-  merged?: boolean;
   /** The mount's name, when it fights or changes T/W. */
   mount: string | null;
   t: string;
@@ -221,7 +219,6 @@ export interface DefensiveRow extends DefensiveStats {
   name: string;
   customName?: boolean;
   strength: number;
-  merged?: boolean;
   ldNum: number;
   /** Joined characters, with their own defences. */
   chars: (DefensiveStats & {

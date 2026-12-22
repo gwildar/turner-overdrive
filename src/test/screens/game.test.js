@@ -1,6 +1,6 @@
 import { defined, findAll, partial, testArmy } from "../typed.js";
 import { byId, find } from "../../dom.js";
-import { addCombatProfile } from "../../parsers/army-from-list.js";
+import { addCombatProfile } from "../../parsers/derive.js";
 import { saveUnitStatus } from "../../state.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { renderGameScreen } from "../../screens/game.js";

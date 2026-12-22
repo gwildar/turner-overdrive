@@ -1,5 +1,5 @@
 import { defined, testArmy, partial } from "./typed.js";
-import { addCombatProfile } from "../parsers/army-from-list.js";
+import { addCombatProfile } from "../parsers/derive.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
 import { collectWeaponRows } from "../combat/rules/weapon-rows.js";

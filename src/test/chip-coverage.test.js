@@ -1,7 +1,7 @@
 import { defined, findAll, partial } from "./typed.js";
 import { find, byId } from "../dom.js";
 import { FORMATION_RULES } from "../core/rules/formations.js";
-import { addCombatProfile } from "../parsers/army-from-list.js";
+import { addCombatProfile } from "../parsers/derive.js";
 import { describe, it, expect } from "vitest";
 import { renderGameScreen } from "../screens/game.js";
 import { hasRule } from "../utils/rules.js";

@@ -63,7 +63,7 @@ export function isRule(rule, id) {
 /**
  * Whether a unit has the special rule `id`, its own or its mount's
  * (a character on a Dragon causes Terror).
- * @param {import("../types").Unit} unit
+ * @param {Pick<import("../types").Unit, "specialRules" | "mount">} unit
  * @param {string} id - lower case: "terror", "random movement"
  */
 export function hasRule(unit, id) {

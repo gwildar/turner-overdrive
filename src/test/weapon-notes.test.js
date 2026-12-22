@@ -14,7 +14,7 @@ import {
 } from "../parsers/weapons.js";
 import { loadArmy } from "./helpers.js";
 import { defined } from "./typed.js";
-import { addCombatProfile } from "../parsers/army-from-list.js";
+import { addCombatProfile } from "../parsers/derive.js";
 import { collectWeaponRows } from "../combat/rules/weapon-rows.js";
 import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import { weaponLinesOf } from "../combat/views/weapon-lines.js";

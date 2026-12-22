@@ -244,9 +244,13 @@ export const computeStomp = (mount, specialRules) =>
   mount?.stomp || ruleValue(specialRules, "Stomp Attacks");
 
 /**
- * Impact hits: the mount's, else the unit's Impact Hits rule
- * @param {import("../types").Mount | null | undefined} mount
- * @param {import("../types").ResolvedRule[]} specialRules
+ * Impact Hits: its profile's own (a supplement's), else its mount's, its
+ * Impact Hits rule's or an item's
+ * @param {Pick<import("../types").Unit, "stats" | "mount" | "specialRules" | "magicItems">} unit
+ * @returns {string | null}
  */
-export const computeImpactHits = (mount, specialRules) =>
-  mount?.impactHits || ruleValue(specialRules, "Impact Hits");
+export const impactHitsOf = ({ stats, mount, specialRules, magicItems }) =>
+  stats[0]?.["Impact-Hits"] ??
+  (mount?.impactHits || ruleValue(specialRules, "Impact Hits")) ??
+  magicItems.find((item) => item.impactHits)?.impactHits ??
+  null;

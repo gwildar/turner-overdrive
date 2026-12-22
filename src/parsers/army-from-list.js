@@ -14,9 +14,8 @@ import {
   CORE_RULESET,
   resolveStats,
 } from "./resolve.js";
-import { resolveMount, computeImpactHits, mountKind } from "./mounts.js";
-import { computeWard, computeMR, computeRegen } from "./defences.js";
-import { computeUnitStrength } from "./unit-strength.js";
+import { resolveMount, mountKind } from "./mounts.js";
+import { derive } from "./derive.js";
 import {
   countedModelsOf,
   withDetachmentsCounted,
@@ -27,8 +26,6 @@ import {
   ARMY_PHASE_CONFIG,
 } from "../data/army-compositions.js";
 import { currentGame } from "../state.js";
-import { fightersOf } from "./profiles.js";
-import { combatKitOf } from "./combat-kit.js";
 import { applyRunes } from "./runes.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { isUnit } from "../utils/unit-key.js";
@@ -80,6 +77,8 @@ function sharesAWord(a, b) {
 function formatUnitName(name) {
   return String(name).replace(/ (Of|The|And) /g, (m) => m.toLowerCase());
 }
+
+/** @typedef {import("./derive.js").ReadUnit} ReadUnit */
 
 /** @param {string | null | undefined} armySlug */
 function formatFaction(armySlug) {
@@ -202,10 +201,11 @@ function withRuleWeaponRules(weapons, specialRules) {
 }
 
 /**
- * A unit of an army list, with the rules data applied
+ * A unit of an army list, with the rules data applied; what follows from
+ * its rules comes after its composition's (derive)
  * @param {import("../types").ListUnit} fromList
  * @param {import("./resolve.js").Ruleset} [ruleset] - the army's rules data
- * @returns {import("../types").Unit}
+ * @returns {ReadUnit}
  */
 function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
   const { u, counts, stats, shared, equipment, byModel } = readUnit(
@@ -248,8 +248,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     ),
   });
 
-  /** @type {Omit<import("../types").Unit, "unitStrength">} */
-  const unit = {
+  return {
     ...identityOf(u, stats, army, counts.size),
     // weapons the list gives one model, by profile name
     ...(Object.keys(modelKit).length ? { modelKit } : {}),
@@ -273,8 +272,6 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     ...commandFlagsOf(u.command),
     ...magicOf(u, read, ruleset),
   };
-
-  return { ...unit, unitStrength: computeUnitStrength(unit) };
 }
 
 /**
@@ -282,7 +279,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
  * units with a rule, the General, every unit, units of a troop type (or
  * riding one), or units riding a mount
  * @param {import("../data/types").CompositionRule} bonus
- * @param {import("../types").Unit} unit
+ * @param {ReadUnit} unit
  */
 function compositionRuleApplies(bonus, unit) {
   if (bonus.all) return true;
@@ -315,40 +312,9 @@ function compositionRuleApplies(bonus, unit) {
 }
 
 /**
- * Work out what a unit's combat card shows that never changes in a game:
- * who fights and with what, its fighting body, what it carries into
- * combat. Done when the army is read; a unit changed afterwards needs it
- * again (rederive).
- * @param {import("../types").Unit} unit
- */
-export function addCombatProfile(unit) {
-  const profile = fightersOf(unit);
-  if (profile) {
-    unit.fighters = profile.fighters;
-    unit.combatBody = profile.body;
-  }
-  unit.combatKit = combatKitOf(unit);
-}
-
-/**
- * Works out again what follows from a unit's profile, weapons and rules,
- * once something has changed them for the game (a Chaos Reward, a
- * Darkforged weapon's roll)
- * @param {import("../types").Unit} unit
- */
-export function rederive(unit) {
-  const { magicItems, specialRules, mount } = unit;
-  unit.ward = computeWard(magicItems, specialRules);
-  unit.regen = computeRegen(magicItems, specialRules);
-  unit.magicResistance = computeMR(magicItems, specialRules, mount);
-  unit.unitStrength = computeUnitStrength(unit);
-  addCombatProfile(unit);
-}
-
-/**
  * Drops the lore a Wizard chose if it doesn't know it: a list may choose
  * one its data, items or composition don't give
- * @param {import("../types").Unit} unit
+ * @param {ReadUnit} unit
  */
 function forgetUnknownLore(unit) {
   if (unit.activeLore && !unit.lores.includes(unit.activeLore))
@@ -361,7 +327,7 @@ function forgetUnknownLore(unit) {
  * Close Order loses Open Order and Skirmishers). A rule units may take
  * counts only where the list gave it
  * @param {import("../data/types").CompositionRule[]} bonuses
- * @param {import("../types").Unit[]} units
+ * @param {ReadUnit[]} units
  */
 function replaceRules(bonuses, units) {
   for (const { replaces, ...bonus } of bonuses) {
@@ -379,7 +345,7 @@ function replaceRules(bonuses, units) {
  * Gives (or takes away) the rules a composition, or the rules version,
  * gives the units each applies to
  * @param {import("../data/types").CompositionRule[]} bonuses
- * @param {import("../types").Unit[]} units
+ * @param {ReadUnit[]} units
  * @param {import("./resolve.js").Ruleset} ruleset
  */
 function applyCompositionRules(bonuses, units, ruleset) {
@@ -415,15 +381,6 @@ function applyCompositionRules(bonuses, units, ruleset) {
           ? resolved
           : { id: null, displayName: ruleName, phases: [] },
       );
-      // e.g. Warriors of Faith: a 5+ Ward save; Hit 'em Fast: Impact Hits
-      unit.ward = computeWard(unit.magicItems, unit.specialRules);
-      // Pious Fury: Magic Resistance (-1)
-      unit.magicResistance = computeMR(
-        unit.magicItems,
-        unit.specialRules,
-        unit.mount,
-      );
-      unit.impactHits ??= computeImpactHits(unit.mount, unit.specialRules);
     }
   }
 }
@@ -439,7 +396,7 @@ export function armyFromList(list, game = currentGame()) {
   const composition = list.composition || "";
   // Core data, plus the chosen supplement version for Renegade compositions
   const ruleset = getRuleset(composition, game.supplementVersion(composition));
-  const units = list.units.map((u) => unitFromList(u, ruleset, list.army));
+  const read = list.units.map((u) => unitFromList(u, ruleset, list.army));
 
   // Apply Army of Infamy composition bonuses if applicable, and the
   // rules version's own (Renegade v1.5: Monstrous Ranks)
@@ -447,13 +404,12 @@ export function armyFromList(list, game = currentGame()) {
     ...(ARMY_COMPOSITIONS[composition]?.rules ?? []),
     ...ruleset.rules,
   ];
-  applyCompositionRules(bonuses, units, ruleset);
+  applyCompositionRules(bonuses, read, ruleset);
 
-  replaceRules(bonuses, units);
+  replaceRules(bonuses, read);
 
-  // who fights and with what, worked out once (after the composition's
-  // rules, which can change them)
-  units.forEach(addCombatProfile);
+  // after the composition's rules, which can change it
+  const units = read.map(derive);
   units.forEach(forgetUnknownLore);
 
   return {

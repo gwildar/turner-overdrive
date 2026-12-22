@@ -13,6 +13,26 @@ A snapshot of [tow.whfb.app](https://tow.whfb.app) (the Warhammer: The Old World
 
 If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The crawl takes about 50 minutes at 1 request per second, so ask before starting it. Afterwards, `npm run upload:rules` copies it to the private R2 bucket the `rules` check reads (needs `npx wrangler login`). The snapshot is Games Workshop's content: never commit it or copy large parts of it into the repo.
 
+## Rules versions: three, kept apart
+
+An army is played under one of three rules versions. Each has its own source and its own data:
+
+| Version              | Source                                      | Data                                                                  |
+| -------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
+| Legacy (the default) | [tow.whfb.app](https://tow.whfb.app)        | `src/data/units/`, `src/data/special-rules/` and the other core files |
+| Renegade v1.5        | the Renegade Legacy Pack PDF (Square Based) | `src/data/supplements/rlp-v1.5.js`                                    |
+| Renegade drafts      | Google Docs, one for each army              | `src/data/supplements/<army>-renegade.js`                             |
+
+- **Layers:** a draft falls back to v1.5, and v1.5 falls back to legacy. `SUPPLEMENT_VERSIONS` in `src/data/supplements/index.js` lists the versions each Renegade composition offers. The player chooses one in Settings, and `getRuleset(composition, version)` in `src/parsers/resolve.js` builds the data for it. A legacy army always gets the legacy data alone.
+- **Keep them apart:** a rule, unit or item that differs between versions goes in that version's file, never in the legacy data. A Renegade unit has its own entry (`war-hydra-renegade`), and a Renegade rule its own id where its name is a legacy rule's.
+- **Sources of truth:**
+  - The `~/tow-rules/` snapshot covers legacy only. Its army pages don't give every unit's special rules: a unit's page does (`https://tow.whfb.app/_next/data/{buildId}/unit/{slug}.json`, with `buildId` from `meta.json`).
+  - Claude can't read the PDF or the Google Docs. For the Renegade versions, the existing supplement files and the army builders' lists are the reference: ask the user where they disagree.
+- **The army builders mark a list's version:**
+  - Battle Builder: the force template (`tow/dark-elves/de-renegade`, `…/doc-renegade-v1`) and its version.
+  - Old World Builder: `armyComposition` (`de-renegade`) and `army` (`dark-elves-renegade_2`).
+- **Checking data against lists:** load each list in the version it was built for. A Renegade list loaded as legacy or v1.5 makes the draft's rules look missing.
+
 ## Dependencies: keep them current (priority)
 
 Keep the repo ship-shape: every dependency on its latest version. That means npm packages, GitHub Actions and Node itself. It's a priority, not a chore for later.

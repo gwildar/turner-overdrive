@@ -1,4 +1,9 @@
-import { canShoot, normaliseRuleName, ruleLabel } from "../../utils/rules.js";
+import {
+  canShoot,
+  normaliseRuleName,
+  ruleLabel,
+  ruleKey,
+} from "../../utils/rules.js";
 import { getRuleset } from "../../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
 import { activeEffects } from "./effects.js";
@@ -78,8 +83,8 @@ function injectMountRules(unitRules, unit) {
  */
 function injectTerrorFear(unitRules) {
   if (
-    unitRules.some((r) => normaliseRuleName(r).toLowerCase() === "terror") &&
-    !unitRules.some((r) => normaliseRuleName(r).toLowerCase() === "fear")
+    unitRules.some((r) => ruleKey(r) === "terror") &&
+    !unitRules.some((r) => ruleKey(r) === "fear")
   ) {
     unitRules.push("Fear");
   }
@@ -94,11 +99,7 @@ function injectUnitTroopTypeRules(unitRules, unit) {
   if (!troopType) return;
   const rules = TROOP_TYPE_RULES[troopType] || [];
   for (const rule of rules) {
-    if (
-      !unitRules.some(
-        (r) => normaliseRuleName(r).toLowerCase() === rule.toLowerCase(),
-      )
-    ) {
+    if (!unitRules.some((r) => ruleKey(r) === rule.toLowerCase())) {
       unitRules.push(rule);
     }
   }
@@ -111,10 +112,7 @@ function buildUnitRules(unit) {
   const resolvedRules = new Map();
   for (const rule of unit.specialRules || []) {
     if (rule.id && rule.phases) {
-      resolvedRules.set(
-        normaliseRuleName(rule.displayName).toLowerCase(),
-        rule,
-      );
+      resolvedRules.set(ruleKey(rule.displayName), rule);
     }
   }
 
@@ -140,10 +138,9 @@ function buildUnitRules(unit) {
   }
   // a rule only its shooting weapons have is their shots', not its melee
   // attacks' (a Drakegun's Flaming Attacks)
-  const key = (/** @type {string} */ r) => normaliseRuleName(r).toLowerCase();
-  const other = [...unitRules, ...(unit.mount?.rules ?? [])].map(key);
+  const other = [...unitRules, ...(unit.mount?.rules ?? [])].map(ruleKey);
   const shootingOnly = new Set(
-    shootingRules.map(key).filter((r) => !other.includes(r)),
+    shootingRules.map(ruleKey).filter((r) => !other.includes(r)),
   );
   unitRules.push(...shootingRules);
 

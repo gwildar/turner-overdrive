@@ -3,7 +3,8 @@
  * list chose, and what items and rules grant or take away
  */
 
-import { normaliseRuleName } from "../../utils/rules.js";
+import { normaliseRuleName, ruleKey } from "../../utils/rules.js";
+import { isUnit } from "../../utils/unit-key.js";
 import { itemTypeEntry } from "../../data/item-types.js";
 import {
   RANGED_WEAPONS,
@@ -20,7 +21,7 @@ import { findRule, SPECIAL_RULES } from "../../data/special-rules.js";
  * @param {string} name
  */
 export function isNotARule(name) {
-  const key = normaliseRuleName(name ?? "").toLowerCase();
+  const key = ruleKey(name);
   if (!key) return false;
   // a list's choice of none ("No daemonic alignment")
   if (/^no /.test(key)) return true;
@@ -62,9 +63,6 @@ function readAsRule(type) {
   return !entry || Boolean(entry.readAsRule);
 }
 
-/** @param {unknown} n - a rule's name, as names are compared */
-const ruleBase = (n) => normaliseRuleName(String(n ?? "")).toLowerCase();
-
 /**
  * A profile's name as a rule names it: "Orion, the King in the Woods" is
  * Orion
@@ -86,7 +84,7 @@ function profileRules(stats) {
   const byBase = new Map();
   for (const line of lines)
     for (const name of line.rules) {
-      const key = ruleBase(name);
+      const key = ruleKey(name);
       if (!byBase.has(key)) byBase.set(key, { name, profiles: [] });
       const { profiles } = /** @type {{ profiles: string[] }} */ (
         byBase.get(key)
@@ -111,10 +109,10 @@ function withProfiles(rules, stats, ruleset) {
   let out = rules;
   for (const { name, profiles } of profileRules(stats)) {
     if (!profiles) continue;
-    const key = ruleBase(name);
+    const key = ruleKey(name);
     const data = resolveSpecialRules(name, ruleset)[0];
     const mine = (/** @type {import("../../types").ResolvedRule} */ r) =>
-      (data?.id && r.id === data.id) || ruleBase(r.displayName) === key;
+      (data?.id && r.id === data.id) || ruleKey(r.displayName) === key;
     const at = out.findIndex(mine);
     if (at < 0) continue;
     const kept = out[at].id ? out[at] : data;
@@ -164,7 +162,7 @@ function grantRules(rules, names = [], ruleset) {
         !rules.some(
           (sr) =>
             (r.id && sr.id === r.id) ||
-            ruleBase(sr.displayName) === ruleBase(r.displayName),
+            ruleKey(sr.displayName) === ruleKey(r.displayName),
         )
       )
         rules.push(r);
@@ -189,16 +187,11 @@ function addKitRules(rules, kits, ruleset) {
  * @param {{ characters?: boolean, withRule?: string, units?: string[] }} to
  * @param {import("../../types").ResolvedRule[]} rules - the unit's
  * @param {any[]} stats - its profiles
- * @param {string} key - its unit key (Battle Builder's is often plural)
+ * @param {{ id: string }} unit
  */
-function grantedTo(to, rules, stats, key) {
+function grantedTo(to, rules, stats, unit) {
   if (to.characters && (stats[0]?.troopType ?? []).includes("Ch")) return true;
-  if (
-    (to.units ?? []).some(
-      (id) => key === id || key === `${id}s` || key.replace(/s$/, "") === id,
-    )
-  )
-    return true;
+  if ((to.units ?? []).some((id) => isUnit(unit, id))) return true;
   return Boolean(to.withRule && rules.some((r) => r.id === to.withRule));
 }
 
@@ -208,10 +201,9 @@ function grantedTo(to, rules, stats, key) {
  * rules that grant rules (The Exile's Vow: Stubborn and Veteran), and the
  * rules those grant in turn (Sons of Ghorros: Armour Bane)
  * @param {import("../../types").ResolvedRule[]} rules - changed in place
- * @param {{ magicItems: any[], stats: any[], key: string, ruleset: import("../resolve.js").Ruleset }} unit
- *   - key: its unit key
+ * @param {{ unit: { id: string }, magicItems: any[], stats: any[], ruleset: import("../resolve.js").Ruleset }} read
  */
-function grantedRules(rules, { magicItems, stats, key, ruleset }) {
+function grantedRules(rules, { unit, magicItems, stats, ruleset }) {
   /** @param {string[]} [names] */
   const grant = (names) => grantRules(rules, names, ruleset);
   for (const item of magicItems) grant(item.grantsRules);
@@ -223,7 +215,7 @@ function grantedRules(rules, { magicItems, stats, key, ruleset }) {
   const before = rules.length;
   for (const rule of rules.slice(0, before))
     for (const to of rule.grantsRulesTo ?? [])
-      if (grantedTo(to, rules, stats, key)) grant(to.rules);
+      if (grantedTo(to, rules, stats, unit)) grant(to.rules);
   grantAll(before);
 }
 
@@ -235,11 +227,11 @@ function grantedRules(rules, { magicItems, stats, key, ruleset }) {
  * @param {import("../resolve.js").Ruleset} ruleset
  */
 function listedRules(rulesText, magicItems, ruleset) {
-  const itemNames = new Set(magicItems.map((i) => ruleBase(i.name)));
+  const itemNames = new Set(magicItems.map((i) => ruleKey(i.name)));
   return resolveSpecialRules(rulesText, ruleset).filter(
     (r) =>
       r.id ||
-      (!isNotARule(r.displayName) && !itemNames.has(ruleBase(r.displayName))),
+      (!isNotARule(r.displayName) && !itemNames.has(ruleKey(r.displayName))),
   );
 }
 
@@ -252,14 +244,14 @@ function listedRules(rulesText, magicItems, ruleset) {
  */
 function chosenRules({ unit, chosenText, stats, magicItems, ruleset }) {
   const optional = new Set(
-    stats.flatMap((s) => s.optionalRules ?? []).map(ruleBase),
+    stats.flatMap((s) => s.optionalRules ?? []).map(ruleKey),
   );
   const valued = (/** @type {import("../../types").ResolvedRule} */ r) =>
     Number(/\(/.test(r.displayName ?? ""));
   return [
     ...listedRules(chosenText, magicItems, ruleset),
     ...listedRules(unit.rules.join(", "), magicItems, ruleset).filter((r) =>
-      optional.has(ruleBase(r.displayName)),
+      optional.has(ruleKey(r.displayName)),
     ),
   ].sort((a, b) => valued(b) - valued(a));
 }
@@ -276,8 +268,8 @@ function replacedByOptions(chosen, stats) {
   const replaces = {};
   for (const line of stats)
     for (const [name, ids] of Object.entries(line.optionReplaces ?? {}))
-      replaces[ruleBase(name)] = ids;
-  return chosen.flatMap((r) => replaces[ruleBase(r.displayName)] ?? []);
+      replaces[ruleKey(name)] = ids;
+  return chosen.flatMap((r) => replaces[ruleKey(r.displayName)] ?? []);
 }
 
 /**
@@ -319,17 +311,16 @@ export function specialRulesOf({
   );
 
   grantedRules(rules, {
+    unit,
     magicItems,
     stats,
-    key: unit.id.split(".")[0],
     ruleset,
   });
 
   // Rules its kind of model always has (each Champion of Ruin rolls for
   // Chaos Rewards), with the rolls its list bought
-  const key = unit.id.split(".")[0];
   for (const rule of SPECIAL_RULES)
-    if (rule.rewards?.units.includes(key)) grant([rule.id]);
+    if (rule.rewards?.units.some((id) => isUnit(unit, id))) grant([rule.id]);
   rules = rules.map((r) => {
     const count = r.rewards
       ? unit.counted?.find((c) => c.name === r.rewards?.bought)?.count

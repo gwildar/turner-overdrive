@@ -1,6 +1,7 @@
 /**
  * Leadership: each unit's Ld (a crewed unit's two), the rows for a Rally list or Break Test, and the Ld the General, BSB, a vow or a Troll lends
  */
+import { isUnit } from "../../utils/unit-key.js";
 import {
   isCharacter,
   joinedCharacters,
@@ -103,8 +104,8 @@ function ruleField(unit, field) {
  * @param {import("../../types").Unit} general
  */
 const notInspiring = (general) =>
-  (ruleField(general, "notInspiringFor")?.value ?? []).includes(
-    general.id.split(".")[0],
+  (ruleField(general, "notInspiringFor")?.value ?? []).some(
+    (/** @type {string} */ id) => isUnit(general, id),
   );
 
 /**
@@ -167,7 +168,8 @@ function trollAid(army, { down, ldOf }) {
   const sources = army.units.filter(
     (u) =>
       !down.has(u.id) &&
-      (lenders.includes(u) || shamans?.value.includes(u.id.split(".")[0])),
+      (lenders.includes(u) ||
+        shamans?.value.some((/** @type {string} */ id) => isUnit(u, id))),
   );
   if (!sources.length) return null;
   const best = sources.reduce((a, b) =>

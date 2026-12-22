@@ -11,7 +11,7 @@
 
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
-import { normaliseRuleName } from "../utils/rules.js";
+import { ruleKey } from "../utils/rules.js";
 import { resolveStats, CORE_RULESET } from "./resolve.js";
 import { wizardLevelIn } from "./list/casting.js";
 import { singular } from "../utils/kit.js";
@@ -264,15 +264,10 @@ function optionKit(opt) {
  */
 function unitRulesOf(opt, kit) {
   const weaponRules = new Set(
-    kit.flatMap((k) =>
-      (weaponNamed(k)?.rules ?? []).map((r) =>
-        normaliseRuleName(r).toLowerCase(),
-      ),
-    ),
+    kit.flatMap((k) => (weaponNamed(k)?.rules ?? []).map((r) => ruleKey(r))),
   );
   return (opt.r ?? []).filter(
-    (/** @type {string} */ r) =>
-      !weaponRules.has(normaliseRuleName(r).toLowerCase()),
+    (/** @type {string} */ r) => !weaponRules.has(ruleKey(r)),
   );
 }
 

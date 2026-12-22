@@ -11,6 +11,7 @@ import {
 } from "../weapons.js";
 import { withoutBrackets } from "../../utils/kit.js";
 import { isWarMachine } from "../../utils/unit-profile.js";
+import { resolveStats } from "../resolve.js";
 
 /**
  * The unit's shooting weapons: its kit's, rules' (breath weapons), magic
@@ -116,7 +117,7 @@ function profileShootingKit(listedKit, stats, ruleset) {
  */
 export function unitShootingOf(u, read, ruleset) {
   const listedKit = [...read.equipment, ...Object.values(read.byModel).flat()];
-  return withProfileCounts(
+  const own = withProfileCounts(
     shootingWeaponsOf({
       equipment: [
         ...listedKit,
@@ -132,6 +133,26 @@ export function unitShootingOf(u, read, ruleset) {
     read,
     ruleset,
   );
+  return [...own, ...detachmentShootingOf(u.detachments ?? [], ruleset)];
+}
+
+/**
+ * Its detachments' shooting weapons (a Weapon Team's Ratling Gun): on the
+ * host's card, named for the detachment and shot with its BS
+ * @param {import("../../types").ListDetachment[]} detachments
+ * @param {import("../resolve.js").Ruleset} ruleset
+ * @returns {import("../../types").ResolvedShootingWeapon[]}
+ */
+function detachmentShootingOf(detachments, ruleset) {
+  return detachments.flatMap((det) => {
+    const bs = resolveStats(det.id, det.name, ruleset)[0]?.BS;
+    return resolveShootingWeapons(det.equipment, ruleset).map((w) => ({
+      ...w,
+      crewName: det.name,
+      crewBS: bs && bs !== "-" ? bs : null,
+      ...(det.strength > 1 ? { models: det.strength } : {}),
+    }));
+  });
 }
 
 /**

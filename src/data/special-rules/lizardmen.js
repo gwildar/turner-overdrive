@@ -146,6 +146,17 @@ const RULES = [
     phases: ["command"],
     yourTurnOnly: true,
   },
+  {
+    // Skinks: their javelins are poisoned, their hand weapons not
+    id: "poisoned attacks (javelins only)",
+    displayName: "Poisoned Attacks (Javelins only)",
+    description:
+      "Its javelins have Poisoned Attacks: a natural 6 To Hit with one gets +2 To Wound (not if it needs 7+ or hits automatically).",
+    icon: "\u2620\uFE0F",
+    tint: "text-wh-poison",
+    phases: [{ subPhaseId: "shoot", yourTurnOnly: true, shootersOnly: true }],
+    weaponRules: { Javelin: ["Poisoned Attacks"] },
+  },
 ];
 
 export default RULES;

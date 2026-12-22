@@ -197,6 +197,11 @@ export const ARMY_COMPOSITIONS = {
     name: "Wild Herd",
     rules: [
       { rule: "Dark Coven", unitIds: ["bray-shaman", "great-bray-shaman"] },
+      // Ancient Sorcery
+      {
+        magic: ["lore of primal magic"],
+        unitIds: ["bray-shaman", "great-bray-shaman"],
+      },
       // Roaming Warbands: herds, and Beastmen and Centigor Chieftains
       {
         rule: "Ambushers",
@@ -219,6 +224,17 @@ export const ARMY_COMPOSITIONS = {
       // Ancient Enemies
       { rule: "Hatred (Beastmen Brayherds)", all: true },
       { rule: "Protectors of the Ancient Wood", all: true },
+      // In Tune With Nature: Wood Elf Mages, Treeman Ancients, Branchwraiths
+      {
+        magic: ["lore of the wilds"],
+        unitIds: [
+          "spellsinger",
+          "spellweaver",
+          "treeman-ancient",
+          "treemen-ancient",
+          "branchwraith",
+        ],
+      },
       // The Awakened Wood (and Battle Builder's Treemen)
       {
         rule: "Ambushers",
@@ -246,6 +262,18 @@ export const ARMY_COMPOSITIONS = {
         unitIds: ["common-troll-mob", "river-troll-mob", "stone-troll-mob"],
       },
       { rule: "Enhanced Regeneration", withRule: "regeneration" },
+      // Troll Tongue: Orc and Goblin Shamans
+      {
+        magic: ["lore of troll magic"],
+        unitIds: [
+          "orc-weirdboy",
+          "orc-weirdnob",
+          "goblin-oddgit",
+          "goblin-oddnob",
+          "night-goblin-oddgit",
+          "night-goblin-oddnob",
+        ],
+      },
     ],
   },
   "nomadic-waaagh": {
@@ -554,8 +582,9 @@ export const ARMY_COMPOSITIONS = {
   },
   "centigor-warherds": {
     name: "Centigor Warherds",
-    // Primal Magic: a lore the list takes
     rules: [
+      // Primal Magic
+      { magic: ["lore of primal magic"], unitIds: ["bray-shaman"] },
       // Fury of Chaos: in place of Drunken
       {
         rule: "Furious Charge",

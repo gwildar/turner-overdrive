@@ -22,6 +22,7 @@ import {
   withDetachmentsCounted,
 } from "./list/counted-models.js";
 import { findRule } from "../data/special-rules.js";
+import { LORE_NAME_TO_KEY } from "../data/spells.js";
 import {
   ARMY_COMPOSITIONS,
   ARMY_PHASE_CONFIG,
@@ -324,6 +325,21 @@ export function addCombatProfile(unit) {
 }
 
 /**
+ * A Wizard's lores and those a composition adds, as the app's lore keys
+ * @param {string[]} lores - the lores it knows
+ * @param {string[]} magic - the lores added, by lower-case name
+ * @param {{ loreRemaps: Record<string, string> }} ruleset
+ * @returns {string[]}
+ */
+function withLores(lores, magic, ruleset) {
+  const added = magic.map((m) => {
+    const key = LORE_NAME_TO_KEY[m] ?? m;
+    return ruleset.loreRemaps[key] || key;
+  });
+  return [...new Set([...lores, ...added])];
+}
+
+/**
  * An army list, with the rules data applied: the Army every screen reads
  * @param {import("../types").ListArmy} list
  * @returns {import("../types").Army}
@@ -349,6 +365,12 @@ export function armyFromList(list, game = currentGame()) {
         unit.specialRules = unit.specialRules.filter(
           (r) => !(r.id && gone.has(r.id)),
         );
+        continue;
+      }
+      // lores its Wizards may also know (Troll Tongue: Troll Magic)
+      if (bonus.magic) {
+        if (unit.isCaster)
+          unit.lores = withLores(unit.lores, bonus.magic, ruleset);
         continue;
       }
       // (a bonus that neither gives nor takes away a rule does nothing)

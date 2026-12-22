@@ -106,6 +106,7 @@ const UNITS = {
       rules: [
         "Blessings of Grimnir (Shrine Keeper only)",
         "Close Order",
+        "Deathblow",
         "Gromril Weapons",
         "Hatred (Orcs & Goblins)",
         "Immune to Psychology",

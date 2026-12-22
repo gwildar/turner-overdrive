@@ -151,6 +151,14 @@ function pips(c, p) {
   return `<span class="inline-flex items-center gap-1">${c.label}<span class="flex items-center ml-1" role="group" aria-label="Wounds left">${dots}</span><span class="font-mono">${c.value}/${max}</span></span>`;
 }
 
+/** A weapon line's place: a choice's profiles are set in under its name */
+const WEAPON_LINE = {
+  weapon: "py-0.5",
+  model: "py-0.5",
+  choice: "pt-1",
+  profile: "py-0.5 pl-3",
+};
+
 /**
  * Weapon profiles: a label over a model's or mount's, cells, the name,
  * its rules and notes after its name, in the same row
@@ -162,7 +170,7 @@ function weaponLines(ws) {
   return ws
     .map(
       (w) =>
-        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="py-0.5" data-weapon><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join(" ")} <span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}${w.chips.map((c) => `<span class="font-sans">${renderChip(c, { faint: true, inLine: true })}</span>`).join("")}${(w.notes ?? []).map(inlineNote).join("")}</div></div>`,
+        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="${WEAPON_LINE[w.role ?? "weapon"]}${w.divide ? " border-b border-wh-line pb-1.5 mb-1" : ""}" ${w.role === "model" ? "data-fighter" : w.role === "choice" ? "data-weapon-choice" : "data-weapon"}><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join(" ")} <span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}${w.chips.map((c) => `<span class="font-sans">${renderChip(c, { faint: true, inLine: true })}</span>`).join("")}${(w.notes ?? []).map(inlineNote).join("")}</div></div>`,
     )
     .join("");
 }

@@ -12,7 +12,11 @@ import { itemShownAt } from "./items.js";
 import { joinedCharacters } from "./characters.js";
 import { findRule } from "../../data/special-rules.js";
 import { plainLabel } from "../../utils/unit-name.js";
-import { isMachineWeaponRule, normaliseRuleName } from "../../utils/rules.js";
+import {
+  isMachineWeaponRule,
+  normaliseRuleName,
+  ruleKey,
+} from "../../utils/rules.js";
 import { present } from "../../utils/present.js";
 import { findMagicItem } from "../../data/magic-items.js";
 import { withoutFootnote } from "../../utils/kit.js";
@@ -75,12 +79,11 @@ export function opponentPhaseInfo(army, phase, game) {
  * @param {import("../../types").ResolvedRule} rule
  */
 function nameOnUnit(unit, rule) {
-  const base = (/** @type {string} */ n) => normaliseRuleName(n).toLowerCase();
   const own = (unit.specialRules || []).find(
     (r) =>
       r?.displayName &&
       /\(.+\)/.test(r.displayName) &&
-      base(r.displayName) === base(rule.displayName),
+      ruleKey(r.displayName) === ruleKey(rule.displayName),
   );
   return own ? withoutFootnote(own.displayName) : rule.displayName;
 }
@@ -271,7 +274,7 @@ export function itemChips(names, owner) {
 export function chipsForNames(available, names, fallback = () => null) {
   return names
     .map((name) => {
-      const base = normaliseRuleName(name).toLowerCase();
+      const base = ruleKey(name);
       const chip = available.find(
         (c) =>
           c.name.toLowerCase() === name.toLowerCase() ||

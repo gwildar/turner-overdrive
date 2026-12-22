@@ -6,7 +6,13 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { parseArmyList } from "../army.js";
 import { weaponRollsOf, applyWeaponRolls } from "../parsers/weapon-rolls.js";
-import { getWeaponRolls, saveWeaponRoll, resetGame } from "../state.js";
+import {
+  currentGame,
+  getWeaponRolls,
+  saveWeaponRoll,
+  resetGame,
+} from "../state.js";
+import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import { renderFirstTurnScreen } from "../screens/first-turn.js";
 import { getApp } from "./helpers.js";
 import { defined } from "./typed.js";
@@ -111,6 +117,38 @@ describe("the roll applies for the battle", () => {
     const u = rolled("taurruk", 1);
     for (const w of u.weapons.filter((w) => w.name !== "Darkforged Weapon"))
       expect(w.rules).not.toContain("Flaming Attacks");
+  });
+});
+
+describe("the combat card shows the roll", () => {
+  const cardWith = (/** @type {number} */ roll) => {
+    const { army, taurruk } = chaosDwarfs();
+    applyWeaponRolls(army, { [taurruk.id]: roll });
+    const card = defined(
+      buildCombatEntries(army, currentGame()).find(
+        (c) => c.unitId === taurruk.id,
+      ),
+    );
+    const weapon = defined(
+      card.fighters
+        .flatMap((f) => f.weapons)
+        .find((w) => w.name === "Darkforged Weapon"),
+    );
+    return { card, weapon };
+  };
+
+  it("1 and 3: the weapon's rules", () => {
+    expect(cardWith(1).weapon.rules).toContain("Flaming Attacks");
+    expect(cardWith(3).weapon.rules).toContain("Multiple Wounds (D3)");
+  });
+
+  it("4: Magic Resistance (-1)", () => {
+    expect(cardWith(4).card.mr).toBe("-1");
+  });
+
+  it("5 and 6: S+1, AP -1", () => {
+    expect(cardWith(5).weapon.s).toBe("S+1");
+    expect(cardWith(6).weapon.ap).toBe("-1");
   });
 });
 

@@ -8,7 +8,7 @@ import {
   plainChip,
   chipsOrText,
 } from "../../core/rules/step-chips.js";
-import { normaliseRuleName } from "../../utils/rules.js";
+import { normaliseRuleName, ruleKey } from "../../utils/rules.js";
 import { ruleLinkFor } from "../../core/views/rule-link.js";
 
 /** @typedef {import("../rules/weapon-rows.js").WeaponRow} WeaponRow */
@@ -24,13 +24,11 @@ import { ruleLinkFor } from "../../core/views/rule-link.js";
  * @returns {import("../../widgets/types").Chip | null}
  */
 function ruleChipFor(rule, hostId, owner, weapon = "") {
-  /** @param {string} n */
-  const base = (n) => normaliseRuleName(n).toLowerCase();
   return (
     // theirs, or their mount's (a Screaming Bell's Impact Hits)
     (getStepInfo()?.get(hostId) ?? []).find(
       (c) =>
-        base(c.name) === base(rule) &&
+        ruleKey(c.name) === ruleKey(rule) &&
         (c.units.includes(owner) || c.units.length > 0),
     ) ??
     plainChip(rule, "", "", weapon) ??
@@ -53,53 +51,198 @@ function weaponRules(rules) {
     : { chips, notes: [] };
 }
 
+/** A model's cells: when it fights, how often and how well @param {WeaponRow} row */
+const modelCells = (row) => [
+  { text: `I${row.i}`, tint: /** @type {const} */ ("combat") },
+  { text: `A${row.displayA}`, tint: /** @type {const} */ ("combat") },
+  {
+    text: row.ws === null ? "Auto" : `WS${row.ws}`,
+    tint: /** @type {const} */ ("muted"),
+  },
+];
+
+/** A weapon's cells: its Strength and AP @param {WeaponRow} row */
+const weaponCells = (row) => [
+  { text: `S${row.displayS}`, tint: /** @type {const} */ ("muted") },
+  {
+    text: row.ap !== "—" ? `AP${row.ap}` : "-",
+    tint: /** @type {const} */ ("muted"),
+  },
+];
+
+/** @param {string[]} notes */
+const notesLine = (notes) =>
+  notes.length
+    ? {
+        notes: [
+          { text: notes.join(" · "), tint: /** @type {const} */ ("muted") },
+        ],
+      }
+    : {};
+
 /**
- * A card's weapons as lines: I, A, WS, S, AP, then the name (opening its
- * rule); a model's or mount's name above its profiles; its attack rules
- * (Magical, Poisoned) and other rules as chips under it
+ * Items in runs: each with the one before it when `same` says so
+ * @template T
+ * @param {T[]} items
+ * @param {(a: T, b: T) => boolean} same
+ * @returns {T[][]}
+ */
+function runsOf(items, same) {
+  /** @type {T[][]} */
+  const runs = [];
+  for (const item of items) {
+    const run = runs.at(-1);
+    if (run && same(run[0], item)) run.push(item);
+    else runs.push([item]);
+  }
+  return runs;
+}
+
+/**
+ * What a model's weapons are, whoever has them; null when they can't be
+ * shared: the model has no name, or its Attacks or WS go with the weapon
+ * (a reserved or bonus attack, one that hits automatically)
+ * @param {WeaponRow[]} model - its rows
+ * @returns {string | null}
+ */
+function weaponsKey(model) {
+  const [first] = model;
+  if (
+    !first.label ||
+    model.some((r) => r.displayA !== first.displayA || r.ws !== first.ws)
+  )
+    return null;
+  return JSON.stringify(
+    model.map((r) => ({
+      ...r,
+      i: null,
+      ws: null,
+      displayA: null,
+      label: null,
+    })),
+  );
+}
+
+/**
+ * A card's weapons as lines. Models with the same weapons come first (I, A,
+ * WS, name), then the weapons they share (S, AP, name); any other model's
+ * name is above its own full profiles. A weapon's attack rules (Magical,
+ * Poisoned) and other rules follow it as chips
  * @param {WeaponRow[]} rows
  * @param {string} hostId - the card's unit
  * @param {string} owner - whose weapons
  * @returns {import("../../widgets/types").WeaponLine[]}
  */
 export function weaponLinesOf(rows, hostId, owner) {
-  /** @type {string | null | undefined} */
-  let label;
-  return rows.map((row) => {
-    const shownLabel = row.label !== label ? row.label : null;
-    label = row.label;
-    const who = row.label ?? owner;
-    const { markers = [], rules: attackRules = [] } = row.tags ?? {};
-    const inline = /** @type {string[]} */ (markers)
-      .map(
-        (m) => `<span class="text-wh-phase-combat font-mono ml-1">${m}</span>`,
-      )
-      .join("");
-    const attack = /** @type {string[]} */ (attackRules)
-      .map((rule) => ruleChipFor(rule, hostId, who, row.name))
-      .filter((c) => c !== null)
-      // under its weapon, just the rule's name (not "… (X and Y only)")
-      .map((c) => ({ ...c, name: normaliseRuleName(c.name) }));
-    const { chips, notes: ruleNotes } = weaponRules(row.rules ?? []);
-    const notes = [...ruleNotes, ...(row.notes ?? [])];
-    return {
-      ...(shownLabel ? { label: shownLabel } : {}),
-      cells: [
-        { text: `I${row.i}`, tint: /** @type {const} */ ("combat") },
-        { text: `A${row.displayA}`, tint: /** @type {const} */ ("combat") },
-        { text: row.ws === null ? "Auto" : `WS${row.ws}`, tint: "muted" },
-        { text: `S${row.displayS}`, tint: "muted" },
-        { text: row.ap !== "—" ? `AP${row.ap}` : "-", tint: "muted" },
-      ],
-      name: `${ruleLinkFor(row.name, row.name, { hostId, owner: who })}${row.models ? ` ×${row.models}` : ""}${inline}`,
-      chips: [...attack, ...chips, ...itemChips(row.items ?? [], who)],
-      ...(notes.length
-        ? {
-            notes: [
-              { text: notes.join(" · "), tint: /** @type {const} */ ("muted") },
-            ],
-          }
-        : {}),
-    };
+  const models = runsOf(rows, (a, b) => a.label === b.label);
+  const sharing = runsOf(models, (a, b) => {
+    const key = weaponsKey(a);
+    return key !== null && key === weaponsKey(b);
   });
+  return sharing.flatMap((group, g) => {
+    const [first] = group;
+    const { label } = first[0];
+    if (group.length === 1) {
+      const [line, ...rest] = profileLines(
+        first,
+        (r) => [...modelCells(r), ...weaponCells(r)],
+        { hostId, who: label ?? owner },
+      );
+      return [{ ...(label ? { label } : {}), ...line }, ...rest];
+    }
+    const weapons = profileLines(first, weaponCells, { hostId, who: owner });
+    // the next model's (a mount's) aren't among the weapons they share
+    if (g < sharing.length - 1) weapons[weapons.length - 1].divide = true;
+    return [
+      ...group.map(([row], i) => ({
+        role: /** @type {const} */ ("model"),
+        ...(i === group.length - 1 ? { divide: true } : {}),
+        cells: modelCells(row),
+        name: row.label ?? owner,
+        chips: [],
+      })),
+      ...weapons,
+    ];
+  });
+}
+
+/**
+ * A model's weapons as lines, a weapon with a choice of profiles as its
+ * name, with the notes they all have, over them
+ * @param {WeaponRow[]} rows
+ * @param {(row: WeaponRow) => import("../../widgets/types").WeaponLine["cells"]} cellsOf
+ * @param {{ hostId: string, who: string }} at
+ * @returns {import("../../widgets/types").WeaponLine[]}
+ */
+function profileLines(rows, cellsOf, at) {
+  return runsOf(
+    rows,
+    (a, b) => a.choiceOf !== null && a.choiceOf === b.choiceOf,
+  ).flatMap((profiles) => {
+    const { choiceOf } = profiles[0];
+    if (!choiceOf || profiles.length === 1)
+      return profiles.map((r) => profileLine(r, cellsOf(r), at));
+    const shared = profiles[0].notes.filter((n) =>
+      profiles.every((p) => p.notes.includes(n)),
+    );
+    return [
+      {
+        role: /** @type {const} */ ("choice"),
+        cells: [],
+        name: ruleLinkFor(choiceOf, choiceOf, {
+          hostId: at.hostId,
+          owner: at.who,
+        }),
+        chips: [],
+        ...notesLine(shared),
+      },
+      ...profiles.map((r) => ({
+        role: /** @type {const} */ ("profile"),
+        ...profileLine(
+          { ...r, notes: r.notes.filter((n) => !shared.includes(n)) },
+          cellsOf(r),
+          at,
+        ),
+      })),
+    ];
+  });
+}
+
+/**
+ * A profile's name under its weapon's: "Polearm (single-handed)" is
+ * "Single-handed"
+ * @param {WeaponRow} row
+ */
+function shortName({ name, choiceOf }) {
+  const start = `${choiceOf} (`;
+  if (!choiceOf || !name.startsWith(start) || !name.endsWith(")")) return name;
+  const own = name.slice(start.length, -1);
+  return own[0].toUpperCase() + own.slice(1);
+}
+
+/**
+ * One weapon profile: its cells, then the name (opening its rule), its
+ * attack rules and other rules
+ * @param {WeaponRow} row
+ * @param {import("../../widgets/types").WeaponLine["cells"]} cells
+ * @param {{ hostId: string, who: string }} at
+ * @returns {import("../../widgets/types").WeaponLine}
+ */
+function profileLine(row, cells, { hostId, who }) {
+  const { markers = [], rules: attackRules = [] } = row.tags ?? {};
+  const inline = /** @type {string[]} */ (markers)
+    .map((m) => `<span class="text-wh-phase-combat font-mono ml-1">${m}</span>`)
+    .join("");
+  const attack = /** @type {string[]} */ (attackRules)
+    .map((rule) => ruleChipFor(rule, hostId, who, row.name))
+    .filter((c) => c !== null)
+    // under its weapon, just the rule's name (not "… (X and Y only)")
+    .map((c) => ({ ...c, name: normaliseRuleName(c.name) }));
+  const { chips, notes: ruleNotes } = weaponRules(row.rules ?? []);
+  return {
+    cells,
+    name: `${ruleLinkFor(row.name, shortName(row), { hostId, owner: who })}${row.models ? ` ×${row.models}` : ""}${inline}`,
+    chips: [...attack, ...chips, ...itemChips(row.items ?? [], who)],
+    ...notesLine([...ruleNotes, ...(row.notes ?? [])]),
+  };
 }

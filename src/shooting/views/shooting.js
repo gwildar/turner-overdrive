@@ -29,7 +29,7 @@ import {
   shootingRows,
   splitWeaponRules,
 } from "../rules/shooting.js";
-import { normaliseRuleName } from "../../utils/rules.js";
+import { ruleKey } from "../../utils/rules.js";
 import { currentGame } from "../../state.js";
 
 /** @typedef {import("../rules/shooting.js").WeaponRow} WeaponRow */
@@ -166,7 +166,7 @@ function groupChips(unitIds, shared = new Set(), specific = new Set()) {
         chips.push(c);
   // and the weapon rules all its weapons share (Volley Fire, Armour Bane)
   for (const rule of shared) {
-    const base = normaliseRuleName(rule).toLowerCase();
+    const base = ruleKey(rule);
     if (chips.some((c) => c.name.toLowerCase() === base || c.name === rule))
       continue;
     const chip = plainChip(rule, "");

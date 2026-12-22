@@ -1,25 +1,14 @@
 /**
  * A model's weapons as rows: S and AP (with modifiers), the Attacks shared out between them, a mount's own, and the names a card already shows
  */
-import { normaliseRuleName } from "../../utils/rules.js";
+import { ruleKey } from "../../utils/rules.js";
 import { HAND_WEAPON } from "../../parsers/fighter-weapons.js";
+import { applyApMod } from "../../parsers/weapons.js";
 import {
   buildMountWeaponTags,
   weaponPoisonTags,
   mergeTagParts,
 } from "./combat-data.js";
-
-/**
- * @param {string} ap
- * @param {number} mod
- * @returns {string}
- */
-export function applyApMod(ap, mod) {
-  if (!mod) return ap;
-  if (!ap || ap === "—") return `${mod}`;
-  const result = parseInt(ap, 10) + mod;
-  return result >= 0 ? "—" : `${result}`;
-}
 
 /**
  * @param {string} baseS
@@ -72,6 +61,8 @@ function buildWeaponRow(f, weapon, { attacks, label, tags }, mods = {}) {
             : `${attacks}`,
     label: label || null,
     name: weapon.name,
+    /** @type {string | null} the weapon it's one of the profiles of */
+    choiceOf: weapon.choiceOf ?? null,
     /** @type {number | null} how many models carry it, when not all */
     models: weapon.models ?? null,
     ap: applyApMod(weapon.ap, apMod),
@@ -180,7 +171,12 @@ function mountRows(m, rider, mods) {
  * @param {string[]} [banners]
  */
 export const linkedNames = (rows, banners = []) => [
-  ...rows.flatMap((r) => [r.name, ...(r.tags?.rules ?? []), ...r.items]),
+  ...rows.flatMap((r) => [
+    r.name,
+    ...(r.choiceOf ? [r.choiceOf] : []),
+    ...(r.tags?.rules ?? []),
+    ...r.items,
+  ]),
   ...banners,
   "Poisoned Attacks",
 ];
@@ -191,10 +187,8 @@ export const linkedNames = (rows, banners = []) => [
  * @param {string[]} shown
  */
 export function without(names, shown) {
-  /** @param {string} n */
-  const base = (n) => normaliseRuleName(n).toLowerCase();
-  const out = new Set(shown.map(base));
-  return names.filter((n) => !out.has(base(n)));
+  const out = new Set(shown.map(ruleKey));
+  return names.filter((n) => !out.has(ruleKey(n)));
 }
 
 /**

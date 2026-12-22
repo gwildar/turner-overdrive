@@ -10,6 +10,7 @@
 import { findMount, isBigMount, mountedTW } from "./mounts.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { troopTypeOf } from "../core/rules/ranks.js";
+import { applyApMod } from "./weapons.js";
 import {
   getChampionWeapons,
   handWeaponAs,
@@ -402,7 +403,8 @@ function withOwnKit(fighters, unit, stats) {
  * Each fighter's weapons as this army has them: a rule that changes the
  * models' hand weapons (Gromril Weapons: the champions', rank and file's
  * and crew's, not the mount's), the army's version (a Carnosaur's Slashing
- * Talons), then what each weapon's rules mean for the card
+ * Talons), then what each weapon's rules mean for the card, and an AP bonus
+ * its own weapons all have (a Chaos Reward's)
  * @param {import("../types").Fighter[]} fighters - changed in place
  * @param {import("../types").Unit} unit
  */
@@ -413,6 +415,12 @@ function withArmyWeapons(fighters, unit) {
     f.weapons = f.weapons.map((w) =>
       withRuleFlags({ ...w, ...(w.byArmy?.[unit.army ?? ""] ?? {}) }),
     );
+  for (const f of fighters)
+    if (f.role === "rider")
+      f.weapons = f.weapons.map((w) => ({
+        ...w,
+        ap: applyApMod(w.ap, unit.meleeApMod ?? 0),
+      }));
 }
 
 /**

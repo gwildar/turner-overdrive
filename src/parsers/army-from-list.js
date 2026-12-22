@@ -5,7 +5,7 @@
  */
 
 import { formatSlug } from "../utils/format.js";
-import { hasRule, normaliseRuleName } from "../utils/rules.js";
+import { hasRule, ruleKey } from "../utils/rules.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { resolveWeapons } from "./weapons.js";
 import {
@@ -15,7 +15,7 @@ import {
   resolveStats,
 } from "./resolve.js";
 import { resolveMount, computeImpactHits, mountKind } from "./mounts.js";
-import { computeWard, computeMR } from "./defences.js";
+import { computeWard, computeMR, computeRegen } from "./defences.js";
 import { computeUnitStrength } from "./unit-strength.js";
 import {
   countedModelsOf,
@@ -31,6 +31,7 @@ import { fightersOf } from "./profiles.js";
 import { combatKitOf } from "./combat-kit.js";
 import { applyRunes } from "./runes.js";
 import { displayUnitName } from "../utils/unit-name.js";
+import { isUnit } from "../utils/unit-key.js";
 import { withoutArmyTag } from "../utils/kit.js";
 import {
   commandFlagsOf,
@@ -286,14 +287,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
 function compositionRuleApplies(bonus, unit) {
   if (bonus.all) return true;
   if (bonus.general && unit.isGeneral) return true;
-  // its unit key: Battle Builder's is often plural ("gor-herds")
-  const key = unit.id.split(".")[0];
-  if (
-    (bonus.unitIds ?? []).some(
-      (id) => key === id || key === `${id}s` || key.replace(/s$/, "") === id,
-    )
-  )
-    return true;
+  if ((bonus.unitIds ?? []).some((id) => isUnit(unit, id))) return true;
   if (bonus.withRule && hasRule(unit, bonus.withRule)) return true;
   if (
     bonus.withMount &&
@@ -323,8 +317,8 @@ function compositionRuleApplies(bonus, unit) {
 /**
  * Work out what a unit's combat card shows that never changes in a game:
  * who fights and with what, its fighting body, what it carries into
- * combat. Done once when the army is read; a unit changed afterwards (only
- * tests do that) needs it again.
+ * combat. Done when the army is read; a unit changed afterwards needs it
+ * again (rederive).
  * @param {import("../types").Unit} unit
  */
 export function addCombatProfile(unit) {
@@ -334,6 +328,21 @@ export function addCombatProfile(unit) {
     unit.combatBody = profile.body;
   }
   unit.combatKit = combatKitOf(unit);
+}
+
+/**
+ * Works out again what follows from a unit's profile, weapons and rules,
+ * once something has changed them for the game (a Chaos Reward, a
+ * Darkforged weapon's roll)
+ * @param {import("../types").Unit} unit
+ */
+export function rederive(unit) {
+  const { magicItems, specialRules, mount } = unit;
+  unit.ward = computeWard(magicItems, specialRules);
+  unit.regen = computeRegen(magicItems, specialRules);
+  unit.magicResistance = computeMR(magicItems, specialRules, mount);
+  unit.unitStrength = computeUnitStrength(unit);
+  addCombatProfile(unit);
 }
 
 /**
@@ -356,7 +365,7 @@ function forgetUnknownLore(unit) {
  */
 function replaceRules(bonuses, units) {
   for (const { replaces, ...bonus } of bonuses) {
-    const id = normaliseRuleName(bonus.rule ?? "").toLowerCase();
+    const id = ruleKey(bonus.rule);
     if (!replaces || !id) continue;
     for (const unit of units)
       if (compositionRuleApplies(bonus, unit) && hasRule(unit, id))

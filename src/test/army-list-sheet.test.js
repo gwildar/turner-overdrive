@@ -2,7 +2,9 @@ import { describe, it, expect, afterEach } from "vitest";
 import { loadArmy, startGame } from "./helpers.js";
 import { openArmyList } from "../tools/army-list-sheet.js";
 import { importArmy } from "../army.js";
+import { saveChaosRewards } from "../state.js";
 import { chipInfo } from "../widgets/chip.js";
+import heralds from "./fixtures/heralds-of-darkness.owb.json";
 import exiles from "./fixtures/bretonnian-exiles.owb.json";
 import seaGuard from "./fixtures/sea-guard-garrison.owb.json";
 import cathay from "./fixtures/grand-cathay.owb.json";
@@ -62,6 +64,23 @@ describe("army list sheet", () => {
     expect(kit).toMatch(/Light armour/i);
     // an option that isn't kit isn't listed as kit
     expect(kit).not.toMatch(/Veteran/);
+  });
+
+  it("a weapon's AP has the Chaos Reward its bearer took", () => {
+    const json = structuredClone(/** @type {any} */ (heralds));
+    const champion = json.characters.find((/** @type {any} */ u) =>
+      u.id.startsWith("champion-of-ruin"),
+    );
+    for (const e of champion.equipment) e.active = e.name_en === "Great weapon";
+    const textWith = (/** @type {{ roll: number, d3: number }[]} */ taken) => {
+      startGame(importArmy(json));
+      saveChaosRewards(champion.id, taken);
+      document.getElementById("army-list")?.remove();
+      openArmyList();
+      return chipInfo("equipment:Great Weapon")?.body;
+    };
+    expect(textWith([])).toContain("AP -2.");
+    expect(textWith([{ roll: 4, d3: 2 }])).toContain("AP -4.");
   });
 
   /**

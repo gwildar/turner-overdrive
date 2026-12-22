@@ -12,6 +12,7 @@ import { COMBAT_WEAPONS, RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
 import { ARMOUR } from "../data/equipment.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
+import { applyApMod } from "../parsers/weapons.js";
 import { withoutArmyTag, withoutBrackets } from "../utils/kit.js";
 import { mainProfile } from "../utils/unit-profile.js";
 import { ruleLabel } from "../utils/rules.js";
@@ -164,9 +165,9 @@ function kitChip(entry, u) {
   const weaponKey = keyIn(COMBAT_WEAPONS, entry);
   if (weaponKey) {
     const base = COMBAT_WEAPONS[weaponKey];
-    const own = (u.weapons ?? []).filter(
-      (w) => w.name === base.name || w.choiceOf === base.name,
-    );
+    const own = (u.weapons ?? [])
+      .filter((w) => w.name === base.name || w.choiceOf === base.name)
+      .map((w) => ({ ...w, ap: applyApMod(w.ap, u.meleeApMod ?? 0) }));
     return chip(
       base.name,
       weaponText(own.length ? own : (base.profiles ?? [base])),

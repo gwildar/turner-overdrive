@@ -3,6 +3,7 @@ import { casualtiesOf } from "./casualties.js";
 import { findRule } from "../../data/special-rules.js";
 import { troopTypeEntry } from "../../data/troop-types.js";
 import { normaliseRuleName } from "../../utils/rules.js";
+import { isUnit } from "../../utils/unit-key.js";
 import { present } from "../../utils/present.js";
 import { troopTypeOf } from "./ranks.js";
 
@@ -112,15 +113,11 @@ export function canBeJoined(unit) {
  * @param {string} token
  */
 function isNamed(u, rules, token) {
-  // a list's Renegade id is the same unit ("clanrats-renegade")
-  const key = u.id.split(".")[0].replace(/-renegade$/, "");
   return (
     rules.some((r) => r.id === token) ||
     (u.magicItems ?? []).some((i) => i.name.toLowerCase() === token) ||
     (token === "general" && Boolean(u.isGeneral)) ||
-    key === token ||
-    key === `${token}s` ||
-    key.replace(/s$/, "") === token
+    isUnit(u, token)
   );
 }
 

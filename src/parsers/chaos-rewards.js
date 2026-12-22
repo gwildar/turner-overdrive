@@ -2,7 +2,7 @@
  * Chaos Rewards (narrative play): who rolls on the table, how many times,
  * and the rewards taken applied to them for the game
  */
-import { applyApMod } from "../combat/rules/weapon-rows.js";
+import { rederive } from "./army-from-list.js";
 import { resolveSpecialRules, CORE_RULESET } from "./resolve.js";
 
 /**
@@ -58,10 +58,7 @@ export function applyChaosRewards(army, taken) {
         add(k, by ?? 0, max[k]);
       if (reward.d3 === "A") add("A", t.d3 ?? 0, max.A);
       if (reward.d3 === "AP")
-        unit.weapons = unit.weapons.map((w) => ({
-          ...w,
-          ap: applyApMod(w.ap, -(t.d3 ?? 0)),
-        }));
+        unit.meleeApMod = (unit.meleeApMod ?? 0) - (t.d3 ?? 0);
       for (const name of reward.rules ?? []) {
         const has = unit.specialRules.some(
           (r) => r.displayName?.toLowerCase() === name.toLowerCase(),
@@ -70,6 +67,7 @@ export function applyChaosRewards(army, taken) {
         else unit.specialRules.push(...resolveSpecialRules(name, CORE_RULESET));
       }
     }
+    rederive(unit);
   }
   return army;
 }

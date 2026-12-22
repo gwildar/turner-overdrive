@@ -476,6 +476,12 @@ export interface UnitProfile {
   crewed?: boolean;
   /** A model that fights beside the first in its own row (Orion's Hounds) */
   companion?: boolean;
+  /** The rules each of its options replaces, by the option's rule name and
+   * the replaced rules' ids (Chaos Marauders' Skirmishers: Close Order) */
+  optionReplaces?: Record<string, string[]>;
+  /** The models of one of the unit's detachments, not its own (a Beast
+   * Pack's Forest Cats): its rules are the detachment's */
+  detachment?: true;
   /** How many models of this profile: companions (2 Hounds of Orion), or
    * those a unit always has (a Dragon Company's 2 troopers) */
   count?: number;

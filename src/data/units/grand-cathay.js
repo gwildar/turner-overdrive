@@ -432,6 +432,7 @@ const UNITS = {
       equipment: ["Hand weapons"],
       troopType: ["RI"],
       magic: [],
+      optionReplaces: { Skirmishers: ["close order"] },
       optionalRules: ["Skirmishers", "Ambushers", "Warriors of the Wind"],
       optionalWeapons: ["Long Spears"],
     },

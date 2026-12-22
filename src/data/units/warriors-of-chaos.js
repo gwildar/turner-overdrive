@@ -343,6 +343,10 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["RI"],
       magic: [],
+      optionReplaces: {
+        Skirmishers: ["close order"],
+        "Open Order": ["close order"],
+      },
       optionalRules: [
         "Cult of the Bloodied Hound",
         "Cult of the Carrion Crow",
@@ -1339,6 +1343,8 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour", "shields", "hand weapon"],
       troopType: ["LC"],
       magic: [],
+      // (its page says Close Order: the Horsemen's formation is Open Order)
+      optionReplaces: { Skirmishers: ["open order"] },
       optionalRules: [
         "Cult of the Bloodied Hound",
         "Cult of the Carrion Crow",

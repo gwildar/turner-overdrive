@@ -953,6 +953,7 @@ const UNITS = {
       equipment: ["Hand weapons", "great weapons", "heavy armour"],
       troopType: ["HI"],
       magic: [],
+      optionReplaces: { "Open Order": ["close order"] },
       optionalRules: ["Veteran", "Open Order"],
       optionalWeapons: ["Blasting Charges", "Steam Drill"],
     },

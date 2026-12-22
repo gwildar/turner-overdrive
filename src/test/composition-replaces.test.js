@@ -2,13 +2,14 @@ import { describe, it, expect } from "vitest";
 import { armyFromList } from "../parsers/army-from-list.js";
 
 /**
- * A one-unit list in an Army of Infamy, with the rules the list gives it
+ * A one-unit list in an Army of Infamy, with the options it chose (its
+ * rules are its data's)
  * @param {string} army
  * @param {string} composition
  * @param {string} id - its unit key
- * @param {string[]} rules - as listed
+ * @param {string[]} chosen - its options
  */
-const listed = (army, composition, id, rules) =>
+const listed = (army, composition, id, chosen) =>
   armyFromList({
     format: "list",
     name: "test",
@@ -24,8 +25,8 @@ const listed = (army, composition, id, rules) =>
         points: 100,
         equipment: [],
         armour: [],
-        options: [],
-        rules,
+        options: chosen,
+        rules: [],
         items: [],
         mount: null,
         command: [],
@@ -48,7 +49,7 @@ describe("a composition rule that replaces others", () => {
       "orcs-and-goblins",
       "nomadic-waaagh",
       "goblin-wolf-rider-mob",
-      ["Open Order", "Skirmishers", "Close Order", "Horde"],
+      ["Close Order, Horde"],
     );
     expect(ruleIds(u)).toEqual(
       expect.arrayContaining(["close order", "horde"]),
@@ -62,14 +63,13 @@ describe("a composition rule that replaces others", () => {
       "orcs-and-goblins",
       "nomadic-waaagh",
       "goblin-wolf-rider-mob",
-      ["Open Order", "Skirmishers"],
+      [],
     );
     expect(ruleIds(u)).toContain("open order");
   });
 
   it("Fury of Chaos: Furious Charge and Impetuous in place of Drunken", () => {
     const u = listed("beastmen", "centigor-warherds", "centigor-herd", [
-      "Drunken",
       "Furious Charge",
       "Impetuous",
     ]);
@@ -80,11 +80,7 @@ describe("a composition rule that replaces others", () => {
   });
 
   it("keeps Drunken for Centigors in another army", () => {
-    const u = listed("beastmen", "", "centigor-herd", [
-      "Drunken",
-      "Furious Charge",
-      "Impetuous",
-    ]);
+    const u = listed("beastmen", "", "centigor-herd", []);
     expect(ruleIds(u)).toContain("drunken");
   });
 });

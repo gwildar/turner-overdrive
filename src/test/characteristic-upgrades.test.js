@@ -28,8 +28,9 @@ const listed = (army, id, { rules = [], items = [], composition = "" }) =>
         points: 100,
         equipment: [],
         armour: [],
-        options: [],
-        rules,
+        // what it chose: its rules are its data's
+        options: rules,
+        rules: [],
         items: items.map((name) => ({ name, type: "enchanted-item" })),
         mount: null,
         command: [],

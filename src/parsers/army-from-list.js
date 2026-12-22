@@ -142,9 +142,17 @@ const identityOf = (u, stats, army, size) => ({
  * @param {import("../types").ListUnit} u
  */
 const rulesTextOf = (u) =>
+  [...u.rules, chosenRulesTextOf(u)].filter(Boolean).join(", ");
+
+/**
+ * The rules the list chose for the unit: its options' names (Ambushers,
+ * The Grail Vow), the rules they grant, and those its counted options take
+ * @param {import("../types").ListUnit} u
+ */
+const chosenRulesTextOf = (u) =>
   [
-    ...u.rules,
     u.options.join(", "),
+    ...(u.grantedRules ?? []),
     ...(u.counted ?? []).map((c) => c.name).filter((n) => findRule(n)),
   ]
     .filter(Boolean)
@@ -215,7 +223,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
   const magicItems = magicItemsOf(listed, ruleset);
   const specialRules = specialRulesOf({
     unit: u,
-    rulesText,
+    chosenText: chosenRulesTextOf(u),
     stats,
     magicItems,
     ruleset,

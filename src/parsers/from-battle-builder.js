@@ -383,13 +383,13 @@ function withOption(unit, entry, sel, { strength, army }) {
       return null;
     case "armour":
       unit.armour.push(kitName);
-      unit.rules.push(...(opt.r || []));
+      (unit.grantedRules ??= []).push(...(opt.r || []));
       unit.points += cost;
       return null;
     case "weapon":
     case "equipment":
       unit.equipment.push(withFactionTag(kitName, army));
-      unit.rules.push(...unitRulesOf(opt, kit));
+      (unit.grantedRules ??= []).push(...unitRulesOf(opt, kit));
       unit.points += cost;
       return null;
     case "magic":
@@ -412,7 +412,7 @@ function withOption(unit, entry, sel, { strength, army }) {
       // upgrades, attachments: named options, plus the rules they grant
       // (less the one named like the option, which its name gives)
       unit.options.push(withFactionTag(opt.n, army));
-      unit.rules.push(
+      (unit.grantedRules ??= []).push(
         ...(opt.r || []).filter(
           (/** @type {string} */ r) => r.toLowerCase() !== opt.n.toLowerCase(),
         ),

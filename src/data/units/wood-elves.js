@@ -1458,6 +1458,7 @@ const UNITS = {
       Ld: "5",
       WS: "4",
       Name: "Deepwood Hound",
+      detachment: true,
       rules: ["Motley Crew", "Run with the Pack", "Skirmishers", "Warband"],
       equipment: ["hand weapons"],
       troopType: ["WB"],
@@ -1475,6 +1476,7 @@ const UNITS = {
       Ld: "5",
       WS: "4",
       Name: "Forest Cat",
+      detachment: true,
       rules: [
         "Armour Bane (1)",
         "Motley Crew",
@@ -1497,6 +1499,7 @@ const UNITS = {
       Ld: "5",
       WS: "3",
       Name: "Sylvan Boar",
+      detachment: true,
       rules: [
         "Furious Charge",
         "Motley Crew",
@@ -1520,6 +1523,7 @@ const UNITS = {
       Ld: "6",
       WS: "4",
       Name: "Bear of Loren",
+      detachment: true,
       rules: [
         "Armoured Hide (1)",
         "Cleaving Blow",

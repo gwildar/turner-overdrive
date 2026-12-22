@@ -173,18 +173,22 @@ function readUnit(fromList, ruleset) {
 
 /**
  * Its weapons with the rules its special rules give them (Flaming Arrows:
- * its Warbows have Flaming Attacks)
+ * its Warbows have Flaming Attacks), less those its rules take away
+ * (Function Over Form: Move or Shoot)
  * @template {{ name: string, rules?: string[] }} W
  * @param {W[]} weapons
  * @param {import("../types").ResolvedRule[]} specialRules
  * @returns {W[]}
  */
 function withRuleWeaponRules(weapons, specialRules) {
+  const lost = new Set(specialRules.flatMap((r) => r.weaponRulesRemoved ?? []));
   return weapons.map((w) => {
     const gained = specialRules.flatMap((r) => r.weaponRules?.[w.name] ?? []);
-    const rules = w.rules ?? [];
+    const rules = (w.rules ?? []).filter((r) => !lost.has(r));
     const added = gained.filter((g) => !rules.includes(g));
-    return added.length ? { ...w, rules: [...rules, ...added] } : w;
+    return added.length || rules.length !== (w.rules ?? []).length
+      ? { ...w, rules: [...rules, ...added] }
+      : w;
   });
 }
 

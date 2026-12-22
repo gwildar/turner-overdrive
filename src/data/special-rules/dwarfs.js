@@ -318,6 +318,10 @@ const RULES = [
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description:
       "This war machine has -1 Toughness (minimum 1) and doesn't have the Move or Shoot special rule.",
+
+    statMods: { T: -1 },
+    statModsOn: ["Cannon", "Organ Gun", "Flame Cannon"],
+    weaponRulesRemoved: ["Move or Shoot"],
   },
   // ─── From Battle Builder's rules (data-completeness gaps) ───
   {

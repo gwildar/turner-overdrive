@@ -350,17 +350,28 @@ export function withValue(rules, name, value) {
  * @param {import("../../types").ResolvedRule[]} rules
  */
 export function withStatMods(stats, rules) {
-  const data = rules.map((r) =>
-    findRule(normaliseRuleName(r.displayName ?? "")),
-  );
-  const mods = data.flatMap((d) => Object.entries(d?.statMods ?? {}));
-  const sets = data.flatMap((d) => Object.entries(d?.statSets ?? {}));
-  if (mods.length === 0 && sets.length === 0) return stats;
+  const data = rules
+    .map((r) => findRule(normaliseRuleName(r.displayName ?? "")))
+    .filter((d) => d?.statMods || d?.statSets);
+  if (data.length === 0) return stats;
+  // its models' lines, not a mount's (Ld "-"); or the lines it names
+  const changes = (
+    /** @type {import("../../data/types").UnitProfile} */ line,
+  ) =>
+    data.filter((d) =>
+      d?.statModsOn ? d.statModsOn.includes(line.Name) : line.Ld !== "-",
+    );
   return stats.map((line) => {
-    if (line.Ld === "-") return line;
+    const own = changes(line);
+    if (own.length === 0) return line;
     const out = /** @type {any} */ ({ ...line });
-    for (const [stat, to] of sets) out[stat] = `${to}`;
-    for (const [stat, by] of mods) {
+    for (const [stat, to] of own.flatMap((d) =>
+      Object.entries(d?.statSets ?? {}),
+    ))
+      out[stat] = `${to}`;
+    for (const [stat, by] of own.flatMap((d) =>
+      Object.entries(d?.statMods ?? {}),
+    )) {
       const n = parseInt(out[stat], 10);
       if (!Number.isNaN(n)) out[stat] = `${Math.max(1, Math.min(10, n + by))}`;
     }

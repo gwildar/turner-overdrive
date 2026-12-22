@@ -549,7 +549,7 @@ const UNITS = {
       Ld: "6",
       WS: "4",
       Name: "Hound of Orion",
-      rules: [],
+      rules: ["Magical Attacks", "Spectral Hounds"],
       equipment: [],
       troopType: [],
       magic: [],
@@ -588,7 +588,14 @@ const UNITS = {
   // as both army builders name him ("tow/wood-elf-realms/orion")
   orion: {
     shared: {
-      rules: [],
+      rules: [
+        "Frenzy",
+        "Immune to Psychology",
+        "Move Through Cover",
+        "Open Order",
+        "Terror",
+        "Unbreakable",
+      ],
       equipment: [],
       troopType: [],
       magic: [],
@@ -606,6 +613,11 @@ const UNITS = {
         Ld: "10",
         WS: "8",
         Name: "Orion, the King in the Woods",
+        rules: [
+          "Magic Resistance (-2)",
+          "Stomp Attacks (D3+2)",
+          "Strike First",
+        ],
         troopType: ["MI", "NCh"],
       },
       {
@@ -624,6 +636,7 @@ const UNITS = {
         companion: true,
         count: 2,
         lossLabel: "Hounds",
+        rules: ["Magical Attacks", "Spectral Hounds"],
         troopType: ["WB"],
         equipment: ["Hand weapon"],
       },

@@ -27,7 +27,19 @@ An army is played under one of three rules versions. Each has its own source and
 - **Keep them apart:** a rule, unit or item that differs between versions goes in that version's file, never in the legacy data. A Renegade unit has its own entry (`war-hydra-renegade`), and a Renegade rule its own id where its name is a legacy rule's.
 - **Sources of truth:**
   - The `~/tow-rules/` snapshot covers legacy only. Its army pages don't give every unit's special rules: a unit's page does (`https://tow.whfb.app/_next/data/{buildId}/unit/{slug}.json`, with `buildId` from `meta.json`).
-  - Claude can't read the PDF or the Google Docs. For the Renegade versions, the existing supplement files and the army builders' lists are the reference: ask the user where they disagree.
+  - The Renegade drafts are Google Docs: read them with the Google Docs connector (`read_doc`, with the document id from the link). The [index of all drafts](https://docs.google.com/document/d/16kAE-p_CWbsH0XatDPuRao6TngSw-KSweUnJa81kOXE/edit) links each army's latest draft:
+    - [Dark Elves](https://docs.google.com/document/d/1DxVMfxgaDnemxkmqxatHZwGNv0i1rRoekbsmVKgmRmA/edit) v1.5.2.2
+    - [Skaven](https://docs.google.com/document/d/1QAt19do6rdvZgE8E6wLxUBkxfLBwdWYncAiof01vFHQ/edit) v1.5.2.2
+    - [Ogre Kingdoms](https://docs.google.com/document/d/1MaoPo4ytwOQLUdWPopfVpfBt7_qC_UZD6EX7xO6Ysag/edit) v1.5.2.2
+    - [Chaos Dwarfs](https://docs.google.com/document/d/1ffg5nPSrhOhMSmX2vTs6_WXOCEwmxA5Hjwy8MdPFXS0/edit) v1.5.2.2
+    - [Daemons of Chaos](https://docs.google.com/document/d/1PqK0inmbov-jpfeOoUq563v1IjsVNRShfnH_WM9mpYk/edit) (hotfix)
+    - [Lizardmen](https://docs.google.com/document/d/10JbMnZzdadz5bT8WrTIcFzWilhbRWy-chHc6XLf9w4o/edit) v1.5.2.2
+    - [Vampire Counts](https://docs.google.com/document/d/19fZUYGvDSKilKPnZhLpd6ZZ8PYJWqfaapEFgs1oNeEs/edit) v1.5.3.1
+
+    Check the index for newer drafts: when one appears, the app's version for that army (`SUPPLEMENT_VERSIONS`) needs updating too. As with the snapshot, never copy a draft's text into the repo: paraphrase it.
+
+  - Renegade v1.5 is [the Renegade Legacy Pack v1.5 PDF](https://downloads.squarebased.com/renegade-packs/the-renegade-legacy-pack-v1.5.pdf), the canonical source for that version. Keep a copy at `~/tow-rules/renegade/the-renegade-legacy-pack-v1.5.pdf`, outside the repo; if it's missing, download it (the network must allow `downloads.squarebased.com`) or ask the user to upload it. Its text doesn't extract (the fonts scramble it): read its pages as images (`Read` with `pages`). Each army has a Renegade Army List page and Renegade Rules Changes pages, which list what v1.5 adds, deletes or changes in that army's legacy list: anything not listed is as in the legacy rules.
+  - As with the snapshot, never commit the PDF or copy its text into the repo.
 - **The army builders mark a list's version:**
   - Battle Builder: the force template (`tow/dark-elves/de-renegade`, `…/doc-renegade-v1`) and its version.
   - Old World Builder: `armyComposition` (`de-renegade`) and `army` (`dark-elves-renegade_2`).

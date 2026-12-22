@@ -10,6 +10,35 @@
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
+    // Tomb Banshee: Wailing Dirge (-1)
+    "tomb-banshee-renegade": [
+      {
+        A: "1",
+        I: "3",
+        M: "6",
+        S: "3",
+        T: "3",
+        W: "2",
+        BS: "0",
+        Ld: "6",
+        WS: "3",
+        Name: "Tomb Banshee",
+        Regen: "6+",
+        rules: [
+          "Ethereal",
+          "Indomitable (1)",
+          "Magical Attacks",
+          "Necromantic Undead",
+          "Regeneration (6+)",
+          "Terror",
+          "Wailing Dirge (-1)",
+        ],
+        equipment: ["Hand weapon"],
+        troopType: ["RI", "Ch"],
+        magic: [],
+        optionalRules: [],
+      },
+    ],
     "vampire-count-renegade": [
       {
         A: "5",
@@ -116,7 +145,6 @@ const SUPPLEMENT = {
           "Killing Blow",
           "Necromantic Undead",
           "Regeneration (6+)",
-          "Wailing Dirge (-1)",
           "Wight Banner",
         ],
         equipment: ["Hand weapon", "heavy armour"],

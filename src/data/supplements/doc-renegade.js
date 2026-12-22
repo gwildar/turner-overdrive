@@ -11,6 +11,36 @@
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
+    // Nurglings: +Scouts
+    "nurglings-renegade": [
+      {
+        A: "D3+1",
+        I: "2",
+        M: "4",
+        S: "2",
+        T: "3",
+        W: "7",
+        BS: "0",
+        Ld: "5",
+        WS: "2",
+        Name: "Nurglings",
+        Regen: "6+",
+        rules: [
+          "Daemonic",
+          "Daemons of Nurgle",
+          "Loner",
+          "Poisoned Attacks",
+          "Random Attacks",
+          "Regeneration (6+)",
+          "Scouts",
+          "Skirmishers",
+        ],
+        equipment: ["Hand weapons"],
+        troopType: ["Sw"],
+        magic: [],
+        optionalRules: [],
+      },
+    ],
     "bloodthirster-renegade": [
       {
         A: "6",
@@ -576,7 +606,6 @@ const SUPPLEMENT = {
           "Infernal Favour (2)",
           "Large Target",
           "Reserve Move",
-          "Stomp Attacks (D3)",
           "Stomp Attacks (D3+1)",
           "Swiftstride",
           "Terror",

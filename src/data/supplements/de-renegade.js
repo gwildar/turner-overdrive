@@ -127,7 +127,6 @@ const SUPPLEMENT = {
           "Dance of Death",
           "First to the Fray",
           "Hatred (High Elves)",
-          "Loner",
           "Murderous",
           "Open Order",
           "Skirmishers",

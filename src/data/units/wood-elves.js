@@ -101,6 +101,12 @@ const UNITS = {
         "Moonfire Shot",
         "Swiftshiver Shards",
         "Trueflight Arrows",
+        "Kinbands of Argwylon",
+        "Kinbands of Atylwyth",
+        "Kinbands of Cavaroc",
+        "Kinbands of Cythral",
+        "Kinbands of Modryn",
+        "Kinbands of Torgovann",
       ],
     },
     stats: [
@@ -194,7 +200,16 @@ const UNITS = {
       equipment: ["Hand weapons", "Asrai spears", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Drilled", "Veteran"],
+      optionalRules: [
+        "Drilled",
+        "Veteran",
+        "Kinbands of Argwylon",
+        "Kinbands of Atylwyth",
+        "Kinbands of Cavaroc",
+        "Kinbands of Cythral",
+        "Kinbands of Modryn",
+        "Kinbands of Torgovann",
+      ],
     },
     stats: [
       {
@@ -331,6 +346,12 @@ const UNITS = {
         "Trueflight Arrows",
         "Fire & Flee",
         "Vanguard",
+        "Kinbands of Argwylon",
+        "Kinbands of Atylwyth",
+        "Kinbands of Cavaroc",
+        "Kinbands of Cythral",
+        "Kinbands of Modryn",
+        "Kinbands of Torgovann",
       ],
     },
     stats: [
@@ -421,6 +442,12 @@ const UNITS = {
         "Ambushers",
         "Drilled",
         "Reserve Move",
+        "Kinbands of Argwylon",
+        "Kinbands of Atylwyth",
+        "Kinbands of Cavaroc",
+        "Kinbands of Cythral",
+        "Kinbands of Modryn",
+        "Kinbands of Torgovann",
       ],
     },
     stats: [
@@ -1357,7 +1384,14 @@ const UNITS = {
       equipment: ["Hand weapons", "ranger's glaives", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [],
+      optionalRules: [
+        "Kinbands of Argwylon",
+        "Kinbands of Atylwyth",
+        "Kinbands of Cavaroc",
+        "Kinbands of Cythral",
+        "Kinbands of Modryn",
+        "Kinbands of Torgovann",
+      ],
     },
     stats: [
       {

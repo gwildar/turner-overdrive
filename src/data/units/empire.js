@@ -1517,7 +1517,7 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["The Witch", "The Revenant", "The Mutant", "The Daemon"],
     },
   ],
   "wizard-lord": [

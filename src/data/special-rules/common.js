@@ -1292,6 +1292,7 @@ const RULES = [
     ],
     description:
       "An extra Ogre crew member who can't leave the war machine: its crew gain +1 Movement and Stubborn.",
+    grantsRules: ["Mercenary Crew", "Enough for Everyone", "Stubborn"],
   },
   {
     id: "arcane bodkins",

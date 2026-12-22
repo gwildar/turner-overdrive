@@ -75,7 +75,7 @@ const UNITS = {
       equipment: ["Hand weapons", "heavy armour", "hand weapons", "barding"],
       troopType: ["HC"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Lance Formation", "Noble Disdain"],
     },
     stats: [
       {
@@ -262,7 +262,15 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [],
+      optionalRules: [
+        "Ambushers",
+        "Feint & Dodge",
+        '"Hold the Line!"',
+        "Noble Disdain",
+        "Scouts",
+        "Stubborn",
+        "Tilean Stoicism",
+      ],
     },
   ],
   "renegade-prince": [
@@ -282,7 +290,15 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [],
+      optionalRules: [
+        "Ambushers",
+        "Feint & Dodge",
+        '"Hold the Line!"',
+        "Noble Disdain",
+        "Scouts",
+        "Stubborn",
+        "Tilean Stoicism",
+      ],
     },
   ],
   "sellsword-infantry": {
@@ -297,7 +313,7 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Phalanx"],
     },
     stats: [
       {
@@ -340,7 +356,7 @@ const UNITS = {
       equipment: ["Hand weapons", "heavy armour", "hand weapons", "barding"],
       troopType: ["HC"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Lance Formation", "Noble Disdain"],
     },
     stats: [
       {
@@ -414,7 +430,7 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Drilled"],
+      optionalRules: ["Drilled", "Phalanx"],
     },
     stats: [
       {
@@ -550,7 +566,12 @@ const UNITS = {
       equipment: ["Hand weapons", "hand weapons"],
       troopType: ["LC"],
       magic: [],
-      optionalRules: ["Feigned Flight", "Reserve Move", "Vanguard"],
+      optionalRules: [
+        "Feigned Flight",
+        "Reserve Move",
+        "Vanguard",
+        "Ambushers",
+      ],
     },
     stats: [
       {

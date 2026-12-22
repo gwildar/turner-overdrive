@@ -351,6 +351,7 @@ const UNITS = {
         "Ambushers",
         "Skirmishers",
         "Open Order",
+        "Sea-Born Raiders",
       ],
     },
     stats: [
@@ -1345,6 +1346,7 @@ const UNITS = {
         "Cult of the Fell Raptor",
         "Ambushers",
         "Skirmishers",
+        "Sea-Born Raiders",
       ],
     },
     stats: [

@@ -241,7 +241,12 @@ const UNITS = {
       ],
       troopType: ["HC"],
       magic: [],
-      optionalRules: ["Ambushers", "Drilled", "Stubborn"],
+      optionalRules: [
+        "Ambushers",
+        "Drilled",
+        "Stubborn",
+        "Celestial Dragon Guard",
+      ],
     },
     stats: [
       {
@@ -300,7 +305,7 @@ const UNITS = {
       equipment: ["Hand weapons", "heavy armour"],
       troopType: ["HI"],
       magic: [],
-      optionalRules: ["Drilled", "Stubborn"],
+      optionalRules: ["Drilled", "Stubborn", "Celestial Dragon Guard"],
     },
     stats: [
       {
@@ -427,7 +432,7 @@ const UNITS = {
       equipment: ["Hand weapons"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: ["Skirmishers", "Ambushers"],
+      optionalRules: ["Skirmishers", "Ambushers", "Warriors of the Wind"],
       optionalWeapons: ["Long Spears"],
     },
     stats: [

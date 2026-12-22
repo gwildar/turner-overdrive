@@ -76,7 +76,7 @@ const UNITS = {
       equipment: ["Hand weapon", "full plate armour"],
       troopType: ["HI", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Frenzy", "Warpaint"],
     },
   ],
   "black-orc-boar-chariot": {
@@ -209,7 +209,7 @@ const UNITS = {
       equipment: ["Hand weapon", "full plate armour"],
       troopType: ["HI", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Frenzy", "Warpaint"],
     },
   ],
   "common-troll-mob": [

@@ -38,7 +38,8 @@ An army is played under one of three rules versions. Each has its own source and
 
     Check the index for newer drafts: when one appears, the app's version for that army (`SUPPLEMENT_VERSIONS`) needs updating too. As with the snapshot, never copy a draft's text into the repo: paraphrase it.
 
-  - Claude can't read the v1.5 PDF. For v1.5, the existing supplement files and the army builders' lists are the reference: ask the user where they disagree.
+  - Renegade v1.5 is [the Renegade Legacy Pack v1.5 PDF](https://downloads.squarebased.com/renegade-packs/the-renegade-legacy-pack-v1.5.pdf), the canonical source for that version. Keep a copy at `~/tow-rules/renegade/the-renegade-legacy-pack-v1.5.pdf`, outside the repo; if it's missing, download it (the network must allow `downloads.squarebased.com`) or ask the user to upload it. Its text doesn't extract (the fonts scramble it): read its pages as images (`Read` with `pages`). Each army has a Renegade Army List page and Renegade Rules Changes pages, which list what v1.5 adds, deletes or changes in that army's legacy list: anything not listed is as in the legacy rules.
+  - As with the snapshot, never commit the PDF or copy its text into the repo.
 - **The army builders mark a list's version:**
   - Battle Builder: the force template (`tow/dark-elves/de-renegade`, `…/doc-renegade-v1`) and its version.
   - Old World Builder: `armyComposition` (`de-renegade`) and `army` (`dark-elves-renegade_2`).

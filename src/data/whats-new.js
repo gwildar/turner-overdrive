@@ -5,16 +5,24 @@
  */
 export const WHATS_NEW = [
   {
+    title: `Rules From the Rules`,
+    text: `A unit's special rules, lores and Wizard levels now come from the rules for the version you play (legacy, Renegade v1.5 or a Renegade draft), not from the list builder's copy. Your list says which units, options and kit you took; the app gives them their rules. Units whose list left rules out now have them (an Orc Mob's Furious Charge, a Primal Warherd's rules).`,
+  },
+  {
     title: `Chaos Rewards`,
     text: `Narrative play: on the Deployment screen, tap the Chaos Reward each roll gave your Champions and Chieftains of Ruin (3 rolls, plus those your list bought). Their profile, combat card and reminders change for the game.`,
   },
   {
-    title: `Battle March Armies of Infamy`,
-    text: `The six new Armies of Infamy (Guardians of the Underway, Witchfinders' Crusade, Kinbands of Fyr Darric, Black Orc Brawlerz, Ruinous Cults and Centigor Warherds) give their units their rules, from Old World Builder and Battle Builder lists alike.`,
+    title: `Function Over Form, Knightly Orders and More`,
+    text: `Dwarfs: Function Over Form, with the rulebook's cannon and fire thrower. Empire Knightly Orders and Marks of Chaos give their rules. Rules that change a characteristic change the profile. The Blessed Triptych, the Darkforged Weapon's roll and the Blood of Hashut have their reminders, and Kinbands of Cavaroc give +1 Movement.`,
   },
   {
-    title: `Squig Herds and Kit Taken More Than Once`,
-    text: `A Squig Herd's Herders and Cave Squigs are counted as their own models, each with its own row and weapons. Runes and kit taken more than once count once per time taken, and show with how many ("Favour of the Gods (x2)").`,
+    title: `Detachments Shoot`,
+    text: `A detachment's shooting weapons (a Skaven Weapon Team's, a Packmaster's) show in the Shooting phase.`,
+  },
+  {
+    title: `Lizardmen Draft v1.5.2.2`,
+    text: `The Renegade Lizardmen draft v1.5.2.2: its units, options, points and Disciplines.`,
   },
 ];
 
@@ -23,11 +31,13 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `Empire Archers with Flaming Arrows shoot their warbows with Flaming Attacks.`,
-  `A weapon's runes show once on the combat card, under the weapon, not again in the card's item list.`,
-  `The six new Battle March Armies of Infamy give their rules from an Old World Builder list too: Guardians of the Underway (Collapse & Burn), Witchfinders' Crusade (Pious Fury: Hatred and Magic Resistance (-1) for the militias), Kinbands of Fyr Darric (a Shadowdancer's Dances of Loec), Black Orc Brawlerz (Oi! Watch Dis!), Ruinous Cults (The Eyes of Chaos) and Centigor Warherds.`,
-  `Battle Builder lists use Battle Builder's latest content: Peasant Levies who take warbows shoot with them, a Witch Hunter's specialism gives its rules, High Elf barded steeds have barding, and the Champion of Ruin's kit costs what it does now. The new Armies of Infamy's rules have chips: Flaming Arrows, Oi! Watch Dis! and The Eyes of Chaos.`,
-  `Night Goblin Squig Herds: the Herders and the Cave Squigs each have their own row with how many, the Squigs fight with their Huge Gobs (not hand weapons), the Herders take the thrusting spears, and the unit counts both (an Old World Builder herd of 13 Squigs and 5 Herders is 18 models, not 13).`,
-  `Battle Builder lists: models that cost their own are charged their own (a Squig Herd's Herders 3 and Squigs 10, not 0; Ungors 6, Horse Archers 11, Kroxigor 49).`,
-  `A rune taken more than once from a Battle Builder list counts once per time it was taken: three Runes of Fury give +3 Attacks, not +9. Kit taken twice shows once with how many ("Favour of the Gods (x2)").`,
+  `Renegade drafts: Skaven Weapon Teams are Skirmishers, Packmasters and Master Moulders count as the draft has them, and Plague Monks are a Regimental Unit. Vampire Counts Skeleton and Grave Guard Warriors may take Implacable Defence, and the Vampire Lord and Thrall have Accursed Weapons. Rules the drafts give units that were missing are there (a Hunter's Ogre Club and Vanguard, Nurglings' Scouts).`,
+  `Dark Elves draft: the Cold One Knights' Cold Ones have Close Order. The War Hydra regrows heads in the draft only, as the draft gives it.`,
+  `Bretonnia: the Crusader's Vow replaces the Knight's Vow. Pegasus Knights no longer have Lance Formation (FAQ).`,
+  `Beastmen: Old World Builder's Sons of Ghorros gives the Centigors their upgrade, and Ghorros Warhoof no longer takes it. The Herdstone's five rules each show in their own phase.`,
+  `Wood Elves: Orion's and his Hounds' rules, on every profile. A Shadowdancer in a Host of Talsyn knows the Lore of the Wilds.`,
+  `Options that change a unit's formation replace the old one (Chaos Marauders with Open Order lose Close Order). A Beast Pack's animals keep their own rules.`,
+  `Battle Builder lists: a Weapon Team is its host's detachment, and an option's weapons come from its name. Old World Builder lists: the choice inside an option group (a Mark of Khorne, Open Order) and the army's lores are read.`,
+  `Rules some of a unit's models have say which ("Furious Charge (Riders only)"). Warpstone Weapons is never a mount's. Monstrous Ranks is a Renegade v1.5 rule only.`,
+  `The Chimera has Stomp Attacks (D3), the Scout Gyrocopter Dispersed Formation, the Brotherhood of Grimnir Deathblow, and Slayers Furious Charge. Poisoned Attacks (javelins only) poisons the javelins.`,
 ];

@@ -534,15 +534,6 @@ const SUPPLEMENT = {
       phases: [{ subPhaseId: "shoot", yourTurnOnly: true }],
     },
     {
-      id: "monstrous-ranks-renegade",
-      displayName: "Monstrous Ranks",
-      aliases: ["Monstrous Ranks {renegade}"],
-      passive: true,
-      description:
-        "All Ogre Kingdoms Monstrous Infantry (except Yhetees) gain the Press of Battle and Massed Infantry special rules.",
-      phases: [],
-    },
-    {
       id: "ogre-kingdoms-charge",
       displayName: "Ogre Kingdoms Charge",
       aliases: ["ogre kingdoms charge"],

@@ -29,6 +29,9 @@ import docRenegade from "./doc-renegade.js";
  * @property {Supplement[]} layers - supplement data, highest priority first
  * @property {Record<string, string>} [loreRemaps] - replaces the
  *   composition's loreRemaps when this version is chosen
+ * @property {import("../types").CompositionRule[]} [rules] - rules this
+ *   version alone gives (or takes away from) the army's units, read as a
+ *   composition's are
  */
 
 /** The Renegade Legacy Pack v1.5 PDF: the default for every Renegade army. */
@@ -55,7 +58,22 @@ export const SUPPLEMENT_VERSIONS = {
     draft("v1.5.2.2", deRenegade, { naggaroth: "naggaroth-renegade" }),
   ],
   "ok-renegade": [
-    V1_5,
+    {
+      ...V1_5,
+      // a v1.5 rule only: the Monstrous Infantry regiments, not Yhetees
+      rules: [
+        {
+          rule: "Monstrous Ranks",
+          unitIds: [
+            "badlands-ogre-bulls",
+            "ironguts",
+            "leadbelchers",
+            "maneaters",
+            "ogre-bulls",
+          ],
+        },
+      ],
+    },
     draft("v1.5.2.2", okRenegade, { "great-maw": "great-maw-renegade" }),
   ],
   "sk-renegade": [

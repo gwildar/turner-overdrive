@@ -22,6 +22,8 @@ import { findRule, SPECIAL_RULES } from "../../data/special-rules.js";
 export function isNotARule(name) {
   const key = normaliseRuleName(name ?? "").toLowerCase();
   if (!key) return false;
+  // a list's choice of none ("No daemonic alignment")
+  if (/^no /.test(key)) return true;
   // a Wizard's level and lore come through as options, not rules
   if (/^(level \d+( \(or \d+\))? )?wizard( level \d+)?$|^lore of /.test(key))
     return true;

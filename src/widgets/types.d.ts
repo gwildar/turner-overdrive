@@ -109,6 +109,12 @@ export interface Counter {
 
 /** A weapon profile: its cells (I, A, WS, S, AP or BS, range…), name and rules */
 export interface WeaponLine {
+  /** Not a whole weapon profile: a model (its I, A and WS, its name) over
+   * the weapons it shares, a weapon's name over its choice of profiles, or
+   * one of those profiles (set in under it) */
+  role?: "model" | "choice" | "profile";
+  /** A black line under it: after the models, and after the weapons they share */
+  divide?: boolean;
   label?: string;
   cells: { text: string; tint?: Tint }[];
   name: string;

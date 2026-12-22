@@ -588,14 +588,8 @@ const UNITS = {
   // as both army builders name him ("tow/wood-elf-realms/orion")
   orion: {
     shared: {
-      rules: [
-        "Frenzy",
-        "Immune to Psychology",
-        "Move Through Cover",
-        "Open Order",
-        "Terror",
-        "Unbreakable",
-      ],
+      // each profile has its own rules: they replace shared ones
+      rules: [],
       equipment: [],
       troopType: [],
       magic: [],
@@ -614,6 +608,12 @@ const UNITS = {
         WS: "8",
         Name: "Orion, the King in the Woods",
         rules: [
+          "Frenzy",
+          "Immune to Psychology",
+          "Move Through Cover",
+          "Open Order",
+          "Terror",
+          "Unbreakable",
           "Magic Resistance (-2)",
           "Stomp Attacks (D3+2)",
           "Strike First",
@@ -636,7 +636,16 @@ const UNITS = {
         companion: true,
         count: 2,
         lossLabel: "Hounds",
-        rules: ["Magical Attacks", "Spectral Hounds"],
+        rules: [
+          "Frenzy",
+          "Immune to Psychology",
+          "Move Through Cover",
+          "Open Order",
+          "Terror",
+          "Unbreakable",
+          "Magical Attacks",
+          "Spectral Hounds",
+        ],
         troopType: ["WB"],
         equipment: ["Hand weapon"],
       },

@@ -5,11 +5,12 @@
 import { describe, it, expect } from "vitest";
 import { UNIT_STATS } from "../data/units.js";
 import { findRule } from "../data/special-rules.js";
+import { resolveUnitEntry } from "../parsers/resolve.js";
 
-const orion = /** @type {any} */ (UNIT_STATS).orion;
-const [king, hound] = orion.stats;
+// the profiles as the app reads them
+const [king, hound] = resolveUnitEntry(/** @type {any} */ (UNIT_STATS).orion);
 /** @param {any} profile */
-const rulesOf = (profile) => [...orion.shared.rules, ...(profile.rules ?? [])];
+const rulesOf = (profile) => profile.rules ?? [];
 
 const BOTH = [
   "Frenzy",

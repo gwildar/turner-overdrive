@@ -303,6 +303,8 @@ export function resolveSpecialRules(rulesString, ruleset = CORE_RULESET) {
       // and before a bracket: '"Fight Me!" (Giant Slayer)', its opening
       // quote already gone
       .replace(/[\u201D"]+(?=\s*\()/g, "")
+      // and a curly apostrophe is a straight one ("Sorcerer’s Curse")
+      .replace(/\u2019/g, "'")
       .trim();
     // Strip {annotation} (e.g. "{renegade}", "{dark elves}") for fallback lookup
     const cleanPart = withoutArmyTag(part);

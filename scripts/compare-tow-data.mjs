@@ -77,7 +77,9 @@ const linkNames = (n) => {
   const names = new Set();
   (function links(x) {
     if (!x || typeof x !== "object") return;
-    if (x.nodeType === "entry-hyperlink") names.add(key(text(x)));
+    // a link's text may take the comma after it ("Dispersed Formation,")
+    if (x.nodeType === "entry-hyperlink")
+      names.add(key(text(x)).replace(/[,;]$/, ""));
     for (const c of x.content || []) links(c);
   })(n);
   return [...names].sort();

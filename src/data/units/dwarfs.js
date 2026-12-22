@@ -1115,7 +1115,7 @@ const UNITS = {
       "Impact-Hits": "D3",
       Fly: "10",
       rules: [
-        "Extended Formation",
+        "Dispersed Formation",
         "Fire & Flee",
         "Fly (10)",
         "Hatred (Orcs & Goblins)",

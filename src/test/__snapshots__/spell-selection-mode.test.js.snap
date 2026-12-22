@@ -50,7 +50,7 @@ exports[`every test army's Wizards choose spells as before > limit, lores and mo
   "hordes-of-chaos.owb.json | Great Bray-Shaman | limit 3 | daemonology,dark-magic,elementalism",
   "hordes-of-chaos.owb.json | Cult Magister | limit 1 | daemonology,dark-magic",
   "host-of-talsyn.owb.json | Spellweaver | limit 3 | battle-magic,elementalism,high-magic,illusion,the-wilds",
-  "host-of-talsyn.owb.json | Shadowdancer | limit 1 | battle-magic,illusion",
+  "host-of-talsyn.owb.json | Shadowdancer | limit 1 | battle-magic,illusion,the-wilds",
   "jade-fleet.owb.json | Shugengan Lord | limit 4 | battle-magic,elementalism,illusion,high-magic",
   "lizardmen-core.owb.json | Slann Mage-Priest | limit 4 | elementalism,battle-magic,high-magic,necromancy,illusion",
   "lizardmen.owb.json | Slann Mage-Priest | limit 4 | elementalism,battle-magic,high-magic,necromancy,illusion",

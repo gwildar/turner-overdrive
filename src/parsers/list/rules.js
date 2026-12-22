@@ -78,7 +78,7 @@ const profileLabel = (name) => name.split(",")[0].trim();
  * @param {any[]} stats - the unit's profiles
  * @returns {{ name: string, profiles?: string[] }[]}
  */
-export function profileRules(stats) {
+function profileRules(stats) {
   // (a detachment's models have its own rules)
   const lines = stats.filter((s) => s.rules && !s.detachment);
   const all = new Set(lines.map((l) => profileLabel(l.Name)));

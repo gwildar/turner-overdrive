@@ -371,10 +371,14 @@ export interface ListUnit {
   armour: string[];
   /** Options chosen (upgrades, attachments): their names may be rules */
   options: string[];
+  /** The rules its options grant, as the list names them (Battle
+   * Builder's: an Order's Hatred) */
+  grantedRules?: string[];
   /** Options some of its models take, with how many ("Any model may
    * take…": 3 Pistols); Old World Builder lists only */
   counted?: CountedOption[];
-  /** Special rules as listed (one entry may hold several, comma-separated) */
+  /** Special rules as listed (one entry may hold several, comma-separated):
+   * the rules data gives a unit its rules, not these */
   rules: string[];
   /** Magic items, and the like chosen as items (Gifts of Khaine) */
   items: ListItem[];

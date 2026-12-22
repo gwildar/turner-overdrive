@@ -55,8 +55,9 @@ describe("magic weapons in the Shooting phase", () => {
 });
 
 describe("War Hydra's rules, from a list that spaces its ellipsis", () => {
-  // the list says "If One Head is Severed … Another Takes Its Place"
-  it.each(["v1.5", "v1.5.2.2"])(
+  // the list says "If One Head is Severed … Another Takes Its Place": the
+  // draft's rule (neither the legacy War Hydra nor v1.5's has it)
+  it.each(["v1.5.2.2"])(
     "%s: If One Head is Severed is one rule, with its text",
     async (version) => {
       const { saveSupplementVersion } = await import("../state.js");

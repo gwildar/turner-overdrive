@@ -429,6 +429,7 @@ const UNITS = {
       equipment: ["Hand weapons", "shields"],
       troopType: ["RI"],
       magic: [],
+      optionReplaces: { Skirmishers: ["close order"] },
       optionalRules: ["Skirmishers"],
     },
     stats: [
@@ -1399,6 +1400,7 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["RI"],
       magic: [],
+      optionReplaces: { Skirmishers: ["close order"] },
       optionalRules: [
         "Frenzy",
         "Warpaint",

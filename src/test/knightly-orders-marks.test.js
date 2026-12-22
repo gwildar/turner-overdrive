@@ -14,7 +14,7 @@ async function load(file) {
 }
 
 /**
- * An Empire unit whose list names only these rules
+ * An Empire unit whose list chose these rules
  * @param {string} id - its unit key
  * @param {string[]} rules
  */
@@ -34,8 +34,9 @@ const listed = (id, rules) =>
         points: 100,
         equipment: [],
         armour: [],
-        options: [],
-        rules,
+        // what it chose: its rules are its data's
+        options: rules,
+        rules: [],
         items: [],
         mount: null,
         command: [],

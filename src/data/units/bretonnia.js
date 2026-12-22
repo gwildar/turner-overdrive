@@ -138,6 +138,10 @@ const UNITS = {
       equipment: ["Hand weapons", "light armour"],
       troopType: ["RI"],
       magic: [],
+      optionReplaces: {
+        "Close Order": ["open order"],
+        Skirmishers: ["open order"],
+      },
       optionalRules: ["Close Order", "Skirmishers", "Ambushers", "Scouts"],
       optionalWeapons: ["Blunderbuss"],
     },
@@ -892,6 +896,7 @@ const UNITS = {
       equipment: ["Hand weapons", "longbows"],
       troopType: ["RI"],
       magic: [],
+      optionReplaces: { Skirmishers: ["close order"] },
       optionalRules: ["Defensive Stakes", "Burning Braziers", "Skirmishers"],
     },
     stats: [

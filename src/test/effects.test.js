@@ -419,16 +419,20 @@ it("Goad Beast only goes on monstrous creatures and behemoths (or a model riding
   for (const u of notMonsters) expect(offered.has(u.id), u.name).toBe(false);
 });
 
-it("a War Hydra has its regrowing-heads rule once, in either version", async () => {
+// only the draft gives it: neither the legacy War Hydra nor v1.5's has it
+it("a War Hydra has its regrowing-heads rule once in the draft, none in v1.5", async () => {
   const { saveSupplementVersion } = await import("../state.js");
   const fs = await import("node:fs");
   const catalog = (await import("../data/battle-builder-catalog.json")).default;
   const { bbToList } = await import("../parsers/from-battle-builder.js");
   const { parseArmyList } = await import("../army.js");
   const { stepInfo } = await import("../core/rules/step-chips.js");
-  for (const v of [null, "v1.5.2.2"]) {
+  for (const [v, count] of /** @type {const} */ ([
+    ["v1.5", 0],
+    ["v1.5.2.2", 1],
+  ])) {
     localStorage.clear();
-    if (v) saveSupplementVersion("de-renegade", v);
+    saveSupplementVersion("de-renegade", v);
     const army = parseArmyList(
       bbToList(
         JSON.parse(
@@ -446,7 +450,7 @@ it("a War Hydra has its regrowing-heads rule once, in either version", async () 
     )
       .map((c) => c.name)
       .filter((n) => /one head is severed/i.test(n));
-    expect(chips, `version ${v ?? "v1.5"}`).toHaveLength(1);
+    expect(chips, `version ${v}`).toHaveLength(count);
   }
 });
 
@@ -455,7 +459,11 @@ it("a War Hydra's Wounds can be set higher on the Command step only", async () =
   const catalog = (await import("../data/battle-builder-catalog.json")).default;
   const { bbToList } = await import("../parsers/from-battle-builder.js");
   const { parseArmyList } = await import("../army.js");
-  const { getCasualties, saveCasualties } = await import("../state.js");
+  const { getCasualties, saveCasualties, saveSupplementVersion } =
+    await import("../state.js");
+  // the list's version: the draft's War Hydra regrows its heads
+  localStorage.clear();
+  saveSupplementVersion("de-renegade", "v1.5.2.2");
   const army = parseArmyList(
     bbToList(
       JSON.parse(

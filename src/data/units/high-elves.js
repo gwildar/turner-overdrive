@@ -1323,6 +1323,7 @@ const UNITS = {
       equipment: ["Hand weapons", "warbows"],
       troopType: ["RI"],
       magic: [],
+      optionReplaces: { Skirmishers: ["open order"] },
       optionalRules: ["Skirmishers", "Veteran"],
     },
     stats: [

@@ -4,7 +4,7 @@ exports[`bretonnian-exiles > the opponent's turn 1`] = `
 "## strategy 679f187b7aaac37e
 ## movement 93c36b28c8314cfb
 ## shooting bd5d2b35e791ab00
-## combat 8eab1829c884e79a
+## combat 41de91f830d745ef
 ## scoring cff5a7bb0fbc9607"
 `;
 
@@ -18,7 +18,7 @@ exports[`bretonnian-exiles > your turn 1`] = `
 ## movement / remaining-moves 3379e20369f5d8af
 ## shooting / shoot f230390c3ca095ce
 ## shooting / reserve-moves a962727ffb7411b9
-## combat / choose-fight fe9e07d9c0753101
+## combat / choose-fight 02604fd44802ebb1
 ## scoring / scoring d60e346915c4809e"
 `;
 
@@ -26,7 +26,7 @@ exports[`de-renegade > the opponent's turn 1`] = `
 "## strategy a2f335e5a155982c
 ## movement 28dec056ce886656
 ## shooting 24edc3dbd459672b
-## combat 708610b203491263
+## combat b82f24747ae0ded3
 ## scoring 54e72a00348f1170"
 `;
 
@@ -39,8 +39,8 @@ exports[`de-renegade > your turn 1`] = `
 ## movement / compulsory-moves 31c8f2b95f6468b5
 ## movement / remaining-moves 0acb143566a274e5
 ## shooting / shoot 0d586c56e7076e70
-## shooting / reserve-moves 1b2ff64b85116861
-## combat / choose-fight 4a87709ef7690981
+## shooting / reserve-moves 843938818f89ac40
+## combat / choose-fight 09d23f1f3ca21a3c
 ## scoring / scoring 8efa745687b55a25"
 `;
 
@@ -48,7 +48,7 @@ exports[`dwarfs-runes > the opponent's turn 1`] = `
 "## strategy e6cafad642f46c29
 ## movement 7339166022e7c885
 ## shooting 93221937ecc7880a
-## combat 5b0ae860b5696518
+## combat 241d7d26a0b61bfb
 ## scoring 18279f3106c22912"
 `;
 
@@ -59,10 +59,10 @@ exports[`dwarfs-runes > your turn 1`] = `
 ## strategy / rally 38863a39602f4627
 ## movement / declare-charges c9d4502da4683c8b
 ## movement / compulsory-moves b3762ee8aff826c8
-## movement / remaining-moves 828168e6b73846df
+## movement / remaining-moves 5976019da2065194
 ## shooting / shoot 4b947a892b9336a0
-## shooting / reserve-moves 6894fc42bd700092
-## combat / choose-fight 5831776c249b2159
+## shooting / reserve-moves 025e71cfea9b202b
+## combat / choose-fight 17ecaee61ff02af3
 ## scoring / scoring 3b9144956c764c32"
 `;
 
@@ -70,7 +70,7 @@ exports[`empire-grand-army > the opponent's turn 1`] = `
 "## strategy 2c5a3a7d7001daee
 ## movement 456377ca77d98834
 ## shooting 3208c2f29e7b716a
-## combat 4b2726126037b653
+## combat 4b152e15e44df87d
 ## scoring 3a2651d2ebd91081"
 `;
 
@@ -82,9 +82,9 @@ exports[`empire-grand-army > your turn 1`] = `
 ## movement / declare-charges f77ddf4ae1632bee
 ## movement / compulsory-moves c745bed3afe09af3
 ## movement / remaining-moves 05d8857c2902fe97
-## shooting / shoot 630b5ce8b4acd3c9
-## shooting / reserve-moves f8bf95823a567d70
-## combat / choose-fight 5bd19f49c8f774c4
+## shooting / shoot b42499561a45798e
+## shooting / reserve-moves a250977824ebe72d
+## combat / choose-fight cfd82944a6fa9646
 ## scoring / scoring f87cf52101f7582a"
 `;
 
@@ -136,7 +136,7 @@ exports[`ogre-kingdoms > the opponent's turn 1`] = `
 "## strategy fa218300221b0fa6
 ## movement 146b6bb76d6de557
 ## shooting 23c019e30037ee59
-## combat 028a976e1ac6b2f8
+## combat 6c1b925dfcba36c7
 ## scoring 371a1844422a28c6"
 `;
 
@@ -149,16 +149,16 @@ exports[`ogre-kingdoms > your turn 1`] = `
 ## movement / compulsory-moves 9cc1d17f0817949b
 ## movement / remaining-moves df971879409a3e7e
 ## shooting / shoot e434e1792087779c
-## shooting / reserve-moves 1d6c33daff0d5484
-## combat / choose-fight 0539c7453e2a77a4
+## shooting / reserve-moves 0551d4ed22138fe4
+## combat / choose-fight 51ac503171921564
 ## scoring / scoring 05c8b66672aeedb0"
 `;
 
 exports[`trolls > the opponent's turn 1`] = `
 "## strategy 4a5a6d4d5982c7fc
 ## movement 225f1e341ce27cf0
-## shooting c84e0e4a29a8f245
-## combat 0f0348ab6aec6143
+## shooting a12d40e29aaf3712
+## combat 6f4f7f955b59cb35
 ## scoring 3beeec93177c1785"
 `;
 
@@ -171,8 +171,8 @@ exports[`trolls > your turn 1`] = `
 ## movement / compulsory-moves dc6b7e5c0617e949
 ## movement / remaining-moves c37efb26d769d9c7
 ## shooting / shoot e382c2a1ef70c299
-## shooting / reserve-moves d95ca3d9b02c19b4
-## combat / choose-fight 6fb43464a9816b28
+## shooting / reserve-moves ea7d98795f32e09b
+## combat / choose-fight 7070032041a6e86f
 ## scoring / scoring b480027eba362353"
 `;
 
@@ -180,7 +180,7 @@ exports[`warriors-of-chaos > the opponent's turn 1`] = `
 "## strategy af71a34307c4d9e3
 ## movement 8fd966be324ad656
 ## shooting 6dae83486c4f8fc9
-## combat aa78f26d7b699649
+## combat aabdec0f97c4940c
 ## scoring 617d201b5ce2eed4"
 `;
 

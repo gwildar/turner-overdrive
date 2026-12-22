@@ -1,6 +1,6 @@
 /**
- * Reading a list's unit, its special rules: the list's, the rules version's,
- * and what items and rules grant or take away
+ * Reading a list's unit, its special rules: its data's, the options its
+ * list chose, and what items and rules grant or take away
  */
 
 import { normaliseRuleName } from "../../utils/rules.js";
@@ -10,7 +10,7 @@ import {
   COMBAT_WEAPONS,
   getWeapon,
 } from "../../data/weapons.js";
-import { resolveSpecialRules, CORE_RULESET, resolveStats } from "../resolve.js";
+import { resolveSpecialRules } from "../resolve.js";
 import { findRule, SPECIAL_RULES } from "../../data/special-rules.js";
 
 /**
@@ -66,21 +66,6 @@ function readAsRule(type) {
 const ruleBase = (n) => normaliseRuleName(String(n ?? "")).toLowerCase();
 
 /**
- * The core rules a rules version's unit doesn't have (a v1.5.2.2
- * Bloodwrack Medusa has no Frenzy), by ruleBase
- * @param {import("../../types").ListUnit} unit
- * @param {string[]} versionRules - the version's unit's rules
- * @returns {Set<string>}
- */
-function droppedByVersion(unit, versionRules) {
-  const core = resolveStats(unit.id, unit.name, CORE_RULESET);
-  if (!core?.[0]?.rules) return new Set();
-  const coreRules = profileRules(core).map((r) => r.name);
-  const kept = new Set(versionRules.map(ruleBase));
-  return new Set(coreRules.map(ruleBase).filter((r) => !kept.has(r)));
-}
-
-/**
  * A profile's name as a rule names it: "Orion, the King in the Woods" is
  * Orion
  * @param {string} name
@@ -94,7 +79,8 @@ const profileLabel = (name) => name.split(",")[0].trim();
  * @returns {{ name: string, profiles?: string[] }[]}
  */
 export function profileRules(stats) {
-  const lines = stats.filter((s) => s.rules);
+  // (a detachment's models have its own rules)
+  const lines = stats.filter((s) => s.rules && !s.detachment);
   const all = new Set(lines.map((l) => profileLabel(l.Name)));
   /** @type {Map<string, { name: string, profiles: string[] }>} */
   const byBase = new Map();
@@ -258,36 +244,66 @@ function listedRules(rulesText, magicItems, ruleset) {
 }
 
 /**
- * The unit's special rules: its list's text, then what the rules version,
- * its gifts, its items and its rules add, less what items take away
- * @param {{ unit: import("../../types").ListUnit, rulesText: string, stats: any[], magicItems: any[], ruleset: import("../resolve.js").Ruleset }} args
+ * The rules the list chose for the unit: its options, and those of its
+ * listed rules its data says it may choose (Old World Builder's Knights of
+ * Morr name their order among their rules). One with a value comes before
+ * the same rule without (Fly (9), not Fly)
+ * @param {{ unit: import("../../types").ListUnit, chosenText: string, stats: any[], magicItems: any[], ruleset: import("../resolve.js").Ruleset }} args
+ */
+function chosenRules({ unit, chosenText, stats, magicItems, ruleset }) {
+  const optional = new Set(
+    stats.flatMap((s) => s.optionalRules ?? []).map(ruleBase),
+  );
+  const valued = (/** @type {import("../../types").ResolvedRule} */ r) =>
+    Number(/\(/.test(r.displayName ?? ""));
+  return [
+    ...listedRules(chosenText, magicItems, ruleset),
+    ...listedRules(unit.rules.join(", "), magicItems, ruleset).filter((r) =>
+      optional.has(ruleBase(r.displayName)),
+    ),
+  ].sort((a, b) => valued(b) - valued(a));
+}
+
+/**
+ * The rules the options a unit took replace, by id (its data's
+ * optionReplaces)
+ * @param {import("../../types").ResolvedRule[]} chosen
+ * @param {any[]} stats - its profiles
+ * @returns {string[]}
+ */
+function replacedByOptions(chosen, stats) {
+  /** @type {Record<string, string[]>} */
+  const replaces = {};
+  for (const line of stats)
+    for (const [name, ids] of Object.entries(line.optionReplaces ?? {}))
+      replaces[ruleBase(name)] = ids;
+  return chosen.flatMap((r) => replaces[ruleBase(r.displayName)] ?? []);
+}
+
+/**
+ * The unit's special rules: its profiles' in the rules data, the options
+ * its list chose, then what its gifts, its items and its rules add, less
+ * what items take away
+ * @param {{ unit: import("../../types").ListUnit, chosenText: string, stats: any[], magicItems: any[], ruleset: import("../resolve.js").Ruleset }} args
+ *   - chosenText: the rules the list chose, as text
  */
 export function specialRulesOf({
   unit,
-  rulesText,
+  chosenText,
   stats,
   magicItems,
   ruleset,
 }) {
-  let rules = listedRules(rulesText, magicItems, ruleset);
+  let rules = resolveSpecialRules(
+    profileRules(stats)
+      .map((r) => r.name)
+      .join(", "),
+    ruleset,
+  );
   /** @param {string[]} [names] */
   const grant = (names) => grantRules(rules, names, ruleset);
-
-  // The rules version's own unit: rules its draft adds (a Renegade War
-  // Hydra's "If One Head is Severed"), and drops those it takes away (the
-  // list's text was written for the core rules: a v1.5.2.2 Bloodwrack
-  // Medusa has no Frenzy)
-  const versionRules =
-    Object.keys(ruleset.units).length > 0
-      ? profileRules(stats).map((r) => r.name)
-      : null;
-  if (versionRules && ruleset !== CORE_RULESET) {
-    const dropped = droppedByVersion(unit, versionRules);
-    if (dropped.size)
-      rules = rules.filter((r) => !dropped.has(ruleBase(r.displayName)));
-  }
-  for (const name of versionRules ?? [])
-    addNamed(rules, name, { ruleset, needName: true });
+  const chosen = chosenRules({ unit, chosenText, stats, magicItems, ruleset });
+  grant(chosen.map((r) => r.displayName));
 
   rules = withProfiles(rules, stats, ruleset);
 
@@ -321,10 +337,12 @@ export function specialRulesOf({
     return count ? { ...r, count } : r;
   });
 
-  // Rules items take away (Da Thinkin' Orc's 'At: no Impetuous), and
-  // rules another of its rules replaces (The Exile's Vow: the Knight's Vow)
+  // Rules items take away (Da Thinkin' Orc's 'At: no Impetuous), rules
+  // another of its rules replaces (The Exile's Vow: the Knight's Vow), and
+  // those an option it took replaces (a Marauders' Skirmishers: Close Order)
   const removed = new Set([
     ...magicItems.flatMap((item) => item.removesRules || []),
+    ...replacedByOptions(chosen, stats),
     ...rules.flatMap((r) => findRule(r.id ?? "")?.joinRules?.replaces ?? []),
   ]);
   return removed.size ? rules.filter((r) => !removed.has(r.id)) : rules;

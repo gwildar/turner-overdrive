@@ -514,7 +514,7 @@ export interface DeploymentCard {
 }
 
 /**
- * A rule an Army of Infamy gives to units: those whose id starts with one
+ * A rule (or lores) an Army of Infamy gives to units: those whose id starts with one
  * of unitIds, that have withRule, the General, every unit, units of a troop
  * type (or riding one), or units riding a mount
  */
@@ -535,6 +535,9 @@ export interface CompositionRule {
   /** A rule those units may take, not one they all have (Bretonnian Exiles:
    * The Exile's Vow): the list says which took it */
   optional?: boolean;
+  /** Lores of Magic those units' Wizards may also know, by lower-case name
+   * (Troll Tongue: "lore of troll magic") */
+  magic?: string[];
 }
 
 export interface ArmyComposition {

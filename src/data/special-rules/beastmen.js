@@ -189,8 +189,16 @@ const RULES = [
     id: "herdstones",
     displayName: "Herdstones",
     description:
-      'Special feature (impassable, up to 6" across), placed after terrain outside the opponent\'s deployment zone and more than 6" from the centre. Controlled by the closest non-fleeing unit of US 5+ within 6". Controller gains Magic Resistance (-1). If a Beastmen unit controls it: Beastmen within 12" re-roll To Wound 1s in combat, Beastmen Wizards within 12" get +1 to cast (enemy Wizards -1), and enemies within 12" have -1 Ld for Fear, Panic and Terror tests.',
-    phases: ["deployment", "choose-fight", "conjuration"],
+      'Special feature (impassable, up to 6" across), placed after terrain outside the opponent\'s deployment zone and more than 6" from the centre. Controlled by the closest non-fleeing unit of US 5+ within 6".',
+    // its effects, for a list that names the Herdstone's rules as one
+    grantsRules: [
+      "A Tingle in the Air",
+      "Bestial Fury (Herdstone)",
+      "Dark Sorcery",
+      "Fearsome Edifice",
+      "Victory Points",
+    ],
+    phases: ["deployment"],
   },
   {
     id: "blessings of chaos",
@@ -262,6 +270,14 @@ const RULES = [
     phases: [{ subPhaseId: "conjuration", opponentOnly: true }],
     description:
       "The unit that controls the Herdstone gains Magic Resistance (-1).",
+  },
+  {
+    // not the Vampire Counts' Bestial Fury
+    id: "bestial fury (herdstone)",
+    displayName: "Bestial Fury",
+    phases: ["choose-fight"],
+    description:
+      'If a Beastmen Brayherds unit controls the Herdstone: friendly Beastmen Brayherds units within 12" re-roll To Wound rolls of 1 in combat.',
   },
   {
     id: "dark sorcery",

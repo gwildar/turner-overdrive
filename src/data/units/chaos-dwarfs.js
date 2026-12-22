@@ -112,6 +112,7 @@ const UNITS = {
       troopType: ["MCa", "Ch"],
       magic: [],
       optionalRules: [],
+      optionalWeapons: ["Darkforged Weapon"],
     },
   ],
   "daemonsmith-sorcerer": [

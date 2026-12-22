@@ -438,7 +438,7 @@ function bbUnit(u, entry, index, list) {
     (unit.counted ??= []).push({ name: profileName(key), count });
   /** @type {number | null} */
   let level = null;
-  for (const sel of u.selectedOptions || []) {
+  for (const sel of chosenOptions(u.selectedOptions || [], entry)) {
     const optionLevel = withOption(unit, entry, sel, { strength, army });
     level ??= optionLevel;
   }
@@ -449,6 +449,24 @@ function bbUnit(u, entry, index, list) {
   unit.wizardLevel =
     level ?? wizardLevelIn([...unit.rules, unit.options.join(", ")].join(", "));
   return unit;
+}
+
+/**
+ * The options a unit took. A group named after an option ("the-noble-outlaw-
+ * options") holds that option's choices: the list keeps them when another
+ * option is taken, and they don't count then.
+ * @param {NonNullable<BbListUnit["selectedOptions"]>} selected
+ * @param {{ g: Record<string, { o: Record<string, any> }> }} entry
+ */
+function chosenOptions(selected, entry) {
+  const offered = new Set(
+    Object.values(entry.g ?? {}).flatMap((group) => Object.keys(group.o)),
+  );
+  const taken = new Set(selected.map((sel) => sel.optionId));
+  return selected.filter((sel) => {
+    const parent = sel.groupId.replace(/-(options|level)$/, "");
+    return parent === sel.groupId || !offered.has(parent) || taken.has(parent);
+  });
 }
 
 /**

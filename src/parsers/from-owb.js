@@ -255,10 +255,15 @@ export function checkOwbList(json) {
  * @returns {import("../types").ListUnit}
  */
 function owbUnit(raw, category, composition) {
-  const options = collectActive(raw.options);
+  // an exclusive "command" entry is an upgrade the unit picks one of (a
+  // Renegade Crowns character's Infamous Origin), not a model
+  const upgrades = (raw.command ?? []).filter((cmd) => cmd.exclusive);
+  const options = [...collectActive(raw.options), ...collectActive(upgrades)];
   const listed = rulesTextOf(raw, composition, []);
   const mount = raw.mounts?.find?.((m) => m.active)?.name_en;
-  const commandGroup = (raw.command ?? []).filter((cmd) => cmd.active);
+  const commandGroup = (raw.command ?? []).filter(
+    (cmd) => cmd.active && !cmd.exclusive,
+  );
   return {
     id: raw.id || "unknown",
     // checkOwbList made sure every unit has one

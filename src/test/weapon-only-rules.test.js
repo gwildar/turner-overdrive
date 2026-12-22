@@ -25,7 +25,7 @@ describe("Poisoned Attacks (javelins only)", () => {
   it("the draft's javelins and shortbows: both", () => {
     const [rule] = resolveSpecialRules(
       "Poisoned Attacks (javelins and shortbows only)",
-      getRuleset("lm-renegade", "v1.5.2.1"),
+      getRuleset("lm-renegade", "v1.5.2.2"),
     );
     expect(rule.weaponRules).toEqual({
       Javelin: ["Poisoned Attacks"],

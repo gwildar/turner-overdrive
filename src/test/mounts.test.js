@@ -86,8 +86,8 @@ describe("a mounted character's Toughness and Wounds", () => {
 
 describe("a Renegade version's mounts are used when ridden", () => {
   it.each([
-    ["lm-renegade", "v1.5.2.1", "Carnosaur", (m) => m.ws === "4"],
-    ["lm-renegade", "v1.5.2.1", "Stegadon", (m) => m.w === 6],
+    ["lm-renegade", "v1.5.2.2", "Carnosaur", (m) => m.ws === "4"],
+    ["lm-renegade", "v1.5.2.2", "Stegadon", (m) => m.w === 6],
     ["vc-renegade", "v1.5.3.1", "Skeletal Steed", (m) => m.m === 8],
     [
       "de-renegade",

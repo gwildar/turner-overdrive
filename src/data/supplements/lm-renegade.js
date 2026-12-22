@@ -1,6 +1,6 @@
 /**
  * Lizardmen Renegades supplement data.
- * Draft v1.5.2.1 — community supplement.
+ * Draft v1.5.2.2 — community supplement.
  *
  * Only what the draft changes from the Renegade Legacy Pack v1.5; anything
  * else falls back to v1.5 (rlp-v1.5.js) and the core data.
@@ -10,6 +10,202 @@
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
+    // the draft: Predatory Fighter and Armoured Hide in place of Furious Charge and heavy armour
+    "saurus-oldblood-renegade": [
+      {
+        A: "5",
+        I: "3",
+        M: "4",
+        S: "5",
+        T: "5",
+        W: "3",
+        BS: "0",
+        Ld: "8",
+        WS: "6",
+        Name: "Saurus Oldblood",
+        as: 5,
+        rules: [
+          "Armoured Hide (2)",
+          "Cold Blooded",
+          "Obsidian Blades",
+          "Predatory Fighter",
+          "Rallying Cry",
+        ],
+        equipment: ["Hand weapon"],
+        troopType: ["HI", "Ch"],
+        magic: [],
+        optionalRules: [],
+      },
+    ],
+    // as the Oldblood, with Armoured Hide (1)
+    "saurus-scar-veteran-renegade": [
+      {
+        A: "4",
+        I: "3",
+        M: "4",
+        S: "5",
+        T: "5",
+        W: "2",
+        BS: "0",
+        Ld: "8",
+        WS: "5",
+        Name: "Saurus Scar-Veteran",
+        as: 5,
+        rules: [
+          "Armoured Hide (1)",
+          "Cold Blooded",
+          "Obsidian Blades",
+          "Predatory Fighter",
+          "Rallying Cry",
+        ],
+        equipment: ["Hand weapon"],
+        troopType: ["HI", "Ch"],
+        magic: [],
+        optionalRules: [],
+      },
+    ],
+    // the draft: Armoured Hide (1) in place of light armour
+    "skink-chief-renegade": [
+      {
+        A: "3",
+        I: "6",
+        M: "6",
+        S: "4",
+        T: "3",
+        W: "2",
+        BS: "5",
+        Ld: "6",
+        WS: "4",
+        Name: "Skink Chief",
+        as: 6,
+        rules: [
+          "Aquatic",
+          "Armoured Hide (1)",
+          "Cold Blooded",
+          "Poisoned Attacks",
+        ],
+        equipment: ["Hand weapon"],
+        troopType: ["RI", "Ch"],
+        magic: [],
+        optionalRules: [],
+        optionalWeapons: ["Blowpipe"],
+      },
+    ],
+    // the draft: Armoured Hide (1) in place of light armour
+    "skink-priest-renegade": [
+      {
+        A: "1",
+        I: "4",
+        M: "6",
+        S: "3",
+        T: "2",
+        W: "2",
+        BS: "3",
+        Ld: "6",
+        WS: "2",
+        Name: "Skink Priest",
+        as: 6,
+        rules: [
+          "Aquatic",
+          "Arcane Vassal",
+          "Armoured Hide (1)",
+          "Cold Blooded",
+        ],
+        equipment: ["Hand weapon"],
+        troopType: ["RI", "Ch"],
+        magic: ["battle magic", "elementalism", "illusion", "lore of lustria"],
+        optionalRules: [],
+      },
+    ],
+    // a character's Cold One: the draft adds Counter Charge
+    "cold-one-lizardmen-renegade": [
+      {
+        A: "2",
+        I: "2",
+        M: "7",
+        S: "4",
+        T: "-",
+        W: "-",
+        BS: "-",
+        Ld: "-",
+        WS: "3",
+        Name: "Cold One",
+        rules: [
+          "Armour Bane (1, Cold One only)",
+          "Armoured Hide (1)",
+          "Counter Charge",
+          "Fear",
+          "Stupidity",
+          "Swiftstride",
+        ],
+        equipment: ["hand weapon"],
+        troopType: ["HC"],
+        magic: [],
+        optionalRules: [],
+      },
+    ],
+    // the draft: Armoured Hide (3), Counter Charge, Predatory Fighter; cavalry spears, no heavy armour
+    "cold-one-riders-renegade": {
+      shared: {
+        rules: [
+          "Armour Bane (1, Cold One only)",
+          "Armoured Hide (3)",
+          "Close Order",
+          "Cold Blooded",
+          "Counter Charge",
+          "Fear",
+          "Obsidian Blades",
+          "Predatory Fighter (Rider and Pack Leader only)",
+          "Stupidity",
+          "Swiftstride",
+        ],
+        equipment: ["Hand weapons", "cavalry spears", "shields", "hand weapon"],
+        troopType: ["HC"],
+        magic: [],
+        optionalRules: ["Drilled"],
+      },
+      stats: [
+        {
+          A: "2",
+          I: "2",
+          M: "-",
+          S: "4",
+          T: "4",
+          W: "1",
+          BS: "0",
+          Ld: "8",
+          WS: "4",
+          Name: "Cold One Rider",
+          as: 4,
+        },
+        {
+          A: "3",
+          I: "2",
+          M: "-",
+          S: "4",
+          T: "4",
+          W: "1",
+          BS: "0",
+          Ld: "8",
+          WS: "4",
+          Name: "Pack Leader",
+          as: 4,
+        },
+        {
+          A: "2",
+          I: "2",
+          M: "7",
+          S: "4",
+          T: "-",
+          W: "-",
+          BS: "-",
+          Ld: "-",
+          WS: "3",
+          Name: "Cold One",
+          as: 4,
+        },
+      ],
+    },
     "ripperdactyl-riders-renegade": {
       shared: {
         rules: [
@@ -420,7 +616,7 @@ const SUPPLEMENT = {
           S: "5",
           T: "4",
           W: "3",
-          BS: "4",
+          BS: "3",
           Ld: "5",
           WS: "3",
           Name: "Razordon",

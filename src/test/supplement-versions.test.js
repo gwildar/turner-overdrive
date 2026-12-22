@@ -252,9 +252,9 @@ describe("v1.5 Renegade unit profiles", () => {
   });
 });
 
-describe("Lizardmen Renegade: v1.5 vs the v1.5.2.1 draft", () => {
+describe("Lizardmen Renegade: v1.5 vs the v1.5.2.2 draft", () => {
   const v15 = getRuleset("lm-renegade", "v1.5");
-  const draft = getRuleset("lm-renegade", "v1.5.2.1");
+  const draft = getRuleset("lm-renegade", "v1.5.2.2");
   const rule = (name, rs) => resolveSpecialRules(name, rs)[0];
 
   it('"Cold Blooded {renegade}" is the Renegade rule (Leadership and Break tests), not the official one', () => {

@@ -1746,7 +1746,7 @@ const UNITS = {
       rules: ["Mark of Chaos Undivided", "Sacrifice", "Thralls of Chaos"],
       equipment: ["Hand weapon", "sacrificial dagger"],
       troopType: ["RI", "Ch"],
-      magic: ["battle magic", "daemonology", "dark magic", "lore of chaos"],
+      magic: ["daemonology", "dark magic", "lore of chaos"],
       optionalRules: ["Ambushers"],
     },
   ],

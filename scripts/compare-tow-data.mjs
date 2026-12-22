@@ -219,6 +219,7 @@ function inferTroopTypes(pairs) {
 async function compareUnits() {
   const { UNIT_STATS } = await appModule("src/data/units.js");
   const { resolveUnitEntry } = await appModule("src/parsers/resolve.js");
+  const { LORE_NAME_TO_KEY } = await appModule("src/data/spells.js");
   const { COMBAT_WEAPONS, RANGED_WEAPONS } = await appModule(
     "src/data/weapons.js",
   );
@@ -230,7 +231,24 @@ async function compareUnits() {
   const site = collect(["warhammer-armies", "unit"], "armyListEntry").filter(
     (e) => e.unitProfile,
   );
+  // The site's Lores of Magic, by id: "Dark Magic Lore" → "dark-magic"
+  const loreKey = (name) => {
+    const n = name.replace(/\s+lore$/i, "").toLowerCase();
+    return LORE_NAME_TO_KEY[n] ?? LORE_NAME_TO_KEY[`lore of ${n}`] ?? n;
+  };
+  const siteLores = new Map(
+    collect(["the-lores-of-magic"], "magicLore").map((l) => [
+      l._sys?.id,
+      loreKey(l.name),
+    ]),
+  );
   const appKeys = new Map(Object.keys(UNIT_STATS).map((k) => [key(k), k]));
+  // the lores some unit's entry lists: the general ones, not an army's own
+  const listedLores = new Set(
+    site.flatMap((e) =>
+      (e.magicLore || []).map((l) => siteLores.get(l.sys?.id)),
+    ),
+  );
   const appKeyFor = (slug) => appKeys.get(key(UNIT_KEY_ALIASES[slug] ?? slug));
 
   const matched = [];
@@ -357,6 +375,28 @@ async function compareUnits() {
         what: "equipment",
         app: onlyApp.length ? `has ${onlyApp.join(", ")}` : "",
         site: onlySite.length ? `has ${onlySite.join(", ")}` : "",
+      });
+
+    // Lores of Magic: the general ones a caster's entry lists (its army's
+    // own lore comes from a special rule, so it isn't compared)
+    const siteMagic = (e.magicLore || [])
+      .map((l) => siteLores.get(l.sys?.id))
+      .filter(Boolean)
+      .sort();
+    const appMagic = [
+      ...new Set(
+        app
+          .flatMap((p) => p.magic || [])
+          .map((m) => LORE_NAME_TO_KEY[m] ?? m)
+          .filter((m) => listedLores.has(m)),
+      ),
+    ].sort();
+    if (siteMagic.length && siteMagic.join() !== appMagic.join())
+      changes.push({
+        kind: "lores",
+        what: "lores",
+        app: appMagic.join(", "),
+        site: siteMagic.join(", "),
       });
 
     if (changes.length)
@@ -661,7 +701,14 @@ function report({ meta, since, units, spells, weapons, items, rules }) {
     "",
   );
 
-  const kinds = ["stat", "troop type", "armour value", "equipment", "profile"];
+  const kinds = [
+    "stat",
+    "troop type",
+    "armour value",
+    "equipment",
+    "lores",
+    "profile",
+  ];
   for (const kind of kinds) {
     const rows = units.units.flatMap((u) =>
       u.changes.filter((c) => c.kind === kind).map((c) => ({ u, c })),

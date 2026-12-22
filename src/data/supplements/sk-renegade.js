@@ -48,6 +48,8 @@ function packLeaders(dregs) {
     Ld: "7",
     WS: "5",
     Name: "Master Moulder",
+    // one of the unit's Packmasters, upgraded
+    upgradeOf: "Packmaster",
     rules: [...rules, "Verminous Valour"],
     ...kit,
   };

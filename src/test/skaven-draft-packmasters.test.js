@@ -4,8 +4,11 @@
  * profile's rules replace the unit's), and the Plague Monks are a Regimental
  * Unit. Renegade v1.5 changes none of these: they're the draft's only.
  */
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, afterEach } from "vitest";
 import { getRuleset, resolveStats } from "../parsers/resolve.js";
+import { saveSupplementVersion } from "../state.js";
+import { parseArmyList } from "../army.js";
+import ratsList from "./fixtures/sk-renegade.owb.json";
 
 const draft = getRuleset("sk-renegade", "v1.5.2.2");
 const v15 = getRuleset("sk-renegade", "v1.5");
@@ -76,5 +79,30 @@ describe("the Skaven draft's Plague Monks", () => {
     expect(
       resolveStats("plague-monks-renegade", undefined, v15)[0].rules,
     ).not.toContain("Regimental Unit");
+  });
+});
+
+describe("the draft's Master Moulder is one of the unit's Packmasters, upgraded", () => {
+  afterEach(() => localStorage.clear());
+
+  it("Giant Rats with 2 Packmasters, one a Master Moulder: 1 Packmaster left", () => {
+    saveSupplementVersion("sk-renegade", "v1.5.2.2");
+    const rats = parseArmyList(structuredClone(ratsList)).units.find((u) =>
+      u.id.startsWith("giant-rats"),
+    );
+    const count = (/** @type {string} */ name) =>
+      rats?.stats.find((s) => s.Name === name)?.count;
+    expect(count("Packmaster")).toBe(1);
+    expect(rats?.stats.map((s) => s.Name)).toContain("Master Moulder");
+  });
+
+  it("Skaven Dregs with a Packmaster upgraded: the Master Moulder alone", () => {
+    saveSupplementVersion("sk-renegade", "v1.5.2.2");
+    const dregs = parseArmyList(structuredClone(ratsList)).units.find((u) =>
+      u.id.startsWith("skaven-dregs"),
+    );
+    const names = dregs?.stats.map((s) => s.Name);
+    expect(names).toContain("Master Moulder");
+    expect(names).not.toContain("Packmaster");
   });
 });

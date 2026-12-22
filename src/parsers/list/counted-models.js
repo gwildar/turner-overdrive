@@ -4,7 +4,7 @@
  * "Third Giant Wolf" per chariot). The unit's data says which profile each
  * counts (countedBy), so nothing here knows a unit by name.
  */
-import { singular } from "../../utils/kit.js";
+import { singular, withoutBrackets } from "../../utils/kit.js";
 
 /**
  * The counted options that give a profile its models: those naming it, in
@@ -89,13 +89,56 @@ function bySize(stats, strength) {
 }
 
 /**
+ * A profile name as the list's command group gives it, without its role
+ * ("Master Moulder (champion)": "master moulder")
+ * @param {string} name
+ */
+const commandName = (name) => singular(withoutBrackets(name).toLowerCase());
+
+/**
+ * Its profiles less the models the list upgraded: a Master Moulder bought
+ * is one of the Packmasters, so they're one fewer (upgradeOf)
+ * @param {import("../../data/types").UnitProfile[]} lines
+ * @param {string[]} command - the list's command group
+ */
+function lessUpgraded(lines, command) {
+  const bought = new Set(command.map(commandName));
+  const upgraded = lines
+    .filter((l) => l.upgradeOf && bought.has(commandName(l.Name)))
+    .map((l) => commandName(/** @type {string} */ (l.upgradeOf)));
+  if (!upgraded.length) return lines;
+  return lines.flatMap((line) => {
+    const fewer = upgraded.filter((n) => n === commandName(line.Name)).length;
+    if (!fewer) return [line];
+    if (line.count === undefined) return [];
+    const count = line.count - fewer;
+    return count > 0 ? [{ ...line, count }] : [];
+  });
+}
+
+/**
+ * The unit's profiles with the models its list counts, less those it
+ * upgraded (a Master Moulder is one of the Packmasters), and the rest
+ * countedOf gives
+ * @param {import("../../types").ListUnit} u
+ * @param {import("../../data/types").UnitProfile[]} stats
+ */
+export function countedModelsOf(u, stats) {
+  const counts = countedOf(u, stats);
+  const lines = lessUpgraded(counts.stats, u.command ?? []);
+  return lines === counts.stats
+    ? counts
+    : { ...counts, stats: keepingExtras(lines, counts.stats) };
+}
+
+/**
  * The unit's profiles with the models its list counts, its size (with the
  * models they add), the kit each counted option gives its profile ("Packmaster,
  * Whip": the Packmasters' Whip, on one of them) and the options it used
  * @param {import("../../types").ListUnit} u
  * @param {import("../../data/types").UnitProfile[]} stats
  */
-export function countedModelsOf(u, stats) {
+function countedOf(u, stats) {
   const counted = u.counted;
   /** @type {Record<string, { name: string, count: number }[]>} */
   const kit = {};

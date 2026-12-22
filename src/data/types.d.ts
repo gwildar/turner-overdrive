@@ -485,6 +485,10 @@ export interface UnitProfile {
   /** Its counted models are beside the unit's own (Packmasters with Giant
    * Rats), not upgrades of them (Giant Slayers) */
   addsModels?: boolean;
+  /** The profile it's one model of, upgraded (a Master Moulder is one of
+   * the Packmasters): when the list buys it, that profile has one model
+   * fewer, or goes when it's a single model */
+  upgradeOf?: string;
   /** Each profile's equipment is its own (a Squig Herd's Herders have hand
    * weapons, its Squigs huge gobs), not the whole unit's */
   profileKit?: boolean;

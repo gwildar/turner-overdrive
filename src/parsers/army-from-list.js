@@ -5,7 +5,7 @@
  */
 
 import { formatSlug } from "../utils/format.js";
-import { hasRule } from "../utils/rules.js";
+import { hasRule, normaliseRuleName } from "../utils/rules.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { resolveWeapons } from "./weapons.js";
 import {
@@ -335,6 +335,26 @@ function forgetUnknownLore(unit) {
 }
 
 /**
+ * Takes away the rules a composition's rule replaces, from each unit it
+ * applies to that has it (Hunting Packs: a Wolf Rider Mob that took
+ * Close Order loses Open Order and Skirmishers). A rule units may take
+ * counts only where the list gave it
+ * @param {import("../data/types").CompositionRule[]} bonuses
+ * @param {import("../types").Unit[]} units
+ */
+function replaceRules(bonuses, units) {
+  for (const { replaces, ...bonus } of bonuses) {
+    const id = normaliseRuleName(bonus.rule ?? "").toLowerCase();
+    if (!replaces || !id) continue;
+    for (const unit of units)
+      if (compositionRuleApplies(bonus, unit) && hasRule(unit, id))
+        unit.specialRules = unit.specialRules.filter(
+          (r) => !(r.id && replaces.includes(r.id)),
+        );
+  }
+}
+
+/**
  * An army list, with the rules data applied: the Army every screen reads
  * @param {import("../types").ListArmy} list
  * @returns {import("../types").Army}
@@ -391,6 +411,8 @@ export function armyFromList(list, game = currentGame()) {
       unit.impactHits ??= computeImpactHits(unit.mount, unit.specialRules);
     }
   }
+
+  replaceRules(ARMY_COMPOSITIONS[composition]?.rules ?? [], units);
 
   // who fights and with what, worked out once (after the composition's
   // rules, which can change them)

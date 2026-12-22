@@ -541,6 +541,9 @@ export interface CompositionRule {
   /** Lores of Magic those units' Wizards may also know, by lower-case name
    * (Troll Tongue: "lore of troll magic") */
   magic?: string[];
+  /** Rule ids a unit with the rule loses: it has the rule in their place
+   * (Hunting Packs: Close Order in place of Open Order and Skirmishers) */
+  replaces?: string[];
 }
 
 export interface ArmyComposition {

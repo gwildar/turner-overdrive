@@ -1220,7 +1220,7 @@ const UNITS = {
       troopType: ["Be"],
       magic: [],
       optionalRules: [
-        "Curse by the Gods",
+        "Cursed by the Gods",
         "Gigantic Spawn of Khorne",
         "Gigantic Spawn of Nurgle",
         "Gigantic Spawn of Slaanesh",

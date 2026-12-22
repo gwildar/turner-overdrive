@@ -36,6 +36,7 @@ const ERRATA = /** @type {[string, string][]} */ ([
   ["gyrocopter", "Dispersed Formation"],
   ["orc-mob", "Furious Charge"],
   ["primal-warherd", "Furious Charge (Gors only)"],
+  ["slayers", "Furious Charge"],
   ["warped-gors", "Furious Charge"],
 ]);
 

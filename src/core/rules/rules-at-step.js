@@ -1,4 +1,4 @@
-import { canShoot, normaliseRuleName } from "../../utils/rules.js";
+import { canShoot, normaliseRuleName, ruleLabel } from "../../utils/rules.js";
 import { getRuleset } from "../../parsers/resolve.js";
 import { casualtiesOf } from "./casualties.js";
 import { activeEffects } from "./effects.js";
@@ -121,7 +121,7 @@ function buildUnitRules(unit) {
   const unitRules = [];
 
   for (const rule of unit.specialRules || []) {
-    if (rule.displayName) unitRules.push(rule.displayName);
+    if (rule.displayName) unitRules.push(ruleLabel(rule));
   }
 
   if (Array.isArray(unit.weapons)) {

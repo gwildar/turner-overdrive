@@ -18,6 +18,17 @@ export function normaliseRuleName(name) {
 }
 
 /**
+ * A rule's name as shown: with the profiles that have it, when not all the
+ * unit's do ("Verminous Valour (Master Moulder only)")
+ * @param {{ displayName: string, profiles?: string[] }} rule
+ */
+export function ruleLabel(rule) {
+  return rule.profiles
+    ? `${rule.displayName} (${rule.profiles.join(" & ")} only)`
+    : rule.displayName;
+}
+
+/**
  * Whether a weapon has the rule `id` ("breath weapon", "armour bane"):
  * its `rules` are rule names, "Armour Bane (1)" included
  * @param {{ rules?: string[] } | null | undefined} weapon

@@ -71,10 +71,69 @@ const ruleBase = (n) => normaliseRuleName(String(n ?? "")).toLowerCase();
  * @returns {Set<string>}
  */
 function droppedByVersion(unit, versionRules) {
-  const coreRules = resolveStats(unit.id, unit.name, CORE_RULESET)?.[0]?.rules;
-  if (!coreRules) return new Set();
+  const core = resolveStats(unit.id, unit.name, CORE_RULESET);
+  if (!core?.[0]?.rules) return new Set();
+  const coreRules = profileRules(core).map((r) => r.name);
   const kept = new Set(versionRules.map(ruleBase));
   return new Set(coreRules.map(ruleBase).filter((r) => !kept.has(r)));
+}
+
+/**
+ * A profile's name as a rule names it: "Orion, the King in the Woods" is
+ * Orion
+ * @param {string} name
+ */
+const profileLabel = (name) => name.split(",")[0].trim();
+
+/**
+ * Each rule the unit's profiles have, with the profiles that have it when
+ * not all do (a Master Moulder's Verminous Valour)
+ * @param {any[]} stats - the unit's profiles
+ * @returns {{ name: string, profiles?: string[] }[]}
+ */
+export function profileRules(stats) {
+  const lines = stats.filter((s) => s.rules);
+  const all = new Set(lines.map((l) => profileLabel(l.Name)));
+  /** @type {Map<string, { name: string, profiles: string[] }>} */
+  const byBase = new Map();
+  for (const line of lines)
+    for (const name of line.rules) {
+      const key = ruleBase(name);
+      if (!byBase.has(key)) byBase.set(key, { name, profiles: [] });
+      const { profiles } = /** @type {{ profiles: string[] }} */ (
+        byBase.get(key)
+      );
+      const label = profileLabel(line.Name);
+      if (!profiles.includes(label)) profiles.push(label);
+    }
+  return [...byBase.values()].map((r) =>
+    r.profiles.length === all.size ? { name: r.name } : r,
+  );
+}
+
+/**
+ * The unit's rules that only some of its profiles have, named so: the
+ * data's rule, with those profiles, in place of the list's text for it
+ * ("Verminous Valour (Master Moulder only)", which names no rule)
+ * @param {import("../../types").ResolvedRule[]} rules
+ * @param {any[]} stats - the unit's profiles
+ * @param {import("../resolve.js").Ruleset} ruleset
+ */
+function withProfiles(rules, stats, ruleset) {
+  let out = rules;
+  for (const { name, profiles } of profileRules(stats)) {
+    if (!profiles) continue;
+    const key = ruleBase(name);
+    const data = resolveSpecialRules(name, ruleset)[0];
+    const mine = (/** @type {import("../../types").ResolvedRule} */ r) =>
+      (data?.id && r.id === data.id) || ruleBase(r.displayName) === key;
+    const at = out.findIndex(mine);
+    if (at < 0) continue;
+    const kept = out[at].id ? out[at] : data;
+    out = out.filter((r, i) => i === at || !mine(r));
+    out[at] = { ...kept, profiles };
+  }
+  return out;
 }
 
 /**
@@ -217,7 +276,9 @@ export function specialRulesOf({
   // list's text was written for the core rules: a v1.5.2.2 Bloodwrack
   // Medusa has no Frenzy)
   const versionRules =
-    Object.keys(ruleset.units).length > 0 ? stats[0]?.rules : null;
+    Object.keys(ruleset.units).length > 0
+      ? profileRules(stats).map((r) => r.name)
+      : null;
   if (versionRules && ruleset !== CORE_RULESET) {
     const dropped = droppedByVersion(unit, versionRules);
     if (dropped.size)
@@ -225,6 +286,8 @@ export function specialRulesOf({
   }
   for (const name of versionRules ?? [])
     addNamed(rules, name, { ruleset, needName: true });
+
+  rules = withProfiles(rules, stats, ruleset);
 
   // Gifts and the like chosen as items are rules (Rune of Khaine)
   for (const item of unit.items)

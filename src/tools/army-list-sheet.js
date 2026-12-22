@@ -14,6 +14,7 @@ import { displayUnitName } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
 import { withoutArmyTag, withoutBrackets } from "../utils/kit.js";
 import { mainProfile } from "../utils/unit-profile.js";
+import { ruleLabel } from "../utils/rules.js";
 
 /** The list's sections, in army-list order */
 const SECTIONS = [
@@ -303,9 +304,9 @@ function weaponLines(u) {
 function unitCard(u) {
   const name = u.customName ? u.name : displayUnitName(u.name, u.strength ?? 1);
   // each once (lists sometimes name a rule twice)
-  const rules = [
-    ...new Set((u.specialRules ?? []).map((r) => r.displayName)),
-  ].map((name) => chipOrText(name, u.name));
+  const rules = [...new Set((u.specialRules ?? []).map(ruleLabel))].map(
+    (name) => chipOrText(name, u.name),
+  );
   // the mount's own rules, as its profile gives them
   const mountRules = [...new Set(u.mount?.rules ?? [])].map((name) =>
     chipOrText(name, u.name),

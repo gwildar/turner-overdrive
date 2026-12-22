@@ -137,15 +137,47 @@ function addKitRules(rules, kits, ruleset) {
 }
 
 /**
- * Whether a rule's grant reaches this unit: a character, or one with the
- * rule it names
- * @param {{ characters?: boolean, withRule?: string }} to
+ * Whether a rule's grant reaches this unit: a character, one with the
+ * rule it names, or one of the units it names
+ * @param {{ characters?: boolean, withRule?: string, units?: string[] }} to
  * @param {import("../../types").ResolvedRule[]} rules - the unit's
  * @param {any[]} stats - its profiles
+ * @param {string} key - its unit key (Battle Builder's is often plural)
  */
-function grantedTo(to, rules, stats) {
+function grantedTo(to, rules, stats, key) {
   if (to.characters && (stats[0]?.troopType ?? []).includes("Ch")) return true;
+  if (
+    (to.units ?? []).some(
+      (id) => key === id || key === `${id}s` || key.replace(/s$/, "") === id,
+    )
+  )
+    return true;
   return Boolean(to.withRule && rules.some((r) => r.id === to.withRule));
+}
+
+/**
+ * Adds, in place, the rules items grant (Alter Kindred aspects) or say
+ * their holder gains (Antlers of the Great Hunt: Move Through Cover), then
+ * rules that grant rules (The Exile's Vow: Stubborn and Veteran), and the
+ * rules those grant in turn (Sons of Ghorros: Armour Bane)
+ * @param {import("../../types").ResolvedRule[]} rules - changed in place
+ * @param {{ magicItems: any[], stats: any[], key: string, ruleset: import("../resolve.js").Ruleset }} unit
+ *   - key: its unit key
+ */
+function grantedRules(rules, { magicItems, stats, key, ruleset }) {
+  /** @param {string[]} [names] */
+  const grant = (names) => grantRules(rules, names, ruleset);
+  for (const item of magicItems) grant(item.grantsRules);
+  for (const item of magicItems) grant(item.gainsRules);
+  const grantAll = (/** @type {number} */ from) => {
+    for (let i = from; i < rules.length; i++) grant(rules[i].grantsRules);
+  };
+  grantAll(0);
+  const before = rules.length;
+  for (const rule of rules.slice(0, before))
+    for (const to of rule.grantsRulesTo ?? [])
+      if (grantedTo(to, rules, stats, key)) grant(to.rules);
+  grantAll(before);
 }
 
 /**
@@ -205,15 +237,12 @@ export function specialRulesOf({
     ruleset,
   );
 
-  // Rules items grant (Alter Kindred aspects) or say their holder gains
-  // (Antlers of the Great Hunt: Move Through Cover), then rules that grant
-  // rules (The Exile's Vow: Stubborn and Veteran)
-  for (const item of magicItems) grant(item.grantsRules);
-  for (const item of magicItems) grant(item.gainsRules);
-  for (const rule of [...rules]) grant(rule.grantsRules);
-  for (const rule of [...rules])
-    for (const to of rule.grantsRulesTo ?? [])
-      if (grantedTo(to, rules, stats)) grant(to.rules);
+  grantedRules(rules, {
+    magicItems,
+    stats,
+    key: unit.id.split(".")[0],
+    ruleset,
+  });
 
   // Rules its kind of model always has (each Champion of Ruin rolls for
   // Chaos Rewards), with the rolls its list bought

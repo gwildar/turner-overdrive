@@ -178,9 +178,11 @@ const RULES = [
   },
   {
     // Ghorros Warhoof's: it lets a Centigor Herd take the upgrade below,
-    // and changes nothing of his own
+    // and changes nothing of his own. Old World Builder names the
+    // Centigors' option after it: a Centigor Herd with it has the upgrade
     id: "the sons of ghorros",
     displayName: "The Sons of Ghorros",
+    grantsRulesTo: [{ units: ["centigor-herd"], rules: ["Sons of Ghorros"] }],
     description:
       "Army building: 0-1 Centigor Herd may be Sons of Ghorros (+2 pts per model): +1 WS and Ld (max 10) and Armour Bane (1).",
     passive: true,

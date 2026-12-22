@@ -174,6 +174,8 @@ export interface SpecialRule {
     rules: string[];
     characters?: boolean;
     withRule?: string;
+    /** These units, by key (The Sons of Ghorros: a Centigor Herd) */
+    units?: string[];
   }[];
   /** Units that roll on its table (Chaos Rewards): how many times, and the list option that buys more rolls */
   rewards?: { units: string[]; rolls: number; bought: string };

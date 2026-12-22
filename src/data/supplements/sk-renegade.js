@@ -2,6 +2,7 @@
  * Skaven Renegades supplement data.
  * Draft v1.5.2.2 — community supplement.
  */
+import { legacyWith } from "./legacy-with.js";
 
 /**
  * The draft's Packmasters and Master Moulders: models that lead a unit of
@@ -59,6 +60,11 @@ function packLeaders(dregs) {
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
+    // Poisoned Wind Globadiers: +Life is Cheap
+    "poisoned-wind-globadiers-renegade": legacyWith(
+      "poisoned-wind-globadiers",
+      { add: ["Life is Cheap"] },
+    ),
     // Night Runners: +Regimental Unit, +Vanguard
     "night-runners-renegade": {
       shared: {
@@ -164,7 +170,6 @@ const SUPPLEMENT = {
           "Stubborn",
           "Terror",
           "Tolling the Bell",
-          "Warpstone Weapons",
         ],
         troopType: ["HCh"],
         magic: [],
@@ -466,7 +471,6 @@ const SUPPLEMENT = {
           "Frenzy",
           "Horde",
           "Motley Crew",
-          "Safe from Harm",
           "Scurry Away",
           "Scurrying Masses",
           "Warband",

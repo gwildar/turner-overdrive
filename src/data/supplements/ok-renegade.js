@@ -2,10 +2,30 @@
  * Ogre Kingdoms Renegades supplement data.
  * Draft v1.5.2.2 — community supplement.
  */
+import { legacyWith } from "./legacy-with.js";
+
+// the draft's Ogre Kingdoms Charge in place of the legacy Ogre Charge
+const OK_CHARGE = { replace: { "Ogre Charge": "Ogre Kingdoms Charge" } };
 
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
+    // Hunter: Ogre Kingdoms Charge replaces Ogre Charge, +Ogre Club, Vanguard standard (not optional)
+    "hunter-renegade": legacyWith("hunter", {
+      replace: { "Ogre Charge": "Ogre Kingdoms Charge" },
+      add: ["Ogre Club", "Vanguard"],
+      optionalRules: ["Ambushers", "Scouts"],
+    }),
+    // Firebelly: Ogre Kingdoms Charge replaces Ogre Charge
+    "firebelly-renegade": legacyWith("firebelly", OK_CHARGE),
+    // Butcher: Ogre Kingdoms Charge replaces Ogre Charge
+    "butcher-renegade": legacyWith("butcher", OK_CHARGE),
+    // Slaughtermaster: Ogre Kingdoms Charge replaces Ogre Charge
+    "slaughtermaster-renegade": legacyWith("slaughtermaster", OK_CHARGE),
+    // Gnoblar Trappers: +Entourage
+    "gnoblar-trappers-renegade": legacyWith("gnoblar-trappers", {
+      add: ["Entourage"],
+    }),
     // Tyrant/Bruiser: "Ogre Kingdoms Charge" replaces "Ogre Charge", +Ogre Club
     "tyrant-renegade": [
       {
@@ -485,6 +505,7 @@ const SUPPLEMENT = {
           "Impact Hits (D6+1)",
           "Large Target",
           "Ogre Club",
+          "Stomp Attacks (D3)",
           "Stone Skeleton",
           "Swiftstride",
           "Terror",

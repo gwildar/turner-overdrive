@@ -7,6 +7,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { parseArmyList } from "../army.js";
 import { saveSupplementVersion } from "../state.js";
 import ratsList from "./fixtures/sk-renegade.owb.json";
+import deList from "./fixtures/de-renegade.owb.json";
 
 afterEach(() => localStorage.clear());
 
@@ -40,5 +41,13 @@ describe("rules some of a unit's profiles have", () => {
 
   it("a rule all its profiles have names none", () => {
     expect(rule(unitOf("giant-rats"), "Horde")?.[0].profiles).toBeUndefined();
+  });
+
+  it("Cold One Knights: Close Order is the whole unit's, Cold Ones too", () => {
+    saveSupplementVersion("de-renegade", "v1.5.2.2");
+    const knights = parseArmyList(structuredClone(deList)).units.find((u) =>
+      u.id.startsWith("cold-one-knights"),
+    );
+    expect(rule(knights, "Close Order")?.[0].profiles).toBeUndefined();
   });
 });

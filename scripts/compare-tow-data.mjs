@@ -11,7 +11,7 @@
 // {input}/comparison.json, and prints a summary.
 //
 // Compares: unit profiles (characteristics, troop type, armour value,
-// equipment), units missing from the app, spells, weapons, magic item
+// equipment, special rules, optional rules), units missing from the app, spells, weapons, magic item
 // points, and special rules (unknown to the app / edited since --since).
 
 import fs from "node:fs";
@@ -71,6 +71,23 @@ const key = (s) =>
     .replace(/['’]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+
+/** The names a rich-text field links to, as keys, sorted ("Fear") */
+const linkNames = (n) => {
+  const names = new Set();
+  (function links(x) {
+    if (!x || typeof x !== "object") return;
+    // a link's text may take the comma after it ("Dispersed Formation,")
+    if (x.nodeType === "entry-hyperlink")
+      names.add(key(text(x)).replace(/[,;]$/, ""));
+    for (const c of x.content || []) links(c);
+  })(n);
+  return [...names].sort();
+};
+
+/** The names an app unit's profiles give in a field, as keys, sorted */
+const appNames = (profiles, field) =>
+  [...new Set(profiles.flatMap((p) => p[field] ?? []).map(key))].sort();
 
 /** Comparison key for values: also drops spaces, quotes and dash variants. */
 const val = (s) =>
@@ -399,6 +416,43 @@ async function compareUnits() {
         site: siteMagic.join(", "),
       });
 
+    // Special rules and optional rules, by name ("Armour Bane (1)"). The
+    // site lists an army's own lore as a rule (Lore of Naggaroth): the app
+    // has it among the unit's lores
+    for (const [kind, site, ours] of [
+      [
+        "special rules",
+        e.specialRules,
+        [...appNames(app, "rules"), ...appNames(app, "magic")],
+      ],
+      // the site's optional rules name weapons too (Ogre pistol)
+      [
+        "optional rules",
+        e.optionalRules,
+        [
+          ...appNames(app, "optionalRules"),
+          ...appNames(app, "optionalWeapons"),
+        ],
+      ],
+    ]) {
+      const siteSet = linkNames(site);
+      const onlySite = siteSet.filter(
+        (x) => !ours.includes(x.replace(/\s*\(.*\)$/, "")) && !ours.includes(x),
+      );
+      const onlyApp = ours.filter(
+        (x) =>
+          !siteSet.includes(x) &&
+          (kind !== "special rules" || !appNames(app, "magic").includes(x)),
+      );
+      if (onlySite.length || onlyApp.length)
+        changes.push({
+          kind,
+          what: kind,
+          app: onlyApp.length ? `has ${onlyApp.join(", ")}` : "",
+          site: onlySite.length ? `has ${onlySite.join(", ")}` : "",
+        });
+    }
+
     if (changes.length)
       units.push({
         key: k,
@@ -707,6 +761,8 @@ function report({ meta, since, units, spells, weapons, items, rules }) {
     "armour value",
     "equipment",
     "lores",
+    "special rules",
+    "optional rules",
     "profile",
   ];
   for (const kind of kinds) {
@@ -825,7 +881,7 @@ async function main() {
       0,
     );
   console.log(
-    `Units:   ${units.matched}/${units.siteCount} matched; ${units.units.length} differ — stats ${count("stat")}, troop type ${count("troop type")}, armour ${count("armour value")}, equipment ${count("equipment")}, profiles ${count("profile")}; ${units.missing.length} missing from app`,
+    `Units:   ${units.matched}/${units.siteCount} matched; ${units.units.length} differ — stats ${count("stat")}, troop type ${count("troop type")}, armour ${count("armour value")}, equipment ${count("equipment")}, special rules ${count("special rules")}, optional rules ${count("optional rules")}, profiles ${count("profile")}; ${units.missing.length} missing from app`,
   );
   console.log(
     `Spells:  ${spells.same} same, ${spells.diffs.length} differ, ${spells.missing.length} unmatched`,

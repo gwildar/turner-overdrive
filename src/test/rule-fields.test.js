@@ -128,6 +128,9 @@ describe("chip presentation from rule data", () => {
       // under a weapon, beside its other rules
       "magical attacks": "\u2728",
       "poisoned attacks": "\u2620\uFE0F",
+      // as Poisoned Attacks, on some weapons only
+      "poisoned attacks (javelins only)": "\u2620\uFE0F",
+      "poisoned attacks (javelins and shortbows only)": "\u2620\uFE0F",
     });
   });
 
@@ -140,6 +143,8 @@ describe("chip presentation from rule data", () => {
       frenzy: "text-wh-frenzy",
       "magical attacks": "text-wh-magical",
       "poisoned attacks": "text-wh-poison",
+      "poisoned attacks (javelins only)": "text-wh-poison",
+      "poisoned attacks (javelins and shortbows only)": "text-wh-poison",
     });
   });
 

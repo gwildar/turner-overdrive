@@ -812,6 +812,20 @@ const SUPPLEMENT = {
   },
   specialRules: [
     {
+      // the draft's Skink Cohorts: javelins and shortbows poisoned
+      id: "poisoned attacks (javelins and shortbows only)",
+      displayName: "Poisoned Attacks (Javelins and Shortbows only)",
+      description:
+        "Its javelins and shortbows have Poisoned Attacks: a natural 6 To Hit with one gets +2 To Wound (not if it needs 7+ or hits automatically).",
+      icon: "\u2620\uFE0F",
+      tint: "text-wh-poison",
+      phases: [{ subPhaseId: "shoot", yourTurnOnly: true, shootersOnly: true }],
+      weaponRules: {
+        Javelin: ["Poisoned Attacks"],
+        Shortbow: ["Poisoned Attacks"],
+      },
+    },
+    {
       id: "arcane vassal",
       magic: "aura",
       displayName: "Arcane Vassal",

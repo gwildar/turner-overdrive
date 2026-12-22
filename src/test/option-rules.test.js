@@ -96,11 +96,8 @@ const ELSEWHERE = new Set([
 ]);
 
 // Known gaps, each to be fixed on its own
-const KNOWN = new Set([
-  // the Centigors' upgrade shares its name with Ghorros Warhoof's
-  // army-building rule, and its +1 WS and Ld reach Ghorros too
-  'tow/beastmen-brayherds/centigor-herds: "Sons of Ghorros" gives Armour Bane (1)',
-]);
+/** @type {Set<string>} */
+const KNOWN = new Set([]);
 
 /** @type {string[]} */
 const gaps = [];

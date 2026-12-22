@@ -57,13 +57,27 @@ describe("a rule that changes a characteristic", () => {
     expect(u.specialRules.map((r) => r.id)).toContain("veteran");
   });
 
-  it("The Sons of Ghorros: +1 Weapon Skill and Leadership", () => {
+  it("Sons of Ghorros: +1 Weapon Skill and Leadership, and Armour Bane (1)", () => {
     const plain = listed("beastmen", "centigor-herd", {});
     const sons = listed("beastmen", "centigor-herd", {
-      rules: ["The Sons of Ghorros"],
+      rules: ["Sons of Ghorros"],
     });
     expect(Number(stat(sons, "WS"))).toBe(Number(stat(plain, "WS")) + 1);
     expect(Number(stat(sons, "Ld"))).toBe(Number(stat(plain, "Ld")) + 1);
+    expect(sons.specialRules.map((r) => r.displayName)).toContain(
+      "Armour Bane (1)",
+    );
+  });
+
+  it("Ghorros Warhoof: his army-building rule changes nothing of his", () => {
+    const ghorros = listed("beastmen", "ghorros-warhoof", {
+      rules: ["The Sons of Ghorros"],
+    });
+    expect(stat(ghorros, "WS")).toBe("5");
+    expect(stat(ghorros, "Ld")).toBe("8");
+    expect(ghorros.specialRules.map((r) => r.displayName)).not.toContain(
+      "Armour Bane (1)",
+    );
   });
 
   it("Cult of the Carrion Crow: +1 Toughness", () => {

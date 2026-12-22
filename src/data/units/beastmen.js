@@ -113,7 +113,7 @@ const UNITS = {
       equipment: ["Hand weapons", "shields"],
       troopType: ["LC"],
       magic: [],
-      optionalRules: ["Ambushers"],
+      optionalRules: ["Ambushers", "Sons of Ghorros"],
     },
     stats: [
       {

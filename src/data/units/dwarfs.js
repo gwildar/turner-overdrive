@@ -1204,6 +1204,7 @@ const UNITS = {
       rules: [
         "Deathblow",
         '"Fight Me!" (Giant Slayers only)',
+        "Furious Charge",
         "Hatred (Orcs & Goblins)",
         "Immune to Psychology",
         "Loner",

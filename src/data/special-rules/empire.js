@@ -199,6 +199,8 @@ const RULES = [
     phases: ["choose-fight"],
     description:
       "Hatred (enemy Wizards, Orcs & Goblins); +1 Initiative in the first round of any combat. A Grand Master, Chapter Master or Inner Circle Knights of the Order may re-roll To Hit or To Wound rolls of a natural 1 in the Combat phase. Can only be joined by a Grand Master or Chapter Master of the Order, a Lector or a Priest of Sigmar.",
+    // its knights
+    grantsRules: ["Hatred (enemy Wizards, Orcs & Goblins)"],
   },
   {
     id: "big guns know no fear",
@@ -242,6 +244,8 @@ const RULES = [
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description:
       "Models belonging to the Order of the Blazing Sun: • Gain the Evasive and Flaming Attacks special rule. In addition, a Grand Master, Chapter Master or unit of Inner Circle Knights belonging to the Order of the Blazing Sun: • May claim an additional bonus of +1 combat result point when calculating its combat result during a turn in which it charges. This bonus is not cumulative.",
+    // its knights
+    grantsRules: ["Evasive", "Flaming Attacks"],
   },
   {
     id: "order of the knights panther",
@@ -249,6 +253,17 @@ const RULES = [
     phases: ["declare-charges", "choose-fight"],
     description:
       "Models belonging to the Order of the Knights Panther: • Must be armed with lances (note that models able to purchase magic weapons may do so as normal). • May re-roll a single dice that rolls a natural 1 when making a Charge roll, before discarding any dice that are required to be discarded. • Gain the Hatred (Warriors of Chaos, Beastmen Brayherds & Daemonic models) special rule. In addition, a Grand Master, Chapter Master or unit of Inner Circle Knights belonging to the Order of the Knights Panther: • Gains the Magic Resistance (-1) special rule.",
+    // its knights; its Grand Master, Chapter Master and Inner Circle
+    grantsRules: [
+      "Hatred (Warriors of Chaos, Beastmen Brayherds & Daemonic models)",
+    ],
+    grantsRulesTo: [
+      {
+        characters: true,
+        withRule: "inner circle",
+        rules: ["Magic Resistance (-1)"],
+      },
+    ],
   },
   {
     id: "order of the knights of morr",
@@ -256,6 +271,15 @@ const RULES = [
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description:
       "Models belonging to the Order of the Knights of Morr: • Gain the Hatred (Undead models) special rule. • Have a 6+ Ward save against any wounds suffered that were caused by a non-magical enemy attack. In addition, a Grand Master, Chapter Master or unit of Inner Circle Knights belonging to the Order of the Knights of Morr: • Gains the Fear and Magical Attacks special rules.",
+    // its knights; its Grand Master, Chapter Master and Inner Circle
+    grantsRules: ["Hatred (Undead models)"],
+    grantsRulesTo: [
+      {
+        characters: true,
+        withRule: "inner circle",
+        rules: ["Fear", "Magical Attacks"],
+      },
+    ],
   },
   {
     id: "order of the white wolf",
@@ -263,6 +287,8 @@ const RULES = [
     phases: ["choose-fight"],
     description:
       "Models belonging to the Order of the White Wolf: • Must be equipped with either great weapons or halberds, which they may replace with wolf hammers for free (note that models able to purchase magic weapons may do so as normal). • Gain the Furious Charge special rule. In addition, a Grand Master, Chapter Master or unit of Inner Circle Knights belonging to the Order of the White Wolf: • Has a 5+ Ward save against any wounds suffered that were caused by an attack that has the Flaming Attacks special rule.",
+    // its knights
+    grantsRules: ["Furious Charge"],
   },
   {
     id: "strategic mastery",

@@ -27,6 +27,7 @@
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
+    "espree": "^11.2.0",
     "fake-indexeddb": "^6.2.9",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",

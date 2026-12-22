@@ -145,7 +145,6 @@ const ITEMS = [
     name: "Cathayan Jet Pendant",
     type: "talisman",
     points: 10,
-    extremely: true,
     effect:
       "6+ Ward save against wounds caused by Magic Missile, Magical Vortex, or Assailment spells.",
     phases: ["shooting"],
@@ -193,7 +192,6 @@ const ITEMS = [
     name: "Daemon-Slayer Scars",
     type: "enchanted-item",
     points: 20,
-    extremely: true,
     effect: "Bearer gains the Terror special rule.",
     phases: ["combat"],
   },
@@ -202,7 +200,6 @@ const ITEMS = [
     singleUse: true,
     type: "enchanted-item",
     points: 15,
-    extremely: true,
     effect:
       "Single use. Bearer and their unit may re-roll 2D6 when making a Break test.",
     phases: ["combat"],

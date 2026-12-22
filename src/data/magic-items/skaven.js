@@ -51,7 +51,6 @@ const ITEMS = [
       'Hit a model, then centre a 3" blast on it: Initiative test or 1 Wound.',
     ],
     phases: ["shooting"],
-    extremely: true,
   },
   // Magic Armour
   {
@@ -61,7 +60,6 @@ const ITEMS = [
     effect:
       "Heavy armour. May be purchased and worn by a Wizard even if they do not normally have the option to wear armour, with no casting penalty.",
     phases: ["passive"],
-    extremely: true,
     armourBase: 5,
   },
   {
@@ -124,7 +122,6 @@ const ITEMS = [
       "May purchase up to three. Single use each. Before making a Casting roll, consume a token to roll an additional D3 and add the result to the Casting roll. For each natural 1 rolled, the bearer loses 1 Wound.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
-    extremely: true,
   },
   // Enchanted Items
   {
@@ -154,7 +151,6 @@ const ITEMS = [
     points: 20,
     effect:
       "Single use. Skaven Warlords and Chieftains only. During the Command sub-phase, if not engaged in combat, make a Leadership test. If passed, the bearer and any unit they have joined gains the Frenzy special rule until your next Start of Turn sub-phase.",
-    extremely: true,
     phases: ["strategy"],
     subPhases: ["command"],
     yourTurnOnly: true,

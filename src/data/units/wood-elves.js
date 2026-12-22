@@ -39,7 +39,6 @@ const UNITS = {
       WS: "6",
       Name: "Branchwraith",
       as: 6,
-      Regen: "6+",
       rules: [
         "Armour Bane (1)",
         "Fear",
@@ -170,7 +169,6 @@ const UNITS = {
         WS: "4",
         Name: "Dryad",
         as: 6,
-        Regen: "6+",
       },
       {
         A: "3",
@@ -184,7 +182,6 @@ const UNITS = {
         WS: "4",
         Name: "Nymph",
         as: 6,
-        Regen: "6+",
       },
     ],
   },
@@ -873,7 +870,6 @@ const UNITS = {
         WS: "4",
         Name: "Tree Kin",
         as: 5,
-        Regen: "5+",
         Stomps: "1",
       },
       {
@@ -888,7 +884,6 @@ const UNITS = {
         WS: "4",
         Name: "Elder",
         as: 5,
-        Regen: "5+",
       },
     ],
   },
@@ -905,7 +900,6 @@ const UNITS = {
       WS: "6",
       Name: "Treeman",
       as: 4,
-      Regen: "5+",
       Stomps: "D3",
       rules: [
         "Armour Bane (1)",
@@ -944,7 +938,6 @@ const UNITS = {
       WS: "6",
       Name: "Gargantuan Treeman",
       as: 4,
-      Regen: "5+",
       Stomps: "D6",
       rules: [
         "Close Order",
@@ -986,7 +979,6 @@ const UNITS = {
       WS: "5",
       Name: "Gargantuan Treeman Ancient",
       as: 4,
-      Regen: "5+",
       Stomps: "D6",
       rules: [
         "Close Order",
@@ -1028,7 +1020,6 @@ const UNITS = {
       WS: "5",
       Name: "Treeman Ancient",
       as: 4,
-      Regen: "5+",
       Stomps: "D3",
       rules: [
         "Close Order",

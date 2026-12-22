@@ -21,7 +21,6 @@ const ITEMS = [
     points: 55,
     effect: `This model has a +1 modifier to its Attacks characteristic.`,
     phases: ["combat"],
-    extremely: true,
   },
   {
     name: `Winged Horror`,

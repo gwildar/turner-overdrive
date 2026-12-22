@@ -141,7 +141,6 @@ export interface SpecialRule {
   /** Steps the reminder appears on. A bare id uses the rule-level description and flags. */
   phases: (RulePhaseId | RulePhase)[];
   description?: string;
-  passive?: boolean;
   yourTurnOnly?: boolean;
   opponentOnly?: boolean;
   /** The rider's or handler's alone, not its mount's or beasts' (Elven Reflexes) */
@@ -297,9 +296,7 @@ export interface MagicItem {
    * the item's own (name, type, Casting Value, range)
    */
   boundSpell?: BoundSpell;
-  extremely?: boolean;
   singleUse?: boolean;
-  maxPerModel?: number;
   /** Short label shown next to a banner, e.g. "+1 Combat Res". */
   label?: string;
   // Weapon stats
@@ -513,8 +510,6 @@ export interface UnitProfile {
   /** The companions' name on the casualty stepper ("Hounds") */
   lossLabel?: string;
   Fly?: string;
-  Regen?: string;
-  "Magic-Res"?: string;
   "Impact-Hits"?: string;
   Stomps?: string;
   /** Toughness/Wounds this model adds to a character riding it ("(+1)"), when its own profile shows plain T/W. */

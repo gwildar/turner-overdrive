@@ -169,7 +169,6 @@ const UNITS = {
         WS: "5",
         Name: "Prince Ulther Stonehammer",
         as: 5,
-        "Magic-Res": "-1",
         equipment: [
           "Hand weapon",
           "Dragonblade",
@@ -190,7 +189,6 @@ const UNITS = {
         WS: "4",
         Name: "Borri Forkbeard (champion)",
         as: 5,
-        "Magic-Res": "-1",
         equipment: [
           "Hand weapon",
           "great weapon",
@@ -215,7 +213,6 @@ const UNITS = {
         countedBy: ["dragon company trooper"],
         addsModels: true,
         as: 5,
-        "Magic-Res": "-1",
         equipment: [
           "Hand weapon",
           "brace of pistols",

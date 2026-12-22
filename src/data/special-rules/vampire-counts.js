@@ -65,7 +65,6 @@ const RULES = [
     displayName: "Bound Spirits",
     description:
       "Not Undisciplined (unlike other swarms): can use the General's Inspiring Presence and a Battle Standard's \"Hold Your Ground\".",
-    passive: true,
     phases: [],
   },
   {

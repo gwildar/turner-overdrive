@@ -12,7 +12,6 @@ const UNITS = {
       Ld: "7",
       WS: "3",
       Name: "Beast of Nurgle",
-      Regen: "5+",
       rules: [
         "Attention Seeker",
         "Close Order",
@@ -115,7 +114,6 @@ const UNITS = {
         WS: "5",
         Name: "Bloodletter",
         as: 6,
-        "Magic-Res": "-1",
         "Impact-Hits": "2",
         armourMod: 1,
       },
@@ -131,7 +129,6 @@ const UNITS = {
         WS: "5",
         Name: "Bloodreaper",
         as: 6,
-        "Magic-Res": "-1",
         armourMod: 1,
       },
       {
@@ -146,7 +143,6 @@ const UNITS = {
         WS: "4",
         Name: "Juggernaut of Khorne",
         as: 6,
-        "Magic-Res": "-1",
         armourMod: 1,
       },
     ],
@@ -178,7 +174,6 @@ const UNITS = {
         WS: "5",
         Name: "Bloodletter",
         as: 6,
-        "Magic-Res": "-1",
       },
       {
         A: "2",
@@ -192,7 +187,6 @@ const UNITS = {
         WS: "5",
         Name: "Bloodreaper",
         as: 6,
-        "Magic-Res": "-1",
       },
     ],
   },
@@ -209,7 +203,6 @@ const UNITS = {
       WS: "10",
       Name: "Bloodthirster",
       as: 5,
-      "Magic-Res": "-2",
       "Impact-Hits": "D3",
       Fly: "10",
       rules: [
@@ -501,7 +494,6 @@ const UNITS = {
       WS: "7",
       Name: "Herald of Khorne",
       as: 6,
-      "Magic-Res": "-1",
       rules: [
         "Daemonic",
         "Daemons of Khorne",
@@ -528,7 +520,6 @@ const UNITS = {
       Ld: "8",
       WS: "5",
       Name: "Herald of Nurgle",
-      Regen: "6+",
       rules: [
         "Daemonic",
         "Daemon of Nurgle",
@@ -795,7 +786,6 @@ const UNITS = {
       WS: "5",
       Name: "Flesh Hound",
       as: 6,
-      "Magic-Res": "-2",
       rules: [
         "Armour Bane (1)",
         "Close Order",
@@ -823,7 +813,6 @@ const UNITS = {
       Ld: "9",
       WS: "6",
       Name: "Great Unclean One",
-      Regen: "5+",
       Stomps: "D3+1",
       rules: [
         "Daemonic",
@@ -996,7 +985,6 @@ const UNITS = {
       Ld: "5",
       WS: "2",
       Name: "Nurglings",
-      Regen: "6+",
       rules: [
         "Daemonic",
         "Daemons of Nurgle",
@@ -1106,7 +1094,6 @@ const UNITS = {
         Ld: "7",
         WS: "3",
         Name: "Plaguebearer",
-        Regen: "6+",
         Fly: "9",
       },
       {
@@ -1120,7 +1107,6 @@ const UNITS = {
         Ld: "7",
         WS: "3",
         Name: "Plagueridden",
-        Regen: "6+",
         Fly: "9",
       },
       {
@@ -1134,7 +1120,6 @@ const UNITS = {
         Ld: "-",
         WS: "3",
         Name: "Rot Fly",
-        Regen: "6+",
         Fly: "9",
       },
     ],
@@ -1165,7 +1150,6 @@ const UNITS = {
         Ld: "7",
         WS: "3",
         Name: "Plaguebearer",
-        Regen: "6+",
       },
       {
         A: "2",
@@ -1178,7 +1162,6 @@ const UNITS = {
         Ld: "7",
         WS: "3",
         Name: "Plagueridden",
-        Regen: "6+",
       },
     ],
   },

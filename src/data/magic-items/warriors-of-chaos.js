@@ -493,7 +493,6 @@ const ITEMS = [
     points: 35,
     effect: ``,
     phases: ["combat"],
-    extremely: true,
   },
   {
     name: `Collar of Khorne*`,
@@ -501,7 +500,6 @@ const ITEMS = [
     points: 25,
     effect: `The wearer of a Collar of Khorne improves its Magic Resistance by 1. For example, a model with Magic Resistance (-2) wearing a Collar of Khorne would have Magic Resistance (-3).`,
     phases: ["passive"],
-    extremely: true,
   },
   {
     name: `Might of Khorne`,
@@ -547,7 +545,6 @@ const ITEMS = [
     points: 25,
     effect: ``,
     phases: ["passive"],
-    extremely: true,
   },
   {
     name: `Trappings of Nurgle`,
@@ -570,7 +567,6 @@ const ITEMS = [
     type: "enchanted-item",
     points: 20,
     effect: `Enemy models engaged in combat with this model cannot use the Inspiring Presence special rule of their General.`,
-    extremely: true,
     phases: ["combat"],
   },
   {
@@ -594,7 +590,6 @@ const ITEMS = [
     type: "enchanted-item",
     points: 30,
     effect: `Enemy models engaged in combat with this model cannot use the Strike First special rule. Enemy models that do not have the Strike First special rule become subject to the Strike Last special rule instead.`,
-    extremely: true,
     phases: ["combat"],
   },
 
@@ -605,7 +600,6 @@ const ITEMS = [
     points: 30,
     effect: `Any enemy model that targets this model during the Shooting phase suffers an additional -1 To Hit modifier.`,
     phases: ["shooting"],
-    extremely: true,
   },
   {
     name: `Power Vortex`,
@@ -732,7 +726,6 @@ const ITEMS = [
     points: 35,
     effect: `Pink Horrors only. When a unit carrying the Icon of Sorcery casts a Bound spell, it does so with a power level equal to twice its Rank Bonus.`,
     phases: ["passive"],
-    extremely: true,
   },
 ];
 

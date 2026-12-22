@@ -17,7 +17,6 @@ const RULES = [
     id: "mark of khorne",
     displayName: "Mark of Khorne",
     joinRules: { group: "mark", replaces: ["mark of chaos undivided"] },
-    passive: true,
     description: "Grants the Frenzy special rule.",
     phases: [],
   },
@@ -52,28 +51,24 @@ const RULES = [
   {
     id: "forsaken by khorne",
     displayName: "Forsaken by Khorne",
-    passive: true,
     description: "Grants the Hatred (all enemies) special rule.",
     phases: [],
   },
   {
     id: "forsaken by nurgle",
     displayName: "Forsaken by Nurgle",
-    passive: true,
     description: "Grants the Fear special rule.",
     phases: [],
   },
   {
     id: "forsaken by slaanesh",
     displayName: "Forsaken by Slaanesh",
-    passive: true,
     description: "Grants the Swiftstride special rule.",
     phases: [],
   },
   {
     id: "forsaken by tzeentch",
     displayName: "Forsaken by Tzeentch",
-    passive: true,
     description: "Grants the Magic Resistance (-3) special rule.",
     phases: [],
   },
@@ -83,7 +78,6 @@ const RULES = [
     aliases: ["mark of chaos"],
     description:
       "One Mark per model, the same for every model in a unit. A character with a god's Mark can only join a unit with the same Mark, Chaos Undivided or no Mark. A Mark benefits only its bearer, not its mount — except a Daemonic Mount, which shares its rider's Mark.",
-    passive: true,
     phases: [],
   },
 ];

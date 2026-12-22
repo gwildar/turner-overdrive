@@ -10,7 +10,6 @@ const RULES = [
   {
     id: "blessings of asuryan",
     displayName: "Blessings of Asuryan",
-    passive: true,
     phases: [],
     description:
       "5+ Ward save against wounds caused by attacks with the Flaming Attacks special rule.",
@@ -39,7 +38,6 @@ const RULES = [
   {
     id: "dragon armour",
     displayName: "Dragon Armour",
-    passive: true,
     phases: [],
     description:
       "6+ Ward save against any wounds suffered. A Wizard with this rule may wear armour without penalty.",
@@ -69,7 +67,6 @@ const RULES = [
   {
     id: "ithilmar armour",
     displayName: "Ithilmar Armour",
-    passive: true,
     phases: [],
     description:
       "Re-roll any rolls of 1 on Dangerous Terrain tests. Wizards may wear armour without penalty.",
@@ -78,7 +75,6 @@ const RULES = [
   {
     id: "ithilmar barding",
     displayName: "Ithilmar Barding",
-    passive: true,
     phases: [],
     description:
       "Re-roll any rolls of 1 on Dangerous Terrain tests. Wizards may wear armour without penalty.",
@@ -143,7 +139,6 @@ const RULES = [
   {
     id: "witness to destiny",
     displayName: "Witness to Destiny",
-    passive: true,
     phases: [],
     description:
       "6+ Ward save against wounds caused by non-magical enemy attacks.",
@@ -158,7 +153,6 @@ const RULES = [
   {
     id: "accomplished archers",
     displayName: "Accomplished Archers",
-    passive: true,
     phases: [],
     description:
       "Unless mounted on a Lothern Skycutter, a Sea Guard Garrison Commander gains Evasive and Fire & Flee. Any Lothern Sea Guard unit joined by this character also receives those rules.",
@@ -166,7 +160,6 @@ const RULES = [
   {
     id: "commanding voice",
     displayName: "Commanding Voice",
-    passive: true,
     phases: [],
     description:
       'Ishaya\'s Command Range is increased by 3" (to 12", or 15" if she is the General).',
@@ -182,7 +175,6 @@ const RULES = [
     id: "sons of caledor",
     displayName: "Sons of Caledor",
     joinRules: { joinedOnlyBy: ["general", "blood of caledor"] },
-    passive: true,
     phases: [],
     description:
       "Unit may only be joined by your General, or by a character with the Blood of Caledor Elven Honour.",
@@ -191,7 +183,6 @@ const RULES = [
     id: "chracian warriors",
     displayName: "Chracian Warriors",
     joinRules: { joinedOnlyBy: ["general", "chracian hunter"] },
-    passive: true,
     phases: [],
     description:
       "Unit may only be joined by your General, or by a character with the Chracian Hunter Elven Honour.",
@@ -200,7 +191,6 @@ const RULES = [
     id: "warriors of nagarythe",
     displayName: "Warriors of Nagarythe",
     joinRules: { joinedOnlyBy: ["shadow stalker"] },
-    passive: true,
     phases: [],
     description:
       "Unit may only be joined by a character with the Shadow Stalker Elven Honour.",
@@ -211,7 +201,6 @@ const RULES = [
     joinRules: {
       joinedOnlyBy: ["high-elf-mage", "warden of saphery", "loremaster"],
     },
-    passive: true,
     phases: [],
     description:
       "Unit may only be joined by a High Elf Mage, or by a character with the Warden of Saphery or Loremaster Elven Honour.",
@@ -219,7 +208,6 @@ const RULES = [
   {
     id: "armies of the sea lord",
     displayName: "Armies of the Sea Lord",
-    passive: true,
     phases: [],
     description:
       "Characters in a Sea Guard Garrison may only choose: Shadow Stalker, Pure of Heart, or Sea Guard Elven Honours.",
@@ -227,7 +215,6 @@ const RULES = [
   {
     id: "chracian pride",
     displayName: "Chracian Pride",
-    passive: true,
     phases: [],
     description:
       "Characters in a Chracian Warhost may only choose: Shadow Stalker, Chracian Hunter, or Pure of Heart Elven Honours.",
@@ -235,7 +222,6 @@ const RULES = [
   {
     id: "from the mists",
     displayName: "From the Mists",
-    passive: true,
     phases: [],
     description:
       "After deployment but before Scouts/Vanguard, you may remove one deployed unit and redeploy it anywhere in your deployment zone.",
@@ -243,7 +229,6 @@ const RULES = [
   {
     id: "from the storm clouds",
     displayName: "From the Storm Clouds",
-    passive: true,
     phases: [],
     description:
       "0-1 Lothern Skycutter per 1,000 points. Skycutters may gain Ambushers for +10 points per model.",
@@ -251,7 +236,6 @@ const RULES = [
   {
     id: "hidden trails",
     displayName: "Hidden Trails",
-    passive: true,
     phases: [],
     description:
       "0-1 unit of Elven Spearmen or Archers per 1,000 points may gain Move Through Cover for +1 pt/model. Once per game, +1 or -1 to an Ambushers reserve arrival roll.",
@@ -259,7 +243,6 @@ const RULES = [
   {
     id: "old world rangers",
     displayName: "Old World Rangers",
-    passive: true,
     phases: [],
     description:
       "0-1 Shadow Warriors unit (10 or fewer Unit Strength) gains Ambushers for free.",
@@ -267,7 +250,6 @@ const RULES = [
   {
     id: "pride of the fleet",
     displayName: "Pride of the Fleet",
-    passive: true,
     phases: [],
     description:
       "Sea Guard gain the Regimental Unit rule. 0-1 Sea Guard unit per 1,000 points gains Drilled for free.",
@@ -275,7 +257,6 @@ const RULES = [
   {
     id: "warriors of chrace",
     displayName: "Warriors of Chrace",
-    passive: true,
     phases: [],
     description:
       "Elven Spearmen or Archers in a Chracian Warhost may purchase Lion Cloaks (+1 armour vs non-magical shooting) for +10 points per unit.",

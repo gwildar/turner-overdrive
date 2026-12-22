@@ -409,7 +409,6 @@ const SUPPLEMENT = {
         AS: "6",
         Name: "Gorger",
         as: 6,
-        Regen: "6+",
         rules: [
           "Ambushers",
           "Armoured Hide (2)",
@@ -581,7 +580,6 @@ const SUPPLEMENT = {
     {
       id: "entourage",
       displayName: "Entourage",
-      passive: true,
       description:
         "A unit of Gnoblar Trappers within Command Range of a non-fleeing Hunter may use the Hunter's Leadership instead of their own.",
       phases: [],
@@ -627,7 +625,6 @@ const SUPPLEMENT = {
       displayName: "Blessings of the Volcano God",
       description:
         "May discard a random spell to learn Fireball instead (if it didn't already roll it). 4+ Ward save against wounds from Flaming Attacks.",
-      passive: true,
       phases: [],
       ward: "4+ (Flaming Attacks)",
     },
@@ -671,8 +668,6 @@ const SUPPLEMENT = {
       name: "Tooth-Gnoblar",
       type: "arcane-item",
       points: 10,
-      extremely: true,
-      maxPerModel: 3,
       singleUse: true,
       effect:
         "Single use each. After making a Casting roll for a spell from the Lore of the Great Maw, apply a +1 modifier to the result. A model may only use one Tooth-Gnoblar per Casting roll.",
@@ -764,7 +759,6 @@ const SUPPLEMENT = {
       name: "Cathayan Jet Pendant",
       type: "talisman",
       points: 10,
-      extremely: true,
       effect:
         "The bearer and any unit it joins have a 6+ Ward save against wounds from Magic Missiles, Magical Vortexes and Assailment spells.",
       phases: ["shooting"],

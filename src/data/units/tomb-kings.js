@@ -32,7 +32,6 @@ const UNITS = {
       Ld: "7",
       WS: "3",
       Name: "Necroserpent",
-      Regen: "6+",
       "Impact-Hits": "1",
       rules: [
         "Ambushers",
@@ -65,7 +64,6 @@ const UNITS = {
       WS: "4",
       Name: "Necrosphinx",
       as: 5,
-      Regen: "5+",
       Stomps: "D3+2",
       Fly: "9",
       rules: [
@@ -100,7 +98,6 @@ const UNITS = {
       WS: "3",
       Name: "Necrotect",
       as: 6,
-      Regen: "6+",
       rules: [
         "Dry as Dust",
         "Eternal Taskmaster",
@@ -128,7 +125,6 @@ const UNITS = {
       WS: "5",
       Name: "Nekaph",
       as: 6,
-      Regen: "5+",
       rules: [
         "Dry as Dust",
         "Flammable",
@@ -159,7 +155,6 @@ const UNITS = {
       WS: "4",
       Name: "Royal Herald",
       as: 6,
-      Regen: "5+",
       rules: [
         "Banner of the King",
         "Dry as Dust",
@@ -188,7 +183,6 @@ const UNITS = {
       Ld: "4",
       WS: "3",
       Name: "Carrion",
-      Regen: "6+",
       Fly: "10",
       rules: [
         "Fly (10)",
@@ -235,7 +229,6 @@ const UNITS = {
         WS: "-",
         Name: "Casket of Souls",
         as: 6,
-        Regen: "5+",
         equipment: [],
       },
       {
@@ -250,7 +243,6 @@ const UNITS = {
         WS: "3",
         Name: "Casket Guardians",
         as: 6,
-        Regen: "5+",
         equipment: ["Hand weapons", "great weapons", "light armour"],
       },
     ],
@@ -267,7 +259,6 @@ const UNITS = {
       Ld: "8",
       WS: "3",
       Name: "High Priest",
-      Regen: "5+",
       rules: [
         "Arise!",
         "Curse of the Necropolis",
@@ -317,7 +308,6 @@ const UNITS = {
         WS: "4",
         Name: "Khemrian Warsphinx",
         AS: "5",
-        Regen: "6+",
         Stomps: "D3",
         equipment: ["Wicked claws"],
       },
@@ -333,7 +323,6 @@ const UNITS = {
         WS: "3",
         Name: "Tomb Guard Crew (x2)",
         countedBy: ["tomb guard crew"],
-        Regen: "6+",
         equipment: ["Hand weapons", "cavalry spears", "shortbows"],
       },
     ],
@@ -350,7 +339,6 @@ const UNITS = {
       Ld: "7",
       WS: "3",
       Name: "Mortuary Priest",
-      Regen: "5+",
       rules: [
         "Arise!",
         "Curse of the Necropolis",
@@ -412,7 +400,6 @@ const UNITS = {
       WS: "3",
       Name: "Necrolith Colossus",
       as: 5,
-      Regen: "6+",
       Stomps: "D3",
       rules: [
         "Close Order",
@@ -469,7 +456,6 @@ const UNITS = {
         WS: "4",
         Name: "Necropolis Knight",
         as: 5,
-        Regen: "6+",
         "Impact-Hits": "1",
       },
       {
@@ -484,7 +470,6 @@ const UNITS = {
         WS: "4",
         Name: "Necropolis Captain",
         as: 5,
-        Regen: "6+",
       },
       {
         A: "3",
@@ -498,7 +483,6 @@ const UNITS = {
         WS: "3",
         Name: "Necroserpent",
         as: 5,
-        Regen: "6+",
       },
     ],
   },
@@ -515,7 +499,6 @@ const UNITS = {
       WS: "4",
       Name: "Prince Apophas",
       as: 6,
-      Regen: "5+",
       Fly: "9",
       rules: [
         "Ambushers",
@@ -562,7 +545,6 @@ const UNITS = {
         WS: "-",
         Name: "Screaming Skull Catapult",
         as: 6,
-        Regen: "6+",
         equipment: ["Screaming skull catapult"],
       },
       {
@@ -577,7 +559,6 @@ const UNITS = {
         WS: "2",
         Name: "Skeleton Crew",
         as: 6,
-        Regen: "6+",
         equipment: ["hand weapon", "light armour"],
       },
     ],
@@ -595,7 +576,6 @@ const UNITS = {
       WS: "3",
       Name: "Sepulchral Stalkers",
       as: 5,
-      Regen: "6+",
       rules: [
         "Close Order",
         "Indomitable (1)",
@@ -654,7 +634,6 @@ const UNITS = {
         WS: "7",
         Name: "Settra the Imperishable",
         AS: "4",
-        Regen: "5+",
         "Impact-Hits": "2D3",
       },
       {
@@ -668,7 +647,6 @@ const UNITS = {
         Ld: "-",
         WS: "-",
         Name: "Chariot of the Gods",
-        Regen: "5+",
       },
       {
         A: "1",
@@ -681,7 +659,6 @@ const UNITS = {
         Ld: "-",
         WS: "2",
         Name: "Skeletal Steed (x4)",
-        Regen: "5+",
       },
     ],
   },
@@ -730,7 +707,6 @@ const UNITS = {
         Ld: "5",
         WS: "2",
         Name: "Skeleton Archer",
-        Regen: "6+",
       },
       {
         A: "1",
@@ -743,7 +719,6 @@ const UNITS = {
         Ld: "5",
         WS: "2",
         Name: "Master of Arrows",
-        Regen: "6+",
       },
     ],
   },
@@ -791,7 +766,6 @@ const UNITS = {
         countedBy: ["royal host horsemen"],
         addsModels: true,
         as: 5,
-        Regen: "6+",
       },
       {
         A: "1",
@@ -807,7 +781,6 @@ const UNITS = {
         countedBy: ["royal host horse archer"],
         addsModels: true,
         as: 5,
-        Regen: "6+",
       },
       {
         A: "2",
@@ -821,7 +794,6 @@ const UNITS = {
         WS: "2",
         Name: "Master of Horse",
         as: 5,
-        Regen: "6+",
       },
       {
         A: "1",
@@ -835,7 +807,6 @@ const UNITS = {
         WS: "2",
         Name: "Skeletal Steed",
         as: 5,
-        Regen: "6+",
       },
     ],
   },
@@ -915,7 +886,6 @@ const UNITS = {
         Ld: "-",
         WS: "-",
         Name: "Chariot",
-        Regen: "6+",
         "Impact-Hits": "D3",
         AS: "4",
         equipment: [],
@@ -931,7 +901,6 @@ const UNITS = {
         Ld: "7",
         WS: "3",
         Name: "Skeletal Crew (x2)",
-        Regen: "6+",
         equipment: ["Hand weapons", "cavalry spears", "warbows"],
       },
       {
@@ -945,7 +914,6 @@ const UNITS = {
         Ld: "7",
         WS: "3",
         Name: "Master Charioteer",
-        Regen: "6+",
         equipment: [],
       },
       {
@@ -959,7 +927,6 @@ const UNITS = {
         Ld: "-",
         WS: "2",
         Name: "Skeletal Steed (x2)",
-        Regen: "6+",
         equipment: ["hand weapons"],
       },
     ],
@@ -993,7 +960,6 @@ const UNITS = {
         Ld: "5",
         WS: "2",
         Name: "Skeleton Horse Archer",
-        Regen: "6+",
       },
       {
         A: "1",
@@ -1006,7 +972,6 @@ const UNITS = {
         Ld: "5",
         WS: "2",
         Name: "Master of Horse",
-        Regen: "6+",
       },
       {
         A: "1",
@@ -1019,7 +984,6 @@ const UNITS = {
         Ld: "-",
         WS: "2",
         Name: "Skeletal Steed",
-        Regen: "6+",
       },
     ],
   },
@@ -1051,7 +1015,6 @@ const UNITS = {
         WS: "2",
         Name: "Skeleton Horseman",
         as: 6,
-        Regen: "6+",
       },
       {
         A: "2",
@@ -1065,7 +1028,6 @@ const UNITS = {
         WS: "2",
         Name: "Master of Horse",
         as: 6,
-        Regen: "6+",
       },
       {
         A: "1",
@@ -1079,7 +1041,6 @@ const UNITS = {
         WS: "2",
         Name: "Skeletal Steed",
         as: 6,
-        Regen: "6+",
       },
     ],
   },
@@ -1125,7 +1086,6 @@ const UNITS = {
         countedBy: ["royal host warrior"],
         addsModels: true,
         as: 5,
-        Regen: "6+",
       },
       {
         A: "1",
@@ -1141,7 +1101,6 @@ const UNITS = {
         countedBy: ["royal host archer"],
         addsModels: true,
         as: 5,
-        Regen: "6+",
       },
       {
         A: "2",
@@ -1155,7 +1114,6 @@ const UNITS = {
         WS: "2",
         Name: "Master of Arms",
         as: 5,
-        Regen: "6+",
       },
     ],
   },
@@ -1171,7 +1129,6 @@ const UNITS = {
       Ld: "4",
       WS: "2",
       Name: "Skeleton Skirmisher",
-      Regen: "6+",
       rules: [
         "Arrows of Asaph",
         "Chariot Runners",
@@ -1213,7 +1170,6 @@ const UNITS = {
         WS: "2",
         Name: "Skeleton Warrior",
         as: 6,
-        Regen: "6+",
       },
       {
         A: "2",
@@ -1227,7 +1183,6 @@ const UNITS = {
         WS: "2",
         Name: "Master of Arms",
         as: 6,
-        Regen: "6+",
       },
     ],
   },
@@ -1260,7 +1215,6 @@ const UNITS = {
         WS: "3",
         Name: "Tomb Guard",
         as: 5,
-        Regen: "6+",
       },
       {
         A: "2",
@@ -1274,7 +1228,6 @@ const UNITS = {
         WS: "3",
         Name: "Tomb Captain",
         as: 5,
-        Regen: "6+",
       },
     ],
   },
@@ -1310,7 +1263,6 @@ const UNITS = {
         WS: "-",
         Name: "Chariot",
         AS: "4",
-        Regen: "6+",
         "Impact-Hits": "D3+1",
         equipment: [],
       },
@@ -1326,7 +1278,6 @@ const UNITS = {
         WS: "3",
         Name: "Tomb Guard Crew (x2)",
         as: 6,
-        Regen: "6+",
         equipment: ["Hand weapons", "halberds", "shields"],
       },
       {
@@ -1341,7 +1292,6 @@ const UNITS = {
         WS: "3",
         Name: "Tomb Captain",
         as: 6,
-        Regen: "6+",
         equipment: [],
       },
       {
@@ -1356,7 +1306,6 @@ const UNITS = {
         WS: "2",
         Name: "Skeletal Steed (x2)",
         as: 6,
-        Regen: "6+",
         equipment: ["hand weapons"],
       },
     ],
@@ -1374,7 +1323,6 @@ const UNITS = {
       WS: "6",
       Name: "Tomb King",
       as: 5,
-      Regen: "5+",
       rules: [
         "Curse of the Necropolis",
         "Dry as Dust",
@@ -1404,7 +1352,6 @@ const UNITS = {
       WS: "5",
       Name: "Tomb Prince",
       as: 6,
-      Regen: "5+",
       rules: [
         "Curse of the Necropolis",
         "Dry as Dust",
@@ -1434,8 +1381,6 @@ const UNITS = {
       WS: "4",
       Name: "Tomb Scorpion",
       as: 5,
-      Regen: "6+",
-      "Magic-Res": "-1",
       Stomps: "D3",
       rules: [
         "Close Order",
@@ -1465,7 +1410,6 @@ const UNITS = {
       Ld: "10",
       WS: "3",
       Name: "Tomb Swarm",
-      Regen: "6+",
       rules: [
         "Dry as Dust",
         "Nehekharan Undead",
@@ -1508,7 +1452,6 @@ const UNITS = {
         WS: "4",
         Name: "Ushabti",
         as: 5,
-        Regen: "6+",
       },
       {
         A: "4",
@@ -1522,7 +1465,6 @@ const UNITS = {
         WS: "4",
         Name: "Ancient",
         as: 5,
-        Regen: "6+",
       },
     ],
   },
@@ -1554,8 +1496,6 @@ const UNITS = {
         WS: "5",
         Name: "Venerable Ushabti",
         as: 5,
-        Regen: "6+",
-        "Magic-Res": "-2",
       },
       {
         A: "4",
@@ -1569,8 +1509,6 @@ const UNITS = {
         WS: "5",
         Name: "Venerable Ancient",
         as: 5,
-        Regen: "6+",
-        "Magic-Res": "-2",
       },
     ],
   },
@@ -1587,7 +1525,6 @@ const UNITS = {
       WS: "4",
       Name: "Winged Warsphinx",
       as: 5,
-      Regen: "6+",
       Stomps: "D3",
       Fly: "9",
       rules: [
@@ -1622,7 +1559,6 @@ const UNITS = {
       WS: "4",
       Name: "Arch Necrotect",
       as: 6,
-      Regen: "5+",
       rules: [
         "Dry as Dust",
         "Flammable",

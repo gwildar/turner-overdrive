@@ -14,7 +14,6 @@ const RULES = [
     displayName: "Da Boyz",
     description:
       "Army building: one Black Orc War Boss or Big Boss for each Black Orc Mob, and vice versa.",
-    passive: true,
     phases: [],
   },
   {
@@ -121,7 +120,6 @@ const RULES = [
   {
     id: "ignore goblin panic",
     displayName: "Ignore Goblin Panic",
-    passive: true,
     phases: [],
     description:
       "Does not take Panic tests caused by friendly Goblinoid units being destroyed or fleeing through the unit.",
@@ -179,7 +177,6 @@ const RULES = [
   {
     id: "slimy shanks",
     displayName: "Slimy Shanks",
-    passive: true,
     phases: ["choose-fight"],
     description:
       "Unit ignores the movement penalties for difficult terrain. Enemy models moving into base contact with this unit treat that movement as difficult terrain.",
@@ -201,7 +198,6 @@ const RULES = [
   {
     id: "fear of elves",
     displayName: "Fear of Elves",
-    passive: true,
     description:
       "Elves of any type cause Fear in models with this special rule.",
     phases: [],
@@ -247,7 +243,6 @@ const RULES = [
     displayName: "Bully",
     description:
       "Deploys with its war machine and can't leave it. Unless fleeing, friendly war machines within its Command range may use its Leadership.",
-    passive: true,
     phases: [],
   },
   {

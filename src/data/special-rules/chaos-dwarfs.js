@@ -26,7 +26,6 @@ const RULES = [
     displayName: "Blackshard Armour",
     description:
       "5+ Ward save against wounds from Flaming Attacks. A Wizard with this rule may wear armour without penalty.",
-    passive: true,
     phases: [],
     ward: "5+ (Flaming Attacks)",
   },

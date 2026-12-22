@@ -4,7 +4,6 @@ const RULES = [
     id: "celestial forged armour",
     displayName: "Celestial Forged Armour (X+)",
     wardInBrackets: true,
-    passive: true,
     phases: [],
     description:
       "Ward save (X+) against any wounds suffered. Wizards may wear this armour without penalty to their casting rolls.",
@@ -88,7 +87,6 @@ const RULES = [
   {
     id: "tower shields",
     displayName: "Tower Shields",
-    passive: true,
     phases: [],
     description:
       "Improves armour value by 3 (instead of the standard +1) against attacks from enemy models in the front arc. Offers no protection against attacks from the flank or rear arc.",
@@ -128,7 +126,6 @@ const RULES = [
   {
     id: "dragon form",
     displayName: "Dragon Form",
-    passive: true,
     phases: [],
     description:
       "Troop type is Behemoth. Does not have Inspiring Presence, even if the army's General.",
@@ -136,7 +133,6 @@ const RULES = [
   {
     id: "human form",
     displayName: "Human Form",
-    passive: true,
     phases: [],
     description:
       "Troop type is Heavy Infantry. Follows all rules for a Heavy Infantry character.",
@@ -160,7 +156,6 @@ const RULES = [
   {
     id: "death of a dragon",
     displayName: "Death of a Dragon",
-    passive: true,
     phases: [],
     description:
       "Wounds apply to both character profiles simultaneously. Reduced to 0W in Dragon form: transform to Human form, recover D3W, cannot return to Dragon form. Reduced to 0W in Human form: removed as a casualty.",
@@ -183,7 +178,6 @@ const RULES = [
   {
     id: "granite sentinel",
     displayName: "Granite Sentinel",
-    passive: true,
     phases: [],
     description:
       "Armour value improved by 1. Immune to Multiple Wounds (X): if suffering an unsaved wound from a Multiple Wounds attack, loses only 1 Wound.",
@@ -244,7 +238,6 @@ const RULES = [
     // Miao Ying's upgrade for a unit of Jade Warriors or Jade Lancers
     id: "celestial dragon guard",
     displayName: "Celestial Dragon Guard",
-    passive: true,
     phases: [],
     description:
       "+1 WS and +1 Ld (max 10), and Celestial Forged Armour (6+): a 6+ Ward save.",
@@ -254,7 +247,6 @@ const RULES = [
   {
     id: "supreme matriarch of nan-gau",
     displayName: "Supreme Matriarch of Nan-Gau",
-    passive: true,
     phases: [],
     description:
       "If Miao Ying is included, she becomes the General. One unit of Jade Warriors or Jade Lancers may be upgraded to Celestial Dragon Guard (+2 pts/model): +1WS and +1Ld (max 10), and Celestial Armour (6+) Ward save.",
@@ -263,14 +255,12 @@ const RULES = [
     id: "terracotta sentinel",
     displayName: "Terracotta Sentinel",
     grantsRules: ["Regeneration (6+)"],
-    passive: true,
     phases: [],
     description: "Gains the Regeneration (6+) special rule.",
   },
   {
     id: "war balloons",
     displayName: "War Balloons",
-    passive: true,
     phases: [],
     description:
       "Up to one Sky Lantern per 1,000 points may gain Ambushers (+15 pts). Once per game, a Sky Lantern held in reserve may re-roll the dice when rolling to arrive as reinforcements or be delayed.",
@@ -326,7 +316,6 @@ const RULES = [
   {
     id: "warriors of the field",
     displayName: "Warriors of the Field",
-    passive: true,
     phases: [],
     description:
       "Units of Peasant Levy do not become Disrupted by difficult or dangerous terrain. Up to one Peasant Levy unit per 1,000 points may purchase Move Through Cover for +20 pts.",
@@ -341,7 +330,6 @@ const RULES = [
   {
     id: "warriors of the wind",
     displayName: "Warriors of the Wind",
-    passive: true,
     phases: [],
     description:
       "Up to one Peasant Levy unit per 1,000 points may have Reserve Move and Scouts for +2 pts per model.",

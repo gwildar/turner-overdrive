@@ -328,7 +328,6 @@ const UNITS = {
       AS: "6",
       Name: "Gorger",
       as: 6,
-      Regen: "6+",
       rules: [
         "Ambushers",
         "Close Order",

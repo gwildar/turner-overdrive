@@ -264,7 +264,6 @@ const UNITS = {
       Ld: "7",
       WS: "3",
       Name: "Damsel",
-      "Magic-Res": "-2",
       rules: [
         "Aura of the Lady",
         "Blessings of the Lady",
@@ -634,7 +633,6 @@ const UNITS = {
         Ld: "8",
         WS: "4",
         Name: "Lady Élisse Duchaard",
-        "Magic-Res": "-2",
         Stomps: "1",
       },
       {
@@ -648,7 +646,6 @@ const UNITS = {
         I: "5",
         A: "2",
         Ld: "-",
-        "Magic-Res": "-2",
       },
     ],
   },
@@ -846,7 +843,6 @@ const UNITS = {
       Ld: "7",
       WS: "3",
       Name: "Outcast Wizard",
-      "Magic-Res": "-1",
       rules: ["Magical Attacks", "Magic Resistance (-1)", "Untutored Arcanist"],
       equipment: ["Hand weapon"],
       troopType: ["RI", "Ch"],
@@ -1011,7 +1007,6 @@ const UNITS = {
       Ld: "8",
       WS: "4",
       Name: "Prophetess",
-      "Magic-Res": "-2",
       rules: [
         "Aura of the Lady",
         "Blessings of the Lady",

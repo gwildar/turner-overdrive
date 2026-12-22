@@ -3,7 +3,6 @@ const RULES = [
   {
     id: "scouts",
     displayName: "Scouts",
-    passive: true,
     description:
       'Deploy after all other units from both armies. Must be placed >12" from enemy models. Cannot charge on first turn.',
     phases: [],
@@ -550,7 +549,6 @@ const RULES = [
     id: "armoured hide",
     displayName: "Armoured Hide",
     param: "armouredHide",
-    passive: true,
     phases: [],
     description:
       "Improves armour value by X. Models without armour are treated as having armour value 7+.",
@@ -559,7 +557,6 @@ const RULES = [
     id: "close order",
     displayName: "Close Order",
     formation: "close-order",
-    passive: true,
     phases: [
       {
         subPhaseId: "choose-fight",
@@ -574,7 +571,6 @@ const RULES = [
     id: "open order",
     displayName: "Open Order",
     formation: "open-order",
-    passive: true,
     phases: [],
     description: "Unit may adopt Open Order formation.",
   },
@@ -582,7 +578,6 @@ const RULES = [
     id: "skirmishers",
     displayName: "Skirmishers",
     formation: "skirmish",
-    passive: true,
     phases: [],
     description:
       "Unit may adopt Skirmish formation (loose group, increased manoeuvrability).",
@@ -593,7 +588,6 @@ const RULES = [
     tint: "text-wh-ethereal",
     displayName: "Ethereal",
     joining: "both",
-    passive: true,
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     description:
       "Treats all terrain as open ground. Can only be wounded by Magical attacks. Non-Ethereal characters cannot join.",
@@ -601,7 +595,6 @@ const RULES = [
   {
     id: "large target",
     displayName: "Large Target",
-    passive: true,
     phases: [],
     description:
       "No cover benefit. LoS can be drawn over/through non-Large Target units. Shooters get +1 rank when targeting.",
@@ -609,7 +602,6 @@ const RULES = [
   {
     id: "flammable",
     displayName: "Flammable",
-    passive: true,
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     description: "Cannot make Regeneration saves against Flaming attacks.",
   },
@@ -617,7 +609,6 @@ const RULES = [
     id: "warp-spawned",
     displayName: "Warp-spawned",
     joining: "both",
-    passive: true,
     phases: [],
     description:
       "Cannot make Regeneration saves against Magical attacks. Non-Warp-spawned characters cannot join.",
@@ -628,7 +619,6 @@ const RULES = [
     displayName: "Magical Attacks",
     icon: "\u2728",
     tint: "text-wh-magical",
-    passive: true,
     phases: [],
     description:
       "All attacks are Magical. All spells and magic item hits are inherently Magical.",
@@ -661,7 +651,6 @@ const RULES = [
   {
     id: "requires two hands",
     displayName: "Requires Two Hands",
-    passive: true,
     phases: [],
     description:
       "Cannot use a shield in combat. Shield still protects against shooting/magic.",
@@ -669,7 +658,6 @@ const RULES = [
   {
     id: "horde",
     displayName: "Horde",
-    passive: true,
     phases: [],
     description: "Max Rank Bonus increased by 1.",
   },
@@ -699,7 +687,6 @@ const RULES = [
   {
     id: "mercenaries",
     displayName: "Mercenaries",
-    passive: true,
     phases: [
       { subPhaseId: "command", yourTurnOnly: true },
       { subPhaseId: "rally", yourTurnOnly: true },
@@ -712,7 +699,6 @@ const RULES = [
     id: "clumsy",
     displayName: "Clumsy",
     joining: "unit",
-    passive: true,
     phases: [],
     description:
       "Monstrous infantry and cavalry: a unit with this rule can only be joined by a character that also has it.",
@@ -721,7 +707,6 @@ const RULES = [
     id: "churning wheels",
     displayName: "Churning Wheels",
     joining: "unit",
-    passive: true,
     phases: [],
     description:
       "Light chariots: a unit with this rule can only be joined by a character that also has it.",
@@ -730,7 +715,6 @@ const RULES = [
     id: "loner",
     displayName: "Loner",
     joining: "both",
-    passive: true,
     phases: [],
     description:
       "Cannot be General. Cannot join a unit without Loner, and vice versa.",
@@ -755,7 +739,6 @@ const RULES = [
   {
     id: "chariot runners",
     displayName: "Chariot Runners",
-    passive: true,
     phases: [],
     description:
       'Friendly chariots can draw LoS over/through and move through this unit (Skirmish formation). Unit coherency extends to friendly chariots within 1".',
@@ -763,7 +746,6 @@ const RULES = [
   {
     id: "detachment",
     displayName: "Detachment",
-    passive: true,
     phases: [],
     description:
       "Unit can be fielded as a detachment alongside a parent regiment.",
@@ -771,7 +753,6 @@ const RULES = [
   {
     id: "regimental unit",
     displayName: "Regimental Unit",
-    passive: true,
     phases: [],
     description: "Unit can be accompanied by detachments.",
   },
@@ -797,7 +778,6 @@ const RULES = [
   {
     id: "monster handlers",
     displayName: "Monster Handlers",
-    passive: true,
     phases: ["choose-fight"],
     description:
       "If the monster suffers an unsaved wound, roll a D6. On a roll of 1-4 the monster loses a Wound, but on a roll of 5+ one of the handlers is removed instead.",
@@ -806,7 +786,6 @@ const RULES = [
     id: "howdah",
     displayName: "Howdah",
     mountKind: "howdah",
-    passive: true,
     phases: [],
     description:
       "Split profile (as chariots) and Firing Platform rules. Otherwise treated as a behemoth.",
@@ -922,7 +901,6 @@ const RULES = [
     wardInBrackets: true,
     description:
       "Ward save shown in brackets (Daemons of Chaos: 4+). A Wizard with this rule may wear armour without penalty.",
-    passive: true,
     phases: [],
     ward: "4+",
   },
@@ -940,7 +918,6 @@ const RULES = [
     aliases: ["dispersed formation,"],
     description:
       'Skirmish coherency is 3" (not 1"). Unlike other Skirmishers, has a 90° front vision arc, not 360°.',
-    passive: true,
     phases: [],
   },
   {
@@ -970,7 +947,6 @@ const RULES = [
     displayName: "Untrusting Allies",
     description:
       "Warriors of Chaos and Beastmen characters cannot join each other's units (nor Chaos Cultists), and units cannot use the Leadership of the other list's characters.",
-    passive: true,
     phases: [],
   },
   {
@@ -1161,14 +1137,12 @@ const RULES = [
     displayName: "Armour Bane",
     description:
       "On a natural 6 To Wound, the weapon's AP improves by X: with Armour Bane (1), an AP of - counts as -1 for that wound's Armour Save.",
-    passive: true,
     phases: [],
     combatCard: true,
   },
   {
     id: "cannon fire",
     displayName: "Cannon Fire",
-    passive: true,
     phases: [],
     description:
       "1. Choose a target point within line of sight and maximum range. 2. Roll an Artillery dice: Misfire = Misfire table; a number moves the point that many inches directly away from the cannon (the strike point). 3. Bounce: roll another Artillery dice (Misfire: it buries itself); the ball bounces that far, directly away from the cannon. 4. Models under the strike point or the bounce are hit, at most one per rank (front/rear) or per file (flank) of a unit. 5. It stops at a monstrous creature, behemoth, hill, impassable terrain or high obstacle.",
@@ -1176,7 +1150,6 @@ const RULES = [
   {
     id: "bombardment",
     displayName: "Bombardment",
-    passive: true,
     phases: [],
     description:
       "1. Place the blast template's hole over the centre of an enemy unit in sight, between minimum and maximum range. 2. Roll an Artillery dice and a Scatter dice: Misfire = Misfire table; Hit! = on target; an arrow moves the template the Artillery dice roll that way. 3. Models under the template are hit; the one under the central hole takes the higher S and AP in brackets.",
@@ -1185,7 +1158,6 @@ const RULES = [
     // every Bombardment weapon has it (data/weapons.js lists it)
     id: "indirect fire",
     displayName: "Indirect Fire",
-    passive: true,
     phases: [],
     description:
       "A Bombardment weapon may shoot at a unit it has no line of sight to: declare it before the shot; otherwise it is a normal shot. An arrow on the Scatter dice scatters as normal. A Hit! is not on target: the template moves the small arrow's way, the Artillery dice roll minus the crew's BS (minimum 0) in inches.",
@@ -1193,7 +1165,6 @@ const RULES = [
   {
     id: "we're not paid to fight",
     displayName: "We're Not Paid to Fight",
-    passive: true,
     // shown on every war machine's combat card (Choose & Fight)
     phases: [],
     description:
@@ -1203,7 +1174,6 @@ const RULES = [
   {
     id: "champion",
     displayName: "Champion",
-    passive: true,
     phases: [],
     description:
       "Fights with their own profile, and may issue and accept challenges. Not removed as a casualty by shooting or in combat unless they're the last model, attacks are directed at them (in base contact, in combat), or they're under a template; then replaced by a rank and file model. When shot, a 2+ \"Look Out, Sir!\" with five or more rank and file.",
@@ -1211,7 +1181,6 @@ const RULES = [
   {
     id: "standard bearer",
     displayName: "Standard Bearer",
-    passive: true,
     phases: [],
     description:
       "+1 combat result. The standard is taken as a trophy if the unit is destroyed in combat or run down whilst fleeing. Another model takes it up when its bearer falls, so it goes only with the unit's last models (before the champion).",
@@ -1220,7 +1189,6 @@ const RULES = [
   {
     id: "steadying rhythm",
     displayName: "Steadying Rhythm",
-    passive: true,
     phases: [],
     description:
       "If a fleeing unit contains a musician, it may apply a +1 modifier to its Leadership whenever it attempts to rally, up to a maximum of Leadership 10.",
@@ -1228,7 +1196,6 @@ const RULES = [
   {
     id: "quick time",
     displayName: "Quick Time",
-    passive: true,
     phases: [],
     description:
       'Should a unit that contains a musician wish to march whilst within 8" of an enemy unit, it may apply a +1 modifier to its Leadership, up to a maximum of Leadership 10, when making its Leadership test.',
@@ -1236,7 +1203,6 @@ const RULES = [
   {
     id: "onwards to victory",
     displayName: "Onwards to Victory!",
-    passive: true,
     phases: [],
     description:
       "If the combat result is a draw, the side with a musician in the front rank of one or more of its units claims +1 combat result point. If both sides have one, they cancel out and neither claims it.",

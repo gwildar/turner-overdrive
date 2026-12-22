@@ -3,7 +3,6 @@ const RULES = [
   {
     id: "the arrow of kurnous",
     displayName: "The Arrow of Kurnous",
-    passive: true,
     phases: [
       {
         subPhaseId: "deployment",
@@ -15,7 +14,6 @@ const RULES = [
   {
     id: "daughters of eternity",
     displayName: "Daughters of Eternity",
-    passive: true,
     description: "4+ Ward save.",
     phases: [],
     ward: "4+",
@@ -26,7 +24,6 @@ const RULES = [
     joining: "both",
     description:
       "Characters with this rule can only join units with it, and those units can only be joined by (or use the Leadership of) such characters — but may use the Leadership of a non-fleeing friendly Tree Spirit character within Command range.",
-    passive: true,
     phases: [],
   },
   {
@@ -40,7 +37,6 @@ const RULES = [
     id: "talismanic tattoos",
     displayName: "Talismanic Tattoos",
     description: "6+ Ward save against any wounds suffered.",
-    passive: true,
     phases: [],
     ward: "6+",
   },
@@ -57,7 +53,6 @@ const RULES = [
     displayName: "Courage Beyond Compare",
     description:
       "A Guardians of Talsyn unit this character joins gains Immune to Psychology (lost if it leaves).",
-    passive: true,
     phases: [],
   },
   {
@@ -65,7 +60,6 @@ const RULES = [
     displayName: "Troubadour of Loec",
     description:
       "While joined to Wardancers, this Shadowdancer has the Dances of Loec rule.",
-    passive: true,
     phases: [],
   },
   {
@@ -129,14 +123,12 @@ const RULES = [
     id: "boldest of the bold",
     displayName: "Boldest of the Bold",
     description: "Araloth ignores all negative modifiers to his Leadership.",
-    passive: true,
     phases: [],
   },
   {
     id: "favour of the goddess",
     displayName: "Favour of the Goddess",
     description: "5+ Ward save against any wounds suffered.",
-    passive: true,
     phases: [],
     ward: "5+",
   },
@@ -155,7 +147,6 @@ const RULES = [
     displayName: "Blessings of the Elder Wood",
     description:
       "Spirits of the Forest: a character with the Tree Spirit special rule may take a single Blessing (Oak, Ash, Willow or Yew), each once per army. See the character's magic items.",
-    passive: true,
     phases: [],
   },
   {
@@ -194,7 +185,6 @@ const RULES = [
     aliases: ["the kinbands of argwylon"],
     description: "The unit gains the Magic Resistance (-1) special rule.",
     grantsRules: ["Magic Resistance (-1)"],
-    passive: true,
     phases: [],
   },
   {

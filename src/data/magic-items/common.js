@@ -145,7 +145,6 @@ const ITEMS = [
     phases: ["combat", "movement"],
     subPhases: ["declare-charges", "choose-fight"],
     yourTurnPhases: ["movement"],
-    extremely: true,
     s: "S+1",
     ap: "—",
     attacks: "+1",
@@ -157,7 +156,6 @@ const ITEMS = [
     effect: "Magical Attacks.",
     rules: ["Magical Attacks"],
     phases: ["combat"],
-    extremely: true,
     s: "S+1",
     ap: "-1",
   },
@@ -179,7 +177,6 @@ const ITEMS = [
     rules: ["Magical Attacks"],
     notes: ["+1 To Hit."],
     phases: ["combat"],
-    extremely: true,
     s: "S",
     ap: "—",
   },
@@ -190,7 +187,6 @@ const ITEMS = [
     effect: "Flaming Attacks, Magical Attacks.",
     rules: ["Flaming Attacks", "Magical Attacks"],
     phases: ["combat"],
-    extremely: true,
     s: "S",
     ap: "—",
   },
@@ -340,7 +336,6 @@ const ITEMS = [
     effect:
       "Single use. The bearer can re-roll any failed rolls To Hit made during the Combat phase.",
     phases: ["combat"],
-    extremely: true,
   },
   {
     name: "Obsidian Lodestone",
@@ -355,7 +350,6 @@ const ITEMS = [
     mrStacks: true,
     phases: ["strategy"],
     subPhases: ["conjuration"],
-    extremely: true,
   },
   {
     name: "Luckstone",
@@ -365,7 +359,6 @@ const ITEMS = [
     effect:
       "Single use. The bearer can re-roll a single failed Armour Save roll.",
     phases: ["combat", "shooting"],
-    extremely: true,
   },
 
   // ─── Arcane Items ───────────────────────────────────────────────────
@@ -527,7 +520,6 @@ const ITEMS = [
       "Single use. During the Command sub-phase, the bearer can consume it. The model immediately recovers D3 lost Wounds.",
     phases: ["strategy"],
     subPhases: ["command"],
-    extremely: true,
   },
   {
     name: "Ruby Ring of Ruin",
@@ -559,7 +551,6 @@ const ITEMS = [
       "Single use. During the Command sub-phase, the bearer can consume it. Until the end of that turn, the model has a +D3 modifier to its Strength characteristic (max 10).",
     phases: ["strategy", "combat"],
     subPhases: ["command"],
-    extremely: true,
   },
   {
     name: "Becalming Orb",
@@ -590,7 +581,6 @@ const ITEMS = [
       "Single use. During the Command sub-phase, the bearer can consume it. Until the end of that turn, the model has a +D3 modifier to its Toughness characteristic (max 10).",
     phases: ["strategy", "combat", "shooting"],
     subPhases: ["command"],
-    extremely: true,
   },
   {
     name: "Potion of Speed",
@@ -601,7 +591,6 @@ const ITEMS = [
       "Single use. During the Command sub-phase, the bearer can consume it. Until the end of that turn, the model has a +D3 modifier to its Initiative characteristic (max 10).",
     phases: ["strategy", "combat"],
     subPhases: ["command"],
-    extremely: true,
   },
   {
     name: "Potion of Foolhardiness",
@@ -612,7 +601,6 @@ const ITEMS = [
       "Single use. During the Command sub-phase, the bearer can consume it. Until the end of that turn, the model gains the Immune To Psychology special rule.",
     phases: ["strategy"],
     subPhases: ["command"],
-    extremely: true,
   },
 
   // ─── Magic Standards (Banners) ──────────────────────────────────────
@@ -861,7 +849,6 @@ const ITEMS = [
       "Extremely Common. During the Command sub-phase, the bearer may use the Arise! special rule to restore D3+1 Wounds to their unit instead of the normal amount.",
     phases: ["strategy"],
     subPhases: ["command"],
-    extremely: true,
   },
   {
     name: "Collar of Shapesh",
@@ -915,7 +902,6 @@ const ITEMS = [
     effect:
       "Extremely Common. War Chariots in the bearer's unit double the number of Impact Hits they inflict and those hits gain Magical Attacks and AP -2.",
     phases: ["combat"],
-    extremely: true,
   },
   {
     name: "Death Mask of Kharnutt",
@@ -955,7 +941,6 @@ const ITEMS = [
       "Extremely Common. The bearer may use the Arise! special rule twice per Command sub-phase instead of once.",
     phases: ["strategy"],
     subPhases: ["command"],
-    extremely: true,
   },
   {
     name: "Curse-Weaver Wand",
@@ -983,7 +968,6 @@ const ITEMS = [
       "Extremely Common. May purchase up to three. The bearer applies a +1 modifier to any Casting roll (up to a maximum of +3 from this item).",
     phases: ["strategy"],
     subPhases: ["conjuration"],
-    extremely: true,
   },
 
   // ─── Relics of Ancient Barrows (River of Bones) ─────────────────────
@@ -1078,7 +1062,6 @@ const ITEMS = [
       "Extremely Common. Heavy armour a Wizard may wear without penalty. If a Wizard wearing it miscasts or is outclassed in the art, -1 to their roll on the Miscast table.",
     phases: ["combat", "shooting"],
     armourBase: 5,
-    extremely: true,
   },
   {
     name: "The Pariah Stone",
@@ -1135,7 +1118,6 @@ const ITEMS = [
       "0-1 per model. Single use. Breath weapon: S3, AP -3, Breath Weapon, Magical Attacks, Multiple Wounds (2). Afterwards the bearer takes an Initiative test: if failed, they risk being hit as if partially under the flame template.",
     phases: ["shooting", "combat"],
     singleUse: true,
-    maxPerModel: 1,
   },
   {
     name: "The Crown of Fury",
@@ -1169,7 +1151,6 @@ const ITEMS = [
     phases: ["strategy", "movement", "shooting", "combat"],
     subPhases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     opponentOnly: true,
-    extremely: true,
   },
   {
     name: "Morithein's Magnifier",

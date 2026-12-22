@@ -193,7 +193,6 @@ const SUPPLEMENT = {
           Ld: "-",
           WS: "-",
           Name: "Screaming Bell",
-          "Magic-Res": "-3",
           "Impact-Hits": "D6+1",
           AS: "4",
           equipment: [],
@@ -209,7 +208,6 @@ const SUPPLEMENT = {
           Ld: "5",
           WS: "3",
           Name: "Rat Ogre Crew (x1)",
-          "Magic-Res": "-3",
           rules: ["Warpstone Weapons"],
           equipment: ["Hand weapon"],
         },
@@ -250,7 +248,6 @@ const SUPPLEMENT = {
           Ld: "-",
           WS: "-",
           Name: "Plague Furnace",
-          "Magic-Res": "-1",
           Stomps: "D3+1",
           "Impact-Hits": "D6+1",
           AS: "4",
@@ -267,7 +264,6 @@ const SUPPLEMENT = {
           Ld: "5",
           WS: "3",
           Name: "Plague Monk Crew (x3)",
-          "Magic-Res": "-1",
           equipment: ["Hand weapons"],
         },
       ],
@@ -285,8 +281,6 @@ const SUPPLEMENT = {
         Ld: "8",
         WS: "3",
         Name: "Hell Pit Abomination",
-        Regen: "5+",
-        "Magic-Res": "-1",
         Stomps: "D3+1",
         "Impact-Hits": "D3+1",
         rules: [
@@ -773,7 +767,6 @@ const SUPPLEMENT = {
     {
       id: "pushed into battle",
       displayName: "Pushed Into Battle",
-      passive: true,
       description:
         "This model (Heavy Chariot) may join a unit of Infantry with Unit Strength 10+. When it does, it must be placed in the centre of the front rank and loses the Lumbering rule. Only one such model may join each unit.",
       phases: [],
@@ -781,7 +774,6 @@ const SUPPLEMENT = {
     {
       id: "scurrying masses",
       displayName: "Scurrying Masses",
-      passive: true,
       description:
         "Whilst within 3\" of a friendly Skaven unit, this unit may add a positive modifier to its Leadership equal to that unit's current Rank Bonus (max Ld 10). Cannot combine with Warband or Inspiring Presence.",
       phases: [],
@@ -789,7 +781,6 @@ const SUPPLEMENT = {
     {
       id: "blessings of the horned rat",
       displayName: "Blessings of the Horned Rat",
-      passive: true,
       description:
         "This model has a 5+ Ward save against any wounds suffered. Any unit joined by the Screaming Bell gains the Stubborn special rule.",
       phases: [],
@@ -840,7 +831,6 @@ const SUPPLEMENT = {
     {
       id: "poisoned wind",
       displayName: "Poisoned Wind",
-      passive: true,
       description:
         "When rolling To Wound, 5+ always succeeds regardless of Toughness. No armour save permitted (Ward and Regeneration saves allowed). Models with this rule are immune to it.",
       phases: [],
@@ -892,7 +882,6 @@ const SUPPLEMENT = {
       id: "dodge-skaven",
       displayName: "Dodge",
       aliases: ["Dodge {skaven}", "Dodge {renegade}"],
-      passive: true,
       description: "This model has a 5+ Ward Save.",
       phases: [],
     },
@@ -914,7 +903,6 @@ const SUPPLEMENT = {
       id: "plague disciples",
       displayName: "Plague Disciples",
       description: "As a detachment, only for a regiment of Plague Monks.",
-      passive: true,
       phases: [],
     },
   ],
@@ -994,7 +982,6 @@ const SUPPLEMENT = {
       name: "Warpstone Armour",
       type: "armour",
       points: 15,
-      extremely: true,
       effect:
         "Heavy armour. May be purchased and worn even without an armour option. A Wizard may wear this without penalty.",
       phases: ["passive"],
@@ -1090,7 +1077,6 @@ const SUPPLEMENT = {
       name: "Skavenbrew",
       type: "enchanted-item",
       points: 20,
-      extremely: true,
       singleUse: true,
       effect:
         "Single use. Warlords/Chieftains only. During Command sub-phase, if not in combat, pass a Ld test to give character and joined unit Frenzy until next Start of Turn.",
@@ -1119,8 +1105,6 @@ const SUPPLEMENT = {
       name: "Warpstone Tokens",
       type: "arcane-item",
       points: 15,
-      extremely: true,
-      maxPerModel: 3,
       singleUse: true,
       effect:
         "Single use each. Before a Casting roll, consume a token to add D3 to the roll. Then roll D6 — on a 1, the Wizard loses 1 Wound.",

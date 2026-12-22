@@ -10,7 +10,6 @@ const RULES = [
   {
     id: "cold blooded",
     displayName: "Cold Blooded",
-    passive: true,
     description:
       "When making a Fear, Panic, or Terror test, roll an extra D6 and discard the highest result.",
     phases: ["command", "rally", "choose-fight"],
@@ -18,7 +17,6 @@ const RULES = [
   {
     id: "aquatic",
     displayName: "Aquatic",
-    passive: true,
     description:
       "No movement penalty in water terrain features (streams, rivers, lakes, swamps designated as water features).",
     phases: ["remaining-moves"],
@@ -50,7 +48,6 @@ const RULES = [
     id: "arcane shield",
     displayName: "Arcane Shield",
     description: "5+ Ward save against any wounds suffered.",
-    passive: true,
     phases: [],
     ward: "5+",
   },

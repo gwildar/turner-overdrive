@@ -854,7 +854,16 @@ const UNITS = {
         "illusion",
         "necromancy",
       ],
-      optionalRules: [],
+      optionalRules: [
+        "Ambushers",
+        "Feint & Dodge",
+        '"Hold the Line!"',
+        "Noble Disdain",
+        "Scouts",
+        "Stubborn",
+        "Tilean Stoicism",
+        "Veteran",
+      ],
     },
   ],
   paladin: [

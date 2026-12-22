@@ -449,6 +449,7 @@ const UNITS = {
         "Daemon of Nurgle",
         "Daemon of Slaanesh",
         "Daemon of Tzeentch",
+        "Fly (9)",
       ],
     },
   ],

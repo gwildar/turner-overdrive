@@ -121,7 +121,7 @@ const UNITS = {
       equipment: ["Hand weapons"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Wards of Grimnir"],
     },
     stats: [
       {

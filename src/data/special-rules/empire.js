@@ -72,6 +72,45 @@ const RULES = [
     phases: ["deployment", "choose-fight"],
   },
   {
+    // a Witch Hunter's specialism (Suffer Not...): it and the unit it joins
+    // gain these rules
+    id: "the witch",
+    displayName: "The Witch",
+    grantsRules: ["Hatred (enemy Wizards)", "Magic Resistance (-2)"],
+    passive: true,
+    phases: [],
+  },
+  {
+    // a Witch Hunter's specialism (Suffer Not...): it and the unit it joins
+    // gain these rules
+    id: "the revenant",
+    displayName: "The Revenant",
+    grantsRules: ["Hatred (Undead models)", "Flaming Attacks"],
+    passive: true,
+    phases: [],
+  },
+  {
+    // a Witch Hunter's specialism (Suffer Not...): it and the unit it joins
+    // gain these rules
+    id: "the mutant",
+    displayName: "The Mutant",
+    grantsRules: [
+      "Hatred (Warriors of Chaos & Beasts of Chaos)",
+      "Magic Resistance (-1)",
+    ],
+    passive: true,
+    phases: [],
+  },
+  {
+    // a Witch Hunter's specialism (Suffer Not...): it and the unit it joins
+    // gain these rules
+    id: "the daemon",
+    displayName: "The Daemon",
+    grantsRules: ["Hatred (Daemonic models)", "Magical Attacks"],
+    passive: true,
+    phases: [],
+  },
+  {
     id: "clouds of soot & smoke",
     displayName: "Clouds of Soot & Smoke",
     aliases: ["clouds of soot and smoke"],

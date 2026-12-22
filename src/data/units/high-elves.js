@@ -337,7 +337,7 @@ const UNITS = {
       equipment: ["Hand weapons", "longbows"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Veteran"],
     },
     stats: [
       {
@@ -931,7 +931,7 @@ const UNITS = {
         "illusion",
         "lore of saphery",
       ],
-      optionalRules: [],
+      optionalRules: ["Ambushers"],
     },
   ],
   noble: [
@@ -951,7 +951,7 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Ambushers"],
       optionalWeapons: ["Bow of Avelorn"],
     },
   ],
@@ -1023,7 +1023,7 @@ const UNITS = {
       equipment: ["Hand weapon", "warbow", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Ambushers"],
     },
   ],
   "shadow-warriors": {
@@ -1323,7 +1323,7 @@ const UNITS = {
       equipment: ["Hand weapons", "warbows"],
       troopType: ["RI"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Skirmishers", "Veteran"],
     },
     stats: [
       {
@@ -1513,7 +1513,7 @@ const UNITS = {
       equipment: ["Hand weapon", "light armour"],
       troopType: ["RI", "Ch"],
       magic: [],
-      optionalRules: [],
+      optionalRules: ["Ambushers"],
       optionalWeapons: ["Bow of Avelorn"],
     },
   ],
@@ -1544,7 +1544,7 @@ const UNITS = {
         "illusion",
         "lore of saphery",
       ],
-      optionalRules: [],
+      optionalRules: ["Ambushers"],
     },
   ],
   merwyrm: [

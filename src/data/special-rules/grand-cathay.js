@@ -234,6 +234,7 @@ const RULES = [
     id: "obsidian sentinel",
     magic: "aura",
     displayName: "Obsidian Sentinel",
+    grantsRules: ["Magic Resistance (-2)"],
     description:
       'Magic Resistance (-2). Enemy wizards within 12" must make a Leadership test before casting: failed = -3 to casting roll; passed = -1 to casting roll.',
     phases: ["conjuration"],
@@ -261,6 +262,7 @@ const RULES = [
   {
     id: "terracotta sentinel",
     displayName: "Terracotta Sentinel",
+    grantsRules: ["Regeneration (6+)"],
     passive: true,
     phases: [],
     description: "Gains the Regeneration (6+) special rule.",
@@ -316,6 +318,7 @@ const RULES = [
   {
     id: "warpstone sentinel",
     displayName: "Warpstone Sentinel",
+    grantsRules: ["Magical Attacks"],
     description:
       "Magical Attacks. Enemy units in base contact suffer -1 Toughness (minimum 1).",
     phases: ["choose-fight"],
@@ -342,6 +345,7 @@ const RULES = [
     phases: [],
     description:
       "Up to one Peasant Levy unit per 1,000 points may have Reserve Move and Scouts for +2 pts per model.",
+    grantsRules: ["Reserve Move", "Scouts"],
   },
   {
     id: "wrath of the storm",

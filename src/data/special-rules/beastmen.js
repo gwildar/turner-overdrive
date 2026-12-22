@@ -243,24 +243,32 @@ const RULES = [
     displayName: "Gigantic Spawn of Khorne",
     phases: ["choose-fight"],
     description: "Impact Hits (D3) and Killing Blow.",
+    grantsRules: ["Impact Hits (D3)", "Killing Blow"],
   },
   {
     id: "gigantic spawn of nurgle",
     displayName: "Gigantic Spawn of Nurgle",
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description: "Poisoned Attacks and Regeneration (5+).",
+    grantsRules: ["Poisoned Attacks", "Regeneration (5+)"],
   },
   {
     id: "gigantic spawn of slaanesh",
     displayName: "Gigantic Spawn of Slaanesh",
     phases: ["choose-fight"],
     description: "Counter Charge and Strikes First.",
+    grantsRules: ["Counter Charge", "Strike First"],
   },
   {
     id: "gigantic spawn of tzeentch",
     displayName: "Gigantic Spawn of Tzeentch",
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description: "Flaming Attacks, Magical Attacks and Magic Resistance (-2).",
+    grantsRules: [
+      "Flaming Attacks",
+      "Magical Attacks",
+      "Magic Resistance (-2)",
+    ],
   },
   // the Herdstone
   {

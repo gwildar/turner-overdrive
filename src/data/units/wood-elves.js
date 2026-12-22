@@ -995,12 +995,7 @@ const UNITS = {
       ],
       equipment: ["Oaken fists", "Strangleroots", "full plate armour"],
       troopType: ["Be", "Ch"],
-      magic: [
-        "battle magic",
-        "elementalism",
-        "illusion",
-        "lore of athel loren",
-      ],
+      magic: ["battle magic", "elementalism", "lore of athel loren"],
       optionalRules: [],
     },
   ],

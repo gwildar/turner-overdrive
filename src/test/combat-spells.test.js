@@ -76,12 +76,7 @@ describe("spell descriptions", () => {
     const { LORES } = await import("../data/spells.js");
     const { spellEffect } = await import("../data/spell-effects.js");
     // the engines' spells have no rules-index text yet
-    const noText = [
-      "Light of Death",
-      "Light of Protection",
-      "Engine of the Gods",
-      "Solar Engine (Beam of Chotec)",
-    ];
+    const noText = ["Engine of the Gods", "Solar Engine (Beam of Chotec)"];
     const missing = Object.values(LORES)
       .flatMap((l) => l.spells.map((s) => s.name))
       .filter((n) => !noText.includes(n) && !spellEffect(n));

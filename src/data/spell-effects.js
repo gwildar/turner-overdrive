@@ -81,6 +81,7 @@ const SPELL_EFFECTS = {
     "Each model in the fighting rank of the enemy unit in combat with the caster: I test, fail: D3 S4 hits, no armour save.",
   "Earthen Ramparts":
     "Until your next Start of Turn: friendly unit 5+ Ward, defended obstacle if charged; can't march or charge.",
+  "Engine of the Gods": "Target: 2D6 S4 hits. Flaming.",
   "Evil Sun Shinin'":
     "Until your next Start of Turn: friendly units in the caster's Command range re-roll To Hit 1s, +1 AP.",
   "Fiery Convocation":
@@ -179,6 +180,7 @@ const SPELL_EFFECTS = {
     "Friendly character (not fleeing, not moved): Fly (10) this turn.",
   Skitterleap:
     'Friendly infantry character (can be in combat): place within 24", not within 6" of enemy. No more moving this phase. Can leave combat.',
+  "Solar Engine (Beam of Chotec)": "Target: 3D3 S5 AP-2 hits. Flaming.",
   "Soul Eater":
     "1 enemy model in combat with the caster: 1 S3 hit, Multiple Wounds (3), no armour save.",
   "Spectral Doppelganger":

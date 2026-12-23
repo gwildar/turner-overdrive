@@ -75,11 +75,9 @@ describe("spell descriptions", () => {
   it("every core and army lore spell has a short effect", async () => {
     const { LORES } = await import("../data/spells.js");
     const { spellEffect } = await import("../data/spell-effects.js");
-    // the engines' spells have no rules-index text yet
-    const noText = ["Engine of the Gods", "Solar Engine (Beam of Chotec)"];
     const missing = Object.values(LORES)
       .flatMap((l) => l.spells.map((s) => s.name))
-      .filter((n) => !noText.includes(n) && !spellEffect(n));
+      .filter((n) => !spellEffect(n));
     expect(missing).toEqual([]);
   });
 });

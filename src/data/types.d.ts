@@ -161,9 +161,11 @@ export interface SpecialRule {
   statModsOn?: string[];
   /** Its statMods change its mounts' lines too (Kinbands of Cavaroc: +1 M) */
   statModsOnMounts?: true;
-  /** Characteristics its models have, whatever their profile's (Campaign Yeomen: WS 3) */
+  /** Characteristics its models have, whatever their profile's (Campaign
+   * Yeomen: WS 3), and Impact Hits and Stomp Attacks (Skullcracker) */
   statSets?: Partial<
-    Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
+    Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number> &
+      Record<"Impact-Hits" | "Stomps", string>
   >;
   chargeMod?: ChargeMod;
   /** Always applied to the armour value (negative = better). Conditional bonuses go in the description. */

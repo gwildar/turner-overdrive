@@ -237,8 +237,9 @@ function listedRules(rulesText, magicItems, ruleset) {
 
 /**
  * The rules the list chose for the unit: its options, and those of its
- * listed rules its data says it may choose (Old World Builder's Knights of
- * Morr name their order among their rules). One with a value comes before
+ * listed rules and kit its data says it may choose (Old World Builder's
+ * Knights of Morr name their order among their rules; an Iron Daemon's
+ * Skullcracker is among its kit). One with a value comes before
  * the same rule without (Fly (9), not Fly)
  * @param {{ unit: import("../../types").ListUnit, chosenText: string, stats: any[], magicItems: any[], ruleset: import("../resolve.js").Ruleset }} args
  */
@@ -250,9 +251,11 @@ function chosenRules({ unit, chosenText, stats, magicItems, ruleset }) {
     Number(/\(/.test(r.displayName ?? ""));
   return [
     ...listedRules(chosenText, magicItems, ruleset),
-    ...listedRules(unit.rules.join(", "), magicItems, ruleset).filter((r) =>
-      optional.has(ruleKey(r.displayName)),
-    ),
+    ...listedRules(
+      [...unit.rules, ...unit.equipment].join(", "),
+      magicItems,
+      ruleset,
+    ).filter((r) => optional.has(ruleKey(r.displayName))),
   ].sort((a, b) => valued(b) - valued(a));
 }
 

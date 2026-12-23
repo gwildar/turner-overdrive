@@ -250,16 +250,15 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     ),
   });
 
+  // as its rules change them (a Skullcracker's Impact Hits)
+  const ruleStats = withStatMods(stats, specialRules, ruleset.rulesVersion);
   return {
     ...identityOf(u, stats, army, counts.size),
     ...versionOf(ruleset),
     // weapons the list gives one model, by profile name
     ...(Object.keys(modelKit).length ? { modelKit } : {}),
     stats: withRuneStats(
-      withItemStatMods(
-        withStatMods(stats, specialRules, ruleset.rulesVersion),
-        magicItems,
-      ),
+      withItemStatMods(ruleStats, magicItems),
       runic.statMods,
     ),
     weapons: withRuleWeaponRules(runic.weapons, specialRules),
@@ -271,7 +270,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     specialRules,
     mount: mount || null,
     ...defencesOf(
-      { equipment, armour, magicItems, mount, specialRules, stats, counts },
+      { ...read, stats: ruleStats, armour, mount, counts },
       ruleset,
     ),
     detachments: u.detachments.map((det) => parseDetachment(det, ruleset)),

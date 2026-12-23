@@ -1106,6 +1106,22 @@ const SUPPLEMENT = {
       phases: ["deployment", "choose-fight"],
     },
     {
+      id: "engine of the gods",
+      displayName: "Engine of the Gods",
+      description:
+        'Casts the Bound spells Burning Alignment and Portent of Warding (Power Level 2). Friendly models casting a Bound spell within 12" of an Engine of the Gods add +1 to the Casting roll.',
+      phases: ["conjuration", { subPhaseId: "shoot", yourTurnOnly: true }],
+    },
+    {
+      id: "arcane configuration",
+      displayName: "Arcane Configuration",
+      magic: "aura",
+      description:
+        'Friendly models casting a Bound spell within 12" of one or more Engines of the Gods add +1 to the Casting roll.',
+      phases: ["conjuration", "shoot", "remaining-moves", "choose-fight"],
+      yourTurnOnly: true,
+    },
+    {
       id: "great horns",
       displayName: "Great Horns",
       description: "Impact Hits caused by this model have AP -3.",
@@ -1241,6 +1257,26 @@ const SUPPLEMENT = {
     },
   ],
   spells: {
+    "engine-of-the-gods-renegade": {
+      name: "Engine of the Gods",
+      bound: true,
+      spells: [
+        {
+          num: 1,
+          name: "Burning Alignment",
+          type: "magic-missile",
+          cv: "9+",
+          range: '15"',
+        },
+        {
+          num: 2,
+          name: "Portent of Warding",
+          type: "enchantment",
+          cv: "8+",
+          range: "Self",
+        },
+      ],
+    },
     "lustria-renegade": {
       name: "Lore of Lustria",
       faction: "Lizardmen",

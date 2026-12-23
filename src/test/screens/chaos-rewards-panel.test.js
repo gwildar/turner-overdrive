@@ -42,6 +42,21 @@ describe("the Chaos Rewards panel", () => {
     expect(text()).toContain("A5");
   });
 
+  it("Deadly Precision can't be taken twice: roll again", () => {
+    const row = () =>
+      /** @type {HTMLButtonElement} */ (
+        defined(panel().querySelector('[data-roll="4"]'))
+      );
+    expect(row().textContent).not.toContain("Re-roll");
+    tap('[data-roll="4"]');
+    tap('[data-d3="2"]');
+    expect(row().disabled).toBe(true);
+    expect(row().textContent).toContain("Re-roll");
+    expect(text()).toContain("2 of 3 rolls left");
+    tap('[data-del="0"]');
+    expect(row().disabled).toBe(false);
+  });
+
   it("× takes a reward off, and its roll back", () => {
     tap('[data-roll="6"]');
     tap('[data-del="0"]');

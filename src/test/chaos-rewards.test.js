@@ -13,8 +13,8 @@ import { currentGame } from "../state.js";
 import { defined } from "./typed.js";
 import list from "./fixtures/heralds-of-darkness.owb.json";
 
-/** The list, its Champion of Ruin with `bought` rolls bought */
-export const heralds = (bought = 0) => {
+/** The list, its Champion of Ruin with `bought` rolls bought, on `mount` */
+export const heralds = (bought = 0, mount = "") => {
   const json = /** @type {any} */ (structuredClone(list));
   const raw = json.characters.find((/** @type {any} */ u) =>
     u.id.startsWith("champion-of-ruin"),
@@ -23,6 +23,7 @@ export const heralds = (bought = 0) => {
     raw.options.find(
       (/** @type {any} */ o) => o.name_en === "Chaos Rewards",
     ).stackableCount = bought;
+  if (mount) for (const m of raw.mounts) m.active = m.name_en.startsWith(mount);
   const army = parseArmyList(json);
   return { army, champion: defined(army.units.find((u) => u.id === raw.id)) };
 };
@@ -140,12 +141,27 @@ describe("the combat card shows the rewards taken", () => {
     expect(collectWeaponRows(card).map((r) => r.ap)).toEqual(["-3"]);
   });
 
-  it("roll 4 taken twice adds up", () => {
-    const { rider } = cardWith([
-      { roll: 4, d3: 2 },
-      { roll: 4, d3: 1 },
-    ]);
-    expect(rider.weapons[0].ap).toBe("-4");
+  it("roll 4 leaves its mount's weapons as they are", () => {
+    /** @param {{ roll: number, d3?: number }[]} taken */
+    const mounted = (taken) => {
+      const { army, champion } = heralds(0, "Chaos Dragon");
+      applyChaosRewards(army, { [champion.id]: taken });
+      const card = defined(
+        buildCombatEntries(army, currentGame()).find(
+          (c) => c.unitId === champion.id,
+        ),
+      );
+      const aps = (/** @type {string} */ role) =>
+        card.fighters
+          .filter((f) => f.role === role)
+          .flatMap((f) => f.weapons.map((w) => w.ap));
+      return { rider: aps("rider"), mount: aps("mount") };
+    };
+    const before = mounted([]);
+    const after = mounted([{ roll: 4, d3: 2 }]);
+    expect(before.mount.length).toBeGreaterThan(0);
+    expect(after.mount).toEqual(before.mount);
+    expect(after.rider).not.toEqual(before.rider);
   });
 
   it("roll 4 improves a magic weapon's AP too", () => {

@@ -629,6 +629,8 @@ export interface TableReward {
   rules?: string[];
   /** Needs a D3: added to Attacks, or to its melee weapons' AP */
   d3?: "A" | "AP";
+  /** Can't be taken twice: a second roll of it is re-rolled */
+  once?: boolean;
   /** Highest a characteristic may go (Toughness 7) */
   max?: Partial<Record<"T" | "A", number>>;
 }

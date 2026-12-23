@@ -988,7 +988,7 @@ const RULES = [
             {
               roll: "4",
               result: "Deadly Precision: weapons' AP +D3 in combat",
-              reward: { d3: "AP" },
+              reward: { d3: "AP", once: true },
             },
             {
               roll: "5",

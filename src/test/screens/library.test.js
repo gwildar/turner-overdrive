@@ -1,7 +1,11 @@
 import { find } from "../../dom.js";
 import { WHATS_NEW, WHATS_NEW_FIXES } from "../../data/whats-new.js";
 import { describe, it, expect, afterEach, vi } from "vitest";
-import { renderLibraryScreen, handleUpload } from "../../screens/library.js";
+import {
+  renderLibraryScreen,
+  handleUpload,
+  isBusy,
+} from "../../screens/library.js";
 import { getApp } from "../helpers.js";
 import * as Nav from "../../navigate.js";
 import { version } from "../../../package.json";
@@ -28,6 +32,13 @@ import lizardmen from "../fixtures/lizardmen.owb.json";
 import woodElves from "../fixtures/wood-elves.owb.json";
 
 afterEach(() => vi.restoreAllMocks());
+
+/** Let a tap's work finish, however long a busy machine takes */
+const settle = () =>
+  vi.waitFor(() => expect(isBusy()).toBe(false), {
+    timeout: 4000,
+    interval: 5,
+  });
 
 describe("Army library screen", () => {
   describe("an empty library", () => {
@@ -123,8 +134,6 @@ describe("Army library screen", () => {
     /** @param {string} id */
     const play = (id) =>
       /** @type {HTMLElement} */ (row(id).querySelector("[data-play]")).click();
-    /** Let the click's async work finish */
-    const settle = () => new Promise((r) => setTimeout(r, 50));
 
     it("lists them in order, with army and points; the one in play is marked", async () => {
       const { a, b } = await twoArmies();
@@ -247,7 +256,6 @@ describe("Army library screen", () => {
   });
 
   describe("menus", () => {
-    const settle = () => new Promise((r) => setTimeout(r, 50));
     /**
      * Click a menu item in a row
      * @param {string} rowSel
@@ -542,8 +550,6 @@ describe("Army library screen", () => {
   });
 
   describe("polish", () => {
-    const settle = () => new Promise((r) => setTimeout(r, 50));
-
     it("a double tap on a menu item asks once", async () => {
       const a = await addArmy(woodElves);
       const ask = vi.spyOn(window, "prompt").mockReturnValue("Hunt");

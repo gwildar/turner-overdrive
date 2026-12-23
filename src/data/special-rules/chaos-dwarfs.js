@@ -90,6 +90,8 @@ const RULES = [
     displayName: "Skullcracker",
     description:
       "Impact Hits (D6+1) become Impact Hits (2D6+2), and it gains Armour Bane (1).",
+    statSets: { "Impact-Hits": "2D6+2" },
+    statModsOn: ["Iron Daemon"],
     grantsRules: ["Armour Bane (1)"],
     phases: ["choose-fight"],
   },

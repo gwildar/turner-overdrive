@@ -242,7 +242,8 @@ const weaponNamed = (name) => {
  * @returns {string[]}
  */
 function optionKit(opt) {
-  if (!opt.e?.length) return [opt.n];
+  // less what it says it replaces ("Skullcracker (replaces Steam Cannonade)")
+  if (!opt.e?.length) return [opt.n.replace(/\s*\(replaces [^)]*\)$/i, "")];
   const has = new Set(
     opt.e.map((/** @type {string} */ e) => weaponNamed(e)?.name),
   );

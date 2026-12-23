@@ -9,6 +9,7 @@ import { chaosRewardsOf, applyChaosRewards } from "../parsers/chaos-rewards.js";
 import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import { collectWeaponRows } from "../combat/rules/weapon-rows.js";
 import { findMagicItem } from "../data/magic-items.js";
+import { chargeFlags } from "../movement/rules/charge.js";
 import { currentGame } from "../state.js";
 import { defined } from "./typed.js";
 import list from "./fixtures/heralds-of-darkness.owb.json";
@@ -66,12 +67,29 @@ describe("rewards taken apply to the character for the game", () => {
     ]);
   });
 
-  it("a rule gained twice gives -1 Ld instead: Hatred once, Ld7", () => {
-    const u = rewarded([{ roll: 8 }, { roll: 8 }]);
-    expect(
-      ruleNames(u).filter((n) => n === "Hatred (all enemies)"),
-    ).toHaveLength(1);
+  it("Stupidity gained twice gives -1 Ld instead, to a minimum of 2", () => {
+    const u = rewarded([{ roll: 2 }, { roll: 2 }]);
+    expect(ruleNames(u).filter((n) => n === "Stupidity")).toHaveLength(1);
     expect(stat(u, "Ld")).toBe("7");
+    expect(stat(rewarded(Array(9).fill({ roll: 2 })), "Ld")).toBe("2");
+  });
+
+  it("Impetuous gained twice: -1 Ld for its test alone, named on its label", () => {
+    const label = (/** @type {any} */ u) =>
+      chargeFlags(u, []).find((f) => f.source === "Impetuous")?.tag;
+    expect(label(rewarded([{ roll: 3 }]))).toBe("Impetuous");
+    const u = rewarded([{ roll: 3 }, { roll: 3 }]);
+    expect(stat(u, "Ld")).toBe("8");
+    expect(label(u)).toBe("Impetuous (-1 Ld)");
+  });
+
+  it("Regeneration gained again improves by 1 each time", () => {
+    const regen = (/** @type {number} */ n) => {
+      const u = rewarded(Array(n).fill({ roll: 11 }));
+      expect(stat(u, "Ld")).toBe("8");
+      return u.regen;
+    };
+    expect([1, 2, 3].map(regen)).toEqual(["5+", "4+", "3+"]);
   });
 
   it("Toughness goes no higher than 7", () => {

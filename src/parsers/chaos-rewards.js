@@ -4,6 +4,7 @@
  */
 import { derive } from "./derive.js";
 import { resolveSpecialRules, CORE_RULESET } from "./resolve.js";
+import { ruleKey } from "../utils/rules.js";
 
 /**
  * The unit's Chaos Rewards rule and how many times it rolls: the rule's
@@ -30,9 +31,21 @@ export function rewardRow(rule, roll) {
 }
 
 /**
+ * A Regeneration rule a point better ("Regeneration (5+)" → "(4+)")
+ * @param {import("../types").ResolvedRule} rule
+ */
+const improvedRegen = (rule) => ({
+  ...rule,
+  displayName: rule.displayName.replace(
+    /\d+(?=\+)/,
+    (n) => `${Math.max(2, Number(n) - 1)}`,
+  ),
+});
+
+/**
  * The army with the Chaos Rewards taken this game applied to their
  * characters, in place: characteristics (with their caps), rules gained
- * (one it already has: -1 Ld), and a D3 to Attacks or to its melee
+ * (or what a second one gives instead), and a D3 to Attacks or to its melee
  * weapons' AP
  * @param {import("../types").Army} army
  * @param {Record<string, TakenReward[]>} taken - by unit id
@@ -48,7 +61,9 @@ export function applyChaosRewards(army, taken) {
     /** @param {string} k @param {number} by @param {number} [max] */
     const add = (k, by, max = 10) => {
       const n = parseInt(line[k], 10);
-      if (!Number.isNaN(n)) line[k] = `${Math.max(0, Math.min(max, n + by))}`;
+      const least = k === "Ld" ? 2 : 0;
+      if (!Number.isNaN(n))
+        line[k] = `${Math.max(least, Math.min(max, n + by))}`;
     };
     for (const t of taken[unit.id]) {
       const reward = rewardRow(rewards.rule, t.roll)?.reward;
@@ -60,11 +75,19 @@ export function applyChaosRewards(army, taken) {
       if (reward.d3 === "AP")
         unit.meleeApMod = (unit.meleeApMod ?? 0) - (t.d3 ?? 0);
       for (const name of reward.rules ?? []) {
-        const has = unit.specialRules.some(
-          (r) => r.displayName?.toLowerCase() === name.toLowerCase(),
+        // any Regeneration, as it may have improved; else this very rule
+        const key = (/** @type {string} */ n) =>
+          reward.again === "Regeneration" ? ruleKey(n) : n.toLowerCase();
+        const at = unit.specialRules.findIndex(
+          (r) => key(r.displayName ?? "") === key(name),
         );
-        if (has) add("Ld", -1);
-        else unit.specialRules.push(...resolveSpecialRules(name, CORE_RULESET));
+        const gained = resolveSpecialRules(name, CORE_RULESET);
+        if (at < 0) unit.specialRules.push(...gained);
+        else if (reward.again === "Ld") add("Ld", -1);
+        else if (reward.again === "Impetuous test")
+          unit.impetuousLdMod = (unit.impetuousLdMod ?? 0) - 1;
+        else if (reward.again === "Regeneration")
+          unit.specialRules[at] = improvedRegen(unit.specialRules[at]);
       }
     }
     derive(unit);

@@ -57,6 +57,24 @@ describe("the Chaos Rewards panel", () => {
     expect(row().disabled).toBe(false);
   });
 
+  it("Unchecked Fury can't be taken twice either", () => {
+    tap('[data-roll="8"]');
+    const row = /** @type {HTMLButtonElement} */ (
+      defined(panel().querySelector('[data-roll="8"]'))
+    );
+    expect(row.disabled).toBe(true);
+    expect(row.textContent).toContain("Re-roll");
+  });
+
+  it("names what rules gained again are now", () => {
+    for (const r of ["11", "11"]) tap(`[data-roll="${r}"]`);
+    expect(text()).toContain("Regeneration (4+)");
+    for (const i of ["1", "0"]) tap(`[data-del="${i}"]`);
+    for (const r of ["3", "3"]) tap(`[data-roll="${r}"]`);
+    expect(text()).toContain("Impetuous (-1 Ld)");
+    expect(text()).toContain("Ld8");
+  });
+
   it("× takes a reward off, and its roll back", () => {
     tap('[data-roll="6"]');
     tap('[data-del="0"]');

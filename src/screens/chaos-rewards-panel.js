@@ -44,7 +44,7 @@ function characterOf(unit, rewards, taken) {
       return [
         ...Object.keys(r?.statMods ?? {}),
         ...(r?.d3 === "A" ? ["A"] : []),
-        ...(r?.rules?.length ? ["Ld"] : []),
+        ...(r?.again === "Ld" ? ["Ld"] : []),
       ];
     }),
   );
@@ -57,7 +57,17 @@ function characterOf(unit, rewards, taken) {
     .filter((t) => rewardOf(t.roll)?.d3 === "AP")
     .reduce((n, t) => n + (t.d3 ?? 0), 0);
   const gained = [
-    ...new Set(taken.flatMap((t) => rewardOf(t.roll)?.rules ?? [])),
+    ...new Set(
+      taken.flatMap((t) => {
+        const r = rewardOf(t.roll);
+        // as taking it again leaves it
+        if (r?.again === "Regeneration")
+          return [`Regeneration (${unit.regen})`];
+        if (r?.again === "Impetuous test" && unit.impetuousLdMod)
+          return [`Impetuous (${unit.impetuousLdMod} Ld)`];
+        return r?.rules ?? [];
+      }),
+    ),
     ...(ap ? [`AP +${ap} in combat`] : []),
   ];
   const rows = rewards.rule.phases

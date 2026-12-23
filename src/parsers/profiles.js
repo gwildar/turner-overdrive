@@ -7,7 +7,13 @@
  * characters and the like are added when a card is drawn (combat-data.js).
  */
 
-import { findMount, isBigMount, isMountLine, mountedTW } from "./mounts.js";
+import {
+  crewOf,
+  findMount,
+  isBigMount,
+  isMountLine,
+  mountedTW,
+} from "./mounts.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { applyApMod } from "./weapons.js";
 import {
@@ -37,7 +43,7 @@ function findCrewProfiles(unit) {
   const stats0 = unit.stats?.[0];
   if (!stats0 || unit.stats.length < 2) return [];
   if (stats0.crewed || stats0.A === "-") {
-    return unit.stats.slice(1).filter((s) => s.A && s.A !== "-");
+    return crewOf(unit.stats);
   }
   // models fighting beside the first (Orion's Hounds)
   return unit.stats.slice(1).filter((s) => s.companion);
@@ -122,6 +128,24 @@ function mountProfile(stats, mount, isRiddenMonster, fightingMount) {
 }
 
 /**
+ * How one of them fights, from its profile
+ * @param {import("../data/types").UnitProfile} p
+ * @returns {import("../types").CrewProfile}
+ */
+const crewProfile = (p) => ({
+  // companions: how many ("Hound of Orion (x2)")
+  name: (p.count ?? 1) > 1 ? `${p.Name} (x${p.count})` : p.Name,
+  i: p.I,
+  ws: p.WS,
+  s: p.S,
+  a: p.A,
+  weapons: p.weapons?.length
+    ? weaponsFromKeys(p.weapons)
+    : resolveCrewWeapons(p.equipment || []),
+  beast: isMountLine(p),
+});
+
+/**
  * Everyone fighting alongside the unit's own models: the beast of a crewed
  * unit (when it has its own weapons), crew profiles (chariot crew, war
  * machine crew), and the crew of a ridden monster (Cauldron of Blood).
@@ -138,45 +162,11 @@ function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
     stats.A &&
     stats.A !== "-";
   return [
-    ...(beastFights
-      ? [
-          {
-            name: stats.Name,
-            i: stats.I,
-            ws: stats.WS,
-            s: stats.S,
-            a: stats.A,
-            weapons: stats.weapons
-              ? weaponsFromKeys(stats.weapons)
-              : resolveCrewWeapons(stats.equipment || []),
-          },
-        ]
-      : []),
-    ...crew.map((c) => ({
-      // companions: how many ("Hound of Orion (x2)")
-      name: (c.count ?? 1) > 1 ? `${c.Name} (x${c.count})` : c.Name,
-      i: c.I,
-      ws: c.WS,
-      s: c.S,
-      a: c.A,
-      weapons: c.weapons?.length
-        ? weaponsFromKeys(c.weapons)
-        : resolveCrewWeapons(c.equipment || []),
-      beast: isMountLine(c),
-    })),
-    // the crew a ridden monster carries (a Cauldron of Blood's)
-    ...(isRiddenMonster && mount?.crew
-      ? mount.crew.map((c) => ({
-          name: c.name,
-          i: c.i,
-          ws: c.ws,
-          s: c.s,
-          a: c.a,
-          weapons: resolveCrewWeapons(c.equipment || []),
-          beast: c.beast,
-        }))
-      : []),
-  ];
+    ...(beastFights ? [stats] : []),
+    ...crew,
+    // the crew a ridden chariot or monster carries (a Cauldron of Blood's)
+    ...((isRiddenMonster && mount?.crew) || []),
+  ].map(crewProfile);
 }
 
 /** Magic weapon markers for a weapon with Magical Attacks */

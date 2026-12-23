@@ -127,23 +127,12 @@ export const isMountLine = (s) =>
   s.Ld === "-" && (s.T === "-" || s.T?.startsWith("(+"));
 
 /**
- * Its crew: the profiles after the first with attacks of their own
+ * A crewed unit's or mount's crew, the beasts that draw it among them: the
+ * profiles after the first with attacks of their own
  * @param {import("../data/types").UnitProfile[]} profiles
  */
-const crewOf = (profiles) =>
-  profiles
-    .slice(1)
-    .filter((p) => p.A && p.A !== "-" && p.Name)
-    .map((p) => ({
-      name: p.Name,
-      i: p.I,
-      ws: p.WS,
-      bs: p.BS,
-      s: p.S,
-      a: p.A,
-      equipment: p.equipment || [],
-      beast: isMountLine(p),
-    }));
+export const crewOf = (profiles) =>
+  profiles.slice(1).filter((p) => p.A && p.A !== "-");
 
 /**
  * Its Armour Bane (X), or null

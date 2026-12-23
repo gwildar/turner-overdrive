@@ -166,19 +166,6 @@ export type ResolvedShootingWeapon = RangedWeapon & {
   models?: number;
 };
 
-/** A crew member riding a mount (e.g. a chariot's charioteers). */
-export interface MountCrew {
-  name: string;
-  i: string;
-  ws: string;
-  bs: string;
-  s: string;
-  a: string;
-  equipment: string[];
-  /** It draws the chariot (Chaos Steeds) */
-  beast: boolean;
-}
-
 /** How a mount changes its rider: see mountKindOf() in parsers/resolve.js. */
 export type MountKind = "cavalry" | "monster" | "chariot" | "howdah";
 
@@ -207,7 +194,7 @@ export interface Mount {
   as: number | null;
   /** Lowercase combat weapon keys. */
   weapons: string[];
-  crew: MountCrew[] | null;
+  crew: UnitProfile[] | null;
   troopType: TroopType | null;
   armourBane: number | null;
   /** Fly movement in inches. */

@@ -55,8 +55,8 @@ function shootingWeaponsOf({
   for (const crew of mount?.crew ?? [])
     for (const sw of resolveShootingWeapons(crew.equipment || [], ruleset)) {
       if (weapons.some((w) => w.name === sw.name)) continue;
-      sw.crewBS = crew.bs && crew.bs !== "-" ? crew.bs : null;
-      sw.crewName = crew.name;
+      sw.crewBS = crew.BS && crew.BS !== "-" ? crew.BS : null;
+      sw.crewName = crew.Name;
       weapons.push(sw);
     }
   // a mount's rule that is a shooting attack (a Mortis Engine's Wailing

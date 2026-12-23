@@ -74,6 +74,15 @@ describe("a unit's command group on its combat card", () => {
     expect(after).not.toBe(before);
   });
 
+  it("a unit with nothing counted still has a CR pill, for what to add", () => {
+    const { army } = setup();
+    renderGameScreen(army);
+    const cards = [...getApp().querySelectorAll("main [data-card]")];
+    const pills = cards.map((c) => c.querySelector("[data-cr]"));
+    expect(pills.every(Boolean)).toBe(true);
+    expect(pills.some((p) => /\+0/.test(p?.textContent ?? ""))).toBe(true);
+  });
+
   it("the CR pill opens its sum, and what to add in the fight", () => {
     const { card } = setup();
     /** @type {HTMLElement} */ (

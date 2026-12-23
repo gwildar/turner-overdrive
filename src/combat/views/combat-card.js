@@ -144,7 +144,6 @@ function crPill(card) {
     }),
   ];
   const withRanks = cr.total + ranks + lance;
-  if (withRanks <= 0) return null;
   const name = card.unitName;
   /** @type {import("../../widgets/types").Chip} */
   const chip = {

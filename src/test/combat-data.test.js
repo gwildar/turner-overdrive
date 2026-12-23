@@ -10,7 +10,7 @@ import {
 } from "../combat/rules/combat-data.js";
 import { buildCombatLeadershipData } from "../combat/rules/leadership-data.js";
 import { buildDefensiveStatsEntries } from "../combat/rules/your-units-data.js";
-import { saveCharacterAssignments } from "../state.js";
+import { saveCharacterAssignments, saveUnitStatus } from "../state.js";
 import { currentGame } from "../state.js";
 
 describe("buildCombatEntries", () => {
@@ -186,6 +186,38 @@ describe("staticCombatResult", () => {
       ]);
     for (const type of /** @type {const} */ (["MI", "HC", "Sw", "MCr"]))
       expect(extrasOf(type)).toEqual([]);
+  });
+
+  it("a lost standard takes its magic banner's bonus with it", () => {
+    const banners = [
+      partial({ name: "War Banner", type: "banner", combatResBonus: 1 }),
+      partial({ name: "Battle Banner", type: "banner", combatResNote: "+D3" }),
+    ];
+    const host = unit({
+      id: "host",
+      hasStandard: true,
+      magicItems: [
+        ...banners,
+        partial({ name: "Charm", type: "talisman", combatResBonus: 1 }),
+      ],
+    });
+    const bsb = partial({ id: "bsb", isBSB: true, magicItems: [banners[0]] });
+    saveUnitStatus("host", "standardLost", true);
+    // the Battle Standard's own banner stays
+    expect(
+      staticCombatResult(host, [bsb], undefined, currentGame()),
+    ).toMatchObject({
+      total: 3,
+      bonuses: ["Battle Standard +1", "Charm +1", "War Banner +1"],
+      extras: [],
+    });
+    // and goes when the Battle Standard is lost
+    saveUnitStatus("bsb", "standardLost", true);
+    expect(
+      staticCombatResult(host, [bsb], undefined, currentGame()),
+    ).toMatchObject({ total: 1, bonuses: ["Charm +1"] });
+    saveUnitStatus("host", "standardLost", false);
+    saveUnitStatus("bsb", "standardLost", false);
   });
 
   it("an item's bonus that depends on the fight is listed, not counted", () => {

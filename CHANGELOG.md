@@ -3,6 +3,13 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.46.0 (2026-12-23)
+
+### New
+
+- **Cast Buttons for More Spells**: 14 more enchantments can be recorded when you cast them, and show on the unit until they end: Daemonic Vessel, Daemonic Vigour, Battle Lust, Fury of Khaine, Shield of Saphery, Fury of the Beast, Mantle of Ghorok, Toothcracker, Might of Heaven & Earth, 'Ere We Go!, Khsar's Incantation of the Desert Wind, Hellish Vigour, Rapid Regeneration and Fleshy Abundance.
+- **Tidier Spell Targets**: A spell cast on a unit has a small Cast? button that opens the list of units, and the unit it's on is named below. Command abilities that pick a unit or a bonus look the same.
+
 ## 5.45.0 (2026-12-23)
 
 ### New

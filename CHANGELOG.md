@@ -3,6 +3,18 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.48.0 (2026-12-23)
+
+### New
+
+- **Your Wizard's Lore, From Your List**: Select Spells shows the lore your list names, with a Change button, and asks which lore you chose only if the list doesn't say. Your army's signature spells come first, then the lore's own, its signature spell at the top. Changing lore keeps your army's signature spells.
+
+### Fixes
+
+- A Wizard with an Arcane Familiar chooses two lores, and one with a Lore Familiar chooses one.
+- Twin Heads adds one more spell. In the Renegade Daemons draft, it also lets a Lord of Change choose two lores.
+- Lizardmen: Engine of the Gods says what Arcane Configuration does.
+
 ## 5.47.0 (2026-12-23)
 
 ### New

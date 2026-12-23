@@ -1133,7 +1133,7 @@ const SUPPLEMENT = {
       displayName: "Daemonic",
       joining: "both",
       description:
-        "Daemonic Instability, Daemonic Psychology, Fear, Immune to Psychology, Magical Attacks, Unbreakable, Warp-spawned. No Ward save of its own — see the Reign of Chaos roll. Characters only join Daemonic units.",
+        "Daemonic Instability, Daemonic Psychology, Fear, Magical Attacks, Unbreakable, Warp-spawned. No Ward save of its own — see the Reign of Chaos roll. Characters only join Daemonic units.",
       phases: [
         {
           subPhaseId: "start-of-turn",
@@ -1245,7 +1245,7 @@ const SUPPLEMENT = {
       grantsSpell: true,
       displayName: "Scintillating Sorcery",
       description:
-        "Knows one of Glittering Robe (Illusion), Pink Fire or Gift of Mutation (Lore of Daemons), cast as a Bound spell with Power Level equal to the unit's current Rank Bonus.",
+        "Knows one of Glittering Robe (Illusion), Pink Fire or Gift of Mutation (Lore of Daemons), cast as a Bound spell: Power Level 0, 1 with an Iridescent Horror, or 2 with an Iridescent Horror and a standard bearer.",
       phases: ["conjuration", "shoot"],
       yourTurnOnly: true,
     },

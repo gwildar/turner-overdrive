@@ -7,7 +7,7 @@
  * characters and the like are added when a card is drawn (combat-data.js).
  */
 
-import { findMount, isBigMount, mountedTW } from "./mounts.js";
+import { findMount, isBigMount, isMountLine, mountedTW } from "./mounts.js";
 import { troopTypeEntry } from "../data/troop-types.js";
 import { applyApMod } from "./weapons.js";
 import {
@@ -20,13 +20,6 @@ import {
   withRuleFlags,
 } from "./fighter-weapons.js";
 import { troopTypeOf } from "../utils/unit-profile.js";
-
-/**
- * A profile line for a mount: T "-" or "(+N)", Ld "-"
- * @param {import("../data/types").UnitProfile} s
- */
-const isMountLine = (s) =>
-  s.Ld === "-" && (s.T === "-" || s.T?.startsWith("(+"));
 
 /**
  * Champions: lines after the first that aren't a mount's (T is a real
@@ -169,6 +162,7 @@ function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
       weapons: c.weapons?.length
         ? weaponsFromKeys(c.weapons)
         : resolveCrewWeapons(c.equipment || []),
+      beast: isMountLine(c),
     })),
     // the crew a ridden monster carries (a Cauldron of Blood's)
     ...(isRiddenMonster && mount?.crew
@@ -179,6 +173,7 @@ function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
           s: c.s,
           a: c.a,
           weapons: resolveCrewWeapons(c.equipment || []),
+          beast: c.beast,
         }))
       : []),
   ];
@@ -402,7 +397,7 @@ function withOwnKit(fighters, unit, stats) {
 /**
  * Each fighter's weapons as this army has them: a rule that changes the
  * models' hand weapons (Gromril Weapons: the champions', rank and file's
- * and crew's, not the mount's), the army's version (a Carnosaur's Slashing
+ * and crew's, not the mount's or a chariot's beasts'), the army's version (a Carnosaur's Slashing
  * Talons), then what each weapon's rules mean for the card, and an AP bonus
  * its own weapons all have (a Chaos Reward's)
  * @param {import("../types").Fighter[]} fighters - changed in place
@@ -410,7 +405,8 @@ function withOwnKit(fighters, unit, stats) {
  */
 function withArmyWeapons(fighters, unit) {
   for (const f of fighters)
-    if (f.role !== "mount") f.weapons = handWeaponAs(unit, f.weapons);
+    if (f.role !== "mount" && !(f.role === "crew" && f.beast))
+      f.weapons = handWeaponAs(unit, f.weapons);
   for (const f of fighters)
     f.weapons = f.weapons.map((w) =>
       withRuleFlags({ ...w, ...(w.byArmy?.[unit.army ?? ""] ?? {}) }),

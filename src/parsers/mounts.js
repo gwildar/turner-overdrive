@@ -120,6 +120,13 @@ function mountEntryOf(name, ruleset) {
 }
 
 /**
+ * A profile line for a mount: T "-" or "(+N)", Ld "-"
+ * @param {import("../data/types").UnitProfile} s
+ */
+export const isMountLine = (s) =>
+  s.Ld === "-" && (s.T === "-" || s.T?.startsWith("(+"));
+
+/**
  * Its crew: the profiles after the first with attacks of their own
  * @param {import("../data/types").UnitProfile[]} profiles
  */
@@ -135,6 +142,7 @@ const crewOf = (profiles) =>
       s: p.S,
       a: p.A,
       equipment: p.equipment || [],
+      beast: isMountLine(p),
     }));
 
 /**

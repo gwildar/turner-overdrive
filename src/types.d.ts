@@ -175,6 +175,8 @@ export interface MountCrew {
   s: string;
   a: string;
   equipment: string[];
+  /** It draws the chariot (Chaos Steeds) */
+  beast: boolean;
 }
 
 /** How a mount changes its rider: see mountKindOf() in parsers/resolve.js. */
@@ -531,6 +533,8 @@ export interface CrewProfile {
   s: string | number;
   a: string | number;
   weapons: (CombatWeapon | ResolvedWeapon)[];
+  /** It draws the chariot (Chaos Steeds): no rule for the crew's weapons */
+  beast?: boolean;
 }
 
 /** A champion (Lordling, Herald…) on a unit's combat card. */

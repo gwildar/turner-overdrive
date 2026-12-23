@@ -20,4 +20,5 @@ export const WHATS_NEW_FIXES = [
   `Lizardmen: Engine of the Gods says what Arcane Configuration does.`,
   `A Wizard with an Arcane Familiar can take one of their army's signature spells.`,
   `Chaos, Chosen Chaos and Gorebeast Chariots: the beasts fight with a plain hand weapon, and only the crew have Ensorcelled Weapons.`,
+  `Behind the scenes: a chariot's crew and beasts are worked out the same way whether or not a character rides it.`,
 ];

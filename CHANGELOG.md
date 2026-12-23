@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.48.2 (2026-12-23)
+
+### Fixes
+
+- Behind the scenes: a chariot's crew and beasts are worked out the same way whether or not a character rides it.
+
 ## 5.48.1 (2026-12-23)
 
 ### Fixes

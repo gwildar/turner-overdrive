@@ -116,11 +116,19 @@ describe("Movement", () => {
   const view = () =>
     exiles("remaining-moves", "movement", (a) => movementStatsView(a));
 
-  it("puts fly, Movement and march in one pill", () => {
+  it("puts Movement and march in one pill, then the Ld, and flying on a line", () => {
     expect(rowNamed(view(), "Pegasus Knights").pills).toEqual([
       expect.objectContaining({
         label: "Move",
-        value: 'Fly 10" / 7" · March 14"',
+        value: '7" · March 14"',
+      }),
+      // its test to march on the ground
+      expect.objectContaining({ label: "Ld" }),
+    ]);
+    expect(rowNamed(view(), "Pegasus Knights").lines).toEqual([
+      expect.objectContaining({
+        lead: "Fly",
+        text: '10" · March 20", no Ld test',
       }),
     ]);
     expect(rowNamed(view(), "Yeomen Guard").pills[0].value).toBe(

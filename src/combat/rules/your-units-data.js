@@ -6,7 +6,8 @@ import { joinedCharacters } from "../../core/rules/characters.js";
 import { formationOf } from "../../core/rules/formation.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";
 import { lookOutSir } from "./look-out-sir.js";
-import { defenceOf, warbandLd } from "./combat-data.js";
+import { defenceOf } from "./combat-data.js";
+import { warbandLd } from "../../core/rules/leadership.js";
 import { isCharacter } from "../../utils/unit-profile.js";
 
 /**

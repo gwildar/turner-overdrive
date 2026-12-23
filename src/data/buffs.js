@@ -16,7 +16,7 @@
  * @typedef {{ target: "self" | "other" | "area",
  *   until: "turn" | "next-start" | "moves",
  *   effect?: string, moves?: true, wholeUnit?: true,
- *   choices?: ([string, string] | [string, string, { moves?: true }])[],
+ *   choices?: ([string, string] | [string, string, { moves?: true, wholeUnit?: true }])[],
  *   test?: "failed" | "used", asleep?: boolean, targets?: "monster" }} Buff
  * targets: "monster" - only monstrous creatures and behemoths (and models
  *         riding one) may be picked
@@ -84,15 +84,18 @@ export const COMMAND_BUFFS = {
       ["Swiftest Swords", "+D3 Initiative (max 10)"],
     ],
   },
+  // Soulfire's hits are at once: nothing to remember
   "prayers of sigmar": {
     target: "self",
     until: "next-start",
     choices: [
-      ["Hammer of Sigmar", "+1 Strength and +1 Attack"],
-      ["Shield of Sigmar", "5+ Ward"],
       [
-        "Sigmar's Condemnation",
-        "Causes Fear; wounds automatically on a 6 against Chaos and Undead",
+        "Hammer of Sigmar",
+        "Re-roll To Hit and To Wound 1s in combat; also one friendly unit in Command range",
+      ],
+      [
+        "Shield of Faith",
+        "5+ Ward in the Shooting phase; also one friendly unit in Command range",
       ],
     ],
   },
@@ -100,9 +103,17 @@ export const COMMAND_BUFFS = {
     target: "self",
     until: "next-start",
     choices: [
-      ["Battle Howl", "Terror and +1 Strength"],
-      ["Winter's Fury", "Flaming Attacks; re-roll To Wound rolls of 1"],
-      ["Wolf's Speed", '+D3" Movement', { moves: true }],
+      [
+        "Battle Howl",
+        "May add +D3 to Charge rolls; also one friendly unit in Command range (infantry and cavalry only)",
+        { moves: true },
+      ],
+      [
+        "Winter's Chill",
+        "Enemies attacking them in combat re-roll To Hit 6s",
+        { wholeUnit: true },
+      ],
+      ["Wrath of Winter", "Multiple Wounds (2)", { wholeUnit: true }],
     ],
   },
   "discipline of the dragon": {

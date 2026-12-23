@@ -786,4 +786,25 @@ describe("an effect on a caster and their unit", () => {
     expect(named).toContain("Daemonic Vessel");
     expect(named.filter((n) => !spellOnUnit(n))).toEqual([]);
   });
+
+  it("a bonus chosen from a list keeps it", () => {
+    const choices = [
+      ["A", "for the unit", { wholeUnit: true }],
+      ["B", "for its owner"],
+    ];
+    /** @param {object} base @param {number} i */
+    const choose = (base, i) => {
+      const data = { source: "ability", ownerId: "a", unitId: "a", name: "X" };
+      getApp().innerHTML = `<select data-effect-choice='${JSON.stringify({ ...data, until: "turn", choices, ...base })}'><option value="${i}" selected></option></select>`;
+      bindEffectControls(() => {});
+      defined(document.querySelector("select")).dispatchEvent(
+        new Event("change"),
+      );
+      return Boolean(activeEffects(currentGame()).at(-1)?.wholeUnit);
+    };
+    expect(choose({}, 0)).toBe(true);
+    expect(choose({}, 1)).toBe(false);
+    // the whole ability is (My Will Be Done)
+    expect(choose({ wholeUnit: true }, 1)).toBe(true);
+  });
 });

@@ -44,7 +44,7 @@ describe("Movement of crewed units", () => {
     );
     const text = movementText(skycutter);
     expect(text).toContain("Lothern Skycutter");
-    expect(text).toContain('Fly 10"');
+    expect(text).toMatch(/Fly:? 10" · March 20"/);
     expect(text).toContain('2" · March 4"');
   });
 
@@ -62,6 +62,33 @@ describe("Movement of crewed units", () => {
       { Name: "Skink Crew (x5)", Ld: "6", troopType: ["Be"] },
     ]);
     expect(movementText(stegadon)).toContain('6" · March 12"');
+  });
+
+  it("a Steam Tank, an Iron Daemon and Undead can't march", () => {
+    for (const rule of [
+      "Steam Power",
+      "Lumbering Destruction",
+      "Nehekharan Undead",
+      "Necromantic Undead",
+    ]) {
+      const text = movementText(
+        crewed("Engine", [{ Name: "Engine", M: "4", Ld: "8" }], [rule]),
+      );
+      expect(text).toContain('4" · No march');
+      expect(text).not.toContain("Ld");
+    }
+  });
+
+  it("Undead that fly march by flying, with no test", () => {
+    const text = movementText(
+      crewed(
+        "Winged Warsphinx",
+        [{ Name: "Winged Warsphinx", M: "6", Ld: "8", crewed: false }],
+        ["Nehekharan Undead", "Fly (9)"],
+      ),
+    );
+    expect(text).toContain('6" · No march');
+    expect(text).toMatch(/Fly:? 9" · March 18", no Ld test/);
   });
 
   it("a war machine moves at its crew's M and can't march", () => {

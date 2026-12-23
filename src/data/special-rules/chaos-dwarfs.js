@@ -72,6 +72,7 @@ const RULES = [
   {
     id: "lumbering destruction",
     displayName: "Lumbering Destruction",
+    noMarch: true,
     description:
       "Cannot march. Instead may roll D6 and add it to Movement — on a natural 1 it halts immediately and cannot move again this turn.",
     phases: ["remaining-moves"],

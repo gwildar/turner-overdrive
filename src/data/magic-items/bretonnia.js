@@ -545,6 +545,7 @@ const ITEMS = [
   },
   {
     name: "Virtue of Discipline",
+    marchesFreely: true,
     type: "virtue",
     points: 5,
     effect:

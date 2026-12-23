@@ -108,6 +108,10 @@ export interface SpecialRule {
   spells?: SpellsEffect;
   /** What the rule does, read by code instead of its name */
   causesFear?: true;
+  /** It can't march, except by flying (Undead, a Steam Tank) */
+  noMarch?: true;
+  /** It marches near an enemy with no Leadership test (Drilled) */
+  marchesFreely?: true;
   causesTerror?: true;
   immuneToPsychology?: true;
   /** A unit that includes one such model must test to charge */
@@ -269,6 +273,8 @@ export interface MagicItem {
   /** Lores of Magic its Wizard may also know, by lower-case name
    * (Da Hag's Brew: "lore of troll magic") */
   magic?: string[];
+  /** Its bearer's unit marches near an enemy with no Leadership test */
+  marchesFreely?: true;
   /** Its bearer's unit re-rolls natural 1s on Flee rolls */
   fleeRerollOnes?: true;
   /** Who its bearer may join (the Virtue of Empathy: peasants) */

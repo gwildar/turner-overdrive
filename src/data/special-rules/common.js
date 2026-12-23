@@ -122,6 +122,7 @@ const RULES = [
   {
     id: "drilled",
     displayName: "Drilled",
+    marchesFreely: true,
     description:
       'Free "redress the ranks" before moving. Can march within 8" of enemy without Ld test. Characters joining the unit gain Drilled.',
     phases: [{ subPhaseId: "remaining-moves", yourTurnOnly: true }],

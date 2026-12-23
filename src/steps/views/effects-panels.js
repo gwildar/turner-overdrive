@@ -337,6 +337,7 @@ export function bindEffectControls(rerender) {
           name: `${e.name} (${choice[0]})`,
           effect: choice[1],
           ...(choice[2]?.moves ? { moves: true } : {}),
+          ...(e.wholeUnit || choice[2]?.wholeUnit ? { wholeUnit: true } : {}),
         });
       rerender();
     }),

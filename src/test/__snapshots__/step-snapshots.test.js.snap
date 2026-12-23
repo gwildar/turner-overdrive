@@ -15,7 +15,7 @@ exports[`bretonnian-exiles > your turn 1`] = `
 ## strategy / rally 1c0a2806e70dccf0
 ## movement / declare-charges 71bec11d34a1ab58
 ## movement / compulsory-moves 0aa8b254951cd654
-## movement / remaining-moves 3379e20369f5d8af
+## movement / remaining-moves 09334e5221ceeb8c
 ## shooting / shoot f230390c3ca095ce
 ## shooting / reserve-moves a962727ffb7411b9
 ## combat / choose-fight 964bb0443420a26d
@@ -37,7 +37,7 @@ exports[`de-renegade > your turn 1`] = `
 ## strategy / rally 05b4f7d846de990a
 ## movement / declare-charges 79a8a20bfc69e600
 ## movement / compulsory-moves b209cdd83b85ba7f
-## movement / remaining-moves 0acb143566a274e5
+## movement / remaining-moves 66c18f3b58442d5c
 ## shooting / shoot 0d586c56e7076e70
 ## shooting / reserve-moves 0dbc2ac446e89cfc
 ## combat / choose-fight c49f4ad777b8f680
@@ -59,7 +59,7 @@ exports[`dwarfs-runes > your turn 1`] = `
 ## strategy / rally 38863a39602f4627
 ## movement / declare-charges c9d4502da4683c8b
 ## movement / compulsory-moves 97fb3363ff994321
-## movement / remaining-moves 5976019da2065194
+## movement / remaining-moves 3297deda53987a28
 ## shooting / shoot 4b947a892b9336a0
 ## shooting / reserve-moves e8a8818f5f406889
 ## combat / choose-fight 1a696ecd8cce2750
@@ -81,7 +81,7 @@ exports[`empire-grand-army > your turn 1`] = `
 ## strategy / rally 611d73c58391d646
 ## movement / declare-charges f77ddf4ae1632bee
 ## movement / compulsory-moves 75798a07f9366e94
-## movement / remaining-moves 05d8857c2902fe97
+## movement / remaining-moves 6448e27254def1b0
 ## shooting / shoot b42499561a45798e
 ## shooting / reserve-moves 37d1999df518ac59
 ## combat / choose-fight 91cb0d94375abd75
@@ -103,7 +103,7 @@ exports[`high-elf-realms > your turn 1`] = `
 ## strategy / rally e818dd3fba8e232d
 ## movement / declare-charges 8d4543c0e0073d35
 ## movement / compulsory-moves 6d3f00282a671385
-## movement / remaining-moves ebaa5cf3ee00d2fd
+## movement / remaining-moves 54a34f7d13af9fbc
 ## shooting / shoot 518d451f0d8db7f0
 ## shooting / reserve-moves b74dfebe5db515c3
 ## combat / choose-fight a9ffce2a705fcaae
@@ -125,7 +125,7 @@ exports[`lizardmen > your turn 1`] = `
 ## strategy / rally 396859d84ea93c9c
 ## movement / declare-charges f2b933f033b59e0a
 ## movement / compulsory-moves 42e83aed4f7e7db3
-## movement / remaining-moves 9bb9ac35b2c583c9
+## movement / remaining-moves 9d88c2d301c4a953
 ## shooting / shoot 9d62ee09c9c996fe
 ## shooting / reserve-moves 17997e4c1e2fa047
 ## combat / choose-fight 0f82022aae13a0f7
@@ -147,7 +147,7 @@ exports[`ogre-kingdoms > your turn 1`] = `
 ## strategy / rally 70b4f46fa1ef7ca3
 ## movement / declare-charges eaeeff237e9f879f
 ## movement / compulsory-moves 53a40f2c91eaab18
-## movement / remaining-moves df971879409a3e7e
+## movement / remaining-moves 0d1a46ed5bd67c08
 ## shooting / shoot e434e1792087779c
 ## shooting / reserve-moves 2cbdce684169351d
 ## combat / choose-fight 7350cc06bb6a1e3d
@@ -169,7 +169,7 @@ exports[`trolls > your turn 1`] = `
 ## strategy / rally 75bdbc322f5278a1
 ## movement / declare-charges 8752998db42b5dad
 ## movement / compulsory-moves 2a39a48a2cffcda7
-## movement / remaining-moves c37efb26d769d9c7
+## movement / remaining-moves a50d356248db9504
 ## shooting / shoot e382c2a1ef70c299
 ## shooting / reserve-moves c1f24ea3f2fe21e0
 ## combat / choose-fight 2181a84d0b48be5f
@@ -191,7 +191,7 @@ exports[`warriors-of-chaos > your turn 1`] = `
 ## strategy / rally cfa9db8a901bdcd2
 ## movement / declare-charges e6535aaf274d3250
 ## movement / compulsory-moves b2b4a02b1dbbb147
-## movement / remaining-moves b5655b4b246cdb52
+## movement / remaining-moves b0b61e145ad28133
 ## shooting / shoot e4008a123c547635
 ## shooting / reserve-moves fb766a3c33c782b8
 ## combat / choose-fight 6c4a9b829af011ea
@@ -213,7 +213,7 @@ exports[`wood-elves > your turn 1`] = `
 ## strategy / rally 8778137b16e642f7
 ## movement / declare-charges 6bf1bb2689610307
 ## movement / compulsory-moves 76c98ee4182be4a7
-## movement / remaining-moves 7deec36a7bde8a04
+## movement / remaining-moves 949d9d55a8457b51
 ## shooting / shoot 8a69d53cc070ef99
 ## shooting / reserve-moves 551b6dd936d069ca
 ## combat / choose-fight 40427e5561e9b590

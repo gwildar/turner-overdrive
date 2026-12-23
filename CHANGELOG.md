@@ -3,6 +3,13 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.48.1 (2026-12-23)
+
+### Fixes
+
+- A Wizard with an Arcane Familiar can take one of their army's signature spells.
+- Chaos, Chosen Chaos and Gorebeast Chariots: the beasts fight with a plain hand weapon, and only the crew have Ensorcelled Weapons.
+
 ## 5.48.0 (2026-12-23)
 
 ### New

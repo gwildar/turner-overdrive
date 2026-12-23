@@ -37,7 +37,6 @@ export function deriveSpellSelectionMode(magicItems, specialRules, version) {
   return {
     canChoose: effects.some((e) => e.free),
     loreCount: Math.max(1, ...effects.map((e) => e.loreCount ?? 1)),
-    noArmySpells: effects.some((e) => e.noArmySpells),
     wizardingHat: effects.some((e) => e.hat),
     maxSpells: counts.length ? Math.min(...counts) : null,
     extraSpells: effects.reduce((n, e) => n + (e.extra ?? 0), 0),

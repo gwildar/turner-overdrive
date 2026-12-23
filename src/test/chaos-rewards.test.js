@@ -190,3 +190,16 @@ describe("the combat card shows the rewards taken", () => {
     expect(ap([{ roll: 4, d3: 2 }])).toBe((parseInt(sword.ap) || 0) - 2);
   });
 });
+
+describe("a Champion of Ruin's Ensorcelled Weapons", () => {
+  it("on a Chaos Chariot: his and the crew's, not the Chaos Steeds'", () => {
+    const { champion } = heralds(0, "Chaos Chariot");
+    expect(
+      champion.fighters?.map((f) => [f.role, f.weapons.map((w) => w.name)]),
+    ).toEqual([
+      ["rider", ["Ensorcelled Weapon"]],
+      ["crew", ["Ensorcelled Weapon", "Halberd"]],
+      ["crew", ["Hand Weapon"]],
+    ]);
+  });
+});

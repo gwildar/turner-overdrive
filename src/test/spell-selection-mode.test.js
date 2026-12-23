@@ -23,7 +23,6 @@ const modeOf = (
 const NONE = {
   canChoose: false,
   loreCount: 1,
-  noArmySpells: false,
   wizardingHat: false,
   maxSpells: null,
   extraSpells: 0,
@@ -50,7 +49,6 @@ describe("deriveSpellSelectionMode: from the items' and rules' spells", () => {
     expect(modeOf(["Arcane Familiar"])).toEqual({
       ...NONE,
       loreCount: 2,
-      noArmySpells: true,
       badge: "Arcane Familiar",
     });
   });

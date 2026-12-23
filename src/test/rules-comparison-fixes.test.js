@@ -16,6 +16,7 @@ import { bbToList } from "../parsers/from-battle-builder.js";
 import { findAnyRule } from "../data/special-rules.js";
 import { saveSupplementVersion } from "../state.js";
 import { startGame, combatCardText } from "./helpers.js";
+import warriorsOfChaos from "../data/units/warriors-of-chaos.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { itemShownAt } from "../core/rules/items.js";
 import { currentGame } from "../state.js";
@@ -137,6 +138,31 @@ describe("from the rules comparison (npm run compare:rules)", () => {
       ap: "-1",
       magicalAttacks: true,
     });
+  });
+
+  it("Ensorcelled Weapons: a chariot's crew have them, its beasts hooves", () => {
+    for (const [id, crew, beast] of [
+      ["chaos-chariot", "Chaos Charioteer (x2)", "Chaos Steed (x2)"],
+      ["chosen-chaos-chariot", "Chosen Charioteer (x2)", "Chaos Steed (x2)"],
+      ["gorebeast-chariot", "Chaos Charioteer (x2)", "Gorebeast (x1)"],
+    ]) {
+      const { shared, stats } = /** @type {any} */ (warriorsOfChaos)[id];
+      const fighters = defined(
+        fightersOf(
+          /** @type {any} */ ({
+            id: `${id}.1`,
+            stats: stats.map((/** @type {any} */ s) => ({ ...shared, ...s })),
+            specialRules: [{ id: "ensorcelled weapons" }],
+            magicItems: [],
+            weapons: [],
+          }),
+        ),
+      ).fighters;
+      const weaponsOf = (/** @type {string} */ name) =>
+        fighters.find((f) => f.name === name)?.weapons.map((w) => w.name);
+      expect(weaponsOf(crew), id).toContain("Ensorcelled Weapon");
+      expect(weaponsOf(beast), id).toEqual(["Hand Weapon"]);
+    }
   });
 
   it("Deepwood Ambush names the Gargantuan Treemen Ancients", () => {

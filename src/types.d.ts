@@ -175,6 +175,8 @@ export interface MountCrew {
   s: string;
   a: string;
   equipment: string[];
+  /** It draws the chariot (Chaos Steeds) */
+  beast: boolean;
 }
 
 /** How a mount changes its rider: see mountKindOf() in parsers/resolve.js. */
@@ -241,8 +243,6 @@ export interface SpellsEffect {
   free?: true;
   /** How many lores it knows spells from at once (Arcane Familiar: 2) */
   loreCount?: number;
-  /** Its army's signature spells aren't offered (Arcane Familiar) */
-  noArmySpells?: true;
   /** Makes a non-Wizard a Level 1 Wizard of one lore (Wizarding Hat) */
   hat?: true;
   /** Its lores, in place of the list's (Cursed Coven) */
@@ -258,8 +258,6 @@ export interface SpellSelectionMode {
   canChoose: boolean;
   /** How many of its lores it knows spells from (Arcane Familiar: 2). */
   loreCount: number;
-  /** Its army's signature spells aren't offered (Arcane Familiar). */
-  noArmySpells: boolean;
   /** Wizarding Hat: one spell from any lore, plus any signature spell. */
   wizardingHat: boolean;
   /** Cursed Coven: only one spell. */
@@ -535,6 +533,8 @@ export interface CrewProfile {
   s: string | number;
   a: string | number;
   weapons: (CombatWeapon | ResolvedWeapon)[];
+  /** It draws the chariot (Chaos Steeds): no rule for the crew's weapons */
+  beast?: boolean;
 }
 
 /** A champion (Lordling, Herald…) on a unit's combat card. */

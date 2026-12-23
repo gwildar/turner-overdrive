@@ -289,3 +289,15 @@ const MOVING_SPELLS = new Set([
  * @param {string} name
  */
 export const spellMoves = (name) => MOVING_SPELLS.has(name);
+
+/** Range Self, but on one unit in Command range (or all, on a high roll) */
+const UNIT_IN_COMMAND = new Set([
+  "Hellish Vigour",
+  "Khsar's Incantation of the Desert Wind",
+]);
+
+/**
+ * Whether a spell with range Self goes on a unit you pick
+ * @param {string} name
+ */
+export const spellPicksUnit = (name) => UNIT_IN_COMMAND.has(name);

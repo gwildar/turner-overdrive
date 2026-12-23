@@ -103,13 +103,17 @@ function lookOf(/** @type {import("./types").Control} */ c) {
   return "border-wh-red text-wh-red bg-wh-red/10";
 }
 
+const CHEVRON = `<svg aria-hidden="true" viewBox="0 0 10 6" class="w-2 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>`;
+
 /**
  * A button, with its hooks; a note after it ("lost")
  * @param {import("./types").Control} c
  */
 function control(c) {
+  // the device's own list, unseen over a button's face (iOS zooms into a
+  // list whose text is as small as a button's)
   if (c.options)
-    return `<select ${hooks(c.data)} aria-label="${escapeAttr(c.label)}" class="bg-wh-card border border-wh-border text-wh-text rounded px-1 py-0.5 text-xs max-w-[12rem]">${c.options.map((o) => `<option value="${escapeAttr(o.value)}"${o.selected ? " selected" : ""}>${o.label}</option>`).join("")}</select>`;
+    return `<span class="relative inline-flex items-center gap-1.5 px-2 h-6 rounded border text-[11px] focus-within:ring-1 focus-within:ring-wh-accent ${lookOf(c)}"><span aria-hidden="true">${c.face}</span>${CHEVRON}<select ${hooks(c.data)} aria-label="${escapeAttr(c.label)}" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-wh-text bg-wh-card">${c.options.map((o) => `<option value="${escapeAttr(o.value)}"${o.selected ? " selected" : ""}>${o.label}</option>`).join("")}</select></span>`;
   const btn = `<button type="button" ${hooks(c.data)}${c.pressed != null ? ` aria-pressed="${c.pressed}"` : ""}${c.title ? ` title="${escapeAttr(c.title)}"` : ""} class="px-2 h-6 rounded border text-[11px] ${lookOf(c)}">${c.label}</button>`;
   return c.note
     ? `<span class="inline-flex items-center gap-2">${btn}<span class="text-[10px] text-wh-muted">${c.note}</span></span>`

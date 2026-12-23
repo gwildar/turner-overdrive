@@ -392,7 +392,7 @@ describe("Magic", () => {
     expect(oaken?.controls[0].label).toBe("Cast?");
   });
 
-  it("a spell cast on another unit is a dropdown of units", () => {
+  it("a spell cast on another unit is a button that opens a list of units", () => {
     const army = loadArmy("bretonnian-exiles");
     const wiz = army.units.find((u) => u.name === "Outcast Wizard");
     if (!wiz) throw new Error("no wizard");
@@ -405,6 +405,8 @@ describe("Magic", () => {
     expect(c.options?.[0]).toEqual({ value: "", label: "Not cast" });
     expect(c.options).toHaveLength(army.units.length + 1);
     expect(c.data).toHaveProperty("effectTarget");
+    // as a spell cast on itself looks
+    expect([c.face, c.pressed, c.look]).toEqual(["Cast?", false, "on"]);
   });
 
   it("your opponent's turn: a Wizard's dispel line; Magic Resistance a pill", () => {

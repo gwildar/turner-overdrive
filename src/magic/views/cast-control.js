@@ -1,7 +1,7 @@
 /**
  * A spell's Cast control: tapped, it records the spell's effect on its target
  */
-import { spellMoves } from "../../data/spell-effects.js";
+import { spellMoves, spellPicksUnit } from "../../data/spell-effects.js";
 
 import { plainLabel } from "../../utils/unit-name.js";
 
@@ -31,24 +31,28 @@ export function spellCastControl(army, caster, spell, until) {
     ...(spellMoves(spell.name) ? { moves: true } : {}),
   };
   // on the caster and their unit
-  const onSelf = /^self$/i.test(spell.range ?? "");
-  if (onSelf) {
-    const on = Boolean(current);
+  const onSelf =
+    /^self$/i.test(spell.range ?? "") && !spellPicksUnit(spell.name);
+  const on = Boolean(current);
+  const face = on ? "Cast ✓" : "Cast?";
+  if (onSelf)
     return {
-      label: on ? "Cast ✓" : "Cast?",
+      label: face,
       data: { effectToggle: JSON.stringify({ ...base, unitId: caster.id }) },
       pressed: on,
       look: "on",
     };
-  }
   return {
     label: `${spell.name}: cast on`,
+    face,
+    pressed: on,
+    look: "on",
     data: { effectTarget: JSON.stringify(base) },
     options: [
       { value: "", label: "Not cast" },
       ...army.units.map((u) => ({
         value: u.id,
-        label: `Cast on ${plainLabel(u)}`,
+        label: plainLabel(u),
         selected: current?.unitId === u.id,
       })),
     ],
@@ -61,7 +65,8 @@ export function spellCastControl(army, caster, spell, until) {
  */
 function shortEffect(text) {
   return text
-    .replace(/^\s*remains in play\.\s*/i, "")
-    .replace(/^\s*until your next start of turn:\s*/i, "")
+    .replace(/^\s*(\w+ only\.\s*)?remains in play\.\s*/i, "")
+    .replace(/^\s*until (the end of )?your next start of turn:\s*/i, "")
+    .replace(/^\s*(end of|this) turn:\s*/i, "")
     .trim();
 }

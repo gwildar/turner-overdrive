@@ -84,7 +84,9 @@ export interface Control {
   look?: "on" | "good" | "warn" | "danger" | "lost" | "pending";
   title?: string;
   note?: string;
-  /** A choice: drawn as a dropdown, its value one of these */
+  /** What a choice's button says ("Cast?"); its label is for screen readers */
+  face?: string;
+  /** A choice, its value one of these: a button that opens the list */
   options?: { value: string; label: string; selected?: boolean }[];
 }
 

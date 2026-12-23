@@ -480,7 +480,9 @@ describe("Army library screen", () => {
   });
 
   describe("when something fails", () => {
-    const settle = () => new Promise((r) => setTimeout(r, 50));
+    /** The error on the screen, once the click's async work shows it (not a
+     * fixed time: a busy machine takes longer) */
+    const error = () => vi.waitFor(() => find(getApp(), "#library-error"));
 
     it("a saved army that can't be loaded says so on the screen; nothing changes", async () => {
       const a = await addArmy(woodElves);
@@ -489,10 +491,7 @@ describe("Army library screen", () => {
       vi.spyOn(Nav, "navigate").mockImplementation(() => {});
       await renderLibraryScreen();
       find(getApp(), `[data-army-id="${bad.id}"] [data-play]`).click();
-      await settle();
-      expect(find(getApp(), "#library-error").textContent).toContain(
-        "couldn't be loaded",
-      );
+      expect((await error()).textContent).toContain("couldn't be loaded");
       expect(getActiveLibraryId()).toBe(a.id);
       expect(Nav.navigate).not.toHaveBeenCalled();
     });
@@ -502,8 +501,7 @@ describe("Army library screen", () => {
       vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
       await renderLibraryScreen();
       find(getApp(), `[data-army-id="${bad.id}"] [data-play]`).click();
-      await settle();
-      expect(find(getApp(), "#library-error").textContent).toContain(
+      expect((await error()).textContent).toContain(
         "Try again with a connection",
       );
     });
@@ -517,8 +515,7 @@ describe("Army library screen", () => {
         getApp(),
         `[data-army-id="${a.id}"] [data-menu] [data-rename]`,
       ).click();
-      await settle();
-      expect(getApp().querySelector("#library-error")).toBeTruthy();
+      expect(await error()).toBeTruthy();
     });
 
     it("without the browser database, the upload box still shows and uploads still play", async () => {

@@ -269,14 +269,17 @@ export function itemBuffs(unit) {
 
 /**
  * How long a spell's effect lasts, from its text ("Until your next Start
- * of Turn: …", "Remains in Play. …"), or null for one that doesn't last
+ * of Turn: …", "End of turn: …", "Remains in Play. …"), or null for one that doesn't last
  * @param {string} effect
  * @returns {"turn" | "next-start" | "dispelled" | null}
  */
 export function spellDuration(effect) {
   if (!effect) return null;
-  if (/^\s*remains in play/i.test(effect)) return "dispelled";
-  if (/until your next start of turn/i.test(effect)) return "next-start";
-  if (/until the end of (the|this) turn/i.test(effect)) return "turn";
+  // "Nurgle only. Remains in Play."
+  if (/^\s*(\w+ only\.\s*)?remains in play/i.test(effect)) return "dispelled";
+  if (/until (the end of )?your next start of turn/i.test(effect))
+    return "next-start";
+  if (/^\s*(end of|this) turn:|until the end of (the|this) turn/i.test(effect))
+    return "turn";
   return null;
 }

@@ -20,6 +20,7 @@ import { getSpellTypeLabel } from "../../data/spells.js";
 import { markShown } from "../../core/views/chip-coverage.js";
 import { joinedCharacters } from "../../core/rules/characters.js";
 import { getCasters } from "../../army.js";
+import { targetLines } from "../../core/views/target-line.js";
 import { spellCastControl } from "./cast-control.js";
 import { spellDuration } from "../../data/buffs.js";
 import { wizardryText } from "./wizardry.js";
@@ -100,7 +101,14 @@ function casterRow(army, stepId, { unit, spells, extras }) {
         ]),
   ];
   const entries = [
-    ...spells.map((s) => spellEntry(s, control(s))),
+    ...spells.map((s) => {
+      const cast = control(s);
+      const entry = spellEntry(s, cast);
+      return {
+        ...entry,
+        notes: [...(entry.notes ?? []), ...targetLines(cast)],
+      };
+    }),
     ...extras.map((e) => ({
       title: e.name,
       icon: "\u2726",

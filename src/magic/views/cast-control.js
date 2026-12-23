@@ -32,23 +32,26 @@ export function spellCastControl(army, caster, spell, until) {
   };
   // on the caster and their unit
   const onSelf = /^self$/i.test(spell.range ?? "");
-  if (onSelf) {
-    const on = Boolean(current);
+  const on = Boolean(current);
+  const face = on ? "Cast ✓" : "Cast?";
+  if (onSelf)
     return {
-      label: on ? "Cast ✓" : "Cast?",
+      label: face,
       data: { effectToggle: JSON.stringify({ ...base, unitId: caster.id }) },
       pressed: on,
       look: "on",
     };
-  }
   return {
     label: `${spell.name}: cast on`,
+    face,
+    pressed: on,
+    look: "on",
     data: { effectTarget: JSON.stringify(base) },
     options: [
       { value: "", label: "Not cast" },
       ...army.units.map((u) => ({
         value: u.id,
-        label: `Cast on ${plainLabel(u)}`,
+        label: plainLabel(u),
         selected: current?.unitId === u.id,
       })),
     ],

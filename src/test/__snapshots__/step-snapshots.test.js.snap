@@ -77,7 +77,7 @@ exports[`empire-grand-army > the opponent's turn 1`] = `
 exports[`empire-grand-army > your turn 1`] = `
 "## strategy / start-of-turn acc03486e846f89d
 ## strategy / command ec24039dcc47718c
-## strategy / conjuration 9d84f7b9ecd2fc2d
+## strategy / conjuration acf5b801da761ffc
 ## strategy / rally 611d73c58391d646
 ## movement / declare-charges f77ddf4ae1632bee
 ## movement / compulsory-moves c745bed3afe09af3
@@ -121,7 +121,7 @@ exports[`lizardmen > the opponent's turn 1`] = `
 exports[`lizardmen > your turn 1`] = `
 "## strategy / start-of-turn 3898be737c3b4564
 ## strategy / command e9c390a983d85122
-## strategy / conjuration 09f94986e0684776
+## strategy / conjuration 23984b7e3b153206
 ## strategy / rally 396859d84ea93c9c
 ## movement / declare-charges f2b933f033b59e0a
 ## movement / compulsory-moves 9c75aad414811f9c

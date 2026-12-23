@@ -18,6 +18,7 @@ import { plainLabel } from "../../utils/unit-name.js";
 import { joinedCharacters } from "../../core/rules/characters.js";
 import { findRule } from "../../data/special-rules.js";
 import { plainChip } from "../../core/rules/step-chips.js";
+import { targetLines } from "../../core/views/target-line.js";
 import { claimChip } from "../../core/views/chip-coverage.js";
 
 import {
@@ -114,7 +115,7 @@ function abilitiesView(army, table, { title, intro }, extra = () => []) {
 }
 
 /**
- * What a toggle says: a test failed, an item used, a spell cast, or a test
+ * What a control says: a test failed, an item used, a roll made, or a test
  * passed
  * @param {string | undefined} test
  * @param {boolean} on
@@ -127,7 +128,9 @@ function toggleLabel(test, on, asleep = false) {
       ? ["Failed", "\u2717"]
       : test === "used"
         ? ["Used", "\u2713"]
-        : ["Passed", "\u2713"];
+        : test === "rolled"
+          ? ["Rolled", "\u2713"]
+          : ["Passed", "\u2713"];
   return on ? `${word} ${mark}` : `${word}?`;
 }
 
@@ -148,9 +151,17 @@ const isRoll = (/** @type {import("../../data/buffs.js").Buff} */ b) =>
  * @returns {import("../../widgets/types").Control}
  */
 function abilityControl(army, unit, buff, { name, base, current }) {
+  const on = Boolean(current);
+  // a list's button, as a toggle looks
+  const choice = {
+    face: toggleLabel(isRoll(buff) ? "rolled" : buff.test, on),
+    pressed: on,
+    look: /** @type {const} */ ("good"),
+  };
   if (buff.target === "other") {
     // the unit it goes on
     return {
+      ...choice,
       label: `${name}: target unit`,
       data: {
         effectTarget: JSON.stringify({ ...base, name, effect: buff.effect }),
@@ -169,6 +180,7 @@ function abilityControl(army, unit, buff, { name, base, current }) {
   } else if (buff.choices) {
     const choices = buff.choices;
     return {
+      ...choice,
       label: `${name}: bonus`,
       data: {
         effectChoice: JSON.stringify({
@@ -192,7 +204,6 @@ function abilityControl(army, unit, buff, { name, base, current }) {
       ],
     };
   } else {
-    const on = Boolean(current);
     return {
       label: toggleLabel(buff.test, on, buff.asleep),
       data: {
@@ -244,7 +255,11 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
     chips: chip ? [chip] : [],
     lines: chip ? [] : [{ text: name }],
     bands: [
-      { kind: "controls", controls: [control], lines: [] },
+      {
+        kind: "controls",
+        controls: [control],
+        lines: buff.target === "other" ? targetLines(control) : [],
+      },
       ...(current
         ? [{ kind: /** @type {const} */ ("effects"), effects: [current] }]
         : []),

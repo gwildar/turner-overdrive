@@ -4,6 +4,8 @@ import { addCombatProfile } from "../parsers/derive.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { isActive, withEffect, activeEffects } from "../core/rules/effects.js";
 import { spellCastControl } from "../magic/views/cast-control.js";
+import { targetLines } from "../core/views/target-line.js";
+import { plainLabel } from "../utils/unit-name.js";
 import { spellDuration } from "../data/buffs.js";
 import {
   saveRound,
@@ -562,4 +564,75 @@ it("an effect isn't shown on a turn before the one it was recorded in", () => {
   expect(
     isActive(defined(ward), { ...opponentsTurn, isOpponentTurn: false }),
   ).toBe(false);
+});
+
+/** The list on the page for a spell or an ability, by its name */
+const listFor = (/** @type {string} */ name) =>
+  /** @type {HTMLSelectElement} */ (
+    defined(
+      findAll(getApp(), "select[data-effect-target]").find((el) =>
+        defined(el.dataset.effectTarget).includes(name),
+      ),
+    )
+  );
+
+/** Choose one in a list, as a tap would; the button around it afterwards
+ * @param {string} name @param {number} index */
+function choose(name, index) {
+  const list = listFor(name);
+  const label = list.options[index].textContent;
+  list.selectedIndex = index;
+  list.dispatchEvent(new Event("change"));
+  return { button: defined(listFor(name).parentElement).textContent, label };
+}
+
+it("a spell cast on a unit: the button says Cast ✓, the unit named under it", () => {
+  saveCharacterAssignments({});
+  const army = loadArmy("bretonnian-exiles");
+  const wizard = defined(army.units.find((u) => u.name === "Outcast Wizard"));
+  startGame(army);
+  const cast = (/** @type {string | undefined} */ unitId) => {
+    if (unitId)
+      saveActiveEffects(
+        withEffect(
+          {
+            source: "spell",
+            ownerId: wizard.id,
+            unitId,
+            name: "Test",
+            effect: "Fly",
+            until: "dispelled",
+          },
+          currentGame(),
+        ),
+      );
+    return spellCastControl(
+      army,
+      wizard,
+      { name: "Test", range: '12"' },
+      "turn",
+    );
+  };
+  expect(targetLines(cast(undefined))).toEqual([]);
+  const on = cast(army.units[1].id);
+  expect([on.face, on.pressed]).toEqual(["Cast ✓", true]);
+  expect(targetLines(on)).toEqual([
+    { text: `On: ${plainLabel(army.units[1])}`, tint: "magic" },
+  ]);
+});
+
+it("an ability on another unit: the button says so, the unit named under it", () => {
+  saveCharacterAssignments({});
+  const army = loadArmy("de-renegade-draft");
+  startGame(army);
+  savePhaseIndex(all.findIndex((s) => s.subPhase.id === "command"));
+  renderGameScreen(army);
+  expect(defined(listFor("Goad Beast").parentElement).textContent).toContain(
+    "Passed?",
+  );
+  const { button, label } = choose("Goad Beast", 1);
+  expect(button).toContain("Passed ✓");
+  expect(getApp().textContent).toContain(`On: ${label}`);
+  choose("Goad Beast", 0);
+  expect(getApp().textContent).not.toContain(`On: ${label}`);
 });

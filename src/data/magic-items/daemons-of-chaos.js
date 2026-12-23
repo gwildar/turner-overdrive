@@ -37,6 +37,7 @@ const ITEMS = [
     points: 60,
     effect: `When calculating its combat result, a unit carrying the Banner of Unholy Victory may claim an additional bonus of +D3 combat result points.`,
     phases: ["combat"],
+    combatResNote: "+D3",
   },
   {
     name: `Standard of Chaotic Glory`,

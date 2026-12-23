@@ -342,6 +342,9 @@ export interface MagicItem {
   strengthMod?: string;
   impactHits?: string;
   combatResBonus?: number;
+  /** A combat result bonus that depends on the fight ("+D3", "+1 on a turn
+   * it charged"): listed, not counted */
+  combatResNote?: string;
   chargeMod?: ChargeMod;
   grantsRules?: string[];
   removesRules?: string[];

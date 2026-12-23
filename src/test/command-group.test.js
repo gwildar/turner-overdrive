@@ -85,5 +85,7 @@ describe("a unit's command group on its combat card", () => {
     expect(sheet).toContain("Total");
     expect(sheet).toMatch(/flank/i);
     expect(sheet).toMatch(/draw/i);
+    // Knights aren't Massed Infantry
+    expect(sheet).not.toContain("Massed Infantry");
   });
 });

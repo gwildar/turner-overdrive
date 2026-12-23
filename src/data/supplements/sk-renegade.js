@@ -1031,6 +1031,7 @@ const SUPPLEMENT = {
       points: 40,
       effect: "Unit claims +D3 additional combat result points.",
       phases: ["combat"],
+      combatResNote: "+D3",
     },
     {
       name: "Dwarf Hide Banner",

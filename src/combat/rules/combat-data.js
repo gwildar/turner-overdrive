@@ -24,7 +24,12 @@ import {
   formationsOf,
   characterFormation,
 } from "../../core/rules/formations.js";
-import { mainProfile, isCharacter } from "../../utils/unit-profile.js";
+import {
+  mainProfile,
+  isCharacter,
+  troopTypeOf,
+} from "../../utils/unit-profile.js";
+import { troopTypeEntry } from "../../data/troop-types.js";
 
 /**
  * What a unit carries into combat, worked out when the army was read (or
@@ -219,7 +224,7 @@ export function warbandLd(unit, ld, formation) {
 /**
  * A unit's static combat result bonus: Close Order (10+ Unit Strength), a
  * standard, the Battle Standard (when the BSB is with it), and items that add to combat result (its joined characters'
- * too); and whether it has a musician (which counts when the result is a
+ * too); what it may add in the fight; and whether it has a musician (which counts when the result is a
  * draw). Characters and ridden monsters get no Close Order bonus.
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} joined - characters with the unit
@@ -254,13 +259,19 @@ export function staticCombatResult(unit, joined, unitStrength, game) {
     bonuses.push("Battle Standard +1");
     total += 1;
   }
+  const extras = troopTypeEntry(troopTypeOf(unit))?.massedInfantry
+    ? ["Massed Infantry: +1 if your side has the higher Unit Strength"]
+    : [];
   for (const model of [unit, ...joined])
-    for (const item of model.magicItems || [])
+    for (const item of model.magicItems || []) {
       if (item.combatResBonus) {
         bonuses.push(`${item.name} +${item.combatResBonus}`);
         total += item.combatResBonus;
       }
-  return { total, bonuses, musician: Boolean(unit.hasMusician) };
+      if (item.combatResNote)
+        extras.push(`${item.name}: ${item.combatResNote}`);
+    }
+  return { total, bonuses, extras, musician: Boolean(unit.hasMusician) };
 }
 
 /**

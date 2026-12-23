@@ -319,6 +319,7 @@ const ITEMS = [
     effect:
       "When calculating combat result, a unit carrying this banner may claim an additional +2 combat result points.",
     phases: ["combat"],
+    combatResBonus: 2,
   },
   {
     name: "Dragon's Eye Banner",

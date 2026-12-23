@@ -249,6 +249,7 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
     ownerId: unit.id,
     until: buff.until,
     ...(buff.moves ? { moves: true } : {}),
+    ...(buff.wholeUnit ? { wholeUnit: true } : {}),
   };
   const control = abilityControl(army, unit, buff, { name, base, current });
   return rowOf(unit, {

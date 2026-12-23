@@ -1,7 +1,11 @@
 /**
  * A spell's Cast control: tapped, it records the spell's effect on its target
  */
-import { spellMoves, spellPicksUnit } from "../../data/spell-effects.js";
+import {
+  spellMoves,
+  spellOnUnit,
+  spellPicksUnit,
+} from "../../data/spell-effects.js";
 
 import { plainLabel } from "../../utils/unit-name.js";
 
@@ -29,6 +33,7 @@ export function spellCastControl(army, caster, spell, until) {
     effect: shortEffect(spell.effect ?? ""),
     until,
     ...(spellMoves(spell.name) ? { moves: true } : {}),
+    ...(spellOnUnit(spell.name) ? { wholeUnit: true } : {}),
   };
   // on the caster and their unit
   const oneOrAll = spellPicksUnit(spell.name);

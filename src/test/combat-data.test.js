@@ -2,6 +2,7 @@ import { defined, testArmy, partial } from "./typed.js";
 import { addCombatProfile } from "../parsers/derive.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import { loadArmy } from "./helpers.js";
+import { findMagicItem } from "../data/magic-items.js";
 import { collectWeaponRows } from "../combat/rules/weapon-rows.js";
 import {
   buildCombatEntries,
@@ -125,6 +126,7 @@ describe("staticCombatResult", () => {
     expect(cr).toEqual({
       total: 3,
       bonuses: ["Close Order +1", "Standard +1", "War Banner +1"],
+      extras: [],
       musician: true,
     });
   });
@@ -162,7 +164,52 @@ describe("staticCombatResult", () => {
       undefined,
       currentGame(),
     );
-    expect(cr).toEqual({ total: 0, bonuses: [], musician: false });
+    expect(cr).toEqual({
+      total: 0,
+      bonuses: [],
+      extras: [],
+      musician: false,
+    });
+  });
+
+  it("Massed Infantry is for Regular and Heavy Infantry only", () => {
+    const extrasOf = (/** @type {import("../types").TroopType} */ type) =>
+      staticCombatResult(
+        unit({ stats: [partial({ Name: "x", troopType: [type] })] }),
+        [],
+        undefined,
+        currentGame(),
+      ).extras;
+    for (const type of /** @type {const} */ (["RI", "HI"]))
+      expect(extrasOf(type)).toEqual([
+        "Massed Infantry: +1 if your side has the higher Unit Strength",
+      ]);
+    for (const type of /** @type {const} */ (["MI", "HC", "Sw", "MCr"]))
+      expect(extrasOf(type)).toEqual([]);
+  });
+
+  it("an item's bonus that depends on the fight is listed, not counted", () => {
+    const cr = staticCombatResult(
+      unit({
+        magicItems: [partial({ name: "Battle Banner", combatResNote: "+D3" })],
+      }),
+      [],
+      undefined,
+      currentGame(),
+    );
+    expect(cr).toMatchObject({ total: 0, extras: ["Battle Banner: +D3"] });
+  });
+
+  it.each([
+    ["The Jade Banner", 2],
+    ["Rune of Battle", 1],
+    ["Stalwart Rune", 1],
+    ["Master Rune of Stromni Redbeard", 1],
+    ["Banner of the Wild Hunt", 1],
+    // only near a woodland
+    ["Banner of the Eternal Queen", undefined],
+  ])("%s adds %s to combat result", (name, bonus) => {
+    expect(defined(findMagicItem(name)).combatResBonus).toBe(bonus);
   });
 });
 

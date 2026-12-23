@@ -10,6 +10,8 @@
  * @property {{ perRank: number, max: number } | null} rankBonus - models a
  *   rank needs to count, and the most Rank Bonus; null: none
  * @property {"infantry" | "cavalry" | "chariot" | "monster" | "war-machine" | "swarm"} group
+ * @property {true} [massedInfantry] - +1 combat result for the side with the
+ *   higher Unit Strength (Massed Infantry)
  * @property {true} [separateRider] - rider and mount are separate models
  *   (rules for the rider only, like Elven Reflexes)
  * @property {string} [joiningRule] - the universal rule that limits joining:
@@ -26,12 +28,14 @@ export const TROOP_TYPES = {
     unitStrength: 1,
     rankBonus: { perRank: 5, max: 2 },
     group: "infantry",
+    massedInfantry: true,
   },
   HI: {
     name: "Heavy Infantry",
     unitStrength: 1,
     rankBonus: { perRank: 4, max: 2 },
     group: "infantry",
+    massedInfantry: true,
   },
   MI: {
     name: "Monstrous Infantry",

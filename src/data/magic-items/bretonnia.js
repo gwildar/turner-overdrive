@@ -517,6 +517,7 @@ const ITEMS = [
     effect:
       "Duke, Baron or Paladin only. +1 combat result bonus while the General is alive.",
     phases: ["combat"],
+    combatResNote: "+1 while the General is alive",
     subPhases: ["choose-fight"],
   },
   {

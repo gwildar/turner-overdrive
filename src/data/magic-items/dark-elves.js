@@ -162,6 +162,7 @@ const ITEMS = [
     effect:
       "When the unit carrying this standard charges into combat, it gains an additional +D3 bonus to its combat result during that turn.",
     phases: ["combat"],
+    combatResNote: "+D3 on a turn it charged",
   },
   {
     name: "Banner of Har Ganeth",

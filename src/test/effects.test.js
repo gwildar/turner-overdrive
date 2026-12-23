@@ -7,7 +7,8 @@ import { spellCastControl } from "../magic/views/cast-control.js";
 import { targetLines } from "../core/views/target-line.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { LORES } from "../data/spells.js";
-import { spellEffect } from "../data/spell-effects.js";
+import { spellEffect, spellOnUnit } from "../data/spell-effects.js";
+import { combatView } from "../combat/views/combat-card.js";
 import { spellDuration } from "../data/buffs.js";
 import {
   saveRound,
@@ -715,4 +716,74 @@ it("an ability on another unit: the button says so, the unit named under it", ()
   expect(getApp().textContent).toContain(`On: ${label}`);
   choose("Goad Beast", 0);
   expect(getApp().textContent).not.toContain(`On: ${label}`);
+});
+
+describe("an effect on a caster and their unit", () => {
+  /** @param {string} name */
+  const castInUnit = (name) => {
+    const army = loadArmy("bretonnian-exiles");
+    startGame(army);
+    saveFirstTurn("you");
+    const wizard = defined(army.units.find((u) => u.isCaster));
+    const host = defined(
+      army.units.find((u) => u.category === "core" && u.strength > 1),
+    );
+    saveCharacterAssignments({ [wizard.id]: host.id });
+    const spell = defined(
+      Object.values(LORES)
+        .flatMap((l) => l.spells)
+        .find((s) => s.name === name),
+    );
+    const { data } = spellCastControl(
+      army,
+      wizard,
+      { name, range: spell.range, effect: spellEffect(name) },
+      "turn",
+    );
+    saveActiveEffects(withEffect(JSON.parse(data.effectToggle), currentGame()));
+    const row = defined(combatView(army)).rows.find(
+      (r) => r.unitId === host.id,
+    );
+    const namesOf = (/** @type {any} */ r) =>
+      r.bands
+        .filter((/** @type {any} */ b) => b.kind === "effects")
+        .flatMap((/** @type {any} */ b) =>
+          b.effects.map((/** @type {any} */ e) => e.name),
+        );
+    return {
+      unit: namesOf(row),
+      caster: namesOf(
+        defined(
+          row?.joined.find((/** @type {any} */ c) => c.unitId === wizard.id),
+        ),
+      ),
+    };
+  };
+
+  it("shows on the unit's card, not under the caster", () => {
+    expect(castInUnit("Daemonic Vessel")).toEqual({
+      unit: ["Daemonic Vessel"],
+      caster: [],
+    });
+  });
+
+  it("stays under the caster when it's theirs alone", () => {
+    expect(castInUnit("Mantle of Ghorok")).toEqual({
+      unit: [],
+      caster: ["Mantle of Ghorok"],
+    });
+  });
+
+  it("every spell that names the caster's unit is one", () => {
+    const named = Object.values(LORES)
+      .flatMap((l) => l.spells)
+      .filter((s) =>
+        /caster(, their mount)? and (their )?(friendly )?units?\b/i.test(
+          spellEffect(s.name) ?? "",
+        ),
+      )
+      .map((s) => s.name);
+    expect(named).toContain("Daemonic Vessel");
+    expect(named.filter((n) => !spellOnUnit(n))).toEqual([]);
+  });
 });

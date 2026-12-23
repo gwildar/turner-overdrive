@@ -312,6 +312,8 @@ const ITEMS = [
     effect:
       "Gains Evasive and Flaming Attacks. Characters and Inner Circle Knights gain +1 combat result bonus when charging. Does not apply to mounts.",
     phases: ["combat", "shooting"],
+    combatResNote:
+      "+1 on a turn it charged (characters and Inner Circle Knights)",
   },
   {
     name: "Order of the Knights Panther",
@@ -396,6 +398,7 @@ const ITEMS = [
     effect:
       "Each unsaved wound caused by the bearer (not their mount) counts as 2 combat result points instead of 1.",
     phases: ["combat"],
+    combatResNote: "each unsaved wound its bearer causes counts as 2",
   },
   {
     name: "The Silver Horn",

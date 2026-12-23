@@ -509,6 +509,7 @@ const ITEMS = [
     effect:
       "Orion's Wild Hunt only. The unit gains +1 combat result bonus and may re-roll Pursuit rolls.",
     phases: ["combat"],
+    combatResBonus: 1,
   },
   {
     name: "Standard of Morning's Chill",
@@ -534,7 +535,7 @@ const ITEMS = [
     effect:
       'When within 6" of a woodland, the unit may claim an additional +1 combat result point.',
     phases: ["combat"],
-    combatResBonus: 1,
+    combatResNote: '+1 within 6" of a woodland',
   },
   {
     name: "Banner of Springtide",

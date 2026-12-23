@@ -118,3 +118,10 @@ export function unitEffects(army, unitId, only, game) {
 
 /** Effects that change how a unit moves (their spell or ability says so) */
 export const movesUnit = (/** @type {ActiveEffect} */ e) => Boolean(e.moves);
+
+/**
+ * Effects on the whole unit their owner is with, not the owner alone (their
+ * spell or ability says so)
+ */
+export const onWholeUnit = (/** @type {ActiveEffect} */ e) =>
+  Boolean(e.wholeUnit || e.all);

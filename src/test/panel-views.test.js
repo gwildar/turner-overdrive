@@ -387,6 +387,7 @@ describe("Magic", () => {
       name: "Oaken Shield",
       effect: "the caster and their unit 5+ Ward.",
       until: "next-start",
+      wholeUnit: true,
       unitId: row?.unitId,
     });
     expect(oaken?.controls[0].label).toBe("Cast?");

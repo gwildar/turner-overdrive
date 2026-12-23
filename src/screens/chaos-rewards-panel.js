@@ -44,7 +44,7 @@ function characterOf(unit, rewards, taken) {
       return [
         ...Object.keys(r?.statMods ?? {}),
         ...(r?.d3 === "A" ? ["A"] : []),
-        ...(r?.rules?.length ? ["Ld"] : []),
+        ...(r?.again === "Ld" ? ["Ld"] : []),
       ];
     }),
   );
@@ -57,7 +57,17 @@ function characterOf(unit, rewards, taken) {
     .filter((t) => rewardOf(t.roll)?.d3 === "AP")
     .reduce((n, t) => n + (t.d3 ?? 0), 0);
   const gained = [
-    ...new Set(taken.flatMap((t) => rewardOf(t.roll)?.rules ?? [])),
+    ...new Set(
+      taken.flatMap((t) => {
+        const r = rewardOf(t.roll);
+        // as taking it again leaves it
+        if (r?.again === "Regeneration")
+          return [`Regeneration (${unit.regen})`];
+        if (r?.again === "Impetuous test" && unit.impetuousLdMod)
+          return [`Impetuous (${unit.impetuousLdMod} Ld)`];
+        return r?.rules ?? [];
+      }),
+    ),
     ...(ap ? [`AP +${ap} in combat`] : []),
   ];
   const rows = rewards.rule.phases
@@ -66,11 +76,12 @@ function characterOf(unit, rewards, taken) {
       const roll = Number(row.roll);
       const [name, effect] = row.result.split(/:\s*/);
       const count = taken.filter((t) => t.roll === roll).length;
-      return `<button type="button" data-unit="${escapeHtml(unit.id)}" data-roll="${roll}"${rewardOf(roll)?.d3 ? " data-needs-d3" : ""} ${left <= 0 ? "disabled" : ""}
+      const reRoll = count > 0 && rewardOf(roll)?.once;
+      return `<button type="button" data-unit="${escapeHtml(unit.id)}" data-roll="${roll}"${rewardOf(roll)?.d3 ? " data-needs-d3" : ""} ${left <= 0 || reRoll ? "disabled" : ""}
         class="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] gap-3 items-center w-full text-left px-4 py-2 min-h-12 border-b border-wh-border disabled:opacity-45">
         <span class="font-mono font-bold text-wh-accent text-center">${roll}</span>
         <span class="text-sm text-wh-text">${escapeHtml(name)}<span class="block text-xs text-wh-muted">${escapeHtml(effect ?? "")}</span></span>
-        <span class="font-mono text-xs text-wh-purple">${count ? `×${count}` : ""}</span>
+        <span class="font-mono text-xs text-wh-purple">${reRoll ? "Re-roll" : count ? `×${count}` : ""}</span>
       </button>`;
     })
     .join("");

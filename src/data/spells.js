@@ -1050,6 +1050,7 @@ export const LORES = {
   "vortex-of-souls": {
     name: "Vortex of Souls",
     bound: true,
+    powerLevel: 2,
     spells: [
       {
         num: 1,
@@ -1070,6 +1071,7 @@ export const LORES = {
   "engine-of-the-gods": {
     name: "Engine of the Gods",
     bound: true,
+    powerLevel: 3,
     spells: [
       {
         num: 1,
@@ -1083,6 +1085,7 @@ export const LORES = {
   "solar-engine": {
     name: "Solar Engine",
     bound: true,
+    powerLevel: 2,
     spells: [
       {
         num: 1,

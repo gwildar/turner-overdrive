@@ -58,7 +58,9 @@ export function detectChargeMods(unit, mountData) {
  */
 export function chargeFlags(unit, joined) {
   // a unit that includes one or more Impetuous models (items grant it)
-  const impetuous = [unit, ...joined].some((m) => hasRuleWith(m, "impetuous"));
+  const models = [unit, ...joined];
+  const impetuous = models.some((m) => hasRuleWith(m, "impetuous"));
+  const ldMod = Math.min(...models.map((m) => m.impetuousLdMod ?? 0));
   /** @type {import("../../types").ChargeMod[]} */
   const flags = [];
   if (hasRuleWith(unit, "causesTerror"))
@@ -72,7 +74,7 @@ export function chargeFlags(unit, joined) {
   if (impetuous)
     flags.push({
       range: 0,
-      tag: "Impetuous",
+      tag: ldMod ? `Impetuous (${ldMod} Ld)` : "Impetuous",
       color: "amber",
       order: 21,
       source: "Impetuous",

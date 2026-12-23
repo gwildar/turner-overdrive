@@ -71,6 +71,7 @@ export const owbList = (json) =>
 export const testGame = (over = {}) => ({
   round: 1,
   isOpponentTurn: false,
+  stepIndex: 0,
   firstTurn: null,
   scores: {},
   scenarioOptions: {

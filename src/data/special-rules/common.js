@@ -978,17 +978,17 @@ const RULES = [
             {
               roll: "2",
               result: "Curse of Ambition: Stupidity (or -1 Ld)",
-              reward: { rules: ["Stupidity"] },
+              reward: { rules: ["Stupidity"], again: "Ld" },
             },
             {
               roll: "3",
-              result: "Flare of Anger: Impetuous (or -1 Ld for it)",
-              reward: { rules: ["Impetuous"] },
+              result: "Flare of Anger: Impetuous (or -1 Ld for its test)",
+              reward: { rules: ["Impetuous"], again: "Impetuous test" },
             },
             {
               roll: "4",
               result: "Deadly Precision: weapons' AP +D3 in combat",
-              reward: { d3: "AP" },
+              reward: { d3: "AP", once: true },
             },
             {
               roll: "5",
@@ -1008,7 +1008,7 @@ const RULES = [
             {
               roll: "8",
               result: "Unchecked Fury: Hatred (all enemies)",
-              reward: { rules: ["Hatred (all enemies)"] },
+              reward: { rules: ["Hatred (all enemies)"], once: true },
             },
             {
               roll: "9",
@@ -1022,8 +1022,9 @@ const RULES = [
             },
             {
               roll: "11",
-              result: "Ruinous Blessings: Regeneration (5+)",
-              reward: { rules: ["Regeneration (5+)"] },
+              result:
+                "Ruinous Blessings: Regeneration (5+), or improve it by 1",
+              reward: { rules: ["Regeneration (5+)"], again: "Regeneration" },
             },
             {
               roll: "12",

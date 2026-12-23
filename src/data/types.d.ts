@@ -561,6 +561,8 @@ export interface Lore {
   signatureOnly?: boolean;
   /** Bound spells: always known, no selection. */
   bound?: boolean;
+  /** A bound lore's Power Level */
+  powerLevel?: number;
 }
 // ─── Army compositions (src/data/army-compositions.js) ─────────────────────────
 
@@ -625,10 +627,14 @@ export interface TableReward {
   statMods?: Partial<
     Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
   >;
-  /** Rules gained; one it already has gives -1 Ld instead */
+  /** Rules gained */
   rules?: string[];
+  /** For a rule it already has: -1 Ld, -1 Ld for its Impetuous test alone, or Regeneration improved by 1 */
+  again?: "Ld" | "Impetuous test" | "Regeneration";
   /** Needs a D3: added to Attacks, or to its melee weapons' AP */
   d3?: "A" | "AP";
+  /** Can't be taken twice: a second roll of it is re-rolled */
+  once?: boolean;
   /** Highest a characteristic may go (Toughness 7) */
   max?: Partial<Record<"T" | "A", number>>;
 }

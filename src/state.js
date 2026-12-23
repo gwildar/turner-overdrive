@@ -12,6 +12,7 @@ import {
 import {
   getRound,
   getIsOpponentTurn,
+  getPhaseIndex,
   getFirstTurn,
   getScores,
   getScenarioOptions,
@@ -48,6 +49,9 @@ export function currentGame() {
     },
     get isOpponentTurn() {
       return getIsOpponentTurn();
+    },
+    get stepIndex() {
+      return getPhaseIndex();
     },
     get firstTurn() {
       return getFirstTurn();

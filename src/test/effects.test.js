@@ -19,6 +19,7 @@ import {
 import { renderGameScreen } from "../screens/game.js";
 import { getAllSubPhases } from "../phases.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
+import { bindEffectControls } from "../steps/views/effects-panels.js";
 import { currentGame, saveActiveEffects } from "../state.js";
 
 const all = getAllSubPhases();
@@ -55,6 +56,18 @@ describe("how long an effect lasts", () => {
     at(3, false);
     expect(isActive(e("next-start"), currentGame())).toBe(false);
   });
+  it("until the end of your next Start of Turn: that step too", () => {
+    for (const first of /** @type {const} */ (["you", "opponent"])) {
+      saveFirstTurn(first);
+      at(first === "you" ? 2 : 3, true);
+      expect(isActive(e("next-start-end"), currentGame())).toBe(true);
+      at(3, false);
+      savePhaseIndex(0);
+      expect(isActive(e("next-start-end"), currentGame())).toBe(true);
+      savePhaseIndex(1);
+      expect(isActive(e("next-start-end"), currentGame())).toBe(false);
+    }
+  });
   it("Remains in Play: until ended", () => {
     at(5, true);
     expect(isActive(e("dispelled"), currentGame())).toBe(true);
@@ -83,7 +96,7 @@ it("every enchantment that lasts has a Cast control; those that don't, none", ()
   expect(lasting("Daemonic Vessel")).toBe("turn");
   expect(lasting("'Ere We Go!")).toBe("turn");
   expect(lasting("Fleshy Abundance (Nurgle)")).toBe("dispelled");
-  expect(lasting("Rapid Regeneration")).toBe("next-start");
+  expect(lasting("Rapid Regeneration")).toBe("next-start-end");
 });
 
 it.each([
@@ -93,7 +106,7 @@ it.each([
   ["Fleshy Abundance (Nurgle)", "effectToggle", "The caster and their unit"],
   ["Rapid Regeneration", "effectTarget", "friendly unit gains"],
   // cast from the caster, on one unit in Command range (or all)
-  ["Hellish Vigour", "effectTarget", "cast 7+: 1 friendly"],
+  ["Hellish Vigour", "effectTarget", "1 friendly"],
 ])("%s: %s, its reminder without how long it lasts", (name, hook, text) => {
   const army = loadArmy("bretonnian-exiles");
   const wizard = defined(army.units.find((u) => u.isCaster));
@@ -110,6 +123,28 @@ it.each([
   );
   expect(data).toHaveProperty(hook);
   expect(JSON.parse(data[hook]).effect.startsWith(text)).toBe(true);
+});
+
+it("a spell on one unit or all: all of them is a choice too", () => {
+  const army = loadArmy("bretonnian-exiles");
+  const wizard = defined(army.units.find((u) => u.isCaster));
+  const controlOf = (/** @type {string} */ name, range = "Self") =>
+    spellCastControl(army, wizard, { name, range, effect: "x" }, "turn");
+  expect(controlOf("Wings", '18"').options?.map((o) => o.value)).not.toContain(
+    "all",
+  );
+  const control = controlOf("Hellish Vigour");
+  getApp().innerHTML = `<select data-effect-target='${control.data.effectTarget}'><option value="all" selected></option></select>`;
+  bindEffectControls(() => {});
+  defined(document.querySelector("select")).dispatchEvent(new Event("change"));
+  const [effect] = activeEffects(currentGame());
+  // shown on the caster, whose range it is
+  expect(effect).toMatchObject({ unitId: wizard.id, all: true });
+  const after = controlOf("Hellish Vigour");
+  expect(after.options?.filter((o) => o.selected).map((o) => o.value)).toEqual([
+    "all",
+  ]);
+  expect(targetLines(after)[0].text).toBe("On: All in Command range (10+)");
 });
 
 it("a self-only enchantment is cast with one tap; others pick a unit", () => {

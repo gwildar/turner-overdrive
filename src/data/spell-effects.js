@@ -125,7 +125,7 @@ const SPELL_EFFECTS = {
   "Hand of Mork (or Gork)":
     'Friendly character (can be in combat): place within 2D6", not within 3" of enemy. Double 1: loses 1 Wound. Can leave combat.',
   "Hellish Vigour":
-    "This turn: cast 7+: 1 friendly Necromantic Undead unit in Command range gains Reserve Move; 10+: all of them.",
+    "This turn: 1 friendly Necromantic Undead unit in Command range gains Reserve Move; cast 10+: all of them.",
   "Hidden Pathways":
     "Until your next Start of Turn: friendly unit gains Reserve Move, may Quick Turn.",
   "In the Gloaming Wildwood":

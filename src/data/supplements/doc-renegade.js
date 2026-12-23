@@ -1398,10 +1398,11 @@ const SUPPLEMENT = {
     },
     {
       name: "Twin Heads",
+      spells: { loreCount: 2, extra: 1 },
       type: "enchanted-item",
       points: 30,
       effect:
-        "Lord of Change only. Knows spells from two Lores of Magic; may swap one for either lore's signature spell or a Daemons of Tzeentch spell from the Lore of Daemons.",
+        "Lord of Change only. Knows spells from two Lores of Magic, and one more spell than its Level allows; may swap one for either lore's signature spell or a Daemons of Tzeentch spell from the Lore of Daemons.",
       phases: ["passive"],
     },
     {

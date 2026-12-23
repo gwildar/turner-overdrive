@@ -19,7 +19,7 @@ export function spellLimitOf(mode, level) {
 
 /**
  * How a Wizard chooses spells, from what its items and rules say
- * (`spells`): free choice, every lore, a Wizarding Hat's one spell, a
+ * (`spells`): free choice, how many lores, a Wizarding Hat's one spell, a
  * fixed count, spells beyond its Level
  * @param {import("../types").ResolvedMagicItem[]} magicItems
  * @param {import("../types").ResolvedRule[]} specialRules
@@ -36,7 +36,8 @@ export function deriveSpellSelectionMode(magicItems, specialRules, version) {
   const counts = effects.flatMap((e) => (e.count ? [e.count] : []));
   return {
     canChoose: effects.some((e) => e.free),
-    multiLore: effects.some((e) => e.allLores),
+    loreCount: Math.max(1, ...effects.map((e) => e.loreCount ?? 1)),
+    noArmySpells: effects.some((e) => e.noArmySpells),
     wizardingHat: effects.some((e) => e.hat),
     maxSpells: counts.length ? Math.min(...counts) : null,
     extraSpells: effects.reduce((n, e) => n + (e.extra ?? 0), 0),

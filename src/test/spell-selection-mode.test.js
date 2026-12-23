@@ -22,7 +22,8 @@ const modeOf = (
 
 const NONE = {
   canChoose: false,
-  multiLore: false,
+  loreCount: 1,
+  noArmySpells: false,
   wizardingHat: false,
   maxSpells: null,
   extraSpells: 0,
@@ -45,10 +46,11 @@ describe("deriveSpellSelectionMode: from the items' and rules' spells", () => {
     });
   });
 
-  it("Arcane Familiar: from every lore", () => {
+  it("Arcane Familiar: from two lores", () => {
     expect(modeOf(["Arcane Familiar"])).toEqual({
       ...NONE,
-      multiLore: true,
+      loreCount: 2,
+      noArmySpells: true,
       badge: "Arcane Familiar",
     });
   });
@@ -121,7 +123,7 @@ describe("every test army's Wizards choose spells as before", () => {
             `limit ${m.spellLimit}`,
             u.lores.join(","),
             m.canChoose && "choose",
-            m.multiLore && "all lores",
+            m.loreCount > 1 && `${m.loreCount} lores`,
             m.wizardingHat && "hat",
             m.maxSpells != null && `max ${m.maxSpells}`,
             m.extraSpells && `+${m.extraSpells}`,

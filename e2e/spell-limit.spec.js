@@ -8,6 +8,8 @@ test("at a Wizard's limit, the other spells are disabled and look it", async ({
   await importList(page, "bretonnian-exiles.owb.json");
   await page.goto("/spell-selection");
 
+  // the list doesn't name the Wizard's lore: the screen asks
+  await page.locator("[data-lore-pick]").first().click();
   const counter = page.locator(".spell-count").first();
   const id = await counter.getAttribute("data-unit-id");
   const limit = Number(await counter.getAttribute("data-limit"));

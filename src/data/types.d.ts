@@ -461,6 +461,8 @@ export interface UnitProfile {
   troopType?: TroopType[];
   /** The Lores of Magic this caster can choose from, by lower-case name ("battle magic", "lore of the lady"). */
   magic?: string[];
+  /** It knows spells from all its lores, not one of them (Ogdruz Swampdigga). */
+  allLores?: true;
   /** Special rules the unit's options can give it (Ambushers, The Grail Vow) */
   optionalRules?: string[];
   /** Weapons the unit's options can give it (Drakegun, Ogre pistol), by name */

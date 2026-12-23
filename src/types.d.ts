@@ -239,8 +239,10 @@ export interface SpellsEffect {
   count?: number;
   /** Spells chosen freely, not rolled (Lore Familiar) */
   free?: true;
-  /** Spells from every lore it has at once (Arcane Familiar) */
-  allLores?: true;
+  /** How many lores it knows spells from at once (Arcane Familiar: 2) */
+  loreCount?: number;
+  /** Its army's signature spells aren't offered (Arcane Familiar) */
+  noArmySpells?: true;
   /** Makes a non-Wizard a Level 1 Wizard of one lore (Wizarding Hat) */
   hat?: true;
   /** Its lores, in place of the list's (Cursed Coven) */
@@ -254,8 +256,10 @@ export interface SpellsEffect {
 export interface SpellSelectionMode {
   /** Lore Familiar: choose spells freely. */
   canChoose: boolean;
-  /** Arcane Familiar: choose from all lores. */
-  multiLore: boolean;
+  /** How many of its lores it knows spells from (Arcane Familiar: 2). */
+  loreCount: number;
+  /** Its army's signature spells aren't offered (Arcane Familiar). */
+  noArmySpells: boolean;
   /** Wizarding Hat: one spell from any lore, plus any signature spell. */
   wizardingHat: boolean;
   /** Cursed Coven: only one spell. */
@@ -330,8 +334,10 @@ export interface Unit {
   /** Lore keys this caster can use. */
   lores: string[];
   spellSelectionMode: SpellSelectionMode;
-  /** Core lore chosen on the spell selection screen. */
+  /** The lore the list names, or the first chosen on Select Spells. */
   activeLore: string | null;
+  /** The lores chosen on Select Spells, in place of the list's. */
+  chosenLores?: string[];
   /** Faction lores whose signature spells are also available. */
   factionLores: string[];
   /** Who fights and with what (parsers/profiles.js), from when the army was read */

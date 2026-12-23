@@ -187,6 +187,8 @@ export function magicOf(
           ruleset,
         )
       : lores;
+  if (stats.some((p) => p.allLores))
+    spellSelectionMode.loreCount = withItems.length;
   return {
     isCaster,
     wizardLevel: hatWizard ? 1 : isCaster ? u.wizardLevel : null,

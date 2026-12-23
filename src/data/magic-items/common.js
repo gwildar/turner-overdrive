@@ -459,7 +459,7 @@ const ITEMS = [
   },
   {
     name: "Arcane Familiar",
-    spells: { allLores: true, badge: "Arcane Familiar" },
+    spells: { loreCount: 2, noArmySpells: true, badge: "Arcane Familiar" },
     type: "arcane-item",
     points: 15,
     effect:

@@ -2,9 +2,9 @@ import { LORES, getSpellTypeLabel } from "../data/spells.js";
 import {
   getSpellSelections,
   saveSpellSelections,
-  saveActiveLore,
+  saveChosenLores,
 } from "../state.js";
-import { formatSlug } from "../utils/format.js";
+import { loreChoice, pickLore } from "../magic/rules/lore-choice.js";
 import { wizardryLine } from "../magic/views/wizardry.js";
 import { dataOf } from "../dom.js";
 
@@ -50,7 +50,7 @@ const badgeHtml = (badge) =>
  */
 function casterSection({ caster, badge, unitSelections, body }) {
   return `
-    <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0">
+    <div class="mb-6 last:mb-0 pb-4 border-b border-wh-border last:border-0" data-caster="${caster.id}">
       <div class="flex items-center gap-2 mb-2">
         <span class="font-semibold text-wh-text">${caster.name}</span>
         ${unitSelections ? badgeHtml(badge) + counterHtml(caster, unitSelections) : ""}
@@ -77,21 +77,15 @@ export function renderSpellSelection(casters) {
 }
 
 /**
- * A caster's section: bound spells only (nothing to choose); every lore's
- * spells (an Arcane Familiar, or a Lore Familiar with two lores); or its
- * core lore's
+ * A caster's section: bound spells only (nothing to choose), or the spells of
+ * the lores it chose
  * @param {import("../types").Unit} caster
  * @param {Record<string, boolean>} unitSelections
  */
 function renderCaster(caster, unitSelections) {
   if (caster.lores.length > 0 && caster.lores.every((l) => LORES[l]?.bound))
     return renderBoundCaster(caster);
-  const { canChoose, multiLore, wizardingHat } =
-    caster.spellSelectionMode ?? {};
-  if (wizardingHat) return renderHatCasterSection(caster, unitSelections);
-  if (multiLore || (canChoose && caster.lores.length === 2))
-    return renderAllLoresCasterSection(caster, unitSelections);
-  return renderCoreLoreCaster(caster, unitSelections);
+  return renderLoreCaster(caster, unitSelections);
 }
 
 /**
@@ -118,172 +112,90 @@ function renderBoundCaster(caster) {
 }
 
 /**
- * A caster choosing from one core lore (a select when it has several),
- * with its faction lores' signature spells
+ * A caster who chooses spells: its army's signature spells, then its lore's
+ * (asked for if the list doesn't name it)
  * @param {import("../types").Unit} caster
  * @param {Record<string, boolean>} unitSelections
  */
-function renderCoreLoreCaster(caster, unitSelections) {
-  const { canChoose, badge, note } = caster.spellSelectionMode ?? {};
-  const coreLoreKey =
-    caster.activeLore || (caster.lores.length > 0 ? caster.lores[0] : null);
-  const loreChoice =
-    caster.lores.length > 1
-      ? `
-              <div class="mb-3">
-                <label class="text-xs text-wh-muted">Core Lore:</label>
-                <select class="lore-select bg-wh-card border border-wh-border rounded px-2 py-1 text-sm text-wh-text ml-1"
-                  data-unit-id="${caster.id}">
-                  ${caster.lores
-                    .map(
-                      (
-                        l,
-                      ) => `<option value="${l}" ${l === coreLoreKey ? "selected" : ""}>
-                      ${LORES[l] ? LORES[l].name : formatSlug(l)}
-                    </option>`,
-                    )
-                    .join("")}
-                </select>
-              </div>
-            `
-      : `
-              <div class="mb-3">
-                <span class="text-xs text-wh-muted">Core Lore:</span>
-                <span class="text-sm text-wh-text ml-1">${coreLoreKey && LORES[coreLoreKey] ? LORES[coreLoreKey].name : "None"}</span>
-              </div>
-            `;
-  return casterSection({
-    caster,
-    badge: canChoose ? badge : undefined,
-    unitSelections,
-    body: `${loreChoice}
-      ${note ? `<p class="text-xs text-wh-muted mb-2">${note}</p>` : ""}
-      <div class="spell-list" data-unit-id="${caster.id}" data-lore="${coreLoreKey || ""}">
-        ${coreLoreKey ? renderCasterSpells(coreLoreKey, caster, unitSelections, caster.factionLores) : '<p class="text-sm text-wh-muted">Select a lore above</p>'}
-      </div>`,
-  });
+function renderLoreCaster(caster, unitSelections) {
+  const mode = caster.spellSelectionMode;
+  const choice = loreChoice(caster);
+  const pick = { unitId: caster.id, unitSelections };
+  // a caster who chooses freely, or knows one spell only, isn't offered these
+  const armyLores =
+    mode?.canChoose ||
+    mode?.noArmySpells ||
+    mode?.wizardingHat ||
+    mode?.maxSpells != null
+      ? []
+      : caster.factionLores.filter((l) => LORES[l]);
+  const body = [
+    mode?.note ? `<p class="text-xs text-wh-muted mb-2">${mode.note}</p>` : "",
+    ...armyLores.map((l) =>
+      loreBlock(
+        l,
+        LORES[l].spells.filter((s) => s.num === "S"),
+        pick,
+      ),
+    ),
+    choice.options.length > choice.count ? lorePicker(choice) : "",
+    mode?.wizardingHat && choice.chosen.length
+      ? `<p class="text-xs text-wh-muted mb-2">Pick the spell you rolled, or the signature spell instead (one only).</p>`
+      : "",
+    ...choice.chosen.map((l) =>
+      loreBlock(l, LORES[l].spells, pick, mode?.wizardingHat),
+    ),
+    choice.options.length === 0
+      ? `<p class="text-xs text-wh-muted">No spells available.</p>`
+      : "",
+  ].join("");
+  return casterSection({ caster, badge: mode?.badge, unitSelections, body });
 }
 
 /**
- * A caster choosing from every lore it has
- * @param {import("../types").Unit} caster
- * (its item's badge says why: an Arcane Familiar)
- * @param {Record<string, boolean>} unitSelections
+ * The lores to choose from: open until enough are chosen, then behind Change
+ * @param {import("../magic/rules/lore-choice.js").LoreChoice} choice
  */
-function renderAllLoresCasterSection(caster, unitSelections) {
-  const renderableLores = caster.lores.filter(
-    (loreKey) => !LORES[loreKey]?.bound,
-  );
-  const section = (/** @type {string} */ body) =>
-    casterSection({
-      caster,
-      badge: caster.spellSelectionMode?.badge,
-      unitSelections,
-      body,
-    });
-
-  if (renderableLores.length === 0) {
-    return section(`<p class="text-xs text-wh-muted">No spells available.</p>`);
-  }
-
-  return section(`<p class="text-xs text-wh-muted mb-3">Select spells from all available lores.</p>
-      ${renderableLores
-        .map((loreKey) => {
-          const lore = LORES[loreKey];
-          if (!lore) return "";
-          return `
-            <div class="mb-3">
-              <div class="text-xs text-wh-muted mb-1">${lore.name}:</div>
-              <div class="space-y-1">
-                ${lore.spells
-                  .map((spell) =>
-                    renderSpellCheckbox(loreKey, spell, {
-                      unitId: caster.id,
-                      unitSelections,
-                    }),
-                  )
-                  .join("")}
-              </div>
-            </div>
-          `;
-        })
-        .join("")}
-`);
-}
-
-/**
- * A Wizarding Hat's wearer: one Lore of Magic, chosen from a dropdown, and
- * one spell from it (the one rolled, or the lore's signature spell instead)
- * @param {import("../types").Unit} caster
- * @param {Record<string, boolean>} unitSelections
- */
-function renderHatCasterSection(caster, unitSelections) {
-  const chosen = caster.lores.includes(caster.activeLore ?? "")
-    ? caster.activeLore
-    : null;
-  return casterSection({
-    caster,
-    badge: caster.spellSelectionMode?.badge,
-    unitSelections,
-    body: `<div class="mb-3">
-        <label class="text-xs text-wh-muted">Lore of Magic:</label>
-        <select class="lore-select bg-wh-card border border-wh-border rounded px-2 py-1 text-sm text-wh-text ml-1"
-          data-unit-id="${caster.id}">
-          <option value="" ${chosen ? "" : "selected"}>Choose a lore</option>
-          ${caster.lores
-            .map(
-              (l) =>
-                `<option value="${l}" ${l === chosen ? "selected" : ""}>${LORES[l]?.name ?? formatSlug(l)}</option>`,
-            )
-            .join("")}
-        </select>
-      </div>
-      <div class="spell-list" data-unit-id="${caster.id}" data-lore="${chosen ?? ""}">
-        ${hatSpells(chosen, caster, unitSelections)}
-      </div>`,
-  });
-}
-
-/**
- * The chosen lore's spells for a Wizarding Hat: one pick, its signature
- * spell among them (it replaces the rolled spell, as any Wizard's may)
- * @param {string | null | undefined} loreKey
- * @param {import("../types").Unit} caster
- * @param {Record<string, boolean>} unitSelections
- */
-function hatSpells(loreKey, caster, unitSelections) {
-  const lore = loreKey ? LORES[loreKey] : null;
-  if (!loreKey || !lore)
-    return '<p class="text-sm text-wh-muted">Choose the Lore of Magic you rolled on, then the spell.</p>';
+function lorePicker({ options, count, chosen }) {
+  const done = chosen.length === count;
+  const button = (/** @type {string} */ lore) => {
+    const on = chosen.includes(lore);
+    return `<button type="button" data-lore-pick="${lore}" aria-pressed="${on}" class="px-3 min-h-11 rounded border text-sm ${on ? "border-wh-purple bg-wh-purple/20 text-wh-text" : "border-wh-border bg-wh-card text-wh-text"}">${LORES[lore].name}</button>`;
+  };
   return `
-    <p class="text-xs text-wh-muted mb-2">Pick the spell you rolled, or the signature spell instead (one only).</p>
-    <div class="space-y-1">
-      ${lore.spells.map((spell) => renderSpellCheckbox(loreKey, spell, { unitId: caster.id, unitSelections }, true)).join("")}
-    </div>
-  `;
+    ${
+      done
+        ? `<button type="button" data-lore-change aria-expanded="false" class="float-right px-2 min-h-11 -my-3 text-sm text-wh-accent">Change</button>`
+        : ""
+    }
+    <div data-lore-picker class="mb-3 ${done ? "hidden" : ""}">
+      <p class="text-sm text-wh-text mb-2">${count > 1 ? `Which ${count} lores did you choose?` : "Which lore did you choose?"}</p>
+      <div class="flex flex-wrap gap-2">${options.map(button).join("")}</div>
+    </div>`;
+}
+
+/**
+ * A lore's spells under its name
+ * @param {string} loreKey
+ * @param {import("../data/types").Spell[]} spells
+ * @param {{ unitId: string, unitSelections: Record<string, boolean> }} pick
+ * @param {boolean} [hatPick] - the one spell a Wizarding Hat allows
+ */
+function loreBlock(loreKey, spells, pick, hatPick) {
+  if (spells.length === 0) return "";
+  return `
+    <div class="mb-3">
+      <div class="text-sm text-wh-purple mb-1">${LORES[loreKey].name}</div>
+      <div class="space-y-1">
+        ${spells.map((spell) => renderSpellCheckbox(loreKey, spell, pick, hatPick)).join("")}
+      </div>
+    </div>`;
 }
 
 /** A spell's row: faded while the limit disables it (signature spells too) */
 const SPELL_LABEL =
   "flex items-center gap-2 py-1 px-2 rounded hover:bg-wh-card text-sm cursor-pointer has-disabled:opacity-40 has-disabled:cursor-not-allowed has-disabled:hover:bg-transparent";
 const SPELL_BOX = "spell-checkbox accent-wh-purple disabled:cursor-not-allowed";
-
-/**
- * A signature spell's checkbox
- * @param {{ loreKey: string, spell: import("../data/types").Spell }} sig
- * @param {string} unitId
- * @param {Record<string, boolean>} unitSelections
- */
-function signatureCheckbox({ loreKey, spell }, unitId, unitSelections) {
-  const spellKey = `${loreKey}:${spell.num}:${spell.name}`;
-  return spellRow({
-    unitId,
-    spellKey,
-    mark: "S",
-    spell,
-    flags: [unitSelections[spellKey] ? "checked" : ""],
-  });
-}
 
 /**
  * A spell's row: its checkbox, number (or S for a signature spell), name,
@@ -307,82 +219,6 @@ function spellRow({ unitId, spellKey, mark, spell, flags }) {
       <span class="text-wh-accent font-mono text-xs">${spell.cv}</span>
     </label>
   `;
-}
-
-/**
- * A caster's spells from its core lore, with its faction lores' signature
- * spells; a flat list for a Lore Familiar or the Cursed Coven
- * @param {string} coreLoreKey
- * @param {import("../types").Unit} caster
- * @param {Record<string, boolean>} unitSelections
- * @param {string[]} factionLoreKeys
- */
-function renderCasterSpells(
-  coreLoreKey,
-  caster,
-  unitSelections,
-  factionLoreKeys,
-) {
-  const coreLore = LORES[coreLoreKey];
-  if (!coreLore)
-    return `<p class="text-sm text-wh-muted">Unknown lore: ${coreLoreKey}</p>`;
-
-  // canChoose (Lore Familiar) and maxSpells === 1 (Cursed Coven) both render all
-  // spells as a flat checkbox list rather than the standard signature/numbered split.
-  if (
-    caster.spellSelectionMode?.canChoose ||
-    caster.spellSelectionMode?.maxSpells === 1
-  ) {
-    return `
-      <div class="space-y-1">
-        ${coreLore.spells.map((spell) => renderSpellCheckbox(coreLoreKey, spell, { unitId: caster.id, unitSelections })).join("")}
-      </div>
-    `;
-  }
-
-  // one group per lore: the core lore's signature spells, then each faction lore's
-  const loreGroups = [
-    { loreKey: coreLoreKey, lore: coreLore, headClass: "text-wh-muted" },
-    ...factionLoreKeys
-      .filter((fKey) => LORES[fKey])
-      .map((fKey) => ({
-        loreKey: fKey,
-        lore: LORES[fKey],
-        headClass: "text-wh-purple",
-      })),
-  ]
-    .map((g) => ({
-      ...g,
-      signatures: g.lore.spells
-        .filter((s) => s.num === "S")
-        .map((spell) => ({ loreKey: g.loreKey, spell })),
-    }))
-    .filter((g) => g.signatures.length > 0);
-  const numberedSpells = coreLore.spells.filter((s) => s.num !== "S");
-
-  let html = loreGroups
-    .map(
-      (g) => `
-    <div class="mb-3">
-      <div class="text-xs ${g.headClass} mb-1">${g.lore.name}:</div>
-      <div class="space-y-1">
-        ${g.signatures.map((sig) => signatureCheckbox(sig, caster.id, unitSelections)).join("")}
-      </div>
-    </div>
-  `,
-    )
-    .join("");
-  if (numberedSpells.length > 0) {
-    html += `
-      <div>
-        <div class="text-xs text-wh-muted mb-1">Spells (${coreLore.name}):</div>
-        <div class="space-y-1">
-          ${numberedSpells.map((spell) => renderSpellCheckbox(coreLoreKey, spell, { unitId: caster.id, unitSelections })).join("")}
-        </div>
-      </div>
-    `;
-  }
-  return html;
 }
 
 /**
@@ -412,43 +248,70 @@ function renderSpellCheckbox(
 }
 
 /**
+ * Makes the lores a caster's own: saved, and the spells of its other lores
+ * unticked once it has chosen enough (until then they may yet be tapped)
+ * @param {import("../types").Unit} caster
+ * @param {string[]} lores
+ */
+function chooseLores(caster, lores) {
+  caster.chosenLores = lores;
+  caster.activeLore = lores[0] ?? null;
+  saveChosenLores(caster.id, lores);
+  const { options, count, chosen } = loreChoice(caster);
+  if (chosen.length < count) return;
+  const dropped = options.filter((l) => !chosen.includes(l));
+  const selections = getSpellSelections();
+  selections[caster.id] = Object.fromEntries(
+    Object.entries(selections[caster.id] ?? {}).filter(
+      ([key]) => !dropped.includes(key.split(":")[0]),
+    ),
+  );
+  saveSpellSelections(selections);
+}
+
+/**
  * @param {import("../types").Army} army
  */
 export function bindSpellSelectors(army) {
-  /** @type {NodeListOf<HTMLSelectElement>} */ (
-    document.querySelectorAll(".lore-select")
-  ).forEach((select) => {
-    select.addEventListener("change", () => {
-      const unitId = dataOf(select, "unitId");
-      const loreKey = select.value;
+  document
+    .querySelectorAll("[data-caster]")
+    .forEach((section) =>
+      bindCaster(/** @type {HTMLElement} */ (section), army),
+    );
+  refreshSpellLimits();
+}
 
-      const caster = army.units.find((u) => u.id === unitId);
-      if (caster) caster.activeLore = loreKey;
-      saveActiveLore(unitId, loreKey);
-
-      const selections = getSpellSelections();
-      selections[unitId] = {};
-      saveSpellSelections(selections);
-
-      const container = /** @type {HTMLElement | null} */ (
-        document.querySelector(`.spell-list[data-unit-id="${unitId}"]`)
-      );
-      if (container && caster) {
-        container.dataset.lore = loreKey;
-        container.innerHTML = caster.spellSelectionMode?.wizardingHat
-          ? hatSpells(loreKey, caster, selections[unitId])
-          : renderCasterSpells(
-              loreKey,
-              caster,
-              selections[unitId],
-              caster.factionLores,
-            );
-        bindSpellCheckboxes();
-      }
-    });
+/**
+ * A caster's section: its lores, then its spells. Tapping a lore draws it again
+ * @param {HTMLElement} section
+ * @param {import("../types").Army} army
+ */
+function bindCaster(section, army) {
+  const caster = army.units.find((u) => u.id === dataOf(section, "caster"));
+  const change = section.querySelector("[data-lore-change]");
+  change?.addEventListener("click", () => {
+    const closed = section
+      .querySelector("[data-lore-picker]")
+      ?.classList.toggle("hidden");
+    change.setAttribute("aria-expanded", String(!closed));
   });
-
-  bindSpellCheckboxes();
+  section.querySelectorAll("[data-lore-pick]").forEach((button) =>
+    button.addEventListener("click", () => {
+      if (!caster) return;
+      const lore = dataOf(/** @type {HTMLElement} */ (button), "lorePick");
+      chooseLores(caster, pickLore(loreChoice(caster), lore));
+      const frame = document.createElement("template");
+      frame.innerHTML = renderCaster(
+        caster,
+        getSpellSelections()[caster.id] ?? {},
+      ).trim();
+      const next = /** @type {HTMLElement} */ (frame.content.firstElementChild);
+      section.replaceWith(next);
+      bindCaster(next, army);
+      refreshSpellLimits();
+    }),
+  );
+  bindSpellCheckboxes(section);
 }
 
 /**
@@ -472,9 +335,10 @@ function refreshSpellLimits() {
   });
 }
 
-function bindSpellCheckboxes() {
+/** @param {HTMLElement} section - a caster's */
+function bindSpellCheckboxes(section) {
   /** @type {NodeListOf<HTMLInputElement>} */ (
-    document.querySelectorAll(".spell-checkbox")
+    section.querySelectorAll(".spell-checkbox")
   ).forEach((cb) => {
     cb.addEventListener("change", () => {
       const unitId = dataOf(cb, "unitId");
@@ -497,5 +361,4 @@ function bindSpellCheckboxes() {
       refreshSpellLimits();
     });
   });
-  refreshSpellLimits();
 }

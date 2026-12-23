@@ -86,7 +86,7 @@ exports[`every test army's Wizards choose spells as before > limit, lores and mo
   "tomb-kings.bb.json | Mortuary Priest | limit 1 | elementalism,illusion,necromancy",
   "trolls.owb.json | Ser Krump Rockscoffa (Troll Hag) | limit 2 | troll-magic,battle-magic",
   "trolls.owb.json | Flappy Rockscoffa (Troll Hag) | limit 2 | troll-magic,battle-magic",
-  "trolls.owb.json | Wazzock da Grand Vizzerler (Ogdruz) | limit 3 | troll-magic,elementalism | choose",
+  "trolls.owb.json | Wazzock da Grand Vizzerler (Ogdruz) | limit 3 | troll-magic,elementalism | choose | 2 lores",
   "trolls.owb.json | Wazzock's Rockery (Troll Hag) | limit null | troll-magic,battle-magic",
   "tsn-june.owb.json | Supreme Sorceress | limit 3 | battle-magic,daemonology,dark-magic,elementalism,illusion | choose",
   "vampire-counts.owb.json | Master Necromancer | limit 5 | dark-magic,illusion,necromancy | +1",

@@ -52,6 +52,9 @@ const ui = {
   busy: false,
 };
 
+/** Whether a tap's work is still being done (tests wait for it) */
+export const isBusy = () => ui.busy;
+
 /** @typedef {import("../library.js").ArmyEntry} ArmyEntry */
 /** @typedef {import("../library.js").FolderEntry} FolderEntry */
 /** @typedef {import("../library.js").LibraryEntry} LibraryEntry */

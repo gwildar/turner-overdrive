@@ -3,6 +3,20 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.45.0 (2026-12-23)
+
+### New
+
+- **Shorter Combat Cards**: A combat card lists each weapon once. Models with the same weapons come first, then the weapons they share. A weapon with a choice of profiles (a polearm) has its name and note once, with its profiles under it. Models whose weapons differ keep their own.
+
+### Fixes
+
+- Chaos Rewards and the Darkforged Weapon's roll change the combat card: the profile, the saves, and Deadly Precision's AP on an Ensorcelled or magic weapon too.
+- Renegade armies show their own version's rules everywhere, the army list included, not the legacy rule of the same name (the Dark Elves' Dark Runes).
+- Chaos Dwarfs: an Iron Daemon with a Skullcracker has Impact Hits (2D6+2) and, in the draft, Stomp Attacks (D6+1) and Armour Bane (1). From a Battle Builder list, it no longer has the Steam Cannonade it replaces.
+- Daemons of Chaos draft: Scintillating Sorcery's Power Level comes from the champion and standard bearer, and Daemonic no longer gives Immune to Psychology.
+- Skaven draft: Eshin Infiltration keeps 6" from the enemy, counts as having moved and can't be used while hidden. Warpstone Weapons says whether it's the rider's or the handler's.
+
 ## 5.44.0 (2026-12-22)
 
 ### New

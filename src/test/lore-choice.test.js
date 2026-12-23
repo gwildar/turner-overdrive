@@ -182,6 +182,14 @@ describe("Select Spells: the lore", () => {
     expect(asks()).toBe(false);
   });
 
+  it("offers the army's signature spells to an Arcane Familiar's owner, who rolls, not a Lore Familiar's", () => {
+    const lores = THREE.slice(1);
+    show(wizard(["Arcane Familiar"], { lores }));
+    expect(shown()).toEqual(["undeath", ...lores]);
+    show(wizard(["Lore Familiar"], { activeLore: "illusion" }));
+    expect(shown()).toEqual(["illusion"]);
+  });
+
   it("puts the signature spell with its lore's others", () => {
     show(wizard([], { activeLore: "necromancy" }));
     const nums = [...app().querySelectorAll("[data-spell-key]")]

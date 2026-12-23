@@ -58,8 +58,9 @@ each chosen lore as one block: S, then 1 to 6.
 
 ## Not changed
 
-Wizards with an Arcane or Lore Familiar aren't offered their army's signature
-spells today. That stays: the rules on this are unchecked.
+A Wizard with a Lore Familiar isn't offered its army's signature spells (the
+FAQ says no). One with an Arcane Familiar is: it still rolls its spells, and may
+discard one for an army's spell.
 
 ## Checks
 

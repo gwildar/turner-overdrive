@@ -123,10 +123,7 @@ function renderLoreCaster(caster, unitSelections) {
   const pick = { unitId: caster.id, unitSelections };
   // a caster who chooses freely, or knows one spell only, isn't offered these
   const armyLores =
-    mode?.canChoose ||
-    mode?.noArmySpells ||
-    mode?.wizardingHat ||
-    mode?.maxSpells != null
+    mode?.canChoose || mode?.wizardingHat || mode?.maxSpells != null
       ? []
       : caster.factionLores.filter((l) => LORES[l]);
   const body = [

@@ -241,8 +241,6 @@ export interface SpellsEffect {
   free?: true;
   /** How many lores it knows spells from at once (Arcane Familiar: 2) */
   loreCount?: number;
-  /** Its army's signature spells aren't offered (Arcane Familiar) */
-  noArmySpells?: true;
   /** Makes a non-Wizard a Level 1 Wizard of one lore (Wizarding Hat) */
   hat?: true;
   /** Its lores, in place of the list's (Cursed Coven) */
@@ -258,8 +256,6 @@ export interface SpellSelectionMode {
   canChoose: boolean;
   /** How many of its lores it knows spells from (Arcane Familiar: 2). */
   loreCount: number;
-  /** Its army's signature spells aren't offered (Arcane Familiar). */
-  noArmySpells: boolean;
   /** Wizarding Hat: one spell from any lore, plus any signature spell. */
   wizardingHat: boolean;
   /** Cursed Coven: only one spell. */

@@ -28,4 +28,6 @@ export const WHATS_NEW_FIXES = [
   `Prayers of Sigmar and Prayers of Ulric list the right prayers.`,
   `Compulsory Moves says how far a fleeing unit moves: 2D6".`,
   `Renegade v1.5 Ogres: Monstrous Ranks shows on the combat cards.`,
+  `A lost standard no longer counts its magic banner towards combat result, and a lost Battle Standard no longer counts at all.`,
+  `Every combat card has a CR pill, at +0 too, so you can always see what to add in the fight.`,
 ];

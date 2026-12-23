@@ -3,6 +3,13 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.49.1 (2026-12-23)
+
+### Fixes
+
+- A lost standard no longer counts its magic banner towards combat result, and a lost Battle Standard no longer counts at all.
+- Every combat card has a CR pill, at +0 too, so you can always see what to add in the fight.
+
 ## 5.49.0 (2026-12-23)
 
 ### New

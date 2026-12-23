@@ -7,7 +7,7 @@ import { leadershipView } from "../combat/views/leadership-panel.js";
 import { saveCharacterAssignments } from "../state.js";
 import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import { getCasters } from "../army.js";
-import { fromOwb } from "../parsers/from-owb.js";
+import { parseArmyList } from "../army.js";
 import chaosJson from "./fixtures/chaos.own.json";
 import { currentGame } from "../state.js";
 
@@ -100,7 +100,7 @@ describe("Elven Reflexes labelling", () => {
 
 describe("removesRules — magic item rule suppression", () => {
   it("Da Thinkin' Orc's 'At removes Impetuous from the unit's special rules", () => {
-    const army = fromOwb({
+    const army = parseArmyList({
       core: [
         {
           id: "orc-mob.test",
@@ -134,7 +134,7 @@ describe("removesRules — magic item rule suppression", () => {
   });
 
   it("removesRules does not affect other rules on the unit", () => {
-    const army = fromOwb({
+    const army = parseArmyList({
       core: [
         {
           id: "orc-mob.test",
@@ -168,7 +168,7 @@ describe("removesRules — magic item rule suppression", () => {
   });
 
   it("unit without the item retains Impetuous", () => {
-    const army = fromOwb({
+    const army = parseArmyList({
       core: [
         {
           id: "orc-mob.test",
@@ -214,7 +214,7 @@ describe("Troll Vomit — weapon resolution", () => {
 
 describe("Additional Hand Weapon — attack bonus display", () => {
   it("shows +1 attacks on the weapon line for an Orc Boy with Additional Hand Weapon", () => {
-    const army = fromOwb({
+    const army = parseArmyList({
       core: [
         {
           id: "orc-mob.test",
@@ -239,7 +239,7 @@ describe("Additional Hand Weapon — attack bonus display", () => {
 
 describe("perModel items in slots — points scale with unit size", () => {
   it("7-model Marauder Horsemen with Unnatural Fortitude (2pts/model) total 124pts", () => {
-    const army = fromOwb(chaosJson);
+    const army = parseArmyList(chaosJson);
     const unit = defined(
       army.units.find((u) => u.id === "marauder-horsemen.hfahidnnqet"),
     );
@@ -247,7 +247,7 @@ describe("perModel items in slots — points scale with unit size", () => {
   });
 
   it("6-model Marauder Horsemen with Unnatural Fortitude (2pts/model) total 108pts", () => {
-    const army = fromOwb(chaosJson);
+    const army = parseArmyList(chaosJson);
     const unit = defined(
       army.units.find((u) => u.id === "marauder-horsemen.ygvvm"),
     );
@@ -347,7 +347,7 @@ describe("war machine toughness in combat", () => {
 
 describe("combat screen deduplication — units with different magic items are not merged", () => {
   it("both Exalted Champions appear separately when they have different magic items", () => {
-    const army = fromOwb(chaosJson);
+    const army = parseArmyList(chaosJson);
     const html = renderCombatWeaponsContext(army);
     // Champion uzqecv has Talisman of the Carrion Crow; Champion lcqequnzw has Crown of Everlasting Conquest
     // Both must appear — if they were merged only one would be shown

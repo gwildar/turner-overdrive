@@ -1131,6 +1131,7 @@ const SUPPLEMENT = {
     {
       id: "daemonic",
       displayName: "Daemonic",
+      joining: "both",
       description:
         "Daemonic Instability, Daemonic Psychology, Fear, Immune to Psychology, Magical Attacks, Unbreakable, Warp-spawned. No Ward save of its own — see the Reign of Chaos roll. Characters only join Daemonic units.",
       phases: [
@@ -1190,6 +1191,7 @@ const SUPPLEMENT = {
     {
       id: "daemon of khorne",
       displayName: "Daemon of Khorne",
+      joinRules: { group: "alignment" },
       aliases: ["daemons of khorne"],
       description:
         "Furious Charge; +1 Strength in a turn it charged. Rival alignment: Hatred (Daemons of Slaanesh, Mark of Slaanesh).",
@@ -1198,6 +1200,7 @@ const SUPPLEMENT = {
     {
       id: "daemon of slaanesh",
       displayName: "Daemon of Slaanesh",
+      joinRules: { group: "alignment" },
       aliases: ["daemons of slaanesh"],
       description:
         'Enemies shooting at it suffer -1 To Hit. +1" maximum charge range and +1 to Charge, Pursuit and Flee rolls. Rival alignment: Hatred (Daemons of Khorne, Mark of Khorne).',

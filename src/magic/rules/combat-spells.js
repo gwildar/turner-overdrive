@@ -23,13 +23,14 @@ function findSpell(name) {
 
 /**
  * A unit's rule as resolved at import (its army's supplement version), or
- * the core rule for a bare name
+ * looked up for a bare name
  * @param {any} r
+ * @param {string | null | undefined} version - the unit's rulesVersion
  * @returns {import("../../data/types").SpecialRule | null}
  */
-function resolvedRule(r) {
+function resolvedRule(r, version) {
   if (!r?.id) return null;
-  return r.phases ? r : (findRule(r.id) ?? null);
+  return r.phases ? r : (findRule(r.id, version) ?? null);
 }
 
 /**
@@ -86,7 +87,7 @@ export function castableSpells(model, types, game) {
     item?.boundSpell ? boundSpellOf(item.boundSpell, item.name, types) : [],
   );
   const fromRules = (model.specialRules || []).flatMap((r) => {
-    const rule = resolvedRule(r);
+    const rule = resolvedRule(r, model.rulesVersion);
     if (!rule) return [];
     return (rule.boundSpells || []).flatMap((b) =>
       boundSpellOf(b, rule.displayName, types),
@@ -114,7 +115,7 @@ export function combatSpellsOf(model, game) {
  */
 export function castingExtrasOf(model, stepId) {
   const rules = (model.specialRules || []).flatMap((r) => {
-    const rule = resolvedRule(r);
+    const rule = resolvedRule(r, model.rulesVersion);
     if (rule?.magic !== true || rule.boundSpells) return [];
     const entry = (rule.phases || [])
       .map((p) =>

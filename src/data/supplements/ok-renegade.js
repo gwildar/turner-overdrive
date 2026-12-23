@@ -587,6 +587,7 @@ const SUPPLEMENT = {
     {
       id: "ravenous hunger",
       displayName: "Ravenous Hunger",
+      chargeMod: { range: 0, tag: "Ravenous", color: "orange", order: 3 },
       description:
         "If most models in the unit have this rule, it may re-roll its Charge roll.",
       phases: ["declare-charges"],

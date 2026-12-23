@@ -13,7 +13,7 @@ import { buildCombatEntries } from "../combat/rules/combat-data.js";
 import { weaponLinesOf } from "../combat/views/weapon-lines.js";
 import { shootingView } from "../shooting/views/shooting.js";
 import brigandsList from "./fixtures/brigands-motley-crew.owb.json";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { combatCardText } from "./helpers.js";
 
 const army = () => parseArmyList(structuredClone(brigandsList));
@@ -70,6 +70,7 @@ describe("counted kit (Border Princes Brigands, Motley Crew)", () => {
       collectWeaponRows(entry),
       a.units[0].id,
       a.units[0].name,
+      null,
     );
     expect(JSON.stringify(lines)).toContain("Additional Hand Weapon ×5");
     const shooting = JSON.stringify(shootingView(a));
@@ -112,7 +113,7 @@ describe("Motley Crew: different armour", () => {
   });
 
   it("the rule reminds you of armour and casualties where they matter", () => {
-    const rule = defined(findRule("motley crew"));
+    const rule = defined(findAnyRule("motley crew"));
     const steps = (rule.phases ?? []).map((p) =>
       typeof p === "string" ? p : p.subPhaseId,
     );

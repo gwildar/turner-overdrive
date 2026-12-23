@@ -3,7 +3,7 @@
  */
 import { itemTypeEntry } from "../data/item-types.js";
 import { renderRulesTable } from "./rules-table.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 
 /** @typedef {import("./types").Chip} Chip */
 
@@ -17,7 +17,7 @@ const ruleIdOf = (key) => (key.startsWith("rule:") ? key.split(":")[1] : "");
  */
 function inlineLine(c) {
   const id = ruleIdOf(c.key);
-  const rule = findRule(id);
+  const rule = findAnyRule(id);
   const icon = rule?.icon ? `${rule.icon} ` : "";
   const bar = rule?.causesTerror ? "border-wh-red" : "border-wh-phase-combat";
   return `<p class="text-[11px] text-wh-text/90 leading-snug mt-1 border-l-2 ${bar} pl-2" data-must-not-miss="${escapeAttr(id)}"><span class="font-semibold">${icon}${c.name}:</span> ${c.text}</p>`;
@@ -71,7 +71,7 @@ export function renderChip(
   { faint = false, struck = false, inLine = false } = {},
 ) {
   registerChip(chip);
-  const rule = chip.kind === "rule" ? findRule(ruleIdOf(chip.key)) : null;
+  const rule = chip.kind === "rule" ? findAnyRule(ruleIdOf(chip.key)) : null;
   const glyph =
     chip.kind === "item" ? itemTypeEntry(chip.itemType)?.icon : rule?.icon;
   const icon = glyph ? `${glyph} ` : "";

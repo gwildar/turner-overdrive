@@ -5,15 +5,7 @@ import { troopTypeEntry } from "../../data/troop-types.js";
 import { normaliseRuleName } from "../../utils/rules.js";
 import { isUnit } from "../../utils/unit-key.js";
 import { present } from "../../utils/present.js";
-import { troopTypeOf } from "./ranks.js";
-
-/** Army list categories that hold characters */
-const CHARACTER_CATEGORIES = new Set(["characters", "lords", "heroes"]);
-
-/** @param {import("../../types").Unit} unit */
-export function isCharacter(unit) {
-  return CHARACTER_CATEGORIES.has(unit.category);
-}
+import { troopTypeOf } from "../../utils/unit-profile.js";
 
 /**
  * Which characters have joined which units (chosen on the Unit Assignment
@@ -71,15 +63,14 @@ const modelTroopType = (u) => u.mount?.troopType ?? troopTypeOf(u);
  * @returns {import("../../types").ResolvedRule[]}
  */
 export function rulesOf(u) {
+  const find = (/** @type {string} */ name) => findRule(name, u.rulesVersion);
   const all = [
     ...(u.specialRules ?? []).map(
       (r) =>
-        findRule(r.id ?? "") ??
-        findRule(normaliseRuleName(r.displayName ?? "")) ??
-        r,
+        find(r.id ?? "") ?? find(normaliseRuleName(r.displayName ?? "")) ?? r,
     ),
-    ...(u.mount?.rules ?? []).map((name) => findRule(normaliseRuleName(name))),
-    findRule(troopTypeEntry(modelTroopType(u))?.joiningRule ?? ""),
+    ...(u.mount?.rules ?? []).map((name) => find(normaliseRuleName(name))),
+    find(troopTypeEntry(modelTroopType(u))?.joiningRule ?? ""),
   ].filter(present);
   const replaced = new Set(all.flatMap((r) => r.joinRules?.replaces ?? []));
   const kept = all.filter((r) => !(r.id && replaced.has(r.id)));

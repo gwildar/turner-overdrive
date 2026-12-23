@@ -1,9 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { fromOwb, owbToList } from "../parsers/from-owb.js";
+import { parseArmyList } from "../army.js";
+import { owbToList } from "../parsers/from-owb.js";
 import { LORES } from "../data/spells.js";
 import talsyn from "./fixtures/host-of-talsyn.owb.json";
 
-const army = fromOwb(/** @type {any} */ (talsyn));
+const army = parseArmyList(/** @type {any} */ (talsyn));
 /** @param {string} id - the unit's id, before the dot */
 const unit = (id) => army.units.find((u) => u.id.split(".")[0] === id);
 

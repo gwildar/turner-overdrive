@@ -3,6 +3,7 @@
  * reaches into unit.stats (Hide Delegate). Its first profile is the
  * unit's own: the rank and file, the beast of a chariot, a war machine
  */
+import { troopTypeIn } from "../data/troop-types.js";
 
 /**
  * @param {{ stats?: import("../data/types").UnitProfile[] | null }} unit - a
@@ -23,3 +24,20 @@ export const troopTypesOf = (unit) => mainProfile(unit)?.troopType ?? [];
  * @param {{ stats?: import("../data/types").UnitProfile[] | null }} unit
  */
 export const isWarMachine = (unit) => troopTypesOf(unit).includes("WM");
+
+/**
+ * A model's troop type ("RI", "HC"…), ignoring the character marker
+ * @param {import("../types").Unit} unit
+ * @returns {string | null}
+ */
+export function troopTypeOf(unit) {
+  return troopTypeIn(troopTypesOf(unit));
+}
+
+/** Army list categories that hold characters */
+const CHARACTER_CATEGORIES = new Set(["characters", "lords", "heroes"]);
+
+/** @param {import("../types").Unit} unit */
+export function isCharacter(unit) {
+  return CHARACTER_CATEGORIES.has(unit.category);
+}

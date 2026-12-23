@@ -9,7 +9,6 @@
 
 import { findMount, isBigMount, mountedTW } from "./mounts.js";
 import { troopTypeEntry } from "../data/troop-types.js";
-import { troopTypeOf } from "../core/rules/ranks.js";
 import { applyApMod } from "./weapons.js";
 import {
   getChampionWeapons,
@@ -20,6 +19,7 @@ import {
   weaponsFromKeys,
   withRuleFlags,
 } from "./fighter-weapons.js";
+import { troopTypeOf } from "../utils/unit-profile.js";
 
 /**
  * A profile line for a mount: T "-" or "(+N)", Ld "-"

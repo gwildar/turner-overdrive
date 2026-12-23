@@ -40,7 +40,7 @@ export function leadershipView(
         rally && r.hasMusician && ld < 10 ? String(Math.min(10, ld + 1)) : null;
       const musician =
         rally && r.hasMusician
-          ? ` ${ruleIcon("Steadying Rhythm", "\u{1F3BA}", "Musician: Steadying Rhythm (+1 Ld to rally)", plainLabel(r))}`
+          ? ` ${ruleIcon("Steadying Rhythm", "\u{1F3BA}", "Musician: Steadying Rhythm (+1 Ld to rally)", { owner: plainLabel(r), version: unit?.rulesVersion })}`
           : "";
       const aidKeys = new Set(aidChips.map((c) => c.chip.key));
       return {

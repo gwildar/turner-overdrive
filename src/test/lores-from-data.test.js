@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { armyFromList } from "../parsers/army-from-list.js";
+import { parseArmyList } from "../army.js";
 
 /**
  * A one-unit list: the unit as the list gives its magic
@@ -16,7 +16,7 @@ const listed = (
   id,
   { lores = [], wizardLevel = null, activeLore = null, rules = [] },
 ) =>
-  armyFromList({
+  parseArmyList({
     format: "list",
     name: "test",
     army,

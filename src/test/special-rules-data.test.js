@@ -1,7 +1,7 @@
 import { testArmy } from "./typed.js";
 import { rulesAtText } from "./rules-text.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { opponentPhaseInfo } from "../core/rules/step-chips.js";
 
 /** The rules your opponent's turn shows for a phase, as chip names */
@@ -78,7 +78,7 @@ describe("Gaze of the Gods rule data", () => {
   let phase;
 
   beforeEach(() => {
-    rule = findRule("gaze of the gods");
+    rule = findAnyRule("gaze of the gods");
     phase = rule?.phases?.find(
       (p) => typeof p === "object" && p.subPhaseId === "command",
     );

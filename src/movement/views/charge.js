@@ -60,7 +60,12 @@ function chargeChips(u, mods) {
   const named = chipsForNames(
     mine,
     mods.flatMap((m) => (m.source ? [m.source] : [])),
-    (name) => plainChip(name, u.name, plainLabel(u)),
+    (name) =>
+      plainChip(name, {
+        owner: u.name,
+        label: plainLabel(u),
+        version: u.rulesVersion,
+      }),
   );
   const shown = new Set(named.map((c) => c.key));
   return [...named, ...mine.filter((c) => !shown.has(c.key))];

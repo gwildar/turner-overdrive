@@ -2,7 +2,7 @@
  * Mounts: which kind a mount is (its troop type), a rider's T and W on it, and what it adds (Stomp, Impact Hits)
  */
 import { CHARACTER_MARKERS } from "../data/troop-types.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { normaliseRuleName, hasWeaponRule } from "../utils/rules.js";
 import { UNIT_STATS } from "../data/units.js";
 import {
@@ -42,7 +42,7 @@ export function mountKindOf(troopType, rules) {
   if (troopType === "LCh" || troopType === "HCh") return "chariot";
   if (
     (rules || []).some(
-      (r) => findRule(normaliseRuleName(r))?.mountKind === "howdah",
+      (r) => findAnyRule(normaliseRuleName(r))?.mountKind === "howdah",
     )
   )
     return "howdah";

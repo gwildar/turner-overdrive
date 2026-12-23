@@ -131,7 +131,12 @@ describe("screens show a weapon's notes", () => {
     const entry = defined(
       buildCombatEntries(army, currentGame()).find((r) => r.unitId === unit.id),
     );
-    const lines = weaponLinesOf(collectWeaponRows(entry), unit.id, unit.name);
+    const lines = weaponLinesOf(
+      collectWeaponRows(entry),
+      unit.id,
+      unit.name,
+      null,
+    );
     expect(JSON.stringify(lines)).toContain("Combat note.");
   });
 
@@ -262,6 +267,7 @@ describe("runes add rules and items, not text", () => {
       ],
       "thane",
       "Thane",
+      null,
     );
     expect(line.chips.map((c) => c.key)).toEqual(
       expect.arrayContaining(["item:Rune of Fury", "item:Rune of Banishment"]),
@@ -301,6 +307,7 @@ describe("a combat weapon's notes", () => {
       ],
       "x",
       "X",
+      null,
     );
     expect(line.notes?.[0].text).toBe("A. · B.");
   });

@@ -5,9 +5,10 @@
 import { currentGame } from "../../state.js";
 import { renderPanel } from "../../widgets/render.js";
 import { rowOf } from "../../core/views/row-view.js";
-import { armyLosses, casualtiesOf } from "../../core/rules/casualties.js";
+import { casualtiesOf } from "../../core/rules/casualties.js";
 import { locationsHeld } from "../rules/victory-points.js";
 import { casualtyBand } from "../../core/views/casualty-band.js";
+import { armyLosses } from "../../core/rules/army-losses.js";
 
 /**
  * @param {string} id

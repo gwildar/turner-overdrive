@@ -84,7 +84,7 @@ describe("Poisoned Attacks under a weapon the unit has it only through", () => {
 describe("plainChip", () => {
   it("never opens a rule that has phase text with an empty body", () => {
     for (const rule of SPECIAL_RULES) {
-      const chip = plainChip(rule.displayName ?? rule.id, "");
+      const chip = plainChip(rule.displayName ?? rule.id, { version: null });
       if (chip?.kind === "rule" && !chip.text) {
         const phased = rule.phases?.some(
           (p) => typeof p === "object" && p.description,
@@ -95,9 +95,11 @@ describe("plainChip", () => {
   });
 
   it("notes the weapon a rule comes from", () => {
-    expect(plainChip("Poisoned Attacks", "", "", "Claws")?.text).toMatch(
-      /^From Claws: Natural 6/,
-    );
-    expect(plainChip("Poisoned Attacks", "")?.text).not.toContain("From");
+    expect(
+      plainChip("Poisoned Attacks", { weapon: "Claws", version: null })?.text,
+    ).toMatch(/^From Claws: Natural 6/);
+    expect(
+      plainChip("Poisoned Attacks", { version: null })?.text,
+    ).not.toContain("From");
   });
 });

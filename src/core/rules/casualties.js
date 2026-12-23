@@ -1,16 +1,15 @@
 /**
- * Your army's losses and the Victory Points they give your opponent
+ * A unit's losses and the Victory Points they give your opponent
  * (rulebook p. 286), as if the game ended now:
  * - destroyed, or fled off the battlefield: the unit's full points;
  * - fleeing at the end, or at or below 25% of its starting Unit Strength
  *   (of its starting Wounds, for a single model whose Unit Strength equals
- *   its Wounds): half its points, rounded up;
- * - +100 if the General is slain, fled or fleeing; +50 for the Battle
- *   Standard Bearer; +50 for each standard taken as a trophy.
+ *   its Wounds): half its points, rounded up.
+ * What the General, the Battle Standard Bearer and standards add is in
+ * army-losses.js.
  * Units track models lost; single models (characters, monsters, war
  * machines) track Wounds lost.
  */
-import { joinedCharacters } from "./characters.js";
 import { isBigMount, mountedTW } from "../../parsers/mounts.js";
 import { companionsOf, companionUS } from "../../parsers/unit-strength.js";
 import { hasRule } from "../../utils/rules.js";
@@ -168,51 +167,4 @@ function unitStrengthLeft(unit, left, companionsLeft) {
   const all = profiles.reduce((n, s) => n + companionUS(s) * (s.count ?? 1), 0);
   const first = (unit.unitStrength ?? 0) - all;
   return (left > 0 ? first : 0) + companionsLeft * per;
-}
-
-/**
- * The army's running totals: points still on the table, VP conceded and
- * the bonuses in it, and each unit's losses
- * @param {import("../../types").Army} army
- * @param {import("../../state.js").GameState} game
- */
-export function armyLosses(army, game) {
-  const { joinedTo } = joinedCharacters(army, {}, game);
-  /** @type {Map<string, string>} character id → its unit's id */
-  const hostOf = new Map();
-  for (const u of army.units)
-    for (const c of joinedTo(u.id)) hostOf.set(c.id, u.id);
-  const statuses = game.unitStatuses;
-
-  const rows = army.units.map((unit) => ({
-    unit,
-    c: casualtiesOf(
-      unit,
-      { unitFleeing: Boolean(statuses[hostOf.get(unit.id) ?? ""]?.fleeing) },
-      game,
-    ),
-  }));
-
-  /** @type {{ label: string, vp: number }[]} */
-  const bonuses = [];
-  for (const { unit, c } of rows) {
-    const gone = c.destroyed || c.fleeing;
-    if (unit.isGeneral && gone)
-      bonuses.push({ label: `General (${unit.name})`, vp: 100 });
-    if (unit.isBSB && gone)
-      bonuses.push({ label: `Battle Standard Bearer (${unit.name})`, vp: 50 });
-    if (c.standardLost)
-      bonuses.push({ label: `Standard lost (${unit.name})`, vp: 50 });
-  }
-
-  const totalPoints = rows.reduce((sum, r) => sum + r.c.points, 0);
-  const unitsVP = rows.reduce((sum, r) => sum + r.c.vp, 0);
-  const bonusVP = bonuses.reduce((sum, b) => sum + b.vp, 0);
-  return {
-    totalPoints,
-    pointsLeft: totalPoints - unitsVP,
-    conceded: unitsVP + bonusVP,
-    bonuses,
-    rows,
-  };
 }

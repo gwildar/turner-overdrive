@@ -40,10 +40,11 @@ let onKey = null;
  * A rule or item as a chip that opens it; plain text if the app has no
  * text for it
  * @param {string} name
- * @param {string} owner
+ * @param {import("../types").Unit} unit
+ * @param {string} [owner] - its name, as the sheet gives it
  */
-const chipOrText = (name, owner) => {
-  const chip = plainChip(name, owner);
+const chipOrText = (name, unit, owner = unit.name) => {
+  const chip = plainChip(name, { owner, version: unit.rulesVersion });
   return chip
     ? renderChip({ ...chip, name })
     : `<span class="text-[11px] text-wh-muted">${name}</span>`;
@@ -255,7 +256,7 @@ function kitLine(u) {
         ]
       : []),
   ].map((t) => `<span class="text-xs text-wh-muted">${t}</span>`);
-  const items = (u.magicItems ?? []).map((i) => chipOrText(i.name, owner));
+  const items = (u.magicItems ?? []).map((i) => chipOrText(i.name, u, owner));
   const line = [...kit, ...extras];
   return `${line.length ? `<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1" data-kit>${line.join("")}</div>` : ""}
     ${items.length ? `<div class="flex flex-wrap gap-x-3 gap-y-1 mt-1">${items.join("")}</div>` : ""}`;
@@ -290,7 +291,7 @@ const shootingWeaponsOf = (u) => {
 function weaponLines(u) {
   return shootingWeaponsOf(u)
     .map((w) => {
-      const rules = (w.rules ?? []).map((r) => chipOrText(r, u.name));
+      const rules = (w.rules ?? []).map((r) => chipOrText(r, u));
       const notes = w.notes ?? [];
       return `<div class="mt-1.5" data-weapon-line>
       <div class="text-xs text-wh-text">${w.name} <span class="font-mono text-wh-muted">${w.range ?? "-"} · S ${w.s ?? "-"} · AP ${w.ap ?? "-"}</span></div>
@@ -306,11 +307,11 @@ function unitCard(u) {
   const name = u.customName ? u.name : displayUnitName(u.name, u.strength ?? 1);
   // each once (lists sometimes name a rule twice)
   const rules = [...new Set((u.specialRules ?? []).map(ruleLabel))].map(
-    (name) => chipOrText(name, u.name),
+    (name) => chipOrText(name, u),
   );
   // the mount's own rules, as its profile gives them
   const mountRules = [...new Set(u.mount?.rules ?? [])].map((name) =>
-    chipOrText(name, u.name),
+    chipOrText(name, u),
   );
   return `
     <article class="rounded-lg bg-wh-card p-3" data-army-list-unit="${escapeAttr(name.toLowerCase())}">

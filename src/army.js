@@ -1,10 +1,11 @@
-import { checkOwbList, fromOwb } from "./parsers/from-owb.js";
+import { checkOwbList, owbToList } from "./parsers/from-owb.js";
 import {
   isBattleBuilderList,
   bbToList,
 } from "./parsers/from-battle-builder.js";
 import { armyFromList } from "./parsers/army-from-list.js";
 import {
+  currentGame,
   getArmySource,
   saveArmySource,
   getArmySourceConverted,
@@ -34,7 +35,7 @@ export function parseArmyList(json) {
     );
   }
 
-  if (json?.format === "list") return armyFromList(json);
+  if (json?.format === "list") return armyFromList(json, currentGame());
 
   if (isBattleBuilderList(json)) {
     throw new Error(
@@ -50,7 +51,7 @@ export function parseArmyList(json) {
     json?.core !== undefined
   ) {
     checkOwbList(json);
-    return fromOwb(json);
+    return armyFromList(owbToList(json), currentGame());
   }
 
   throw new Error(

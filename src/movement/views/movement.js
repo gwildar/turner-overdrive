@@ -1,8 +1,4 @@
-import {
-  joinedCharacters,
-  isCharacter,
-  hasRuleWith,
-} from "../../core/rules/characters.js";
+import { joinedCharacters, hasRuleWith } from "../../core/rules/characters.js";
 import {
   randomMovement,
   extractFlyMovement,
@@ -14,7 +10,11 @@ import { roleTags } from "../../utils/roles.js";
 import { movesUnit } from "../../core/rules/effects.js";
 import { rowOf, joinedRow, effectsBands } from "../../core/views/row-view.js";
 import { renderPanel } from "../../widgets/render.js";
-import { mainProfile, isWarMachine } from "../../utils/unit-profile.js";
+import {
+  mainProfile,
+  isWarMachine,
+  isCharacter,
+} from "../../utils/unit-profile.js";
 import { currentGame } from "../../state.js";
 
 /**
@@ -40,7 +40,7 @@ export function movementStatsView(army) {
         icons:
           roleTags(u) +
           (u.hasMusician
-            ? ` ${ruleIcon("Quick Time", "\u{1F3BA}", 'Musician: Quick Time (+1 Ld to march within 8" of an enemy)', plainLabel(u))}`
+            ? ` ${ruleIcon("Quick Time", "\u{1F3BA}", 'Musician: Quick Time (+1 Ld to march within 8" of an enemy)', { owner: plainLabel(u), version: u.rulesVersion })}`
             : ""),
         pills: [
           {

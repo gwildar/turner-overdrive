@@ -4,7 +4,7 @@
 import { hasWeaponRule, canShoot, ruleKey } from "../../utils/rules.js";
 import { mergeDuplicates } from "../../utils/merge-duplicates.js";
 import { RANGED_WEAPONS, getWeapon } from "../../data/weapons.js";
-import { plainChip } from "../../core/rules/step-chips.js";
+import { hasChip } from "../../core/rules/step-chips.js";
 import { joinedCharacters } from "../../core/rules/characters.js";
 
 /**
@@ -253,11 +253,11 @@ export function splitWeaponRules(weaponRows, unitChipNames) {
   // saves…") stay on its line
   const shared = new Set(
     [...all].filter(
-      (rule) => lists.every((l) => l.includes(rule)) && plainChip(rule, ""),
+      (rule) => lists.every((l) => l.includes(rule)) && hasChip(rule),
     ),
   );
   const specific = new Set(
-    [...all].filter((rule) => !shared.has(rule) && plainChip(rule, "")),
+    [...all].filter((rule) => !shared.has(rule) && hasChip(rule)),
   );
   // the unit's own chip covers a shared one already
   for (const rule of all)

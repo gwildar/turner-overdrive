@@ -12,10 +12,11 @@ import { plainChip } from "../rules/step-chips.js";
  * @param {string} ruleName - a rule the app knows ("Quick Time")
  * @param {string} icon
  * @param {string} title - the tooltip and accessible name
- * @param {string} [owner] - who has it, for the sheet
+ * @param {{ owner: string, version: string | null | undefined }} of - who has
+ *   it, for the sheet, and their rulesVersion
  */
-export function ruleIcon(ruleName, icon, title, owner = "") {
-  const chip = plainChip(ruleName, owner);
+export function ruleIcon(ruleName, icon, title, of) {
+  const chip = plainChip(ruleName, of);
   if (!chip)
     return `<span title="${title}" aria-label="${title}">${icon}</span>`;
   registerChip(chip);

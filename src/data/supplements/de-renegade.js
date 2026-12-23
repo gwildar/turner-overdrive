@@ -712,6 +712,7 @@ const SUPPLEMENT = {
     {
       id: "first to the fray",
       displayName: "First to the Fray",
+      chargeMod: { range: 3, tag: "Fray", color: "orange", order: 2 },
       description:
         'Maximum charge range is increased by 3". When making a Charge roll, apply a +D3 modifier to the result.',
       phases: ["declare-charges"],

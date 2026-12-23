@@ -13,7 +13,7 @@ import { resolveMagicItems } from "../../parsers/resolve.js";
 
 /** A Wizard's spell mode with these items, as the app derives it */
 const modeOf = (/** @type {string[]} */ ...items) =>
-  deriveSpellSelectionMode(resolveMagicItems(items), []);
+  deriveSpellSelectionMode(resolveMagicItems(items), [], null);
 
 beforeEach(() => {
   saveSpellSelections({});

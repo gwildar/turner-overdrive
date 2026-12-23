@@ -3,20 +3,8 @@
  * ignores Fear
  */
 import { hasRuleWith } from "../../core/rules/characters.js";
-import { SPECIAL_RULES } from "../../data/special-rules.js";
+import { findRule } from "../../data/special-rules.js";
 import { ruleKey } from "../../utils/rules.js";
-
-// Build lookup: normalised rule name → chargeMod object
-const CHARGE_MOD_RULES = new Map();
-for (const rule of SPECIAL_RULES) {
-  if (rule.chargeMod) {
-    CHARGE_MOD_RULES.set(rule.id, rule.chargeMod);
-    if (rule.aliases) {
-      for (const a of rule.aliases)
-        CHARGE_MOD_RULES.set(a.toLowerCase(), rule.chargeMod);
-    }
-  }
-}
 
 /**
  * @param {import("../../types").Unit} unit
@@ -24,13 +12,15 @@ for (const rule of SPECIAL_RULES) {
  * @returns {import("../../types").ChargeMod[]}
  */
 export function detectChargeMods(unit, mountData) {
+  const chargeModOf = (/** @type {string} */ name) =>
+    findRule(name, unit.rulesVersion)?.chargeMod;
   const mods = [];
   const seen = new Set();
 
   // From special rules (resolved array of objects)
   for (const rule of unit.specialRules || []) {
     const norm = ruleKey(rule.displayName);
-    const mod = CHARGE_MOD_RULES.get(rule.id) ?? CHARGE_MOD_RULES.get(norm);
+    const mod = chargeModOf(rule.id ?? "") ?? chargeModOf(norm);
     if (mod && !seen.has(mod.tag)) {
       seen.add(mod.tag);
       mods.push({ ...mod, source: rule.displayName });
@@ -39,7 +29,7 @@ export function detectChargeMods(unit, mountData) {
 
   // From mount
   if (mountData?.rules.includes("Swiftstride")) {
-    const mod = CHARGE_MOD_RULES.get("swiftstride");
+    const mod = chargeModOf("swiftstride");
     if (mod && !seen.has(mod.tag)) {
       seen.add(mod.tag);
       mods.push({ ...mod, source: "Swiftstride" });

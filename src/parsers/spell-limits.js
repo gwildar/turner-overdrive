@@ -23,13 +23,14 @@ export function spellLimitOf(mode, level) {
  * fixed count, spells beyond its Level
  * @param {import("../types").ResolvedMagicItem[]} magicItems
  * @param {import("../types").ResolvedRule[]} specialRules
+ * @param {string | null} version - the army's rulesVersion
  * @returns {import("../types").SpellSelectionMode}
  */
-export function deriveSpellSelectionMode(magicItems, specialRules) {
+export function deriveSpellSelectionMode(magicItems, specialRules, version) {
   const effects = [
     ...magicItems.map((i) => i.spells),
     ...specialRules.map(
-      (r) => r.spells ?? findRule(r.id ?? r.displayName ?? "")?.spells,
+      (r) => r.spells ?? findRule(r.id ?? r.displayName ?? "", version)?.spells,
     ),
   ].filter(present);
   const counts = effects.flatMap((e) => (e.count ? [e.count] : []));

@@ -6,7 +6,7 @@ import {
   spellLimitOf,
 } from "../parsers/spell-limits.js";
 import { resolveMagicItems } from "../parsers/resolve.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { importArmy, convertArmyFile } from "../army.js";
 
 /** The mode from real items and rules, by name */
@@ -16,7 +16,8 @@ const modeOf = (
 ) =>
   deriveSpellSelectionMode(
     resolveMagicItems(items),
-    rules.map((id) => /** @type {any} */ ({ ...findRule(id), id })),
+    rules.map((id) => /** @type {any} */ ({ ...findAnyRule(id), id })),
+    null,
   );
 
 const NONE = {
@@ -32,7 +33,7 @@ const NONE = {
 
 describe("deriveSpellSelectionMode: from the items' and rules' spells", () => {
   it("nothing that changes spells", () => {
-    expect(deriveSpellSelectionMode([], [])).toEqual(NONE);
+    expect(deriveSpellSelectionMode([], [], null)).toEqual(NONE);
     expect(modeOf(["Ruby Ring of Ruin"])).toEqual(NONE);
   });
 
@@ -136,7 +137,7 @@ describe("every test army's Wizards choose spells as before", () => {
 
 describe("spellLimitOf", () => {
   const mode = (/** @type {object} */ over) => ({
-    ...deriveSpellSelectionMode([], []),
+    ...deriveSpellSelectionMode([], [], null),
     ...over,
   });
 

@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, afterEach } from "vitest";
 import { resolveShootingWeapons } from "../parsers/weapons.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { importArmy } from "../army.js";
 import { startGame } from "./helpers.js";
 import { openArmyList } from "../tools/army-list-sheet.js";
@@ -17,7 +17,7 @@ describe("Indirect Fire", () => {
   afterEach(() => document.getElementById("army-list")?.remove());
 
   it("is a rule with its text", () => {
-    expect(findRule("indirect fire")?.description).toMatch(/line of sight/);
+    expect(findAnyRule("indirect fire")?.description).toMatch(/line of sight/);
   });
 
   it("comes with every Bombardment weapon, however Bombardment is written", () => {

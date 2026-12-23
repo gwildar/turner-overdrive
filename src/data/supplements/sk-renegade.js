@@ -827,6 +827,8 @@ const SUPPLEMENT = {
       description:
         "A single ordinary hand weapon carried by this model has the Magical Attacks special rule and AP -1. Does not apply if using two hand weapons or any other weapon.",
       phases: ["choose-fight"],
+      // never its mount's
+      riderOnly: true,
     },
     {
       id: "poisoned wind",

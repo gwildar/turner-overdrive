@@ -20,7 +20,11 @@ const LOOK_OUT_SIR_MODELS = 5;
  */
 function lookOutSirMods(unit) {
   return (unit.specialRules ?? [])
-    .map((r) => r.lookOutSir ?? findRule(r.id ?? r.displayName)?.lookOutSir)
+    .map(
+      (r) =>
+        r.lookOutSir ??
+        findRule(r.id ?? r.displayName, unit.rulesVersion)?.lookOutSir,
+    )
     .filter(present);
 }
 

@@ -13,7 +13,7 @@ import { computeArmourSave } from "../parsers/defences.js";
 import { computePoisonedAttacks } from "../parsers/weapons.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
 import { supplementVersions } from "../data/supplements/index.js";
-import { findRule, SPECIAL_RULES } from "../data/special-rules.js";
+import { findAnyRule, SPECIAL_RULES } from "../data/special-rules.js";
 import { COMBAT_WEAPONS } from "../data/weapons.js";
 import { defined } from "./typed.js";
 import menAtArms from "./fixtures/bretonnia-men-at-arms.owb.json";
@@ -100,7 +100,7 @@ describe("a rule given after the list is read", () => {
     const kit = { equipment: [], armour: [], magicItems: [] };
     const missed = later
       .filter(({ rule }) => {
-        const data = { ...findRule(rule.id ?? ""), ...rule };
+        const data = { ...findAnyRule(rule.id ?? ""), ...rule };
         return (
           computeArmourSave(kit, null, [rule], stats) !== "5+" ||
           computePoisonedAttacks([rule]) ||

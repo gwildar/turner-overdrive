@@ -25,7 +25,7 @@ function men(change = (rows) => rows) {
     ),
   );
   const rows = change(collectWeaponRows(card));
-  const lines = weaponLinesOf(rows, card.unitId ?? "", card.unitName);
+  const lines = weaponLinesOf(rows, card.unitId ?? "", card.unitName, null);
   const el = document.createElement("div");
   el.innerHTML = bandBody({ kind: "weapons", weapons: lines });
   return { rows, lines, el, text: el.textContent ?? "" };

@@ -1,9 +1,10 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { joinedCharacters, isCharacter } from "../core/rules/characters.js";
+import { joinedCharacters } from "../core/rules/characters.js";
 import { mergeDuplicates } from "../utils/merge-duplicates.js";
 import { panel } from "../widgets/panel.js";
 import { saveCharacterAssignments } from "../state.js";
 import { currentGame } from "../state.js";
+import { isCharacter } from "../utils/unit-profile.js";
 
 describe("joinedCharacters", () => {
   beforeEach(() => localStorage.clear());

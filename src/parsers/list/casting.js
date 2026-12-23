@@ -48,12 +48,20 @@ function dataLoresOf(unit, stats) {
  * @param {any[]} read.specialRules
  * @param {string} read.kitText - equipment and rules text
  * @param {import("../../data/types").UnitProfile[]} read.stats - its profiles
- * @param {Record<string, string>} loreRemaps
+ * @param {import("../resolve.js").Ruleset} ruleset
  */
-function loresOf(unit, { specialRules, kitText, stats }, loreRemaps) {
+function loresOf(
+  unit,
+  { specialRules, kitText, stats },
+  { loreRemaps, rulesVersion },
+) {
   const ruleLores = specialRules
     .map(
-      (r) => (r.spells ?? findRule(r.id ?? r.displayName ?? "")?.spells)?.lores,
+      (r) =>
+        (
+          r.spells ??
+          findRule(r.id ?? r.displayName ?? "", rulesVersion)?.spells
+        )?.lores,
     )
     .find(Boolean);
   const lores = ruleLores ? [...ruleLores] : dataLoresOf(unit, stats);
@@ -110,11 +118,7 @@ function castingOf(
   { specialRules, kitText, spellSelectionMode, stats },
   ruleset,
 ) {
-  const lores = loresOf(
-    u,
-    { specialRules, kitText, stats },
-    ruleset.loreRemaps,
-  );
+  const lores = loresOf(u, { specialRules, kitText, stats }, ruleset);
   const hatWizard = spellSelectionMode.wizardingHat && lores.length === 0;
   if (hatWizard) lores.push(...HAT_LORES);
   else spellSelectionMode.wizardingHat = false;
@@ -159,7 +163,11 @@ export function magicOf(
   { specialRules, magicItems, equipment, rulesText, stats },
   ruleset,
 ) {
-  const spellSelectionMode = deriveSpellSelectionMode(magicItems, specialRules);
+  const spellSelectionMode = deriveSpellSelectionMode(
+    magicItems,
+    specialRules,
+    ruleset.rulesVersion,
+  );
   const { lores, isCaster, hatWizard } = castingOf(
     u,
     {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { armyFromList } from "../parsers/army-from-list.js";
+import { parseArmyList } from "../army.js";
 import { MAGIC_ITEMS } from "../data/magic-items.js";
 import { LORE_NAME_TO_KEY } from "../data/spells.js";
 
@@ -11,7 +11,7 @@ import { LORE_NAME_TO_KEY } from "../data/spells.js";
  * @param {string[]} lores
  */
 const wizard = (army, id, item, lores) =>
-  armyFromList({
+  parseArmyList({
     format: "list",
     name: "test",
     army,

@@ -70,15 +70,17 @@ function weaponCells(r, noBS) {
  * your Shoot step) or a note, and its template button
  * @param {WeaponRow} r
  * @param {{ championBS: string | null, unitIds: string[], sharedRules?: Set<string>, specificRules?: Set<string> }} group
+ * @param {string | null | undefined} version - the army's rulesVersion
  * @returns {import("../../widgets/types").WeaponLine}
  */
-function weaponLine(r, group) {
+function weaponLine(r, group, version) {
   const w = r.weapon;
   // a breath weapon hits automatically: no BS to show
   const noBS = w.noBS || isBreath(w);
   const cells = weaponCells(r, noBS);
   const { chips, text: ruleText } = weaponRules(
     w.rules ?? [],
+    version,
     group.sharedRules,
   );
   const text = [...ruleText, ...(w.notes ?? [])];
@@ -115,11 +117,15 @@ function weaponLine(r, group) {
         ? ruleLinkFor(w.name, label, {
             hostId: group.unitIds[0] ?? "",
             owner: r.unitName,
+            version,
           })
         : label,
     chips: [
       ...chips,
-      ...itemChips("items" in w ? (w.items ?? []) : [], r.unitName),
+      ...itemChips("items" in w ? (w.items ?? []) : [], {
+        owner: r.unitName,
+        version,
+      }),
     ],
     ...(notes.length ? { notes } : {}),
     ...(usesBlastTemplate(w) ? { template: { size: weaponBlastSize(w) } } : {}),
@@ -130,13 +136,16 @@ function weaponLine(r, group) {
  * A weapon's rules: on your Shoot step, the ones the app knows are chips
  * that open their rule (Quick Shot, Volley Fire); the rest stay as text
  * @param {string[]} rules
+ * @param {string | null | undefined} version - the army's rulesVersion
+ * @param {Set<string>} [shared]
  * @returns {{ chips: import("../../widgets/types").Chip[], text: string[] }}
  */
-function weaponRules(rules, shared = new Set()) {
+function weaponRules(rules, version, shared = new Set()) {
   if (!getStepInfo()) return { chips: [], text: rules };
   // rules every weapon shares are with the unit's name; just this one's here
   const { chips, rest } = chipsOrText(
     rules.filter((rule) => !shared.has(rule)),
+    version,
   );
   return { chips, text: rest };
 }
@@ -145,11 +154,17 @@ function weaponRules(rules, shared = new Set()) {
  * Your Shoot step: the unit's rules and items at this step, under its name
  * (covering every unit the card stands for)
  * @param {string[]} unitIds
+ * @param {string | null | undefined} version - the army's rulesVersion
  * @param {Set<string>} [shared] - weapon rules shown with the unit's name
  * @param {Set<string>} [specific] - rules only some weapons have (lower case)
  * @returns {import("../../widgets/types").Chip[]}
  */
-function groupChips(unitIds, shared = new Set(), specific = new Set()) {
+function groupChips(
+  unitIds,
+  version,
+  shared = new Set(),
+  specific = new Set(),
+) {
   const info = getStepInfo();
   if (!info || unitIds.length === 0) return [];
   for (const id of unitIds) cover(id);
@@ -169,7 +184,7 @@ function groupChips(unitIds, shared = new Set(), specific = new Set()) {
     const base = ruleKey(rule);
     if (chips.some((c) => c.name.toLowerCase() === base || c.name === rule))
       continue;
-    const chip = plainChip(rule, "");
+    const chip = plainChip(rule, { version });
     if (chip) chips.push({ ...chip, name: rule });
   }
   return chips;
@@ -206,11 +221,18 @@ function groupRow(group, army) {
           },
         ]
       : [],
-    chips: groupChips(group.unitIds, group.sharedRules, group.specificRules),
+    chips: groupChips(
+      group.unitIds,
+      army.rulesVersion,
+      group.sharedRules,
+      group.specificRules,
+    ),
     bands: [
       {
         kind: /** @type {const} */ ("weapons"),
-        weapons: group.weapons.map((r) => weaponLine(r, group)),
+        weapons: group.weapons.map((r) =>
+          weaponLine(r, group, army.rulesVersion),
+        ),
       },
     ],
     joined: [],

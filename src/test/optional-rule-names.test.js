@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { UNIT_STATS } from "../data/units.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 
 /** @param {string} name */
 const bare = (name) => name.replace(/\s*\(.*\)$/, "");
@@ -29,7 +29,7 @@ describe("a unit's optional rules", () => {
 
   it("are each named as their rule, where they are a rule", () => {
     const aliased = entries.filter(([, name]) => {
-      const rule = findRule(bare(name));
+      const rule = findAnyRule(bare(name));
       return (
         rule && rule.displayName.toLowerCase() !== bare(name).toLowerCase()
       );

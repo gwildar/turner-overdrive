@@ -15,7 +15,7 @@ import {
   castingExtrasOf,
   spellEntry,
 } from "../rules/combat-spells.js";
-import { findRule } from "../../data/special-rules.js";
+import { findAnyRule, findRule } from "../../data/special-rules.js";
 import { getSpellTypeLabel } from "../../data/spells.js";
 import { markShown } from "../../core/views/chip-coverage.js";
 import { joinedCharacters } from "../../core/rules/characters.js";
@@ -31,7 +31,9 @@ import { wizardryText } from "./wizardry.js";
  */
 const grantsSpell = (unit) =>
   (unit.specialRules || []).some(
-    (r) => r?.grantsSpell || (r?.id && findRule(r.id)?.grantsSpell),
+    (r) =>
+      r?.grantsSpell ||
+      (r?.id && findRule(r.id, unit.rulesVersion)?.grantsSpell),
   );
 
 /** Every spell type: whether the unit has any spells at all */
@@ -172,7 +174,7 @@ export function magicView(army, stepId, types) {
     .filter(
       ({ unit, spells, extras }) =>
         spells.length > 0 ||
-        (grantsSpell(unit) && extras.some((e) => findRule(e.name))) ||
+        (grantsSpell(unit) && extras.some((e) => findAnyRule(e.name))) ||
         // Conjuration: every Wizard, who may dispel their Remains in Play
         // spells even with nothing to cast
         (stepId === "conjuration" && unit.isCaster && unit.wizardLevel),

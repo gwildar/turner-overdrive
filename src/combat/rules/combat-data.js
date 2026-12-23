@@ -1,8 +1,4 @@
-import {
-  isCharacter,
-  joinedCharacters,
-  hasRuleWith,
-} from "../../core/rules/characters.js";
+import { joinedCharacters, hasRuleWith } from "../../core/rules/characters.js";
 import { hasRule, normaliseRuleName } from "../../utils/rules.js";
 import { isBigMount, mountedTW } from "../../parsers/mounts.js";
 import { companionsOf } from "../../parsers/unit-strength.js";
@@ -28,7 +24,7 @@ import {
   formationsOf,
   characterFormation,
 } from "../../core/rules/formations.js";
-import { mainProfile } from "../../utils/unit-profile.js";
+import { mainProfile, isCharacter } from "../../utils/unit-profile.js";
 
 /**
  * What a unit carries into combat, worked out when the army was read (or
@@ -321,6 +317,7 @@ function joinedCharacterProfile(char, host, army, game) {
     mr: char.magicResistance ? parseInt(char.magicResistance) : null,
     ward: wardWithBlessing(army, char, game),
     id: char.id,
+    rulesVersion: char.rulesVersion,
     blessing: blessingOf(army, char, game),
     regen: char.regen ?? null,
     weapons: rider?.weapons.length ? rider.weapons : [HAND_WEAPON],
@@ -410,12 +407,13 @@ function commandOf(unit, game) {
  * they're gone (Spectral Hounds after Orion's last Hound)
  * @param {string[]} rules
  * @param {import("../../core/types").Casualties} casualties
+ * @param {string | null | undefined} version - the unit's rulesVersion
  */
-function rulesInPlay(rules, casualties) {
+function rulesInPlay(rules, casualties, version) {
   if (casualties.companions?.left) return rules;
   return rules.filter(
     (name) =>
-      !findRule(normaliseRuleName(name))?.phases.some(
+      !findRule(normaliseRuleName(name), version)?.phases.some(
         (p) => typeof p === "object" && p.whileCompanions,
       ),
   );
@@ -450,6 +448,7 @@ function cardBasics(unit, joined, army, game) {
     grantedRules, // rules items give the whole unit (Poisoned Attacks)
     card: {
       unitId: unit.id,
+      rulesVersion: unit.rulesVersion,
       // its formation, and the others it may adopt (a character on its own:
       // a Skirmisher, or its mount's)
       formationNow: isCharacter(unit)
@@ -475,7 +474,11 @@ function cardBasics(unit, joined, army, game) {
       itemNames: items.itemNames,
       bannerNames: items.bannerNames,
       bannerLabels: items.bannerLabels,
-      combatRules: rulesInPlay(items.combatRules, casualties),
+      combatRules: rulesInPlay(
+        items.combatRules,
+        casualties,
+        unit.rulesVersion,
+      ),
       spells: combatSpellsOf(unit, game),
       castingExtras: castingExtrasOf(unit, "choose-fight"),
       apMod,

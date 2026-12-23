@@ -180,7 +180,7 @@ describe("Army of Infamy rules on existing panels", () => {
 
 describe("army rules from tow.whfb.app's army pages", () => {
   it("each opens its rule", async () => {
-    const { findRule } = await import("../data/special-rules.js");
+    const { findAnyRule } = await import("../data/special-rules.js");
     for (const name of [
       "Future Sight",
       "Cannonade",
@@ -205,9 +205,9 @@ describe("army rules from tow.whfb.app's army pages", () => {
       "Woodland Ambush",
       "Ithilmar Armour/Ithilmar Barding",
     ])
-      expect(findRule(name), name).toBeTruthy();
-    expect(defined(findRule("future sight")).ward).toBe("4+");
-    expect(defined(findRule("spawn of nurgle")).grantsRules).toEqual([
+      expect(findAnyRule(name), name).toBeTruthy();
+    expect(defined(findAnyRule("future sight")).ward).toBe("4+");
+    expect(defined(findAnyRule("spawn of nurgle")).grantsRules).toEqual([
       "poisoned attacks",
     ]);
   });

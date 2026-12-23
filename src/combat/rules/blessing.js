@@ -100,7 +100,9 @@ export function wardWithBlessing(army, unit, game) {
       ? computeWard(
           unit.magicItems || [],
           (unit.specialRules || []).filter(
-            (r) => !findRule(r.id ?? r.displayName ?? "")?.wardNeedsBlessing,
+            (r) =>
+              !findRule(r.id ?? r.displayName ?? "", unit.rulesVersion)
+                ?.wardNeedsBlessing,
           ),
         )
       : own;

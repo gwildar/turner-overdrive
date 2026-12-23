@@ -21,9 +21,6 @@ import { activeEffects } from "../../core/rules/effects.js";
 export const woundsFraction = (left, max) =>
   `<span class="text-wh-red">${left}</span><span class="text-wh-muted">/${max}</span>`;
 
-/** The vows whose bearer's Ld peasants may use (Peasantry) */
-const vows = () => findRule("peasantry")?.ldFromRules ?? [];
-
 /** A knight's great helm, for the vows (no emoji fits) */
 const HELM = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" class="inline-block align-[-2px]"><path fill="currentColor" d="M3 6.5C3 3.5 5.2 1.5 8 1.5s5 2 5 5V14a.5.5 0 0 1-.5.5h-9A.5.5 0 0 1 3 14V6.5Zm1.5 1.5v1.2h7V8h-7Zm3 2.4V13h1v-2.6h-1Z"/></svg>`;
 
@@ -35,11 +32,12 @@ const HELM = `<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"
 function vowIcon(ctx, unit) {
   if (!ctx.aids.vow.ids.has(unit.id)) return "";
   // the vow it keeps: a Grail Vow, not the Knight's Vow it replaces
+  const vows = findRule("peasantry", unit.rulesVersion)?.ldFromRules ?? [];
   const name = rulesOf(unit).find(
-    (r) => r.id && vows().includes(r.id),
+    (r) => r.id && vows.includes(r.id),
   )?.displayName;
   if (!name) return "";
-  return `<span class="ml-1 text-wh-accent">${ruleIcon(name, HELM, `${name}: peasants within 6" may use this model's Ld`, plainLabel(unit))}</span>`;
+  return `<span class="ml-1 text-wh-accent">${ruleIcon(name, HELM, `${name}: peasants within 6" may use this model's Ld`, { owner: plainLabel(unit), version: unit.rulesVersion })}</span>`;
 }
 
 /**

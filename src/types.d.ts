@@ -277,6 +277,9 @@ export interface Unit {
   modelKit?: Record<string, ResolvedWeapon[]>;
   /** The list's army ("lizardmen"): a weapon can differ by army */
   army?: string;
+  /** The rules version it's read with ("de-renegade v1.5.2.2"), to look its
+   * rules up in (findRule); absent for the legacy rules */
+  rulesVersion?: string | null;
   /** OWB unit id, e.g. "dark-elf-dreadlord.abc123". Stable across re-parses. */
   id: string;
   name: string;
@@ -433,6 +436,9 @@ export interface Army {
   composition: string | null;
   /** Community supplement version the army was resolved with, e.g. "v1.5.2.2"; null for none. */
   supplementVersion?: string | null;
+  /** Its composition's version, to look its rules up in (findRule); absent
+   * for the legacy rules */
+  rulesVersion?: string | null;
   units: Unit[];
   /** Sub-phases this army never uses (e.g. Undead skip Rally). */
   skipPhases: SubPhaseId[];

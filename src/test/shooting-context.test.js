@@ -7,9 +7,9 @@ import { renderGameScreen } from "../screens/game.js";
 import { savePhaseIndex, saveCharacterAssignments } from "../state.js";
 import { getAllSubPhases } from "../phases.js";
 import { canShoot } from "../utils/rules.js";
-import { isCharacter } from "../core/rules/characters.js";
 import { getApp, loadArmy, startGame } from "./helpers.js";
 import { currentGame } from "../state.js";
+import { isCharacter } from "../utils/unit-profile.js";
 
 function armyWith(weaponKey, S = "3") {
   return testArmy({

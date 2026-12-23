@@ -1,7 +1,7 @@
 /**
  * Whether a unit or weapon has a rule, by its id or name as the list writes it
  */
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { isWarMachine } from "./unit-profile.js";
 
 /**
@@ -42,7 +42,7 @@ export function ruleLabel(rule) {
  */
 export function hasWeaponRule(weapon, id) {
   return (weapon?.rules ?? []).some(
-    (r) => findRule(normaliseRuleName(r))?.id === id,
+    (r) => findAnyRule(normaliseRuleName(r))?.id === id,
   );
 }
 

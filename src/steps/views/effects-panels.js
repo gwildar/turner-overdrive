@@ -218,7 +218,7 @@ function abilityControl(army, unit, buff, { name, base, current }) {
  * @returns {import("../../widgets/types").RowView}
  */
 function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
-  const name = findRule(ruleId)?.displayName ?? ruleId;
+  const name = findRule(ruleId, unit.rulesVersion)?.displayName ?? ruleId;
   const current = effects.find(
     (e) =>
       e.source === "ability" &&
@@ -227,7 +227,12 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
   );
   // the step's own chip, so the Units panel doesn't show it again
   const chip =
-    claimChip(hostId, name) ?? plainChip(name, unit.name, plainLabel(unit));
+    claimChip(hostId, name) ??
+    plainChip(name, {
+      owner: unit.name,
+      label: plainLabel(unit),
+      version: unit.rulesVersion,
+    });
   const base = {
     source: "ability",
     ownerId: unit.id,

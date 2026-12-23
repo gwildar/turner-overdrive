@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { importArmy, convertArmyFile } from "../army.js";
-import { armyFromList } from "../parsers/army-from-list.js";
+import { parseArmyList } from "../army.js";
 import { UNIT_STATS } from "../data/units.js";
 
 /** @param {string} file */
@@ -19,7 +19,7 @@ async function load(file) {
  * @param {string[]} rules
  */
 const listed = (id, rules) =>
-  armyFromList({
+  parseArmyList({
     format: "list",
     name: "test",
     army: "empire-of-man",

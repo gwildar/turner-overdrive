@@ -3,7 +3,7 @@
 import { describe, it, expect } from "vitest";
 import { defined } from "./typed.js";
 import { importArmy } from "../army.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import fixture from "./fixtures/bretonnia-charge.owb.json";
 
 describe("The Crusader's Vow", () => {
@@ -25,6 +25,6 @@ describe("The Crusader's Vow", () => {
 
 describe("Warpstone Weapons", () => {
   it("is never its mount's", () => {
-    expect(findRule("warpstone weapons")?.riderOnly).toBe(true);
+    expect(findAnyRule("warpstone weapons")?.riderOnly).toBe(true);
   });
 });

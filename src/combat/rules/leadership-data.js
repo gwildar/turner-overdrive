@@ -2,16 +2,13 @@
  * Leadership: each unit's Ld (a crewed unit's two), the rows for a Rally list or Break Test, and the Ld the General, BSB, a vow or a Troll lends
  */
 import { isUnit } from "../../utils/unit-key.js";
-import {
-  isCharacter,
-  joinedCharacters,
-  rulesOf,
-} from "../../core/rules/characters.js";
+import { joinedCharacters, rulesOf } from "../../core/rules/characters.js";
 import { hasRule } from "../../utils/rules.js";
 
-import { armyLosses } from "../../core/rules/casualties.js";
 import { findRule } from "../../data/special-rules.js";
 import { getCrewedLds, getUnitLd } from "./combat-data.js";
+import { isCharacter } from "../../utils/unit-profile.js";
+import { armyLosses } from "../../core/rules/army-losses.js";
 
 // Large Target (own rule or from the mount) extends General/BSB range to 18".
 /** @param {import("../../types").Unit} unit */
@@ -92,7 +89,8 @@ export function buildCombatLeadershipData(army, game) {
  */
 function ruleField(unit, field) {
   for (const r of unit.specialRules ?? []) {
-    const value = r[field] ?? findRule(r.id ?? r.displayName)?.[field];
+    const value =
+      r[field] ?? findRule(r.id ?? r.displayName, unit.rulesVersion)?.[field];
     if (value) return { rule: r, value };
   }
   return null;
@@ -122,7 +120,7 @@ const notInspiring = (general) =>
  * @param {AidContext} ctx
  */
 function vowAid(army, { down, ldOf }) {
-  const vows = findRule("peasantry")?.ldFromRules ?? [];
+  const vows = findRule("peasantry", army.rulesVersion)?.ldFromRules ?? [];
   /** @param {import("../../types").Unit} u */
   const vowOf = (u) =>
     rulesOf(u).find((r) => r.id && vows.includes(r.id)) ?? null;
@@ -184,7 +182,7 @@ function trollAid(army, { down, ldOf }) {
       key: "aid:troll",
       name: rule.displayName,
       kind: /** @type {const} */ ("rule"),
-      text: `${findRule(rule.id ?? rule.displayName)?.description ?? ""} (${best.name}: Leadership ${ldOf.get(best.id) ?? 0}.)`.trim(),
+      text: `${findRule(rule.id ?? rule.displayName, army.rulesVersion)?.description ?? ""} (${best.name}: Leadership ${ldOf.get(best.id) ?? 0}.)`.trim(),
       table: null,
       units: [best.name],
       inline: false,
@@ -236,7 +234,7 @@ function bsbAid({ bsb, bsbRange }, { down }) {
       name: replaced ? replaced.displayName : "Hold Your Ground",
       kind: /** @type {const} */ ("rule"),
       text: replaced
-        ? `${findRule(replaced.id ?? replaced.displayName)?.description ?? ""} (${bsb.name}, within ${bsbRange}".)`
+        ? `${findRule(replaced.id ?? replaced.displayName, bsb.rulesVersion)?.description ?? ""} (${bsb.name}, within ${bsbRange}".)`
         : `Unless the Battle Standard Bearer (${bsb.name}) is fleeing, friendly units within ${bsbRange}" of them may re-roll the 2D6 for a Break test (the second roll stands), and re-roll any failed Panic or Rally test.`,
       table: null,
       units: [bsb.name],

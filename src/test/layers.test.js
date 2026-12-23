@@ -43,6 +43,26 @@ const layerFiles = (layer) => layerDirs(layer).flatMap((d) => filesIn(d));
 /** @param {"rules" | "views"} layer */
 const layerImports = (layer) => layerDirs(layer).flatMap((d) => importsOf(d));
 
+/**
+ * The circles in an import graph, each as "a > b > a"
+ * @param {Map<string, string[]>} graph - file → the files it imports
+ */
+function circles(graph) {
+  /** @type {string[]} */
+  const found = [];
+  const done = new Set();
+  /** @param {string} file @param {string[]} trail - the files that led here */
+  const visit = (file, trail) => {
+    if (trail.includes(file))
+      found.push([...trail.slice(trail.indexOf(file)), file].join(" > "));
+    if (trail.includes(file) || done.has(file)) return;
+    for (const to of graph.get(file) ?? []) visit(to, [...trail, file]);
+    done.add(file);
+  };
+  for (const file of graph.keys()) visit(file, []);
+  return found;
+}
+
 describe("layers", () => {
   it("widgets/ draws from view objects: imports only data/, utils/, widgets/ and tools/launchers.js", () => {
     const bad = importsOf("src/widgets").filter(
@@ -90,11 +110,11 @@ describe("layers", () => {
     setStepInfo(null);
   });
 
-  it("importsOf sees a dynamic import with .then", () => {
+  it("importsOf sees a dynamic import with .then, not a type's", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "layers-"));
     fs.writeFileSync(
       path.join(dir, "a.js"),
-      'import("./b.js").then((m) => m);\n/** @type {import("./c.js").T} */\n',
+      'import("./b.js").then((m) => m);\n/** @type {import("./c.js").T} */\n/** @type {ReturnType<typeof import("./d.js").f>} */\n',
     );
     expect(importsOf(dir).map((i) => path.basename(i.to))).toEqual(["b.js"]);
     fs.rmSync(dir, { recursive: true });
@@ -114,6 +134,33 @@ describe("layers", () => {
         ),
     );
     expect(bad).toEqual([]);
+  });
+
+  it.each([
+    ["data", /^src\/data\//],
+    ["utils", /^src\/(data|utils)\//],
+    // parsers get the game's choices as arguments, not from state.js
+    ["parsers", /^src\/(data|parsers|utils)\//],
+  ])("%s/ imports nothing from a layer above it", (dir, mayImport) => {
+    const imports = importsOf(`src/${dir}`);
+    expect(imports.length).toBeGreaterThan(0);
+    expect(imports.filter(({ to }) => !mayImport.test(to))).toEqual([]);
+  });
+
+  it("no files import each other in a circle", () => {
+    /** @type {Map<string, string[]>} */
+    const graph = new Map();
+    for (const { from, to } of importsOf("src"))
+      graph.set(from, [...(graph.get(from) ?? []), to]);
+    expect(circles(graph)).toEqual([]);
+    expect(
+      circles(
+        new Map([
+          ["a", ["b"]],
+          ["b", ["c", "a"]],
+        ]),
+      ),
+    ).toEqual(["a > b > a"]);
   });
 
   it("rules/ writes no markup and touches no DOM", () => {

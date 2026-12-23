@@ -18,7 +18,7 @@ import {
   getPhaseIndex,
 } from "../state.js";
 import { getAllSubPhases, PHASES } from "../phases.js";
-import { findRule } from "../data/special-rules.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { renderCombatWeaponsContext } from "../combat/views/combat-card.js";
 import { getApp, startGame } from "./helpers.js";
 import { currentGame } from "../state.js";
@@ -99,7 +99,7 @@ describe("Battle Builder lists from many armies", () => {
       "Big Guns Know No Fear",
       "Veteran Outriders",
     ])
-      expect(findRule(n.replace(/[“”]/g, "")), n).toBeTruthy();
+      expect(findAnyRule(n.replace(/[“”]/g, "")), n).toBeTruthy();
     const general = defined(
       loadBB("empire-nuln").units.find(
         (u) => u.name === "General of the Empire",

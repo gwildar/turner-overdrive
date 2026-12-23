@@ -36,19 +36,20 @@ import {
 /**
  * "💥 Impact D3 | 🦶 Stomp 1" under the weapons
  * @param {any} impactHits
- * @param {any} [stomp]
- * @param {import("../../types").CombatBody["troopHits"] | null} [troopHits]
- * @param {{ hostId?: string, owner?: string, impactS?: string | null, stompS?: string | null }} [opts]
+ * @param {any} stomp
+ * @param {import("../../types").CombatBody["troopHits"] | null | undefined} troopHits
+ * @param {{ hostId?: string, owner?: string, impactS?: string | null, stompS?: string | null, version: string | null | undefined }} opts
  */
 function impactStompLine(
   impactHits,
-  stomp = null,
-  troopHits = null,
-  { hostId = "", owner = "", impactS = null, stompS = null } = {},
+  stomp,
+  troopHits,
+  { hostId = "", owner = "", impactS = null, stompS = null, version },
 ) {
   if (!stomp && !impactHits) return "";
   /** @param {string} rule @param {string} label */
-  const ruleLink = (rule, label) => ruleLinkFor(rule, label, { hostId, owner });
+  const ruleLink = (rule, label) =>
+    ruleLinkFor(rule, label, { hostId, owner, version });
   // each opens its rule; its troop type's AP after it (Thunderstomp)
   /**
    * @param {object} p
@@ -215,7 +216,7 @@ function commandLineOf(card, owner) {
    * @param {string} [extra] - classes
    */
   const link = (rule, label, extra = "") => {
-    const chip = plainChip(rule, owner);
+    const chip = plainChip(rule, { owner, version: card.rulesVersion });
     if (!chip) return `<span class="${extra}">${label}</span>`;
     registerChip(chip);
     return `<button type="button" data-info="${escapeAttr(chip.key)}" class="text-wh-text underline decoration-dotted underline-offset-3 hover:brightness-125 ${extra}">${label}</button>`;
@@ -266,7 +267,7 @@ function bannerBand(card, owner) {
    * @returns {import("../../widgets/types").Line}
    */
   const line = (name, { by, labels, struck = false, bearer = "" }) => {
-    const chip = plainChip(name, by);
+    const chip = plainChip(name, { owner: by, version: card.rulesVersion });
     if (chip) registerChip(chip);
     const what = labels?.[name] ?? chip?.text ?? "";
     return {
@@ -290,12 +291,13 @@ function bannerBand(card, owner) {
 
 /**
  * One-use items (Charmed Shield…) on a card: each a line
- * @param {import("../../types").ResolvedMagicItem[]} [items]
+ * @param {import("../../types").ResolvedMagicItem[] | undefined} items
+ * @param {string | null | undefined} version - the card's rulesVersion
  * @returns {import("../../widgets/types").Line[]}
  */
-function singleUseLines(items = []) {
+function singleUseLines(items = [], version) {
   return items.map((item) => {
-    const chip = getStepInfo() ? plainChip(item.name, "") : null;
+    const chip = getStepInfo() ? plainChip(item.name, { version }) : null;
     // the small shield only: no armour chip's own (bigger) icon too
     const name = chip
       ? renderChip({
@@ -363,6 +365,7 @@ function spellBands(ctx, spells = [], extras = [], unitId = "") {
  * @param {string | undefined} who.hostId - the card's unit
  * @param {string} who.owner - the unit or joined character's name
  * @param {string} [who.label]
+ * @param {string | null | undefined} who.version - its rulesVersion
  * @param {object} names
  * @param {string[]} names.ruleNames
  * @param {string[]} names.itemNames
@@ -372,7 +375,7 @@ function spellBands(ctx, spells = [], extras = [], unitId = "") {
  * @returns {import("../../widgets/types").Band[]}
  */
 function rulesBands(
-  { hostId, owner, label = owner },
+  { hostId, owner, label = owner, version },
   { ruleNames, itemNames, ownLines, linked },
 ) {
   const info = getStepInfo();
@@ -385,7 +388,7 @@ function rulesBands(
   cover(hostId);
   const mine = (info.get(hostId) ?? []).filter((c) => c.units.includes(owner));
   const named = chipsForNames(mine, [...ruleNames, ...itemNames], (name) =>
-    plainChip(name, owner, label),
+    plainChip(name, { owner, label, version }),
   );
   const shown = new Set(named.map((c) => c.key));
   const elsewhere = new Set(ownLines.map(ruleKey));
@@ -436,6 +439,7 @@ function charRow(ctx, ch, apMod, hostId) {
     hostId,
     owner: ch.name,
     impactS: ch.impactS,
+    version: ch.rulesVersion,
   });
   const items = getStepInfo() ? [] : without(ch.itemNames ?? [], linked);
   return {
@@ -446,7 +450,7 @@ function charRow(ctx, ch, apMod, hostId) {
     lines: [
       defenceLine(ch, woundsLabel(ch.w, ch.casualties)),
       ...aidLinesOf(ctx, ch.id ?? ""),
-      ...singleUseLines(ch.singleUseItems),
+      ...singleUseLines(ch.singleUseItems, ch.rulesVersion),
     ],
     chips: [],
     bands: [
@@ -454,13 +458,13 @@ function charRow(ctx, ch, apMod, hostId) {
       ...controlsBand(ch.id, ch.casualties, ch.blessing, { character: true }),
       {
         kind: "weapons",
-        weapons: weaponLinesOf(rows, hostId, ch.name),
+        weapons: weaponLinesOf(rows, hostId, ch.name, ch.rulesVersion),
         ...(hits
           ? { lines: [{ text: hits, tint: /** @type {const} */ ("combat") }] }
           : {}),
       },
       ...rulesBands(
-        { hostId, owner: ch.name },
+        { hostId, owner: ch.name, version: ch.rulesVersion },
         {
           ruleNames: ch.combatRules,
           itemNames: ch.itemNames || [],
@@ -510,17 +514,23 @@ function fightBands(r, { rows, linked, owner }) {
     owner: r.unitName,
     impactS: r.impactS,
     stompS: r.stompS,
+    version: r.rulesVersion,
   });
   return [
     {
       kind: "weapons",
-      weapons: weaponLinesOf(rows, r.unitId ?? "", owner),
+      weapons: weaponLinesOf(rows, r.unitId ?? "", owner, r.rulesVersion),
       ...(hits
         ? { lines: [{ text: hits, tint: /** @type {const} */ ("combat") }] }
         : {}),
     },
     ...rulesBands(
-      { hostId: r.unitId, owner: r.unitName, label: owner },
+      {
+        hostId: r.unitId,
+        owner: r.unitName,
+        label: owner,
+        version: r.rulesVersion,
+      },
       {
         ruleNames: r.combatRules,
         itemNames: r.itemNames,
@@ -572,7 +582,7 @@ function cardRow(ctx, r) {
       defenceLine(r, woundsLabel(r.w, r.casualties), r.unitStrength),
       ...(command ? [command] : []),
       ...aidLinesOf(ctx, r.unitId ?? ""),
-      ...singleUseLines(r.singleUseItems),
+      ...singleUseLines(r.singleUseItems, r.rulesVersion),
     ],
     chips: [],
     bands: [

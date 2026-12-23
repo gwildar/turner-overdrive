@@ -1,11 +1,12 @@
 /**
  * The Flee panel: units whose Flee roll differs from 2D6" (movement/rules/flee.js)
  */
-import { isCharacter, joinedCharacters } from "../../core/rules/characters.js";
+import { joinedCharacters } from "../../core/rules/characters.js";
 import { plainLabel } from "../../utils/unit-name.js";
 import { renderPanel } from "../../widgets/render.js";
 import { fleeRoll } from "../rules/flee.js";
 import { currentGame } from "../../state.js";
+import { isCharacter } from "../../utils/unit-profile.js";
 
 /**
  * Flee Rolls: one row per kind of roll that differs from 2D6, its dice in

@@ -3,6 +3,7 @@ import { CORE_MAGIC_ITEMS } from "../data/magic-items.js";
 import { CORE_RULES } from "../data/special-rules.js";
 import {
   findSupplementVersion,
+  rulesVersionOf,
   SUPPLEMENT_VERSIONS,
 } from "../data/supplements/index.js";
 import { ARMY_COMPOSITIONS } from "../data/army-compositions.js";
@@ -70,6 +71,8 @@ function addItems(map, items) {
  * @typedef {object} Ruleset
  * @property {string} composition - "" for the core ruleset
  * @property {string | null} version - supplement version id, null if none
+ * @property {string | null} rulesVersion - the composition's version, as
+ *   its units name it (findRule); null if none
  * @property {Map<string, any>} ruleIndex - lowercased id/alias → rule
  * @property {Record<string, any>} items - item key → magic item
  * @property {Record<string, any>} combatWeapons
@@ -110,6 +113,7 @@ export function getRuleset(composition = "", versionId = null) {
   const ruleset = {
     composition: version ? comp : "",
     version: version?.id ?? null,
+    rulesVersion: rulesVersionOf(comp, version),
     // Later entries win, so supplement rules replace core rules of the same id
     ruleIndex: buildRuleIndex(
       CORE_RULES,

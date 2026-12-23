@@ -18,4 +18,6 @@ export const WHATS_NEW_FIXES = [
   `A Wizard with an Arcane Familiar chooses two lores, and one with a Lore Familiar chooses one.`,
   `Twin Heads adds one more spell. In the Renegade Daemons draft, it also lets a Lord of Change choose two lores.`,
   `Lizardmen: Engine of the Gods says what Arcane Configuration does.`,
+  `A Wizard with an Arcane Familiar can take one of their army's signature spells.`,
+  `Chaos, Chosen Chaos and Gorebeast Chariots: the beasts fight with a plain hand weapon, and only the crew have Ensorcelled Weapons.`,
 ];

@@ -794,6 +794,22 @@ const SUPPLEMENT = {
 
     // ── Lizardmen ────────────────────────────────────────────────────
     {
+      id: "engine of the gods",
+      displayName: "Engine of the Gods",
+      description:
+        'Casts the Bound spell Burning Alignment (Power Level 3). Friendly Wizards within 6" of an Engine of the Gods add +1 to their Casting rolls.',
+      phases: ["conjuration", { subPhaseId: "shoot", yourTurnOnly: true }],
+    },
+    {
+      id: "arcane configuration",
+      displayName: "Arcane Configuration",
+      magic: "aura",
+      description:
+        'Friendly Wizards within 6" of one or more Engines of the Gods add +1 to their Casting rolls.',
+      phases: ["conjuration", "shoot", "remaining-moves", "choose-fight"],
+      yourTurnOnly: true,
+    },
+    {
       id: "cold blooded-v1.5",
       displayName: "Cold Blooded",
       aliases: ["cold blooded {renegade}"],

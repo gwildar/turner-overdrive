@@ -561,6 +561,8 @@ export interface Lore {
   signatureOnly?: boolean;
   /** Bound spells: always known, no selection. */
   bound?: boolean;
+  /** A bound lore's Power Level */
+  powerLevel?: number;
 }
 // ─── Army compositions (src/data/army-compositions.js) ─────────────────────────
 

@@ -268,6 +268,15 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
 }
 
 /**
+ * Who a chosen target's effect is on; one on every unit in its caster's
+ * range shows on the caster
+ * @param {string} value - a unit's id, or "all"
+ * @param {string} ownerId
+ */
+const targetOf = (value, ownerId) =>
+  value === "all" ? { unitId: ownerId, all: true } : { unitId: value };
+
+/**
  * The controls: record, choose, target or end an effect, then redraw
  * @param {() => void} rerender
  */
@@ -295,7 +304,7 @@ export function bindEffectControls(rerender) {
   ).forEach((sel) =>
     sel.addEventListener("change", () => {
       const e = parse(sel.dataset.effectTarget);
-      if (sel.value) addEffect({ ...e, unitId: sel.value });
+      if (sel.value) addEffect({ ...e, ...targetOf(sel.value, e.ownerId) });
       else endEffect(`${e.source}:${e.ownerId}:${e.name}`);
       rerender();
     }),

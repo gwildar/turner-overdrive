@@ -9,6 +9,7 @@ import { escapeAttr } from "./chip.js";
 const UNTIL = {
   turn: "until the end of the turn",
   "next-start": "until your next Start of Turn",
+  "next-start-end": "until the end of your next Start of Turn",
   dispelled: "Remains in Play",
   moves: "until the unit moves",
 };

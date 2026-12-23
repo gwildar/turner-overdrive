@@ -1260,6 +1260,7 @@ const SUPPLEMENT = {
     "engine-of-the-gods-renegade": {
       name: "Engine of the Gods",
       bound: true,
+      powerLevel: 2,
       spells: [
         {
           num: 1,

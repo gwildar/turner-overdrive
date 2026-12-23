@@ -6,6 +6,7 @@
  * - "turn": until the end of your turn
  * - "next-start": until your next Start of Turn (through your opponent's
  *   turn)
+ * - "next-start-end": the same, and that Start of Turn step
  * - "dispelled": Remains in Play, until you end it
  */
 import { joinedCharacters } from "./characters.js";
@@ -52,6 +53,8 @@ export function isActive(e, game) {
   const round = game.round;
   const opponent = game.isOpponentTurn;
   if (e.until === "turn") return round === e.round && !opponent;
+  if (e.until === "next-start-end" && round === e.round + 1 && !opponent)
+    return game.stepIndex === 0;
   // until your next Start of Turn: your turn of its round, and the
   // opponent's turn after it (same round if you went first, the next if not)
   if (round === e.round) return !opponent || game.firstTurn !== "opponent";

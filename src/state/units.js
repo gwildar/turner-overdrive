@@ -136,10 +136,11 @@ export function saveDisrupted(unitId, disrupted) {
 /**
  * @typedef {{ id: string, source: "ability" | "spell", name: string,
  *   effect: string, ownerId: string, unitId: string,
- *   until: "turn" | "next-start" | "dispelled" | "moves",
- *   round: number, opponentTurn: boolean, moves?: true }} ActiveEffect -
+ *   until: "turn" | "next-start" | "next-start-end" | "dispelled" | "moves",
+ *   round: number, opponentTurn: boolean, moves?: true, all?: true }} ActiveEffect -
  *   round and opponentTurn: the turn it was recorded in; moves: it
- *   changes how the unit moves (shown on the Movement and Charge panels)
+ *   changes how the unit moves (shown on the Movement and Charge panels);
+ *   all: on every unit in the owner's range, not unitId alone
  */
 
 /** @returns {ActiveEffect[]} */

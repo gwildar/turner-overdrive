@@ -62,6 +62,16 @@ function boundSpellOf(b, source, types) {
 }
 
 /**
+ * What a spell of a bound lore shows of it; null for a Wizard's own lore
+ * @param {import("../../data/types").Lore} lore
+ * @returns {import("../types").CombatSpell["bound"]}
+ */
+const boundLore = (lore) =>
+  lore.bound
+    ? { powerLevel: lore.powerLevel ?? null, item: lore.name, note: null }
+    : null;
+
+/**
  * The spells a model can cast, of the given types: a Wizard's chosen
  * spells, and bound spells from its items and special rules
  * @param {import("../../types").Unit} model
@@ -80,7 +90,7 @@ export function castableSpells(model, types, game) {
           range: s.range ?? null,
           template: s.template ?? null,
           effect: spellEffect(s.name),
-          bound: /** @type {import("../types").CombatSpell["bound"]} */ (null),
+          bound: boundLore(LORES[s.loreKey]),
         }))
     : [];
   const fromItems = (model.magicItems || []).flatMap((item) =>

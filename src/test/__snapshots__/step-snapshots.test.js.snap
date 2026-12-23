@@ -111,7 +111,7 @@ exports[`high-elf-realms > your turn 1`] = `
 `;
 
 exports[`lizardmen > the opponent's turn 1`] = `
-"## strategy 7242ea3f5432b7fc
+"## strategy 9d5a3280df594eb6
 ## movement bf1880e4f90fd2a2
 ## shooting 9accd2ab330e47e9
 ## combat 0f136ffc0dcb3a1c
@@ -121,12 +121,12 @@ exports[`lizardmen > the opponent's turn 1`] = `
 exports[`lizardmen > your turn 1`] = `
 "## strategy / start-of-turn 3898be737c3b4564
 ## strategy / command e9c390a983d85122
-## strategy / conjuration 23984b7e3b153206
+## strategy / conjuration 4b18e321bb89cf74
 ## strategy / rally 396859d84ea93c9c
 ## movement / declare-charges f2b933f033b59e0a
 ## movement / compulsory-moves 9c75aad414811f9c
 ## movement / remaining-moves 9bb9ac35b2c583c9
-## shooting / shoot 99c61f09f806d1b3
+## shooting / shoot 9d62ee09c9c996fe
 ## shooting / reserve-moves 0e1e1bbd202345b7
 ## combat / choose-fight a84711a030fa9ec0
 ## scoring / scoring ca019aa3ffdb980c"
@@ -165,7 +165,7 @@ exports[`trolls > the opponent's turn 1`] = `
 exports[`trolls > your turn 1`] = `
 "## strategy / start-of-turn 65953d396dead3cd
 ## strategy / command b71811bd8ac66ee2
-## strategy / conjuration 7073b16944cf4539
+## strategy / conjuration 2302317e7c5923c6
 ## strategy / rally 75bdbc322f5278a1
 ## movement / declare-charges 8752998db42b5dad
 ## movement / compulsory-moves dc6b7e5c0617e949

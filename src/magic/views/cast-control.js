@@ -13,7 +13,7 @@ import { currentGame } from "../../state.js";
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} caster
  * @param {{ name: string, effect?: string | null, range?: string | null }} spell
- * @param {"turn" | "next-start" | "dispelled"} until
+ * @param {"turn" | "next-start" | "next-start-end" | "dispelled"} until
  * @returns {import("../../widgets/types").Control}
  */
 export function spellCastControl(army, caster, spell, until) {
@@ -31,8 +31,8 @@ export function spellCastControl(army, caster, spell, until) {
     ...(spellMoves(spell.name) ? { moves: true } : {}),
   };
   // on the caster and their unit
-  const onSelf =
-    /^self$/i.test(spell.range ?? "") && !spellPicksUnit(spell.name);
+  const oneOrAll = spellPicksUnit(spell.name);
+  const onSelf = /^self$/i.test(spell.range ?? "") && !oneOrAll;
   const on = Boolean(current);
   const face = on ? "Cast ✓" : "Cast?";
   if (onSelf)
@@ -50,10 +50,19 @@ export function spellCastControl(army, caster, spell, until) {
     data: { effectTarget: JSON.stringify(base) },
     options: [
       { value: "", label: "Not cast" },
+      ...(oneOrAll
+        ? [
+            {
+              value: "all",
+              label: "All in Command range (10+)",
+              selected: Boolean(current?.all),
+            },
+          ]
+        : []),
       ...army.units.map((u) => ({
         value: u.id,
         label: plainLabel(u),
-        selected: current?.unitId === u.id,
+        selected: !current?.all && current?.unitId === u.id,
       })),
     ],
   };

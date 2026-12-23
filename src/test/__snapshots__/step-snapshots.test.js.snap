@@ -136,7 +136,7 @@ exports[`ogre-kingdoms > the opponent's turn 1`] = `
 "## strategy fa218300221b0fa6
 ## movement 146b6bb76d6de557
 ## shooting 23c019e30037ee59
-## combat 64f374a05bde8f61
+## combat ed594dd4599dad7d
 ## scoring 371a1844422a28c6"
 `;
 
@@ -149,8 +149,8 @@ exports[`ogre-kingdoms > your turn 1`] = `
 ## movement / compulsory-moves 53a40f2c91eaab18
 ## movement / remaining-moves 0d1a46ed5bd67c08
 ## shooting / shoot e434e1792087779c
-## shooting / reserve-moves 2cbdce684169351d
-## combat / choose-fight 7350cc06bb6a1e3d
+## shooting / reserve-moves 17400ad62ef7eedd
+## combat / choose-fight 5bc8502d28c297eb
 ## scoring / scoring 05c8b66672aeedb0"
 `;
 

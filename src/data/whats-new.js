@@ -5,8 +5,16 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Your Wizard's Lore, From Your List`,
-    text: `Select Spells shows the lore your list names, with a Change button, and asks which lore you chose only if the list doesn't say. Your army's signature spells come first, then the lore's own, its signature spell at the top. Changing lore keeps your army's signature spells.`,
+    title: `The Leadership to March`,
+    text: `Remaining Moves shows the Leadership each unit tests on to march within 8" of an enemy, with a Warband's ranks and a musician's +1. Drilled units need no test, and a flyer has a line of its own.`,
+  },
+  {
+    title: `Combat Result: What to Add in the Fight`,
+    text: `Tap a unit's CR to see Massed Infantry (+1 for the higher Unit Strength) and its items that depend on the fight, such as a +D3 banner.`,
+  },
+  {
+    title: `Spells on the Whole Unit`,
+    text: `A spell or ability on a character and their unit, such as Daemonic Vessel or Eternal Taskmaster, shows on the unit's combat card.`,
   },
 ];
 
@@ -15,10 +23,9 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `A Wizard with an Arcane Familiar chooses two lores, and one with a Lore Familiar chooses one.`,
-  `Twin Heads adds one more spell. In the Renegade Daemons draft, it also lets a Lord of Change choose two lores.`,
-  `Lizardmen: Engine of the Gods says what Arcane Configuration does.`,
-  `A Wizard with an Arcane Familiar can take one of their army's signature spells.`,
-  `Chaos, Chosen Chaos and Gorebeast Chariots: the beasts fight with a plain hand weapon, and only the crew have Ensorcelled Weapons.`,
-  `Behind the scenes: a chariot's crew and beasts are worked out the same way whether or not a character rides it.`,
+  `Undead, the Steam Tank and Chaos Dwarf engines such as the Iron Daemon can't march. Undead that fly still can by flying.`,
+  `The Jade Banner, Rune of Battle, Stalwart Rune, Master Rune of Stromni Redbeard and Banner of the Wild Hunt count towards combat result. The Banner of the Eternal Queen counts only near a woodland.`,
+  `Prayers of Sigmar and Prayers of Ulric list the right prayers.`,
+  `Compulsory Moves says how far a fleeing unit moves: 2D6".`,
+  `Renegade v1.5 Ogres: Monstrous Ranks shows on the combat cards.`,
 ];

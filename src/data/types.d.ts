@@ -108,6 +108,9 @@ export interface SpecialRule {
   spells?: SpellsEffect;
   /** What the rule does, read by code instead of its name */
   causesFear?: true;
+  /** +1 combat result for the side with the higher Unit Strength, as its
+   * troop type may give (Monstrous Ranks) */
+  massedInfantry?: true;
   /** It can't march, except by flying (Undead, a Steam Tank) */
   noMarch?: true;
   /** It marches near an enemy with no Leadership test (Drilled) */

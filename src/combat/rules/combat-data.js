@@ -195,16 +195,14 @@ export function staticCombatResult(unit, joined, unitStrength, game) {
   }
   // the unit's own standard (a BSB's banner counts below instead), while
   // it has it
-  if (
-    unit.hasStandard &&
-    !unit.isBSB &&
-    !game.unitStatuses[unit.id]?.standardLost
-  ) {
+  /** @param {import("../../types").Unit} m */
+  const lost = (m) => game.unitStatuses[m.id]?.standardLost;
+  if (unit.hasStandard && !unit.isBSB && !lost(unit)) {
     bonuses.push("Standard +1");
     total += 1;
   }
   // the Battle Standard: +1 more for the unit it's with
-  if ([unit, ...joined].some((m) => m.isBSB)) {
+  if ([unit, ...joined].some((m) => m.isBSB && !lost(m))) {
     bonuses.push("Battle Standard +1");
     total += 1;
   }
@@ -216,6 +214,8 @@ export function staticCombatResult(unit, joined, unitStrength, game) {
     : [];
   for (const model of [unit, ...joined])
     for (const item of model.magicItems || []) {
+      // a magic banner goes with its standard
+      if (item.type === "banner" && lost(model)) continue;
       if (item.combatResBonus) {
         bonuses.push(`${item.name} +${item.combatResBonus}`);
         total += item.combatResBonus;

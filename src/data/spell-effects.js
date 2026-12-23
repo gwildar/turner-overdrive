@@ -33,6 +33,7 @@ const SPELL_EFFECTS = {
   "Blue Fire (Tzeentch)": "Tzeentch only. Target: D6+3 S4 AP-2 Flaming hits.",
   "Brain Bursta":
     "1 enemy model in combat with the caster: 1 S6 hit, Multiple Wounds (D3), no armour or Regeneration saves.",
+  "Burning Alignment": "Target: 2D6 S4 hits. Flaming.",
   "Burning Gaze":
     '5D6" line from the caster: S4 hit, no armour save, to each enemy model under.',
   "Cacophonic Hymn (Slaanesh)":
@@ -162,6 +163,8 @@ const SPELL_EFFECTS = {
     "Until your next Start of Turn: target -2 armour value. Can target units in combat.",
   "Plague Wind (Nurgle)":
     'Nurgle only. Remains in Play. 3" template within 12", dangerous terrain, moves D6" randomly each Start of Turn. Units it touches (not Nurgle): -1 T this turn.',
+  "Portent of Warding":
+    'Remains in Play. The caster and friendly units within 12": 6+ Ward. Ends if the caster casts Burning Alignment.',
   "Power of Darkness": "Remains in Play. Caster +1 to Casting rolls.",
   "Primordial Gloom":
     'Remains in Play. 3" template within 12", dangerous terrain. Enemy units within 6": -1 Ld (min 2), open ground is difficult.',

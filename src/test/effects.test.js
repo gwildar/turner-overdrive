@@ -89,6 +89,7 @@ it("every enchantment that lasts has a Cast control; those that don't, none", ()
 it.each([
   ["Daemonic Vessel", "effectToggle", "the caster, their mount and unit"],
   ["Light of Protection", "effectToggle", "The caster and friendly units"],
+  ["Portent of Warding", "effectToggle", "The caster and friendly units"],
   ["Fleshy Abundance (Nurgle)", "effectToggle", "The caster and their unit"],
   ["Rapid Regeneration", "effectTarget", "friendly unit gains"],
   // cast from the caster, on one unit in Command range (or all)

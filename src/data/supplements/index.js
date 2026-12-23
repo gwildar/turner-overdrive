@@ -83,7 +83,10 @@ export const SUPPLEMENT_VERSIONS = {
   "vc-renegade": [V1_5, draft("v1.5.3.1", vcRenegade)],
   "lm-renegade": [
     V1_5,
-    draft("v1.5.2.2", lmRenegade, { lustria: "lustria-renegade" }),
+    draft("v1.5.2.2", lmRenegade, {
+      lustria: "lustria-renegade",
+      "engine-of-the-gods": "engine-of-the-gods-renegade",
+    }),
   ],
   "cd-renegade": [V1_5, draft("v1.5.2.2", cdRenegade)],
   "doc-renegade": [V1_5, draft("v1.5.2.1", docRenegade)],

@@ -664,6 +664,7 @@ const ITEMS = [
     points: 50,
     effect: `When calculating its combat result, a unit carrying the Icon of Eternal Virulence may claim an additional bonus of +1 combat result point (to a maximum of +3) for each unsaved wound caused by a Poisoned Attack.`,
     phases: ["combat"],
+    combatResNote: "+1 for each unsaved Poisoned wound, up to +3",
   },
   {
     name: `Rotten Icon`,

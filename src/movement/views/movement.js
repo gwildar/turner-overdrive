@@ -4,6 +4,7 @@ import {
   extractFlyMovement,
   baseMovement,
 } from "../rules/movement.js";
+import { canMarch, marchesFreely, marchLd } from "../rules/march.js";
 import { plainLabel } from "../../utils/unit-name.js";
 import { ruleIcon } from "../../core/views/rule-icon.js";
 import { roleTags } from "../../utils/roles.js";
@@ -18,7 +19,8 @@ import {
 import { currentGame } from "../../state.js";
 
 /**
- * Movement: each unit's fly, Movement and march, fastest first (random
+ * Movement: each unit's fly, Movement and march, and the Leadership it
+ * marches on, fastest first (random
  * movers move in Compulsory Moves, not here)
  * @param {import("../../types").Army} army
  * @returns {import("../../widgets/types").PanelView | null}
@@ -45,15 +47,49 @@ export function movementStatsView(army) {
         pills: [
           {
             label: "Move",
-            value: `${flyMv != null ? `Fly ${flyMv}" / ` : ""}${baseMv}" · ${march != null ? `March ${march}"` : "No march"}`,
+            value: `${baseMv}" · ${march != null ? `March ${march}"` : "No march"}`,
             tint: "movement",
           },
+          ...(march != null ? ldPills(u, joinedTo(u.id)) : []),
         ],
+        lines:
+          flyMv != null
+            ? [
+                {
+                  lead: "Fly",
+                  text: `${flyMv}" · March ${flyMv * 2}", no Ld test`,
+                  tint: /** @type {const} */ ("movement"),
+                },
+              ]
+            : [],
         bands: effectsBands(army, u.id, movesUnit),
         joined: joinedTo(u.id).map(joinedRow),
       }),
     ),
   };
+}
+
+/**
+ * The Leadership a unit marches on within 8" of an enemy
+ * @param {import("../../types").Unit} u
+ * @param {import("../../types").Unit[]} joined
+ * @returns {import("../../widgets/types").Pill[]}
+ */
+function ldPills(u, joined) {
+  const title = 'Leadership test to march within 8" of an enemy';
+  if (marchesFreely(u, joined))
+    return [{ label: "Ld", value: "no test", tint: "accent", title }];
+  const test = marchLd(u, joined, currentGame());
+  if (!test) return [];
+  return [
+    {
+      label: "Ld",
+      value: String(test.best),
+      ...(test.best !== test.ld ? { was: String(test.ld) } : {}),
+      tint: "accent",
+      title,
+    },
+  ];
 }
 
 /** @param {import("../../types").Army} army */
@@ -81,7 +117,7 @@ function movementOf(u) {
     const baseMv = m ? Number(m) : null;
     return {
       baseMv,
-      march: isWM || baseMv == null ? null : baseMv * 2,
+      march: baseMv == null || !canMarch(u) ? null : baseMv * 2,
       flyMv: isWM ? null : extractFlyMovement(u),
     };
   }
@@ -89,7 +125,7 @@ function movementOf(u) {
   const baseMv = packM ?? baseMovement(u);
   return {
     baseMv,
-    march: baseMv != null ? baseMv * 2 : null,
+    march: baseMv == null || !canMarch(u) ? null : baseMv * 2,
     flyMv: extractFlyMovement(u),
   };
 }

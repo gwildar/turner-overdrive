@@ -6,7 +6,7 @@ import { joinedCharacters, rulesOf } from "../../core/rules/characters.js";
 import { hasRule } from "../../utils/rules.js";
 
 import { findRule } from "../../data/special-rules.js";
-import { getCrewedLds, getUnitLd } from "./combat-data.js";
+import { getCrewedLds, getUnitLd } from "../../core/rules/leadership.js";
 import { isCharacter } from "../../utils/unit-profile.js";
 import { armyLosses } from "../../core/rules/army-losses.js";
 

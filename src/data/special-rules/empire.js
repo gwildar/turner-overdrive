@@ -12,7 +12,7 @@ const RULES = [
     id: "prayers of sigmar",
     displayName: "Prayers of Sigmar",
     description:
-      "During Command sub-phase: take a Leadership test. If passed, one Prayer takes effect until next Start of Turn. Includes: Hammer of Sigmar (+1S, +1A for self and joined unit), Shield of Sigmar (5+ Ward), Sigmar's Condemnation (fear-causing, auto-wound on 6 vs chaos/undead).",
+      "Command sub-phase: take a Leadership test (own Leadership). If passed, chant one: Hammer of Sigmar (this model, its mount and one friendly unit in Command range re-roll To Hit and To Wound 1s in combat until your next Start of Turn); Shield of Faith (this model and one such unit have a 5+ Ward in the Shooting phase until then); Soulfire (one enemy unit in combat with this model suffers D6 S3 AP -2 hits, Flaming and Magical, at once).",
     phases: ["command"],
     yourTurnOnly: true,
   },
@@ -20,7 +20,7 @@ const RULES = [
     id: "prayers of ulric",
     displayName: "Prayers of Ulric",
     description:
-      "During Command sub-phase: take a Leadership test. If passed, one Prayer takes effect. Includes: Battle Howl (Terror and +1S for self and joined unit until next Start of Turn), Winter's Fury (Flaming Attacks, re-roll 1s To Wound), Wolf's Speed (+D3\" Movement).",
+      "Command sub-phase: take a Leadership test (own Leadership). If passed, chant one, until your next Start of Turn: Battle Howl (this model and one friendly unit in Command range may add +D3 to Charge rolls; infantry and cavalry only); Winter's Chill (enemies attacking this model, its mount or its unit in combat re-roll To Hit 6s); Wrath of Winter (this model, its mount and its unit gain Multiple Wounds (2)).",
     phases: ["command"],
     yourTurnOnly: true,
   },
@@ -146,6 +146,7 @@ const RULES = [
   {
     id: "steam power",
     displayName: "Steam Power",
+    noMarch: true,
     description:
       "Cannot march. Instead may roll 2D6, discard the lowest, and add the result to Movement (see Temperamental).",
     phases: ["remaining-moves"],

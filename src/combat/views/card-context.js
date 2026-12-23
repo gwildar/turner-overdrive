@@ -254,9 +254,10 @@ export function aidLinesOf(ctx, id) {
  * The effects in play on these units, as a band
  * @param {CardContext} ctx
  * @param {string[]} ids
+ * @param {(e: import("../../core/rules/effects.js").ActiveEffect) => boolean} [only]
  * @returns {import("../../widgets/types").Band[]}
  */
-export const effectsBand = (ctx, ids) => {
-  const effects = ctx.effects.filter((e) => ids.includes(e.unitId));
+export const effectsBand = (ctx, ids, only = () => true) => {
+  const effects = ctx.effects.filter((e) => ids.includes(e.unitId) && only(e));
   return effects.length ? [{ kind: "effects", effects }] : [];
 };

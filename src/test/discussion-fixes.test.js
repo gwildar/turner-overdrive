@@ -32,6 +32,7 @@ describe("Compulsory Moves (discussion #20)", () => {
     const step = defined(
       getAllSubPhases().find((s) => s.subPhase.id === "compulsory-moves"),
     ).subPhase;
+    expect(step.pinnedRule).toMatch(/2D6"/);
     expect(step.pinnedRule).toMatch(/straight ahead/);
     expect(step.pinnedRule).toMatch(/previous path/);
     expect(step.pinnedRule).not.toMatch(/^Fleeing units move/);

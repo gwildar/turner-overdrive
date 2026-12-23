@@ -3,6 +3,7 @@ const RULES = [
   {
     id: "necromantic undead",
     displayName: "Necromantic Undead",
+    noMarch: true,
     phases: [
       {
         subPhaseId: "remaining-moves",

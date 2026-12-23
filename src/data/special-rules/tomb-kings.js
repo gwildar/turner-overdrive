@@ -157,6 +157,7 @@ const RULES = [
   {
     id: "nehekharan undead",
     displayName: "Nehekharan Undead",
+    noMarch: true,
     joining: "both",
     phases: [
       {

@@ -12,6 +12,11 @@ import { MAGIC_TAGS } from "../../parsers/profiles.js";
 import { combatKitOf } from "../../parsers/combat-kit.js";
 
 import { formationOf } from "../../core/rules/formation.js";
+import {
+  getUnitLd,
+  unitLdLabel,
+  warbandLd,
+} from "../../core/rules/leadership.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";
 import {
   combatSpellsOf,
@@ -24,7 +29,12 @@ import {
   formationsOf,
   characterFormation,
 } from "../../core/rules/formations.js";
-import { mainProfile, isCharacter } from "../../utils/unit-profile.js";
+import {
+  mainProfile,
+  isCharacter,
+  troopTypeOf,
+} from "../../utils/unit-profile.js";
+import { troopTypeEntry } from "../../data/troop-types.js";
 
 /**
  * What a unit carries into combat, worked out when the army was read (or
@@ -160,66 +170,10 @@ export function mergeTagParts(t1, t2) {
   };
 }
 
-/** @param {import("../../types").Unit} u */
-export function getUnitLd(u) {
-  if (u.stats) {
-    for (const profile of u.stats) {
-      if (profile.Ld && profile.Ld !== "-") return profile.Ld;
-    }
-  }
-  return "?";
-}
-
-// For crewed units (beast + handlers), returns { primary, alt } where primary is the
-// handlers' Ld (used while alive) and alt is the beast's own Ld (fallback).
-// Returns null when there is only one distinct Ld value.
-/** @param {import("../../types").Unit} u */
-export function getCrewedLds(u) {
-  const beast = mainProfile(u);
-  if (!beast?.crewed || u.stats.length < 2) return null;
-  const beastLd = beast.Ld && beast.Ld !== "-" ? beast.Ld : null;
-  /** @type {string | null} */
-  let crewLd = null;
-  for (let i = 1; i < u.stats.length; i++) {
-    if (u.stats[i].Ld && u.stats[i].Ld !== "-") {
-      crewLd = u.stats[i].Ld;
-      break;
-    }
-  }
-  if (!beastLd || !crewLd || beastLd === crewLd) return null;
-  return { primary: crewLd, alt: beastLd };
-}
-
-/**
- * Leadership to show for a unit's own profile: "7", or "8/4" for a crewed
- * monster (crew's Ld while they live / the beast's own).
- * @param {import("../../types").Unit} u
- */
-function unitLdLabel(u) {
-  const crewed = getCrewedLds(u);
-  return crewed ? `${crewed.primary}/${crewed.alt}` : getUnitLd(u);
-}
-
-/**
- * Warband: Leadership plus the current Rank Bonus, up to 10 (not when
- * fleeing, nor for Restraint or an Impetuous unit's charge test). Null when
- * ranks don't change it.
- * @param {import("../../types").Unit} unit
- * @param {string} ld
- * @param {import("../../core/types").Formation | null} formation
- * @returns {string | null}
- */
-export function warbandLd(unit, ld, formation) {
-  if (!formation?.bonus || !hasRule(unit, "warband")) return null;
-  if (!/^\d+$/.test(ld)) return null;
-  const withRanks = Math.min(10, Number(ld) + formation.bonus);
-  return withRanks > Number(ld) ? String(withRanks) : null;
-}
-
 /**
  * A unit's static combat result bonus: Close Order (10+ Unit Strength), a
  * standard, the Battle Standard (when the BSB is with it), and items that add to combat result (its joined characters'
- * too); and whether it has a musician (which counts when the result is a
+ * too); what it may add in the fight; and whether it has a musician (which counts when the result is a
  * draw). Characters and ridden monsters get no Close Order bonus.
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} joined - characters with the unit
@@ -254,13 +208,19 @@ export function staticCombatResult(unit, joined, unitStrength, game) {
     bonuses.push("Battle Standard +1");
     total += 1;
   }
+  const extras = troopTypeEntry(troopTypeOf(unit))?.massedInfantry
+    ? ["Massed Infantry: +1 if your side has the higher Unit Strength"]
+    : [];
   for (const model of [unit, ...joined])
-    for (const item of model.magicItems || [])
+    for (const item of model.magicItems || []) {
       if (item.combatResBonus) {
         bonuses.push(`${item.name} +${item.combatResBonus}`);
         total += item.combatResBonus;
       }
-  return { total, bonuses, musician: Boolean(unit.hasMusician) };
+      if (item.combatResNote)
+        extras.push(`${item.name}: ${item.combatResNote}`);
+    }
+  return { total, bonuses, extras, musician: Boolean(unit.hasMusician) };
 }
 
 /**

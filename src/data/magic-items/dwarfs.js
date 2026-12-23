@@ -312,6 +312,8 @@ const ITEMS = [
     effect:
       "When calculating combat result, any friendly unit within Command range may claim +1 combat result point.",
     phases: ["combat"],
+    // its bearer's own unit is always in range
+    combatResBonus: 1,
   },
   {
     name: "Master Rune of Hesitation",
@@ -344,6 +346,7 @@ const ITEMS = [
     effect:
       "When calculating combat result, the unit may claim +1 combat result point.",
     phases: ["combat"],
+    combatResBonus: 1,
   },
   {
     name: "Strollaz' Rune",
@@ -409,6 +412,7 @@ const ITEMS = [
     effect:
       "When calculating combat result, the war machine may claim +1 combat result point.",
     phases: ["combat"],
+    combatResBonus: 1,
   },
   {
     name: "Rune of Reloading",

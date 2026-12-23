@@ -310,3 +310,32 @@ const UNIT_IN_COMMAND = new Set([
  * @param {string} name
  */
 export const spellPicksUnit = (name) => UNIT_IN_COMMAND.has(name);
+
+/**
+ * Range Self, on the caster's unit too (those on every friendly unit in
+ * range as well), not the caster alone
+ */
+const ON_CASTERS_UNIT = new Set([
+  "'Ere We Go!",
+  "Big Smartz",
+  "Daemonic Vessel",
+  "Deathly Cabal",
+  "Djaf's Incantation of Cursed Blades",
+  "Evil Sun Shinin'",
+  "Fleshy Abundance (Nurgle)",
+  "Fury of the Beast",
+  "Glittering Robe",
+  "Light of Protection",
+  "Might of Heaven & Earth",
+  "Oaken Shield",
+  "Portent of Warding",
+  "Swirling Mists",
+  "The Lady's Wrath",
+  "Walk Between Worlds",
+]);
+
+/**
+ * Whether a spell cast on its caster is on the unit they have joined too
+ * @param {string} name
+ */
+export const spellOnUnit = (name) => ON_CASTERS_UNIT.has(name);

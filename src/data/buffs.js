@@ -3,7 +3,8 @@
  * gives once its Leadership test is passed, who it affects and until when.
  * The app records them on the Command step and reminds you on later steps.
  *
- * target: "self" - the character, its mount and the unit it has joined
+ * target: "self" - the character and its mount (wholeUnit: and the unit it
+ *           has joined)
  *         "other" - one friendly unit the player picks
  *         "area" - friendly units within a range (shown on the bearer)
  * until:  "turn" - the end of this turn
@@ -14,8 +15,8 @@
  *
  * @typedef {{ target: "self" | "other" | "area",
  *   until: "turn" | "next-start" | "moves",
- *   effect?: string, moves?: true,
- *   choices?: ([string, string] | [string, string, { moves?: true }])[],
+ *   effect?: string, moves?: true, wholeUnit?: true,
+ *   choices?: ([string, string] | [string, string, { moves?: true, wholeUnit?: true }])[],
  *   test?: "failed" | "used", asleep?: boolean, targets?: "monster" }} Buff
  * targets: "monster" - only monstrous creatures and behemoths (and models
  *         riding one) may be picked
@@ -24,27 +25,32 @@
 /** @type {Record<string, Buff>} rule id → buff */
 export const COMMAND_BUFFS = {
   "eternal taskmaster": {
+    wholeUnit: true,
     target: "self",
     until: "next-start",
     effect: "+1 Attack (Extra Attacks) and Hatred (all enemies)",
   },
   "infernal taskmaster": {
+    wholeUnit: true,
     target: "self",
     until: "next-start",
     effect: "+1 Attack (Extra Attacks) and Hatred (all enemies)",
   },
   "waaagh!": {
+    wholeUnit: true,
     target: "self",
     until: "next-start",
-    effect: "Re-roll To Hit rolls of 1; +1 combat result",
+    effect: "Re-roll To Hit rolls of 1; +1 combat result (Orc units only)",
   },
   "prayer of the damned": {
+    wholeUnit: true,
     target: "self",
     until: "next-start",
     effect:
       "6+ Ward (5+ against wounds in combat from Fear- or Terror-causing enemies)",
   },
   "butcher's cauldron": {
+    wholeUnit: true,
     target: "self",
     until: "next-start",
     effect: "Regeneration (5+)",
@@ -56,6 +62,7 @@ export const COMMAND_BUFFS = {
     effect: "Incorporeal: Ethereal and Fly (10); no Impact Hits",
   },
   "my will be done": {
+    wholeUnit: true,
     target: "self",
     until: "next-start",
     choices: [
@@ -65,6 +72,7 @@ export const COMMAND_BUFFS = {
     ],
   },
   "honour thy king": {
+    wholeUnit: true,
     target: "self",
     until: "next-start",
     choices: [
@@ -76,15 +84,18 @@ export const COMMAND_BUFFS = {
       ["Swiftest Swords", "+D3 Initiative (max 10)"],
     ],
   },
+  // Soulfire's hits are at once: nothing to remember
   "prayers of sigmar": {
     target: "self",
     until: "next-start",
     choices: [
-      ["Hammer of Sigmar", "+1 Strength and +1 Attack"],
-      ["Shield of Sigmar", "5+ Ward"],
       [
-        "Sigmar's Condemnation",
-        "Causes Fear; wounds automatically on a 6 against Chaos and Undead",
+        "Hammer of Sigmar",
+        "Re-roll To Hit and To Wound 1s in combat; also one friendly unit in Command range",
+      ],
+      [
+        "Shield of Faith",
+        "5+ Ward in the Shooting phase; also one friendly unit in Command range",
       ],
     ],
   },
@@ -92,9 +103,17 @@ export const COMMAND_BUFFS = {
     target: "self",
     until: "next-start",
     choices: [
-      ["Battle Howl", "Terror and +1 Strength"],
-      ["Winter's Fury", "Flaming Attacks; re-roll To Wound rolls of 1"],
-      ["Wolf's Speed", '+D3" Movement', { moves: true }],
+      [
+        "Battle Howl",
+        "May add +D3 to Charge rolls; also one friendly unit in Command range (infantry and cavalry only)",
+        { moves: true },
+      ],
+      [
+        "Winter's Chill",
+        "Enemies attacking them in combat re-roll To Hit 6s",
+        { wholeUnit: true },
+      ],
+      ["Wrath of Winter", "Multiple Wounds (2)", { wholeUnit: true }],
     ],
   },
   "discipline of the dragon": {
@@ -135,6 +154,7 @@ export const COMMAND_BUFFS = {
   },
   // Entrenched until the unit moves: ended by hand (✕)
   "dig in!": {
+    wholeUnit: true,
     target: "self",
     until: "moves",
     effect:
@@ -179,6 +199,7 @@ export const COMMAND_BUFFS = {
  */
 export const START_OF_TURN_ROLLS = {
   stupidity: {
+    wholeUnit: true,
     moves: true,
     target: "self",
     until: "next-start",
@@ -259,6 +280,9 @@ export function itemBuffs(unit) {
         until: "next-start",
         test: "used",
         moves: i.moves,
+        ...(/(their|its) unit|unit they have joined/i.test(i.effect)
+          ? { wholeUnit: true }
+          : {}),
         effect: i.effect
           .replace(/^\s*single use\.\s*/i, "")
           .replace(/^[^.]*?\bduring the command sub-phase,?\s*/i, "")

@@ -100,7 +100,7 @@ export const PHASES = [
         panels: [{ id: "random-movers" }, { id: "flee" }, { id: "units" }],
         name: "Compulsory Moves",
         pinnedRule:
-          "A unit that failed to rally keeps fleeing: it moves its flee distance straight ahead, the way it is facing, continuing along its previous path (not away from the nearest enemy).",
+          'A unit that failed to rally keeps fleeing: it moves 2D6" straight ahead, the way it is facing, continuing along its previous path (not away from the nearest enemy).',
         rules: [
           "Units that must move (e.g. fleeing units) do so now.",
           "No player discretion \u2014 these movements are mandatory.",

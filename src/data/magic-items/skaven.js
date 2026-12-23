@@ -175,6 +175,7 @@ const ITEMS = [
     effect:
       "When calculating combat result, the unit carrying this banner may claim an additional +D3 combat result points.",
     phases: ["combat"],
+    combatResNote: "+D3",
   },
   {
     name: "Dwarf Hide Banner",

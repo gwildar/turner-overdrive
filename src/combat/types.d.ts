@@ -194,6 +194,8 @@ export interface StaticCombatResult {
   total: number;
   /** What it's made of, e.g. "Standard +1" */
   bonuses: string[];
+  /** What it may add in the fight, e.g. "Battle Banner: +D3" */
+  extras: string[];
   musician: boolean;
 }
 

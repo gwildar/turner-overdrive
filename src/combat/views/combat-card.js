@@ -2,6 +2,7 @@
  * The Combat Units panel: a card per unit, with its weapons, command,
  * banners, controls, rules and spells, and its joined characters
  */
+import { onWholeUnit } from "../../core/rules/effects.js";
 import { currentGame } from "../../state.js";
 import { miscastBand } from "../../magic/views/miscast.js";
 import { spellEntry } from "../../magic/rules/combat-spells.js";
@@ -168,6 +169,7 @@ function crPill(card) {
         <li>+1 fighting the enemy's flank, +2 its rear</li>
         <li>+1 fighting from higher ground</li>
         <li>overkill in a challenge, up to +5</li>
+        ${cr.extras.map((x) => `<li>${x}</li>`).join("")}
       </ul>${cr.musician ? `<p class="mt-2">\u{1F3BA} Musician: in a draw, +1 (cancelled by a musician on their side).</p>` : ""}`,
     units: [],
     inline: false,
@@ -454,7 +456,7 @@ function charRow(ctx, ch, apMod, hostId) {
     ],
     chips: [],
     bands: [
-      ...effectsBand(ctx, [ch.id ?? ""]),
+      ...effectsBand(ctx, [ch.id ?? ""], (e) => !onWholeUnit(e)),
       ...controlsBand(ch.id, ch.casualties, ch.blessing, { character: true }),
       {
         kind: "weapons",
@@ -565,6 +567,7 @@ function cardRow(ctx, r) {
   });
   const command = commandLineOf(r, owner);
   const cr = crPill(r);
+  const chars = r.assignedCharProfiles || [];
   return {
     unitId: r.unitId ?? `card:${r.unitName}`,
     ...unitNameParts({
@@ -587,7 +590,12 @@ function cardRow(ctx, r) {
     chips: [],
     bands: [
       ...bannerBand(r, owner),
-      ...effectsBand(ctx, [r.unitId ?? ""]),
+      // a joined caster's too, when it's on the whole unit
+      ...effectsBand(
+        ctx,
+        [r.unitId ?? "", ...chars.map((ch) => ch.id ?? "")],
+        (e) => e.unitId === r.unitId || onWholeUnit(e),
+      ),
       ...controlsBand(r.unitId, r.casualties, r.blessing, {
         formation: formationParts(r),
       }),
@@ -595,9 +603,7 @@ function cardRow(ctx, r) {
       ...spellBands(ctx, r.spells, r.castingExtras, r.unitId),
       ...footerBands(r, linked),
     ],
-    joined: (r.assignedCharProfiles || []).map((ch) =>
-      charRow(ctx, ch, r.apMod, r.unitId ?? ""),
-    ),
+    joined: chars.map((ch) => charRow(ctx, ch, r.apMod, r.unitId ?? "")),
     ...(r.casualties?.destroyed ? { struck: true } : {}),
   };
 }

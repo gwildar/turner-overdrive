@@ -342,6 +342,7 @@ const ITEMS = [
     effect:
       "Kiknik only. During a turn in which he charged, Kiknik and any Goblin Wolf Rider Mob he has joined cause Fear and gain +1 combat result point.",
     phases: ["combat"],
+    combatResNote: "+1 on a turn he charged",
   },
   {
     name: "Trollhide Shawl",

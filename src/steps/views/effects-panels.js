@@ -249,6 +249,7 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
     ownerId: unit.id,
     until: buff.until,
     ...(buff.moves ? { moves: true } : {}),
+    ...(buff.wholeUnit ? { wholeUnit: true } : {}),
   };
   const control = abilityControl(army, unit, buff, { name, base, current });
   return rowOf(unit, {
@@ -336,6 +337,7 @@ export function bindEffectControls(rerender) {
           name: `${e.name} (${choice[0]})`,
           effect: choice[1],
           ...(choice[2]?.moves ? { moves: true } : {}),
+          ...(e.wholeUnit || choice[2]?.wholeUnit ? { wholeUnit: true } : {}),
         });
       rerender();
     }),

@@ -824,6 +824,7 @@ const SUPPLEMENT = {
     {
       id: "necromantic undead",
       displayName: "Necromantic Undead",
+      noMarch: true,
       description:
         "Undead: cannot march (unless flying); Fear, Immune to Psychology, Unbreakable, Unstable. Characters only join Necromantic Undead units. When resurrecting the fallen, may go up to 20 models beyond its starting size.",
       phases: [],

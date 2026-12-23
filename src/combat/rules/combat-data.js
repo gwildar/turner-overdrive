@@ -208,7 +208,10 @@ export function staticCombatResult(unit, joined, unitStrength, game) {
     bonuses.push("Battle Standard +1");
     total += 1;
   }
-  const extras = troopTypeEntry(troopTypeOf(unit))?.massedInfantry
+  const massed =
+    troopTypeEntry(troopTypeOf(unit))?.massedInfantry ||
+    hasRuleWith(unit, "massedInfantry");
+  const extras = massed
     ? ["Massed Infantry: +1 if your side has the higher Unit Strength"]
     : [];
   for (const model of [unit, ...joined])

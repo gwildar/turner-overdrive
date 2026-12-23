@@ -747,8 +747,9 @@ const SUPPLEMENT = {
       displayName: "Monstrous Ranks",
       aliases: ["monstrous ranks"],
       description:
-        "All Ogre Kingdoms Monstrous Infantry (except Yhetees) gain the Press of Battle and Massed Infantry special rules.",
-      phases: [],
+        "Monstrous Infantry (not Yhetees). Press of Battle: in Combat Order, fights two ranks deep, except on a turn it charged. Massed Infantry: +1 combat result if your side has the higher Unit Strength.",
+      phases: ["choose-fight"],
+      massedInfantry: true,
     },
 
     // ── Chaos Dwarfs ─────────────────────────────────────────────────

@@ -61,10 +61,11 @@ export function clearArmy() {
   removeAll(KEY_SCOPES.units);
 }
 
-// Core lore chosen per caster on the spell selection screen: { [unitId]: loreKey }.
+// Lores chosen per caster on the spell selection screen: { [unitId]: [loreKey, ...] }
+// (one loreKey, not a list, in games saved when it could only be one).
 // Kept separate from the army so the army itself is never edited after import.
 /**
- * @returns {Record<string, string>}
+ * @returns {Record<string, string | string[]>}
  */
 function getActiveLores() {
   return load(KEYS.activeLores, {});
@@ -72,10 +73,10 @@ function getActiveLores() {
 
 /**
  * @param {string} unitId
- * @param {string} loreKey
+ * @param {string[]} lores
  */
-export function saveActiveLore(unitId, loreKey) {
-  save(KEYS.activeLores, { ...getActiveLores(), [unitId]: loreKey });
+export function saveChosenLores(unitId, lores) {
+  save(KEYS.activeLores, { ...getActiveLores(), [unitId]: lores });
 }
 
 /**
@@ -83,9 +84,11 @@ export function saveActiveLore(unitId, loreKey) {
  * @returns {import("../types").Army}
  */
 export function applyActiveLores(army) {
-  const chosen = getActiveLores();
+  const saved = getActiveLores();
   for (const unit of army.units) {
-    if (chosen[unit.id]) unit.activeLore = chosen[unit.id];
+    if (!saved[unit.id]) continue;
+    unit.chosenLores = [saved[unit.id]].flat();
+    unit.activeLore = unit.chosenLores[0] ?? null;
   }
   return army;
 }

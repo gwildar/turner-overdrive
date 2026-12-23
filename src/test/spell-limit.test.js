@@ -26,7 +26,8 @@ const wizard = (limit) =>
     wizardLevel: limit,
     spellSelectionMode: {
       canChoose: false,
-      multiLore: false,
+      loreCount: 1,
+      noArmySpells: false,
       wizardingHat: false,
       maxSpells: null,
       extraSpells: 0,

@@ -102,7 +102,7 @@ const RULES = [
     displayName: "Engine of the Gods",
     phases: ["conjuration", { subPhaseId: "shoot", yourTurnOnly: true }],
     description:
-      "An Ancient Stegadon equipped with an Engine of the Gods gains the following special rules: Arcane Configuration & Burning Alignment",
+      'Casts the Bound spell Burning Alignment (Power Level 3). If your army has two or more Engines of the Gods, friendly Wizards within 6" of one add +1 to their Casting rolls.',
   },
   {
     id: "solar engine",

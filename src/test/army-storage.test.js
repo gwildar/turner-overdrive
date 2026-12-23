@@ -6,7 +6,7 @@ import {
   getArmySource,
   saveArmySource,
   clearArmy,
-  saveActiveLore,
+  saveChosenLores,
   saveSupplementVersion,
   saveFirstTurn,
   saveCharacterAssignments,
@@ -63,7 +63,7 @@ describe("army storage — raw file is stored and re-parsed on load", () => {
     const army = importArmy(lizardmenJson);
     const caster = defined(army.units.find((u) => u.lores?.length > 1));
     const other = defined(caster.lores.find((l) => l !== caster.activeLore));
-    saveActiveLore(caster.id, other);
+    saveChosenLores(caster.id, [other]);
     const loaded = defined(
       defined(loadStoredArmy()).units.find((u) => u.id === caster.id),
     );
@@ -109,7 +109,7 @@ describe("the active library entry and a game in progress", () => {
     ["a formation width", () => saveFormationWidth("u", 5)],
     ["scenario options", () => saveScenarioOptions({})],
     ["a spell chosen", () => saveSpellSelections({ u: { fireball: true } })],
-    ["a lore chosen", () => saveActiveLore("u", "lore-of-fire")],
+    ["a lore chosen", () => saveChosenLores("u", ["lore-of-fire"])],
   ])("a game is in progress after %s", (_, set) => {
     importArmy(lizardmenJson);
     saveSpellSelections({ u: {} });

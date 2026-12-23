@@ -618,6 +618,7 @@ const ITEMS = [
   },
   {
     name: `Twin Heads`,
+    spells: { extra: 1 },
     type: "enchanted-item",
     points: 20,
     effect: `This model knows one more spell (chosen in the usual way) than is normal for their Level of Wizardry. Note that this does not increase the Wizard's Level.`,

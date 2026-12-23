@@ -1106,6 +1106,7 @@ const UNITS = {
       equipment: ["Bog-wood Staff", "Trollhide Shawl", "Lore Familiar"],
       troopType: ["RI", "NCh"],
       magic: ["elementalism", "lore of troll magic"],
+      allLores: true,
       optionalRules: [],
     },
   ],

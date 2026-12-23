@@ -54,9 +54,11 @@ describe("Engine of the Gods", () => {
       expect(text).toMatch(/Wizards within 6"/);
       expect(text).not.toContain("two or more");
     }
-    expect(findRule("Arcane Configuration", null)?.description).toContain(
-      "two or more",
-    );
+    // the legacy rules need two
+    for (const name of ["Engine of the Gods", "Arcane Configuration"])
+      expect(findRule(name, null)?.description).toMatch(
+        /two or more Engines.*Wizards within 6"/,
+      );
   });
 
   it.each([

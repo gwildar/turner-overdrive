@@ -53,16 +53,13 @@ describe("Wizarding Hat", () => {
     expect(unit.specialRules.some((r) => r.id === "stupidity")).toBe(true);
   });
 
-  it("offers the lores in a dropdown, and no spells until one is chosen", () => {
+  it("offers the lores, and no spells until one is chosen", () => {
     const unit = defined(hatUnits()[0]);
     const html = renderSpellSelection([unit]);
     expect(html).toContain("Wizarding Hat");
-    const select = defined(
-      html.match(/<select class="lore-select[\s\S]*?<\/select>/)?.[0],
-    );
-    expect(select).toContain("Lore of Troll Magic");
-    expect(select).toContain("Lore of Primal Magic");
-    expect(select).not.toContain("Lore of Beasts");
+    expect(html).toContain('data-lore-pick="troll-magic"');
+    expect(html).toContain('data-lore-pick="primal-magic"');
+    expect(html).not.toContain('data-lore-pick="beasts"');
     expect(html).not.toMatch(/data-spell-key/);
   });
 
@@ -90,11 +87,9 @@ describe("Wizarding Hat", () => {
     );
     document.body.innerHTML = renderSpellSelection([unit]);
     bindSpellSelectors(army);
-    const select = /** @type {HTMLSelectElement} */ (
-      document.querySelector(".lore-select")
-    );
-    select.value = "primal-magic";
-    select.dispatchEvent(new Event("change"));
+    /** @type {HTMLButtonElement} */ (
+      document.querySelector('[data-lore-pick="primal-magic"]')
+    ).click();
     const boxes = /** @type {HTMLInputElement[]} */ ([
       ...document.querySelectorAll("input[data-hat-pick]"),
     ]);

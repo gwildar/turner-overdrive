@@ -63,7 +63,8 @@ describe("renderSpellSelection — Lore Familiar with multiple lores (Ogdruz)", 
     lores: ["elementalism", "troll-magic"],
     factionLores: [],
     activeLore: null,
-    spellSelectionMode: modeOf("Lore Familiar"),
+    // his unit data's allLores
+    spellSelectionMode: { ...modeOf("Lore Familiar"), loreCount: 2 },
   });
 
   it("shows Lore Familiar badge", () => {
@@ -148,12 +149,9 @@ describe("renderSpellSelection — Lore Familiar with many lore options (Supreme
     expect(html).not.toContain("Arcane Familiar");
   });
 
-  it("shows a lore selector dropdown, not all lores at once", () => {
-    expect(html).toContain('class="lore-select');
-  });
-
-  it("shows spell checkboxes for the selected lore", () => {
-    expect(html).toContain('class="spell-checkbox');
+  it("asks which lore, with no spells until one is chosen", () => {
+    expect(html).toContain("Which lore did you choose?");
+    expect(html).not.toContain('class="spell-checkbox');
   });
 });
 
@@ -163,7 +161,7 @@ describe("core lore choice persists", () => {
       (c) =>
         c.lores.length > 1 &&
         !c.spellSelectionMode?.canChoose &&
-        !c.spellSelectionMode?.multiLore,
+        c.spellSelectionMode?.loreCount === 1,
     );
   }
 
@@ -175,11 +173,12 @@ describe("core lore choice persists", () => {
 
     byId("app").innerHTML = renderSpellSelection(getCasters(army));
     bindSpellSelectors(army);
-    const select = /** @type {HTMLSelectElement} */ (
-      find(document, `.lore-select[data-unit-id="${caster.id}"]`)
-    );
-    select.value = newLore;
-    select.dispatchEvent(new Event("change"));
+    /** @type {HTMLButtonElement} */ (
+      find(
+        document,
+        `[data-caster="${caster.id}"] [data-lore-pick="${newLore}"]`,
+      )
+    ).click();
 
     const reloaded = defined(
       defined(loadStoredArmy()).units.find((u) => u.id === caster.id),
@@ -198,13 +197,13 @@ describe("renderSpellSelection — signature spells grouped by lore", () => {
     spellSelectionMode: modeOf(),
   });
 
-  it("gives each lore its own heading, the core lore first", () => {
+  it("gives each lore its own heading, the army's first", () => {
     const html = renderSpellSelection([caster]);
     expect(html).not.toContain("Signature Spells:");
-    const core = html.indexOf("Elementalism:");
-    const faction = html.indexOf("Lore of Athel Loren:");
-    expect(core).toBeGreaterThan(-1);
-    expect(faction).toBeGreaterThan(core);
+    const core = html.indexOf(">Elementalism<");
+    const faction = html.indexOf(">Lore of Athel Loren<");
+    expect(faction).toBeGreaterThan(-1);
+    expect(core).toBeGreaterThan(faction);
   });
 
   it("keeps the spell keys", () => {

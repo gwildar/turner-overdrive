@@ -6,6 +6,8 @@ import { isActive, withEffect, activeEffects } from "../core/rules/effects.js";
 import { spellCastControl } from "../magic/views/cast-control.js";
 import { targetLines } from "../core/views/target-line.js";
 import { plainLabel } from "../utils/unit-name.js";
+import { LORES } from "../data/spells.js";
+import { spellEffect } from "../data/spell-effects.js";
 import { spellDuration } from "../data/buffs.js";
 import {
   saveRound,
@@ -65,6 +67,48 @@ it("a spell's duration comes from its text", () => {
   );
   expect(spellDuration('Remains in Play. 5" template…')).toBe("dispelled");
   expect(spellDuration("Friendly unit may move again.")).toBeNull();
+  expect(spellDuration("Friendly unit: Reserve Move this turn.")).toBeNull();
+});
+
+it("every enchantment that lasts has a Cast control; those that don't, none", () => {
+  const lasting = (/** @type {string} */ name) =>
+    spellDuration(spellEffect(name) ?? "");
+  const names = Object.values(LORES).flatMap((l) =>
+    l.spells.filter((s) => s.type === "enchantment").map((s) => s.name),
+  );
+  expect([...new Set(names.filter((n) => !lasting(n)))].sort()).toEqual([
+    "Apotheosis",
+    "Light of Protection", // the app has no effect text for it
+    "Raise Dead",
+  ]);
+  expect(lasting("Daemonic Vessel")).toBe("turn");
+  expect(lasting("'Ere We Go!")).toBe("turn");
+  expect(lasting("Fleshy Abundance (Nurgle)")).toBe("dispelled");
+  expect(lasting("Rapid Regeneration")).toBe("next-start");
+});
+
+it.each([
+  ["Daemonic Vessel", "effectToggle", "the caster, their mount and unit"],
+  ["Fleshy Abundance (Nurgle)", "effectToggle", "The caster and their unit"],
+  ["Rapid Regeneration", "effectTarget", "friendly unit gains"],
+  // cast from the caster, on one unit in Command range (or all)
+  ["Hellish Vigour", "effectTarget", "cast 7+: 1 friendly"],
+])("%s: %s, its reminder without how long it lasts", (name, hook, text) => {
+  const army = loadArmy("bretonnian-exiles");
+  const wizard = defined(army.units.find((u) => u.isCaster));
+  const spell = defined(
+    Object.values(LORES)
+      .flatMap((l) => l.spells)
+      .find((s) => s.name === name),
+  );
+  const { data } = spellCastControl(
+    army,
+    wizard,
+    { name, range: spell.range, effect: spellEffect(name) },
+    "turn",
+  );
+  expect(data).toHaveProperty(hook);
+  expect(JSON.parse(data[hook]).effect.startsWith(text)).toBe(true);
 });
 
 it("a self-only enchantment is cast with one tap; others pick a unit", () => {

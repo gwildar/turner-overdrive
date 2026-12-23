@@ -32,8 +32,8 @@ exports[`de-renegade > the opponent's turn 1`] = `
 
 exports[`de-renegade > your turn 1`] = `
 "## strategy / start-of-turn f10eace600f6b9ad
-## strategy / command a405d2f38d6168c9
-## strategy / conjuration f478394d5bf393f3
+## strategy / command 6c21478ce31b80ad
+## strategy / conjuration 64b0f1e29cae4351
 ## strategy / rally 05b4f7d846de990a
 ## movement / declare-charges 79a8a20bfc69e600
 ## movement / compulsory-moves 31c8f2b95f6468b5
@@ -165,7 +165,7 @@ exports[`trolls > the opponent's turn 1`] = `
 exports[`trolls > your turn 1`] = `
 "## strategy / start-of-turn 65953d396dead3cd
 ## strategy / command b71811bd8ac66ee2
-## strategy / conjuration a194b822af0c6538
+## strategy / conjuration 7073b16944cf4539
 ## strategy / rally 75bdbc322f5278a1
 ## movement / declare-charges 8752998db42b5dad
 ## movement / compulsory-moves dc6b7e5c0617e949

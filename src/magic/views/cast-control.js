@@ -1,7 +1,7 @@
 /**
  * A spell's Cast control: tapped, it records the spell's effect on its target
  */
-import { spellMoves } from "../../data/spell-effects.js";
+import { spellMoves, spellPicksUnit } from "../../data/spell-effects.js";
 
 import { plainLabel } from "../../utils/unit-name.js";
 
@@ -31,7 +31,8 @@ export function spellCastControl(army, caster, spell, until) {
     ...(spellMoves(spell.name) ? { moves: true } : {}),
   };
   // on the caster and their unit
-  const onSelf = /^self$/i.test(spell.range ?? "");
+  const onSelf =
+    /^self$/i.test(spell.range ?? "") && !spellPicksUnit(spell.name);
   const on = Boolean(current);
   const face = on ? "Cast ✓" : "Cast?";
   if (onSelf)
@@ -64,7 +65,8 @@ export function spellCastControl(army, caster, spell, until) {
  */
 function shortEffect(text) {
   return text
-    .replace(/^\s*remains in play\.\s*/i, "")
-    .replace(/^\s*until your next start of turn:\s*/i, "")
+    .replace(/^\s*(\w+ only\.\s*)?remains in play\.\s*/i, "")
+    .replace(/^\s*until (the end of )?your next start of turn:\s*/i, "")
+    .replace(/^\s*(end of|this) turn:\s*/i, "")
     .trim();
 }

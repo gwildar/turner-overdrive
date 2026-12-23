@@ -134,6 +134,8 @@ const SPELL_EFFECTS = {
     "Until your next Start of Turn: target -D3 T, -D3 I (min 1).",
   "Khsar's Incantation of the Desert Wind":
     "This turn: cast 6+: 1 friendly Nehekharan Undead unit in Command range gains Reserve Move; 10+: all of them.",
+  "Light of Protection":
+    'Remains in Play. The caster and friendly units within 18": 6+ Ward, and enemies are -1 To Hit them. Ends if the caster casts its other Vortex of Souls spell.',
   "Maelstrom of Chaos":
     '3" template on target, scatters D3+1": S4 AP-3 hit to each enemy model under.',
   "Mantle of Ghorok":

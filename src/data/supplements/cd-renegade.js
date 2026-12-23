@@ -551,6 +551,7 @@ const SUPPLEMENT = {
       displayName: "Skullcracker",
       description:
         "Impact Hits (D6+1) become Impact Hits (2D6+2), Stomp Attacks (D3+1) become Stomp Attacks (D6+1), and it gains Armour Bane (1).",
+      grantsRules: ["Armour Bane (1)"],
       phases: ["choose-fight"],
     },
     {

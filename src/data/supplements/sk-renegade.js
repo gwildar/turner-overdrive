@@ -869,7 +869,7 @@ const SUPPLEMENT = {
       id: "eshin infiltration",
       displayName: "Eshin Infiltration",
       description:
-        'When a friendly Night Runner or Gutter Runner unit with Ambushers arrives from reserve, it may be placed within 12" of this revealed Master Assassin instead of entering as reinforcements. Cannot charge that turn.',
+        'When a friendly Night Runner or Gutter Runner unit with Ambushers arrives from reserve, it may be placed completely within 12" of this revealed Master Assassin and not within 6" of the enemy, instead of entering as reinforcements. It cannot charge that turn and counts as having moved. Not while hidden.',
       phases: ["remaining-moves"],
     },
     {

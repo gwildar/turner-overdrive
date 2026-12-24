@@ -21,4 +21,5 @@ export const WHATS_NEW_FIXES = [
   `A mounted character with War Beasts, such as Dire Wolves, counts in their ranks and may use Look Out, Sir!`,
   `Wandering Deliberations: Select Spells allows one Lore of Lustria spell, or two in the Lizardmen draft.`,
   `Cloak of Po Mei: its three extra spells are all of Yin or all of Yang, and no longer make room for more rolled spells.`,
+  `Miao Ying can pick The Storm Dragon's Fury on Select Spells, as one of her two signature spells.`,
 ];

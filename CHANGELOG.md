@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.51.2 (2026-12-24)
+
+### Fixes
+
+- Miao Ying can pick The Storm Dragon's Fury on Select Spells, as one of her two signature spells.
+
 ## 5.51.1 (2026-12-24)
 
 ### Fixes

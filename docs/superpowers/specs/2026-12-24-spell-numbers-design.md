@@ -1,0 +1,73 @@
+# Spells change the numbers on the unit card
+
+Status: proposed. Not approved, not started.
+
+## Intent
+
+A spell in effect is a line of text on the unit's card, and the player does
+the sums. The card should show the number to roll with.
+
+Goals: the changed number in place, marked as changed; right for every model
+on the card; gone when the spell ends.
+Non-goals: enemy hexes (the app records only your own wizards' spells);
+spells that depend on the casting roll (Toothcracker, Trollguts, The Lady's
+Gift, Vanhal's Danse Macabre, Might of Heaven & Earth, Mantle of Ghorok);
+Command abilities; Movement and shooting weapons.
+Anti-goal: a wrong number. Where the app can't be sure, the text stays alone.
+
+## Approaches
+
+- **A, tags beside the printed numbers.** Safe, but the player still adds up.
+- **B, the new number in place, marked (proposed).** The card doesn't grow.
+- **C, old and new (`6 ▸ 7`).** Shows the sum, but wraps on a phone.
+
+## The spells
+
+| Spell                                                  | Changes                          | Limit |
+| ------------------------------------------------------ | -------------------------------- | ----- |
+| Daemonic Vessel                                        | +1 S, +1 A, AP 1 better          | 10    |
+| The Lady's Wrath                                       | +1 S, AP 1 better                | 10    |
+| Daemonic Vigour                                        | +1 T, +1 I (+1 M stays text)     | 10    |
+| Fleshy Abundance (Nurgle)                              | +1 T                             | 7     |
+| Fury of Khaine                                         | +1 A                             | 10    |
+| Evil Sun Shinin'                                       | AP 1 better (re-roll stays text) |       |
+| Oaken Shield, Earthen Ramparts, Shield of Saphery      | Ward 5+                          |       |
+| Great Bastion, Light of Protection, Portent of Warding | Ward 6+                          |       |
+| Rapid Regeneration, Ariel's Blessing                   | Regeneration 5+                  |       |
+
+Read from tow.whfb.app on 2026-12-24, except Portent of Warding, which is
+from the Renegade Lizardmen draft: check it there before building.
+
+## The rules behind the sums
+
+- **Impact Hits and Stomp Attacks use unmodified Strength:** never changed.
+- **The same enchantment twice on a unit does nothing more:** counted once,
+  whoever cast it. Different spells add up.
+- **A weapon with a Strength of its own** (S5, not S+1) isn't changed.
+- **A better save wins:** a gained Ward or Regeneration replaces a worse one.
+  An equal one keeps the unit's own (the Blessing's "6+ (5+ vs S5+)").
+- **Remains in Play ends when the caster is slain:** the text and the numbers
+  both go.
+- **Who is changed:** whoever the spell's line is shown for today: the unit
+  and its joined characters, or one character alone.
+
+## My readings (confidence: medium)
+
+- **A unit's horses, crew and beasts get S, A, I and AP too.** The spells say
+  "the unit", and a rider and mount are one model with a split profile.
+- **A character's chariot crew** counts as part of the caster's model.
+- **Fleshy Abundance on a ridden monster** raises the one T the card shows.
+  The spell doesn't name the mount, so this is the weakest reading.
+
+## The mark
+
+A changed number is purple, bold and on a pale purple ground. Ward saves are
+purple already, so colour alone wouldn't show it.
+
+## Known limits
+
+- An aura (Evil Sun Shinin', Light of Protection, Portent of Warding) changes
+  the caster's unit only: the app doesn't know who is in range.
+- "Ends other Enchantments" (Shield of Saphery) stays text: the player ends
+  them with ✕, as now.
+- The spell's line keeps its present wording.

@@ -5,16 +5,8 @@
  */
 export const WHATS_NEW = [
   {
-    title: `The Leadership to March`,
-    text: `Remaining Moves shows the Leadership each unit tests on to march within 8" of an enemy, with a Warband's ranks and a musician's +1. Drilled units need no test, and a flyer has a line of its own.`,
-  },
-  {
-    title: `Combat Result: What to Add in the Fight`,
-    text: `Tap a unit's CR to see Massed Infantry (+1 for the higher Unit Strength) and its items that depend on the fight, such as a +D3 banner.`,
-  },
-  {
-    title: `Spells on the Whole Unit`,
-    text: `A spell or ability on a character and their unit, such as Daemonic Vessel or Eternal Taskmaster, shows on the unit's combat card.`,
+    title: `A Spell's Effect in the Numbers`,
+    text: `Mark a spell as cast, and its unit's card shows the old number and the new: S 6 ▸ 7. It works for 14 spells with a fixed bonus or save, such as Daemonic Vessel and Oaken Shield. Spells that depend on the casting roll still show as text.`,
   },
 ];
 
@@ -23,11 +15,6 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `Undead, the Steam Tank and Chaos Dwarf engines such as the Iron Daemon can't march. Undead that fly still can by flying.`,
-  `The Jade Banner, Rune of Battle, Stalwart Rune, Master Rune of Stromni Redbeard and Banner of the Wild Hunt count towards combat result. The Banner of the Eternal Queen counts only near a woodland.`,
-  `Prayers of Sigmar and Prayers of Ulric list the right prayers.`,
-  `Compulsory Moves says how far a fleeing unit moves: 2D6".`,
-  `Renegade v1.5 Ogres: Monstrous Ranks shows on the combat cards.`,
-  `A lost standard no longer counts its magic banner towards combat result, and a lost Battle Standard no longer counts at all.`,
-  `Every combat card has a CR pill, at +0 too, so you can always see what to add in the fight.`,
+  `A Remains in Play spell stops showing on unit cards when its caster is slain.`,
+  `Battle Lust says who gets Frenzy's +1 Attack: riders and crew, not mounts or beasts.`,
 ];

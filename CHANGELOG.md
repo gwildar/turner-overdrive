@@ -3,6 +3,17 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.50.0 (2026-12-24)
+
+### New
+
+- **A Spell's Effect in the Numbers**: Mark a spell as cast, and its unit's card shows the old number and the new: S 6 ▸ 7. It works for 14 spells with a fixed bonus or save, such as Daemonic Vessel and Oaken Shield. Spells that depend on the casting roll still show as text.
+
+### Fixes
+
+- A Remains in Play spell stops showing on unit cards when its caster is slain.
+- Battle Lust says who gets Frenzy's +1 Attack: riders and crew, not mounts or beasts.
+
 ## 5.49.1 (2026-12-23)
 
 ### Fixes

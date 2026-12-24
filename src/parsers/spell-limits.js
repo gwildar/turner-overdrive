@@ -48,6 +48,8 @@ export function deriveSpellSelectionMode(magicItems, specialRules, version) {
       ? null
       : Math.max(1, ...effects.map((e) => Number(e.signatures ?? 1))),
     signatureLores: effects.flatMap((e) => e.signaturesOf ?? []),
+    loreLimits: Object.assign({}, ...effects.map((e) => e.loreLimits ?? {})),
+    knowsOneOf: effects.flatMap((e) => e.knowsOneOf ?? []),
     badge: effects.find((e) => e.badge)?.badge ?? null,
     note: effects.find((e) => e.note)?.note ?? null,
   };

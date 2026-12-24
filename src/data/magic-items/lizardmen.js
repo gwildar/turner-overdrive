@@ -150,6 +150,7 @@ const ITEMS = [
         "illusion",
         "necromancy",
       ],
+      loreLimits: { lustria: 1 },
       note: "Choose 4 signature spells. One of them may be from the Lore of Lustria.",
     },
     type: "enchanted-item",

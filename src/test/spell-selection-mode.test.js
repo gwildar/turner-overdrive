@@ -29,6 +29,8 @@ const NONE = {
   spellLimit: null,
   signatureLimit: 1,
   signatureLores: [],
+  loreLimits: {},
+  knowsOneOf: [],
   badge: null,
   note: null,
 };
@@ -111,6 +113,7 @@ describe("deriveSpellSelectionMode: from the items' and rules' spells", () => {
     expect(mode("Wandering Deliberations")).toMatchObject({
       maxSpells: 5,
       loreCount: 0,
+      loreLimits: { lustria: 2 },
     });
   });
 

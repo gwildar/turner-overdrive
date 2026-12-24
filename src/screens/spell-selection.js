@@ -5,6 +5,7 @@ import {
   saveChosenLores,
 } from "../state.js";
 import { loreChoice, pickLore } from "../magic/rules/lore-choice.js";
+import { isSignature, mayPick } from "../magic/rules/spell-picks.js";
 import { wizardryLine } from "../magic/views/wizardry.js";
 import { dataOf } from "../dom.js";
 
@@ -29,9 +30,6 @@ function counterHtml(caster, unitSelections) {
   const count = Object.values(unitSelections).filter(Boolean).length;
   return `<span class="spell-count text-xs ml-auto ${count > limit ? "text-wh-red" : "text-wh-muted"}" data-unit-id="${caster.id}" data-limit="${limit}">${count} / ${limit} spells</span>`;
 }
-
-/** @param {string} spellKey - "athel-loren:S:Tree Singing" */
-const isSignature = (spellKey) => spellKey.split(":")[1] === "S";
 
 /**
  * "1 / 1 signature spells (S)" above a caster's spells, when more are on
@@ -307,7 +305,7 @@ export function bindSpellSelectors(army) {
     .forEach((section) =>
       bindCaster(/** @type {HTMLElement} */ (section), army),
     );
-  refreshSpellLimits();
+  refreshSpellLimits(army);
 }
 
 /**
@@ -337,10 +335,10 @@ function bindCaster(section, army) {
       const next = /** @type {HTMLElement} */ (frame.content.firstElementChild);
       section.replaceWith(next);
       bindCaster(next, army);
-      refreshSpellLimits();
+      refreshSpellLimits(army);
     }),
   );
-  bindSpellCheckboxes(section);
+  bindSpellCheckboxes(section, army);
 }
 
 /**
@@ -361,10 +359,11 @@ function updateCounter(counter, boxes) {
 
 /**
  * Update every caster's counters, and disable the unticked boxes of a caster
- * at its limit, or its signature spells at theirs (a Wizarding Hat's boxes
- * stay: picking one replaces the other)
+ * at its limit, its signature spells at theirs, or those an item's limits
+ * rule out (a Wizarding Hat's boxes stay: picking one replaces the other)
+ * @param {import("../types").Army} army
  */
-function refreshSpellLimits() {
+function refreshSpellLimits(army) {
   document.querySelectorAll("[data-caster]").forEach((section) => {
     const boxes = /** @type {HTMLInputElement[]} */ ([
       ...section.querySelectorAll(".spell-checkbox"),
@@ -375,16 +374,26 @@ function refreshSpellLimits() {
       section.querySelector(".signature-count"),
       signatures,
     );
+    const id = dataOf(/** @type {HTMLElement} */ (section), "caster");
+    const caster = army.units.find((u) => u.id === id);
+    const picks = boxes
+      .filter((b) => b.checked)
+      .map((b) => dataOf(b, "spellKey"));
     for (const b of boxes)
       b.disabled =
         !b.checked &&
         !b.hasAttribute("data-hat-pick") &&
-        (full || (signaturesFull && signatures.includes(b)));
+        (full ||
+          (signaturesFull && signatures.includes(b)) ||
+          (caster != null && !mayPick(caster, picks, dataOf(b, "spellKey"))));
   });
 }
 
-/** @param {HTMLElement} section - a caster's */
-function bindSpellCheckboxes(section) {
+/**
+ * @param {HTMLElement} section - a caster's
+ * @param {import("../types").Army} army
+ */
+function bindSpellCheckboxes(section, army) {
   /** @type {NodeListOf<HTMLInputElement>} */ (
     section.querySelectorAll(".spell-checkbox")
   ).forEach((cb) => {
@@ -406,7 +415,7 @@ function bindSpellCheckboxes(section) {
           });
       selections[unitId][spellKey] = cb.checked;
       saveSpellSelections(selections);
-      refreshSpellLimits();
+      refreshSpellLimits(army);
     });
   });
 }

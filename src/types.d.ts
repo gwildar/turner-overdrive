@@ -220,34 +220,6 @@ export interface Detachment {
   specialRules: ResolvedRule[];
 }
 
-/** How an item or rule changes the spells its Wizard knows */
-export interface SpellsEffect {
-  /** Spells known beyond the Level of Wizardry (Tome of Midnight) */
-  extra?: number;
-  /** Spells known in all, whatever the Level (Cursed Coven, the Grimoire of
-   * Ogvold); its army's own lore isn't offered unless signaturesOf has it */
-  count?: number;
-  /** Spells chosen freely, not rolled (Lore Familiar) */
-  free?: true;
-  /** Signature spells it may know, its army's and its lore's together, when
-   * not the usual one (the Staff of the Elements: 2) */
-  signatures?: number | "any";
-  /** Lores whose signature spells it may know, beside its army's and its
-   * chosen lore's (Wandering Deliberations) */
-  signaturesOf?: string[];
-  /** How many lores it knows spells from at once (Arcane Familiar: 2); 0:
-   * it chooses none, only signature spells (Wandering Deliberations) */
-  loreCount?: number;
-  /** Makes a non-Wizard a Level 1 Wizard of one lore (Wizarding Hat) */
-  hat?: true;
-  /** Its lores, in place of the list's (Cursed Coven) */
-  lores?: string[];
-  /** A badge by the Wizard's name */
-  badge?: string;
-  /** A line above the spells */
-  note?: string;
-}
-
 export interface SpellSelectionMode {
   /** Lore Familiar: choose spells freely. */
   canChoose: boolean;
@@ -268,6 +240,10 @@ export interface SpellSelectionMode {
   /** Lores whose signature spells it is offered, beside its army's and its
    * chosen lore's (the Cloak of Po Mei: Yin and Yang) */
   signatureLores: string[];
+  /** Most spells it may know of a lore, by lore key */
+  loreLimits: Record<string, number>;
+  /** Lores it also knows every spell of one of */
+  knowsOneOf: string[];
   /** A badge by the Wizard's name (Lore Familiar) */
   badge: string | null;
   /** A line above its spells (Cursed Coven) */

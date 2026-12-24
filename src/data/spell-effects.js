@@ -1,13 +1,15 @@
 /**
  * What the app knows of each spell besides its line in a lore (type,
  * Casting Value, range: LORES in src/data/spells.js, keyed by the same
- * names). Everything about a spell's effect is in its one entry here
+ * names). Everything about a spell's effect is in its one entry here; a
+ * lore's line says only what's different in it (another rules version's)
  * @type {Record<string, import("./types").SpellFacts>}
  */
 const SPELLS = {
   "'Ere We Go!": {
     effect:
       "This turn: friendly units in the caster's Command range +3\" max charge range, may add +D3 to Charge rolls.",
+    lasts: "turn",
     moves: true,
     wholeUnit: true,
   },
@@ -41,16 +43,19 @@ const SPELLS = {
   },
   "Ariel's Blessing": {
     effect: "Until your next Start of Turn: friendly unit Regeneration (5+).",
+    lasts: "next-start",
     change: { regen: "5+" },
   },
   "Bad Moon Rizin'": { effect: "End of turn: target -D3 WS, -D3 I (min 1)." },
   "Battle Lust": {
     effect:
       "End of turn: friendly unit gains Hatred (all) + Frenzy (its +1 A is for riders and crew, not mounts or beasts).",
+    lasts: "turn",
   },
   "Big Smartz": {
     effect:
       "Remains in Play. Friendly units in the caster's Command range re-roll failed Stupidity tests (and may retest one failed this turn).",
+    lasts: "dispelled",
     wholeUnit: true,
   },
   "Black Horror": {
@@ -106,6 +111,7 @@ const SPELLS = {
   "Courage of Aenarion": {
     effect:
       "Remains in Play. Friendly unit (can be in combat) Unbreakable. Ends other Enchantments on it.",
+    lasts: "dispelled",
   },
   "Crawling Mists": {
     effect:
@@ -138,16 +144,19 @@ const SPELLS = {
   },
   "Daemonic Vessel": {
     effect: "End of turn: the caster, their mount and unit +1 S, +1 A, +1 AP.",
+    lasts: "turn",
     change: { s: 1, a: 1, ap: -1 },
     wholeUnit: true,
   },
   "Daemonic Vigour": {
     effect: "End of turn: friendly unit +1 M, T, I.",
+    lasts: "turn",
     change: { t: 1, i: 1 },
   },
   "Deathly Cabal": {
     effect:
       "Until your next Start of Turn: the caster and their unit 6+ Ward vs non-magical attacks, gain Fear (or Terror if they have Fear).",
+    lasts: "next-start",
     wholeUnit: true,
   },
   Devolve: {
@@ -157,6 +166,7 @@ const SPELLS = {
   "Djaf's Incantation of Cursed Blades": {
     effect:
       "Until your next Start of Turn: friendly Nehekharan Undead in the caster's Command range re-roll To Hit 1s.",
+    lasts: "next-start",
     wholeUnit: true,
   },
   Doombolt: {
@@ -173,6 +183,7 @@ const SPELLS = {
   "Earthen Ramparts": {
     effect:
       "Until your next Start of Turn: friendly unit 5+ Ward, defended obstacle if charged; can't march or charge.",
+    lasts: "next-start",
     change: { ward: "5+" },
     moves: true,
   },
@@ -180,6 +191,7 @@ const SPELLS = {
   "Evil Sun Shinin'": {
     effect:
       "Until your next Start of Turn: friendly units in the caster's Command range re-roll To Hit 1s, +1 AP.",
+    lasts: "next-start",
     change: { ap: -1 },
     wholeUnit: true,
   },
@@ -202,6 +214,7 @@ const SPELLS = {
   "Fleshy Abundance (Nurgle)": {
     effect:
       "Nurgle only. Remains in Play. The caster and their unit +1 T (max 7).",
+    lasts: "dispelled",
     change: { t: 1, max: 7, notMonster: true },
     wholeUnit: true,
   },
@@ -227,10 +240,12 @@ const SPELLS = {
   "Fury of Khaine": {
     effect:
       "End of turn: friendly unit Extra Attacks (+1). Can target units in combat.",
+    lasts: "turn",
     change: { a: 1 },
   },
   "Fury of the Beast": {
     effect: "End of turn: the caster and their unit gain Fight in Extra Rank.",
+    lasts: "turn",
     wholeUnit: true,
   },
   "Gathering Darkness": {
@@ -248,11 +263,13 @@ const SPELLS = {
   "Glittering Robe": {
     effect:
       "Until your next Start of Turn: -1 To Hit vs the caster and their unit. Ends other Enchantments on them.",
+    lasts: "next-start",
     wholeUnit: true,
   },
   "Great Bastion": {
     effect:
       "Remains in Play. Friendly unit (can be in combat) 6+ Ward; enemy front rank charging it take Dangerous Terrain tests (W lost count for combat result). It can't march or charge.",
+    lasts: "dispelled",
     change: { ward: "6+" },
     moves: true,
   },
@@ -270,6 +287,7 @@ const SPELLS = {
   "Hellish Vigour": {
     effect:
       "This turn: 1 friendly Necromantic Undead unit in Command range gains Reserve Move; cast 10+: all of them.",
+    lasts: "turn",
     moves: true,
     picksUnit: true,
   },
@@ -292,6 +310,7 @@ const SPELLS = {
   "Khsar's Incantation of the Desert Wind": {
     effect:
       "This turn: cast 6+: 1 friendly Nehekharan Undead unit in Command range gains Reserve Move; 10+: all of them.",
+    lasts: "turn",
     moves: true,
     picksUnit: true,
   },
@@ -302,6 +321,7 @@ const SPELLS = {
   "Light of Protection": {
     effect:
       'Remains in Play. The caster and friendly units within 18": 6+ Ward, and enemies are -1 To Hit them. Ends if the caster casts its other Vortex of Souls spell.',
+    lasts: "dispelled",
     change: { ward: "6+" },
     wholeUnit: true,
   },
@@ -312,6 +332,7 @@ const SPELLS = {
   "Mantle of Ghorok": {
     effect:
       "End of turn: caster +D6 S, +D6 A. Roll a 6: no bonus, caster loses 1 Wound.",
+    lasts: "turn",
   },
   "Miasmic Mirage": {
     effect:
@@ -321,6 +342,7 @@ const SPELLS = {
   "Might of Heaven & Earth": {
     effect:
       "End of turn: cast 9+: the caster, their mount and unit +1 WS, +1 S, Flaming; 12+: all friendly units in Command range.",
+    lasts: "turn",
     wholeUnit: true,
   },
   "Mind Razor": {
@@ -336,6 +358,7 @@ const SPELLS = {
   },
   "Oaken Shield": {
     effect: "Until your next Start of Turn: the caster and their unit 5+ Ward.",
+    lasts: "next-start",
     change: { ward: "5+" },
     wholeUnit: true,
   },
@@ -363,11 +386,13 @@ const SPELLS = {
   "Portent of Warding": {
     effect:
       'Remains in Play. The caster and friendly units within 12": 6+ Ward. Ends if the caster casts Burning Alignment.',
+    lasts: "dispelled",
     change: { ward: "6+" },
     wholeUnit: true,
   },
   "Power of Darkness": {
     effect: "Remains in Play. Caster +1 to Casting rolls.",
+    lasts: "dispelled",
   },
   "Primordial Gloom": {
     effect:
@@ -381,6 +406,7 @@ const SPELLS = {
   "Rapid Regeneration": {
     effect:
       "Until the end of your next Start of Turn: friendly unit gains Regeneration (5+) and Flammable.",
+    lasts: "next-start-end",
     change: { regen: "5+" },
   },
   "Ravenous Recourse": {
@@ -397,6 +423,7 @@ const SPELLS = {
   "Shield of Saphery": {
     effect:
       "End of turn: friendly unit 5+ Ward. Ends other Enchantments on it.",
+    lasts: "turn",
     change: { ward: "5+" },
   },
   "Shimmering Dragon": {
@@ -467,6 +494,7 @@ const SPELLS = {
   "Swirling Mists": {
     effect:
       "Until your next Start of Turn: enemy shooting at the caster and their unit re-roll To Hit 6s.",
+    lasts: "next-start",
     wholeUnit: true,
   },
   Tempest: {
@@ -480,15 +508,18 @@ const SPELLS = {
   "The Lady's Gift": {
     effect:
       "Remains in Play. Friendly unit (can be in combat): cast 7+ Regeneration (6+); 10+ (5+).",
+    lasts: "dispelled",
   },
   "The Lady's Wrath": {
     effect: "Remains in Play. The caster, their mount and unit +1 S, +1 AP.",
+    lasts: "dispelled",
     change: { s: 1, ap: -1 },
     wholeUnit: true,
   },
   "The Summoning": { effect: "Target: 2D6 S4 AP-1 hits." },
   Toothcracker: {
     effect: "End of turn: cast 7+: friendly unit +1 T; 10+: +2 T.",
+    lasts: "turn",
   },
   "Torrent of Filth": {
     effect:
@@ -507,6 +538,7 @@ const SPELLS = {
   Trollguts: {
     effect:
       "Until your next Start of Turn: cast 8+: friendly unit Regeneration (6+); 11+: (5+).",
+    lasts: "next-start",
   },
   "Unquiet Spirits": { effect: "Target: 3D6 S2 hits, no armour save." },
   "Usekhp's Incantation of Desiccation": {
@@ -515,6 +547,7 @@ const SPELLS = {
   "Vanhal's Danse Macabre": {
     effect:
       "Until your next Start of Turn: cast 8+: friendly unit +D3 to M, WS or I; 12+: to two of them.",
+    lasts: "next-start",
   },
   "Vaul's Unmaking": {
     effect:
@@ -523,6 +556,7 @@ const SPELLS = {
   "Veil of Gloom": {
     effect:
       "Until your next Start of Turn: friendly unit 4+ Ward vs templates, 5+ Ward in the Shooting phase.",
+    lasts: "next-start",
   },
   Viletide: { effect: "Target: 5D6 S1 AP-2 hits." },
   "Vindictive Glare": {
@@ -561,3 +595,15 @@ const SPELLS = {
  * @returns {Partial<import("./types").SpellFacts>}
  */
 export const spellFacts = (name) => SPELLS[name] ?? {};
+
+/**
+ * What a lore's spell does, or a bound one: its entry here, with what its
+ * own line says instead
+ * @template {{ name?: string }} S
+ * @param {S} spell
+ * @returns {Partial<import("./types").SpellFacts> & S}
+ */
+export const factsOf = (spell) => ({
+  ...spellFacts(spell.name ?? ""),
+  ...spell,
+});

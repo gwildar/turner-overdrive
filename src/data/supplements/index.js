@@ -89,7 +89,10 @@ export const SUPPLEMENT_VERSIONS = {
     }),
   ],
   "cd-renegade": [V1_5, draft("v1.5.2.2", cdRenegade)],
-  "doc-renegade": [V1_5, draft("v1.5.2.1", docRenegade)],
+  "doc-renegade": [
+    V1_5,
+    draft("v1.5.2.1", docRenegade, { daemons: "daemons-renegade" }),
+  ],
 };
 
 /**

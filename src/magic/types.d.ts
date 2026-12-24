@@ -15,6 +15,8 @@ export interface CombatSpell {
   template: 3 | 5 | null;
   /** What it does, in short */
   effect: string | null;
+  /** How long an enchantment lasts */
+  lasts?: import("../data/types").SpellDuration;
   /** A bound spell: its Power Level and the item or rule it comes from */
   bound: {
     powerLevel: number | null;

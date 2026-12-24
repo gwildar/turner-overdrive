@@ -652,6 +652,9 @@ const SUPPLEMENT = {
           type: "enchantment",
           cv: "7+/10+",
           range: '12"',
+          effect:
+            "Until your next Start of Turn: cast 7+: friendly unit +1 T; 10+: +2 T.",
+          lasts: "next-start",
         },
         {
           num: "S",
@@ -659,6 +662,8 @@ const SUPPLEMENT = {
           type: "enchantment",
           cv: "7+/10+",
           range: '15"',
+          effect:
+            "Until your next Start of Turn: cast 7+: friendly unit Regeneration (6+); 10+: (5+).",
         },
       ],
     },

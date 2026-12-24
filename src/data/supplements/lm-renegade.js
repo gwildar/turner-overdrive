@@ -1289,6 +1289,8 @@ const SUPPLEMENT = {
           type: "enchantment",
           cv: "8+/10+",
           range: '24"',
+          effect:
+            "Friendly character (can be in combat): cast 8+ regains 1 Wound, 10+ D3 Wounds; gains Fear (or Terror).",
         },
         {
           num: "S",
@@ -1296,6 +1298,8 @@ const SUPPLEMENT = {
           type: "magical-vortex",
           cv: "10+",
           range: '18"',
+          effect:
+            "Remains in Play. 5\" template within 18\", a water feature and dangerous terrain, blocks line of sight; you may move it D6\" each Start of Turn. Enemy units that move through it, or it moves over: 'drenched' while it's in play, -1 To Hit shooting; war machines roll D6, on 1-3 can't shoot.",
         },
       ],
     },

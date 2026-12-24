@@ -6,7 +6,7 @@
 import { LORES } from "../../data/spells.js";
 import { itemTypeEntry } from "../../data/item-types.js";
 import { getKnownSpells } from "./caster.js";
-import { spellFacts } from "../../data/spell-effects.js";
+import { factsOf } from "../../data/spell-effects.js";
 import { findRule } from "../../data/special-rules.js";
 
 /**
@@ -43,6 +43,7 @@ function resolvedRule(r, version) {
 function boundSpellOf(b, source, types) {
   const spell = b.spell ? findSpell(b.spell) : null;
   const type = b.type ?? spell?.type;
+  const facts = factsOf({ ...spell, ...b });
   if (!type || !types.includes(type)) return [];
   return [
     {
@@ -51,7 +52,8 @@ function boundSpellOf(b, source, types) {
       cv: b.cv ?? spell?.cv ?? "",
       range: b.range ?? spell?.range ?? null,
       template: spell?.template ?? null,
-      effect: b.effect ?? spellFacts(spell?.name ?? "").effect ?? null,
+      effect: facts.effect ?? null,
+      lasts: facts.lasts,
       bound: {
         powerLevel: b.powerLevel ?? null,
         item: source,
@@ -83,13 +85,15 @@ export function castableSpells(model, types, game) {
   const known = model.isCaster
     ? getKnownSpells(model, game)
         .filter((s) => types.includes(s.type))
+        .map(factsOf)
         .map((s) => ({
           name: s.name,
           type: s.type,
           cv: s.cv,
           range: s.range ?? null,
           template: s.template ?? null,
-          effect: spellFacts(s.name).effect ?? null,
+          effect: s.effect ?? null,
+          lasts: s.lasts,
           bound: boundLore(LORES[s.loreKey]),
         }))
     : [];

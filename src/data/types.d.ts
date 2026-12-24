@@ -566,6 +566,10 @@ export interface Spell {
   range: string;
   /** Blast template size the spell places (3" or 5"), if any */
   template?: 3 | 5;
+  /** Only where this lore's differs from the spell's entry in
+   * spell-effects.js: another rules version's, or a namesake */
+  effect?: string;
+  lasts?: SpellDuration;
 }
 
 export interface Lore {
@@ -656,8 +660,11 @@ export interface TableReward {
 /** What a spell does (src/data/spell-effects.js) */
 export interface SpellFacts {
   /** In short, from the rules index text, with the game's letters (S, T,
-   * AP, Ld…). How long it lasts is read from it (spellDuration) */
+   * AP, Ld…) */
   effect: string;
+  /** How long an enchantment lasts once cast (its Cast control records it).
+   * None: it's done at once */
+  lasts?: SpellDuration;
   /** The numbers it changes on its unit's card. Not those that depend on a
    * roll or a charge, nor what a card doesn't show: the text says it */
   change?: SpellChange;
@@ -670,6 +677,10 @@ export interface SpellFacts {
    * range as well), not the caster alone */
   wholeUnit?: true;
 }
+
+/** The turn, your next Start of Turn (or its end), or until dispelled */
+export type SpellDuration =
+  "turn" | "next-start" | "next-start-end" | "dispelled";
 
 /** What a spell in effect changes on its unit's card */
 export interface SpellChange {

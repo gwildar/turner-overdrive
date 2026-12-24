@@ -164,6 +164,7 @@ const RULES = [
         powerLevel: 2,
         effect:
           "Until your next Start of Turn: re-roll To Hit 1s. Can be cast in combat.",
+        lasts: "next-start",
       },
     ],
     magic: true,

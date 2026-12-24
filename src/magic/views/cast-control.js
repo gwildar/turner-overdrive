@@ -13,7 +13,7 @@ import { currentGame } from "../../state.js";
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} caster
  * @param {{ name: string, effect?: string | null, range?: string | null }} spell
- * @param {"turn" | "next-start" | "next-start-end" | "dispelled"} until
+ * @param {import("../../data/types").SpellDuration} until
  * @returns {import("../../widgets/types").Control}
  */
 export function spellCastControl(army, caster, spell, until) {

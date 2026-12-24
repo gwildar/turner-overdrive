@@ -10,7 +10,7 @@ import { hasWeaponRule } from "../utils/rules.js";
 import { findAnyRule } from "../data/special-rules.js";
 import fs from "node:fs";
 import { LORES } from "../data/spells.js";
-import { spellFacts } from "../data/spell-effects.js";
+import { factsOf } from "../data/spell-effects.js";
 import { COMMAND_BUFFS, START_OF_TURN_ROLLS } from "../data/buffs.js";
 
 /** @param {string} field */
@@ -193,8 +193,7 @@ describe("spells and abilities that change how a unit moves say so", () => {
       .flatMap((lore) => lore.spells ?? [])
       .filter(
         (s) =>
-          Boolean(spellFacts(s.name).moves) !==
-          MOVES.test(spellFacts(s.name).effect ?? ""),
+          Boolean(factsOf(s).moves) !== MOVES.test(factsOf(s).effect ?? ""),
       )
       .map((s) => s.name);
     expect(wrong).toEqual([]);
@@ -225,7 +224,7 @@ describe("spells and abilities that change how a unit moves say so", () => {
       .filter(
         (s) =>
           /the caster and their unit|the caster's unit/i.test(
-            spellFacts(s.name).effect ?? "",
+            factsOf(s).effect ?? "",
           ) && !/^self$/i.test(s.range ?? ""),
       )
       .map((s) => s.name);

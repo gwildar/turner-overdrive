@@ -1,11 +1,7 @@
 /**
  * A spell's Cast control: tapped, it records the spell's effect on its target
  */
-import {
-  spellMoves,
-  spellOnUnit,
-  spellPicksUnit,
-} from "../../data/spell-effects.js";
+import { spellFacts } from "../../data/spell-effects.js";
 
 import { plainLabel } from "../../utils/unit-name.js";
 
@@ -26,17 +22,18 @@ export function spellCastControl(army, caster, spell, until) {
     (e) =>
       e.source === "spell" && e.ownerId === caster.id && e.name === spell.name,
   );
+  const facts = spellFacts(spell.name);
   const base = {
     source: "spell",
     ownerId: caster.id,
     name: spell.name,
     effect: shortEffect(spell.effect ?? ""),
     until,
-    ...(spellMoves(spell.name) ? { moves: true } : {}),
-    ...(spellOnUnit(spell.name) ? { wholeUnit: true } : {}),
+    ...(facts.moves ? { moves: true } : {}),
+    ...(facts.wholeUnit ? { wholeUnit: true } : {}),
   };
   // on the caster and their unit
-  const oneOrAll = spellPicksUnit(spell.name);
+  const oneOrAll = facts.picksUnit;
   const onSelf = /^self$/i.test(spell.range ?? "") && !oneOrAll;
   const on = Boolean(current);
   const face = on ? "Cast ✓" : "Cast?";

@@ -21,7 +21,7 @@ import {
   spellMods,
   defencesWithSpells,
 } from "../combat/rules/spell-mods.js";
-import { spellChange } from "../data/spell-effects.js";
+import { spellFacts } from "../data/spell-effects.js";
 
 const load = (/** @type {string} */ fixture) =>
   startGame(
@@ -224,7 +224,9 @@ describe("other models", () => {
     const ridden = testUnit({ id: "a", mount: { kind: "monster" } });
     const mods = (/** @type {import("../types").Unit} */ u) =>
       spellMods(spell, u, { host: u, joined: [] });
-    expect(mods(foot)).toEqual([spellChange("Fleshy Abundance (Nurgle)")]);
+    expect(mods(foot)).toEqual([
+      spellFacts("Fleshy Abundance (Nurgle)").change,
+    ]);
     expect(mods(ridden)).toEqual([]);
     const own = { t: "4", ward: null, regen: "6+" };
     expect(defencesWithSpells(own, mods(foot))).toEqual({

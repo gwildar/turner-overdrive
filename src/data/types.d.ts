@@ -653,6 +653,24 @@ export interface TableReward {
   max?: Partial<Record<"T" | "A", number>>;
 }
 
+/** What a spell does (src/data/spell-effects.js) */
+export interface SpellFacts {
+  /** In short, from the rules index text, with the game's letters (S, T,
+   * AP, Ld…). How long it lasts is read from it (spellDuration) */
+  effect: string;
+  /** The numbers it changes on its unit's card. Not those that depend on a
+   * roll or a charge, nor what a card doesn't show: the text says it */
+  change?: SpellChange;
+  /** It changes how a unit moves: it shows on the Movement and Charge panels */
+  moves?: true;
+  /** Range Self, but on a unit you pick in Command range (or all, on a
+   * high roll) */
+  picksUnit?: true;
+  /** Range Self, on the caster's unit too (those on every friendly unit in
+   * range as well), not the caster alone */
+  wholeUnit?: true;
+}
+
 /** What a spell in effect changes on its unit's card */
 export interface SpellChange {
   /** Added to Strength, Attacks, Initiative, Toughness */

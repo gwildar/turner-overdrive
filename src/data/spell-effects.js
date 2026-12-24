@@ -516,6 +516,10 @@ const SPELLS = {
     change: { s: 1, ap: -1 },
     wholeUnit: true,
   },
+  "The Storm Dragon's Fury": {
+    effect:
+      "Target: 2D3 S5 AP-3 hits with Flaming Attacks, then it must Give Ground.",
+  },
   "The Summoning": { effect: "Target: 2D6 S4 AP-1 hits." },
   Toothcracker: {
     effect: "End of turn: cast 7+: friendly unit +1 T; 10+: +2 T.",

@@ -993,6 +993,21 @@ export const LORES = {
       },
     ],
   },
+  // Miao Ying's own signature spell
+  "storm-winds": {
+    name: "Mastery of the Storm Winds",
+    faction: "Grand Cathay",
+    signatureOnly: true,
+    spells: [
+      {
+        num: "S",
+        name: "The Storm Dragon's Fury",
+        type: "magic-missile",
+        cv: "10+",
+        range: '18"',
+      },
+    ],
+  },
   yang: {
     name: "Lore of Yang",
     faction: "Grand Cathay",

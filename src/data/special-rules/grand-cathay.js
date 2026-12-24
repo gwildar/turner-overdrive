@@ -201,6 +201,7 @@ const RULES = [
   },
   {
     id: "mastery of the storm winds",
+    spells: { signatures: 2 },
     magic: true,
     displayName: "Mastery of the Storm Winds",
     description:

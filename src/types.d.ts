@@ -228,6 +228,9 @@ export interface SpellsEffect {
   count?: number;
   /** Spells chosen freely, not rolled (Lore Familiar) */
   free?: true;
+  /** Signature spells it may know, its army's and its lore's together, when
+   * not the usual one (the Staff of the Elements: 2) */
+  signatures?: number | "any";
   /** How many lores it knows spells from at once (Arcane Familiar: 2) */
   loreCount?: number;
   /** Makes a non-Wizard a Level 1 Wizard of one lore (Wizarding Hat) */
@@ -253,6 +256,10 @@ export interface SpellSelectionMode {
   extraSpells: number;
   /** Most spells it may know; set once its Level is known, null if unknown. */
   spellLimit: number | null;
+  /** Most signature spells it may know, its army's and its lore's together:
+   * one, swapped for a spell it rolled, unless an item or rule says more.
+   * Null: no limit (Lore Familiar) */
+  signatureLimit: number | null;
   /** A badge by the Wizard's name (Lore Familiar) */
   badge: string | null;
   /** A line above its spells (Cursed Coven) */

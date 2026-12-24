@@ -1165,6 +1165,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Focus of Mystery",
+      spells: { signatures: 2 },
       type: "enchanted-item",
       points: 45,
       effect:
@@ -1249,6 +1250,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Wandering Deliberations",
+      spells: { signatures: 5 },
       type: "enchanted-item",
       points: 35,
       effect:

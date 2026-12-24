@@ -166,6 +166,7 @@ const ITEMS = [
   },
   {
     name: "The Staff of the Elements",
+    spells: { signatures: 2 },
     type: "arcane-item",
     points: 0,
     effect:

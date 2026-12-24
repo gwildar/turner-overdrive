@@ -11,16 +11,18 @@ import { defined } from "./typed.js";
 
 /**
  * Select Spells for a caster, with an item of its list swapped for another
+ * (or its list as it is)
  * @param {string} fixture
  * @param {string} name - the caster's
- * @param {[string, string]} swap
+ * @param {[string, string]} [swap]
  */
-function open(fixture, name, [from, to]) {
+function open(fixture, name, [from, to] = ["", ""]) {
   const text = fs.readFileSync(`src/test/fixtures/${fixture}.owb.json`, "utf8");
-  const army = importArmy(JSON.parse(text.replaceAll(from, to)));
+  const army = importArmy(JSON.parse(from ? text.replaceAll(from, to) : text));
   const caster = defined(
     getCasters(army).find(
-      (c) => c.name === name && c.magicItems.some((i) => i.name === to),
+      (c) =>
+        c.name === name && (!to || c.magicItems.some((i) => i.name === to)),
     ),
   );
   byId("app").innerHTML = renderSpellSelection([caster]);
@@ -102,5 +104,16 @@ describe("Cloak of Po Mei: all of Yin or all of Yang", () => {
     expect(free("yin")).toBe(3);
     tick("yin");
     expect(free("yang")).toBe(0);
+  });
+});
+
+describe("Miao Ying: her own signature spell", () => {
+  it("is offered, and is one of the two she may swap for", () => {
+    open("grand-cathay-miao-ying", "Miao Ying");
+    expect(find(document, '[data-spell-key^="storm-winds:"]')).toBeTruthy();
+    tick("storm-winds");
+    expect(free("yang")).toBe(3);
+    tick("yang");
+    expect(free("yang") + free("yin")).toBe(0);
   });
 });

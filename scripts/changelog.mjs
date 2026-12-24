@@ -149,7 +149,22 @@ async function backfill() {
   console.log(`${FILE}: ${versions.length} releases`);
 }
 
+/**
+ * The remote's release tags: without the last one, its notes are listed again
+ * (release-tag.yml makes them on GitHub, so a clone may not have them)
+ */
+function fetchTags() {
+  try {
+    git(["fetch", "--tags", "origin"]);
+  } catch {
+    console.warn(
+      `Couldn't fetch the release tags: check ${FILE} doesn't repeat the last release`,
+    );
+  }
+}
+
 async function add() {
+  fetchTags();
   const version = JSON.parse(readFileSync("package.json", "utf8")).version;
   const text = existsSync(FILE) ? readFileSync(FILE, "utf8") : HEADER;
   const sections = sectionsOf(text);

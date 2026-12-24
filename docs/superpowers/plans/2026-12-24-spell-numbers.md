@@ -4,7 +4,7 @@
 
 **Goal:** A friendly spell in effect changes the numbers on the unit card, and marks them.
 
-**Architecture:** Data says what each spell changes. A pure rule (`src/combat/rules/spell-mods.js`) turns the spells on a card into one set of changes and applies it to the finished card. The views draw rows from the card before and after, and mark the cells that differ, so no view knows about spells.
+**Architecture:** Data says what each spell changes. A pure rule (`src/combat/rules/spell-mods.js`) turns the spells on a card into one set of changes and applies it to the finished card. The views draw rows from the card before and after, and show the old and new value of each cell that differs, so no view knows about spells.
 
 **Tech Stack:** JavaScript ES modules with JSDoc types, Vitest, Playwright, Tailwind.
 
@@ -97,7 +97,7 @@ In `effects.test.js`, with a caster and a `"dispelled"` spell: in `effectsInPlay
 - Produces: `betterSave(own: string | null, gained: string | undefined): string | null`
 - Produces: `spellMods(effects: ActiveEffect[], ids: { own: string, group: string[] }): SpellChange[]`. The changes on one model or unit: spells only, each name once, where the effect is on `own`, or on anyone in `group` when `onWholeUnit(e)`. For a joined character, `group` includes its unit, and an effect on that unit counts too.
 - Produces: `withSpells(card: CombatCard, effects: ActiveEffect[]): CombatCard`. A new card; the one passed in isn't changed. It gains `before: CombatCard`, only when something changed.
-- Produces: `defencesWithSpells(d: { t, ward, regen }, mods: SpellChange[])`: the same three fields, and `changed: ("t" | "ward" | "regen")[]`.
+- Produces: `defencesWithSpells(d: { t, ward, regen }, mods: SpellChange[])`: the same three fields, and `was: { t?: string, ward?: string | null, regen?: string | null }`.
 - Produces: `JoinedCharacterProfile.apMod: number`. It replaces `charRow`'s `apMod` parameter, so a spell on one character alone doesn't change the unit's AP.
 
 - [ ] **Step 1: Write the failing tests**
@@ -144,7 +144,7 @@ Then one test each, on real cards from `buildCombatEntries`. The first uses `hor
 | a weapon with its own Strength                                                   | its S unchanged                                                              |
 | `impactS`, `stompS`, `impactHits`, `stomp`                                       | unchanged                                                                    |
 | Daemonic Vigour on one unit                                                      | `iNum` +1, and the cards sorted by it                                        |
-| Oaken Shield, on `buildDefensiveStatsEntries`                                    | Ward 5+ for the unit and the character, `changed: ["ward"]`                  |
+| Oaken Shield, on `buildDefensiveStatsEntries`                                    | Ward 5+ for the unit and the character, `was.ward` its old Ward, or null     |
 | no effects                                                                       | the card deep-equals today's                                                 |
 
 - [ ] **Step 2: Run them.** `npx vitest run src/test/spell-mods.test.js` Expected: FAIL, no such module.
@@ -161,21 +161,23 @@ Then one test each, on real cards from `buildCombatEntries`. The first uses `hor
 
 **Interfaces:**
 
-- Consumes: `card.before`, `changed` (Task 2).
-- Produces: `markChanged(rows: WeaponRow[], before: WeaponRow[]): WeaponRow[]`. Each row gains `changed: ("i" | "a" | "s" | "ap")[]`: the cells that differ from the same row before.
-- Produces: `changed?: true` on a `WeaponLine` cell; `blocks.js` draws it with `CHANGED = "text-wh-ward font-bold bg-wh-magic/20 rounded px-1"` in place of its tint, and `data-changed`.
-- `defenceBadges` and both defence lines take `changed`, and draw T, Ward and Regeneration the same way.
+- Consumes: `card.before`, `was` (Task 2).
+- Produces: `markChanged(rows: WeaponRow[], before: WeaponRow[]): WeaponRow[]`. Each row gains `was: { i?: string, a?: string, s?: string, ap?: string }`: the old value of each cell that differs from the same row before.
+- Produces: `was?: string` on a `WeaponLine` cell, and `changedValue(was: string | null, now: string): string` in `src/widgets/blocks.js`, which every changed number is drawn with: `was` in `<s aria-hidden="true">`, small and muted; `now` in `<span data-changed>`, `font-bold underline text-wh-ward`; then `<span class="sr-only">, was 2</span>`. A null `was` draws `now` alone.
+- The letters stay outside it: `A` then `2` struck, `3`. An AP of "-" becomes "-" struck, then `AP-1`.
+- `defenceBadges` and both defence lines take Task 2's `was` and use `changedValue`.
 
 - [ ] **Step 1: Write the failing tests**, on the rendered Chaos Warriors card:
-  - with Daemonic Vessel, the `[data-changed]` texts in the unit's own part are `["A3", "A2", "S7", "AP-3"]`, and I4 and WS5 aren't among them;
-  - Champion and Warriors still share one weapon line: `changed` is left out of `weaponsKey`;
+  - with Daemonic Vessel, the `[data-changed]` texts in the unit's own part are `["3", "2", "7", "-3"]`, and the `<s>` texts `["2", "1", "6", "-2"]`;
+  - a screen reader gets "3, was 2";
+  - Champion and Warriors still share one weapon line: `was` is left out of `weaponsKey`;
   - with Oaken Shield, Ward:5+ is marked on the Combat and Your Units panels;
   - after a tap on the spell's ✕, no `[data-changed]`, and S6 is back;
   - with no spell, no `[data-changed]` anywhere.
 - [ ] **Step 2: Run them.** `npx vitest run src/test/spell-numbers-view.test.js` Expected: FAIL.
 - [ ] **Step 3: Implement** the interfaces above.
 - [ ] **Step 4: Run every check.** Both unit shards, `npx tsc -p .`, `npx tsc -p tsconfig.tests.json`, `npx eslint src`, `npx prettier --check .`, and the browser suite with `--trace off`. Expected: all pass, and `git diff --stat src/test/__snapshots__` is empty.
-- [ ] **Step 5: Look at it** at 390 px wide: Chaos Warriors with Daemonic Vessel, a cavalry unit, a ridden monster. Nothing is cut off, and no weapon name wraps that didn't before.
+- [ ] **Step 5: Look at it** at 390 px wide: Chaos Warriors with Daemonic Vessel, a cavalry unit, a ridden monster. Nothing is cut off, and no weapon name wraps that didn't before. Look at it in greyscale too: each change still shows.
 - [ ] **Step 6: Commit** `feat(combat): mark the numbers a spell changed`
 
 ## Later, not in this plan

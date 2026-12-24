@@ -7,7 +7,7 @@ Status: proposed. Not approved, not started.
 A spell in effect is a line of text on the unit's card, and the player does
 the sums. The card should show the number to roll with.
 
-Goals: the changed number in place, marked as changed; right for every model
+Goals: the old and new numbers together, not told apart by colour alone; right for every model
 on the card; gone when the spell ends.
 Non-goals: enemy hexes (the app records only your own wizards' spells);
 spells that depend on the casting roll (Toothcracker, Trollguts, The Lady's
@@ -18,8 +18,10 @@ Anti-goal: a wrong number. Where the app can't be sure, the text stays alone.
 ## Approaches
 
 - **A, tags beside the printed numbers.** Safe, but the player still adds up.
-- **B, the new number in place, marked (proposed).** The card doesn't grow.
-- **C, old and new (`6 ▸ 7`).** Shows the sum, but wraps on a phone.
+- **B, the new number in place, marked.** Shortest, but it hides the old
+  number and leans on colour.
+- **C, old and new (chosen by the user).** Shows the sum, and doesn't rely on
+  colour alone. Drawn tight, with no arrow, so weapon names don't wrap.
 
 ## The spells
 
@@ -68,8 +70,10 @@ from the Renegade Lizardmen draft: check it there before building.
 
 ## The mark
 
-A changed number is purple, bold and on a pale purple ground. Ward saves are
-purple already, so colour alone wouldn't show it.
+The old number, small and struck out, then the new one, bold, underlined and
+purple: the strike, the weight and the underline show the change to someone
+who can't see the colour. A screen reader hears "3, was 2". Something the
+model didn't have (a Ward save) has no old number.
 
 ## Known limits
 

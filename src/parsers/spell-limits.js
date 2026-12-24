@@ -6,7 +6,8 @@ import { present } from "../utils/present.js";
 
 /**
  * How many spells a Wizard may know: its Level of Wizardry and what items
- * add, one for a Wizarding Hat or the Cursed Coven; null when unknown
+ * add, one for a Wizarding Hat, or the count an item or rule sets; null
+ * when unknown
  * @param {import("../types").SpellSelectionMode} mode
  * @param {number | null | undefined} level
  * @returns {number | null}
@@ -36,7 +37,9 @@ export function deriveSpellSelectionMode(magicItems, specialRules, version) {
   const counts = effects.flatMap((e) => (e.count ? [e.count] : []));
   return {
     canChoose: effects.some((e) => e.free),
-    loreCount: Math.max(1, ...effects.map((e) => e.loreCount ?? 1)),
+    loreCount: effects.some((e) => e.loreCount === 0)
+      ? 0
+      : Math.max(1, ...effects.map((e) => e.loreCount ?? 1)),
     wizardingHat: effects.some((e) => e.hat),
     maxSpells: counts.length ? Math.min(...counts) : null,
     extraSpells: effects.reduce((n, e) => n + (e.extra ?? 0), 0),
@@ -44,6 +47,7 @@ export function deriveSpellSelectionMode(magicItems, specialRules, version) {
     signatureLimit: effects.some((e) => e.free || e.signatures === "any")
       ? null
       : Math.max(1, ...effects.map((e) => Number(e.signatures ?? 1))),
+    signatureLores: effects.flatMap((e) => e.signaturesOf ?? []),
     badge: effects.find((e) => e.badge)?.badge ?? null,
     note: effects.find((e) => e.note)?.note ?? null,
   };

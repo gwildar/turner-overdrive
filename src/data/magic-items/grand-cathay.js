@@ -174,7 +174,12 @@ const ITEMS = [
   {
     name: "Cloak of Po Mei",
     // the three it gives, and the usual one
-    spells: { signatures: 4 },
+    spells: {
+      extra: 3,
+      signatures: 4,
+      signaturesOf: ["yang", "yin"],
+      note: "Tick all three spells of Yang, or all three of Yin, as well as those you rolled.",
+    },
     type: "arcane-item",
     points: 50,
     effect:

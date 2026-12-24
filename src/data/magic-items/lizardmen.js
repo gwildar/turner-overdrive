@@ -136,7 +136,22 @@ const ITEMS = [
   },
   {
     name: "Wandering Deliberations",
-    spells: { signatures: 4 },
+    spells: {
+      count: 4,
+      loreCount: 0,
+      signatures: "any",
+      signaturesOf: [
+        "lustria",
+        "battle-magic",
+        "daemonology",
+        "dark-magic",
+        "elementalism",
+        "high-magic",
+        "illusion",
+        "necromancy",
+      ],
+      note: "Choose 4 signature spells. One of them may be from the Lore of Lustria.",
+    },
     type: "enchanted-item",
     points: 40,
     effect:

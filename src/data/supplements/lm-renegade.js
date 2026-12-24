@@ -1165,7 +1165,8 @@ const SUPPLEMENT = {
     },
     {
       name: "Focus of Mystery",
-      spells: { signatures: 2 },
+      // its lore's six numbered spells
+      spells: { count: 6, signatures: 2, signaturesOf: ["lustria"] },
       type: "enchanted-item",
       points: 45,
       effect:
@@ -1250,7 +1251,22 @@ const SUPPLEMENT = {
     },
     {
       name: "Wandering Deliberations",
-      spells: { signatures: 5 },
+      spells: {
+        count: 5,
+        loreCount: 0,
+        signatures: "any",
+        signaturesOf: [
+          "lustria",
+          "battle-magic",
+          "daemonology",
+          "dark-magic",
+          "elementalism",
+          "high-magic",
+          "illusion",
+          "necromancy",
+        ],
+        note: "Choose 5 signature spells. Two of them may be from the Lore of Lustria.",
+      },
       type: "enchanted-item",
       points: 35,
       effect:

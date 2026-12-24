@@ -28,6 +28,7 @@ const NONE = {
   extraSpells: 0,
   spellLimit: null,
   signatureLimit: 1,
+  signatureLores: [],
   badge: null,
   note: null,
 };
@@ -81,11 +82,16 @@ describe("deriveSpellSelectionMode: from the items' and rules' spells", () => {
     ["The Staff of the Elements", 2],
     ["Seal of Xing Po", 2],
     ["Cloak of Po Mei", 4],
-    ["Wandering Deliberations", 4],
+    // all of them: its spell count is the limit
+    ["Wandering Deliberations", null],
     ["Tome of the Dark Gods", null],
     ["Arcane Familiar", 1],
   ])("%s: how many signature spells", (item, limit) => {
     expect(modeOf([item]).signatureLimit).toBe(limit);
+  });
+
+  it("the Grimoire of Ogvold: all seven of its lore, whatever its Level", () => {
+    expect(spellLimitOf(modeOf(["Grimoire of Ogvold"]), 2)).toBe(7);
   });
 
   it("Miao Ying may swap two spells", () => {
@@ -94,11 +100,18 @@ describe("deriveSpellSelectionMode: from the items' and rules' spells", () => {
 
   it("the Lizardmen draft's own items", () => {
     const draft = getRuleset("lm-renegade", "v1.5.2.2");
-    const limit = (/** @type {string} */ item) =>
-      deriveSpellSelectionMode(resolveMagicItems([item], draft), [], null)
-        .signatureLimit;
-    expect(limit("Focus of Mystery")).toBe(2);
-    expect(limit("Wandering Deliberations")).toBe(5);
+    const mode = (/** @type {string} */ item) =>
+      deriveSpellSelectionMode(resolveMagicItems([item], draft), [], null);
+    // its lore's six, whatever its Level, two of them swapped
+    expect(mode("Focus of Mystery")).toMatchObject({
+      maxSpells: 6,
+      signatureLimit: 2,
+      signatureLores: ["lustria"],
+    });
+    expect(mode("Wandering Deliberations")).toMatchObject({
+      maxSpells: 5,
+      loreCount: 0,
+    });
   });
 
   it("no code names an item or rule that changes spells", () => {

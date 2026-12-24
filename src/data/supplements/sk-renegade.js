@@ -1101,7 +1101,8 @@ const SUPPLEMENT = {
       points: 40,
       effect:
         "Bearer can cast Warp Lightning (Lore of the Horned Rat) as a Bound spell, Power Level 2.",
-      boundSpell: { spell: "Warp Lightning", powerLevel: 2 },
+      // the draft's Casting Value
+      boundSpell: { spell: "Warp Lightning", cv: "9+", powerLevel: 2 },
       phases: ["passive"],
     },
     {

@@ -550,6 +550,8 @@ export interface BoundSpell {
   cv?: string;
   range?: string;
   effect?: string;
+  /** How long an enchantment lasts */
+  lasts?: import("./data/types").SpellDuration;
   /** Anything else to know (single use, a cost) */
   note?: string;
   powerLevel?: number;

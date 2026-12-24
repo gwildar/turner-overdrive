@@ -14,7 +14,6 @@ import { plainLabel } from "../utils/unit-name.js";
 import { LORES } from "../data/spells.js";
 import { spellFacts } from "../data/spell-effects.js";
 import { combatView } from "../combat/views/combat-card.js";
-import { spellDuration } from "../data/buffs.js";
 import {
   saveRound,
   saveIsOpponentTurn,
@@ -106,18 +105,8 @@ describe("how long an effect lasts", () => {
   });
 });
 
-it("a spell's duration comes from its text", () => {
-  expect(spellDuration("Until your next Start of Turn: 5+ Ward.")).toBe(
-    "next-start",
-  );
-  expect(spellDuration('Remains in Play. 5" template…')).toBe("dispelled");
-  expect(spellDuration("Friendly unit may move again.")).toBeNull();
-  expect(spellDuration("Friendly unit: Reserve Move this turn.")).toBeNull();
-});
-
 it("every enchantment that lasts has a Cast control; those that don't, none", () => {
-  const lasting = (/** @type {string} */ name) =>
-    spellDuration(spellFacts(name).effect ?? "");
+  const lasting = (/** @type {string} */ name) => spellFacts(name).lasts;
   const names = Object.values(LORES).flatMap((l) =>
     l.spells.filter((s) => s.type === "enchantment").map((s) => s.name),
   );

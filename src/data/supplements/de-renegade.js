@@ -769,7 +769,15 @@ const SUPPLEMENT = {
       faction: "Dark Elves",
       signatureOnly: true,
       spells: [
-        { num: "S", name: "Cursing Word", type: "hex", cv: "9+", range: '12"' },
+        {
+          num: "S",
+          name: "Cursing Word",
+          type: "hex",
+          cv: "9+",
+          range: '12"',
+          effect:
+            "Until your next Start of Turn: target -D3 WS or BS (your choice). Ends other Hexes on it.",
+        },
         {
           num: "S",
           name: "Power of Darkness",
@@ -783,6 +791,8 @@ const SUPPLEMENT = {
           type: "magical-vortex",
           cv: "9+",
           range: '18"',
+          effect:
+            'Remains in Play. 5" template within 18", difficult terrain, scatters 2D6" each Start of Turn. Enemy units that move through it, or it moves over: D6 S tests, lose 1 Wound per failed test.',
         },
       ],
     },

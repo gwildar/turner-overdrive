@@ -650,6 +650,7 @@ export const ARMY_COMPOSITIONS = {
   },
   "doc-renegade": {
     name: "Daemons of Chaos Renegades",
+    loreRemaps: { daemons: "daemons-v1.5" },
     rules: [],
   },
   "the-chracian-warhost": {

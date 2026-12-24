@@ -12,11 +12,7 @@ import { MAGIC_TAGS } from "../../parsers/profiles.js";
 import { combatKitOf } from "../../parsers/combat-kit.js";
 
 import { formationOf } from "../../core/rules/formation.js";
-import {
-  getUnitLd,
-  unitLdLabel,
-  warbandLd,
-} from "../../core/rules/leadership.js";
+import { unitLdLabel, warbandLd } from "../../core/rules/leadership.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";
 import {
   combatSpellsOf,
@@ -269,6 +265,7 @@ function joinedCharacterProfile(char, host, army, game) {
   const mountRidden = isBigMount(char.mount ?? null);
   const { itemNames, bannerNames, bannerLabels, singleUseItems, combatRules } =
     kitOf(char);
+  const { t, w, as, ward, regen, ld, mr } = defenceOf(char, [], army, game);
   return {
     name: char.name,
     points: char.points,
@@ -276,16 +273,16 @@ function joinedCharacterProfile(char, host, army, game) {
     ws: rider?.ws ?? "?",
     s: rider?.s ?? "?",
     a: rider?.a ?? "?",
-    t: body?.t ?? "?",
-    w: body?.w ?? "?",
-    ld: unitLdLabel(char),
-    as: char.armourSave ?? null,
-    mr: char.magicResistance ? parseInt(char.magicResistance) : null,
-    ward: wardWithBlessing(army, char, game),
+    t,
+    w,
+    ld,
+    as,
+    mr: mr ? parseInt(mr) : null,
+    ward,
     id: char.id,
     rulesVersion: char.rulesVersion,
     blessing: blessingOf(army, char, game),
-    regen: char.regen ?? null,
+    regen,
     weapons: rider?.weapons.length ? rider.weapons : [HAND_WEAPON],
     // their mount, whether ridden (a Griffon) or in their own profile
     // (Ariandir, the Shadow Steed)
@@ -343,7 +340,7 @@ export function defenceOf(unit, joined, army, game) {
     ward: wardWithBlessing(army, unit, game),
     regen: unit.regen ?? null,
     mr: mr !== 0 ? `${mr}` : null,
-    ld: getUnitLd(unit),
+    ld: unitLdLabel(unit),
     hasEvasive: hasRule(unit, "evasive"),
     mount: isRiddenMonster ? (mount?.name ?? null) : null,
   };
@@ -403,7 +400,6 @@ function cardBasics(unit, joined, army, game) {
   ]);
   const items = kitOf(unit);
   const formation = formationOf(unit, joined, {}, game);
-  const ld = unitLdLabel(unit);
   // casualties so far: models and Unit Strength now (a single model's
   // losses are Wounds, which don't change it)
   const casualties = casualtiesOf(unit, {}, game);
@@ -427,8 +423,8 @@ function cardBasics(unit, joined, army, game) {
       customName: unit.customName,
       points: unit.points,
       strength: (unit.strength ?? 1) - lost,
-      ld,
-      ldWithRanks: warbandLd(unit, ld, formation),
+      ld: defence.ld,
+      ldWithRanks: warbandLd(unit, defence.ld, formation),
       combatResult: staticCombatResult(unit, joined, unitStrengthNow, game),
       command: commandOf(unit, game),
       formation,

@@ -887,6 +887,48 @@ const SUPPLEMENT = {
       ],
     },
 
+    // ── Daemons of Chaos v1.5 ────────────────────────────────────────
+    "daemons-v1.5": {
+      name: "Lore of Daemons",
+      faction: "Daemons of Chaos",
+      signatureOnly: true,
+      spells: [
+        {
+          num: "S",
+          name: "Plague Wind (Nurgle)",
+          type: "magical-vortex",
+          cv: "7+",
+          range: '12"',
+          effect:
+            'Nurgle only. Remains in Play. 3" template within 12", dangerous terrain, scatters D6" each Start of Turn. Units (not Nurgle) that move through it, or it moves over: -1 T this turn.',
+        },
+        {
+          num: "S",
+          name: "Cacophonic Hymn (Slaanesh)",
+          type: "hex",
+          cv: "10+",
+          range: '12"',
+        },
+
+        {
+          num: "S",
+          name: "Pink Fire (Tzeentch)",
+          type: "magic-missile",
+          cv: "8+",
+          range: '18"',
+        },
+        {
+          num: "S",
+          name: "Gift of Mutation (Tzeentch)",
+          type: "hex",
+          cv: "7+/10+",
+          range: '12"',
+          effect:
+            "Tzeentch only. Until your next Start of Turn: cast 7+: target -D3 to WS, S or T; 10+: to two of them (min 1).",
+        },
+      ],
+    },
+
     // ── Lizardmen v1.5 ───────────────────────────────────────────────
     "lustria-v1.5": {
       name: "Lore of Lustria",
@@ -899,6 +941,8 @@ const SUPPLEMENT = {
           type: "enchantment",
           cv: "8+/10+",
           range: '24"',
+          effect:
+            "Friendly infantry/cavalry character (can be in combat): cast 8+ regains D3 Wounds, 10+ D3+1 Wounds; gains Fear (or Terror).",
         },
         {
           num: "S",
@@ -906,6 +950,8 @@ const SUPPLEMENT = {
           type: "magical-vortex",
           cv: "8+",
           range: '15"',
+          effect:
+            "Remains in Play. 5\" template within 15\", dangerous terrain, blocks line of sight, scatters D6\" each Start of Turn. Enemy units that move through it, or it moves over: 'drenched' for the game, -1 To Hit shooting; war machines roll D6, on 1 can't shoot.",
         },
       ],
     },
@@ -922,6 +968,7 @@ const SUPPLEMENT = {
           type: "enchantment",
           cv: "6+/9+",
           range: '12"',
+          effect: "End of turn: cast 6+: friendly unit +1 T; 9+: +2 T.",
         },
         {
           num: "S",
@@ -929,6 +976,8 @@ const SUPPLEMENT = {
           type: "enchantment",
           cv: "7+/10+",
           range: '15"',
+          effect:
+            "Until your next Start of Turn: cast 7+: friendly unit Regeneration (6+); 10+: (5+).",
         },
       ],
     },
@@ -975,6 +1024,8 @@ const SUPPLEMENT = {
           type: "enchantment",
           cv: "7+/11+",
           range: '12"',
+          effect:
+            "Until your next Start of Turn: cast 7+: friendly unit +D3 to M, WS or I; 11+: to two of them.",
         },
         {
           num: "S",
@@ -1012,6 +1063,8 @@ const SUPPLEMENT = {
           type: "magical-vortex",
           cv: "9+",
           range: '18"',
+          effect:
+            'Remains in Play. 5" template within 18", difficult terrain, scatters 2D6" each Start of Turn. Enemy units that move through it, or it moves over: D6 S tests, lose 1 Wound per failed test.',
         },
       ],
     },

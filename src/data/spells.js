@@ -641,6 +641,8 @@ export const LORES = {
         type: "magic-missile",
         cv: "8+",
         range: '18"',
+        // not the Beastmen's of that name
+        effect: '3" template on target: S3 AP-1 hit to each enemy model under.',
       },
     ],
   },

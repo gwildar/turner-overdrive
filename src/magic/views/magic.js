@@ -22,7 +22,6 @@ import { joinedCharacters } from "../../core/rules/characters.js";
 import { getCasters } from "../../army.js";
 import { targetLines } from "../../core/views/target-line.js";
 import { spellCastControl } from "./cast-control.js";
-import { spellDuration } from "../../data/buffs.js";
 import { wizardryText } from "./wizardry.js";
 
 /**
@@ -81,11 +80,8 @@ function casterRow(army, stepId, { unit, spells, extras }) {
   const level = unit.wizardLevel;
   const bonus = wizardryText(unit, { both: stepId === "conjuration" });
   /** @param {import("../types").CombatSpell} s */
-  const control = (s) => {
-    const until =
-      s.type === "enchantment" ? spellDuration(s.effect ?? "") : null;
-    return until ? spellCastControl(army, unit, s, until) : null;
-  };
+  const control = (s) =>
+    s.lasts ? spellCastControl(army, unit, s, s.lasts) : null;
   /** @type {import("../../widgets/types").Line[]} */
   const lines = [
     ...(bonus ? [{ text: bonus, tint: /** @type {const} */ ("magic") }] : []),

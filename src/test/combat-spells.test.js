@@ -74,10 +74,10 @@ describe("assailment spells on the combat cards", () => {
 describe("spell descriptions", () => {
   it("every core and army lore spell has a short effect", async () => {
     const { LORES } = await import("../data/spells.js");
-    const { spellFacts } = await import("../data/spell-effects.js");
+    const { factsOf } = await import("../data/spell-effects.js");
     const missing = Object.values(LORES)
-      .flatMap((l) => l.spells.map((s) => s.name))
-      .filter((n) => !spellFacts(n).effect);
+      .flatMap((l) => l.spells)
+      .filter((s) => !factsOf(s).effect);
     expect(missing).toEqual([]);
   });
 });

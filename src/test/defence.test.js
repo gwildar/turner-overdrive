@@ -1,3 +1,4 @@
+import { testUnit } from "./typed.js";
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
 import { findAnyRule } from "../data/special-rules.js";
@@ -45,6 +46,17 @@ describe("a rule's parameter, by what the rule says it means", () => {
 });
 
 describe("defenceOf: a unit's defences, worked out once", () => {
+  it("a War Hydra's Ld is its handlers', then its own, as on its card", () => {
+    const hydra = testUnit({
+      stats: /** @type {any} */ ([
+        { Name: "War Hydra", Ld: "6", crewed: true },
+        { Name: "Beastmaster Handler", Ld: "8" },
+      ]),
+    });
+    const army = /** @type {any} */ ({ units: [hydra] });
+    expect(defenceOf(hydra, [], army, currentGame()).ld).toBe("8/6");
+  });
+
   /** The exiles list, its Paladin with two Obsidian Lodestones */
   function army() {
     const json = structuredClone(/** @type {any} */ (exiles));

@@ -46,6 +46,7 @@ const RULES = [
         range: "Command range",
         effect:
           "Until your next Start of Turn: the caster and friendly Death Hags, Witch Elves and Sisters of Slaughter in Command range gain Furious Charge, Cleaving Blow or a 5+ Ward (your choice).",
+        lasts: "next-start",
       },
     ],
     magic: true,

@@ -41,6 +41,9 @@ export function deriveSpellSelectionMode(magicItems, specialRules, version) {
     maxSpells: counts.length ? Math.min(...counts) : null,
     extraSpells: effects.reduce((n, e) => n + (e.extra ?? 0), 0),
     spellLimit: null,
+    signatureLimit: effects.some((e) => e.free || e.signatures === "any")
+      ? null
+      : Math.max(1, ...effects.map((e) => Number(e.signatures ?? 1))),
     badge: effects.find((e) => e.badge)?.badge ?? null,
     note: effects.find((e) => e.note)?.note ?? null,
   };

@@ -173,6 +173,8 @@ const ITEMS = [
   // Arcane Items
   {
     name: "Cloak of Po Mei",
+    // the three it gives, and the usual one
+    spells: { signatures: 4 },
     type: "arcane-item",
     points: 50,
     effect:
@@ -202,6 +204,7 @@ const ITEMS = [
   },
   {
     name: "Seal of Xing Po",
+    spells: { signatures: 2 },
     type: "arcane-item",
     points: 35,
     effect:

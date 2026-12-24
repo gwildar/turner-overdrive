@@ -136,6 +136,7 @@ const ITEMS = [
   },
   {
     name: "Wandering Deliberations",
+    spells: { signatures: 4 },
     type: "enchanted-item",
     points: 40,
     effect:

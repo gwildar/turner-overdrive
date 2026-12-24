@@ -30,6 +30,28 @@ function counterHtml(caster, unitSelections) {
   return `<span class="spell-count text-xs ml-auto ${count > limit ? "text-wh-red" : "text-wh-muted"}" data-unit-id="${caster.id}" data-limit="${limit}">${count} / ${limit} spells</span>`;
 }
 
+/** @param {string} spellKey - "athel-loren:S:Tree Singing" */
+const isSignature = (spellKey) => spellKey.split(":")[1] === "S";
+
+/**
+ * "1 / 1 signature spells (S)" above a caster's spells, when more are on
+ * offer than it may know; red when over, as its spell count is
+ * @param {import("../types").Unit} caster
+ * @param {Record<string, boolean>} unitSelections
+ * @param {string[]} lores - those shown
+ */
+function signatureCounterHtml(caster, unitSelections, lores) {
+  const limit = caster.spellSelectionMode?.signatureLimit;
+  const offered = lores
+    .flatMap((l) => LORES[l].spells)
+    .filter((s) => s.num === "S").length;
+  if (limit == null || offered <= limit) return "";
+  const count = Object.entries(unitSelections).filter(
+    ([key, on]) => on && isSignature(key),
+  ).length;
+  return `<p class="signature-count text-xs mb-2 ${count > limit ? "text-wh-red" : "text-wh-muted"}" data-limit="${limit}">${count} / ${limit} signature spells (S)</p>`;
+}
+
 /**
  * A badge by a caster's name, as its item says (Lore Familiar)
  * @param {string | null | undefined} badge
@@ -127,6 +149,10 @@ function renderLoreCaster(caster, unitSelections) {
       ? []
       : caster.factionLores.filter((l) => LORES[l]);
   const body = [
+    signatureCounterHtml(caster, unitSelections, [
+      ...armyLores,
+      ...choice.chosen,
+    ]),
     mode?.note ? `<p class="text-xs text-wh-muted mb-2">${mode.note}</p>` : "",
     ...armyLores.map((l) =>
       loreBlock(
@@ -312,23 +338,42 @@ function bindCaster(section, army) {
 }
 
 /**
- * Update every caster's counter, and disable the unticked boxes of a caster
- * at its limit (a Wizarding Hat's boxes stay: picking one replaces the other)
+ * A counter brought up to date with the boxes it counts
+ * @param {HTMLElement | null} counter
+ * @param {HTMLInputElement[]} boxes
+ * @returns {boolean} whether it's full (never, without one)
+ */
+function updateCounter(counter, boxes) {
+  if (!counter) return false;
+  const limit = Number(counter.dataset.limit);
+  const count = boxes.filter((b) => b.checked).length;
+  counter.textContent = (counter.textContent ?? "").replace(/^\d+/, `${count}`);
+  counter.classList.toggle("text-wh-red", count > limit);
+  counter.classList.toggle("text-wh-muted", count <= limit);
+  return count >= limit;
+}
+
+/**
+ * Update every caster's counters, and disable the unticked boxes of a caster
+ * at its limit, or its signature spells at theirs (a Wizarding Hat's boxes
+ * stay: picking one replaces the other)
  */
 function refreshSpellLimits() {
-  document.querySelectorAll(".spell-count").forEach((counter) => {
-    const unitId = dataOf(/** @type {HTMLElement} */ (counter), "unitId");
-    const limit = Number(/** @type {HTMLElement} */ (counter).dataset.limit);
+  document.querySelectorAll("[data-caster]").forEach((section) => {
     const boxes = /** @type {HTMLInputElement[]} */ ([
-      ...document.querySelectorAll(`.spell-checkbox[data-unit-id="${unitId}"]`),
+      ...section.querySelectorAll(".spell-checkbox"),
     ]);
-    const count = boxes.filter((b) => b.checked).length;
-    counter.textContent = `${count} / ${limit} spells`;
-    counter.classList.toggle("text-wh-red", count > limit);
-    counter.classList.toggle("text-wh-muted", count <= limit);
+    const signatures = boxes.filter((b) => isSignature(dataOf(b, "spellKey")));
+    const full = updateCounter(section.querySelector(".spell-count"), boxes);
+    const signaturesFull = updateCounter(
+      section.querySelector(".signature-count"),
+      signatures,
+    );
     for (const b of boxes)
       b.disabled =
-        count >= limit && !b.checked && !b.hasAttribute("data-hat-pick");
+        !b.checked &&
+        !b.hasAttribute("data-hat-pick") &&
+        (full || (signaturesFull && signatures.includes(b)));
   });
 }
 

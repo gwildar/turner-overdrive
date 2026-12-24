@@ -5,7 +5,7 @@ import {
   deriveSpellSelectionMode,
   spellLimitOf,
 } from "../parsers/spell-limits.js";
-import { resolveMagicItems } from "../parsers/resolve.js";
+import { getRuleset, resolveMagicItems } from "../parsers/resolve.js";
 import { findAnyRule } from "../data/special-rules.js";
 import { importArmy, convertArmyFile } from "../army.js";
 
@@ -27,6 +27,7 @@ const NONE = {
   maxSpells: null,
   extraSpells: 0,
   spellLimit: null,
+  signatureLimit: 1,
   badge: null,
   note: null,
 };
@@ -41,6 +42,8 @@ describe("deriveSpellSelectionMode: from the items' and rules' spells", () => {
     expect(modeOf(["Lore Familiar"])).toEqual({
       ...NONE,
       canChoose: true,
+      // chosen, not swapped for one it rolled
+      signatureLimit: null,
       badge: "Lore Familiar",
     });
   });
@@ -72,6 +75,30 @@ describe("deriveSpellSelectionMode: from the items' and rules' spells", () => {
   it("items that add a spell add up", () => {
     expect(modeOf(["Silvery Wand", "Tome of Midnight"]).extraSpells).toBe(2);
     expect(modeOf(["Spell Familiar"]).extraSpells).toBe(1);
+  });
+
+  it.each([
+    ["The Staff of the Elements", 2],
+    ["Seal of Xing Po", 2],
+    ["Cloak of Po Mei", 4],
+    ["Wandering Deliberations", 4],
+    ["Tome of the Dark Gods", null],
+    ["Arcane Familiar", 1],
+  ])("%s: how many signature spells", (item, limit) => {
+    expect(modeOf([item]).signatureLimit).toBe(limit);
+  });
+
+  it("Miao Ying may swap two spells", () => {
+    expect(modeOf([], ["mastery of the storm winds"]).signatureLimit).toBe(2);
+  });
+
+  it("the Lizardmen draft's own items", () => {
+    const draft = getRuleset("lm-renegade", "v1.5.2.2");
+    const limit = (/** @type {string} */ item) =>
+      deriveSpellSelectionMode(resolveMagicItems([item], draft), [], null)
+        .signatureLimit;
+    expect(limit("Focus of Mystery")).toBe(2);
+    expect(limit("Wandering Deliberations")).toBe(5);
   });
 
   it("no code names an item or rule that changes spells", () => {

@@ -10,7 +10,7 @@ import { hasWeaponRule } from "../utils/rules.js";
 import { findAnyRule } from "../data/special-rules.js";
 import fs from "node:fs";
 import { LORES } from "../data/spells.js";
-import { spellEffect, spellMoves } from "../data/spell-effects.js";
+import { spellFacts } from "../data/spell-effects.js";
 import { COMMAND_BUFFS, START_OF_TURN_ROLLS } from "../data/buffs.js";
 
 /** @param {string} field */
@@ -188,11 +188,13 @@ describe("item behaviour from fields, not effect text", () => {
 describe("spells and abilities that change how a unit moves say so", () => {
   const MOVES = /movement|move|fly|charge/i;
 
-  it("spellMoves: every lore spell whose effect is about moving", () => {
+  it("moves: every lore spell whose effect is about moving", () => {
     const wrong = Object.values(LORES)
       .flatMap((lore) => lore.spells ?? [])
       .filter(
-        (s) => spellMoves(s.name) !== MOVES.test(spellEffect(s.name) ?? ""),
+        (s) =>
+          Boolean(spellFacts(s.name).moves) !==
+          MOVES.test(spellFacts(s.name).effect ?? ""),
       )
       .map((s) => s.name);
     expect(wrong).toEqual([]);
@@ -223,7 +225,7 @@ describe("spells and abilities that change how a unit moves say so", () => {
       .filter(
         (s) =>
           /the caster and their unit|the caster's unit/i.test(
-            spellEffect(s.name) ?? "",
+            spellFacts(s.name).effect ?? "",
           ) && !/^self$/i.test(s.range ?? ""),
       )
       .map((s) => s.name);

@@ -1,6 +1,6 @@
 /** What each spell changes on a unit's card (src/data/spell-effects.js) */
 import { describe, it, expect } from "vitest";
-import { spellChange } from "../data/spell-effects.js";
+import { spellFacts } from "../data/spell-effects.js";
 
 describe("what a spell changes", () => {
   it.each([
@@ -19,13 +19,13 @@ describe("what a spell changes", () => {
     ["Rapid Regeneration", { regen: "5+" }],
     ["Ariel's Blessing", { regen: "5+" }],
   ])("%s", (name, change) => {
-    expect(spellChange(name)).toEqual(change);
+    expect(spellFacts(name).change).toEqual(change);
   });
 
   it.each(["Toothcracker", "Trollguts", "Glittering Robe", "Battle Lust"])(
     "%s depends on a roll or a charge, or changes no number",
     (name) => {
-      expect(spellChange(name)).toBeNull();
+      expect(spellFacts(name).change).toBeUndefined();
     },
   );
 });

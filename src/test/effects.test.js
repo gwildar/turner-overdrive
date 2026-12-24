@@ -12,7 +12,7 @@ import { spellCastControl } from "../magic/views/cast-control.js";
 import { targetLines } from "../core/views/target-line.js";
 import { plainLabel } from "../utils/unit-name.js";
 import { LORES } from "../data/spells.js";
-import { spellEffect, spellOnUnit } from "../data/spell-effects.js";
+import { spellFacts } from "../data/spell-effects.js";
 import { combatView } from "../combat/views/combat-card.js";
 import { spellDuration } from "../data/buffs.js";
 import {
@@ -117,7 +117,7 @@ it("a spell's duration comes from its text", () => {
 
 it("every enchantment that lasts has a Cast control; those that don't, none", () => {
   const lasting = (/** @type {string} */ name) =>
-    spellDuration(spellEffect(name) ?? "");
+    spellDuration(spellFacts(name).effect ?? "");
   const names = Object.values(LORES).flatMap((l) =>
     l.spells.filter((s) => s.type === "enchantment").map((s) => s.name),
   );
@@ -150,7 +150,7 @@ it.each([
   const { data } = spellCastControl(
     army,
     wizard,
-    { name, range: spell.range, effect: spellEffect(name) },
+    { name, range: spell.range, effect: spellFacts(name).effect },
     "turn",
   );
   expect(data).toHaveProperty(hook);
@@ -768,7 +768,7 @@ describe("an effect on a caster and their unit", () => {
     const { data } = spellCastControl(
       army,
       wizard,
-      { name, range: spell.range, effect: spellEffect(name) },
+      { name, range: spell.range, effect: spellFacts(name).effect },
       "turn",
     );
     saveActiveEffects(withEffect(JSON.parse(data.effectToggle), currentGame()));
@@ -810,12 +810,12 @@ describe("an effect on a caster and their unit", () => {
       .flatMap((l) => l.spells)
       .filter((s) =>
         /caster(, their mount)? and (their )?(friendly )?units?\b/i.test(
-          spellEffect(s.name) ?? "",
+          spellFacts(s.name).effect ?? "",
         ),
       )
       .map((s) => s.name);
     expect(named).toContain("Daemonic Vessel");
-    expect(named.filter((n) => !spellOnUnit(n))).toEqual([]);
+    expect(named.filter((n) => !spellFacts(n).wholeUnit)).toEqual([]);
   });
 
   it("a bonus chosen from a list keeps it", () => {

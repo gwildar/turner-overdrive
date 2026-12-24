@@ -6,7 +6,7 @@
 import { LORES } from "../../data/spells.js";
 import { itemTypeEntry } from "../../data/item-types.js";
 import { getKnownSpells } from "./caster.js";
-import { spellEffect } from "../../data/spell-effects.js";
+import { spellFacts } from "../../data/spell-effects.js";
 import { findRule } from "../../data/special-rules.js";
 
 /**
@@ -51,7 +51,7 @@ function boundSpellOf(b, source, types) {
       cv: b.cv ?? spell?.cv ?? "",
       range: b.range ?? spell?.range ?? null,
       template: spell?.template ?? null,
-      effect: b.effect ?? spellEffect(spell?.name ?? ""),
+      effect: b.effect ?? spellFacts(spell?.name ?? "").effect ?? null,
       bound: {
         powerLevel: b.powerLevel ?? null,
         item: source,
@@ -89,7 +89,7 @@ export function castableSpells(model, types, game) {
           cv: s.cv,
           range: s.range ?? null,
           template: s.template ?? null,
-          effect: spellEffect(s.name),
+          effect: spellFacts(s.name).effect ?? null,
           bound: boundLore(LORES[s.loreKey]),
         }))
     : [];

@@ -4,7 +4,7 @@
  * Strength
  */
 import { onWholeUnit } from "../../core/rules/effects.js";
-import { spellChange } from "../../data/spell-effects.js";
+import { spellFacts } from "../../data/spell-effects.js";
 import { isBigMount } from "../../parsers/mounts.js";
 
 /** @typedef {import("../../data/types").SpellChange} SpellChange */
@@ -65,7 +65,7 @@ export function spellMods(effects, model, { host, joined }) {
     )
     .map((e) => e.name);
   return [...new Set(names)].flatMap((name) => {
-    const change = spellChange(name);
+    const change = spellFacts(name).change;
     if (!change || (change.notMonster && isBigMount(model.mount))) return [];
     return [change];
   });

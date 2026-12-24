@@ -163,8 +163,8 @@ Then one test each, on real cards from `buildCombatEntries`. The first uses `hor
 
 - Consumes: `card.before`, `was` (Task 2).
 - Produces: `markChanged(rows: WeaponRow[], before: WeaponRow[]): WeaponRow[]`. Each row gains `was: { i?: string, a?: string, s?: string, ap?: string }`: the old value of each cell that differs from the same row before.
-- Produces: `was?: string` on a `WeaponLine` cell, and `changedValue(was: string | null, now: string): string` in `src/widgets/blocks.js`, which every changed number is drawn with: `was` in `<s aria-hidden="true">`, small and muted; `now` in `<span data-changed>`, `font-bold underline text-wh-ward`; then `<span class="sr-only">, was 2</span>`. A null `was` draws `now` alone.
-- The letters stay outside it: `A` then `2` struck, `3`. An AP of "-" becomes "-" struck, then `AP-1`.
+- Produces: `was?: string` on a `WeaponLine` cell, and `changedValue(was: string | null, now: string): string` in `src/widgets/blocks.js`, which every changed number is drawn with: `was` in `<s aria-hidden="true">`, faded; a small `▸`, also `aria-hidden`; `now` in `<span data-changed>`, `font-bold text-wh-ward`; then `<span class="sr-only">, was 2</span>`. A null `was` draws `now` alone.
+- The letters stay outside it: `A`, then `2` struck, `▸`, `3`. An AP of "-" becomes "-" struck, `▸`, then `AP-1`.
 - `defenceBadges` and both defence lines take Task 2's `was` and use `changedValue`.
 
 - [ ] **Step 1: Write the failing tests**, on the rendered Chaos Warriors card:
@@ -177,7 +177,7 @@ Then one test each, on real cards from `buildCombatEntries`. The first uses `hor
 - [ ] **Step 2: Run them.** `npx vitest run src/test/spell-numbers-view.test.js` Expected: FAIL.
 - [ ] **Step 3: Implement** the interfaces above.
 - [ ] **Step 4: Run every check.** Both unit shards, `npx tsc -p .`, `npx tsc -p tsconfig.tests.json`, `npx eslint src`, `npx prettier --check .`, and the browser suite with `--trace off`. Expected: all pass, and `git diff --stat src/test/__snapshots__` is empty.
-- [ ] **Step 5: Look at it** at 390 px wide: Chaos Warriors with Daemonic Vessel, a cavalry unit, a ridden monster. Nothing is cut off, and no weapon name wraps that didn't before. Look at it in greyscale too: each change still shows.
+- [ ] **Step 5: Look at it** at 390 px wide: Chaos Warriors with Daemonic Vessel, a cavalry unit, a ridden monster. Nothing is cut off. A long weapon name may wrap. Look at it in greyscale too: each change still shows.
 - [ ] **Step 6: Commit** `feat(combat): mark the numbers a spell changed`
 
 ## Later, not in this plan

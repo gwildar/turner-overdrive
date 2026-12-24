@@ -20,8 +20,9 @@ Anti-goal: a wrong number. Where the app can't be sure, the text stays alone.
 - **A, tags beside the printed numbers.** Safe, but the player still adds up.
 - **B, the new number in place, marked.** Shortest, but it hides the old
   number and leans on colour.
-- **C, old and new (chosen by the user).** Shows the sum, and doesn't rely on
-  colour alone. Drawn tight, with no arrow, so weapon names don't wrap.
+- **C, old and new, `6 ▸ 7` (chosen by the user).** Shows the sum, looks like
+  the CR pill, and doesn't rely on colour alone. A long weapon name can wrap
+  on a phone: accepted. A tighter form with no arrow was drawn and not chosen.
 
 ## The spells
 
@@ -70,10 +71,10 @@ from the Renegade Lizardmen draft: check it there before building.
 
 ## The mark
 
-The old number, small and struck out, then the new one, bold, underlined and
-purple: the strike, the weight and the underline show the change to someone
+The old number struck out, an arrow, then the new one, bold and purple, as on
+the CR pill. The strike, the arrow and the weight show the change to someone
 who can't see the colour. A screen reader hears "3, was 2". Something the
-model didn't have (a Ward save) has no old number.
+model didn't have (a Ward save) has no old number or arrow.
 
 ## Known limits
 

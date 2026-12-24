@@ -67,7 +67,7 @@ export const TROOP_TYPES = {
     separateRider: true,
     joiningRule: "clumsy",
   },
-  // cavalry for army composition (Steeds of Darkness), with no rider
+  // cavalry (Troop Types in Detail), with no rider
   WB: {
     name: "War Beasts",
     unitStrength: 1,

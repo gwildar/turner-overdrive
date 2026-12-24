@@ -12,19 +12,16 @@ import { troopTypeEntry } from "../../data/troop-types.js";
 import { formationNow, formationsOf } from "./formations.js";
 import { isCharacter, troopTypeOf } from "../../utils/unit-profile.js";
 
-const INFANTRY = new Set(["RI", "HI", "MI"]);
-const CAVALRY = new Set(["LC", "HC", "MCa"]);
-
 /**
  * How a model fights: "infantry", "cavalry" or null (monsters, chariots…).
- * A character's mount decides it: on a horse or pegasus, cavalry.
+ * A character's mount decides it: on a horse or pegasus, cavalry. War
+ * Beasts are cavalry too (Troop Types in Detail, Cavalry).
  * @param {import("../../types").Unit} unit
  */
 function fightsAs(unit) {
-  const type = (unit.mount ? unit.mount.troopType : troopTypeOf(unit)) ?? "";
-  if (INFANTRY.has(type)) return "infantry";
-  if (CAVALRY.has(type)) return "cavalry";
-  return null;
+  const type = unit.mount ? unit.mount.troopType : troopTypeOf(unit);
+  const group = troopTypeEntry(type)?.group;
+  return group === "infantry" || group === "cavalry" ? group : null;
 }
 
 /**

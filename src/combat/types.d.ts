@@ -32,6 +32,13 @@ export interface DetachmentProfile {
   weapons: ResolvedWeapon[];
 }
 
+/** Defences a spell has changed, as they were (null: no such save) */
+export interface DefencesWere {
+  t?: string;
+  ward?: string | null;
+  regen?: string | null;
+}
+
 /** A character who has joined a unit, as a section of its combat card. */
 export interface JoinedCharacterProfile {
   /** Its unit's (Unit.rulesVersion) */
@@ -72,6 +79,11 @@ export interface JoinedCharacterProfile {
   /** Its casting rules and arcane items, listed with its spells */
   castingExtras?: { name: string; text: string }[];
   id: string;
+  /** AP bonus from the unit's items and from spells, on every weapon */
+  apMod: number;
+  /** With a spell on them: their defences, and all of this, without it */
+  was?: DefencesWere;
+  before?: JoinedCharacterProfile;
   /** The Blessing of the Lady's toggle (earned: Exiles) */
   blessing?: BlessingState | null;
   /** Wounds lost this game and the VP they give away */
@@ -140,8 +152,11 @@ export interface CombatCard {
   singleUseItems: ResolvedMagicItem[];
   bannerNames: string[];
   bannerLabels: Record<string, string>;
-  /** AP bonus from items, applied to every weapon. */
+  /** AP bonus from items and spells, applied to every weapon. */
   apMod: number;
+  /** With a spell on it: its defences, and the whole card, without it */
+  was?: DefencesWere;
+  before?: CombatCard;
   conditionalStrengthMods: ConditionalStrengthMod[];
   assignedCharProfiles: JoinedCharacterProfile[];
   /** The unit's and its joined characters'. */
@@ -209,6 +224,8 @@ export interface DefensiveStats {
   mr: string | null;
   ld: string;
   hasEvasive: boolean;
+  /** Those a spell has changed */
+  was?: DefencesWere;
   /** A ridden monster's name, else null. */
   mount: string | null;
 }

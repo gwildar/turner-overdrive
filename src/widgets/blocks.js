@@ -34,14 +34,25 @@ const PILL = {
   muted: "border-wh-border",
 };
 
+/** What a value was, struck out, and an arrow to what it is @param {string} was */
+const wasThen = (was) =>
+  `<span class="line-through opacity-60">${was}</span><span class="opacity-60 text-[9px] mx-0.5">▸</span>`;
+
+/**
+ * A number a spell changed: the old one (null: there was none), then the
+ * new, not told apart by colour alone. A screen reader hears "3, was 2"
+ * @param {string | null} was
+ * @param {string} now
+ */
+export const changedValue = (was, now) =>
+  `${was === null ? "" : `<span data-was aria-hidden="true">${wasThen(was)}</span>`}<span data-changed class="font-bold text-wh-ward">${now}</span>${was === null ? "" : `<span class="sr-only">, was ${was}</span>`}`;
+
 /**
  * A labelled value: "LD 8", or "LD 6 ▸ 7" when something changed it
  * @param {import("./types").Pill} p
  */
 export function pill(p) {
-  const value = p.was
-    ? `<span class="line-through opacity-60">${p.was}</span><span class="opacity-60 text-[9px] mx-0.5">▸</span>${p.value}`
-    : p.value;
+  const value = p.was ? `${wasThen(p.was)}${p.value}` : p.value;
   const tag = p.info ? "button" : "span";
   const attrs = `${p.info ? ` type="button" data-info="${escapeAttr(p.info)}"` : ""}${p.data ? ` ${hooks(p.data)}` : ""}${p.title ? ` title="${escapeAttr(p.title)}"` : ""}`;
   return `<${tag}${attrs} class="shrink min-w-0 truncate rounded-full border px-2 py-px font-mono text-xs whitespace-nowrap ${PILL[p.tint]} ${TEXT[p.tint]}${p.info ? " hover:brightness-125" : ""}"><span class="text-[9px] uppercase tracking-wide mr-1 opacity-80">${p.label}</span>${value}</${tag}>`;
@@ -174,7 +185,7 @@ function weaponLines(ws) {
   return ws
     .map(
       (w) =>
-        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="${WEAPON_LINE[w.role ?? "weapon"]}${w.divide ? " border-b border-wh-line pb-1.5 mb-1" : ""}" ${w.role === "model" ? "data-fighter" : w.role === "choice" ? "data-weapon-choice" : "data-weapon"}><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}</span>`).join(" ")} <span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}${w.chips.map((c) => `<span class="font-sans">${renderChip(c, { faint: true, inLine: true })}</span>`).join("")}${(w.notes ?? []).map(inlineNote).join("")}</div></div>`,
+        `${w.label ? `<p class="text-[11px] text-wh-muted pt-1">${w.label}</p>` : ""}<div class="${WEAPON_LINE[w.role ?? "weapon"]}${w.divide ? " border-b border-wh-line pb-1.5 mb-1" : ""}" ${w.role === "model" ? "data-fighter" : w.role === "choice" ? "data-weapon-choice" : "data-weapon"}><div class="flex flex-wrap items-center gap-x-3 font-mono text-xs">${w.cells.map((c) => `<span class="${c.tint ? TEXT[c.tint] : "text-wh-text"}">${c.text}${c.changed ? changedValue(c.changed.was, c.changed.now) : ""}</span>`).join(" ")} <span class="font-sans text-wh-text">${w.name}</span>${w.template ? blastTemplateButton({ size: w.template.size }) : ""}${w.chips.map((c) => `<span class="font-sans">${renderChip(c, { faint: true, inLine: true })}</span>`).join("")}${(w.notes ?? []).map(inlineNote).join("")}</div></div>`,
     )
     .join("");
 }

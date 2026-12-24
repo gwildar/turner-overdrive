@@ -9,7 +9,7 @@ import { takeUnitChips } from "../../core/views/chip-coverage.js";
 import { renderPanel } from "../../widgets/render.js";
 import { buildDefensiveStatsEntries } from "../rules/your-units-data.js";
 import { roleTags } from "../../utils/roles.js";
-import { defenceBadges } from "./defence.js";
+import { defenceBadges, defenceValue } from "./defence.js";
 import {
   aidLinesOf,
   cardContext,
@@ -62,7 +62,7 @@ const machineWounds = (w, c) =>
  * @returns {import("../../widgets/types").Line}
  */
 const defences = (p, c, extra = "") => ({
-  text: `<span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${p.t}</span><span class="font-mono text-sm">W:${machineWounds(p.w, c)}</span>${defenceBadges(p)}${p.hasEvasive ? '<span class="text-wh-regen font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}${extra}</span>`,
+  text: `<span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${defenceValue(p, "t")}</span><span class="font-mono text-sm">W:${machineWounds(p.w, c)}</span>${defenceBadges(p)}${p.hasEvasive ? '<span class="text-wh-regen font-mono text-xs">\u{1F3C3}\u200D\u2640\uFE0FEvasive</span>' : ""}${extra}</span>`,
 });
 
 /**

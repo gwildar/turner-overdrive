@@ -73,11 +73,36 @@ function buildWeaponRow(f, weapon, { attacks, label, tags }, mods = {}) {
     /** @type {string[]} */
     items: weapon.items ?? [],
     tags,
+    /** @type {RowWas | undefined} */
+    was: undefined,
   };
 }
 
+/** A row's numbers as they were, those a spell has changed
+ * @typedef {{ i?: string, a?: string, s?: string, ap?: string }} RowWas */
+
 /** A weapon's row on a combat card, before it's HTML */
 /** @typedef {ReturnType<typeof buildWeaponRow>} WeaponRow */
+
+/**
+ * Rows with what each number a spell changed was
+ * @param {WeaponRow[]} rows
+ * @param {WeaponRow[] | null} before - the same rows without the spell, if any
+ * @returns {WeaponRow[]}
+ */
+function markChanged(rows, before) {
+  if (!before) return rows;
+  return rows.map((row, n) => {
+    const old = before[n];
+    const was = {
+      ...(old.i !== row.i ? { i: `${old.i}` } : {}),
+      ...(old.displayA !== row.displayA ? { a: old.displayA } : {}),
+      ...(old.displayS !== row.displayS ? { s: old.displayS } : {}),
+      ...(old.ap !== row.ap ? { ap: old.ap } : {}),
+    };
+    return Object.keys(was).length ? { ...row, was } : row;
+  });
+}
 
 /**
  * Rows for weapons sharing a model's Attacks: a reserved weapon (a tail's
@@ -212,6 +237,7 @@ const countedLabel = (f) =>
 
 /**
  * @param {import("../types").CombatCard} r
+ * @returns {WeaponRow[]}
  */
 export function collectWeaponRows(r) {
   const rows = [];
@@ -277,17 +303,18 @@ export function collectWeaponRows(r) {
       mods,
     ),
   );
-  return rows;
+  return markChanged(rows, r.before ? collectWeaponRows(r.before) : null);
 }
 
 // Collects weapon row descriptors for an assigned character profile
 
 /**
  * @param {import("../types").JoinedCharacterProfile} ch
- * @param {number} [apMod]
+ * @returns {WeaponRow[]}
  */
-export function collectCharWeaponRows(ch, apMod = 0) {
-  return [
+export function collectCharWeaponRows(ch) {
+  const { apMod } = ch;
+  const rows = [
     // their weapons all use their Attacks (no reserved split)
     ...ch.weapons.map((w) =>
       buildWeaponRow(ch, w, { attacks: ch.a, tags: ch.tags }, { apMod }),
@@ -309,4 +336,5 @@ export function collectCharWeaponRows(ch, apMod = 0) {
       ),
     ),
   ];
+  return markChanged(rows, ch.before ? collectCharWeaponRows(ch.before) : null);
 }

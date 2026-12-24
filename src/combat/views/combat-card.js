@@ -14,7 +14,7 @@ import { plainLabel, unitNameParts } from "../../utils/unit-name.js";
 import { renderPanel } from "../../widgets/render.js";
 import { buildCombatEntries } from "../rules/combat-data.js";
 import { wizardryText } from "../../magic/views/wizardry.js";
-import { defenceBadges } from "./defence.js";
+import { defenceBadges, defenceValue } from "./defence.js";
 import { FORMATION_RULES } from "../../core/rules/formations.js";
 import { controlsBand, formationParts } from "./controls-band.js";
 import {
@@ -187,14 +187,14 @@ function crPill(card) {
 
 /**
  * T, W and defences, with points and Unit Strength on the right
- * @param {{ t: any, as?: any, mr?: any, ward?: any, regen?: any, points?: any }} p
+ * @param {{ t: any, as?: any, mr?: any, ward?: any, regen?: any, points?: any, was?: import("../types").DefencesWere }} p
  * @param {any} w - Wounds, as shown
  * @param {string | number | null} [us] - a unit's Unit Strength
  * @returns {import("../../widgets/types").Line}
  */
 function defenceLine(p, w, us = null) {
   return {
-    text: `<span class="flex justify-between items-baseline gap-2"><span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${p.t}</span><span class="font-mono text-sm">W:${w}</span>${defenceBadges(p)}</span><span class="shrink-0 text-wh-muted text-[10px] font-mono">${p.points}pts${us != null ? ` · US:${us}` : ""}</span></span>`,
+    text: `<span class="flex justify-between items-baseline gap-2"><span class="flex items-center gap-2 flex-wrap"><span class="font-mono text-sm">T:${defenceValue(p, "t")}</span><span class="font-mono text-sm">W:${w}</span>${defenceBadges(p)}</span><span class="shrink-0 text-wh-muted text-[10px] font-mono">${p.points}pts${us != null ? ` · US:${us}` : ""}</span></span>`,
   };
 }
 
@@ -428,12 +428,11 @@ function footerBands(r, linked) {
  * A joined character's row on its unit's card
  * @param {import("./card-context.js").CardContext} ctx
  * @param {import("../types").JoinedCharacterProfile} ch
- * @param {number} apMod
  * @param {string} hostId - the unit it has joined
  * @returns {import("../../widgets/types").RowView}
  */
-function charRow(ctx, ch, apMod, hostId) {
-  const rows = collectCharWeaponRows(ch, apMod);
+function charRow(ctx, ch, hostId) {
+  const rows = collectCharWeaponRows(ch);
   // its banners are on its unit's banner strip: not among its rules
   const linked = linkedNames(rows, ch.bannerNames);
   const hits = impactStompLine(ch.impactHits, null, ch.troopHits, {
@@ -602,7 +601,7 @@ function cardRow(ctx, r) {
       ...spellBands(ctx, r.spells, r.castingExtras, r.unitId),
       ...footerBands(r, linked),
     ],
-    joined: chars.map((ch) => charRow(ctx, ch, r.apMod, r.unitId ?? "")),
+    joined: chars.map((ch) => charRow(ctx, ch, r.unitId ?? "")),
     ...(r.casualties?.destroyed ? { struck: true } : {}),
   };
 }

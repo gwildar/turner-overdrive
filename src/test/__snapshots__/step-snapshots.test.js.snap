@@ -32,8 +32,8 @@ exports[`de-renegade > the opponent's turn 1`] = `
 
 exports[`de-renegade > your turn 1`] = `
 "## strategy / start-of-turn 62fbd38f3e7cb5a9
-## strategy / command 1f038b67fc75f6a9
-## strategy / conjuration 08c2dddbbbf75ab3
+## strategy / command 1452406d0d6e2ea2
+## strategy / conjuration 7e071a8270f9892c
 ## strategy / rally 05b4f7d846de990a
 ## movement / declare-charges 79a8a20bfc69e600
 ## movement / compulsory-moves b209cdd83b85ba7f

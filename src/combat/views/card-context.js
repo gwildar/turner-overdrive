@@ -11,7 +11,7 @@ import { findRule } from "../../data/special-rules.js";
 import { plainLabel } from "../../utils/unit-name.js";
 import { buildLeadershipAids } from "../rules/leadership-data.js";
 import { roleTags } from "../../utils/roles.js";
-import { activeEffects } from "../../core/rules/effects.js";
+import { effectsInPlay } from "../../core/rules/effects.js";
 
 /**
  * Wounds left of max: "3/5"
@@ -147,7 +147,7 @@ export function cardContext(army, lead, game = currentGame()) {
   return {
     aids: buildLeadershipAids(army, lead, game),
     units: new Map(army.units.map((u) => [u.id, u])),
-    effects: activeEffects(game),
+    effects: effectsInPlay(army, game),
     roles: {
       general: army.units.find((u) => u.isGeneral)?.id ?? "",
       bsb: army.units.find((u) => u.isBSB)?.id ?? "",

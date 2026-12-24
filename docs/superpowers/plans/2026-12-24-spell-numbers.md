@@ -42,8 +42,8 @@
 - Produces: `spellChange(name: string): SpellChange | null` in `src/data/spell-effects.js`.
 - Produces: `effectsInPlay(army, game): ActiveEffect[]` in `src/core/rules/effects.js`: `activeEffects(game)` without spells whose `until` is `"dispelled"` and whose owner is slain (`casualtiesOf(owner, {}, game).destroyed`).
 
-- [ ] **Step 1: Check Portent of Warding** in the Lizardmen draft (link in `CLAUDE.md`): a 6+ Ward save. If it differs, correct the spec's table first.
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 1: Check Portent of Warding** in the Lizardmen draft (link in `CLAUDE.md`): a 6+ Ward save. If it differs, correct the spec's table first.
+- [x] **Step 2: Write the failing tests**
 
 ```js
 // spell-changes.test.js
@@ -77,10 +77,10 @@ it("a spell that depends on its roll, or changes no number, has none", () => {
 
 In `effects.test.js`, with a caster and a `"dispelled"` spell: in `effectsInPlay`; not once the caster is slain; back when that is undone. A `"turn"` spell stays when its caster is slain.
 
-- [ ] **Step 3: Run them.** `npx vitest run src/test/spell-changes.test.js src/test/effects.test.js` Expected: FAIL, `spellChange` and `effectsInPlay` aren't exported.
-- [ ] **Step 4: Implement** the type, the data, both functions, and use `effectsInPlay` in `cardContext`. Reword Battle Lust's short effect: `"End of turn: friendly unit gains Hatred (all) + Frenzy (+1 A if it charged: riders and crew, not mounts or beasts)."`
-- [ ] **Step 5: Run them again.** Expected: PASS.
-- [ ] **Step 6: Commit** `feat(magic): what each spell changes, and Remains in Play ends with its caster`
+- [x] **Step 3: Run them.** `npx vitest run src/test/spell-changes.test.js src/test/effects.test.js` Expected: FAIL, `spellChange` and `effectsInPlay` aren't exported.
+- [x] **Step 4: Implement** the type, the data, both functions, and use `effectsInPlay` in `cardContext`. Reword Battle Lust's short effect: `"End of turn: friendly unit gains Hatred (all) + Frenzy (+1 A if it charged: riders and crew, not mounts or beasts)."`
+- [x] **Step 5: Run them again.** Expected: PASS.
+- [x] **Step 6: Commit** `feat(magic): what each spell changes, and Remains in Play ends with its caster`
 
 ### Task 2: The sums
 
@@ -100,7 +100,7 @@ In `effects.test.js`, with a caster and a `"dispelled"` spell: in `effectsInPlay
 - Produces: `defencesWithSpells(d: { t, ward, regen }, mods: SpellChange[])`: the same three fields, and `was: { t?: string, ward?: string | null, regen?: string | null }`.
 - Produces: `JoinedCharacterProfile.apMod: number`. It replaces `charRow`'s `apMod` parameter, so a spell on one character alone doesn't change the unit's AP.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```js
 it.each([
@@ -147,10 +147,10 @@ Then one test each, on real cards from `buildCombatEntries`. The first uses `hor
 | Oaken Shield, on `buildDefensiveStatsEntries`                                    | Ward 5+ for the unit and the character, `was.ward` its old Ward, or null     |
 | no effects                                                                       | the card deep-equals today's                                                 |
 
-- [ ] **Step 2: Run them.** `npx vitest run src/test/spell-mods.test.js` Expected: FAIL, no such module.
-- [ ] **Step 3: Implement.** Change `s`, `a` and `i` on every fighter, joined character (its mount and crew too) and detachment before the rows are built, so `mergeStrength` leaves fixed-Strength weapons alone. A null value stays null. Add `ap` to `apMod`. Raise `iNum` with `i`, before `buildCombatEntries` sorts.
-- [ ] **Step 4: Run them, and the suites that use the rows.** `npx vitest run src/test/spell-mods.test.js src/test/combat-data.test.js src/test/shared-weapons.test.js src/test/weapon-notes.test.js src/test/counted-kit.test.js src/test/chaos-rewards.test.js src/test/layers.test.js` Expected: PASS.
-- [ ] **Step 5: Commit** `feat(combat): spells change a card's numbers`
+- [x] **Step 2: Run them.** `npx vitest run src/test/spell-mods.test.js` Expected: FAIL, no such module.
+- [x] **Step 3: Implement.** Change `s`, `a` and `i` on every fighter, joined character (its mount and crew too) and detachment before the rows are built, so `mergeStrength` leaves fixed-Strength weapons alone. A null value stays null. Add `ap` to `apMod`. Raise `iNum` with `i`, before `buildCombatEntries` sorts.
+- [x] **Step 4: Run them, and the suites that use the rows.** `npx vitest run src/test/spell-mods.test.js src/test/combat-data.test.js src/test/shared-weapons.test.js src/test/weapon-notes.test.js src/test/counted-kit.test.js src/test/chaos-rewards.test.js src/test/layers.test.js` Expected: PASS.
+- [x] **Step 5: Commit** `feat(combat): spells change a card's numbers`
 
 ### Task 3: The mark
 
@@ -167,18 +167,18 @@ Then one test each, on real cards from `buildCombatEntries`. The first uses `hor
 - The letters stay outside it: `A`, then `2` struck, `▸`, `3`. An AP of "-" becomes "-" struck, `▸`, then `AP-1`.
 - `defenceBadges` and both defence lines take Task 2's `was` and use `changedValue`.
 
-- [ ] **Step 1: Write the failing tests**, on the rendered Chaos Warriors card:
+- [x] **Step 1: Write the failing tests**, on the rendered Chaos Warriors card:
   - with Daemonic Vessel, the `[data-changed]` texts in the unit's own part are `["3", "2", "7", "-3"]`, and the `<s>` texts `["2", "1", "6", "-2"]`;
   - a screen reader gets "3, was 2";
   - Champion and Warriors still share one weapon line: `was` is left out of `weaponsKey`;
   - with Oaken Shield, Ward:5+ is marked on the Combat and Your Units panels;
   - after a tap on the spell's ✕, no `[data-changed]`, and S6 is back;
   - with no spell, no `[data-changed]` anywhere.
-- [ ] **Step 2: Run them.** `npx vitest run src/test/spell-numbers-view.test.js` Expected: FAIL.
-- [ ] **Step 3: Implement** the interfaces above.
-- [ ] **Step 4: Run every check.** Both unit shards, `npx tsc -p .`, `npx tsc -p tsconfig.tests.json`, `npx eslint src`, `npx prettier --check .`, and the browser suite with `--trace off`. Expected: all pass, and `git diff --stat src/test/__snapshots__` is empty.
-- [ ] **Step 5: Look at it** at 390 px wide: Chaos Warriors with Daemonic Vessel, a cavalry unit, a ridden monster. Nothing is cut off. A long weapon name may wrap. Look at it in greyscale too: each change still shows.
-- [ ] **Step 6: Commit** `feat(combat): mark the numbers a spell changed`
+- [x] **Step 2: Run them.** `npx vitest run src/test/spell-numbers-view.test.js` Expected: FAIL.
+- [x] **Step 3: Implement** the interfaces above.
+- [x] **Step 4: Run every check.** Both unit shards, `npx tsc -p .`, `npx tsc -p tsconfig.tests.json`, `npx eslint src`, `npx prettier --check .`, and the browser suite with `--trace off`. Expected: all pass, and `git diff --stat src/test/__snapshots__` is empty.
+- [x] **Step 5: Look at it** at 390 px wide: Chaos Warriors with Daemonic Vessel, a cavalry unit, a ridden monster. Nothing is cut off. A long weapon name may wrap. Look at it in greyscale too: each change still shows.
+- [x] **Step 6: Commit** `feat(combat): mark the numbers a spell changed`
 
 ## Later, not in this plan
 

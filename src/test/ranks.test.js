@@ -123,6 +123,12 @@ describe("joinsRanks", () => {
     expect(joinsRanks(onHorse, unit("HC"))).toBe(true);
   });
 
+  it("mounted with War Beasts, which are cavalry", () => {
+    const onHorse = testUnit({ ...onFoot, mount: { troopType: "HC" } });
+    expect(joinsRanks(onHorse, unit("WB"))).toBe(true);
+    expect(joinsRanks(onFoot, unit("WB"))).toBe(false);
+  });
+
   it("not on a monster", () => {
     const onDragon = testUnit({ ...onFoot, mount: { troopType: "MCr" } });
     expect(joinsRanks(onDragon, unit("RI"))).toBe(false);

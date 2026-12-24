@@ -10,7 +10,6 @@ import type {
   RulePhaseId,
   SaveValue,
   SpellType,
-  SpellsEffect,
   SubPhaseId,
   TroopType,
 } from "../types";
@@ -242,6 +241,40 @@ export interface LookOutSir {
   reroll: "once-per-turn" | "always" | null;
 }
 // ─── Magic items (src/data/magic-items/, supplements) ──────────────────────────
+
+/** How an item or rule changes the spells its Wizard knows */
+export interface SpellsEffect {
+  /** Spells known beyond the Level of Wizardry (Tome of Midnight) */
+  extra?: number;
+  /** Spells known in all, whatever the Level (Cursed Coven, the Grimoire of
+   * Ogvold); its army's own lore isn't offered unless signaturesOf has it */
+  count?: number;
+  /** Spells chosen freely, not rolled (Lore Familiar) */
+  free?: true;
+  /** Signature spells it may know, its army's and its lore's together, when
+   * not the usual one (the Staff of the Elements: 2) */
+  signatures?: number | "any";
+  /** Lores whose signature spells it may know, beside its army's and its
+   * chosen lore's (Wandering Deliberations) */
+  signaturesOf?: string[];
+  /** Most spells it may know of a lore (Wandering Deliberations: one of
+   * Lustria) */
+  loreLimits?: Record<string, number>;
+  /** It also knows every spell of one of these lores (the Cloak of Po Mei:
+   * Yin or Yang) */
+  knowsOneOf?: string[];
+  /** How many lores it knows spells from at once (Arcane Familiar: 2); 0:
+   * it chooses none, only signature spells (Wandering Deliberations) */
+  loreCount?: number;
+  /** Makes a non-Wizard a Level 1 Wizard of one lore (Wizarding Hat) */
+  hat?: true;
+  /** Its lores, in place of the list's (Cursed Coven) */
+  lores?: string[];
+  /** A badge by the Wizard's name */
+  badge?: string;
+  /** A line above the spells */
+  note?: string;
+}
 
 export type MagicItemType =
   | "weapon"

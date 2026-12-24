@@ -178,6 +178,7 @@ const ITEMS = [
       extra: 3,
       signatures: 4,
       signaturesOf: ["yang", "yin"],
+      knowsOneOf: ["yang", "yin"],
       note: "Tick all three spells of Yang, or all three of Yin, as well as those you rolled.",
     },
     type: "arcane-item",

@@ -1,5 +1,6 @@
 import { defined, testUnit } from "../typed.js";
 import { byId, find } from "../../dom.js";
+import fs from "node:fs";
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   renderSpellSelection,
@@ -7,7 +8,7 @@ import {
 } from "../../screens/spell-selection.js";
 import { saveSpellSelections } from "../../state.js";
 import { loadArmy } from "../helpers.js";
-import { getCasters, loadStoredArmy } from "../../army.js";
+import { getCasters, importArmy, loadStoredArmy } from "../../army.js";
 import { deriveSpellSelectionMode } from "../../parsers/spell-limits.js";
 import { resolveMagicItems } from "../../parsers/resolve.js";
 
@@ -209,5 +210,69 @@ describe("renderSpellSelection — signature spells grouped by lore", () => {
   it("keeps the spell keys", () => {
     const html = renderSpellSelection([caster]);
     expect(html).toContain('data-spell-key="athel-loren:S:');
+  });
+});
+
+describe("renderSpellSelection — items that give more spells", () => {
+  /**
+   * A caster's section, with an item of its list swapped for another
+   * @param {string} fixture
+   * @param {string} name - the caster's
+   * @param {[string, string]} swap
+   */
+  const sectionOf = (fixture, name, [from, to]) => {
+    const text = fs.readFileSync(
+      `src/test/fixtures/${fixture}.owb.json`,
+      "utf8",
+    );
+    const army = importArmy(JSON.parse(text.replaceAll(from, to)));
+    const caster = defined(
+      getCasters(army).find(
+        (c) => c.name === name && c.magicItems.some((i) => i.name === to),
+      ),
+    );
+    byId("app").innerHTML = renderSpellSelection([caster]);
+    return byId("app");
+  };
+  const loresShown = (/** @type {HTMLElement} */ el) => [
+    ...new Set(
+      [
+        .../** @type {NodeListOf<HTMLElement>} */ (
+          el.querySelectorAll("[data-spell-key]")
+        ),
+      ].map((b) => (b.dataset.spellKey ?? "").split(":")[0]),
+    ),
+  ];
+
+  it("Wandering Deliberations: four signature spells, of any of its lores", () => {
+    const el = sectionOf("lizardmen", "Slann Mage-Priest", [
+      "Arch-Lightning Rod",
+      "Wandering Deliberations",
+    ]);
+    // the list's rules version's own Lore of Lustria
+    expect(loresShown(el)).toEqual([
+      "lustria-v1.5",
+      "battle-magic",
+      "daemonology",
+      "dark-magic",
+      "elementalism",
+      "high-magic",
+      "illusion",
+      "necromancy",
+    ]);
+    expect(
+      el.querySelector('[data-spell-key]:not([data-spell-key*=":S:"])'),
+    ).toBeNull();
+    expect(el.querySelector("[data-lore-picker]")).toBeNull();
+    expect(find(el, ".spell-count").textContent).toBe("0 / 4 spells");
+  });
+
+  it("Cloak of Po Mei: three more spells, and the other lore on offer", () => {
+    const el = sectionOf("grand-cathay", "Shugengan General", [
+      "Ring of Jet",
+      "Cloak of Po Mei",
+    ]);
+    expect(loresShown(el).slice(0, 2)).toEqual(["yang", "yin"]);
+    expect(find(el, ".spell-count").textContent).toBe("0 / 4 spells");
   });
 });

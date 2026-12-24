@@ -224,14 +224,19 @@ export interface Detachment {
 export interface SpellsEffect {
   /** Spells known beyond the Level of Wizardry (Tome of Midnight) */
   extra?: number;
-  /** Spells known in all, whatever the Level (Cursed Coven) */
+  /** Spells known in all, whatever the Level (Cursed Coven, the Grimoire of
+   * Ogvold); its army's own lore isn't offered unless signaturesOf has it */
   count?: number;
   /** Spells chosen freely, not rolled (Lore Familiar) */
   free?: true;
   /** Signature spells it may know, its army's and its lore's together, when
    * not the usual one (the Staff of the Elements: 2) */
   signatures?: number | "any";
-  /** How many lores it knows spells from at once (Arcane Familiar: 2) */
+  /** Lores whose signature spells it may know, beside its army's and its
+   * chosen lore's (Wandering Deliberations) */
+  signaturesOf?: string[];
+  /** How many lores it knows spells from at once (Arcane Familiar: 2); 0:
+   * it chooses none, only signature spells (Wandering Deliberations) */
   loreCount?: number;
   /** Makes a non-Wizard a Level 1 Wizard of one lore (Wizarding Hat) */
   hat?: true;
@@ -250,7 +255,7 @@ export interface SpellSelectionMode {
   loreCount: number;
   /** Wizarding Hat: one spell from any lore, plus any signature spell. */
   wizardingHat: boolean;
-  /** Cursed Coven: only one spell. */
+  /** Spells known whatever the Level (Cursed Coven: 1). */
   maxSpells: number | null;
   /** Spells items add beyond the Level of Wizardry. */
   extraSpells: number;
@@ -260,6 +265,9 @@ export interface SpellSelectionMode {
    * one, swapped for a spell it rolled, unless an item or rule says more.
    * Null: no limit (Lore Familiar) */
   signatureLimit: number | null;
+  /** Lores whose signature spells it is offered, beside its army's and its
+   * chosen lore's (the Cloak of Po Mei: Yin and Yang) */
+  signatureLores: string[];
   /** A badge by the Wizard's name (Lore Familiar) */
   badge: string | null;
   /** A line above its spells (Cursed Coven) */

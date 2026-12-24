@@ -143,11 +143,15 @@ function renderLoreCaster(caster, unitSelections) {
   const mode = caster.spellSelectionMode;
   const choice = loreChoice(caster);
   const pick = { unitId: caster.id, unitSelections };
-  // a caster who chooses freely, or knows one spell only, isn't offered these
-  const armyLores =
+  // a caster who chooses freely, or knows a set number, isn't offered its
+  // army's, only those an item names
+  const ownLores =
     mode?.canChoose || mode?.wizardingHat || mode?.maxSpells != null
       ? []
       : caster.factionLores.filter((l) => LORES[l]);
+  const armyLores = [
+    ...new Set([...ownLores, ...(mode?.signatureLores ?? [])]),
+  ];
   const body = [
     signatureCounterHtml(caster, unitSelections, [
       ...armyLores,
@@ -161,7 +165,9 @@ function renderLoreCaster(caster, unitSelections) {
         pick,
       ),
     ),
-    choice.options.length > choice.count ? lorePicker(choice) : "",
+    choice.count > 0 && choice.options.length > choice.count
+      ? lorePicker(choice)
+      : "",
     mode?.wizardingHat && choice.chosen.length
       ? `<p class="text-xs text-wh-muted mb-2">Pick the spell you rolled, or the signature spell instead (one only).</p>`
       : "",

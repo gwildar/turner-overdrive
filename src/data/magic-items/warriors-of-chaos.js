@@ -225,6 +225,7 @@ const ITEMS = [
   },
   {
     name: "Grimoire of Ogvold",
+    spells: { count: 7 },
     type: "arcane-item",
     points: 50,
     effect:

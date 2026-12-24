@@ -168,6 +168,9 @@ export function magicOf(
     specialRules,
     ruleset.rulesVersion,
   );
+  spellSelectionMode.signatureLores = spellSelectionMode.signatureLores.map(
+    (l) => ruleset.loreRemaps[l] || l,
+  );
   const { lores, isCaster, hatWizard } = castingOf(
     u,
     {

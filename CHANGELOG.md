@@ -3,6 +3,21 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.51.1 (2026-12-24)
+
+### New
+
+- **One Signature Spell**: Select Spells holds each Wizard to one signature spell, its lore's or its army's. Items and rules that allow more count too: Lady Élisse may take two.
+
+### Fixes
+
+- Wandering Deliberations: a Slann picks its signature spells from all seven lores.
+- Cloak of Po Mei: its wearer has three more spells, and may take those of Yin or of Yang.
+- Grimoire of Ogvold, and the Lizardmen draft's Focus of Mystery: you can tick every spell the Wizard knows, whatever its Level.
+- A mounted character with War Beasts, such as Dire Wolves, counts in their ranks and may use Look Out, Sir!
+- Wandering Deliberations: Select Spells allows one Lore of Lustria spell, or two in the Lizardmen draft.
+- Cloak of Po Mei: its three extra spells are all of Yin or all of Yang, and no longer make room for more rolled spells.
+
 ## 5.51.0 (2026-12-24)
 
 ### New

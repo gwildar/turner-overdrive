@@ -54,10 +54,30 @@ function weaponRules(rules, version) {
     : { chips, notes: [] };
 }
 
+/**
+ * One number: "S4", or "S" and 4 ▸ 5 when a spell has changed it
+ * @param {string} label
+ * @param {any} now
+ * @param {string | undefined} was
+ * @param {import("../../widgets/types").Tint} tint
+ */
+const cell = (label, now, was, tint) =>
+  was === undefined
+    ? { text: `${label}${now}`, tint }
+    : { text: label, tint, changed: { was, now: `${now}` } };
+
+/** A weapon's AP: "AP-1", or "-" for none @param {WeaponRow} row */
+function apCell({ ap, was }) {
+  if (ap === "—") return cell("", "-", was?.ap, "muted");
+  return was?.ap === "—"
+    ? cell("", `AP${ap}`, "-", "muted")
+    : cell("AP", ap, was?.ap, "muted");
+}
+
 /** A model's cells: when it fights, how often and how well @param {WeaponRow} row */
 const modelCells = (row) => [
-  { text: `I${row.i}`, tint: /** @type {const} */ ("combat") },
-  { text: `A${row.displayA}`, tint: /** @type {const} */ ("combat") },
+  cell("I", row.i, row.was?.i, "combat"),
+  cell("A", row.displayA, row.was?.a, "combat"),
   {
     text: row.ws === null ? "Auto" : `WS${row.ws}`,
     tint: /** @type {const} */ ("muted"),
@@ -66,11 +86,8 @@ const modelCells = (row) => [
 
 /** A weapon's cells: its Strength and AP @param {WeaponRow} row */
 const weaponCells = (row) => [
-  { text: `S${row.displayS}`, tint: /** @type {const} */ ("muted") },
-  {
-    text: row.ap !== "—" ? `AP${row.ap}` : "-",
-    tint: /** @type {const} */ ("muted"),
-  },
+  cell("S", row.displayS, row.was?.s, "muted"),
+  apCell(row),
 ];
 
 /** @param {string[]} notes */
@@ -122,6 +139,7 @@ function weaponsKey(model) {
       ws: null,
       displayA: null,
       label: null,
+      was: [r.was?.s, r.was?.ap],
     })),
   );
 }

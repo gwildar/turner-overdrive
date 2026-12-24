@@ -24,7 +24,8 @@ const SPELL_EFFECTS = {
   "Ariel's Blessing":
     "Until your next Start of Turn: friendly unit Regeneration (5+).",
   "Bad Moon Rizin'": "End of turn: target -D3 WS, -D3 I (min 1).",
-  "Battle Lust": "End of turn: friendly unit gains Frenzy + Hatred (all).",
+  "Battle Lust":
+    "End of turn: friendly unit gains Hatred (all) + Frenzy (its +1 A is for riders and crew, not mounts or beasts).",
   "Big Smartz":
     "Remains in Play. Friendly units in the caster's Command range re-roll failed Stupidity tests (and may retest one failed this turn).",
   "Black Horror":
@@ -264,6 +265,35 @@ const SPELL_EFFECTS = {
 export function spellEffect(name) {
   return SPELL_EFFECTS[name] ?? null;
 }
+
+/**
+ * The numbers a spell changes on its unit's card. Not those that depend on
+ * a roll or a charge, nor what a card doesn't show (Movement): their text
+ * says it
+ * @type {Record<string, import("./types").SpellChange>}
+ */
+const SPELL_CHANGES = {
+  "Ariel's Blessing": { regen: "5+" },
+  "Daemonic Vessel": { s: 1, a: 1, ap: -1 },
+  "Daemonic Vigour": { t: 1, i: 1 },
+  "Earthen Ramparts": { ward: "5+" },
+  "Evil Sun Shinin'": { ap: -1 },
+  "Fleshy Abundance (Nurgle)": { t: 1, max: 7, notMonster: true },
+  "Fury of Khaine": { a: 1 },
+  "Great Bastion": { ward: "6+" },
+  "Light of Protection": { ward: "6+" },
+  "Oaken Shield": { ward: "5+" },
+  "Portent of Warding": { ward: "6+" },
+  "Rapid Regeneration": { regen: "5+" },
+  "Shield of Saphery": { ward: "5+" },
+  "The Lady's Wrath": { s: 1, ap: -1 },
+};
+
+/**
+ * The numbers a spell changes, or null if it changes none
+ * @param {string} name
+ */
+export const spellChange = (name) => SPELL_CHANGES[name] ?? null;
 
 /**
  * Spells that change how a unit moves: their effect shows on the

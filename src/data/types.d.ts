@@ -652,3 +652,21 @@ export interface TableReward {
   /** Highest a characteristic may go (Toughness 7) */
   max?: Partial<Record<"T" | "A", number>>;
 }
+
+/** What a spell in effect changes on its unit's card */
+export interface SpellChange {
+  /** Added to Strength, Attacks, Initiative, Toughness */
+  s?: number;
+  a?: number;
+  i?: number;
+  t?: number;
+  /** Added to its weapons' AP: -1 is 1 better */
+  ap?: number;
+  /** The highest it may take a characteristic (else 10) */
+  max?: number;
+  /** A save it gains: the better of this and its own */
+  ward?: string;
+  regen?: string;
+  /** Nothing for a model on a big mount: the spell doesn't name the mount */
+  notMonster?: true;
+}

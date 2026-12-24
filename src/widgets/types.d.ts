@@ -118,7 +118,12 @@ export interface WeaponLine {
   /** A black line under it: after the models, and after the weapons they share */
   divide?: boolean;
   label?: string;
-  cells: { text: string; tint?: Tint }[];
+  /** With `changed`, the text is what comes before it: "S", then 6 ▸ 7 */
+  cells: {
+    text: string;
+    tint?: Tint;
+    changed?: { was: string; now: string };
+  }[];
   name: string;
   chips: Chip[];
   /** Under it: rules with no chip, a champion's BS, an item's change */

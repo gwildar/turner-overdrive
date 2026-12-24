@@ -23,6 +23,8 @@ import {
   castingExtrasOf,
 } from "../../magic/rules/combat-spells.js";
 import { blessingOf, wardWithBlessing } from "./blessing.js";
+import { withSpells } from "./spell-mods.js";
+import { effectsInPlay } from "../../core/rules/effects.js";
 import { findRule } from "../../data/special-rules.js";
 import {
   formationNow,
@@ -250,14 +252,15 @@ function detachmentProfiles(unit) {
  * The combat profile of a character who has joined a unit: their own
  * stats, weapons, mount and items, shown on the unit's card.
  * @param {import("../../types").Unit} char
- * @param {{ grantedRules: Set<string>, fleeing: boolean }} host - the unit
- *   they joined: the rules its items give everyone, and whether it flees
+ * @param {{ grantedRules: Set<string>, fleeing: boolean, apMod: number }} host - the unit
+ *   they joined: the rules its items give everyone, and whether it flees,
+ *   and its items' AP
  * @param {import("../../types").Army} army
  * @param {import("../../state.js").GameState} game
  * @returns {import("../types").JoinedCharacterProfile}
  */
 function joinedCharacterProfile(char, host, army, game) {
-  const { grantedRules } = host;
+  const { grantedRules, apMod } = host;
   // their fighters, as on their own card (worked out when the army was read)
   const fighters = char.fighters ?? [];
   const body = char.combatBody ?? null;
@@ -291,6 +294,7 @@ function joinedCharacterProfile(char, host, army, game) {
     impactHits: mountRidden ? (char.mount?.impactHits ?? null) : null,
     impactS: mountRidden ? (body?.impactS ?? mount?.s ?? null) : null,
     troopHits: body?.troopHits ?? null,
+    apMod,
     tags: buildRiderTags(char, grantedRules),
     crewTags: buildCrewTags(char, grantedRules),
     combatRules,
@@ -449,7 +453,7 @@ function cardBasics(unit, joined, army, game) {
       assignedCharProfiles: joined.map((c) =>
         joinedCharacterProfile(
           c,
-          { grantedRules, fleeing: casualties.fleeing },
+          { grantedRules, fleeing: casualties.fleeing, apMod },
           army,
           game,
         ),
@@ -550,14 +554,16 @@ export function buildCombatEntries(army, game) {
   if (army.units.length === 0) return [];
   const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
 
+  const effects = effectsInPlay(army, game);
   const entries = [];
   for (const unit of army.units) {
     if (isCharacter(unit) && isJoined(unit.id)) continue;
-    const basics = cardBasics(unit, joinedTo(unit.id), army, game);
-    const stats = mainProfile(unit);
-    entries.push(
-      stats ? unitCard(unit, basics) : unitWithoutStatsCard(unit, basics),
-    );
+    const joined = joinedTo(unit.id);
+    const basics = cardBasics(unit, joined, army, game);
+    const card = mainProfile(unit)
+      ? unitCard(unit, basics)
+      : unitWithoutStatsCard(unit, basics);
+    entries.push(withSpells(card, { host: unit, joined }, effects));
   }
 
   // every unit records its own losses, so each has its own card

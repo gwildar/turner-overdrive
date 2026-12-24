@@ -7,6 +7,8 @@ import { formationOf } from "../../core/rules/formation.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";
 import { lookOutSir } from "./look-out-sir.js";
 import { defenceOf } from "./combat-data.js";
+import { defencesWithSpells, spellMods } from "./spell-mods.js";
+import { effectsInPlay } from "../../core/rules/effects.js";
 import { warbandLd } from "../../core/rules/leadership.js";
 import { isCharacter } from "../../utils/unit-profile.js";
 
@@ -20,11 +22,16 @@ export function buildDefensiveStatsEntries(army, game) {
 
   const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
 
+  const effects = effectsInPlay(army, game);
   const entries = [];
   for (const u of army.units) {
     if (isCharacter(u) && isJoined(u.id)) continue;
     const joined = joinedTo(u.id);
-    const stats = defenceOf(u, joined, army, game);
+    const group = { host: u, joined };
+    const stats = defencesWithSpells(
+      defenceOf(u, joined, army, game),
+      spellMods(effects, u, group),
+    );
     // as on the combat cards: casualties, and Warband's Ld with ranks
     const formation = formationOf(u, joined, {}, game);
     const casualties = casualtiesOf(u, {}, game);
@@ -41,7 +48,10 @@ export function buildDefensiveStatsEntries(army, game) {
       chars: joined.map((c) => ({
         id: c.id,
         name: c.name,
-        ...defenceOf(c, [], army, game),
+        ...defencesWithSpells(
+          defenceOf(c, [], army, game),
+          spellMods(effects, c, group),
+        ),
         // a joined character flees with its unit
         casualties: casualtiesOf(
           c,

@@ -10,6 +10,7 @@
  * - "dispelled": Remains in Play, until you end it
  */
 import { joinedCharacters } from "./characters.js";
+import { casualtiesOf } from "./casualties.js";
 
 import { troopTypeEntry } from "../../data/troop-types.js";
 import { troopTypesOf } from "../../utils/unit-profile.js";
@@ -69,6 +70,23 @@ export const activeEffects = (game) =>
   game.activeEffects.filter((e) => isActive(e, game));
 
 /**
+ * Effects in play now, without the Remains in Play spells whose caster has
+ * been slain
+ * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} game
+ */
+export function effectsInPlay(army, game) {
+  const slain = (/** @type {string} */ id) => {
+    const caster = army.units.find((u) => u.id === id);
+    return Boolean(caster && casualtiesOf(caster, {}, game).destroyed);
+  };
+  return activeEffects(game).filter(
+    (e) =>
+      !(e.source === "spell" && e.until === "dispelled" && slain(e.ownerId)),
+  );
+}
+
+/**
  * Whether an effect is the one in play now with this id
  * @param {string} id
  * @param {import("../../state.js").GameState} game
@@ -113,7 +131,9 @@ export const withoutEffect = (id, game) =>
 export function unitEffects(army, unitId, only, game) {
   const { joinedTo } = joinedCharacters(army, {}, game);
   const ids = [unitId, ...joinedTo(unitId).map((c) => c.id)];
-  return activeEffects(game).filter((e) => ids.includes(e.unitId) && only(e));
+  return effectsInPlay(army, game).filter(
+    (e) => ids.includes(e.unitId) && only(e),
+  );
 }
 
 /** Effects that change how a unit moves (their spell or ability says so) */

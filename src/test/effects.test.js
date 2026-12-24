@@ -2,7 +2,12 @@ import { defined, testUnit, findAll, partial } from "./typed.js";
 import { byId, find } from "../dom.js";
 import { addCombatProfile } from "../parsers/derive.js";
 import { describe, it, expect, beforeEach } from "vitest";
-import { isActive, withEffect, activeEffects } from "../core/rules/effects.js";
+import {
+  isActive,
+  withEffect,
+  activeEffects,
+  effectsInPlay,
+} from "../core/rules/effects.js";
 import { spellCastControl } from "../magic/views/cast-control.js";
 import { targetLines } from "../core/views/target-line.js";
 import { plainLabel } from "../utils/unit-name.js";
@@ -16,6 +21,7 @@ import {
   saveFirstTurn,
   savePhaseIndex,
   saveCharacterAssignments,
+  saveUnitStatus,
 } from "../state.js";
 import { renderGameScreen } from "../screens/game.js";
 import { getAllSubPhases } from "../phases.js";
@@ -30,6 +36,31 @@ const at = (round, opponent) => {
 };
 
 beforeEach(() => localStorage.clear());
+
+describe("a Remains in Play spell and its caster", () => {
+  it("ends when they're slain, not a spell with a time of its own", () => {
+    const army = startGame(loadArmy("vampire-counts"));
+    const caster = defined(army.units.find((u) => u.isCaster));
+    const cast = (/** @type {string} */ name, /** @type {any} */ until) =>
+      partial({
+        source: "spell",
+        id: name,
+        name,
+        until,
+        ownerId: caster.id,
+        unitId: caster.id,
+        round: 1,
+        opponentTurn: false,
+      });
+    saveActiveEffects([cast("Stays", "dispelled"), cast("Turn", "turn")]);
+    const names = () => effectsInPlay(army, currentGame()).map((e) => e.name);
+    expect(names()).toEqual(["Stays", "Turn"]);
+    saveUnitStatus(caster.id, "destroyed", true);
+    expect(names()).toEqual(["Turn"]);
+    saveUnitStatus(caster.id, "destroyed", false);
+    expect(names()).toEqual(["Stays", "Turn"]);
+  });
+});
 
 describe("how long an effect lasts", () => {
   /** @param {import("../state.js").ActiveEffect["until"]} until */

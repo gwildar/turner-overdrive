@@ -1,6 +1,6 @@
 # Spells change the numbers on the unit card
 
-Status: proposed. Not approved, not started.
+Status: approved and built.
 
 ## Intent
 

@@ -51,13 +51,20 @@ from the Renegade Lizardmen draft: check it there before building.
 - **Who is changed:** whoever the spell's line is shown for today: the unit
   and its joined characters, or one character alone.
 
-## My readings (confidence: medium)
+## Who gets the bonus
 
-- **A unit's horses, crew and beasts get S, A, I and AP too.** The spells say
-  "the unit", and a rider and mount are one model with a split profile.
-- **A character's chariot crew** counts as part of the caster's model.
-- **Fleshy Abundance on a ridden monster** raises the one T the card shows.
-  The spell doesn't name the mount, so this is the weakest reading.
+- **A unit's horses, crew and beasts get S, AP and Hatred too** (the user's
+  ruling, 2026-12-24). A and I follow the same reading: a spell that raises
+  the unit's Attacks characteristic isn't Frenzy (confidence: medium).
+- **Frenzy's +1 Attack is the rider's or crew's alone,** never the mount's or
+  the beasts', and only on a turn the unit charged or the turn after a follow
+  up. The app doesn't record charges, so **Battle Lust changes no number**.
+  Its text says who gets the Attack, and when.
+- **Fleshy Abundance on a ridden monster changes no number.** The spell
+  doesn't name the mount, and the user doesn't know the answer either. The
+  text stays alone.
+- **A character's chariot crew** counts as part of the caster's model
+  (confidence: medium).
 
 ## The mark
 

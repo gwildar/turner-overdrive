@@ -38,7 +38,7 @@
 
 **Interfaces:**
 
-- Produces: `interface SpellChange { s?: number; a?: number; i?: number; t?: number; ap?: number; max?: number; ward?: string; regen?: string }` in `src/data/types.d.ts`. `ap` is negative (-1 is 1 better). `max` is 10 when left out.
+- Produces: `interface SpellChange { s?: number; a?: number; i?: number; t?: number; ap?: number; max?: number; ward?: string; regen?: string; notMonster?: true }` in `src/data/types.d.ts`. `notMonster`: no change to a model on a big mount. `ap` is negative (-1 is 1 better). `max` is 10 when left out.
 - Produces: `spellChange(name: string): SpellChange | null` in `src/data/spell-effects.js`.
 - Produces: `effectsInPlay(army, game): ActiveEffect[]` in `src/core/rules/effects.js`: `activeEffects(game)` without spells whose `until` is `"dispelled"` and whose owner is slain (`casualtiesOf(owner, {}, game).destroyed`).
 
@@ -51,7 +51,7 @@ it.each([
   ["Daemonic Vessel", { s: 1, a: 1, ap: -1 }],
   ["The Lady's Wrath", { s: 1, ap: -1 }],
   ["Daemonic Vigour", { t: 1, i: 1 }],
-  ["Fleshy Abundance (Nurgle)", { t: 1, max: 7 }],
+  ["Fleshy Abundance (Nurgle)", { t: 1, max: 7, notMonster: true }],
   ["Fury of Khaine", { a: 1 }],
   ["Evil Sun Shinin'", { ap: -1 }],
   ["Oaken Shield", { ward: "5+" }],
@@ -65,7 +65,12 @@ it.each([
 ])("%s", (name, change) => expect(spellChange(name)).toEqual(change));
 
 it("a spell that depends on its roll, or changes no number, has none", () => {
-  for (const n of ["Toothcracker", "Trollguts", "Glittering Robe"])
+  for (const n of [
+    "Toothcracker",
+    "Trollguts",
+    "Glittering Robe",
+    "Battle Lust",
+  ])
     expect(spellChange(n)).toBeNull();
 });
 ```
@@ -73,7 +78,7 @@ it("a spell that depends on its roll, or changes no number, has none", () => {
 In `effects.test.js`, with a caster and a `"dispelled"` spell: in `effectsInPlay`; not once the caster is slain; back when that is undone. A `"turn"` spell stays when its caster is slain.
 
 - [ ] **Step 3: Run them.** `npx vitest run src/test/spell-changes.test.js src/test/effects.test.js` Expected: FAIL, `spellChange` and `effectsInPlay` aren't exported.
-- [ ] **Step 4: Implement** the type, the data, both functions, and use `effectsInPlay` in `cardContext`.
+- [ ] **Step 4: Implement** the type, the data, both functions, and use `effectsInPlay` in `cardContext`. Reword Battle Lust's short effect: `"End of turn: friendly unit gains Hatred (all) + Frenzy (+1 A if it charged: riders and crew, not mounts or beasts)."`
 - [ ] **Step 5: Run them again.** Expected: PASS.
 - [ ] **Step 6: Commit** `feat(magic): what each spell changes, and Remains in Play ends with its caster`
 
@@ -127,19 +132,20 @@ it.each([
 
 Then one test each, on real cards from `buildCombatEntries`. The first uses `hordes-of-chaos`: Chaos Warriors, great weapon S6 AP-2, joined by the Cult Magister, with Daemonic Vessel cast on him.
 
-| Test                                          | Expects                                                                      |
-| --------------------------------------------- | ---------------------------------------------------------------------------- |
-| Vessel on the caster                          | Warriors A2, great weapon S7 AP-3, Champion A3; Magister's dagger A3 S5 AP-2 |
-| the same spell from two casters               | the same numbers as from one                                                 |
-| Vessel and Daemonic Vigour                    | both applied; I5 and T5                                                      |
-| an ability named "Fury of Khaine"             | nothing changed, no `before`                                                 |
-| a spell on a joined character alone           | the unit's numbers unchanged                                                 |
-| a cavalry unit                                | rider's and steed's S and A both +1                                          |
-| a weapon with its own Strength                | its S unchanged                                                              |
-| `impactS`, `stompS`, `impactHits`, `stomp`    | unchanged                                                                    |
-| Daemonic Vigour on one unit                   | `iNum` +1, and the cards sorted by it                                        |
-| Oaken Shield, on `buildDefensiveStatsEntries` | Ward 5+ for the unit and the character, `changed: ["ward"]`                  |
-| no effects                                    | the card deep-equals today's                                                 |
+| Test                                                                             | Expects                                                                      |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Vessel on the caster                                                             | Warriors A2, great weapon S7 AP-3, Champion A3; Magister's dagger A3 S5 AP-2 |
+| the same spell from two casters                                                  | the same numbers as from one                                                 |
+| Vessel and Daemonic Vigour                                                       | both applied; I5 and T5                                                      |
+| an ability named "Fury of Khaine"                                                | nothing changed, no `before`                                                 |
+| a spell on a joined character alone                                              | the unit's numbers unchanged                                                 |
+| a cavalry unit                                                                   | rider's and steed's S and A both +1                                          |
+| Fleshy Abundance on foot, then on a character on a ridden monster (`isBigMount`) | T +1; then T unchanged                                                       |
+| a weapon with its own Strength                                                   | its S unchanged                                                              |
+| `impactS`, `stompS`, `impactHits`, `stomp`                                       | unchanged                                                                    |
+| Daemonic Vigour on one unit                                                      | `iNum` +1, and the cards sorted by it                                        |
+| Oaken Shield, on `buildDefensiveStatsEntries`                                    | Ward 5+ for the unit and the character, `changed: ["ward"]`                  |
+| no effects                                                                       | the card deep-equals today's                                                 |
 
 - [ ] **Step 2: Run them.** `npx vitest run src/test/spell-mods.test.js` Expected: FAIL, no such module.
 - [ ] **Step 3: Implement.** Change `s`, `a` and `i` on every fighter, joined character (its mount and crew too) and detachment before the rows are built, so `mergeStrength` leaves fixed-Strength weapons alone. A null value stays null. Add `ap` to `apMod`. Raise `iNum` with `i`, before `buildCombatEntries` sorts.

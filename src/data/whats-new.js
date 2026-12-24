@@ -5,8 +5,8 @@
  */
 export const WHATS_NEW = [
   {
-    title: `A Spell's Effect in the Numbers`,
-    text: `Mark a spell as cast, and its unit's card shows the old number and the new: S 6 ▸ 7. It works for 14 spells with a fixed bonus or save, such as Daemonic Vessel and Oaken Shield. Spells that depend on the casting roll still show as text.`,
+    title: `One Signature Spell`,
+    text: `Select Spells holds each Wizard to one signature spell, its lore's or its army's. Items and rules that allow more count too: Lady Élisse may take two.`,
   },
 ];
 
@@ -15,11 +15,8 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `A Remains in Play spell stops showing on unit cards when its caster is slain.`,
-  `Battle Lust says who gets Frenzy's +1 Attack: riders and crew, not mounts or beasts.`,
-  `Renegade spells show the text of your rules version: v1.5 and the drafts change what some do, such as Apotheosis, Monsoon, Toothcracker, Black Horror and Cursing Word.`,
-  `Renegade Daemons of Chaos have their own Lore of Daemons. The draft's includes Blue Fire.`,
-  `Skaven draft: the Storm Daemon casts Warp Lightning on a 9+.`,
-  `Wood Elves: Flock of Doom shows its own text, not that of the Beastmen's spell.`,
-  `Your Units shows both of a War Hydra's or Kharibdyss's Ld values: its handlers', then its own.`,
+  `Wandering Deliberations: a Slann picks its signature spells from all seven lores.`,
+  `Cloak of Po Mei: its wearer has three more spells, and may take those of Yin or of Yang.`,
+  `Grimoire of Ogvold, and the Lizardmen draft's Focus of Mystery: you can tick every spell the Wizard knows, whatever its Level.`,
+  `A mounted character with War Beasts, such as Dire Wolves, counts in their ranks and may use Look Out, Sir!`,
 ];

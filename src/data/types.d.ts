@@ -156,6 +156,12 @@ export interface SpecialRule {
   fromRound?: number;
   aliases?: string[];
   ward?: SaveValue;
+  /** A mount's, whose ward its rider has too (Altar of Khaine) */
+  wardCoversRider?: true;
+  /** The Ward save it gives a unit its model joins, one with the rule `to` if named (Altar of Khaine) */
+  joinedUnitWard?: { ward: SaveValue; to?: string };
+  /** Its models see 90° to the front, though Skirmishers (Dispersed Formation) */
+  frontArcOnly?: true;
   /** The army list gives its Ward save in brackets ("Chaos Armour (5+)") */
   wardInBrackets?: boolean;
   /** Changes to its models' characteristics (Celestial Dragon Guard: +1 WS and Ld, max 10) */
@@ -525,6 +531,9 @@ export interface UnitProfile {
   /** The rules each of its options replaces, by the option's rule name and
    * the replaced rules' ids (Chaos Marauders' Skirmishers: Close Order) */
   optionReplaces?: Record<string, string[]>;
+  /** The rules, by id, a character has on foot only (an Ogre Tyrant's Impact
+   * Hits, on a Stonehorn) */
+  lostWhenMounted?: string[];
   /** The models of one of the unit's detachments, not its own (a Beast
    * Pack's Forest Cats): its rules are the detachment's */
   detachment?: true;
@@ -566,6 +575,8 @@ export interface UnitProfile {
   mountW?: string;
   /** Places its base fills in a unit it joins (Cauldron of Blood, Screaming Bell) */
   footprint?: Footprint;
+  /** A mount whose rider sees 90° to the front, though a Skirmisher (Pegasus) */
+  frontArcOnly?: true;
   /** Units it may join though Lumbering (unit keys: "clanrats") */
   joins?: string[];
 }
@@ -574,6 +585,8 @@ export interface UnitProfile {
 export interface Footprint {
   files: number;
   ranks: number;
+  /** It may join a unit of any size, not only of Unit Strength 10+ */
+  anySize?: true;
 }
 
 /**

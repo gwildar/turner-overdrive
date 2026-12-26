@@ -4,7 +4,8 @@
  * weapon when it has nothing else
  */
 
-import { getWeapon, COMBAT_WEAPONS } from "../data/weapons.js";
+import { getWeapon } from "../data/weapons.js";
+import { weaponTables } from "../data/version-weapons.js";
 import { hasWeaponRule } from "../utils/rules.js";
 import { present } from "../utils/present.js";
 import { longestKeyIn } from "./weapons.js";
@@ -169,9 +170,10 @@ function matchRiderWeapons(unit) {
  * them matched)
  * @param {string[]} keys
  * @param {Set<string>} matched
+ * @param {string | null | undefined} version - the unit's rulesVersion
  */
-function unmatchedWeapons(keys, matched) {
-  return weaponsFromKeys(keys).filter((w) => {
+function unmatchedWeapons(keys, matched, version) {
+  return weaponsFromKeys(keys, version).filter((w) => {
     if (matched.has(w.name)) return false;
     matched.add(w.name);
     return true;
@@ -211,20 +213,25 @@ export function getChampionWeapons(unit) {
  * Crew weapons from their equipment: one per equipment string, the longest
  * weapon name it contains ("two hand weapons", not "hand weapon")
  * @param {string[]} equipmentStrings
+ * @param {string | null} [version] - the unit's rulesVersion
  */
-export function resolveCrewWeapons(equipmentStrings) {
+export function resolveCrewWeapons(equipmentStrings, version) {
+  const table = weaponTables(version).combat;
   const seen = new Set();
   return equipmentStrings
-    .map((e) => COMBAT_WEAPONS[longestKeyIn(e.toLowerCase(), COMBAT_WEAPONS)])
+    .map((e) => table[longestKeyIn(e.toLowerCase(), table)])
     .filter((w) => w && !seen.has(w.name) && seen.add(w.name));
 }
 
 /**
  * Weapons from a list of weapon keys, skipping unknown ones
  * @param {string[]} keys
+ * @param {string | null} [version] - the unit's rulesVersion
  */
-export const weaponsFromKeys = (keys) =>
-  keys.map((wKey) => getWeapon(COMBAT_WEAPONS, wKey)).filter(present);
+export const weaponsFromKeys = (keys, version) =>
+  keys
+    .map((wKey) => getWeapon(weaponTables(version).combat, wKey))
+    .filter(present);
 
 /**
  * The weapons the unit's own models fight with (rider) and its mount's.
@@ -238,11 +245,20 @@ export const weaponsFromKeys = (keys) =>
  */
 export function riderAndMountWeapons(unit, stats, crew, embedded) {
   const { weapons, matched } = matchRiderWeapons(unit);
-  let mountWeapons = unmatchedWeapons(unit.mount?.weapons ?? [], matched);
+  const version = unit.rulesVersion;
+  let mountWeapons = unmatchedWeapons(
+    unit.mount?.weapons ?? [],
+    matched,
+    version,
+  );
   if (embedded && mountWeapons.length === 0 && embedded.mountData?.weapons)
-    mountWeapons = unmatchedWeapons(embedded.mountData.weapons, matched);
+    mountWeapons = unmatchedWeapons(
+      embedded.mountData.weapons,
+      matched,
+      version,
+    );
   return {
-    riderWeapons: riderWeaponsOf(stats, weapons, crew),
+    riderWeapons: riderWeaponsOf(stats, weapons, crew, version),
     mountWeapons,
   };
 }
@@ -262,7 +278,8 @@ export function handWeaponAs(unit, weapons) {
         findRule(r.id ?? "", unit.rulesVersion)?.handWeaponBecomes,
     )
     .find(Boolean);
-  const weapon = into && getWeapon(COMBAT_WEAPONS, into);
+  const weapon =
+    into && getWeapon(weaponTables(unit.rulesVersion).combat, into);
   if (!weapon) return weapons;
   return weapons.map((w) => (w.name === "Hand Weapon" ? { ...weapon } : w));
 }
@@ -277,14 +294,17 @@ export function handWeaponAs(unit, weapons) {
  * @param {import("../data/types").UnitProfile} stats
  * @param {(import("../data/types").CombatWeapon | import("../types").ResolvedWeapon)[]} weapons
  * @param {import("../data/types").UnitProfile[]} crew
+ * @param {string | null | undefined} version - the unit's rulesVersion
  */
-function riderWeaponsOf(stats, weapons, crew) {
+function riderWeaponsOf(stats, weapons, crew, version) {
   if (stats.crewed && (stats.weapons || stats.equipment || stats.A === "-"))
     return [];
   let own = weapons;
   if (stats.crewed) {
     const crewWeapons = new Set(
-      crew.flatMap((c) => weaponsFromKeys(c.weapons || [])).map((w) => w.name),
+      crew
+        .flatMap((c) => weaponsFromKeys(c.weapons || [], version))
+        .map((w) => w.name),
     );
     own = weapons.filter((w) => !crewWeapons.has(w.name));
   }

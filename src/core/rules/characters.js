@@ -98,7 +98,8 @@ export function canBeJoined(unit) {
 
 /**
  * Whether a model is what a joining rule names: a rule it has, a magic
- * item it carries (an Elven Honour), "general", or its unit ("slayers")
+ * item it carries (an Elven Honour), "general", "close order infantry", or
+ * its unit ("slayers")
  * @param {import("../../types").Unit} u
  * @param {import("../../types").ResolvedRule[]} rules - rulesOf(u)
  * @param {string} token
@@ -108,6 +109,9 @@ function isNamed(u, rules, token) {
     rules.some((r) => r.id === token) ||
     (u.magicItems ?? []).some((i) => i.name.toLowerCase() === token) ||
     (token === "general" && Boolean(u.isGeneral)) ||
+    (token === "close order infantry" &&
+      troopTypeEntry(troopTypeOf(u))?.group === "infantry" &&
+      formationsOf(u).includes("close-order")) ||
     isUnit(u, token)
   );
 }
@@ -209,8 +213,9 @@ export function joinBlockers(char, unit) {
   // one that lets this character join it anyway (Ungrim with Slayers, a
   // Virtue of Empathy with peasants)
   // a big base (Will of the Gods, Pushed Into Battle) only joins a unit of
-  // Unit Strength 10+
-  if (char.mount?.footprint && (unit.unitStrength ?? 0) < 10)
+  // Unit Strength 10+, unless its version says any
+  const footprint = char.mount?.footprint;
+  if (footprint && !footprint.anySize && (unit.unitStrength ?? 0) < 10)
     return ["Unit Strength under 10"];
   if (charJoin.some(({ j }) => j.mayJoin?.some(unitIs))) return [];
   // a mount that may join these though Lumbering (Pushed Into Battle: the

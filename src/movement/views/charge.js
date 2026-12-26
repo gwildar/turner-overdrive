@@ -2,7 +2,7 @@
  * The Charge panel: each unit's charge range, the rules that change it,
  * and the Fear test note
  */
-import { joinedCharacters } from "../../core/rules/characters.js";
+import { hasRuleWith, joinedCharacters } from "../../core/rules/characters.js";
 import {
   randomMovement,
   extractFlyMovement,
@@ -133,6 +133,9 @@ function chargeRow(
     chips: chargeChips(u, chargeMods),
     lines: [
       ...(onChipStep ? [] : chargeLines(chargeMods)),
+      ...(u.mount?.frontArcOnly || hasRuleWith(u, "frontArcOnly")
+        ? [{ text: "90° vision arc", tint: /** @type {const} */ ("muted") }]
+        : []),
       ...(immune
         ? [
             {

@@ -1,4 +1,4 @@
-import { COMBAT_WEAPONS, RANGED_WEAPONS } from "../data/weapons.js";
+import { weaponTables } from "../data/version-weapons.js";
 import { CORE_MAGIC_ITEMS } from "../data/magic-items.js";
 import { CORE_RULES } from "../data/special-rules.js";
 import {
@@ -109,11 +109,14 @@ export function getRuleset(composition = "", versionId = null) {
   /** @type {Partial<import("../data/types").ArmyComposition>} */
   const compConfig = ARMY_COMPOSITIONS[comp] || {};
 
+  const rulesVersion = rulesVersionOf(comp, version);
+  const weapons = weaponTables(rulesVersion);
+
   /** @type {Ruleset} */
   const ruleset = {
     composition: version ? comp : "",
     version: version?.id ?? null,
-    rulesVersion: rulesVersionOf(comp, version),
+    rulesVersion,
     // Later entries win, so supplement rules replace core rules of the same id
     ruleIndex: buildRuleIndex(
       CORE_RULES,
@@ -126,16 +129,8 @@ export function getRuleset(composition = "", versionId = null) {
       ),
       CORE_MAGIC_ITEMS,
     ),
-    combatWeapons: Object.assign(
-      {},
-      COMBAT_WEAPONS,
-      ...lowestFirst.map((l) => l.combat_weapons || {}),
-    ),
-    rangedWeapons: Object.assign(
-      {},
-      RANGED_WEAPONS,
-      ...lowestFirst.map((l) => l.ranged_weapons || {}),
-    ),
+    combatWeapons: weapons.combat,
+    rangedWeapons: weapons.ranged,
     units: Object.assign({}, ...lowestFirst.map((l) => l.units || {})),
     // every version's units, the newest winning: a profile for a unit the
     // chosen version doesn't have (v1.5 has no Skaven Dregs, the drafts do)

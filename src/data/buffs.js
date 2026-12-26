@@ -152,6 +152,35 @@ export const COMMAND_BUFFS = {
       ],
     ],
   },
+  // the final Renegade versions of the two (v1.5.3.2.1)
+  "blessings of khaine-v1.5.3.2.1": {
+    target: "self",
+    until: "next-start",
+    choices: [
+      [
+        "Fury of Khaine",
+        'Extra Attacks (+1); also one friendly Khainite character or unit within 12"',
+      ],
+      [
+        "Strength of Khaine",
+        'Cleaving Blow; also one friendly Khainite character or unit within 12"',
+      ],
+      [
+        "Bloodshield of Khaine",
+        '5+ Ward save; also one friendly Khainite character or unit within 12"',
+      ],
+    ],
+  },
+  "butcher's cauldron-v1.5.3.2.1": {
+    wholeUnit: true,
+    target: "self",
+    until: "next-start",
+    choices: [
+      ["Hatred (all enemies)", "Hatred (all enemies)"],
+      ["Regeneration (5+)", "Regeneration (5+)"],
+      ["Stubborn", "Stubborn"],
+    ],
+  },
   // Entrenched until the unit moves: ended by hand (✕)
   "dig in!": {
     wholeUnit: true,

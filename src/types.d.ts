@@ -203,6 +203,8 @@ export interface Mount {
   breath: string | null;
   /** Places its base fills in a unit its rider joins; null for most. */
   footprint: Footprint | null;
+  /** Its rider sees 90° to the front, though a Skirmisher (Pegasus). */
+  frontArcOnly: boolean;
   /** Units its rider may join though it's Lumbering (unit keys). */
   mayJoin: string[];
   /** The mount's special rules, as written in the unit data. */

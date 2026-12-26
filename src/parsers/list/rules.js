@@ -279,7 +279,7 @@ function replacedByOptions(chosen, stats) {
  * The unit's special rules: its profiles' in the rules data, the options
  * its list chose, then what its gifts, its items and its rules add, less
  * what items take away
- * @param {{ unit: import("../../types").ListUnit, chosenText: string, stats: any[], magicItems: any[], ruleset: import("../resolve.js").Ruleset }} args
+ * @param {{ unit: import("../../types").ListUnit, chosenText: string, stats: any[], magicItems: any[], mounted: boolean, ruleset: import("../resolve.js").Ruleset }} args
  *   - chosenText: the rules the list chose, as text
  */
 export function specialRulesOf({
@@ -287,6 +287,7 @@ export function specialRulesOf({
   chosenText,
   stats,
   magicItems,
+  mounted,
   ruleset,
 }) {
   let rules = resolveSpecialRules(
@@ -333,10 +334,12 @@ export function specialRulesOf({
 
   // Rules items take away (Da Thinkin' Orc's 'At: no Impetuous), rules
   // another of its rules replaces (The Exile's Vow: the Knight's Vow), and
-  // those an option it took replaces (a Marauders' Skirmishers: Close Order)
+  // those an option it took replaces (a Marauders' Skirmishers: Close Order),
+  // and those it has on foot only
   const removed = new Set([
     ...magicItems.flatMap((item) => item.removesRules || []),
     ...replacedByOptions(chosen, stats),
+    ...(mounted ? (stats[0]?.lostWhenMounted ?? []) : []),
     ...rules.flatMap(
       (r) =>
         findRule(r.id ?? "", ruleset.rulesVersion)?.joinRules?.replaces ?? [],

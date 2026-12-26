@@ -10,6 +10,9 @@
  * no rule given later changes them (derive.test.js checks)
  */
 import { computeWard, computeMR, computeRegen } from "./defences.js";
+import { findRule } from "../data/special-rules.js";
+import { normaliseRuleName } from "../utils/rules.js";
+import { present } from "../utils/present.js";
 import { impactHitsOf } from "./mounts.js";
 import { computeUnitStrength } from "./unit-strength.js";
 import { fightersOf } from "./profiles.js";
@@ -42,7 +45,14 @@ export function addCombatProfile(unit) {
 export function derive(read) {
   const { magicItems, specialRules, mount } = read;
   const unit = Object.assign(read, {
-    ward: computeWard(magicItems, specialRules),
+    ward: computeWard(magicItems, [
+      ...specialRules,
+      // a mount's that covers the whole model (Altar of Khaine)
+      ...(mount?.rules ?? [])
+        .map((name) => findRule(normaliseRuleName(name), read.rulesVersion))
+        .filter((r) => r?.wardCoversRider)
+        .filter(present),
+    ]),
     regen: computeRegen(magicItems, specialRules),
     magicResistance: computeMR(magicItems, specialRules, mount),
     impactHits: impactHitsOf(read),

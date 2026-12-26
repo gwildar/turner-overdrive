@@ -11,7 +11,7 @@ import {
   START_OF_TURN_ROLLS,
   itemBuffs,
 } from "../../data/buffs.js";
-import { hasRule } from "../../utils/rules.js";
+import { hasRule, isRule } from "../../utils/rules.js";
 import { rowOf } from "../../core/views/row-view.js";
 import { renderPanel } from "../../widgets/render.js";
 import { plainLabel } from "../../utils/unit-name.js";
@@ -86,7 +86,11 @@ function abilitiesView(army, table, { title, intro }, extra = () => []) {
     id === "stupidity"
       ? !isJoined(unit.id) &&
         [unit, ...joinedTo(unit.id)].some((m) => hasRule(m, id))
-      : hasRule(unit, id);
+      : hasRule(unit, id) &&
+        // a rules version's own entry takes the place of the one of its name
+        !unit.specialRules?.some(
+          (r) => r.id && r.id !== id && table[r.id] && isRule(r, id),
+        );
   // the unit a model's chips are on (a joined character's: its unit's)
   /** @type {Map<string, string>} */
   const hostOf = new Map();

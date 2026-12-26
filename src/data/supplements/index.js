@@ -11,9 +11,12 @@
  * through getRuleset() in parsers/resolve.js.
  */
 
+import { COMBAT_WEAPONS, RANGED_WEAPONS } from "../weapons.js";
 import rlpV15 from "./rlp-v1.5.js";
 import deRenegade from "./de-renegade.js";
+import deFinal from "./de-final.js";
 import okRenegade from "./ok-renegade.js";
+import okFinal from "./ok-final.js";
 import skRenegade from "./sk-renegade.js";
 import cdRenegade from "./cd-renegade.js";
 import lmRenegade from "./lm-renegade.js";
@@ -51,11 +54,30 @@ const draft = (id, data, loreRemaps) => ({
   loreRemaps,
 });
 
+/**
+ * A draft's final version, holding only what it changes. The draft stays on
+ * offer beside it: list builders still make lists for it.
+ * @param {string} id - its version, e.g. "v1.5.3.2.1"
+ * @param {Supplement} data
+ * @param {Supplement} draftData - the draft it finishes
+ * @param {Record<string, string>} [loreRemaps]
+ * @returns {SupplementVersion}
+ */
+const final = (id, data, draftData, loreRemaps) => ({
+  id,
+  label: `${id} final`,
+  layers: [data, draftData, rlpV15],
+  loreRemaps,
+});
+
 /** @type {Record<string, SupplementVersion[]>} */
 export const SUPPLEMENT_VERSIONS = {
   "de-renegade": [
     V1_5,
     draft("v1.5.2.2", deRenegade, { naggaroth: "naggaroth-renegade" }),
+    final("v1.5.3.2.1", deFinal, deRenegade, {
+      naggaroth: "naggaroth-v1.5.3.2.1",
+    }),
   ],
   "ok-renegade": [
     {
@@ -75,6 +97,9 @@ export const SUPPLEMENT_VERSIONS = {
       ],
     },
     draft("v1.5.2.2", okRenegade, { "great-maw": "great-maw-renegade" }),
+    final("v1.5.3.2.1", okFinal, okRenegade, {
+      "great-maw": "great-maw-v1.5.3.2.1",
+    }),
   ],
   "sk-renegade": [
     V1_5,
@@ -138,10 +163,40 @@ export const VERSION_RULES = new Map(
   ),
 );
 
+/**
+ * Each rules version's weapons over the core ones, by the name
+ * rulesVersionOf gives it (read with weaponTables)
+ * @type {Map<string | null, import("../version-weapons.js").WeaponTables>}
+ */
+export const VERSION_WEAPONS = new Map(
+  Object.entries(SUPPLEMENT_VERSIONS).flatMap(([composition, versions]) =>
+    versions.map((v) => {
+      const lowestFirst = [...v.layers].reverse();
+      return [
+        rulesVersionOf(composition, v),
+        {
+          combat: Object.assign(
+            {},
+            COMBAT_WEAPONS,
+            ...lowestFirst.map((l) => l.combat_weapons ?? {}),
+          ),
+          ranged: Object.assign(
+            {},
+            RANGED_WEAPONS,
+            ...lowestFirst.map((l) => l.ranged_weapons ?? {}),
+          ),
+        },
+      ];
+    }),
+  ),
+);
+
 const supplements = [
   rlpV15,
   deRenegade,
+  deFinal,
   okRenegade,
+  okFinal,
   skRenegade,
   cdRenegade,
   lmRenegade,

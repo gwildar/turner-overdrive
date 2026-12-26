@@ -8,7 +8,8 @@ import { loadStoredArmy } from "../army.js";
 import { plainChip } from "../core/rules/step-chips.js";
 import { renderChip, escapeAttr } from "../widgets/chip.js";
 import { LORES } from "../data/spells.js";
-import { COMBAT_WEAPONS, RANGED_WEAPONS, getWeapon } from "../data/weapons.js";
+import { getWeapon } from "../data/weapons.js";
+import { weaponTables } from "../data/version-weapons.js";
 import { ARMOUR } from "../data/equipment.js";
 import { displayUnitName } from "../utils/unit-name.js";
 import { roleTags } from "../utils/roles.js";
@@ -113,9 +114,13 @@ function profileTable(lines) {
 /**
  * The ranged weapon a kit entry is, if any: it has a weapon line of its own
  * @param {string} e
+ * @param {import("../types").Unit} u - whose kit
  */
-const rangedWeaponOf = (e) =>
-  getWeapon(RANGED_WEAPONS, withoutArmyTag(e).toLowerCase()) ?? null;
+const rangedWeaponOf = (e, u) =>
+  getWeapon(
+    weaponTables(u.rulesVersion).ranged,
+    withoutArmyTag(e).toLowerCase(),
+  ) ?? null;
 
 /**
  * The longest key of a table a kit entry names ("great weapon" over
@@ -163,9 +168,10 @@ function kitChip(entry, u) {
     units: [u.name],
     inline: false,
   });
-  const weaponKey = keyIn(COMBAT_WEAPONS, entry);
+  const { combat } = weaponTables(u.rulesVersion);
+  const weaponKey = keyIn(combat, entry);
   if (weaponKey) {
-    const base = COMBAT_WEAPONS[weaponKey];
+    const base = combat[weaponKey];
     const own = (u.weapons ?? [])
       .filter((w) => w.name === base.name || w.choiceOf === base.name)
       .map((w) => ({ ...w, ap: applyApMod(w.ap, u.meleeApMod ?? 0) }));
@@ -198,7 +204,7 @@ function mountsOf(u) {
    */
   const withKit = (name, kit) => {
     const own = kit.filter(
-      (e) => !rangedWeaponOf(bare(e)) && !shooting.has(bare(e)),
+      (e) => !rangedWeaponOf(bare(e), u) && !shooting.has(bare(e)),
     );
     const pieces = own.map((e) => e.charAt(0).toUpperCase() + e.slice(1));
     return pieces.length ? `${name}: ${pieces.join(", ")}` : name;
@@ -233,7 +239,7 @@ function kitLine(u) {
   for (const e of u.kit ?? mainProfile(u)?.equipment ?? []) {
     // a crew's weapon too ("Harpoon launcher (Ogre Crew)")
     const bare = withoutBrackets(withoutArmyTag(e));
-    if (rangedWeaponOf(bare) || shooting.has(bare.toLowerCase())) continue;
+    if (rangedWeaponOf(bare, u) || shooting.has(bare.toLowerCase())) continue;
     const entry = withoutArmyTag(e);
     const chip = kitChip(entry, u);
     const id = chip?.key ?? entry.toLowerCase();
@@ -269,16 +275,15 @@ function kitLine(u) {
  * @returns {import("../data/types").RangedWeapon[]}
  */
 const shootingWeaponsOf = (u) => {
+  const { ranged } = weaponTables(u.rulesVersion);
   const breath = u.mount?.breath
-    ? (getWeapon(RANGED_WEAPONS, u.mount.breath.toLowerCase()) ?? [])
+    ? (getWeapon(ranged, u.mount.breath.toLowerCase()) ?? [])
     : [];
   const all = [breath, ...(u.shootingWeapons ?? [])]
     .flat()
     .flatMap((w) => [
       w,
-      ...(w.altProfiles ?? []).flatMap(
-        (k) => getWeapon(RANGED_WEAPONS, k) ?? [],
-      ),
+      ...(w.altProfiles ?? []).flatMap((k) => getWeapon(ranged, k) ?? []),
     ]);
   return all.filter((w, i) => all.findIndex((o) => o.name === w.name) === i);
 };

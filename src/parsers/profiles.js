@@ -130,9 +130,10 @@ function mountProfile(stats, mount, isRiddenMonster, fightingMount) {
 /**
  * How one of them fights, from its profile
  * @param {import("../data/types").UnitProfile} p
+ * @param {string | null | undefined} version - the unit's rulesVersion
  * @returns {import("../types").CrewProfile}
  */
-const crewProfile = (p) => ({
+const crewProfile = (p, version) => ({
   // companions: how many ("Hound of Orion (x2)")
   name: (p.count ?? 1) > 1 ? `${p.Name} (x${p.count})` : p.Name,
   i: p.I,
@@ -140,8 +141,8 @@ const crewProfile = (p) => ({
   s: p.S,
   a: p.A,
   weapons: p.weapons?.length
-    ? weaponsFromKeys(p.weapons)
-    : resolveCrewWeapons(p.equipment || []),
+    ? weaponsFromKeys(p.weapons, version)
+    : resolveCrewWeapons(p.equipment || [], version),
   beast: isMountLine(p),
 });
 
@@ -149,13 +150,13 @@ const crewProfile = (p) => ({
  * Everyone fighting alongside the unit's own models: the beast of a crewed
  * unit (when it has its own weapons), crew profiles (chariot crew, war
  * machine crew), and the crew of a ridden monster (Cauldron of Blood).
- * @param {import("../data/types").UnitProfile} stats
+ * @param {import("../types").Unit} unit
  * @param {import("../data/types").UnitProfile[]} crew
- * @param {import("../types").Mount | null} mount
  * @param {boolean} isRiddenMonster
  * @returns {import("../types").CrewProfile[]}
  */
-function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
+function unitCrewProfiles(unit, crew, isRiddenMonster) {
+  const stats = unit.stats[0];
   const beastFights =
     stats.crewed &&
     (stats.weapons || stats.equipment) &&
@@ -165,8 +166,8 @@ function unitCrewProfiles(stats, crew, mount, isRiddenMonster) {
     ...(beastFights ? [stats] : []),
     ...crew,
     // the crew a ridden chariot or monster carries (a Cauldron of Blood's)
-    ...((isRiddenMonster && mount?.crew) || []),
-  ].map(crewProfile);
+    ...((isRiddenMonster && unit.mount?.crew) || []),
+  ].map((p) => crewProfile(p, unit.rulesVersion));
 }
 
 /** Magic weapon markers for a weapon with Magical Attacks */
@@ -326,7 +327,7 @@ export function fightersOf(unit) {
     })),
     // named on the card only beside its champions
     riderFighter(unit, rider, champions.length > 0),
-    ...unitCrewProfiles(stats, crew, mount, isRiddenMonster).map((c) => ({
+    ...unitCrewProfiles(unit, crew, isRiddenMonster).map((c) => ({
       role: /** @type {const} */ ("crew"),
       ...c,
     })),

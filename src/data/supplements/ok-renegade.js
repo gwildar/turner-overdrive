@@ -7,6 +7,9 @@ import { legacyWith } from "./legacy-with.js";
 // the draft's Ogre Kingdoms Charge in place of the legacy Ogre Charge
 const OK_CHARGE = { replace: { "Ogre Charge": "Ogre Kingdoms Charge" } };
 
+// what a Tyrant or Bruiser has on foot only
+const ON_FOOT = ["impact hits", "bull charge", "ogre-kingdoms-charge"];
+
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
@@ -15,6 +18,16 @@ const SUPPLEMENT = {
       replace: { "Ogre Charge": "Ogre Kingdoms Charge" },
       add: ["Ogre Club", "Vanguard"],
       optionalRules: ["Ambushers", "Scouts"],
+      fields: {
+        // as its rule: a mounted Hunter has the mount's instead
+        "Impact-Hits": undefined,
+        lostWhenMounted: [
+          "impact hits",
+          "ogre-kingdoms-charge",
+          "move through cover",
+          "running with the pack",
+        ],
+      },
     }),
     // Firebelly: Ogre Kingdoms Charge replaces Ogre Charge
     "firebelly-renegade": legacyWith("firebelly", OK_CHARGE),
@@ -41,7 +54,7 @@ const SUPPLEMENT = {
         AS: "6",
         Name: "Tyrant",
         as: 6,
-        "Impact-Hits": "2",
+        lostWhenMounted: ON_FOOT,
         rules: [
           "Armour Bane (1)",
           "Bull Charge",
@@ -71,7 +84,7 @@ const SUPPLEMENT = {
         AS: "6",
         Name: "Bruiser",
         as: 6,
-        "Impact-Hits": "2",
+        lostWhenMounted: ON_FOOT,
         rules: [
           "Armour Bane (1)",
           "Bull Charge",
@@ -462,6 +475,8 @@ const SUPPLEMENT = {
           AS: "5",
           Name: "Thundertusk",
           Stomps: "D3+1",
+          weapons: ["great tusks"],
+          equipment: ["Great tusks", "Sphere of Frost-wreathed Ice"],
         },
         {
           A: "4",
@@ -528,6 +543,8 @@ const SUPPLEMENT = {
           AS: "4",
           Name: "Stonehorn",
           "Impact-Hits": "D6+1",
+          weapons: ["horns of stone"],
+          equipment: ["Horns of stone"],
         },
         {
           A: "4",
@@ -544,6 +561,28 @@ const SUPPLEMENT = {
         },
       ],
     },
+
+    // the beasts as a character's mount: Howdah, so a Toughness and 5 Wounds
+    // of their own
+    "stonehorn-renegade": legacyWith("stonehorn", {
+      add: ["Howdah", "Ogre Club", "Stomp Attacks (D3)"],
+      fields: { T: "6", W: "5", Stomps: "D3" },
+    }),
+    "thundertusk-renegade": legacyWith("thundertusk", {
+      remove: ["Swiftstride"],
+      replace: { "Stomp Attacks (3)": "Stomp Attacks (D3+1)" },
+      add: ["Howdah", "Ogre Club", "Smooth Ride", "Strike Last"],
+      fields: {
+        T: "6",
+        W: "5",
+        Stomps: "D3+1",
+        equipment: [
+          "Great tusks",
+          "Sphere of Frost-wreathed Ice",
+          "heavy armour",
+        ],
+      },
+    }),
   },
 
   specialRules: [
@@ -743,13 +782,18 @@ const SUPPLEMENT = {
       points: 90,
       effect:
         'Instead of attacking normally, may make a Thunderstrike: place a 3" blast template over the centre of an engaged enemy unit (no To Hit roll); models under it risk being hit.',
-      rules: [],
+      rules: [
+        "Armour Bane (1)",
+        "Magical Attacks",
+        "Requires Two Hands",
+        "Strike Last",
+      ],
       notes: [
         'Instead of its attacks, it may make a Thunderstrike: a 3" blast template on an engaged enemy unit.',
       ],
       phases: ["combat"],
-      s: "S",
-      ap: "—",
+      s: "S+2",
+      ap: "-2",
     },
     {
       name: "Gut Maw",
@@ -780,6 +824,19 @@ const SUPPLEMENT = {
     },
   ],
   ranged_weapons: {
+    "scraplauncher catapult": {
+      name: "Scraplauncher Catapult",
+      range: '12"-48"',
+      s: "3(4)",
+      ap: "-(-2)",
+      rules: [
+        'Bombardment (5" blast)',
+        "Cumbersome",
+        "Deluge of Sharp Instruments",
+        "Indirect Fire",
+      ],
+      noBS: true,
+    },
     "harpoon launcher": {
       name: "Harpoon Launcher",
       range: '36"',

@@ -229,6 +229,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     chosenText: chosenRulesTextOf(u),
     stats,
     magicItems,
+    mounted: Boolean(u.mount),
     ruleset,
   });
   const mount = u.mount ? resolveMount(u.mount, ruleset) : null;

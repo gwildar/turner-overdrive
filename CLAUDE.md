@@ -13,24 +13,25 @@ A snapshot of [tow.whfb.app](https://tow.whfb.app) (the Warhammer: The Old World
 
 If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The crawl takes about 50 minutes at 1 request per second, so ask before starting it. Afterwards, `npm run upload:rules` copies it to the private R2 bucket the `rules` check reads (needs `npx wrangler login`). The snapshot is Games Workshop's content: never commit it or copy large parts of it into the repo.
 
-## Rules versions: three, kept apart
+## Rules versions: kept apart
 
-An army is played under one of three rules versions. Each has its own source and its own data:
+An army is played under one of these rules versions. Each has its own source and its own data:
 
 | Version              | Source                                      | Data                                                                  |
 | -------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
 | Legacy (the default) | [tow.whfb.app](https://tow.whfb.app)        | `src/data/units/`, `src/data/special-rules/` and the other core files |
 | Renegade v1.5        | the Renegade Legacy Pack PDF (Square Based) | `src/data/supplements/rlp-v1.5.js`                                    |
 | Renegade drafts      | Google Docs, one for each army              | `src/data/supplements/<army>-renegade.js`                             |
+| Renegade finals      | Google Docs, one for each army              | `src/data/supplements/<army>-final.js`                                |
 
-- **Layers:** a draft falls back to v1.5, and v1.5 falls back to legacy. `SUPPLEMENT_VERSIONS` in `src/data/supplements/index.js` lists the versions each Renegade composition offers. The player chooses one in Settings, and `getRuleset(composition, version)` in `src/parsers/resolve.js` builds the data for it. A legacy army always gets the legacy data alone.
+- **Layers:** a final holds only what it changes from its draft and falls back to it, a draft falls back to v1.5, and v1.5 falls back to legacy. A final sits beside its draft in the picker: the army builders still make lists for the drafts. `SUPPLEMENT_VERSIONS` in `src/data/supplements/index.js` lists the versions each Renegade composition offers. The player chooses one in Settings, and `getRuleset(composition, version)` in `src/parsers/resolve.js` builds the data for it. A legacy army always gets the legacy data alone.
 - **Keep them apart:** a rule, unit or item that differs between versions goes in that version's file, never in the legacy data. A Renegade unit has its own entry (`war-hydra-renegade`), and a Renegade rule its own id where its name is a legacy rule's.
 - **Sources of truth:**
   - The `~/tow-rules/` snapshot covers legacy only. Its army pages don't give every unit's special rules: a unit's page does (`https://tow.whfb.app/_next/data/{buildId}/unit/{slug}.json`, with `buildId` from `meta.json`).
   - The Renegade drafts are Google Docs: read them with the Google Docs connector (`read_doc`, with the document id from the link). The [index of all drafts](https://docs.google.com/document/d/16kAE-p_CWbsH0XatDPuRao6TngSw-KSweUnJa81kOXE/edit) links each army's latest draft:
-    - [Dark Elves](https://docs.google.com/document/d/1DxVMfxgaDnemxkmqxatHZwGNv0i1rRoekbsmVKgmRmA/edit) v1.5.2.2
+    - [Dark Elves](https://docs.google.com/document/d/1DxVMfxgaDnemxkmqxatHZwGNv0i1rRoekbsmVKgmRmA/edit) v1.5.2.2, and the [final](https://docs.google.com/document/d/1bBIh_5iF_xPgQOMYukj0gz_Q5OaLf7I5NpWYoYnoQtQ/edit) v1.5.3.2.1
     - [Skaven](https://docs.google.com/document/d/1QAt19do6rdvZgE8E6wLxUBkxfLBwdWYncAiof01vFHQ/edit) v1.5.2.2
-    - [Ogre Kingdoms](https://docs.google.com/document/d/1MaoPo4ytwOQLUdWPopfVpfBt7_qC_UZD6EX7xO6Ysag/edit) v1.5.2.2
+    - [Ogre Kingdoms](https://docs.google.com/document/d/1MaoPo4ytwOQLUdWPopfVpfBt7_qC_UZD6EX7xO6Ysag/edit) v1.5.2.2, and the [final](https://docs.google.com/document/d/1VgWX6gYlYBYgSPPPWsuJrGVhPPCT2FqZ7_JO_UxYsjs/edit) v1.5.3.2.1
     - [Chaos Dwarfs](https://docs.google.com/document/d/1ffg5nPSrhOhMSmX2vTs6_WXOCEwmxA5Hjwy8MdPFXS0/edit) v1.5.2.2
     - [Daemons of Chaos](https://docs.google.com/document/d/1PqK0inmbov-jpfeOoUq563v1IjsVNRShfnH_WM9mpYk/edit) (hotfix)
     - [Lizardmen](https://docs.google.com/document/d/10JbMnZzdadz5bT8WrTIcFzWilhbRWy-chHc6XLf9w4o/edit) v1.5.2.2

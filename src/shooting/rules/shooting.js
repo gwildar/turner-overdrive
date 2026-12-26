@@ -3,7 +3,8 @@
  */
 import { hasWeaponRule, canShoot, ruleKey } from "../../utils/rules.js";
 import { mergeDuplicates } from "../../utils/merge-duplicates.js";
-import { RANGED_WEAPONS, getWeapon } from "../../data/weapons.js";
+import { getWeapon } from "../../data/weapons.js";
+import { weaponTables } from "../../data/version-weapons.js";
 import { hasChip } from "../../core/rules/step-chips.js";
 import { joinedCharacters } from "../../core/rules/characters.js";
 
@@ -102,8 +103,9 @@ function unitShootingEntries(u) {
   };
   const entries = [];
 
+  const { ranged } = weaponTables(u.rulesVersion);
   const breath = u.mount?.breath
-    ? getWeapon(RANGED_WEAPONS, u.mount.breath.toLowerCase())
+    ? getWeapon(ranged, u.mount.breath.toLowerCase())
     : null;
   if (breath) entries.push({ ...base, bs: null, weapon: breath });
 
@@ -122,7 +124,7 @@ function unitShootingEntries(u) {
     });
     entries.push(entryFor(weapon));
     for (const altKey of weapon.altProfiles || []) {
-      const alt = getWeapon(RANGED_WEAPONS, altKey);
+      const alt = getWeapon(ranged, altKey);
       if (alt && !seen.has(alt.name)) {
         seen.add(alt.name);
         entries.push(entryFor(alt));

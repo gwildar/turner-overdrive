@@ -525,6 +525,9 @@ export interface UnitProfile {
   /** The rules each of its options replaces, by the option's rule name and
    * the replaced rules' ids (Chaos Marauders' Skirmishers: Close Order) */
   optionReplaces?: Record<string, string[]>;
+  /** The rules, by id, a character has on foot only (an Ogre Tyrant's Impact
+   * Hits, on a Stonehorn) */
+  lostWhenMounted?: string[];
   /** The models of one of the unit's detachments, not its own (a Beast
    * Pack's Forest Cats): its rules are the detachment's */
   detachment?: true;
@@ -574,6 +577,8 @@ export interface UnitProfile {
 export interface Footprint {
   files: number;
   ranks: number;
+  /** It may join a unit of any size, not only of Unit Strength 10+ */
+  anySize?: true;
 }
 
 /**

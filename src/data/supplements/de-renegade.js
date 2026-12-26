@@ -2,10 +2,15 @@
  * Dark Elves Renegades supplement data.
  * Draft v1.5.2.2 — community supplement.
  */
+import { legacyWith } from "./legacy-with.js";
 
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
+    // Manticore: +2 Toughness, not +1
+    "manticore-dark-elves-renegade": legacyWith("manticore-dark-elves", {
+      fields: { T: "(+2)" },
+    }),
     "cauldron-of-blood-renegade": [
       {
         A: "-",
@@ -810,6 +815,18 @@ const SUPPLEMENT = {
       rules: ["Magical Attacks"],
       notes: ["A model it wounds has -1 Toughness (min 1) for the game."],
       phases: ["combat"],
+      s: "S+1",
+      ap: "-1",
+    },
+    {
+      name: "Black Dragon Egg",
+      singleUse: true,
+      type: "enchanted-item",
+      points: 35,
+      effect:
+        "Single use. During the Command sub-phase, the bearer may consume it. Until your next Command sub-phase, the model has T6 (cannot be further improved) and gains noxious breath (-1 WS, no armour saves permitted).",
+      phases: ["strategy", "combat"],
+      subPhases: ["command"],
     },
     {
       name: "Cold-Blooded Banner",
@@ -850,6 +867,14 @@ const SUPPLEMENT = {
     },
   ],
   ranged_weapons: {
+    "petrifying gaze": {
+      name: "Petrifying Gaze",
+      range: '18"',
+      s: "2",
+      ap: "—",
+      rules: ["Magical Attacks", "Multiple Shots (D3)", "Multiple Wounds (D3)"],
+      notes: ["Wounds against Initiative, not Toughness. No armour saves."],
+    },
     "ravager harpoon": {
       name: "Ravager Harpoon",
       range: '24"',

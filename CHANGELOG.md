@@ -3,6 +3,14 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.52.1 (2026-12-26)
+
+### Fixes
+
+- Renegade Stonehorn: its optional Ogre Crew fights and shoots when the list takes it, on Stonehorn Riders and as a character's mount.
+- Renegade Thundertusk: as a character's mount, it has its Ogre Crew.
+- Renegade v1.5: a Dark Elf Manticore gives its rider +2 Toughness, not +1.
+
 ## 5.52.0 (2026-12-26)
 
 ### New

@@ -23,6 +23,9 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Renegade Stonehorn: its optional Ogre Crew fights and shoots when the list takes it, on Stonehorn Riders and as a character's mount.`,
+  `Renegade Thundertusk: as a character's mount, it has its Ogre Crew.`,
+  `Renegade v1.5: a Dark Elf Manticore gives its rider +2 Toughness, not +1.`,
   `Renegade Cauldron of Blood: its rider has the Altar of Khaine's 5+ Ward save in the draft and the final, and the unit it joins a 6+ (in the final, only a Khainite unit).`,
   `Dark Elves draft: corrected the Manticore's Toughness, Whip of Agony, Black Dragon Egg and Petrifying Gaze.`,
   `Ogre Kingdoms draft: corrected the Stonehorn and Thundertusk as mounts, the rules a character loses when mounted, Thundermace and the Scraplauncher.`,

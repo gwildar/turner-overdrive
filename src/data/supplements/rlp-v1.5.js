@@ -398,7 +398,7 @@ const SUPPLEMENT = {
         optionalRules: [],
       },
     ],
-    "manticore-renegade": [
+    "manticore-dark-elves-renegade": [
       {
         A: "4",
         I: "5",

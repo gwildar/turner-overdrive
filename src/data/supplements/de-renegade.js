@@ -667,6 +667,8 @@ const SUPPLEMENT = {
         "This model has a 5+ Ward save against any wounds suffered. Any unit joined by this model gains a 6+ Ward save against any wounds suffered.",
       phases: ["choose-fight", "shoot"],
       ward: "5+",
+      wardCoversRider: true,
+      joinedUnitWard: { ward: "6+" },
       // a Death Hag on her Cauldron, a heavy chariot, may still join these
       joinRules: { mayJoin: ["witch-elves"] },
     },

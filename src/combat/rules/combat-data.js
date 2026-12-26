@@ -1,4 +1,8 @@
-import { joinedCharacters, hasRuleWith } from "../../core/rules/characters.js";
+import {
+  joinedCharacters,
+  hasRuleWith,
+  rulesOf,
+} from "../../core/rules/characters.js";
 import { hasRule, normaliseRuleName } from "../../utils/rules.js";
 import { isBigMount, mountedTW } from "../../parsers/mounts.js";
 import { companionsOf } from "../../parsers/unit-strength.js";
@@ -19,7 +23,7 @@ import {
   castingExtrasOf,
 } from "../../magic/rules/combat-spells.js";
 import { blessingOf, wardWithBlessing } from "./blessing.js";
-import { withSpells } from "./spell-mods.js";
+import { betterSave, withSpells } from "./spell-mods.js";
 import { effectsInPlay } from "../../core/rules/effects.js";
 import { findRule } from "../../data/special-rules.js";
 import {
@@ -308,6 +312,18 @@ function joinedCharacterProfile(char, host, army, game) {
 }
 
 /**
+ * The Ward save a joined character's rules give its unit (an Altar of
+ * Khaine's 6+)
+ * @param {import("../../types").Unit} char
+ * @param {import("../../types").Unit} unit
+ */
+const wardFrom = (char, unit) =>
+  rulesOf(char).find(
+    ({ joinedUnitWard: w }) =>
+      w && (!w.to || rulesOf(unit).some((r) => r.id === w.to)),
+  )?.joinedUnitWard?.ward;
+
+/**
  * A unit's defences: T and W (a ridden monster's, combined), armour save,
  * ward (with the Blessing), regeneration, Ld, Evasive and its big mount.
  * Magic Resistance is the best (most negative) of anyone in it while they
@@ -326,18 +342,19 @@ export function defenceOf(unit, joined, army, game) {
     parseInt(stats?.W ?? "") || 0,
     mount,
   );
+  const alive = joined.filter((c) => !casualtiesOf(c, {}, game).destroyed);
   const mr = Math.min(
     0,
-    ...[
-      unit,
-      ...joined.filter((c) => !casualtiesOf(c, {}, game).destroyed),
-    ].map((u) => parseInt(u.magicResistance ?? "0") || 0),
+    ...[unit, ...alive].map((u) => parseInt(u.magicResistance ?? "0") || 0),
   );
   return {
     t: isRiddenMonster ? `${tw.t}` : stats?.T || "?",
     w: isRiddenMonster ? `${tw.w}` : stats?.W || "?",
     as: withOtherSaves(unit),
-    ward: wardWithBlessing(army, unit, game),
+    ward: alive.reduce(
+      (own, c) => betterSave(own, wardFrom(c, unit)),
+      wardWithBlessing(army, unit, game),
+    ),
     regen: unit.regen ?? null,
     mr: mr !== 0 ? `${mr}` : null,
     ld: unitLdLabel(unit),

@@ -234,6 +234,7 @@ const UNITS = {
       Ld: "-",
       WS: "3",
       Name: "Pegasus",
+      frontArcOnly: true,
       Fly: "10",
       rules: ["Counter Charge", "First Charge", "Fly (10)", "Swiftstride"],
       equipment: ["hand weapon"],

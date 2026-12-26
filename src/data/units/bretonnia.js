@@ -346,6 +346,7 @@ const UNITS = {
       Ld: "-",
       WS: "3",
       Name: "Barded Pegasus",
+      frontArcOnly: true,
       Fly: "10",
       armourMod: 1,
       rules: ["Counter Charge", "First Charge", "Fly (10)", "Swiftstride"],

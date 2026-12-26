@@ -917,6 +917,7 @@ const RULES = [
     id: "dispersed formation",
     displayName: "Dispersed Formation",
     aliases: ["dispersed formation,"],
+    frontArcOnly: true,
     description:
       'Skirmish coherency is 3" (not 1"). Unlike other Skirmishers, has a 90° front vision arc, not 360°.',
     phases: [],

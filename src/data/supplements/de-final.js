@@ -21,31 +21,31 @@ const HATES_ALL = {
 };
 const NOT_MURDEROUS = { remove: ["Murderous"] };
 
-const CAULDRON_RULES = [
-  "Altar of Khaine",
-  // by id: a mount's rules find their Command ability by it
-  "blessings of khaine-v1.5.3.2.1",
+// what both altars have, the Cauldron and the Shrine
+const ALTAR_RULES = [
   "Close Order",
   "Elven Reflexes",
-  "Frenzy",
-  "Hatred (High Elves)",
   "Impact Hits (D6+1)",
   "Large Target",
   "Magic Resistance (-1)",
   "Terror",
+];
+
+const CAULDRON_RULES = [
+  ...ALTAR_RULES,
+  "Altar of Khaine",
+  // by id: a mount's rules find their Command ability by it
+  "blessings of khaine-v1.5.3.2.1",
+  "Frenzy",
+  "Hatred (High Elves)",
   "Will of the Gods",
 ];
 
 const SHRINE_RULES = [
+  ...ALTAR_RULES,
   "Aura of Agony",
-  "Close Order",
-  "Elven Reflexes",
-  "Impact Hits (D6+1)",
   "Impetuous",
-  "Large Target",
-  "Magic Resistance (-1)",
   "Poisoned Attacks",
-  "Terror",
 ];
 
 // its two profiles, ranged and combat; lists may still name the gaze it
@@ -142,6 +142,10 @@ const SUPPLEMENT = {
     }),
     "dark-riders-renegade": legacyWith("dark-riders", {
       optionalRules: ["Fire & Flee", "Reserve Move", "Scouts"],
+    }),
+
+    "dark-pegasus-renegade": legacyWith("dark-pegasus", {
+      fields: { frontArcOnly: true },
     }),
 
     // a unit of its own, or a Death Hag's mount
@@ -265,6 +269,8 @@ const SUPPLEMENT = {
         "This model has a 5+ Ward save against any wounds. A Khainite unit it joins has a 6+ Ward save against any wounds.",
       phases: ["choose-fight", "shoot"],
       ward: "5+",
+      wardCoversRider: true,
+      joinedUnitWard: { ward: "6+", to: "khainite" },
     },
     {
       // its own id: the abilities recorded on the Command step go by it
@@ -311,7 +317,7 @@ const SUPPLEMENT = {
       displayName: "Hidden",
       aliases: ["hidden"],
       description:
-        "Before deployment, you may hide the Assassin in a friendly Dark Elf infantry unit of Unit Strength 5+ (not Harpies; a Khainite unit may hide one). Until revealed, they can't use special rules or magic items. Reveal them in any Start of Turn sub-phase or at the start of any Combat phase. They're lost if the unit is destroyed or flees the battlefield first. Can't be the General.",
+        "Before deployment, you may hide the Assassin in a friendly Dark Elf infantry unit of Unit Strength 5+ (not Harpies; a Khainite unit may hide one). Until revealed, they can't use special rules or magic items. Reveal them at a Start of Turn or when a Combat phase begins (either player's). They're lost if the unit is destroyed or flees the battlefield first. Can't be the General.",
       phases: ["start-of-turn", "choose-fight"],
     },
     {

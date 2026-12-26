@@ -2,6 +2,7 @@ import {
   joinedCharacters,
   joinBlockers,
   canBeJoined,
+  rulesOf,
 } from "../core/rules/characters.js";
 import {
   getCharacterAssignments,
@@ -357,15 +358,40 @@ function renderRankChips(unit) {
 }
 
 /**
- * A unit's row: its troop type and rank rules, items, "+ Add character",
+ * The unit's rules that only let characters with the same rule join it
+ * (Khainite, Loner), when one of the army's doesn't have it; none for a
+ * unit no one joins, or one that names its own (Flagellants)
+ * @param {import("../types").Unit} unit
+ * @param {import("../types").Unit[]} characters - all the army's
+ * @returns {import("../widgets/types").Line[]}
+ */
+function joinLimitLines(unit, characters) {
+  const rules = rulesOf(unit);
+  if (!canBeJoined(unit) || rules.some((r) => r.joinRules?.admits)) return [];
+  return rules
+    .filter(
+      (r) =>
+        (r.joining === "unit" || r.joining === "both") &&
+        characters.some((c) => !rulesOf(c).some((own) => own.id === r.id)),
+    )
+    .map((r) => ({
+      text: `<span data-join-limit>${r.displayName}: only characters with this rule may join</span>`,
+      tint: "muted",
+    }));
+}
+
+/**
+ * A unit's row: its troop type and rank rules, who may join, items, "+ Add character",
  * its formation (the switch, width, the block as dots, its Rank Bonus),
  * then the characters with it
  * @param {import("../types").Unit} unit
  * @param {import("../types").Unit[]} assignedChars
- * @param {string} addCharacter - the unit's "+ Add character" control
+ * @param {object} p
+ * @param {string} p.addCharacter - the unit's "+ Add character" control
+ * @param {import("../widgets/types").Line[]} p.limits - who may join it
  * @returns {import("../widgets/types").RowView}
  */
-function unitRow(unit, assignedChars, addCharacter) {
+function unitRow(unit, assignedChars, { addCharacter, limits }) {
   const formation = formationOf(
     unit,
     assignedChars,
@@ -386,6 +412,7 @@ function unitRow(unit, assignedChars, addCharacter) {
       ...(chips
         ? [{ text: `<span class="flex gap-1.5 flex-wrap">${chips}</span>` }]
         : []),
+      ...limits,
       ...itemLines(unit),
     ],
     bands: [
@@ -433,11 +460,10 @@ export function renderUnitAssignmentScreen(army) {
             colour: "phase",
             title: "Units",
             rows: regularUnits.map((unit) =>
-              unitRow(
-                unit,
-                joinedTo(unit.id),
-                renderAddCharacter(unit, characters, unitOf),
-              ),
+              unitRow(unit, joinedTo(unit.id), {
+                addCharacter: renderAddCharacter(unit, characters, unitOf),
+                limits: joinLimitLines(unit, characters),
+              }),
             ),
           })}</div>
         `,

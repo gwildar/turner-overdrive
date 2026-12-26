@@ -2,7 +2,7 @@
 
 exports[`bretonnian-exiles > the opponent's turn 1`] = `
 "## strategy 679f187b7aaac37e
-## movement 93c36b28c8314cfb
+## movement a4ff3b9d983f25d8
 ## shooting bd5d2b35e791ab00
 ## combat 7cb0f91aab944441
 ## scoring cff5a7bb0fbc9607"
@@ -13,7 +13,7 @@ exports[`bretonnian-exiles > your turn 1`] = `
 ## strategy / command 889cb8e196f08413
 ## strategy / conjuration fb803400607dd0b1
 ## strategy / rally 1c0a2806e70dccf0
-## movement / declare-charges 71bec11d34a1ab58
+## movement / declare-charges 5d66689ee7d59887
 ## movement / compulsory-moves 0aa8b254951cd654
 ## movement / remaining-moves 09334e5221ceeb8c
 ## shooting / shoot f230390c3ca095ce

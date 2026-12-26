@@ -156,6 +156,12 @@ export interface SpecialRule {
   fromRound?: number;
   aliases?: string[];
   ward?: SaveValue;
+  /** A mount's, whose ward its rider has too (Altar of Khaine) */
+  wardCoversRider?: true;
+  /** The Ward save it gives a unit its model joins, one with the rule `to` if named (Altar of Khaine) */
+  joinedUnitWard?: { ward: SaveValue; to?: string };
+  /** Its models see 90° to the front, though Skirmishers (Dispersed Formation) */
+  frontArcOnly?: true;
   /** The army list gives its Ward save in brackets ("Chaos Armour (5+)") */
   wardInBrackets?: boolean;
   /** Changes to its models' characteristics (Celestial Dragon Guard: +1 WS and Ld, max 10) */
@@ -569,6 +575,8 @@ export interface UnitProfile {
   mountW?: string;
   /** Places its base fills in a unit it joins (Cauldron of Blood, Screaming Bell) */
   footprint?: Footprint;
+  /** A mount whose rider sees 90° to the front, though a Skirmisher (Pegasus) */
+  frontArcOnly?: true;
   /** Units it may join though Lumbering (unit keys: "clanrats") */
   joins?: string[];
 }

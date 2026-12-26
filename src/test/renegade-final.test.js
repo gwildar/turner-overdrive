@@ -3,7 +3,9 @@
  * over their drafts: what each changes, as an imported list shows it
  */
 import { describe, it, expect, beforeEach } from "vitest";
-import { defined } from "./typed.js";
+import { defined, findAll } from "./typed.js";
+import { getApp } from "./helpers.js";
+import { renderUnitAssignmentScreen } from "../screens/unit-assignment.js";
 import { parseArmyList } from "../army.js";
 import { saveSupplementVersion, currentGame } from "../state.js";
 import {
@@ -18,6 +20,8 @@ import { LORES } from "../data/spells.js";
 import { COMMAND_BUFFS } from "../data/buffs.js";
 import { supplementVersions } from "../data/supplements/index.js";
 import { joinBlockers } from "../core/rules/characters.js";
+import { defenceOf } from "../combat/rules/combat-data.js";
+import { chargeView } from "../movement/views/charge.js";
 import { formationsOf } from "../core/rules/formations.js";
 import { renderCommandAbilities } from "../steps/views/effects-panels.js";
 import { shootingRows } from "../shooting/rules/shooting.js";
@@ -292,12 +296,64 @@ describe("Dark Elves final: joining", () => {
     expect(joinBlockers(hag, warriors)).toEqual([]);
   });
 
+  it.each([
+    [
+      FINAL,
+      "witch-elves",
+      ["Khainite: only characters with this rule may join"],
+    ],
+    [FINAL, "dark-elf-warriors", []],
+    [DRAFT, "witch-elves", ["Loner: only characters with this rule may join"]],
+  ])("%s: the Formations page says who may join %s", (v, id, says) => {
+    const army = read("de-renegade", [{ id: "dark-elf-dreadlord" }, { id }], v);
+    army.units[0].category = "characters";
+    renderUnitAssignmentScreen(army);
+    expect(
+      findAll(getApp(), "[data-join-limit]").map((el) => el.textContent),
+    ).toEqual(says);
+  });
+
   it("a Cauldron joins any Close Order infantry, however few", () => {
     const { onCauldron, witches, warriors, riders, corsairs } = units();
     expect(joinBlockers(onCauldron, witches)).toEqual([]);
     expect(joinBlockers(onCauldron, warriors)).toEqual([]);
     expect(joinBlockers(onCauldron, riders)).not.toEqual([]);
     expect(joinBlockers(onCauldron, corsairs)).not.toEqual([]);
+  });
+
+  it.each([
+    [FINAL, "witch-elves", "6+"],
+    [FINAL, "dark-elf-warriors", null], // not Khainite
+    [DRAFT, "witch-elves", "6+"],
+    ["v1.5", "witch-elves", null],
+  ])("%s: %s with a Cauldron of Blood have a Ward of %s", (v, id, ward) => {
+    const army = read(
+      "de-renegade",
+      [{ id: "death-hag", ...riding("Cauldron of Blood") }, { id }],
+      v,
+    );
+    const [hag, unit] = army.units;
+    const game = currentGame();
+    expect(defenceOf(unit, [hag], army, game).ward).toBe(ward);
+    expect(defenceOf(unit, [], army, game).ward).toBeNull();
+    // the altar's own 5+ covers its rider
+    expect(hag.ward).toBe(v === "v1.5" ? null : "5+");
+  });
+
+  it("legacy: a Cauldron of Blood gives no Ward", () => {
+    const army = parseArmyList(
+      /** @type {any} */ ({
+        name: "Test",
+        army: "dark-elves",
+        core: [
+          { id: "death-hag.1", name_en: "Hag", ...riding("Cauldron of Blood") },
+          { id: "witch-elves.1", name_en: "Witch Elves", strength: 20 },
+        ],
+      }),
+    );
+    const [hag, unit] = army.units;
+    expect(hag.ward).toBeNull();
+    expect(defenceOf(unit, [hag], army, currentGame()).ward).toBeNull();
   });
 
   it("the draft's still needs Unit Strength 10", () => {
@@ -470,5 +526,41 @@ describe("the finals' rules, spells and items", () => {
           resolveStats(key, null, getRuleset(comp, FINAL)).length,
           key,
         ).toBeGreaterThan(0);
+  });
+});
+
+describe("Declare Charges: a 90° vision arc", () => {
+  /** @param {import("../types").Army} army */
+  const lines = (army) =>
+    (chargeView(army)?.rows ?? []).flatMap((r) =>
+      (r.lines ?? []).map((l) => l.text),
+    );
+  /** @param {string} army @param {Record<string, any>} unit */
+  const legacy = (army, unit) =>
+    parseArmyList(
+      /** @type {any} */ ({
+        name: "Test",
+        army,
+        core: [{ name_en: unit.id, strength: 3, ...unit, id: `${unit.id}.1` }],
+      }),
+    );
+
+  it.each([
+    ["kingdom-of-bretonnia", { id: "baron", ...riding("Barded Pegasus") }],
+    ["kingdom-of-bretonnia", { id: "pegasus-knights" }],
+    ["empire-of-man", { id: "captain-of-the-empire", ...riding("Pegasus") }],
+  ])("%s: %o", (army, unit) =>
+    expect(lines(legacy(army, unit))).toContain("90° vision arc"),
+  );
+
+  it("the final's Dark Pegasus, not the draft's or a character on foot", () => {
+    const master = { id: "dark-elf-master", ...riding("Dark Pegasus") };
+    expect(lines(read("de-renegade", [master]))).toContain("90° vision arc");
+    expect(lines(read("de-renegade", [master], DRAFT))).not.toContain(
+      "90° vision arc",
+    );
+    expect(
+      lines(read("de-renegade", [{ id: "dark-elf-master", strength: 1 }])),
+    ).not.toContain("90° vision arc");
   });
 });

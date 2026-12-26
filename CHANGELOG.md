@@ -3,6 +3,20 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.52.0 (2026-12-26)
+
+### New
+
+- **Final Renegade Rules**: Dark Elves and Ogre Kingdoms have their final Renegade rules, v1.5.3.2.1. Choose them in Settings, beside v1.5 and the v1.5.2.2 draft.
+- **Pegasus Vision Arc**: Declare Charges marks units that see only 90° to the front: Pegasus Knights, Gyrocopters, and riders of a Barded or Empire Pegasus, or of a Dark Pegasus in the final rules.
+- **Who May Join**: Formations says when a unit's rule, such as Khainite or Loner, keeps some of your characters out.
+
+### Fixes
+
+- Renegade Cauldron of Blood: its rider has the Altar of Khaine's 5+ Ward save in the draft and the final, and the unit it joins a 6+ (in the final, only a Khainite unit).
+- Dark Elves draft: corrected the Manticore's Toughness, Whip of Agony, Black Dragon Egg and Petrifying Gaze.
+- Ogre Kingdoms draft: corrected the Stonehorn and Thundertusk as mounts, the rules a character loses when mounted, Thundermace and the Scraplauncher.
+
 ## 5.51.2 (2026-12-24)
 
 ### Fixes

@@ -5,8 +5,16 @@
  */
 export const WHATS_NEW = [
   {
-    title: `One Signature Spell`,
-    text: `Select Spells holds each Wizard to one signature spell, its lore's or its army's. Items and rules that allow more count too: Lady Élisse may take two.`,
+    title: `Final Renegade Rules`,
+    text: `Dark Elves and Ogre Kingdoms have their final Renegade rules, v1.5.3.2.1. Choose them in Settings, beside v1.5 and the v1.5.2.2 draft.`,
+  },
+  {
+    title: `Pegasus Vision Arc`,
+    text: `Declare Charges marks units that see only 90° to the front: Pegasus Knights, Gyrocopters, and riders of a Barded or Empire Pegasus, or of a Dark Pegasus in the final rules.`,
+  },
+  {
+    title: `Who May Join`,
+    text: `Formations says when a unit's rule, such as Khainite or Loner, keeps some of your characters out.`,
   },
 ];
 
@@ -15,11 +23,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `Wandering Deliberations: a Slann picks its signature spells from all seven lores.`,
-  `Cloak of Po Mei: its wearer has three more spells, and may take those of Yin or of Yang.`,
-  `Grimoire of Ogvold, and the Lizardmen draft's Focus of Mystery: you can tick every spell the Wizard knows, whatever its Level.`,
-  `A mounted character with War Beasts, such as Dire Wolves, counts in their ranks and may use Look Out, Sir!`,
-  `Wandering Deliberations: Select Spells allows one Lore of Lustria spell, or two in the Lizardmen draft.`,
-  `Cloak of Po Mei: its three extra spells are all of Yin or all of Yang, and no longer make room for more rolled spells.`,
-  `Miao Ying can pick The Storm Dragon's Fury on Select Spells, as one of her two signature spells.`,
+  `Renegade Cauldron of Blood: its rider has the Altar of Khaine's 5+ Ward save in the draft and the final, and the unit it joins a 6+ (in the final, only a Khainite unit).`,
+  `Dark Elves draft: corrected the Manticore's Toughness, Whip of Agony, Black Dragon Egg and Petrifying Gaze.`,
+  `Ogre Kingdoms draft: corrected the Stonehorn and Thundertusk as mounts, the rules a character loses when mounted, Thundermace and the Scraplauncher.`,
 ];

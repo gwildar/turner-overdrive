@@ -4,6 +4,10 @@
  * rules, items, mount, saves, lores.
  */
 
+import {
+  chosenProfiles,
+  withoutProfileOptions,
+} from "./list/optional-profiles.js";
 import { formatSlug } from "../utils/format.js";
 import { hasRule, ruleKey } from "../utils/rules.js";
 import { troopTypeEntry } from "../data/troop-types.js";
@@ -166,12 +170,21 @@ const chosenRulesTextOf = (u) =>
  * @param {import("./resolve.js").Ruleset} ruleset
  */
 function readUnit(fromList, ruleset) {
-  const resolved = resolveStats(fromList.id, fromList.name, ruleset);
-  const u = withDetachmentsCounted(fromList, resolved);
+  const { options, mount: ridden } = fromList;
+  const resolved = chosenProfiles(
+    resolveStats(fromList.id, fromList.name, ruleset),
+    options,
+  );
+  const mount = ridden ? resolveMount(ridden, ruleset, options) : null;
+  const u = withDetachmentsCounted(
+    withoutProfileOptions(fromList, resolved, mount?.crew ?? []),
+    resolved,
+  );
   const counts = countedModelsOf(u, resolved);
   const split = listKitSplit(u, counts.stats);
   return {
     u,
+    mount,
     counts: { ...counts, byModel: split.byModel },
     stats: counts.stats,
     ...split,
@@ -210,7 +223,7 @@ const versionOf = ({ rulesVersion }) => (rulesVersion ? { rulesVersion } : {});
  * @returns {ReadUnit}
  */
 function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
-  const { u, counts, stats, shared, equipment, byModel } = readUnit(
+  const { u, mount, counts, stats, shared, equipment, byModel } = readUnit(
     fromList,
     ruleset,
   );
@@ -232,7 +245,6 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     mounted: Boolean(u.mount),
     ruleset,
   });
-  const mount = u.mount ? resolveMount(u.mount, ruleset) : null;
   const read = { specialRules, magicItems, equipment, rulesText, stats };
   const shootingWeapons = unitShootingOf(
     u,

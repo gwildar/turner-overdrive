@@ -1,6 +1,7 @@
 /**
  * Mounts: which kind a mount is (its troop type), a rider's T and W on it, and what it adds (Stomp, Impact Hits)
  */
+import { chosenProfiles } from "./list/optional-profiles.js";
 import { CHARACTER_MARKERS } from "../data/troop-types.js";
 import { findAnyRule } from "../data/special-rules.js";
 import { normaliseRuleName, hasWeaponRule } from "../utils/rules.js";
@@ -148,16 +149,17 @@ function armourBaneOf(profile) {
 /**
  * @param {string | import("../types").Mount | null | undefined} name
  * @param {Ruleset} [ruleset]
+ * @param {string[]} [options] - the list's: some give it a crew
  * @returns {import("../types").Mount | null}
  */
-export function findMount(name, ruleset = CORE_RULESET) {
+export function findMount(name, ruleset = CORE_RULESET, options = []) {
   if (!name) return null;
   if (typeof name === "object") return name;
 
   const entry = mountEntryOf(name, ruleset);
   if (!entry) return null;
 
-  const profiles = resolveUnitEntry(entry);
+  const profiles = chosenProfiles(resolveUnitEntry(entry), options);
   const profile = profiles[0];
   if (!profile) return null;
 
@@ -211,11 +213,12 @@ export function findMount(name, ruleset = CORE_RULESET) {
  * Resolve a mount by name
  * @param {string} mountName
  * @param {Ruleset} [ruleset]
+ * @param {string[]} [options] - the list's: some give it a crew
  * @returns {import("../types").Mount | null} - full mount object or null
  */
-export function resolveMount(mountName, ruleset = CORE_RULESET) {
+export function resolveMount(mountName, ruleset = CORE_RULESET, options = []) {
   if (!mountName) return null;
-  return findMount(mountName, ruleset);
+  return findMount(mountName, ruleset, options);
 }
 
 /**

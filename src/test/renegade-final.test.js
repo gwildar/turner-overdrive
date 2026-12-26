@@ -246,8 +246,8 @@ describe("Dark Elves final: units", () => {
     expect(sisters.ward).toMatch(/^6\+/);
   });
 
-  it("a Manticore gives +2 Toughness, in the draft too", () => {
-    for (const v of [DRAFT, FINAL])
+  it("a Manticore gives +2 Toughness, in the draft and v1.5 too", () => {
+    for (const v of ["v1.5", DRAFT, FINAL])
       expect(findMount("Manticore", getRuleset("de-renegade", v))?.tBonus).toBe(
         2,
       );

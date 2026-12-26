@@ -2,15 +2,10 @@
  * Dark Elves Renegades supplement data.
  * Draft v1.5.2.2 — community supplement.
  */
-import { legacyWith } from "./legacy-with.js";
 
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
-    // Manticore: +2 Toughness, not +1
-    "manticore-dark-elves-renegade": legacyWith("manticore-dark-elves", {
-      fields: { T: "(+2)" },
-    }),
     "cauldron-of-blood-renegade": [
       {
         A: "-",

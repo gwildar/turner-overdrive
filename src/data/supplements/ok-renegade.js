@@ -10,6 +10,33 @@ const OK_CHARGE = { replace: { "Ogre Charge": "Ogre Kingdoms Charge" } };
 // what a Tyrant or Bruiser has on foot only
 const ON_FOOT = ["impact hits", "bull charge", "ogre-kingdoms-charge"];
 
+// a Thundertusk always has it, a Stonehorn as an option
+const CREW = {
+  A: "3",
+  I: "2",
+  M: "-",
+  S: "4",
+  T: "-",
+  W: "-",
+  BS: "3",
+  Ld: "7",
+  WS: "3",
+  Name: "Ogre Crew",
+  equipment: ["Hand weapon", "harpoon launcher"],
+};
+const OPTIONAL_CREW = { ...CREW, byOption: "Ogre Crew" };
+
+/**
+ * A legacy character's mount, changed, with a crew
+ * @param {import("../types").UnitProfile} crew
+ * @param {string} key - the legacy mount's
+ * @param {import("./legacy-with.js").UnitChanges} changes
+ */
+const crewedBy = (crew, key, changes) => [
+  .../** @type {import("../types").UnitProfile[]} */ (legacyWith(key, changes)),
+  crew,
+];
+
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   units: {
@@ -491,19 +518,7 @@ const SUPPLEMENT = {
           Name: "Ogre Beast Rider",
           equipment: ["Hand weapon", "chaintrap"],
         },
-        {
-          A: "3",
-          I: "2",
-          M: "-",
-          S: "4",
-          T: "-",
-          W: "-",
-          BS: "3",
-          Ld: "7",
-          WS: "3",
-          Name: "Ogre Crew",
-          equipment: ["Hand weapon", "harpoon launcher"],
-        },
+        CREW,
       ],
     },
 
@@ -559,16 +574,17 @@ const SUPPLEMENT = {
           Name: "Ogre Beast Rider",
           equipment: ["Hand weapon", "chaintrap"],
         },
+        OPTIONAL_CREW,
       ],
     },
 
     // the beasts as a character's mount: Howdah, so a Toughness and 5 Wounds
     // of their own
-    "stonehorn-renegade": legacyWith("stonehorn", {
+    "stonehorn-renegade": crewedBy(OPTIONAL_CREW, "stonehorn", {
       add: ["Howdah", "Ogre Club", "Stomp Attacks (D3)"],
       fields: { T: "6", W: "5", Stomps: "D3" },
     }),
-    "thundertusk-renegade": legacyWith("thundertusk", {
+    "thundertusk-renegade": crewedBy(CREW, "thundertusk", {
       remove: ["Swiftstride"],
       replace: { "Stomp Attacks (3)": "Stomp Attacks (D3+1)" },
       add: ["Howdah", "Ogre Club", "Smooth Ride", "Strike Last"],

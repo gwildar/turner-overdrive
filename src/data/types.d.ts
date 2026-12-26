@@ -526,6 +526,8 @@ export interface UnitProfile {
   AS?: string;
   armourMod?: number;
   crewed?: boolean;
+  /** There only when the list takes this option (a Stonehorn's Ogre Crew) */
+  byOption?: string;
   /** A model that fights beside the first in its own row (Orion's Hounds) */
   companion?: boolean;
   /** The rules each of its options replaces, by the option's rule name and

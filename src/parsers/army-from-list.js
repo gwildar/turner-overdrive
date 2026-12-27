@@ -170,12 +170,14 @@ const chosenRulesTextOf = (u) =>
  * @param {import("./resolve.js").Ruleset} ruleset
  */
 function readUnit(fromList, ruleset) {
-  const { options, mount: ridden } = fromList;
+  const { options, equipment, mount: ridden, mountOptions = [] } = fromList;
   const resolved = chosenProfiles(
     resolveStats(fromList.id, fromList.name, ruleset),
-    options,
+    [...options, ...equipment],
   );
-  const mount = ridden ? resolveMount(ridden, ruleset, options) : null;
+  const mount = ridden
+    ? resolveMount(ridden, ruleset, [...options, ...mountOptions])
+    : null;
   const u = withDetachmentsCounted(
     withoutProfileOptions(fromList, resolved, mount?.crew ?? []),
     resolved,

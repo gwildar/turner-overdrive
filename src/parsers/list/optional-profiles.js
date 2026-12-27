@@ -8,15 +8,19 @@ import { withoutBrackets } from "../../utils/kit.js";
 
 /**
  * Whether an option gives this profile: "Additional Ogre Crew (Hand
- * weapon…)", or "Ogre Crew" in a Battle Builder list
+ * weapon…)", or "Ogre Crew" in a Battle Builder list; or kit named as this
+ * profile's ("Harpoon launcher (Ogre Crew)")
  * @param {string} option
  * @param {UnitProfile} line
  */
-const gives = (option, line) =>
-  Boolean(line.byOption) &&
-  withoutBrackets(option)
-    .toLowerCase()
-    .endsWith(String(line.byOption).toLowerCase());
+const gives = (option, line) => {
+  const name = line.byOption?.toLowerCase();
+  if (!name) return false;
+  return (
+    withoutBrackets(option).toLowerCase().endsWith(name) ||
+    option.toLowerCase().includes(`(${name})`)
+  );
+};
 
 /**
  * The profiles a unit or mount has, with the options the list takes
@@ -40,6 +44,8 @@ export const chosenProfiles = (profiles, options) =>
  */
 export function withoutProfileOptions(u, stats, mountCrew) {
   const own = stats.filter((p) => p.byOption);
+  // unless the list names its kit already
+  const unlisted = own.filter((p) => !u.equipment.some((e) => gives(e, p)));
   const given = [...own, ...mountCrew.filter((p) => p.byOption)];
   if (!given.length) return u;
   return {
@@ -47,7 +53,9 @@ export function withoutProfileOptions(u, stats, mountCrew) {
     options: u.options.filter((o) => !given.some((p) => gives(o, p))),
     equipment: [
       ...u.equipment,
-      ...own.flatMap((p) => (p.equipment ?? []).map((e) => `${e} (${p.Name})`)),
+      ...unlisted.flatMap((p) =>
+        (p.equipment ?? []).map((e) => `${e} (${p.Name})`),
+      ),
     ],
   };
 }

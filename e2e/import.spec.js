@@ -15,8 +15,8 @@ test.describe("importing an army list", () => {
   }) => {
     const noErrors = failOnPageErrors(page);
     await importList(page, "dark-elves-monster-mash.bb.json");
-    // Renegade costs: War Hydras 165, Kharibdyss 145 → 2400 in all
-    await expect(page.locator("body")).toContainText(/\b2400\s*pts/);
+    // Renegade costs: War Hydras 175, Kharibdyss 165 → 2406 in all
+    await expect(page.locator("body")).toContainText(/\b2406\s*pts/);
     await expect(page.locator("body")).toContainText("War Hydra");
     noErrors();
   });

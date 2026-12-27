@@ -376,6 +376,8 @@ export interface ListUnit {
   items: ListItem[];
   /** The mount ridden, or null on foot */
   mount: string | null;
+  /** The options its mount takes (a Stonehorn's Ogre Crew) */
+  mountOptions?: string[];
   /** Command group: "General", "Battle Standard Bearer", "Musician", a champion… */
   command: string[];
   lores: string[];

@@ -185,6 +185,27 @@ describe("Max Declarable Charge", () => {
     expect(row?.lines.map((l) => l.text).join(" ")).not.toContain("Baron");
   });
 
+  it("shows Drilled: the unit may redress its ranks before it charges", () => {
+    const army = parseArmyList(
+      /** @type {any} */ ({
+        name: "Test",
+        army: "high-elf-realms",
+        core: [
+          {
+            id: "dark-elf-warriors.1",
+            name_en: "Warriors",
+            strength: 20,
+            options: [{ name_en: "Drilled", active: true }],
+          },
+        ],
+      }),
+    );
+    resetCoverage();
+    setStepInfo(stepInfo(army, "declare-charges", "movement", currentGame()));
+    const chips = chargeView(army)?.rows[0].chips.map((c) => c.name);
+    expect(chips).toContain("Drilled");
+  });
+
   it("folds on the opponent's turn, its changes as lines", () => {
     const army = loadArmy("bretonnian-exiles");
     resetCoverage();

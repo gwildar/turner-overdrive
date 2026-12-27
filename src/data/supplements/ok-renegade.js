@@ -10,7 +10,7 @@ const OK_CHARGE = { replace: { "Ogre Charge": "Ogre Kingdoms Charge" } };
 // what a Tyrant or Bruiser has on foot only
 const ON_FOOT = ["impact hits", "bull charge", "ogre-kingdoms-charge"];
 
-// a Thundertusk always has it, a Stonehorn as an option
+// a Thundertusk always has it (until the final), a Stonehorn as an option
 const CREW = {
   A: "3",
   I: "2",

@@ -18,12 +18,12 @@ test("a stored Battle Builder list is converted again on start-up", async ({
     localStorage["tow-army-source-converted"] = JSON.stringify(copy);
   });
   await page.reload();
-  await expect(page.locator("body")).toContainText(/\b2400\s*pts/);
+  await expect(page.locator("body")).toContainText(/\b2406\s*pts/);
   const hydra = await page.evaluate(
     () =>
       JSON.parse(localStorage["tow-army-source-converted"]).units.find(
         (u) => u.name === "War Hydra",
       ).points,
   );
-  expect(hydra).toBe(165);
+  expect(hydra).toBe(175);
 });

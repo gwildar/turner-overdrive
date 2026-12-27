@@ -125,7 +125,15 @@ const RULES = [
     marchesFreely: true,
     description:
       'Free "redress the ranks" before moving. Can march within 8" of enemy without Ld test. Characters joining the unit gain Drilled.',
-    phases: [{ subPhaseId: "remaining-moves", yourTurnOnly: true }],
+    phases: [
+      {
+        subPhaseId: "declare-charges",
+        yourTurnOnly: true,
+        description:
+          'Free "redress the ranks" immediately before the unit makes its charge move, unless it is fleeing.',
+      },
+      { subPhaseId: "remaining-moves", yourTurnOnly: true },
+    ],
   },
   {
     id: "swiftstride",

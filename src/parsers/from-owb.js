@@ -281,7 +281,8 @@ function owbUnit(raw, category, composition) {
   );
   const options = optionsOf(raw, commandGroup);
   const listed = rulesTextOf(raw, composition, []);
-  const mount = raw.mounts?.find?.((m) => m.active)?.name_en;
+  const ridden = raw.mounts?.find?.((m) => m.active);
+  const mount = ridden?.name_en;
   return {
     id: raw.id || "unknown",
     // checkOwbList made sure every unit has one
@@ -318,6 +319,7 @@ function owbUnit(raw, category, composition) {
       ),
     ],
     mount: mount && mount !== "On foot" ? mount : null,
+    mountOptions: collectActive(ridden?.options),
     command: commandGroup.map((cmd) => cmd.name_en ?? ""),
     lores: (raw.lores || []).map(loreKey),
     activeLore: raw.activeLore ? loreKey(raw.activeLore) : null,

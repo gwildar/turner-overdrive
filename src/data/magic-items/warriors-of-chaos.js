@@ -318,6 +318,7 @@ const ITEMS = [
   },
   {
     name: "Pendant of Damnation",
+    tracks: { label: "Wounds lost", change: { a: 1 }, fromWounds: true },
     type: "enchanted-item",
     points: 30,
     effect:
@@ -550,6 +551,8 @@ const ITEMS = [
   },
   {
     name: `Trappings of Nurgle`,
+    armourBase: 4,
+    armourFixed: true,
     type: "enchanted-item",
     points: 30,
     effect: `The Trappings of Nurgle is a suit of armour that gives its wearer an armour value of 4+ which cannot be improved in any way.`,

@@ -23,7 +23,9 @@ import {
   castingExtrasOf,
 } from "../../magic/rules/combat-spells.js";
 import { blessingOf, wardWithBlessing } from "./blessing.js";
-import { betterSave, withSpells } from "./spell-mods.js";
+import { betterSave, raise, withChanges } from "./spell-mods.js";
+import { trackedChanges } from "../../core/rules/tracked.js";
+import { clampSave } from "../../parsers/defences.js";
 import { effectsInPlay } from "../../core/rules/effects.js";
 import { findRule } from "../../data/special-rules.js";
 import {
@@ -269,7 +271,8 @@ function joinedCharacterProfile(char, host, army, game) {
   const mountRidden = isBigMount(char.mount ?? null);
   const { itemNames, bannerNames, bannerLabels, singleUseItems, combatRules } =
     kitOf(char);
-  const { t, w, as, ward, regen, ld, mr } = defenceOf(char, [], army, game);
+  const defence = defenceOf(char, [], army, game);
+  const { t, w, as, ward, regen, ld, mr, was } = defence;
   return {
     name: char.name,
     points: char.points,
@@ -282,6 +285,7 @@ function joinedCharacterProfile(char, host, army, game) {
     ld,
     as,
     mr: mr ? parseInt(mr) : null,
+    ...(was ? { was } : {}),
     ward,
     id: char.id,
     rulesVersion: char.rulesVersion,
@@ -324,6 +328,34 @@ const wardFrom = (char, unit) =>
   )?.joinedUnitWard?.ward;
 
 /**
+ * T and armour save once something has changed them for the game (the Armour
+ * of Dust, Blood Armour), with what they were; nothing if nothing has
+ * @param {import("../../types").Unit} unit
+ * @param {{ t: string, as: string | null }} now
+ * @param {import("../../state.js").GameState} game
+ * @returns {{ t?: string, as?: string, was?: import("../types").DefencesWere }}
+ */
+function trackedDefences(unit, now, game) {
+  const own = trackedChanges(unit, game);
+  const sum = (/** @type {"t" | "as"} */ k) =>
+    own.reduce((n, change) => n + (change[k] ?? 0), 0);
+  // the rider's own Toughness, then its mount's
+  const riderT = mainProfile(unit)?.T ?? "";
+  const riderNow = raise(riderT, sum("t"), 10);
+  const t = isBigMount(unit.mount)
+    ? `${mountedTW(parseInt(riderNow) || 0, 0, unit.mount).t}`
+    : riderNow;
+  const as =
+    now.as && sum("as") && `${clampSave(parseInt(now.as) + sum("as"))}+`;
+  const was = {
+    ...(sum("t") && t !== now.t ? { t: now.t } : {}),
+    ...(as && as !== now.as ? { as: now.as } : {}),
+  };
+  if (!Object.keys(was).length) return {};
+  return { ...("t" in was ? { t } : {}), ...(as ? { as } : {}), was };
+}
+
+/**
  * A unit's defences: T and W (a ridden monster's, combined), armour save,
  * ward (with the Blessing), regeneration, Ld, Evasive and its big mount.
  * Magic Resistance is the best (most negative) of anyone in it while they
@@ -347,10 +379,13 @@ export function defenceOf(unit, joined, army, game) {
     0,
     ...[unit, ...alive].map((u) => parseInt(u.magicResistance ?? "0") || 0),
   );
+  const t = isRiddenMonster ? `${tw.t}` : stats?.T || "?";
+  const as = withOtherSaves(unit);
   return {
-    t: isRiddenMonster ? `${tw.t}` : stats?.T || "?",
+    t,
     w: isRiddenMonster ? `${tw.w}` : stats?.W || "?",
-    as: withOtherSaves(unit),
+    as,
+    ...trackedDefences(unit, { t, as }, game),
     ward: alive.reduce(
       (own, c) => betterSave(own, wardFrom(c, unit)),
       wardWithBlessing(army, unit, game),
@@ -426,6 +461,7 @@ function cardBasics(unit, joined, army, game) {
     casualties.unitStrengthLeft ?? (unit.unitStrength ?? 0) - lost * perModel;
   return {
     grantedRules, // rules items give the whole unit (Poisoned Attacks)
+    defence,
     card: {
       unitId: unit.id,
       rulesVersion: unit.rulesVersion,
@@ -518,7 +554,7 @@ function unitWithoutStatsCard(unit, { card, grantedRules }) {
  * @returns {import("../types").CombatCard}
  */
 function unitCard(unit, basics) {
-  const { card, grantedRules } = basics;
+  const { card, grantedRules, defence } = basics;
   // worked out when the army was read (always, for a unit with a profile)
   const { fighters = [], combatBody: body } = unit;
   if (!body) return unitWithoutStatsCard(unit, basics);
@@ -541,6 +577,9 @@ function unitCard(unit, basics) {
   return {
     ...card,
     ...body,
+    // what something has changed for the game (its body is as it started)
+    ...(defence.was?.t ? { t: defence.t } : {}),
+    ...(defence.was ? { was: defence.was } : {}),
     // a war machine's crew: -1 Attack for each Wound they've lost
     fighters: crewLost
       ? shown.map((f) =>
@@ -576,7 +615,7 @@ export function buildCombatEntries(army, game) {
     const card = mainProfile(unit)
       ? unitCard(unit, basics)
       : unitWithoutStatsCard(unit, basics);
-    entries.push(withSpells(card, { host: unit, joined }, effects));
+    entries.push(withChanges(card, { host: unit, joined }, effects, game));
   }
 
   // every unit records its own losses, so each has its own card

@@ -267,15 +267,15 @@ function optionsOf(raw, commandGroup) {
 }
 
 /**
- * Whether the unit paid points for armour or a shield
+ * The armour, shield and barding the unit paid points for
  * @param {import("./types").OwbUnit} raw
  */
 const paidArmour = (raw) =>
   [raw.armor, raw.equipment, raw.options]
     .flatMap((group) => (Array.isArray(group) ? group : []))
-    .some(
-      (o) => o.active && o.points && /armour|shield/i.test(o.name_en ?? ""),
-    );
+    .filter((o) => o.active && o.points)
+    .map((o) => o.name_en ?? "")
+    .filter((name) => /armour|shield|barding/i.test(name));
 
 /**
  * One unit of an Old World Builder list as the app's list format

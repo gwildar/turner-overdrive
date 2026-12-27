@@ -5,6 +5,8 @@
  * and arcane items; rules that affect Wizards around them; and the
  * Miscast table, folded away.
  */
+import { trackedOf } from "../../core/rules/tracked.js";
+import { castingBand } from "../../core/views/tracked.js";
 import { currentGame } from "../../state.js";
 import { renderPanel } from "../../widgets/render.js";
 import { rowOf } from "../../core/views/row-view.js";
@@ -125,7 +127,12 @@ function casterRow(army, stepId, { unit, spells, extras }) {
         ]
       : [],
     lines,
-    bands: entries.length ? [{ kind: "entries", entries }] : [],
+    bands: [
+      ...(entries.length
+        ? [{ kind: /** @type {const} */ ("entries"), entries }]
+        : []),
+      ...castingBand(unit.id, trackedOf(unit, currentGame())),
+    ],
   });
 }
 

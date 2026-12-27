@@ -78,10 +78,9 @@ function apCell({ ap, was }) {
 const modelCells = (row) => [
   cell("I", row.i, row.was?.i, "combat"),
   cell("A", row.displayA, row.was?.a, "combat"),
-  {
-    text: row.ws === null ? "Auto" : `WS${row.ws}`,
-    tint: /** @type {const} */ ("muted"),
-  },
+  row.ws === null
+    ? { text: "Auto", tint: /** @type {const} */ ("muted") }
+    : cell("WS", row.ws, row.was?.ws, "muted"),
 ];
 
 /** A weapon's cells: its Strength and AP @param {WeaponRow} row */

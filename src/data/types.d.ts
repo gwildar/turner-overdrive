@@ -82,6 +82,8 @@ export interface JoinRules {
 }
 
 export interface SpecialRule {
+  /** What it changes on its model for the rest of the game */
+  tracks?: Tracks;
   /** What the rule's bracketed number is: "Magic Resistance (-2)" is a
    *  Magic Resistance (mr) of -2; "Armoured Hide (1)" improves armour by 1 */
   param?: "mr" | "armouredHide";
@@ -306,6 +308,10 @@ export interface WeaponProfile {
 
 export interface MagicItem {
   name: string;
+  /** What it changes on its bearer for the rest of the game */
+  tracks?: Tracks;
+  /** Its armour value (armourBase) can't be improved: a shield adds nothing */
+  armourFixed?: true;
   /** A missile weapon's range, when it has no `ranged` profile ('30"') */
   range?: string;
   /** Its Command buff changes how a unit moves (Storm Banner) */
@@ -730,13 +736,35 @@ export interface SpellFacts {
 export type SpellDuration =
   "turn" | "next-start" | "next-start-end" | "dispelled";
 
-/** What a spell in effect changes on its unit's card */
+/** What an item or rule changes on its bearer for the rest of the game, each
+ * time something happens */
+export interface Tracks {
+  /** What's counted ("natural 1s to save"), or when it happens (once) */
+  label: string;
+  /** What each one changes: the bearer's own characteristics, not its mount's */
+  change?: Pick<SpellChange, "ws" | "t" | "i" | "a" | "as">;
+  /** Inches added to its Command range */
+  commandRange?: number;
+  /** Rules it gains: "Terror" */
+  rules?: string;
+  /** Happens once at most: a button, not a − + */
+  once?: true;
+  /** One for each Wound lost: it needs no control of its own */
+  fromWounds?: true;
+  /** Happens when casting: its control is on the Magic panel too */
+  casting?: true;
+}
+
+/** What a spell in effect, or a tracked item, changes on a unit's card */
 export interface SpellChange {
   /** Added to Strength, Attacks, Initiative, Toughness */
   s?: number;
   a?: number;
   i?: number;
   t?: number;
+  /** Added to Weapon Skill, and to an armour save: -1 is 1 better */
+  ws?: number;
+  as?: number;
   /** Added to its weapons' AP: -1 is 1 better */
   ap?: number;
   /** The highest it may take a characteristic (else 10) */

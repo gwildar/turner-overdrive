@@ -165,6 +165,7 @@ const ITEMS = [
   },
   {
     name: "Master Rune of Gromril",
+    armourFixed: true,
     type: "armour",
     points: 45,
     effect: "The wearer has an armour value of 2+ which cannot be improved.",

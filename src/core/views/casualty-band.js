@@ -2,6 +2,7 @@
  * A unit's casualty row: models or Wounds lost, Fleeing, Destroyed, Standard lost, and the VP it gives away (on combat cards and in the Losses panel)
  */
 import { crewKey, companionsKey } from "../rules/casualties.js";
+import { trackedControls } from "./tracked.js";
 
 /**
  * What a unit's losses give away now, or how far it is from half
@@ -104,7 +105,8 @@ export function casualtyBand(
   c,
   { character = false, context = "any" } = {},
 ) {
-  const counters = countersOf(unitId, c, context);
+  const tracked = trackedControls(unitId, c.tracked ?? []);
+  const counters = [...countersOf(unitId, c, context), ...tracked.counters];
   /**
    * @param {string} status
    * @param {string} label
@@ -123,6 +125,7 @@ export function casualtyBand(
     kind: "controls",
     counters,
     controls: [
+      ...tracked.controls,
       ...(character ? [] : [toggle("fleeing", "Fleeing", c.fleeing, "warn")]),
       toggle(
         "destroyed",

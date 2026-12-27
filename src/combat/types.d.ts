@@ -32,8 +32,9 @@ export interface DetachmentProfile {
   weapons: ResolvedWeapon[];
 }
 
-/** Defences a spell has changed, as they were (null: no such save) */
+/** Defences a spell or a tracked item has changed, as they were (null: no such save) */
 export interface DefencesWere {
+  as?: string | null;
   t?: string;
   ward?: string | null;
   regen?: string | null;

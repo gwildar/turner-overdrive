@@ -235,6 +235,11 @@ const RULES = [
   {
     id: "the wyrm slayer",
     displayName: "The Wyrm Slayer",
+    tracks: {
+      label: "Killed a monster or monstrous model in combat: gains Terror",
+      rules: "Terror",
+      once: true,
+    },
     description:
       "If he kills an enemy monstrous infantry, monstrous cavalry, monstrous creature or behemoth in combat, he gains Terror for the rest of the game.",
     phases: ["choose-fight"],

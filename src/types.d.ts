@@ -292,6 +292,8 @@ export interface Unit {
   armourSave: string | null;
   /** The mount's natural save makes the armour the rider paid for redundant. */
   armourSaveFromMount: boolean;
+  /** Armour that can't be improved, and the kit it paid for that would have */
+  wastedArmour?: { by: string; kit: string[] };
   ward: string | null;
   regen: string | null;
   /** e.g. "-2". */
@@ -362,7 +364,7 @@ export interface ListUnit {
   equipment: string[];
   armour: string[];
   /** Whether it paid points for armour or a shield (its default is free) */
-  paidArmour?: boolean;
+  paidArmour?: string[];
   /** Options chosen (upgrades, attachments): their names may be rules */
   options: string[];
   /** The rules its options grant, as the list names them (Battle

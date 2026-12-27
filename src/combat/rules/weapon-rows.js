@@ -78,8 +78,8 @@ function buildWeaponRow(f, weapon, { attacks, label, tags }, mods = {}) {
   };
 }
 
-/** A row's numbers as they were, those a spell has changed
- * @typedef {{ i?: string, a?: string, s?: string, ap?: string }} RowWas */
+/** A row's numbers as they were, those a spell or a tracked item has changed
+ * @typedef {{ i?: string, ws?: string, a?: string, s?: string, ap?: string }} RowWas */
 
 /** A weapon's row on a combat card, before it's HTML */
 /** @typedef {ReturnType<typeof buildWeaponRow>} WeaponRow */
@@ -96,6 +96,7 @@ function markChanged(rows, before) {
     const old = before[n];
     const was = {
       ...(old.i !== row.i ? { i: `${old.i}` } : {}),
+      ...(old.ws !== row.ws ? { ws: `${old.ws}` } : {}),
       ...(old.displayA !== row.displayA ? { a: old.displayA } : {}),
       ...(old.displayS !== row.displayS ? { s: old.displayS } : {}),
       ...(old.ap !== row.ap ? { ap: old.ap } : {}),

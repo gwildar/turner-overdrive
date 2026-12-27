@@ -1364,6 +1364,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Armour of Khorne",
+      armourFixed: true,
       type: "enchanted-item",
       points: 25,
       effect: "Armour value 3+, which cannot be improved in any way.",
@@ -1389,6 +1390,8 @@ const SUPPLEMENT = {
     },
     {
       name: "Trappings of Nurgle",
+      armourBase: 4,
+      armourFixed: true,
       type: "enchanted-item",
       points: 25,
       effect:

@@ -3,8 +3,8 @@ import { changedValue } from "../../widgets/blocks.js";
 /** @typedef {import("../types").DefencesWere} DefencesWere */
 
 /**
- * A defence, with what it was when a spell has changed it
- * @param {{ t?: any, ward?: any, regen?: any, was?: DefencesWere }} d
+ * A defence, with what it was when something has changed it
+ * @param {{ t?: any, as?: any, ward?: any, regen?: any, was?: DefencesWere }} d
  * @param {keyof DefencesWere} key
  */
 export function defenceValue(d, key) {
@@ -22,7 +22,7 @@ export function defenceBadges(d) {
   const { as, ward, regen, mr } = d;
   return [
     as
-      ? `<span class="text-wh-armour font-mono text-xs">\u{1F6E1}️AS:${as}</span>`
+      ? `<span class="text-wh-armour font-mono text-xs">\u{1F6E1}️AS:${defenceValue(d, "as")}</span>`
       : "",
     ward
       ? `<span class="text-wh-ward font-mono text-xs">\u{1F9FF}Ward:${defenceValue(d, "ward")}</span>`

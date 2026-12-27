@@ -1,9 +1,12 @@
 /**
- * Spells in effect, as the numbers they change on a unit's card. Impact
+ * Spells in effect, and what has changed a model for the rest of the game
+ * (its own: core/rules/tracked.js), as the numbers they change on a unit's
+ * card. Impact
  * Hits and Stomp Attacks stay as they are: they use the model's unmodified
  * Strength
  */
 import { onWholeUnit } from "../../core/rules/effects.js";
+import { trackedChanges } from "../../core/rules/tracked.js";
 import { spellFacts } from "../../data/spell-effects.js";
 import { isBigMount } from "../../parsers/mounts.js";
 
@@ -16,7 +19,7 @@ import { isBigMount } from "../../parsers/mounts.js";
 /**
  * A characteristic with a spell's bonus: "4" is "5", "2+1" is "3+1", a roll
  * has it added ("D6" is "D6+1"). None ("-", "?", 0) stays as it is, and so
- * does one already at the highest it may go
+ * does one already at the highest it may go. Taken from, it's 1 at least
  * @template T
  * @param {T} value
  * @param {number} by
@@ -26,10 +29,10 @@ import { isBigMount } from "../../parsers/mounts.js";
 export function raise(value, by, max) {
   if (!by) return value;
   const text = String(value ?? "");
-  if (/^\d*D\d/.test(text)) return `${text}+${by}`;
+  if (/^\d*D\d/.test(text)) return `${text}${by > 0 ? "+" : ""}${by}`;
   const n = parseInt(text);
-  if (!n || n >= max) return value;
-  return `${Math.min(n + by, max)}${text.slice(String(n).length)}`;
+  if (!n || (by > 0 && n >= max)) return value;
+  return `${Math.max(1, Math.min(n + by, max))}${text.slice(String(n).length)}`;
 }
 
 /**
@@ -76,7 +79,7 @@ export function spellMods(effects, model, { host, joined }) {
  * @template T
  * @param {T} value
  * @param {SpellChange[]} mods
- * @param {"s" | "a" | "i" | "t"} key
+ * @param {"s" | "a" | "i" | "t" | "ws"} key
  * @returns {T | string}
  */
 const raised = (value, mods, key) =>
@@ -86,8 +89,8 @@ const raised = (value, mods, key) =>
   );
 
 /**
- * Whoever fights with their S, A and I raised
- * @template {{ s: any, a: any, i: any }} F
+ * Whoever fights with their S, A, I and WS changed
+ * @template {{ s: any, a: any, i: any, ws: any }} F
  * @param {F} f
  * @param {SpellChange[]} mods
  * @returns {F}
@@ -97,12 +100,13 @@ const fighterWith = (f, mods) => ({
   s: raised(f.s, mods, "s"),
   a: raised(f.a, mods, "a"),
   i: raised(f.i, mods, "i"),
+  ws: raised(f.ws, mods, "ws"),
 });
 
 /**
  * T, Ward and Regeneration with the spells, and what those they change were
- * (null: it had no such save)
- * @template {{ t: string, ward: string | null, regen: string | null }} D
+ * (null: it had no such save), those a tracked item has changed already too
+ * @template {{ t: string, ward: string | null, regen: string | null, was?: import("../types").DefencesWere }} D
  * @param {D} d
  * @param {SpellChange[]} mods
  * @returns {D & { was?: import("../types").DefencesWere }}
@@ -113,27 +117,33 @@ export function defencesWithSpells(d, mods) {
     ward: mods.reduce((own, m) => betterSave(own, m.ward), d.ward),
     regen: mods.reduce((own, m) => betterSave(own, m.regen), d.regen),
   };
+  const { was: own, ...rest } = d;
+  const first = own?.t ?? d.t;
   const was = {
-    ...(now.t !== d.t ? { t: d.t } : {}),
+    ...(own?.as !== undefined ? { as: own.as } : {}),
+    ...(now.t !== first ? { t: first } : {}),
     ...(now.ward !== d.ward ? { ward: d.ward } : {}),
     ...(now.regen !== d.regen ? { regen: d.regen } : {}),
   };
-  return Object.keys(was).length ? { ...d, ...now, was } : d;
+  return /** @type {any} */ (
+    Object.keys(was).length ? { ...d, ...now, was } : { ...rest, ...now }
+  );
 }
 
 /** The AP the spells add to every weapon @param {SpellChange[]} mods */
 const apOf = (mods) => mods.reduce((sum, m) => sum + (m.ap ?? 0), 0);
 
 /**
- * A joined character with the spells on them
+ * A joined character with the spells on them, and their own changes
  * @param {JoinedCharacterProfile} ch
  * @param {SpellChange[]} mods
+ * @param {SpellChange[]} own
  * @returns {JoinedCharacterProfile}
  */
-function characterWith(ch, mods) {
-  if (!mods.length) return ch;
+function characterWith(ch, mods, own) {
+  if (!mods.length && !own.length) return ch;
   return {
-    ...defencesWithSpells(fighterWith(ch, mods), mods),
+    ...defencesWithSpells(fighterWith(ch, [...own, ...mods]), mods),
     mount: ch.mount && fighterWith(ch.mount, mods),
     crew: ch.crew.map((c) => fighterWith(c, mods)),
     apMod: ch.apMod + apOf(mods),
@@ -142,23 +152,47 @@ function characterWith(ch, mods) {
 }
 
 /**
- * A unit's card with the spells on it and its characters
+ * The card's highest Initiative, to sort it by: its own changes aren't its
+ * mount's
+ * @param {CombatCard} card
+ * @param {CombatCard["fighters"]} fighters - with every change
+ * @param {SpellChange[]} mods
+ * @param {SpellChange[]} own
+ */
+const fastest = (card, fighters, mods, own) =>
+  own.some((m) => m.i)
+    ? Math.max(...fighters.map((f) => parseInt(String(f.i)) || 0))
+    : Number(raised(card.iNum, mods, "i"));
+
+/**
+ * A unit's card with the spells on it and its characters, and what has
+ * changed each of them for the game
  * @param {CombatCard} card
  * @param {{ host: Unit, joined: Unit[] }} group
  * @param {ActiveEffect[]} effects - those in play
+ * @param {import("../../state.js").GameState} game
  * @returns {CombatCard}
  */
-export function withSpells(card, group, effects) {
+export function withChanges(card, group, effects, game) {
   const chars = card.assignedCharProfiles.map((ch, i) =>
-    characterWith(ch, spellMods(effects, group.joined[i], group)),
+    characterWith(
+      ch,
+      spellMods(effects, group.joined[i], group),
+      trackedChanges(group.joined[i], game),
+    ),
   );
+  const own = trackedChanges(group.host, game);
   const mods = spellMods(effects, group.host, group);
-  if (!mods.length) return { ...card, assignedCharProfiles: chars };
+  if (!mods.length && !own.length)
+    return { ...card, assignedCharProfiles: chars };
+  const fighters = card.fighters.map((f) =>
+    fighterWith(f, f.role === "rider" ? [...own, ...mods] : mods),
+  );
   return {
     ...defencesWithSpells(card, mods),
-    fighters: card.fighters.map((f) => fighterWith(f, mods)),
+    fighters,
     detachments: card.detachments.map((d) => fighterWith(d, mods)),
-    iNum: Number(raised(card.iNum, mods, "i")),
+    iNum: fastest(card, fighters, mods, own),
     apMod: card.apMod + apOf(mods),
     assignedCharProfiles: chars,
     before: card,

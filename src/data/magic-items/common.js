@@ -69,6 +69,22 @@ const ITEMS = [
     ap: "-3",
   },
   {
+    name: "Flail of Wrecks",
+    tracks: { label: "natural 1s to wound", change: { i: -1 } },
+    type: "weapon",
+    points: 45,
+    effect:
+      "Armour Bane (1), Magical Attacks, Multiple Wounds (2). Its Strength bonus and Armour Bane count only against enemies the wielder charged this turn. Each natural 1 the wielder rolls To Wound in the Combat phase: -1 Initiative (min 1) for the rest of the game.",
+    rules: ["Armour Bane (1)", "Magical Attacks", "Multiple Wounds (2)"],
+    notes: [
+      "S and Armour Bane only vs enemies charged this turn.",
+      "Each natural 1 To Wound: -1 Initiative for the game.",
+    ],
+    phases: ["combat"],
+    s: "S+2",
+    ap: "-2",
+  },
+  {
     name: "Headsman's Axe",
     type: "weapon",
     points: 45,
@@ -213,6 +229,7 @@ const ITEMS = [
   },
   {
     name: "Armour of Silvered Steel",
+    armourFixed: true,
     type: "armour",
     points: 40,
     effect:
@@ -256,6 +273,7 @@ const ITEMS = [
   },
   {
     name: "Armour of Meteoric Iron",
+    armourFixed: true,
     type: "armour",
     points: 20,
     effect:
@@ -1030,6 +1048,8 @@ const ITEMS = [
   },
   {
     name: "The Armour of Dust",
+    armourFixed: true,
+    tracks: { label: "natural 1s to save", change: { t: -1 } },
     type: "armour",
     points: 45,
     effect:

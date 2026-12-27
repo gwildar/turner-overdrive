@@ -15,6 +15,7 @@
     "crawl:rules": "node scripts/crawl-tow-rules.mjs",
     "upload:rules": "node scripts/upload-tow-rules.mjs",
     "compare:rules": "node scripts/compare-tow-data.mjs",
+    "compare:text": "node scripts/compare-rules-text.mjs",
     "build:bb-catalog": "node scripts/build-battle-builder-catalog.mjs",
     "changelog": "node scripts/changelog.mjs",
     "test:e2e": "playwright test"

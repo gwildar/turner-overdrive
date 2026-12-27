@@ -161,3 +161,21 @@ describe("named characters fight with their own weapons", () => {
     });
   });
 });
+
+describe("runic tattoos change the Slayer's characteristics", () => {
+  it.each(
+    /** @type {const} */ ([
+      ["Rune of Grit", "T"],
+      ["Rune of Wrath", "A"],
+      ["Warrior's Rune", "WS"],
+    ]),
+  )("%s: +1 %s", (rune, stat) => {
+    const [before, after] = [
+      named("daemon-slayer"),
+      named("daemon-slayer", rune),
+    ];
+    expect(Number(after.stats[0][stat])).toBe(
+      Number(before.stats[0][stat]) + 1,
+    );
+  });
+});

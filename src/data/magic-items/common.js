@@ -864,9 +864,10 @@ const ITEMS = [
     type: "talisman",
     points: 30,
     effect:
-      "Extremely Common. During the Command sub-phase, the bearer may use the Arise! special rule to restore D3+1 Wounds to their unit instead of the normal amount.",
+      "Extremely Common. In your Command sub-phase, if the bearer isn't in combat, they may take a Leadership test. If it's passed, one friendly unit of Skeleton Warriors, Archers, Horsemen or Horse Archers in their Command range recovers D3+1 Wounds.",
     phases: ["strategy"],
     subPhases: ["command"],
+    yourTurnOnly: true,
   },
   {
     name: "Collar of Shapesh",

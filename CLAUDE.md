@@ -9,6 +9,7 @@ A snapshot of [tow.whfb.app](https://tow.whfb.app) (the Warhammer: The Old World
 - `raw/army/{slug}.json`: each army's rules, units and army list.
 - `raw/unit/{slug}.json`: units the army pages only link to (mounts, some named characters).
 - `comparison.md`: written by `npm run compare:rules`. It lists differences between the snapshot and the app's data.
+- `missing-text.md`: written by `npm run compare:text`. It lists the magic items and special rules whose official text has a number, a limit or a lasting change that the app's lacks: leads to check by eye, not proof.
 - `meta.json`: the site's build ID and when each page was fetched.
 
 If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The crawl takes about 50 minutes at 1 request per second, so ask before starting it. Afterwards, `npm run upload:rules` copies it to the private R2 bucket the `rules` check reads (needs `npx wrangler login`). The snapshot is Games Workshop's content: never commit it or copy large parts of it into the repo.

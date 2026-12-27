@@ -530,6 +530,7 @@ const ITEMS = [
     type: "talisman",
     points: 25,
     effect: `A model with this runic tattoo has a +1 modifier to its Toughness characteristic.`,
+    statMods: { T: 1 },
     phases: ["passive"],
   },
   {
@@ -565,6 +566,7 @@ const ITEMS = [
     type: "talisman",
     points: 15,
     effect: `A model with this runic tattoo has a +1 modifier to its Attacks characteristic.`,
+    statMods: { A: 1 },
     phases: ["combat"],
   },
   {
@@ -572,6 +574,7 @@ const ITEMS = [
     type: "talisman",
     points: 10,
     effect: `A model with this runic tattoo has a +1 modifier to its Weapon Skill characteristic.`,
+    statMods: { WS: 1 },
     phases: ["combat"],
   },
 

@@ -15,5 +15,6 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `The app shows its logo and name while it loads, not a black screen. On an iPhone you may need to add it to the home screen again to see them from the start.`,
   `A unit's own banner that changes a characteristic: changes the characters who join it too, and stops once the standard is lost.`,
 ];

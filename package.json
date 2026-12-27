@@ -1,6 +1,6 @@
 {
   "name": "turner-overdrive",
-  "version": "5.54.0",
+  "version": "5.54.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,6 +17,7 @@
     "compare:rules": "node scripts/compare-tow-data.mjs",
     "compare:text": "node scripts/compare-rules-text.mjs",
     "build:bb-catalog": "node scripts/build-battle-builder-catalog.mjs",
+    "splash": "vite build && node scripts/splash-images.mjs",
     "changelog": "node scripts/changelog.mjs",
     "test:e2e": "playwright test"
   },

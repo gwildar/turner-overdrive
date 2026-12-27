@@ -36,7 +36,8 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
         // The Battle Builder catalog is only needed to import a .bb.json
         // list: cached the first time it's used, not downloaded up front
-        globIgnores: ["**/battle-builder-catalog-*.js"],
+        // An iPhone keeps its own copy of the one splash it needs
+        globIgnores: ["**/battle-builder-catalog-*.js", "splash/*.png"],
         runtimeCaching: [
           {
             urlPattern: /\/assets\/battle-builder-catalog-.*\.js$/,

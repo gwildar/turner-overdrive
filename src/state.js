@@ -20,6 +20,7 @@ import {
 import {
   getCasualties,
   getUnitStatuses,
+  getTracked,
   getPrayed,
   getBlessingGained,
   getBlessingLost,
@@ -64,6 +65,9 @@ export function currentGame() {
     },
     get casualties() {
       return getCasualties();
+    },
+    get tracked() {
+      return getTracked();
     },
     get unitStatuses() {
       return getUnitStatuses();

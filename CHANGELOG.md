@@ -3,6 +3,19 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.53.0 (2026-12-27)
+
+### New
+
+- **Lost Characteristics**: Items and rules that change a model for the rest of the game now have a control beside its Wounds: the Armour of Dust's Toughness, the Flail of Wrecks' Initiative, the Ring of Doom, The Black Maul, Blood Armour, the Axe of Men, Sorcerer's Curse and more. The card shows the old value and the new.
+- **Armour That Can't Be Improved**: The army screen warns you when you paid for a shield or barding on a model whose armour can't be improved, such as the Armour of Dust or the Armour of Meteoric Iron.
+
+### Fixes
+
+- A shield no longer improves the Armour of Dust, Meteoric Iron or Silvered Steel, the Master Rune of Gromril, the Trappings of Nurgle or the Armour of Khorne.
+- Trappings of Nurgle: now gives its 4+ armour save.
+- Flail of Wrecks: has its rules text, and says that its Strength bonus and Armour Bane count only against enemies charged this turn.
+
 ## 5.52.3 (2026-12-27)
 
 ### Fixes

@@ -8,6 +8,7 @@ import { hasRule } from "../../utils/rules.js";
 import { findRule } from "../../data/special-rules.js";
 import { getCrewedLds, getUnitLd } from "../../core/rules/leadership.js";
 import { isCharacter } from "../../utils/unit-profile.js";
+import { trackedOf } from "../../core/rules/tracked.js";
 import { armyLosses } from "../../core/rules/army-losses.js";
 
 // Large Target (own rule or from the mount) extends General/BSB range to 18".
@@ -15,6 +16,21 @@ import { armyLosses } from "../../core/rules/army-losses.js";
 function hasLargeTarget(unit) {
   return hasRule(unit, "large target");
 }
+
+/**
+ * The unit's Command range now, with what it has gained this game (a Pledge
+ * of Wrath's +3")
+ * @param {import("../../types").Unit | null} unit
+ * @param {import("../../state.js").GameState} game
+ */
+const commandRange = (unit, game) =>
+  !unit
+    ? 12
+    : trackedOf(unit, game).reduce(
+        (range, { count, tracks }) =>
+          range + count * (tracks.commandRange ?? 0),
+        hasLargeTarget(unit) ? 18 : 12,
+      );
 
 /**
  * @param {import("../../types").Army} army
@@ -75,9 +91,9 @@ export function buildCombatLeadershipData(army, game) {
     rows,
     general,
     generalLd: ld === "?" ? null : ld,
-    generalRange: general && hasLargeTarget(general) ? 18 : 12,
+    generalRange: commandRange(general, game),
     bsb,
-    bsbRange: bsb && hasLargeTarget(bsb) ? 18 : 12,
+    bsbRange: commandRange(bsb, game),
   };
 }
 

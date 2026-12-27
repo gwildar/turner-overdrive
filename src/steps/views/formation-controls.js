@@ -10,7 +10,9 @@ import {
   saveBlessingLost,
   saveBlessingGained,
   saveUnitStatus,
+  saveTracked,
 } from "../../state.js";
+import { loadStoredArmy } from "../../army.js";
 import { bindLossFolds } from "../../scoring/views/losses.js";
 import { bindEffectControls } from "./effects-panels.js";
 import { dataOf } from "../../dom.js";
@@ -110,6 +112,17 @@ const setDisrupted = (btn) =>
   );
 
 /**
+ * What changes a unit for the rest of the game: the count its button sets
+ * @param {HTMLButtonElement} btn
+ */
+const setTracked = (btn) =>
+  saveTracked(
+    dataOf(btn, "trackedUnit"),
+    dataOf(btn, "trackedKey"),
+    Number(btn.dataset.count),
+  );
+
+/**
  * Casualty steppers, and Disrupted and Blunted toggles, on combat cards
  * @param {import("../../types").Army} army
  * @param {(army: import("../../types").Army) => void} rerender
@@ -122,6 +135,10 @@ export function bindFormationControls(army, rerender) {
   // abilities and spells in effect: record, choose, target, end
   bindEffectControls(redraw);
   onTap("[data-casualty-unit]", recordLoss, redraw);
+  // (the army read again: a unit may have gained a rule)
+  onTap("[data-tracked-unit]", setTracked, () =>
+    rerender(loadStoredArmy() ?? army),
+  );
   onTap("[data-regrow-unit]", regrow, redraw);
   onTap("[data-status-unit]", (btn) => setStatus(army, btn), redraw);
   onTap("[data-blessing-unit]", setBlessing, redraw);

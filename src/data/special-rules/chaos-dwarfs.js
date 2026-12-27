@@ -41,6 +41,7 @@ const RULES = [
     id: "sorcerers curse",
     magic: true,
     displayName: "Sorcerer's Curse",
+    tracks: { label: "Wounds from it", change: { t: 1 }, casting: true },
     aliases: ["sorcerer's curse"],
     description:
       "On a miscast, take a Toughness test. Fail = lose 1 Wound and gain +1 Toughness instead of rolling on the Miscast table. Pass = roll on the Miscast table as normal.",

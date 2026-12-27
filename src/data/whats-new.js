@@ -5,16 +5,12 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Final Renegade Rules`,
-    text: `Dark Elves and Ogre Kingdoms have their final Renegade rules, v1.5.3.2.1. Choose them in Settings, beside v1.5 and the v1.5.2.2 draft.`,
+    title: `Lost Characteristics`,
+    text: `Items and rules that change a model for the rest of the game now have a control beside its Wounds: the Armour of Dust's Toughness, the Flail of Wrecks' Initiative, the Ring of Doom, The Black Maul, Blood Armour, the Axe of Men, Sorcerer's Curse and more. The card shows the old value and the new.`,
   },
   {
-    title: `Pegasus Vision Arc`,
-    text: `Declare Charges marks units that see only 90° to the front: Pegasus Knights, Gyrocopters, and riders of a Barded or Empire Pegasus, or of a Dark Pegasus in the final rules.`,
-  },
-  {
-    title: `Who May Join`,
-    text: `Formations says when a unit's rule, such as Khainite or Loner, keeps some of your characters out.`,
+    title: `Armour That Can't Be Improved`,
+    text: `The army screen warns you when you paid for a shield or barding on a model whose armour can't be improved, such as the Armour of Dust or the Armour of Meteoric Iron.`,
   },
 ];
 
@@ -23,14 +19,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `Battle Builder: the army screen now warns you when a list has an option or item the app doesn't know yet, instead of leaving it out silently.`,
-  `The army screen no longer warns about a rider's armour when it's the free armour they always have, only when you paid for it.`,
-  `Battle Builder: Dark Elves and Ogre Kingdoms Renegade lists now load with the final rules, their costs and options, such as Reserve Move on Dark Riders and Drilled on Cold One Knights.`,
-  `Drilled: also shown on Declare Charges, as the unit may redress its ranks just before its charge move.`,
-  `Renegade Thundertusk: its Ogre Crew is an option in the final rules. In the draft, it always has it, as a character's mount too.`,
-  `Renegade Stonehorn: its optional Ogre Crew fights and shoots when the list takes it, on Stonehorn Riders and as a character's mount.`,
-  `Renegade v1.5: a Dark Elf Manticore gives its rider +2 Toughness, not +1.`,
-  `Renegade Cauldron of Blood: its rider has the Altar of Khaine's 5+ Ward save in the draft and the final, and the unit it joins a 6+ (in the final, only a Khainite unit).`,
-  `Dark Elves draft: corrected the Manticore's Toughness, Whip of Agony, Black Dragon Egg and Petrifying Gaze.`,
-  `Ogre Kingdoms draft: corrected the Stonehorn and Thundertusk as mounts, the rules a character loses when mounted, Thundermace and the Scraplauncher.`,
+  `A shield no longer improves the Armour of Dust, Meteoric Iron or Silvered Steel, the Master Rune of Gromril, the Trappings of Nurgle or the Armour of Khorne.`,
+  `Trappings of Nurgle: now gives its 4+ armour save.`,
+  `Flail of Wrecks: has its rules text, and says that its Strength bonus and Armour Bane count only against enemies charged this turn.`,
 ];

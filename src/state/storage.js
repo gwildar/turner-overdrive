@@ -38,6 +38,9 @@ export const KEY_SCOPES = {
     chaosRewards: "tow-chaos-rewards",
     // A weapon's roll before the first turn (a Darkforged weapon): { [unitId]: roll }
     weaponRolls: "tow-weapon-rolls",
+    // What changes a unit for the rest of the game (the Armour of Dust's lost
+    // Toughness), and how often it has: { [unitId]: { [item]: count } }
+    tracked: "tow-tracked",
   },
   /** The game: where it is, its score and its scenario; cleared by a new game */
   game: {

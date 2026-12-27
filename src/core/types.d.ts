@@ -33,8 +33,19 @@ export interface LeadershipRow {
   charIds?: string[];
 }
 
+/** An item or rule that changes its bearer for the game (core/rules/tracked.js) */
+export interface Tracked {
+  key: string;
+  name: string;
+  tracks: import("../data/types").Tracks;
+  /** How often it has happened */
+  count: number;
+}
+
 /** A unit's losses and what they're worth to the opponent. */
 export interface Casualties {
+  /** What changes it for the rest of the game, and how often it has */
+  tracked?: Tracked[];
   /** Companions lost apart from the first model (Orion's Hounds), and their stepper's label */
   companions?: { max: number; lost: number; left: number; label: string };
   /** A unit with companions: its Unit Strength now */

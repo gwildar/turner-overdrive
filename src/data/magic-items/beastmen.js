@@ -3,6 +3,7 @@ const ITEMS = [
   // ─── Beastmen ────────────────────────────────────────────────────────
   {
     name: "The Black Maul",
+    tracks: { label: "6s for Extra Attacks", change: { ws: -1 } },
     type: "weapon",
     points: 80,
     effect:
@@ -28,6 +29,11 @@ const ITEMS = [
   },
   {
     name: "Axe of Men",
+    tracks: {
+      label: "Killed an enemy character in a challenge: gains Terror",
+      rules: "Terror",
+      once: true,
+    },
     type: "weapon",
     points: 50,
     effect:

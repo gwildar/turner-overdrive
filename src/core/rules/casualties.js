@@ -13,6 +13,7 @@
 import { isBigMount, mountedTW } from "../../parsers/mounts.js";
 import { companionsOf, companionUS } from "../../parsers/unit-strength.js";
 import { hasRule } from "../../utils/rules.js";
+import { trackedOf } from "./tracked.js";
 import { mainProfile } from "../../utils/unit-profile.js";
 
 /**
@@ -124,6 +125,7 @@ export function casualtiesOf(unit, { unitFleeing = false }, game) {
     : quarterApplies && !destroyed && left <= quarterAt;
   const points = unit.points ?? 0;
   const half = Math.ceil(points / 2);
+  const tracked = trackedOf(unit, game);
   const reason = destroyed
     ? "destroyed"
     : fleeing
@@ -149,6 +151,7 @@ export function casualtiesOf(unit, { unitFleeing = false }, game) {
         ? left - quarterAt
         : null,
     points,
+    ...(tracked.length ? { tracked } : {}),
     ...(crew ? { crew } : {}),
     ...(companions ? { companions, unitStrengthLeft: usLeft } : {}),
   };

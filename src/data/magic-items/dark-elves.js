@@ -66,6 +66,7 @@ const ITEMS = [
   },
   {
     name: "Blood Armour",
+    tracks: { label: "unsaved wounds caused", change: { as: -1 } },
     type: "armour",
     points: 30,
     effect:
@@ -199,6 +200,11 @@ const ITEMS = [
   },
   {
     name: "Ring of Doom",
+    tracks: {
+      label: "4+s rolled",
+      change: { t: -1 },
+      casting: true,
+    },
     type: "enchanted-item",
     points: 25,
     effect:

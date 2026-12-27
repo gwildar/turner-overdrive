@@ -615,6 +615,13 @@ const ITEMS = [
   },
   {
     name: "Pledge of Wrath",
+    tracks: {
+      label:
+        'Destroyed or ran down an enemy unit: +1 Attack, +3" Command range',
+      change: { a: 1 },
+      commandRange: 3,
+      once: true,
+    },
     type: "pledge",
     points: 0,
     effect:
@@ -668,6 +675,11 @@ const ITEMS = [
   },
   {
     name: "Pledge of Annihilation",
+    tracks: {
+      label: "Destroyed or ran down an enemy unit: gains Hatred (all enemies)",
+      rules: "Hatred (all enemies)",
+      once: true,
+    },
     type: "pledge",
     points: 0,
     effect:

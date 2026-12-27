@@ -190,3 +190,22 @@ export function saveWeaponRoll(unitId, roll) {
   else delete rolls[unitId];
   save(KEYS.weaponRolls, rolls);
 }
+
+/**
+ * How often what changes a unit for the rest of the game has happened, by
+ * unit id and item or rule
+ * @returns {Record<string, Record<string, number>>}
+ */
+export function getTracked() {
+  return load(KEYS.tracked, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {string} key - the item's or rule's (parsers/tracked.js)
+ * @param {number} count
+ */
+export function saveTracked(unitId, key, count) {
+  const all = getTracked();
+  save(KEYS.tracked, { ...all, [unitId]: { ...all[unitId], [key]: count } });
+}

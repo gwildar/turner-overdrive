@@ -5,7 +5,12 @@
 
 import { computePoisonedAttacks } from "../weapons.js";
 import { computeStomp, impactHitsOf, mountKind, findMount } from "../mounts.js";
-import { computeArmourSave, armourBaseOf, clampSave } from "../defences.js";
+import {
+  computeArmourSave,
+  armourBaseOf,
+  clampSave,
+  improvesArmour,
+} from "../defences.js";
 import { withValue } from "./rules.js";
 
 /**
@@ -176,23 +181,43 @@ function majorityOf(base, groups, strength) {
 }
 
 /**
+ * Armour that can't be improved (the Armour of Dust), and what the unit
+ * paid for that would have improved it: a shield, barding, a magic shield
+ * @param {string[]} paid - mundane armour it paid for
+ * @param {import("../../types").ResolvedMagicItem[]} magicItems
+ */
+function wastedArmourOf(paid, magicItems) {
+  const fixed = magicItems.find((item) => item.armourFixed);
+  if (!fixed) return null;
+  const kit = [
+    ...paid,
+    ...magicItems.filter(improvesArmour).map((i) => i.name),
+  ];
+  return kit.length ? { by: fixed.name, kit } : null;
+}
+
+/**
  * What a unit's list and kit alone decide: its armour save, its Poisoned
  * Attacks and its Stomp (the rest: derive.js)
- * @param {Parameters<typeof armourSaveOf>[0] & { list: { paidArmour?: boolean }, counts: { byModel?: Record<string, string[]>, kitCounts: { counted?: import("../../types").CountedOption[], strength: number } } }} kit
+ * @param {Parameters<typeof armourSaveOf>[0] & { list: { paidArmour?: string[] }, counts: { byModel?: Record<string, string[]>, kitCounts: { counted?: import("../../types").CountedOption[], strength: number } } }} kit
  *   - with its counts (countedModelsOf): the kit some of its models carry
  * @param {import("../resolve.js").Ruleset} ruleset
  */
 export function defencesOf({ counts, list, ...kit }, ruleset) {
   const { equipment, armour, magicItems, mount, specialRules, stats } = kit;
+  const paid = list.paidArmour ?? [];
+  const wasted = wastedArmourOf(paid, magicItems);
   const { armourSave, otherSaves } =
     profileArmourOf(kit, counts, ruleset) ??
     majorityArmourOf(kit, counts.kitCounts, ruleset);
   return {
     armourSave,
     ...(otherSaves.length ? { otherSaves } : {}),
+    ...(wasted ? { wastedArmour: wasted } : {}),
     // (its default armour cost nothing, so it isn't wasted points)
     armourSaveFromMount:
-      Boolean(list.paidArmour) &&
+      !wasted &&
+      paid.some((name) => !/barding/i.test(name)) &&
       armourSaveIsMounts(armourSave, mount, armour, equipment),
     poisonedAttacks: computePoisonedAttacks(specialRules, ruleset),
     ...trampleOf(stats, mount, specialRules, magicItems),

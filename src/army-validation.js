@@ -205,6 +205,20 @@ function checkMountArmourSaveOverride(_rawJson, army) {
   );
 }
 
+/** @type {Check} */
+function checkArmourNotImproved(_rawJson, army) {
+  return army.units.flatMap(({ name, wastedArmour: w }) =>
+    w
+      ? [
+          {
+            unitName: name,
+            message: `${w.by} can't be improved — ${w.kit.join(" and ")} will not change the armour save.`,
+          },
+        ]
+      : [],
+  );
+}
+
 /**
  * A Battle Builder list's options and items newer than the app's catalog,
  * each named once for units alike
@@ -239,6 +253,7 @@ const CHECKS = [
   checkExilesMissingVow,
   checkPeasantBowmenSkirmishers,
   checkMountArmourSaveOverride,
+  checkArmourNotImproved,
 ];
 
 /**

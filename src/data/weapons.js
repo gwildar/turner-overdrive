@@ -2382,12 +2382,6 @@ export const COMBAT_WEAPONS = {
     ap: "-2",
     rules: ["Extra Attacks (+D3)", "Magical Attacks"],
   },
-  "flail of wrecks": {
-    name: "Flail of Wrecks",
-    s: "S+2",
-    ap: "-2",
-    rules: ["Armour Bane (1)", "Magical Attacks", "Multiple Wounds (2)"],
-  },
   "grim verdict": {
     name: "Grim Verdict",
     s: "S+3",

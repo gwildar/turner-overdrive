@@ -34,6 +34,18 @@ export function armourBaseOf(armour, { gromril = true } = {}) {
   return null;
 }
 
+/**
+ * Whether an item adds to its bearer's armour value (a magic shield, the
+ * Enchanted Shield)
+ * @param {import("../types").ResolvedMagicItem} item
+ */
+export const improvesArmour = (item) =>
+  isMagicShield(item) || (item.armourMod ?? 0) < 0;
+
+/** @param {import("../types").ResolvedMagicItem} item */
+const isMagicShield = (item) =>
+  item.type === "armour" && Boolean(item.effect?.startsWith("Shield."));
+
 /** An armour value as a save, 2+ at best and 6+ at worst @param {number} n */
 export const clampSave = (n) => Math.max(2, Math.min(6, n));
 
@@ -45,9 +57,7 @@ export const clampSave = (n) => Math.max(2, Math.min(6, n));
  * @param {import("../types").Mount | null | undefined} mount
  */
 function shieldAndBarding(kit, magicItems, mount) {
-  const hasMagicShield = magicItems.some(
-    (item) => item.type === "armour" && item.effect?.startsWith("Shield."),
-  );
+  const hasMagicShield = magicItems.some(isMagicShield);
   /** @param {string} word */
   const kitHas = (word) => kit.some((k) => k.toLowerCase().includes(word));
   return (
@@ -167,6 +177,9 @@ export function computeArmourSave(
  * @param {{ bare: boolean, mount: import("../types").Mount | null | undefined, magicItems: import("../types").ResolvedMagicItem[] }} of
  */
 function finalSave(baseAS, modifier, { bare, mount, magicItems }) {
+  // armour that can't be improved: its value, whatever else they carry
+  const fixed = magicItems.find((item) => item.armourFixed);
+  if (fixed?.armourBase) return `${fixed.armourBase}+`;
   const rider =
     baseAS === null
       ? bare && modifier < 0

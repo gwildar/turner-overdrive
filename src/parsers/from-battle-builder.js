@@ -515,15 +515,36 @@ const modelsCost = (entry, u, strength) =>
     : entry.b * strength;
 
 /**
- * A profile's name from its modelQuantities key:
- * "skeleton-infantry-cohorts/royal-host-warrior" is "Royal Host Warrior"
+ * A name from an id: a profile's modelQuantities key
+ * "skeleton-infantry-cohorts/royal-host-warrior" is "Royal Host Warrior", an
+ * option's "reserve-move" is "Reserve Move"
  * @param {string} key
  */
-const profileName = (key) =>
+const nameFromId = (key) =>
   (key.split("/").pop() ?? key)
-    .split("-")
+    .split(/[^a-z0-9]+/i)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
+
+/**
+ * The options and items a unit took that the catalog doesn't have: newer
+ * than it, or gone from it. Not the kit every one of them has
+ * ("war-hydra-default-armour"), which the rules data gives
+ * @param {NonNullable<BbListUnit["selectedOptions"]>} chosen
+ * @param {BbListUnit} u
+ * @param {any} entry
+ * @param {any} catalog
+ */
+const unknownChoices = (chosen, u, entry, catalog) =>
+  [
+    ...chosen
+      .filter(
+        ({ groupId, optionId }) =>
+          !entry.g[groupId]?.o[optionId] && !groupId.includes("-default-"),
+      )
+      .map((sel) => sel.optionId),
+    ...(u.traitIds ?? []).filter((id) => !catalog.traits[id]),
+  ].map(nameFromId);
 
 /**
  * One unit of a Battle Builder list as the app's list format
@@ -562,10 +583,11 @@ function bbUnit(u, entry, index, list) {
   };
   // the models of each profile it counts (a cohort's 11 Warriors)
   for (const [key, count] of Object.entries(u.modelQuantities ?? {}))
-    (unit.counted ??= []).push({ name: profileName(key), count });
+    (unit.counted ??= []).push({ name: nameFromId(key), count });
   /** @type {number | null} */
   let level = null;
-  for (const sel of chosenOptions(u.selectedOptions || [], entry)) {
+  const chosen = chosenOptions(u.selectedOptions || [], entry);
+  for (const sel of chosen) {
     if (withAttachment(unit, entry, sel) || withCrew(unit, entry, sel))
       continue;
     const optionLevel = withOption(unit, entry, sel, { strength, army });
@@ -573,6 +595,8 @@ function bbUnit(u, entry, index, list) {
   }
   withDefaultKit(unit, entry, army);
   withTraits(unit, u, list, strength);
+  const unknown = unknownChoices(chosen, u, entry, list.catalog);
+  if (unknown.length) unit.unknown = unknown;
 
   unit.rules = [...new Set(unit.rules)];
   unit.wizardLevel =

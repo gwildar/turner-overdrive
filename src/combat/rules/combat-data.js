@@ -4,7 +4,7 @@ import {
   rulesOf,
 } from "../../core/rules/characters.js";
 import { hasRule, normaliseRuleName } from "../../utils/rules.js";
-import { isBigMount, mountedTW } from "../../parsers/mounts.js";
+import { isBigMount, mountedTW, mountKind } from "../../parsers/mounts.js";
 import { companionsOf } from "../../parsers/unit-strength.js";
 import {
   HAND_WEAPON,
@@ -340,12 +340,11 @@ function trackedDefences(unit, now, game) {
   const own = trackedChanges(unit, game);
   const sum = (/** @type {"t" | "as"} */ k) =>
     own.reduce((n, change) => n + (change[k] ?? 0), 0);
-  // the rider's own Toughness, then its mount's
-  const riderT = mainProfile(unit)?.T ?? "";
-  const riderNow = raise(riderT, sum("t"), 10);
-  const t = isBigMount(unit.mount)
-    ? `${mountedTW(parseInt(riderNow) || 0, 0, unit.mount).t}`
-    : riderNow;
+  // a monster's bonus is to its rider's own Toughness; a chariot has its own
+  const mount = unit.mount ?? null;
+  const t = ["chariot", "howdah"].includes(mountKind(mount) ?? "")
+    ? `${mountedTW(parseInt(raise(mainProfile(unit)?.T ?? "", sum("t"), 10)) || 0, 0, mount).t}`
+    : raise(now.t, sum("t"), 10);
   const as =
     now.as && sum("as") && `${clampSave(parseInt(now.as) + sum("as"))}+`;
   const was = {

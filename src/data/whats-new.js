@@ -15,6 +15,7 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Armour of Dust and Ring of Doom: on a ridden monster, the counter now takes the character's Toughness down to 1. It stopped at the monster's bonus.`,
   `The app shows its logo and name while it loads, not a black screen. On an iPhone you may need to add it to the home screen again to see them from the start.`,
   `A unit's own banner that changes a characteristic: changes the characters who join it too, and stops once the standard is lost.`,
 ];

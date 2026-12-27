@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.54.2 (2026-12-27)
+
+### Fixes
+
+- Armour of Dust and Ring of Doom: on a ridden monster, the counter now takes the character's Toughness down to 1. It stopped at the monster's bonus.
+
 ## 5.54.1 (2026-12-27)
 
 ### Fixes

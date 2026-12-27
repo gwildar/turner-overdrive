@@ -97,17 +97,28 @@ describe("the numbers a tracked item changes", () => {
     expect(card().t).toBe("1");
   });
 
-  it("on a Dragon, only the rider's own Toughness goes down, to 1", () => {
+  // a ridden monster's bonus is to the character's own Toughness
+  it("on a Dragon, the whole of his Toughness goes down, to 1", () => {
     const { happens, card, lord } = dreadlord({
       item: "Armour of Dust",
       mount: "Black Dragon",
     });
     const t = Number(card().t);
-    const own = Number(lord.stats[0].T);
-    happens(1);
-    expect(card().t).toBe(`${t - 1}`);
+    expect(t).toBeGreaterThan(Number(lord.stats[0].T));
+    happens(t - 2);
+    expect(card()).toMatchObject({ t: "2", was: { t: `${t}` } });
     happens(9);
-    expect(card().t).toBe(`${t - own + 1}`);
+    expect(card().t).toBe("1");
+  });
+
+  it("on a chariot, never below the chariot's", () => {
+    const { happens, card, lord } = dreadlord({
+      item: "Armour of Dust",
+      mount: "Cold One Chariot",
+    });
+    expect(lord.mount?.t).toBeGreaterThan(1);
+    happens(9);
+    expect(card().t).toBe(`${lord.mount?.t}`);
   });
 
   it("Flail of Wrecks: the wielder's Initiative, not the mount's", () => {

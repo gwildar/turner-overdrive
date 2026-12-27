@@ -23,8 +23,10 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Battle Builder: Dark Elves and Ogre Kingdoms Renegade lists now load with the final rules, their costs and options, such as Reserve Move on Dark Riders and Drilled on Cold One Knights.`,
+  `Drilled: also shown on Declare Charges, as the unit may redress its ranks just before its charge move.`,
+  `Renegade Thundertusk: its Ogre Crew is an option in the final rules. In the draft, it always has it, as a character's mount too.`,
   `Renegade Stonehorn: its optional Ogre Crew fights and shoots when the list takes it, on Stonehorn Riders and as a character's mount.`,
-  `Renegade Thundertusk: as a character's mount, it has its Ogre Crew.`,
   `Renegade v1.5: a Dark Elf Manticore gives its rider +2 Toughness, not +1.`,
   `Renegade Cauldron of Blood: its rider has the Altar of Khaine's 5+ Ward save in the draft and the final, and the unit it joins a 6+ (in the final, only a Khainite unit).`,
   `Dark Elves draft: corrected the Manticore's Toughness, Whip of Agony, Black Dragon Egg and Petrifying Gaze.`,

@@ -3,6 +3,14 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.52.2 (2026-12-27)
+
+### Fixes
+
+- Battle Builder: Dark Elves and Ogre Kingdoms Renegade lists now load with the final rules, their costs and options, such as Reserve Move on Dark Riders and Drilled on Cold One Knights.
+- Drilled: also shown on Declare Charges, as the unit may redress its ranks just before its charge move.
+- Renegade Thundertusk: its Ogre Crew is an option in the final rules. In the draft, it always has it, as a character's mount too.
+
 ## 5.52.1 (2026-12-26)
 
 ### Fixes

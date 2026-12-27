@@ -4,7 +4,9 @@ import { validateArmy } from "../army-validation.js";
 import { loadArmy } from "./helpers.js";
 import bretonnianExilesJson from "./fixtures/bretonnian-exiles.owb.json";
 import bretonniaJson from "./fixtures/bretonnia.owb.json";
-import { parseArmyList } from "../army.js";
+import { convertArmyFile, parseArmyList } from "../army.js";
+import fs from "node:fs";
+import darkElvesFinal from "./fixtures/dark-elves-final.bb.json";
 
 describe("validateArmy", () => {
   it("returns empty array for a clean dark-elves army", () => {
@@ -471,5 +473,42 @@ describe("checkPeasantBowmenSkirmishers", () => {
     );
     expect(warnings).toHaveLength(1);
     expect(warnings[0].message).toContain("either unit");
+  });
+});
+
+describe("checkUnknownChoices", () => {
+  /** A Battle Builder list's warnings about choices the app doesn't know @param {any} file */
+  const unknownIn = async (file) => {
+    const list = await convertArmyFile(file);
+    return validateArmy(list, parseArmyList(list)).filter((w) =>
+      w.message.includes("doesn't know"),
+    );
+  };
+
+  it("names a Battle Builder unit's option and item, once for units alike", async () => {
+    const file = structuredClone(/** @type {any} */ (darkElvesFinal));
+    for (const u of file.units) {
+      if (!u.unitEntryId.endsWith("/dark-riders")) continue;
+      u.selectedOptions.push({
+        groupId: "new-group",
+        optionId: "smoke-<bombs",
+      });
+      u.traitIds = ["tow/dark-elves-magic-items/new-banner"];
+    }
+    const warnings = await unknownIn(file);
+    expect(warnings.map((w) => w.unitName)).toEqual([
+      "Dark Riders",
+      "Dark Riders",
+    ]);
+    expect(warnings[0].message).toContain("Smoke Bombs");
+    expect(warnings[1].message).toContain("New Banner");
+  });
+
+  const files = fs
+    .readdirSync("src/test/fixtures")
+    .filter((f) => f.endsWith(".bb.json"));
+  it.each(files)("%s has none", async (f) => {
+    const file = JSON.parse(fs.readFileSync(`src/test/fixtures/${f}`, "utf8"));
+    expect(await unknownIn(file)).toEqual([]);
   });
 });

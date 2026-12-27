@@ -205,8 +205,32 @@ function checkMountArmourSaveOverride(_rawJson, army) {
   );
 }
 
+/**
+ * A Battle Builder list's options and items newer than the app's catalog,
+ * each named once for units alike
+ * @type {Check}
+ */
+function checkUnknownChoices(rawJson) {
+  const list = /** @type {Partial<import("./types").ListArmy>} */ (
+    /** @type {unknown} */ (rawJson)
+  );
+  const seen = new Set();
+  return (list.units ?? []).flatMap(({ name, unknown = [] }) =>
+    unknown
+      .filter((choice) => {
+        const key = `${name}|${choice}`;
+        return !seen.has(key) && seen.add(key);
+      })
+      .map((choice) => ({
+        unitName: name,
+        message: `The app doesn't know "${choice}" yet — its rules and points are missing here.`,
+      })),
+  );
+}
+
 /** @type {Check[]} */
 const CHECKS = [
+  checkUnknownChoices,
   checkShieldInMultipleArrays,
   checkBardingWithoutMount,
   checkMagicWeaponWithMundane,

@@ -385,6 +385,8 @@ export interface ListUnit {
   /** The Level of Wizardry the list gives, if any */
   wizardLevel: number | null;
   detachments: ListDetachment[];
+  /** Options and items the list names that its builder's catalog lacks */
+  unknown?: string[];
 }
 
 /** An option some of a unit's models take, and how many do */

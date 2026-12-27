@@ -44,7 +44,7 @@ describe("Errantry Banner modifier display", () => {
 });
 
 describe("two banners: unit banner + BSB character banner both show", () => {
-  it("shows both Banner of Chalons (unit) and Errantry Banner (BSB) in Pegasus Knights card", () => {
+  it("shows both Banner of Châlons (unit) and Errantry Banner (BSB) in Pegasus Knights card", () => {
     // forest-goblins fixture:
     //   Pegasus Knights (id: pegasus-knights.ddysojsbrl) has Banner of Châlons on its standard bearer
     //   Paladin (id: paladin.altni) is BSB with Errantry Banner via Battle Standard Bearer command
@@ -54,7 +54,7 @@ describe("two banners: unit banner + BSB character banner both show", () => {
     });
     const html = renderCombatWeaponsContext(army);
     // Both banners must appear as highlighted banner rows in the same rendered output
-    expect(html).toContain("Banner of Chalons");
+    expect(html).toContain("Banner of Châlons");
     expect(html).toContain("Errantry Banner");
   });
 });

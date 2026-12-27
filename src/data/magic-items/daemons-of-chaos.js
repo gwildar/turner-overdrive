@@ -53,6 +53,33 @@ const ITEMS = [
     effect: `Daemonic Locus only. Friendly Daemonic units reduce the number of wounds suffered due to the Daemonic Instability special rule by an additional D3 whilst within the Command range of this model.`,
     phases: ["combat"],
   },
+
+  // ─── Daemonic gifts ───
+  {
+    name: "Axe of Khorne",
+    type: "weapon",
+    points: 35,
+    effect: "Killing Blow, Magical Attacks, Requires Two Hands.",
+    phases: ["combat"],
+    rules: ["Killing Blow", "Magical Attacks", "Requires Two Hands"],
+    s: "S+1",
+    ap: "-1",
+  },
+  {
+    name: "Collar of Khorne",
+    type: "enchanted-item",
+    points: 25,
+    effect: "The wearer's Magic Resistance is 1 better: (-2) is (-3).",
+    phases: ["passive"],
+    mrBetter: 1,
+  },
+  {
+    name: "Stream of Contagion",
+    type: "enchanted-item",
+    points: 25,
+    effect: "Breath weapon: S3, AP -2, Breath Weapon, Magical Attacks.",
+    phases: ["shooting", "combat"],
+  },
 ];
 
 export default ITEMS;

@@ -49,7 +49,7 @@ describe("the banner strip", () => {
     );
     expect(lines).toHaveLength(2);
     expect(lines[0]).toMatch(
-      /^🏳️ Banner of Chalons No Stand & Shoot against it$/,
+      /^🏳️ Banner of Châlons No Stand & Shoot against it$/,
     );
     expect(lines[1]).toMatch(/^🏳️ Errantry Banner 🚩 Paladin \+1S on charge$/);
     // each on one line
@@ -78,7 +78,7 @@ describe("the banner strip", () => {
     const card = cardOf(army, "Pegasus Knights");
     const chip = (/** @type {string} */ n) =>
       defined(card.querySelector(`[data-banners] [data-info="item:${n}"]`));
-    expect(chip("Banner of Chalons").className).toContain("line-through");
+    expect(chip("Banner of Châlons").className).toContain("line-through");
     expect(chip("Errantry Banner").className).not.toContain("line-through");
   });
 

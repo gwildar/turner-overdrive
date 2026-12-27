@@ -42,7 +42,12 @@ import {
   modelKitOf,
   parseDetachment,
 } from "./list/kit.js";
-import { magicItemsOf, withItemStatMods, withRuneStats } from "./list/items.js";
+import {
+  magicItemsOf,
+  withItemStatMods,
+  withMountMods,
+  withRuneStats,
+} from "./list/items.js";
 import { specialRulesOf, withStatMods } from "./list/rules.js";
 import { defencesOf } from "./list/saves.js";
 import { magicOf, withLores } from "./list/casting.js";
@@ -283,7 +288,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     ...(runic.champion ? { championRunes: runic.champion } : {}),
     magicItems,
     specialRules,
-    mount: mount || null,
+    mount: withMountMods(mount, magicItems),
     ...defencesOf(
       { ...read, stats: ruleStats, armour, mount, counts, list: u },
       ruleset,

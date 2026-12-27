@@ -118,6 +118,56 @@ const ITEMS = [
     },
     phases: ["passive"],
   },
+
+  // ─── Named characters' items ───
+  {
+    name: "The Flail of Conquered Kings",
+    type: "weapon",
+    points: 0,
+    effect:
+      "Nekaph only. Magical Attacks, Multiple Wounds (2), Requires Two Hands. Its Strength bonus counts only against enemies the wielder charged this turn.",
+    phases: ["combat"],
+    rules: ["Magical Attacks", "Multiple Wounds (2)", "Requires Two Hands"],
+    notes: ["S only vs enemies charged this turn."],
+    s: "S+2",
+    ap: "-2",
+  },
+  {
+    name: "The Blessed Blade of Ptra",
+    type: "weapon",
+    points: 0,
+    effect:
+      "Settra only. Flaming Attacks, Magical Attacks, Requires Two Hands. An enemy model that suffers an unsaved wound from it has -1 To Hit, shooting and in combat, for the rest of the game.",
+    phases: ["combat"],
+    rules: ["Flaming Attacks", "Magical Attacks", "Requires Two Hands"],
+    notes: ["A model it wounds has -1 To Hit for the rest of the game."],
+    s: "S",
+    ap: "-3",
+  },
+  {
+    name: "The Scarab Brooch of Usirian",
+    type: "talisman",
+    points: 0,
+    effect: "Settra only. 5+ Ward save.",
+    phases: ["combat", "shooting"],
+    ward: "5+",
+  },
+  {
+    name: "The Chariot of the Gods",
+    type: "enchanted-item",
+    points: 0,
+    effect:
+      "Settra only. Its Impact Hits have Flaming Attacks and Magical Attacks. In a Nehekharan Royal Host, it may join a unit of Tomb Guard Chariots as if it were a light chariot.",
+    phases: ["combat"],
+  },
+  {
+    name: "The Crown of Nehekhara",
+    type: "enchanted-item",
+    points: 0,
+    effect:
+      'Settra only. His My Will Be Done affects every friendly Nehekharan Undead unit within 6", not only a unit he has joined.',
+    phases: ["passive"],
+  },
 ];
 
 export default ITEMS;

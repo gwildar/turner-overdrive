@@ -289,5 +289,7 @@ export function computeMR(magicItems, specialRules, mount) {
   }
   if (stacked) values.push(stacked);
 
-  return values.length ? `${Math.min(...values)}` : null;
+  if (!values.length) return null;
+  const better = (magicItems ?? []).reduce((n, i) => n + (i.mrBetter ?? 0), 0);
+  return `${Math.min(...values) - better}`;
 }

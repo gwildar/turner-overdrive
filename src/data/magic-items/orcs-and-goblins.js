@@ -419,6 +419,23 @@ const ITEMS = [
     effect: "The unit gains the Move Through Cover special rule.",
     phases: ["passive"],
   },
+
+  // ─── Magic weapons ───
+  {
+    name: "Bigger Choppier Axe",
+    type: "weapon",
+    points: 55,
+    effect: "Killing Blow, Magical Attacks, Requires Two Hands, Strike Last.",
+    phases: ["combat"],
+    rules: [
+      "Killing Blow",
+      "Magical Attacks",
+      "Requires Two Hands",
+      "Strike Last",
+    ],
+    s: "S+2",
+    ap: "-2",
+  },
 ];
 
 export default ITEMS;

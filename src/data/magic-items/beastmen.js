@@ -203,7 +203,7 @@ const ITEMS = [
     subPhases: ["command"],
   },
   {
-    name: "The Skull of the Unicorn Lord",
+    name: "Skull of the Unicorn Lord",
     type: "talisman",
     points: 0,
     effect:

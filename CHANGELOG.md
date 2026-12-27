@@ -3,6 +3,13 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.52.3 (2026-12-27)
+
+### Fixes
+
+- Battle Builder: the army screen now warns you when a list has an option or item the app doesn't know yet, instead of leaving it out silently.
+- The army screen no longer warns about a rider's armour when it's the free armour they always have, only when you paid for it.
+
 ## 5.52.2 (2026-12-27)
 
 ### Fixes

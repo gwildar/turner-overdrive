@@ -405,6 +405,7 @@ function withOption(unit, entry, sel, { strength, army }) {
       return null;
     case "armour":
       unit.armour.push(kitName);
+      if (cost && /armour|shield/i.test(kitName)) unit.paidArmour = true;
       (unit.grantedRules ??= []).push(...(opt.r || []));
       unit.points += cost;
       return null;

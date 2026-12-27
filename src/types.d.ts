@@ -290,7 +290,7 @@ export interface Unit {
    * 5+), when the majority's is armourSave */
   otherSaves?: { models: number; save: string | null }[];
   armourSave: string | null;
-  /** The mount's natural save makes the rider's mundane armour redundant. */
+  /** The mount's natural save makes the armour the rider paid for redundant. */
   armourSaveFromMount: boolean;
   ward: string | null;
   regen: string | null;
@@ -361,6 +361,8 @@ export interface ListUnit {
   /** Weapons and kit, as listed (one entry may name several) */
   equipment: string[];
   armour: string[];
+  /** Whether it paid points for armour or a shield (its default is free) */
+  paidArmour?: boolean;
   /** Options chosen (upgrades, attachments): their names may be rules */
   options: string[];
   /** The rules its options grant, as the list names them (Battle

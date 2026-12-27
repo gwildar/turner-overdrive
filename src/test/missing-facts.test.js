@@ -32,7 +32,7 @@ describe("missing facts", () => {
 
 describe("only said", () => {
   const official =
-    "Each time, the wearer suffers a -1 modifier to its Toughness characteristic for the remainder of the game.";
+    "On a 1, a -1 modifier to its Toughness for the rest of the game.";
 
   it("a lasting change to a characteristic, with only words for it", () => {
     expect(onlySaid(official, { name: "x", effect: "-1 T" })).toEqual([

@@ -1257,15 +1257,15 @@ const ITEMS = [
     type: "weapon",
     points: 40,
     effect:
-      "Armour Bane (2), Furious Charge, Impetuous, Magical Attacks, Requires Two Hands, Strike Last. If the wielder loses a round of combat, they suffer a wound with no armour save (Ward and Regeneration saves as normal).",
+      "Each round of combat its wielder loses costs them a wound, with no armour save. They may still take a Ward or Regeneration save.",
     phases: ["combat"],
     rules: [
-      "Armour Bane (2)",
-      "Furious Charge",
-      "Impetuous",
       "Magical Attacks",
       "Requires Two Hands",
       "Strike Last",
+      "Armour Bane (2)",
+      "Furious Charge",
+      "Impetuous",
     ],
     notes: [
       "Losing a round of combat: a wound on the wielder, no armour save.",

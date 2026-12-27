@@ -11,6 +11,7 @@
 
 import { LORES, LORE_NAME_TO_KEY } from "../data/spells.js";
 import { RANGED_WEAPONS, COMBAT_WEAPONS, getWeapon } from "../data/weapons.js";
+import { findAnyRule } from "../data/special-rules.js";
 import { ruleKey } from "../utils/rules.js";
 import { resolveStats, CORE_RULESET } from "./resolve.js";
 import { wizardLevelIn } from "./list/casting.js";
@@ -393,10 +394,11 @@ function withOption(unit, entry, sel, { strength, army }) {
   const kitName = ownersKit(kit.join(", "), sel.groupId, unit, entry);
   switch (kindOf(group, opt)) {
     case "mount":
-      if (sel.optionId !== "on-foot") {
-        unit.mount ??= opt.n;
-        unit.points += cost;
-      }
+      if (sel.optionId === "on-foot") return null;
+      // a rule its mount takes, not a mount (an Imperial Griffon's Two Heads)
+      if (findAnyRule(opt.n)) (unit.mountOptions ??= []).push(opt.n);
+      else unit.mount ??= opt.n;
+      unit.points += cost;
       return null; // the mount's own rules come with the mount
     case "role":
     case "command":

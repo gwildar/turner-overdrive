@@ -54,12 +54,6 @@ describe("lookOutSir", () => {
     expect(lookOutSir(mounted, model(["HC"]), 5).can).toBe(true);
   });
 
-  it("Protect Da Boss: 2 rank and file are enough", () => {
-    const boyz = model(["RI"], ["protect da boss"]);
-    expect(lookOutSir(hero, boyz, 2)).toMatchObject({ can: true, need: 2 });
-    expect(lookOutSir(hero, boyz, 1).can).toBe(false);
-  });
-
   it("Look-out Gnoblar: 2 rank and file, a re-roll with 5", () => {
     const ogre = model(["MI", "Ch"]);
     const bulls = model(["MI"], ["look-out gnoblar"]);

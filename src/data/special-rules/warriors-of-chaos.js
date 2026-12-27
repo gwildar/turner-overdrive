@@ -187,6 +187,7 @@ const RULES = [
     phases: ["choose-fight"],
     description:
       "Models belonging to this Chaotic Cult gain a +1 modifier to their Weapon Skill characteristic.",
+    statMods: { WS: 1 },
   },
   {
     id: "cult of the fell raptor",

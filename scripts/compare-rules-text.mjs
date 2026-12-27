@@ -52,13 +52,39 @@ const said = (entry) => {
 };
 
 /**
- * @param {string} type - the snapshot's folder
+ * The official entries of a type in these snapshot folders, by name: each a
+ * page of its own, or held in a list's page (an army's magic items)
+ * @param {string[]} dirs
+ * @param {string} type - the site's content type
+ * @returns {Map<string, any>} name → its fields
+ */
+function officialEntries(dirs, type) {
+  const found = new Map();
+  (function walk(/** @type {any} */ n) {
+    if (!n || typeof n !== "object") return;
+    const held = Array.isArray(n.data?.[type]) ? n.data[type] : [];
+    for (const { fields } of [
+      ...(n.sys?.contentType?.sys?.id === type ? [n] : []),
+      ...held,
+    ])
+      if (fields?.name && fields.body) found.set(fields.name.trim(), fields);
+    for (const v of Object.values(n)) walk(v);
+  })(
+    dirs
+      .map((d) => path.join(INPUT, "raw", d))
+      .filter((d) => fs.existsSync(d))
+      .flatMap((d) => fs.readdirSync(d).map((f) => path.join(d, f)))
+      .map((f) => JSON.parse(fs.readFileSync(f, "utf8"))),
+  );
+  return found;
+}
+
+/**
+ * @param {Map<string, any>} site - the official entries
  * @param {any[]} entries - the app's
  * @param {(e: any) => string} nameOf
  */
-function compare(type, entries, nameOf) {
-  const dir = path.join(INPUT, "raw", type);
-  if (!fs.existsSync(dir)) return { found: [], checked: 0, unknown: [] };
+function compare(site, entries, nameOf) {
   // an item or rule may be in the data more than once (an army's own)
   const byName = new Map();
   for (const e of entries)
@@ -66,10 +92,7 @@ function compare(type, entries, nameOf) {
   const found = [];
   const unknown = [];
   let checked = 0;
-  for (const file of fs.readdirSync(dir)) {
-    const page = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
-    const fields = page.pageProps?.entry?.fields;
-    if (!fields?.body) continue;
+  for (const fields of site.values()) {
     const official = text(fields.body).replace(/\s+/g, " ").trim();
     const ours = byName.get(key(fields.name));
     if (!ours) {
@@ -107,8 +130,19 @@ const section = (title, { found, checked, unknown }) =>
     `Not in the app: ${unknown.join(", ") || "none"}`,
   ].join("\n\n");
 
-const items = compare("magic-item", CORE_MAGIC_ITEMS, (i) => i.name);
-const rules = compare("special-rules", SPECIAL_RULES, (r) => r.displayName);
+const items = compare(
+  officialEntries(
+    ["magic-items", "warhammer-armies", "magic-item"],
+    "magicItem",
+  ),
+  CORE_MAGIC_ITEMS,
+  (i) => i.name,
+);
+const rules = compare(
+  officialEntries(["special-rules"], "rule"),
+  SPECIAL_RULES,
+  (r) => r.displayName,
+);
 const out = path.join(INPUT, "missing-text.md");
 fs.writeFileSync(
   out,

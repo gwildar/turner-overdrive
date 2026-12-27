@@ -612,6 +612,7 @@ const SUPPLEMENT = {
       points: 30,
       effect: "0-1 per model. +1 Toughness, -1 Initiative.",
       phases: ["passive"],
+      statMods: { T: 1, I: -1 },
     },
     {
       name: "Ashen Banner",

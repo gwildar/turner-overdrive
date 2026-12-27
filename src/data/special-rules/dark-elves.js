@@ -26,7 +26,7 @@ const RULES = [
     id: "abyssal howl",
     displayName: "Abyssal Howl",
     description:
-      'Enemy units within 6" suffer -1 Leadership when making Fear, Panic, or Terror tests (min 2). Does not stack with similar effects.',
+      'Enemy units within 6" have -1 Leadership (min 2). Not cumulative.',
     phases: ["choose-fight"],
   },
   {
@@ -122,13 +122,6 @@ const RULES = [
       { subPhaseId: "shoot", yourTurnOnly: true },
       "choose-fight",
     ],
-  },
-  {
-    id: "hidden (dark elves)",
-    displayName: "Hidden",
-    description:
-      "Khainite Assassin starts hidden in a friendly Dark Elf infantry unit (US 10+). Revealed during any Start of Turn sub-phase or at start of any Combat phase. Destroyed with host if host is destroyed before revelation. Cannot be General.",
-    phases: ["start-of-turn", "choose-fight"],
   },
   {
     id: "manbane",

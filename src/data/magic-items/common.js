@@ -706,14 +706,16 @@ const ITEMS = [
     type: "weapon",
     points: 75,
     effect:
-      "Killing Blow, Magical Attacks, Requires Two Hands, Strike Last. Each time the wielder rolls a natural 6 To Hit, they may make D6 additional hits against the same target instead of just 1.",
+      "Killing Blow, Magical Attacks, Requires Two Hands, Strike Last. Instead of its normal attacks, the wielder may make a Scything attack: the enemy unit it's fighting suffers D6 automatic hits with this weapon's profile.",
     rules: [
       "Killing Blow",
       "Magical Attacks",
       "Requires Two Hands",
       "Strike Last",
     ],
-    notes: ["A natural 6 To Hit may make D6 hits instead of one."],
+    notes: [
+      "Scything attack: D6 automatic hits in place of its normal attacks.",
+    ],
     phases: ["combat"],
     s: "S+2",
     ap: "-2",
@@ -723,9 +725,13 @@ const ITEMS = [
     type: "weapon",
     points: 55,
     effect:
-      "Killing Blow (5+), Magical Attacks, Requires Two Hands, Strike Last.",
+      "Killing Blow, Magical Attacks, Requires Two Hands, Strike Last. In a challenge, its Killing Blow is on a natural 5 or 6 To Wound. If it slays the enemy General in a challenge, you score 100 extra Victory Points.",
+    notes: [
+      "In a challenge: Killing Blow on a natural 5+ To Wound.",
+      "Slay the enemy General in a challenge: +100 VP.",
+    ],
     rules: [
-      "Killing Blow (5+)",
+      "Killing Blow",
       "Magical Attacks",
       "Requires Two Hands",
       "Strike Last",
@@ -779,9 +785,9 @@ const ITEMS = [
     type: "weapon",
     points: 35,
     effect:
-      "Magical Attacks. The wielder gains +1 Attack for each full rank in the enemy unit they are engaged with (not counting the front rank).",
+      "Infantry only. Magical Attacks. The wielder has +1 Attack for each rank of the enemy unit it's fighting.",
     rules: ["Magical Attacks"],
-    notes: ["+1 Attack for each full enemy rank behind the front one."],
+    notes: ["+1 Attack for each rank of the enemy unit."],
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -791,11 +797,9 @@ const ITEMS = [
     type: "weapon",
     points: 30,
     effect:
-      "Magical Attacks. Each unsaved wound caused by this weapon permanently reduces the target model's armour save by 1 (to a minimum of none).",
+      "Liche Priest in a Mortuary Cult only. Magical Attacks. A model it hits in combat has its armour value worsened by 1 for the rest of the game.",
     rules: ["Magical Attacks"],
-    notes: [
-      "Each unsaved wound worsens the target's armour save by 1 for the game.",
-    ],
+    notes: ["A model it hits has its armour value worsened by 1 for the game."],
     phases: ["combat"],
     s: "S+2",
     ap: "-1",
@@ -817,16 +821,16 @@ const ITEMS = [
     type: "armour",
     points: 50,
     effect:
-      "Heavy armour. Any enemy model that successfully rolls To Wound against the wearer must re-roll that roll.",
+      "Infantry, cavalry or chariot only. Light armour (6+). Enemy models must re-roll successful To Wound rolls against the wearer.",
     phases: ["combat", "shooting"],
-    armourBase: 5,
+    armourBase: 6,
   },
   {
     name: "Royal Mantle",
     type: "armour",
     points: 40,
     effect:
-      "Improves the wearer's armour save by 1 (max 2+). While the wearer is alive, the range of the My Will Be Done special rule is extended by 3\".",
+      "Nehekharan Royal Host only. May be worn with other armour. Improves the wearer's armour value by 1 (max 2+). Their My Will Be Done affects every friendly Nehekharan Undead unit within 6\", not only the unit they've joined.",
     phases: ["combat", "shooting", "strategy"],
     armourMod: -1,
   },
@@ -845,7 +849,7 @@ const ITEMS = [
     type: "armour",
     points: 25,
     effect:
-      "Shield. Any enemy model directing attacks against the wearer during the Combat phase suffers -1 To Hit.",
+      "Shield. In the Combat phase, enemy models attacking the bearer have -1 Weapon Skill.",
     phases: ["combat"],
   },
 
@@ -875,7 +879,7 @@ const ITEMS = [
     type: "talisman",
     points: 25,
     effect:
-      "Single use. When the bearer suffers a wound that would remove their last Wound, roll a D6. On a 4+, that wound is negated and the Collar is destroyed.",
+      "Single use. When the wearer loses their last Wound, roll a D6. On a 4+ it isn't lost: remove one friendly model in their Command range as a casualty instead.",
     phases: ["combat", "shooting"],
   },
   {
@@ -893,7 +897,7 @@ const ITEMS = [
     type: "enchanted-item",
     points: 50,
     effect:
-      "The bearer gains the Fly (9) special rule. When the bearer flies over an enemy unit during the Movement phase, that unit suffers D6 Strength 2, AP -1 hits.",
+      "Infantry only. The wearer gains Fly (9). Each enemy unit they move over in the Remaining Moves sub-phase suffers D6 S2 AP -1 hits.",
     phases: ["movement", "combat"],
     subPhases: ["declare-charges", "remaining-moves", "choose-fight"],
     yourTurnPhases: ["movement"],
@@ -903,7 +907,7 @@ const ITEMS = [
     type: "enchanted-item",
     points: 50,
     effect:
-      "High Priest only. Whenever the bearer uses the Arise! special rule, any wounds restored are increased by D3.",
+      "High Priest only. When the bearer uses the Arise! special rule on infantry or cavalry, it restores an extra D3 Wounds.",
     phases: ["strategy"],
     subPhases: ["command"],
   },
@@ -919,15 +923,14 @@ const ITEMS = [
     type: "enchanted-item",
     points: 35,
     effect:
-      "Extremely Common. War Chariots in the bearer's unit double the number of Impact Hits they inflict and those hits gain Magical Attacks and AP -2.",
+      "Extremely Common. Chariot models only. The model's Unit Strength is 6, not 3. Its Impact Hits have AP -2 and Magical Attacks.",
     phases: ["combat"],
   },
   {
     name: "Death Mask of Kharnutt",
     type: "enchanted-item",
     points: 20,
-    effect:
-      "The bearer causes Terror. Any enemy unit that breaks from combat with the bearer's unit suffers an additional -1 to their Leadership for the remainder of the battle.",
+    effect: "The bearer causes Terror.",
     phases: ["combat"],
   },
 
@@ -938,7 +941,7 @@ const ITEMS = [
     type: "arcane-item",
     points: 40,
     effect:
-      'Single use. During the Command sub-phase, the bearer may summon 2D6+3 Skeleton Warriors with hand weapon and shield within 12" of the bearer. They form a new unit.',
+      "Single use. In the Command sub-phase, if the bearer isn't in combat, they may take a Leadership test on their own unmodified Leadership. If it's passed, place 2D6+3 Summoned Skeleton Warriors wholly within 12\" of the bearer and more than 1\" from enemies. They have hand weapons and shields, Horde, Nehekharan Undead, Regeneration (6+) and Skirmishers. They give no Victory Points.",
     phases: ["strategy"],
     subPhases: ["command"],
   },
@@ -948,16 +951,18 @@ const ITEMS = [
     type: "arcane-item",
     points: 30,
     effect:
-      "Single use. At the start of any Strategy phase, the bearer may dispel all Remains in Play spells currently in play, including friendly ones.",
+      "Single use. In the Command sub-phase, if the bearer isn't in combat, they may take a Leadership test on their own unmodified Leadership. If it's passed, every Remains in Play spell ends, your own included.",
     phases: ["strategy"],
-    subPhases: ["conjuration"],
+    subPhases: ["command"],
+    yourTurnOnly: true,
   },
   {
     name: "Hieratic Jar",
+    singleUse: true,
     type: "arcane-item",
     points: 25,
     effect:
-      "Extremely Common. The bearer may use the Arise! special rule twice per Command sub-phase instead of once.",
+      "Extremely Common. Single use. In the Command sub-phase, if the bearer isn't in combat, they may use the Arise! special rule twice instead of once.",
     phases: ["strategy"],
     subPhases: ["command"],
   },
@@ -965,8 +970,7 @@ const ITEMS = [
     name: "Curse-Weaver Wand",
     type: "arcane-item",
     points: 20,
-    effect:
-      "The bearer applies a +1 modifier to any Casting roll made for a hex or direct damage spell.",
+    effect: "The bearer has +1 to Casting rolls for Hex spells.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
   },
@@ -984,7 +988,7 @@ const ITEMS = [
     type: "arcane-item",
     points: 20,
     effect:
-      "Extremely Common. May purchase up to three. The bearer applies a +1 modifier to any Casting roll (up to a maximum of +3 from this item).",
+      "Extremely Common. A Wizard may take up to three, with one use each. Before a Casting roll, use any number of them: +1 to the result for each. A natural double 1 still counts.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
   },
@@ -1117,9 +1121,11 @@ const ITEMS = [
     points: 15,
     effect:
       "For a Leadership test or Break test, the unit may roll an extra D6 and discard the highest. The unit has -1 Movement.",
+    statMods: { M: -1 },
     phases: ["strategy", "movement", "combat"],
     subPhases: ["rally", "declare-charges", "remaining-moves", "choose-fight"],
     label: "Ld/Break: roll 3D6, drop highest; -1 M",
+    mountMods: { m: -1 },
   },
   {
     name: "Robes of Phakth",

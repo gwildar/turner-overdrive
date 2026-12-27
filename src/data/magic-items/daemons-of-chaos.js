@@ -16,11 +16,12 @@ const ITEMS = [
     phases: ["shooting", "combat"],
   },
   {
-    name: `Many Arms*`,
+    name: `Many Arms`,
     type: "enchanted-item",
     points: 55,
     effect: `This model has a +1 modifier to its Attacks characteristic.`,
     phases: ["combat"],
+    statMods: { A: 1 },
   },
   {
     name: `Winged Horror`,

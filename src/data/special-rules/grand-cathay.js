@@ -96,7 +96,7 @@ const RULES = [
     displayName: "Harmony of Stone & Steel",
     aliases: ["harmony of stone & steel"],
     description:
-      "Friendly units within Command range may re-roll failed Leadership tests when attempting to reform after running down a foe, when redirecting a charge, or when making a Restraint test.",
+      "A unit this character has joined may re-roll failed Leadership tests to reform after running down a foe, to redirect a charge, and for Restraint.",
     phases: ["declare-charges", "choose-fight"],
     yourTurnOnly: true,
   },
@@ -181,6 +181,7 @@ const RULES = [
     phases: [],
     description:
       "Armour value improved by 1. Immune to Multiple Wounds (X): if suffering an unsaved wound from a Multiple Wounds attack, loses only 1 Wound.",
+    armourMod: -1,
   },
   {
     id: "implacable",

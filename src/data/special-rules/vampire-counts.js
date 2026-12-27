@@ -204,6 +204,14 @@ const RULES = [
       "Enemy models must pass a Leadership test before rolling To Hit during Combat. If failed, only natural 6s hit.",
     phases: ["choose-fight"],
   },
+  {
+    id: "dark vitality",
+    displayName: "Dark Vitality",
+    description:
+      "Not affected by The Death of a General. This model and its mount can march as normal, unless it has joined a unit without this rule.",
+    phases: ["remaining-moves"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default RULES;

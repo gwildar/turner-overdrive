@@ -106,7 +106,7 @@ const RULES = [
     id: "choppas",
     displayName: "Choppas",
     description:
-      "During a turn in which it charged, a model with this special rule may re-roll any rolls To Wound of a natural 1, and improves the Armour Piercing characteristic of its weapon(s) by 1.",
+      "In a turn it charged, this model may re-roll To Wound rolls of a natural 1, and its weapons' AP is 1 better. Non-magical weapons only (none of it with a magic weapon). Not its mount.",
     phases: ["choose-fight"],
   },
   {
@@ -122,7 +122,7 @@ const RULES = [
     displayName: "Ignore Goblin Panic",
     phases: [],
     description:
-      "Does not take Panic tests caused by friendly Goblinoid units being destroyed or fleeing through the unit.",
+      'No Panic test when a friendly Goblin unit is destroyed or Breaks within 6", or flees through this unit. A Goblin unit is all Goblins of any kind (crews too), with no Orc character in it.',
   },
   {
     id: "indiscriminate hunger",
@@ -170,16 +170,15 @@ const RULES = [
     id: "protect da boss",
     displayName: "Protect Da Boss",
     description:
-      "A character joined to this unit improves their armour save by 1 (max 1+). The character may use Look Out, Sir! with only 2 rank-and-file models present (instead of 5).",
-    phases: ["choose-fight"],
-    lookOutSir: { minRankAndFile: 2 },
+      "While within 3\" of a friendly Troll Mob, this model can't be the target of enemy shooting or spells unless it is the closest target.",
+    phases: ["conjuration", "shoot"],
+    opponentOnly: true,
   },
   {
     id: "slimy shanks",
     displayName: "Slimy Shanks",
     phases: ["choose-fight"],
-    description:
-      "Unit ignores the movement penalties for difficult terrain. Enemy models moving into base contact with this unit treat that movement as difficult terrain.",
+    description: "Enemy models attacking this model in combat have -1 To Hit.",
   },
   {
     id: "enhanced regeneration",

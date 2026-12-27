@@ -136,6 +136,13 @@ const RULES = [
     phases: ["shoot"],
     yourTurnOnly: true,
   },
+  {
+    id: "born of fire",
+    displayName: "Born of Fire",
+    description:
+      "Bale Taurus and Great Taurus: 3+ Ward save against Flaming Attacks.",
+    phases: [],
+  },
 ];
 
 export default RULES;

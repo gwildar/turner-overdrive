@@ -238,14 +238,12 @@ const UNITS = {
       "Impact-Hits": "D6+1",
       as: 4,
       rules: [
-        "Altar of Khaine",
         "Blessings of Khaine",
         "Hatred (High Elves)",
         "Impact Hits (D6+1)",
         "Large Target",
         "Magic Resistance (-1)",
         "Terror",
-        "Will of the Gods",
       ],
     },
     {
@@ -1344,7 +1342,6 @@ const UNITS = {
       // its base fills 3 × 4 places in a unit it joins
       footprint: { files: 3, ranks: 4 },
       rules: [
-        "Altar of Khaine",
         "Blessings of Khaine",
         "Close Order",
         "Dragged Along",

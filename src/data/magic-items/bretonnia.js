@@ -297,9 +297,9 @@ const ITEMS = [
     type: "weapon",
     points: 40,
     effect:
-      "Magical Attacks. If an enemy character suffers one or more unsaved wounds, any magic weapon they carry is destroyed.",
+      "Magical Attacks. If an enemy model suffers one or more unsaved wounds, any magic weapon it carries is destroyed.",
     rules: ["Magical Attacks"],
-    notes: ["An enemy character it wounds loses its magic weapon."],
+    notes: ["An enemy model it wounds loses its magic weapon."],
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -379,7 +379,7 @@ const ITEMS = [
     type: "enchanted-item",
     points: 40,
     effect:
-      'Single use. In the Command sub-phase, take a Ld test. If passed, select one enemy unit within 24" — it suffers -1 to Movement, WS, BS, and Initiative until the start of your next turn.',
+      "Single use. In the Command sub-phase, if the bearer isn't in combat, they may take a Leadership test on their own unmodified Leadership. If it's passed, enemy units can't use Fly (X) until your next Start of Turn.",
     phases: ["strategy"],
     subPhases: ["command"],
   },
@@ -410,7 +410,7 @@ const ITEMS = [
     type: "arcane-item",
     points: 35,
     effect:
-      "Single use. When making a Wizardly dispel attempt, roll an extra D6 and discard the lowest. If a double 1 is rolled, the dispel attempt fails regardless.",
+      "Single use. When making a Wizardly dispel attempt, roll an extra D6 and discard the lowest. If any two dice are a 1, the bearer is outclassed in the art and the attempt fails. If the spell is dispelled, its caster suffers a S4 AP -2 hit.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
   },

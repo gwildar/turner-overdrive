@@ -749,6 +749,8 @@ const SUPPLEMENT = {
       effect:
         "0-1 per army. +1 Toughness (including its mount). Subject to Stupidity.",
       phases: ["combat"],
+      statMods: { T: 1 },
+      gainsRules: ["stupidity"],
     },
     {
       name: "Wallcrusher",

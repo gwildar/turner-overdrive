@@ -8,6 +8,7 @@
  */
 
 import {
+  championLines,
   crewOf,
   findMount,
   isBigMount,
@@ -26,17 +27,6 @@ import {
   withRuleFlags,
 } from "./fighter-weapons.js";
 import { troopTypeOf } from "../utils/unit-profile.js";
-
-/**
- * Champions: lines after the first that aren't a mount's (T is a real
- * number, not "-" or "(+N)")
- * @param {import("../types").Unit} unit
- */
-function findChampions(unit) {
-  return (unit.stats ?? [])
-    .slice(1)
-    .filter((s) => s.Ld !== "-" && s.T !== "-" && !s.T?.startsWith("(+"));
-}
 
 /** @param {import("../types").Unit} unit */
 function findCrewProfiles(unit) {
@@ -235,7 +225,7 @@ const hitStrength = (s) => {
  */
 const championLinesOf = (unit, crew) =>
   unit.category !== "characters" && !unit.detachments?.length
-    ? findChampions(unit).filter((s) => !crew.includes(s))
+    ? championLines(unit.stats ?? []).filter((s) => !crew.includes(s))
     : [];
 
 /** @param {import("../data/types").UnitProfile} stats */

@@ -784,14 +784,67 @@ const SUPPLEMENT = {
       description:
         "This model has a 5+ Ward save against any wounds suffered. Any unit joined by the Screaming Bell gains the Stubborn special rule.",
       phases: [],
+      ward: "5+",
+      wardCoversRider: true,
     },
     {
       id: "tolling the bell",
       displayName: "Tolling the Bell",
-      description:
-        "During the Command sub-phase, roll 2D6. Effects range from backlash (2) to empowering friendly units to a devastating knell (12). Any double except 1-1 and 6-6 also causes Magical Backlash.",
-      yourTurnOnly: true,
-      phases: ["command"],
+      phases: [
+        {
+          subPhaseId: "command",
+          yourTurnOnly: true,
+          description:
+            "You may ring the bell. Roll 2D6. A double, except 1-1 and 6-6, also causes Magical Backlash:",
+          table: {
+            dice: "2D6",
+            rows: [
+              {
+                roll: "2",
+                result: "Magical Backlash",
+                effect:
+                  'The Screaming Bell and every unit within 3" (friend or foe) suffer D3 wounds, AP -1.',
+              },
+              {
+                roll: "3-4",
+                result: "Emboldened",
+                effect:
+                  "Friendly units in its Command range may re-roll Leadership and Break tests until your next Start of Turn.",
+              },
+              {
+                roll: "5-6",
+                result: "Unholy Clamour",
+                effect:
+                  'Friendly units in its Command range when you declare charges this turn have +3" maximum charge range and may add D3 to their Charge roll.',
+              },
+              {
+                roll: "7",
+                result: "Deafening Peals",
+                effect:
+                  'Enemy models within 24" with Toughness 6+ suffer D3 wounds (armour saves as normal).',
+              },
+              {
+                roll: "8-9",
+                result: "Resonant Power",
+                effect:
+                  "Friendly Skaven Wizards in its Command range have +1 to Casting rolls this turn.",
+              },
+              {
+                roll: "10-11",
+                result: "Rapturous Ringing",
+                effect:
+                  "Friendly Skaven units in its Command range have Extra Attacks (+1) until your next Start of Turn.",
+              },
+              {
+                roll: "12",
+                result: "Sonorous Knell",
+                effect:
+                  "Each enemy unit in its Command range, fleeing or in combat too, takes a Leadership test. Failed: D3+3 wounds, no armour save.",
+              },
+            ],
+          },
+        },
+      ],
     },
     {
       id: "great censer",

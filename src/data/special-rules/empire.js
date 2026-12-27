@@ -331,8 +331,8 @@ const RULES = [
     id: "two heads",
     displayName: "Two Heads",
     phases: ["choose-fight"],
-    description:
-      "Through careful and selective breeding, the menageries and zoos of the Empire have been able to produce young Griffons with not one, but two heads. An Imperial Griffon with Two Heads gains a +1 modifier to its Attacks characteristic.",
+    description: "This Imperial Griffon has +1 Attack.",
+    mountMods: { a: 1 },
   },
   {
     id: "handgun drill",

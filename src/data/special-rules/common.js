@@ -289,10 +289,24 @@ const RULES = [
     ],
   },
   {
+    // the Dark Elves' and the Skaven's: the same but for its army
+    id: "hidden",
+    displayName: "Hidden",
+    aliases: [
+      "Hidden (Dark Elves)",
+      "Hidden {dark elves}",
+      "Hidden (Skaven)",
+      "Hidden {skaven}",
+    ],
+    description:
+      "Not deployed: hidden in a friendly infantry unit of its own army with US 10+, not Harpies (note which). Reveal it in any Start of Turn sub-phase, or as any Combat phase starts, placed as a joined character. Removed if the unit is destroyed or flees the battlefield first. Can't be the General.",
+    phases: ["start-of-turn", "choose-fight"],
+  },
+  {
     id: "evasive",
     displayName: "Evasive",
     description:
-      "When targeted during opponent's Shooting phase, unit may Fall Back in Good Order (flee away from the shooter then auto-rally).",
+      "Once per turn, if most of the unit's models have this rule, it may react to being shot at in the enemy Shooting phase: it Falls Back in Good Order, directly away from the shooters, who then shoot as declared.",
     phases: ["shoot"],
     opponentOnly: true,
   },

@@ -237,7 +237,7 @@ const ITEMS = [
     type: "arcane-item",
     points: 30,
     effect:
-      "Whenever the bearer successfully casts a Magic Missile, they may re-roll any failed To Wound rolls.",
+      "Whenever the bearer successfully casts a Magic Missile, they may re-roll To Wound rolls of a natural 1 for it.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
   },
@@ -394,6 +394,7 @@ const ITEMS = [
     points: 10,
     effect: "Mutation. +1 Initiative (excluding mount).",
     phases: ["combat"],
+    statMods: { I: 1 },
   },
   {
     name: "Totem of Rust",

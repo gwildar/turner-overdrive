@@ -793,7 +793,7 @@ const UNITS = {
       rules: [
         "Close Order",
         "Horde",
-        "Leader of the Pack",
+        "Leader of the Pack {beastmen}",
         "Move Through Cover",
         "Primal Fury",
         "Swiftstride",

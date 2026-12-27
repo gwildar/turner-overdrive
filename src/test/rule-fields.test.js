@@ -166,7 +166,7 @@ describe("item behaviour from fields, not effect text", () => {
   it("an item whose effect gives a bound spell has boundSpell (not one that only mentions them)", () => {
     const mentionsOnly = [
       "Daemon Heart",
-      "Icon of Sorcery*",
+      "Icon of Sorcery",
       "The Pariah Stone",
     ];
     const missing = MAGIC_ITEMS.filter(

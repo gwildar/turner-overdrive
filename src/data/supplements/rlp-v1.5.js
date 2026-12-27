@@ -9,11 +9,17 @@
  * (de-renegade.js, ok-renegade.js, sk-renegade.js) are the opt-in override.
  */
 
+import { legacyWith } from "./legacy-with.js";
+
 /** @type {import("../types").Supplement} */
 const SUPPLEMENT = {
   // Renegade v1.5 unit profiles. Army lists name these units as usual
   // ("Great Taurus"); getRuleset() finds them by name + "-renegade".
   units: {
+    // the Death Hag on it may join Witch Elves
+    "cauldron-of-blood-renegade": legacyWith("cauldron-of-blood", {
+      add: ["Altar of Khaine"],
+    }),
     "great-taurus-renegade": [
       {
         A: "3",

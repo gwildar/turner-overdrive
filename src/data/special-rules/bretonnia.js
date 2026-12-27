@@ -58,7 +58,7 @@ const RULES = [
     id: "Peasant's Duty",
     displayName: "Peasant's Duty",
     description:
-      "May Give Ground instead of Fall Back in Good Order. Friendly Levies within Command range re-roll failed Panic tests.",
+      'This character and their unit may Give Ground instead of Falling Back in Good Order, and take no Panic test when friendly Levies Break within 6". Unless this character is fleeing, friendly Levies within their Command range may re-roll failed Panic tests.',
     phases: ["choose-fight"],
   },
   {
@@ -86,7 +86,8 @@ const RULES = [
       joinedNotBy: ["the knights vow", "peasantry"],
       replaces: ["the knights vow"],
     },
-    description: "Stubborn. Re-roll failed Fear, Panic, and Terror tests.",
+    description:
+      "Stubborn. Re-roll failed Fear, Panic and Terror tests. No Panic test when a friendly Peasantry unit is destroyed within 6\", or flees through this unit. Can't use a lance, magic or not.",
     phases: ["choose-fight"],
   },
   {

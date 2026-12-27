@@ -350,6 +350,15 @@ const RULES = [
     description: "Kralmaw has a 4+ Ward save against any wounds suffered.",
     phases: ["shoot", "choose-fight"],
   },
+  {
+    // the Skaven's is another rule of the same name
+    id: "leader of the pack (beastmen)",
+    displayName: "Leader of the Pack",
+    aliases: ["Leader of the Pack {beastmen}"],
+    description:
+      "Part of a Primal Warhounds unit, at its rear: the Warhounds always take the front rank(s), moving past these models if they must (when the unit turns).",
+    phases: ["choose-fight"],
+  },
 ];
 
 export default RULES;

@@ -180,9 +180,14 @@ function readUnit(fromList, ruleset) {
     resolveStats(fromList.id, fromList.name, ruleset),
     [...options, ...equipment],
   );
-  const mount = ridden
+  const listed = ridden
     ? resolveMount(ridden, ruleset, [...options, ...mountOptions])
     : null;
+  // as its own rules change it (an Imperial Griffon's Two Heads)
+  const mount = withMountMods(
+    listed,
+    resolveSpecialRules((listed?.rules ?? []).join(", "), ruleset),
+  );
   const u = withDetachmentsCounted(
     withoutProfileOptions(fromList, resolved, mount?.crew ?? []),
     resolved,
@@ -278,7 +283,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     // weapons the list gives one model, by profile name
     ...(Object.keys(modelKit).length ? { modelKit } : {}),
     stats: withRuneStats(
-      withItemStatMods(ruleStats, magicItems),
+      withItemStatMods(ruleStats, magicItems, mount),
       runic.statMods,
     ),
     weapons: withRuleWeaponRules(runic.weapons, specialRules),

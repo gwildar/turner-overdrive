@@ -392,7 +392,7 @@ const ITEMS = [
     type: "enchanted-item",
     points: 20,
     effect:
-      "Noble Kindred. Infantry only. The character and their unit may re-roll any To Hit rolls of a natural 1 during the Combat phase.",
+      'Noble Kindred. Infantry only. In the Combat phase, the character and their unit may re-roll To Hit rolls of a natural 1, and failed To Wound rolls while within 6" of a special feature.',
     phases: ["combat"],
   },
   {

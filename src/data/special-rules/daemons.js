@@ -146,6 +146,8 @@ const RULES = [
     displayName: "Plague Proboscis",
     description: "+1 Initiative for the Rot Flies (not their riders).",
     phases: ["choose-fight"],
+    statMods: { I: 1 },
+    statModsOn: ["Rot Fly"],
   },
 ];
 

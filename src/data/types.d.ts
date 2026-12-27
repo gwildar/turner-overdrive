@@ -175,6 +175,8 @@ export interface SpecialRule {
   statModsOn?: string[];
   /** Its statMods change its mounts' lines too (Kinbands of Cavaroc: +1 M) */
   statModsOnMounts?: true;
+  /** A mount's: changes to its own characteristics (Two Heads: +1 A) */
+  mountMods?: { a?: number };
   /** Characteristics its models have, whatever their profile's (Campaign
    * Yeomen: WS 3), and Impact Hits and Stomp Attacks (Skullcracker) */
   statSets?: Partial<
@@ -372,6 +374,9 @@ export interface MagicItem {
   statMods?: Partial<
     Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
   >;
+  /** Changes only while its bearer is infantry or cavalry, not on a monster
+   * or in a chariot (Circlet of Atrazar: +1 T) */
+  footOrCavalryStatMods?: Partial<Record<"T", number>>;
   /** Its shooting profile, when it also fights in combat or its text holds it (Lifetaker: 24", S3, AP -1) */
   ranged?: {
     range: string;

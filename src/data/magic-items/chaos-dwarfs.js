@@ -76,6 +76,7 @@ const ITEMS = [
     points: 30,
     effect: "+1 Toughness, -1 Initiative.",
     phases: ["passive"],
+    statMods: { T: 1, I: -1 },
   },
   {
     name: "Hellshard",

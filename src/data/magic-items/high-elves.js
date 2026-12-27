@@ -173,6 +173,8 @@ const ITEMS = [
     points: 55,
     effect: "+1 Wound. If infantry or cavalry, also +1 Toughness.",
     phases: ["passive"],
+    statMods: { W: 1 },
+    footOrCavalryStatMods: { T: 1 },
   },
   {
     name: "Sacred Incense",
@@ -232,7 +234,7 @@ const ITEMS = [
     type: "arcane-item",
     points: 40,
     effect:
-      "Single use. When attempting a Wizardly dispel, roll an extra D6 and discard the lowest. If successfully dispelled, the opposing caster cannot cast more spells that turn. Double 1s on any two dice causes a Miscast.",
+      "Single use. When attempting a Wizardly dispel, roll an extra D6 and discard the lowest. If successfully dispelled, the opposing caster cannot cast more spells that turn. If any two dice are a 1, the bearer is outclassed in the art and the dispel fails.",
     phases: ["strategy"],
     subPhases: ["conjuration"],
   },
@@ -334,6 +336,7 @@ const ITEMS = [
     effect:
       "Ithilmar Discipline. Must be mounted on Barded Elven Steed, Sun/Moon/Star Dragon. +1 WS. May equip full plate armour for free. Gains Dragon Armour and Impetuous.",
     phases: ["passive"],
+    statMods: { WS: 1 },
   },
   {
     name: "Anointed of Asuryan",
@@ -401,6 +404,7 @@ const ITEMS = [
     points: 80,
     effect: "The unit gains +1 Toughness.",
     phases: ["passive"],
+    statMods: { T: 1 },
   },
   {
     name: "Banner of Arcane Protection",

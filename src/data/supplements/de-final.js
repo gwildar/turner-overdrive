@@ -313,9 +313,9 @@ const SUPPLEMENT = {
       ward: "6+",
     },
     {
-      id: "hidden (dark elves)",
+      id: "hidden",
       displayName: "Hidden",
-      aliases: ["hidden"],
+      aliases: ["Hidden (Dark Elves)", "Hidden {dark elves}"],
       description:
         "Before deployment, you may hide the Assassin in a friendly Dark Elf infantry unit of Unit Strength 5+ (not Harpies; a Khainite unit may hide one). Until revealed, they can't use special rules or magic items. Reveal them at a Start of Turn or when a Combat phase begins (either player's). They're lost if the unit is destroyed or flees the battlefield first. Can't be the General.",
       phases: ["start-of-turn", "choose-fight"],

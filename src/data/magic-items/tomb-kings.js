@@ -6,29 +6,29 @@ const ITEMS = [
     type: "banner",
     points: 80,
     effect:
-      "Battle Standard Bearer only. At the start of each Combat phase, choose one enemy unit in base contact with the bearer's unit. That unit must re-roll all successful rolls To Hit until the end of the phase.",
-    phases: ["combat"],
+      "Battle Standard Bearer only. When a phase ends, if enemy attacks killed any models in the unit the bearer has joined, each unit that did so takes a Leadership test. Failed: D3 S2 AP - hits on it for each model killed.",
+    phases: ["movement", "shooting", "combat"],
   },
   {
     name: "Icon of the Sacred Eye",
     type: "banner",
     points: 50,
-    effect: "All models in the unit gain +1 Weapon Skill.",
+    effect: "The unit has +1 Weapon Skill (max 10).",
+    statMods: { WS: 1 },
     phases: ["combat"],
   },
   {
     name: "Royal Standard of Settra",
     type: "banner",
     points: 50,
-    effect:
-      "All models in the unit gain the Hatred special rule. The unit causes Terror.",
+    effect: "The unit gains Hatred (enemy characters) and causes Terror.",
     phases: ["combat"],
   },
   {
     name: "Sigil of Centuries",
     type: "banner",
     points: 45,
-    effect: 'All enemy units within 6" of this banner suffer -1 Initiative.',
+    effect: 'Enemy units within 6" of this banner have -1 Initiative (min 1).',
     phases: ["combat"],
   },
   {
@@ -36,7 +36,7 @@ const ITEMS = [
     type: "banner",
     points: 40,
     effect:
-      "Once per game, the unit carrying this banner may perform a free Reform during the Remaining Moves sub-phase without counting as having marched.",
+      "If it didn't charge this turn, the unit may make one free reform after it moves in the Remaining Moves sub-phase.",
     phases: ["movement"],
     subPhases: ["remaining-moves"],
   },
@@ -45,7 +45,7 @@ const ITEMS = [
     type: "banner",
     points: 35,
     effect:
-      "If the unit carrying this banner captures an enemy standard, the bearer's side scores an additional D3 Victory Points.",
+      "Each enemy standard the unit captures is worth 100 Victory Points.",
     phases: ["combat"],
   },
   {

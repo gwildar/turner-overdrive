@@ -9,6 +9,8 @@ const ITEMS = [
     points: 30,
     effect: "Infantry only. +1 Toughness modifier. Subject to Stupidity.",
     phases: ["combat"],
+    statMods: { T: 1 },
+    gainsRules: ["stupidity"],
   },
   {
     name: "Mountaineater",
@@ -44,6 +46,7 @@ const ITEMS = [
     phases: ["movement"],
     subPhases: ["declare-charges", "remaining-moves"],
     yourTurnOnly: true,
+    statMods: { M: 1 },
   },
   {
     name: "Beastkiller",

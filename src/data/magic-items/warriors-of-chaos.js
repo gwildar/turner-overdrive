@@ -43,6 +43,7 @@ const ITEMS = [
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
+    statMods: { WS: 1, I: 1 },
   },
   {
     name: "Filth Mace",
@@ -139,6 +140,7 @@ const ITEMS = [
       "Infantry or cavalry only. Full plate armour (4+). +1 Toughness and +1 Initiative.",
     phases: ["combat", "shooting"],
     armourBase: 4,
+    statMods: { T: 1, I: 1 },
   },
   {
     name: "Mighty Serpent's Scalemail",
@@ -282,6 +284,7 @@ const ITEMS = [
     points: 40,
     effect: "+1 Attacks (excluding mount).",
     phases: ["combat"],
+    statMods: { A: 1 },
   },
   {
     name: "Diabolic Splendour",
@@ -491,25 +494,12 @@ const ITEMS = [
     phases: ["passive"],
   },
   {
-    name: `Axe of Khorne*`,
-    type: "enchanted-item",
-    points: 35,
-    effect: ``,
-    phases: ["combat"],
-  },
-  {
-    name: `Collar of Khorne*`,
-    type: "enchanted-item",
-    points: 25,
-    effect: `The wearer of a Collar of Khorne improves its Magic Resistance by 1. For example, a model with Magic Resistance (-2) wearing a Collar of Khorne would have Magic Resistance (-3).`,
-    phases: ["passive"],
-  },
-  {
     name: `Might of Khorne`,
     type: "enchanted-item",
     points: 25,
     effect: `This model has a +1 modifier to its Strength characteristic.`,
     phases: ["passive"],
+    statMods: { S: 1 },
   },
   {
     name: `Spell Eater`,
@@ -543,13 +533,6 @@ const ITEMS = [
     phases: ["combat"],
   },
   {
-    name: `Stream of Contagion*`,
-    type: "enchanted-item",
-    points: 25,
-    effect: ``,
-    phases: ["passive"],
-  },
-  {
     name: `Trappings of Nurgle`,
     armourBase: 4,
     armourFixed: true,
@@ -568,7 +551,7 @@ const ITEMS = [
     phases: ["combat"],
   },
   {
-    name: `Enrapturing Gaze*`,
+    name: `Enrapturing Gaze`,
     type: "enchanted-item",
     points: 20,
     effect: `Enemy models engaged in combat with this model cannot use the Inspiring Presence special rule of their General.`,
@@ -591,7 +574,7 @@ const ITEMS = [
     opponentOnly: true,
   },
   {
-    name: `Soporific Musk*`,
+    name: `Soporific Musk`,
     type: "enchanted-item",
     points: 30,
     effect: `Enemy models engaged in combat with this model cannot use the Strike First special rule. Enemy models that do not have the Strike First special rule become subject to the Strike Last special rule instead.`,
@@ -600,7 +583,7 @@ const ITEMS = [
 
   // ─── gifts-of-tzeentch ─────────────────────────────
   {
-    name: `Iridescent Corona*`,
+    name: `Iridescent Corona`,
     type: "enchanted-item",
     points: 30,
     effect: `Any enemy model that targets this model during the Shooting phase suffers an additional -1 To Hit modifier.`,
@@ -650,7 +633,7 @@ const ITEMS = [
     name: `Icon of Endless War`,
     type: "banner",
     points: 30,
-    effect: `When a unit carrying the Banner of Rage declares a charge, it may re-roll its Charge roll.`,
+    effect: `When a unit carrying this icon declares a charge, it may re-roll its Charge roll.`,
     phases: ["movement"],
     yourTurnOnly: true,
   },
@@ -728,7 +711,7 @@ const ITEMS = [
     phases: ["passive"],
   },
   {
-    name: `Icon of Sorcery*`,
+    name: `Icon of Sorcery`,
     type: "banner",
     points: 35,
     effect: `Pink Horrors only. When a unit carrying the Icon of Sorcery casts a Bound spell, it does so with a power level equal to twice its Rank Bonus.`,

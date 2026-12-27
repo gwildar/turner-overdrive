@@ -178,6 +178,7 @@ const ITEMS = [
     points: 35,
     effect: "+1 Wound.",
     phases: ["passive"],
+    statMods: { W: 1 },
   },
   {
     name: "Rune of Fortitude",
@@ -185,6 +186,7 @@ const ITEMS = [
     points: 30,
     effect: "For each Rune of Fortitude inscribed, +1 Toughness (max 10).",
     phases: ["combat", "shooting"],
+    statMods: { T: 1 },
   },
   {
     name: "Rune of Preservation",

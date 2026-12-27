@@ -47,6 +47,7 @@ const ITEMS = [
     phases: ["combat"],
     s: "S+1",
     ap: "-2",
+    statMods: { WS: 1, I: 1 },
   },
   {
     name: "Porko's Pigstikka",
@@ -78,9 +79,12 @@ const ITEMS = [
     type: "weapon",
     points: 30,
     effect:
-      "Armour Bane (1), Magical Attacks. May re-roll failed To Hit rolls.",
+      "Armour Bane (1), Magical Attacks. May re-roll failed To Hit rolls. Its Strength bonus counts only against enemies the wielder charged this turn.",
     rules: ["Armour Bane (1)", "Magical Attacks"],
-    notes: ["Re-roll failed To Hit rolls."],
+    notes: [
+      "Re-roll failed To Hit rolls.",
+      "Its Strength bonus counts against models it charged this turn.",
+    ],
     phases: ["combat"],
     s: "S+1",
   },
@@ -173,6 +177,7 @@ const ITEMS = [
       "Black Orc and Orc Bosses only (infantry, cavalry, or chariot). Full plate armour. +1 Toughness.",
     phases: ["combat", "shooting"],
     armourBase: 4,
+    statMods: { T: 1 },
   },
   {
     name: "Armour of Mork",
@@ -317,6 +322,7 @@ const ITEMS = [
       "+1 Initiative. The wearer and their unit are not subject to the Impetuous special rule.",
     phases: ["passive"],
     removesRules: ["impetuous"],
+    statMods: { I: 1 },
   },
   {
     name: "'Eadbuttin' 'At",
@@ -361,6 +367,7 @@ const ITEMS = [
       "The unit gains +1 WS (max 10). When calculating combat result, may claim an additional +1 combat result point.",
     phases: ["combat"],
     combatResBonus: 1,
+    statMods: { WS: 1 },
   },
   {
     name: "Waaagh! Banner",

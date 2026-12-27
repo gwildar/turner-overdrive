@@ -206,6 +206,7 @@ const SUPPLEMENT = {
       phases: ["movement"],
       subPhases: ["declare-charges", "remaining-moves"],
       yourTurnOnly: true,
+      statMods: { M: 2 },
     },
     {
       name: "Thundermace",

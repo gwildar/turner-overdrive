@@ -6,6 +6,7 @@
 import { resolveMagicItems, itemKey } from "../resolve.js";
 import { MAGIC_ITEMS } from "../../data/magic-items.js";
 import { withoutFootnote } from "../../utils/kit.js";
+import { championLines, isBigMount } from "../mounts.js";
 
 // by the item resolver's key: "Spear of Kurnous" is "The Spear of Kurnous"
 export const MAGIC_ITEM_NAMES = new Set(
@@ -29,42 +30,64 @@ export function withRuneStats(stats, mods) {
 }
 
 /**
+ * Whose lines an item changes: a pledge's or a banner's, every model of the
+ * unit (its mounts too for Movement); its champion's, the champion; any
+ * other, its bearer, the first line
+ * @param {import("../../data/types").UnitProfile[]} stats
+ * @param {import("../../types").ResolvedMagicItem} item
+ * @returns {(line: import("../../data/types").UnitProfile, stat: string) => boolean}
+ */
+function linesChangedBy(stats, item) {
+  if (item.type === "pledge" || item.type === "banner")
+    return (line, stat) => line.Ld !== "-" || stat === "M";
+  if (!item.championOnly) return (line) => line === stats[0];
+  // more than one: the list's item doesn't say whose it is
+  const champions = championLines(stats);
+  return (line) => champions.length === 1 && line === champions[0];
+}
+
+/**
  * A unit's profiles with its items' characteristic changes (Virtue of the
- * Ideal: the bearer's first line; Pledge of Annihilation: every model of the
- * unit, not its mount), to a maximum of 10. Runes are applied separately.
+ * Ideal, Rune of Fortitude for each one), from 1 to 10. A weapon's and an
+ * engineer's runes are applied separately.
  * @param {import("../../data/types").UnitProfile[]} stats
  * @param {import("../../types").ResolvedMagicItem[]} items
+ * @param {import("../../types").Mount | null} [mount] - its bearer's
  */
-export function withItemStatMods(stats, items) {
-  let out = stats;
+export function withItemStatMods(stats, items, mount = null) {
+  /** @type {any[]} */
+  const out = stats.map((line) => ({ ...line }));
   for (const item of items) {
-    if (item.rune || !item.statMods) continue;
-    const mods = Object.entries(item.statMods);
-    const wholeUnit = item.type === "pledge";
-    out = out.map((line, i) => {
-      if (wholeUnit ? line.Ld === "-" : i !== 0) return line;
-      const next = /** @type {any} */ ({ ...line });
-      for (const [stat, by] of mods) {
-        const n = parseInt(next[stat], 10);
-        if (!Number.isNaN(n)) next[stat] = `${Math.min(10, n + by)}`;
-      }
-      return next;
-    });
+    if (item.rune) continue;
+    const changes = linesChangedBy(stats, item);
+    const mods = [
+      ...Object.entries(item.statMods ?? {}),
+      ...(isBigMount(mount)
+        ? []
+        : Object.entries(item.footOrCavalryStatMods ?? {})),
+    ];
+    for (const [stat, by] of mods)
+      stats.forEach((line, i) => {
+        const n = parseInt(out[i][stat], 10);
+        if (Number.isNaN(n) || !changes(line, stat)) return;
+        out[i][stat] =
+          `${Math.max(1, Math.min(10, n + by * (item.count ?? 1)))}`;
+      });
   }
   return out;
 }
 
 /**
- * A mount with its rider's items' changes to it (Daemon-Blooded Steed), to
- * a maximum of 10
+ * A mount with the changes its rider's items (Daemon-Blooded Steed) and its
+ * own rules (Two Heads) make to it, to a maximum of 10
  * @param {import("../../types").Mount | null | undefined} mount
- * @param {import("../../types").ResolvedMagicItem[]} items
+ * @param {{ mountMods?: import("../../data/types").MagicItem["mountMods"] }[]} sources
  */
-export function withMountMods(mount, items) {
+export function withMountMods(mount, sources) {
   if (!mount) return null;
   const out = /** @type {any} */ ({ ...mount });
-  for (const item of items)
-    for (const [stat, by] of Object.entries(item.mountMods ?? {})) {
+  for (const { mountMods } of sources)
+    for (const [stat, by] of Object.entries(mountMods ?? {})) {
       const n = parseInt(out[stat], 10);
       if (Number.isNaN(n)) continue;
       const to = Math.min(10, n + by);

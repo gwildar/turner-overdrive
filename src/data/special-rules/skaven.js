@@ -68,14 +68,6 @@ const RULES = [
     yourTurnOnly: true,
   },
   {
-    id: "hidden (skaven)",
-    displayName: "Hidden",
-    aliases: ["Hidden {skaven}"],
-    description:
-      "Not deployed: hidden in a friendly Skaven infantry unit of US 10+ (note which). Revealed in any Start of Turn sub-phase or at the start of any Combat phase, placed as a joined character. Removed if the unit is destroyed or flees the battlefield first. Can't be the General.",
-    phases: ["start-of-turn", "choose-fight"],
-  },
-  {
     id: "cloud of flies",
     displayName: "Cloud of Flies",
     description:
@@ -148,6 +140,94 @@ const RULES = [
       "Draw a line 8D6\" long from the model's base: every model under it (friend or foe) suffers a hit whose Strength is an Artillery dice roll. On a Misfire, roll a D6: 1 Meltdown (destroyed, doesn't shoot); 2-4 Energy Overload (shoots at Strength 6 in a random direction); 5-6 Fzzzt (doesn't shoot).",
     phases: ["shoot"],
     yourTurnOnly: true,
+  },
+  {
+    id: "great censer",
+    displayName: "Great Censer",
+    description:
+      "A Plague Furnace's Stomp Attacks have AP -2. Enemy units within 3\" of it have -1 Toughness (min 1).",
+    phases: ["choose-fight"],
+  },
+  {
+    id: "poisoned wind",
+    displayName: "Poisoned Wind",
+    description:
+      "A To Wound roll of 6+ always wounds, whatever the target's Toughness. No armour save (Ward and Regeneration as normal). Models armed with such weapons are immune to it.",
+    phases: [],
+  },
+  {
+    id: "scurrying masses",
+    displayName: "Scurrying Masses",
+    description:
+      "Within 3\" of a friendly unit, this model adds that unit's current Rank Bonus to its Leadership (max 10).",
+    phases: [],
+  },
+  {
+    id: "blessings of the horned rat",
+    displayName: "Blessings of the Horned Rat",
+    description:
+      "5+ Ward save against wounds caused by non-magical enemy attacks.",
+    phases: [],
+    ward: "5+ (vs non-magical)",
+    wardCoversRider: true,
+  },
+  {
+    id: "tolling the bell",
+    displayName: "Tolling the Bell",
+    phases: [
+      {
+        subPhaseId: "command",
+        yourTurnOnly: true,
+        description: "You may ring the bell. Roll 2D6:",
+        table: {
+          dice: "2D6",
+          rows: [
+            {
+              roll: "2",
+              result: "Magical Backlash",
+              effect:
+                "Every unit in its Command range (friend or foe) suffers D3 S4 AP -2 hits.",
+            },
+            {
+              roll: "3-4",
+              result: "Dissonant Peal",
+              effect:
+                'Enemy units within 18" have -1 Leadership (min 2) until your next Start of Turn.',
+            },
+            {
+              roll: "5-6",
+              result: "Wall of Unholy Sound",
+              effect:
+                'Friendly Skaven units within 18" cause Fear until your next Start of Turn.',
+            },
+            {
+              roll: "7",
+              result: "Resonant Power",
+              effect:
+                "Friendly Skaven Wizards in its Command range have +1 to Casting rolls this turn.",
+            },
+            {
+              roll: "8-9",
+              result: "Emboldening Clamour",
+              effect:
+                'Friendly Skaven units within 18" are Immune to Psychology until your next Start of Turn.',
+            },
+            {
+              roll: "10-11",
+              result: "Rapturous Ringing",
+              effect:
+                'Friendly Skaven units within 18" have Extra Attacks (+1) until your next Start of Turn.',
+            },
+            {
+              roll: "12",
+              result: "Sonorous Knell",
+              effect:
+                'Each enemy unit within 18", fleeing or in combat too, takes a Leadership test. Failed: D6 S4 hits, no armour or Regeneration saves.',
+            },
+          ],
+        },
+      },
+    ],
   },
 ];
 

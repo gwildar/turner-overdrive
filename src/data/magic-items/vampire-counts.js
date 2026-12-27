@@ -67,6 +67,7 @@ const ITEMS = [
       "Infantry or cavalry only. Full plate armour (4+). The wearer gains +1 Toughness but suffers -1 WS and -1 Initiative (min 1).",
     armourBase: 4,
     phases: ["combat", "shooting"],
+    statMods: { T: 1, WS: -1, I: -1 },
   },
   {
     name: "Von Carstein Ring",
@@ -122,6 +123,7 @@ const ITEMS = [
     effect:
       "Vampiric Power. The Vampire gains a +1 modifier to its Wounds characteristic.",
     phases: ["passive"],
+    statMods: { W: 1 },
   },
   {
     name: "Helm of Commandment",

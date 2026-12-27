@@ -1321,6 +1321,7 @@ const SUPPLEMENT = {
       points: 30,
       effect: "0-2 per model. +1 Attacks.",
       phases: ["combat"],
+      statMods: { A: 1 },
     },
     {
       name: "Chromatic Tome",
@@ -1353,6 +1354,7 @@ const SUPPLEMENT = {
       points: 15,
       effect: "Models in the unit carrying it have +1 Leadership (max 10).",
       phases: ["passive"],
+      statMods: { Ld: 1 },
     },
     {
       name: "Spell Eater",

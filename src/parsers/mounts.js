@@ -128,6 +128,16 @@ export const isMountLine = (s) =>
   s.Ld === "-" && (s.T === "-" || s.T?.startsWith("(+"));
 
 /**
+ * Champions: lines after the first that aren't a mount's (T is a real
+ * number, not "-" or "(+N)")
+ * @param {import("../data/types").UnitProfile[]} stats
+ */
+export const championLines = (stats) =>
+  stats
+    .slice(1)
+    .filter((s) => s.Ld !== "-" && s.T !== "-" && !s.T?.startsWith("(+"));
+
+/**
  * A crewed unit's or mount's crew, the beasts that draw it among them: the
  * profiles after the first with attacks of their own
  * @param {import("../data/types").UnitProfile[]} profiles
@@ -171,6 +181,11 @@ export function findMount(name, ruleset = CORE_RULESET, options = []) {
 
   const equipment = (profile.equipment ?? []).map((e) => e.toLowerCase());
 
+  // the rules it may take that the list picked (a Griffon's Two Heads)
+  const taken = (profile.optionalRules ?? []).filter(
+    (/** @type {string} */ r) => options.includes(r),
+  );
+
   const crewProfiles = crewOf(profiles);
 
   return {
@@ -205,7 +220,7 @@ export function findMount(name, ruleset = CORE_RULESET, options = []) {
     footprint: profile.footprint ?? null,
     frontArcOnly: profile.frontArcOnly ?? false,
     mayJoin: profile.joins ?? [],
-    rules: profile.rules ?? [],
+    rules: [...(profile.rules ?? []), ...taken],
   };
 }
 

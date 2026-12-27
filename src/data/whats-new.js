@@ -19,6 +19,14 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
+  `Tomb Kings: about 25 magic items corrected, among them the Standard of the Cursing Word, Destroyer of Eternities, Royal Mantle, Armour of the Ages (light armour) and both Kanopi.`,
+  `Items that change a characteristic for the whole game now show it in the profile: Mantle of Stone, Chaos Runesword, Rune of Fortitude, Extra Arm, Mawseeker and more. A unit's banner changes the whole unit, and a champion's item only the champion.`,
+  `Falcon-horn of Fredemund, Silver Mirror, Da Akrit Axe, Hagtree Fetish and Eternal Kindred: corrected.`,
+  `Protect Da Boss, Slimy Shanks, Abyssal Howl, Ignore Goblin Panic, The Questing Vow, Peasant's Duty, Choppas, Evasive and Harmony of Stone &amp; Steel: corrected.`,
+  `Many Arms, Enrapturing Gaze, Soporific Musk, Iridescent Corona and Icon of Sorcery: now shown in legacy lists.`,
+  `Two Heads: gives the Imperial Griffon its extra Attack, and a Battle Builder list no longer loses the Griffon.`,
+  `Legacy Skaven, Vampire Counts and Chaos Dwarfs: Tolling the Bell (with its table), Great Censer, Poisoned Wind, Scurrying Masses, Blessings of the Horned Rat, Dark Vitality and Born of Fire have their legacy rules. Hidden has its text again.`,
+  `Legacy Cauldron of Blood: no longer lists two Renegade rules.`,
   `A shield no longer improves the Armour of Dust, Meteoric Iron or Silvered Steel, the Master Rune of Gromril, the Trappings of Nurgle or the Armour of Khorne.`,
   `Trappings of Nurgle: now gives its 4+ armour save.`,
   `Flail of Wrecks: has its rules text, and says that its Strength bonus and Armour Bane count only against enemies charged this turn.`,

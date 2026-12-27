@@ -3,6 +3,19 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.53.2 (2026-12-27)
+
+### Fixes
+
+- Tomb Kings: about 25 magic items corrected, among them the Standard of the Cursing Word, Destroyer of Eternities, Royal Mantle, Armour of the Ages (light armour) and both Kanopi.
+- Items that change a characteristic for the whole game now show it in the profile: Mantle of Stone, Chaos Runesword, Rune of Fortitude, Extra Arm, Mawseeker and more. A unit's banner changes the whole unit, and a champion's item only the champion.
+- Falcon-horn of Fredemund, Silver Mirror, Da Akrit Axe, Hagtree Fetish and Eternal Kindred: corrected.
+- Protect Da Boss, Slimy Shanks, Abyssal Howl, Ignore Goblin Panic, The Questing Vow, Peasant's Duty, Choppas, Evasive and Harmony of Stone &amp; Steel: corrected.
+- Many Arms, Enrapturing Gaze, Soporific Musk, Iridescent Corona and Icon of Sorcery: now shown in legacy lists.
+- Two Heads: gives the Imperial Griffon its extra Attack, and a Battle Builder list no longer loses the Griffon.
+- Legacy Skaven, Vampire Counts and Chaos Dwarfs: Tolling the Bell (with its table), Great Censer, Poisoned Wind, Scurrying Masses, Blessings of the Horned Rat, Dark Vitality and Born of Fire have their legacy rules. Hidden has its text again.
+- Legacy Cauldron of Blood: no longer lists two Renegade rules.
+
 ## 5.53.1 (2026-12-27)
 
 ### Fixes

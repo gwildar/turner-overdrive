@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.52.3 (2026-12-27)
+
+### Fixes
+
+- Battle Builder: the army screen now warns you when a list has an option or item the app doesn't know yet, instead of leaving it out silently.
+
 ## 5.52.2 (2026-12-27)
 
 ### Fixes

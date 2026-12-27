@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.54.1 (2026-12-27)
+
+### Fixes
+
+- The app shows its logo and name while it loads, not a black screen. On an iPhone you may need to add it to the home screen again to see them from the start.
+
 ## 5.54.0 (2026-12-27)
 
 ### New

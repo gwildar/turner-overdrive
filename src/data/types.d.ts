@@ -345,6 +345,12 @@ export interface MagicItem {
   singleUseWard?: string;
   /** Its Magic Resistance adds up with copies of it (Obsidian Lodestone) */
   mrStacks?: boolean;
+  /** Added to its bearer's mount's characteristics, to a maximum of 10
+   * (Daemon-Blooded Steed) */
+  mountMods?: { m?: number; s?: number; a?: number };
+  /** It makes its bearer's own Magic Resistance this much better (Collar of
+   * Khorne: -2 is -3) */
+  mrBetter?: number;
   /** Phases where it only matters on your turn (a charge item that also fights) */
   yourTurnPhases?: PhaseId[];
   /**
@@ -742,7 +748,7 @@ export interface Tracks {
   /** What's counted ("natural 1s to save"), or when it happens (once) */
   label: string;
   /** What each one changes: the bearer's own characteristics, not its mount's */
-  change?: Pick<SpellChange, "ws" | "t" | "i" | "a" | "as">;
+  change?: Pick<SpellChange, "ws" | "s" | "t" | "i" | "a" | "as">;
   /** Inches added to its Command range */
   commandRange?: number;
   /** Rules it gains: "Terror" */

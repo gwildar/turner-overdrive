@@ -574,6 +574,49 @@ const ITEMS = [
     effect: `A model with this runic tattoo has a +1 modifier to its Weapon Skill characteristic.`,
     phases: ["combat"],
   },
+
+  // ─── Named characters' runic items ───
+  {
+    name: "Grudge-settler",
+    type: "weapon",
+    points: 0,
+    effect:
+      "Thorgrim only. Armour Bane (1), Magical Attacks, Multiple Wounds (D6). Enemy models that direct attacks at the wielder in the Combat phase have -1 To Hit.",
+    phases: ["combat"],
+    rules: ["Armour Bane (1)", "Magical Attacks", "Multiple Wounds (D6)"],
+    notes: ["Enemies attacking the wielder have -1 To Hit."],
+    s: "S+2",
+    ap: "-1",
+  },
+  {
+    name: "The Armour of Skaldour",
+    type: "armour",
+    points: 0,
+    effect:
+      "Thorgrim only. Heavy armour. 4+ Ward save against a Killing Blow, and against wounds from attacks with Multiple Wounds (X).",
+    phases: ["combat", "shooting"],
+    armourBase: 5,
+  },
+  {
+    name: "The Axe of Dargo",
+    type: "weapon",
+    points: 0,
+    effect: "Ungrim only. Magical Attacks, Monster Slayer.",
+    phases: ["combat"],
+    rules: ["Magical Attacks", "Monster Slayer"],
+    s: "S+2",
+    ap: "-3",
+  },
+  {
+    name: "The Slayer Crown",
+    type: "armour",
+    points: 0,
+    effect:
+      "Ungrim only. The wearer's armour value is 2 better, and they have a 5+ Ward save.",
+    phases: ["combat", "shooting"],
+    armourMod: -2,
+    ward: "5+",
+  },
 ];
 
 export default ITEMS;

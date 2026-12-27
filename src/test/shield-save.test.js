@@ -30,12 +30,14 @@ describe("a shield with no armour", () => {
     expect(saveWith(["Light armour", "Shield"])).toBe("5+");
   });
 
-  it("armour the app doesn't know keeps the unit's data's save (Thorgrim's 3+, not 6+)", () => {
-    const thorgrim = defined(
-      parseArmyList(structuredClone(dwarfsList)).units.find(
-        (u) => u.name === "Thorgrim Ulleksson",
-      ),
+  it("armour the app doesn't know keeps the unit's data's save (Thorgrim's 4+, not 6+)", () => {
+    // as if his Armour of Skaldour were new to the app
+    const list = JSON.parse(
+      JSON.stringify(dwarfsList).replaceAll("Skaldour", "Someone Else"),
     );
-    expect(thorgrim.armourSave).toBe("3+");
+    const thorgrim = defined(
+      parseArmyList(list).units.find((u) => u.name === "Thorgrim Ulleksson"),
+    );
+    expect(thorgrim.armourSave).toBe("4+");
   });
 });

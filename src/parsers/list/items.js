@@ -55,6 +55,26 @@ export function withItemStatMods(stats, items) {
 }
 
 /**
+ * A mount with its rider's items' changes to it (Daemon-Blooded Steed), to
+ * a maximum of 10
+ * @param {import("../../types").Mount | null | undefined} mount
+ * @param {import("../../types").ResolvedMagicItem[]} items
+ */
+export function withMountMods(mount, items) {
+  if (!mount) return null;
+  const out = /** @type {any} */ ({ ...mount });
+  for (const item of items)
+    for (const [stat, by] of Object.entries(item.mountMods ?? {})) {
+      const n = parseInt(out[stat], 10);
+      if (Number.isNaN(n)) continue;
+      const to = Math.min(10, n + by);
+      // Movement is a number, the rest are text
+      out[stat] = typeof out[stat] === "number" ? to : `${to}`;
+    }
+  return /** @type {import("../../types").Mount} */ (out);
+}
+
+/**
  * The unit's magic items, each with how many are carried when more than
  * one ("Obsidian Lodestone*" ×2); a command group's items are the
  * champion's (a standard's is the unit's)

@@ -1247,7 +1247,7 @@ const UNITS = {
       Ld: "10",
       WS: "6",
       Name: "Thorgrim Ulleksson",
-      as: 3,
+      as: 4,
       rules: [
         "Gromril Armour",
         "Grudgelore",
@@ -1259,7 +1259,7 @@ const UNITS = {
       ],
       equipment: [
         "Hand weapon",
-        "Grudge-Settler",
+        "Grudge-settler",
         "Grudgestone",
         "Armour of Skaldour",
         "shield",

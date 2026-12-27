@@ -31,14 +31,14 @@ describe("Your opponent's Movement phase", () => {
   it("charging items and virtues only on your turn", () => {
     const army = loadArmy("bretonnian-exiles");
     expect(text(itemsAtText(army, "movement", null))).not.toContain(
-      "Banner of Chalons",
+      "Banner of Châlons",
     );
     expect(
       text(itemsAtText(army, "movement", null, { virtues: true })),
     ).not.toContain("Impetuous Knight");
     // still on your Declare Charges step
     expect(text(itemsAtText(army, "movement", "declare-charges"))).toContain(
-      "Banner of Chalons",
+      "Banner of Châlons",
     );
   });
 

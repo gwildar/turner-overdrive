@@ -881,6 +881,22 @@ const SUPPLEMENT = {
       subPhases: ["command"],
     },
     {
+      name: "Red Fury",
+      type: "enchanted-item",
+      points: 50,
+      effect:
+        "Vampiric Power. Level 1 Wizard only. In the Combat phase, each unsaved wound the Vampire causes gives it 1 more Attack at once. Those Attacks give no more.",
+      phases: ["combat"],
+    },
+    {
+      name: "Honour or Death",
+      type: "enchanted-item",
+      points: 35,
+      effect:
+        "Vampiric Power. An enemy model in the same combat must pass a Leadership test (its own) to issue a challenge: +1 to the roll for each point their Weapon Skills differ by (max +2). If it fails, there's no challenge and it must Retire. The Vampire's own challenges can't be refused.",
+      phases: ["combat"],
+    },
+    {
       name: "Master of the Black Arts",
       type: "enchanted-item",
       points: 30,

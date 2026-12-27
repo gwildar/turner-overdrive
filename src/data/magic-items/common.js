@@ -1182,6 +1182,374 @@ const ITEMS = [
     subPhases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     yourTurnOnly: true,
   },
+
+  // ─── Battle March magic items ───
+  {
+    name: "Skirmisher's Blade",
+    type: "weapon",
+    points: 25,
+    effect:
+      "Extra Attacks (+1), Magical Attacks. The wielder may re-roll failed rolls To Wound while engaged with an enemy unit's flank or rear.",
+    phases: ["combat"],
+    rules: ["Extra Attacks (+1)", "Magical Attacks"],
+    notes: ["Re-roll failed To Wound against a flank or rear."],
+    s: "S",
+    ap: "-1",
+    attacks: "+1",
+  },
+  {
+    name: "Thornspitter Stave",
+    type: "weapon",
+    points: 20,
+    effect:
+      'At range: 24", S4, no AP, Armour Bane (1), Magical Attacks, Ponderous. In combat: S+1, no AP, Armour Bane (1), Magical Attacks.',
+    phases: ["combat", "shooting"],
+    rules: ["Armour Bane (1)", "Magical Attacks"],
+    s: "S+1",
+    ap: "—",
+    ranged: {
+      range: '24"',
+      s: "4",
+      ap: "—",
+      rules: ["Armour Bane (1)", "Magical Attacks", "Ponderous"],
+    },
+  },
+  {
+    name: "Trailblazer's Hatchet",
+    type: "weapon",
+    points: 15,
+    effect:
+      "Infantry only. Flaming Attacks, Magical Attacks. Once per game, in your Start of Turn sub-phase: the wielder and their unit gain Move Through Cover until the end of the turn.",
+    phases: ["combat", "strategy"],
+    subPhases: ["start-of-turn", "choose-fight"],
+    yourTurnPhases: ["strategy"],
+    rules: ["Flaming Attacks", "Magical Attacks"],
+    s: "S+1",
+    ap: "-1",
+  },
+  {
+    name: "Diestro's Blade",
+    type: "weapon",
+    points: 10,
+    effect: "Magical Attacks. The wielder has +1 Initiative.",
+    phases: ["combat"],
+    rules: ["Magical Attacks"],
+    statMods: { I: 1 },
+    s: "S",
+    ap: "-1",
+  },
+  {
+    name: "Sword of Reaving",
+    type: "weapon",
+    points: 50,
+    effect:
+      "Extra Attacks (+D3), Magical Attacks. If the wielder attacks and causes no wounds, they suffer D3 S4 AP -1 hits.",
+    phases: ["combat"],
+    rules: ["Extra Attacks (+D3)", "Magical Attacks"],
+    notes: ["No wounds caused: the wielder suffers D3 S4 AP -1 hits."],
+    s: "S+1",
+    ap: "-1",
+    attacks: "+D3",
+  },
+  {
+    name: "Grim Verdict",
+    type: "weapon",
+    points: 40,
+    effect:
+      "Armour Bane (2), Furious Charge, Impetuous, Magical Attacks, Requires Two Hands, Strike Last. If the wielder loses a round of combat, they suffer a wound with no armour save (Ward and Regeneration saves as normal).",
+    phases: ["combat"],
+    rules: [
+      "Armour Bane (2)",
+      "Furious Charge",
+      "Impetuous",
+      "Magical Attacks",
+      "Requires Two Hands",
+      "Strike Last",
+    ],
+    notes: [
+      "Losing a round of combat: a wound on the wielder, no armour save.",
+    ],
+    s: "S+3",
+    ap: "-1",
+  },
+  {
+    name: "Helm of Courage",
+    type: "armour",
+    points: 25,
+    effect:
+      "May be worn with other armour. The wearer's armour value is 1 better. Once per game, the wearer and their unit may re-roll a Break test.",
+    phases: ["combat", "shooting"],
+    armourMod: -1,
+  },
+  {
+    name: "Padded Hauberk",
+    type: "armour",
+    points: 20,
+    effect:
+      "Heavy armour. The armour value is 1 better (to 2+) against attacks with no AP.",
+    phases: ["combat", "shooting"],
+    armourBase: 5,
+  },
+  {
+    name: "Iron-rimmed Shield",
+    type: "armour",
+    points: 15,
+    effect:
+      "Shield. The bearer (not their mount) has +1 Attack, which they must make with an ordinary hand weapon.",
+    phases: ["combat", "shooting"],
+  },
+  {
+    name: "Shadowed Mantle",
+    type: "armour",
+    points: 10,
+    effect:
+      'Infantry only. Light armour. Enemy shooting and spells can\'t target the wearer while a friendly unit is within 6" (not the usual 3"), even if the wearer is the closest target.',
+    phases: ["combat", "shooting"],
+    armourBase: 6,
+  },
+  {
+    name: "Armour of Dark Faith",
+    type: "armour",
+    points: 40,
+    effect:
+      "Infantry or cavalry only. Light armour. The wearer may re-roll failed armour saves until they lose a Wound; after that, it's only light armour for the rest of the game.",
+    phases: ["combat", "shooting"],
+    armourBase: 6,
+  },
+  {
+    name: "Scale of False Promise",
+    type: "armour",
+    points: 35,
+    effect:
+      "Infantry or cavalry only. Heavy armour. The wearer has +1 Toughness, +1 Wounds and Stupidity. If they already have Stupidity, add 1 to the dice roll of each Stupidity test.",
+    phases: ["combat", "shooting"],
+    armourBase: 5,
+    statMods: { T: 1, W: 1 },
+    gainsRules: ["stupidity"],
+  },
+  {
+    name: "Mantle of Drifting Shadow",
+    type: "armour",
+    points: 20,
+    effect:
+      "Infantry only. Light armour. Shooting and spells can't target the wearer from more than 6\" away. The wearer has +1 Movement and Loner.",
+    phases: ["combat", "shooting"],
+    armourBase: 6,
+    statMods: { M: 1 },
+    gainsRules: ["loner"],
+  },
+  {
+    name: "Talisman of Authority",
+    type: "talisman",
+    points: 30,
+    effect:
+      "Single use. In the Combat phase, enemy models must pass a Leadership test (on their own Leadership) to direct attacks at the bearer. If they fail, they can't attack this turn.",
+    phases: ["combat"],
+    singleUse: true,
+  },
+  {
+    name: "The Warding Talisman",
+    type: "talisman",
+    points: 15,
+    effect: "6+ Ward save.",
+    phases: ["combat", "shooting"],
+    ward: "6+",
+  },
+  {
+    name: "Amulet of Spell Attraction",
+    type: "talisman",
+    points: 25,
+    effect:
+      "Once per turn, when a Magic Missile or Hex targets a friendly unit in the bearer's Command range, the bearer may take a Leadership test. If it's passed, they may become the spell's target instead, even out of range or if they couldn't normally be chosen.",
+    phases: ["strategy", "shooting"],
+    subPhases: ["conjuration", "shoot"],
+    opponentOnly: true,
+  },
+  {
+    name: "Periapt of Soul Exchange",
+    type: "talisman",
+    points: 20,
+    effect:
+      "Single use. In your Command sub-phase: remove D3 friendly models in the bearer's Command range as casualties, and the bearer recovers that many lost Wounds.",
+    phases: ["strategy"],
+    subPhases: ["command"],
+    yourTurnOnly: true,
+    singleUse: true,
+  },
+  {
+    name: "Banner of Renown",
+    type: "banner",
+    points: 15,
+    effect: "Single use. The unit may claim +1 combat result.",
+    phases: ["combat"],
+    combatResNote: "+1, once per game",
+    singleUse: true,
+  },
+  {
+    name: "The Banner of the Bold",
+    type: "banner",
+    points: 10,
+    effect: "The unit gains the Veteran special rule.",
+    phases: ["passive"],
+    gainsRules: ["veteran"],
+  },
+  {
+    name: "The Banner of the Dark Heart",
+    type: "banner",
+    points: 50,
+    effect:
+      "The unit rolls an extra D6 for Fear, Panic and Terror tests and discards the highest. It can't use the General's Inspiring Presence.",
+    phases: ["passive"],
+  },
+  {
+    name: "Standard of the Fell Warrior",
+    type: "banner",
+    points: 15,
+    effect:
+      "Single use. In the Remaining Moves sub-phase, the unit may redress its ranks for free just before it moves. It then moves as normal, but can't turn or make a quick turn.",
+    phases: ["movement"],
+    subPhases: ["remaining-moves"],
+    yourTurnOnly: true,
+    singleUse: true,
+  },
+  {
+    name: "The Ranger's Glass",
+    type: "enchanted-item",
+    points: 20,
+    effect:
+      "If your General has it, add 1 to your roll to choose who takes the first turn. If both Generals have one, roll off: only the winner may use it.",
+    phases: ["passive"],
+  },
+  {
+    name: "The All-Seeing Eye of Numas",
+    type: "enchanted-item",
+    points: 15,
+    effect:
+      "The bearer ignores the modifiers for partial and full cover, and ignores woods when working out line of sight to shoot.",
+    phases: ["shooting"],
+    yourTurnOnly: true,
+  },
+  {
+    name: "Wilderness Map",
+    type: "enchanted-item",
+    points: 10,
+    effect:
+      "When the bearer or their unit causes a roll on the Wilderness Terrain table, you may re-roll the D6.",
+    phases: ["passive"],
+  },
+  {
+    name: "Enchanted Almanack",
+    type: "enchanted-item",
+    points: 5,
+    effect: "You may re-roll your D6 on the Chaos of War table.",
+    phases: ["passive"],
+  },
+  {
+    name: "Daemon-Blooded Steed",
+    mountMods: { m: 1, s: 1, a: 1 },
+    type: "enchanted-item",
+    points: 15,
+    effect:
+      "Cavalry only. The bearer's mount has +1 Movement, Strength and Attacks (to 10), and Impetuous.",
+    phases: ["movement", "combat"],
+    gainsRules: ["impetuous"],
+  },
+  {
+    name: "Elixir of Power",
+    tracks: {
+      label: "drunk: +1 S, A and I until your next turn",
+      change: { s: 1, a: 1, i: 1 },
+      once: true,
+    },
+    type: "enchanted-item",
+    points: 15,
+    effect:
+      "Single use. In your Command sub-phase: the bearer has +1 Strength, Attacks and Initiative (to 10) until your next Start of Turn sub-phase, then loses a Wound that Regeneration can't recover.",
+    phases: ["strategy"],
+    subPhases: ["command"],
+    yourTurnOnly: true,
+    singleUse: true,
+  },
+  {
+    name: "Scroll of Fiery Convocation",
+    boundSpell: {
+      spell: "Fireball",
+      note: "Single use, instead of a spell the bearer knows.",
+    },
+    type: "arcane-item",
+    points: 15,
+    effect:
+      "Single use. The bearer may cast Fireball (Battle Magic) from it, instead of a spell they know.",
+    phases: ["shooting"],
+    subPhases: ["shoot"],
+    yourTurnOnly: true,
+    singleUse: true,
+  },
+  {
+    name: "Scroll of Deathly Whispers",
+    boundSpell: {
+      spell: "Deathly Cabal",
+      note: "Single use, instead of a spell the bearer knows.",
+    },
+    type: "arcane-item",
+    points: 10,
+    effect:
+      "Single use. The bearer may cast Deathly Cabal (Necromancy) from it, instead of a spell they know.",
+    phases: ["strategy", "movement", "shooting"],
+    yourTurnOnly: true,
+    singleUse: true,
+  },
+  {
+    name: "Scroll of Obfuscation",
+    boundSpell: {
+      spell: "Confounding Convocation",
+      note: "Single use, instead of a spell the bearer knows.",
+    },
+    type: "arcane-item",
+    points: 5,
+    effect:
+      "Single use. The bearer may cast Confounding Convocation (Illusion) from it, instead of a spell they know.",
+    phases: ["strategy", "movement", "shooting"],
+    yourTurnOnly: true,
+    singleUse: true,
+  },
+  {
+    name: "Scroll of Invocation",
+    type: "arcane-item",
+    points: 30,
+    effect:
+      "0-1 per Wizard. Single use. Instead of a Casting roll, the spell is cast as if the Wizard had rolled exactly its casting value. It can be dispelled as normal.",
+    phases: ["strategy", "movement", "shooting"],
+    yourTurnOnly: true,
+    singleUse: true,
+  },
+  {
+    name: "Wyrdstone Shard",
+    type: "arcane-item",
+    points: 10,
+    effect:
+      "Single use. Just before a Casting or Dispel roll, the bearer may add 1 to it.",
+    phases: ["strategy", "movement", "shooting"],
+    singleUse: true,
+  },
+  {
+    name: "Rod of Might",
+    type: "arcane-item",
+    points: 50,
+    effect:
+      "The bearer may add 1 to any of their casting results, but miscasts on a natural double 1 or double 2.",
+    phases: ["strategy", "movement", "shooting"],
+    yourTurnOnly: true,
+  },
+  {
+    name: "Infernal Familiar",
+    type: "arcane-item",
+    points: 25,
+    effect:
+      "The bearer also knows Doombolt or Winds of Chaos (choose one). If they miscast it, they can't cast it again this game, as well as the Miscast table's result.",
+    phases: ["strategy", "shooting"],
+    yourTurnOnly: true,
+  },
 ];
 
 export default ITEMS;

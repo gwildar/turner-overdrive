@@ -211,11 +211,11 @@ describe("Ogre, Lizardmen, Dwarf and Wood Elf lists", () => {
     expect(orion?.stats.length).toBeGreaterThan(0);
   });
 
-  it("Thorgrim's armour, which the app doesn't know, falls back to his data's 3+", () => {
+  it("Thorgrim's Armour of Skaldour (heavy armour) and shield: 4+", () => {
     const thorgrim = load("dwarfs.owb.json").units.find((u) =>
       /thorgrim/i.test(u.name),
     );
-    expect(thorgrim?.armourSave).toBe("3+");
+    expect(thorgrim?.armourSave).toBe("4+");
   });
 
   it("an Ironfist adds its attack: A3+1", () => {

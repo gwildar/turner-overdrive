@@ -363,7 +363,7 @@ const ITEMS = [
     label: "+1S on charge",
   },
   {
-    name: "Banner of Chalons",
+    name: "Banner of Châlons",
     type: "banner",
     points: 20,
     effect:

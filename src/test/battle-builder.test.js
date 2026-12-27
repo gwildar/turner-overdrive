@@ -7,6 +7,7 @@ import {
   isBattleBuilderList,
   bbToList,
 } from "../parsers/from-battle-builder.js";
+import { hasRule } from "../utils/rules.js";
 import catalog from "../data/battle-builder-catalog.json";
 import {
   getSupplementVersion,
@@ -136,7 +137,27 @@ describe("Battle Builder (.bb.json) import", () => {
     importArmy(await convertArmyFile(v1));
     expect(getSupplementVersion("de-renegade")).toBe("v1.5");
     importArmy(await convertArmyFile(DE));
-    expect(getSupplementVersion("de-renegade")).toBe("v1.5.2.2");
+    expect(getSupplementVersion("de-renegade")).toBe("v1.5.3.2.1");
+  });
+
+  it("reads the final's options: Reserve Move and Drilled", async () => {
+    const army = importArmy(
+      await convertArmyFile(load("dark-elves-final.bb.json")),
+    );
+    expect(army.supplementVersion).toBe("v1.5.3.2.1");
+    /** @param {string} name */
+    const rules = (name) =>
+      army.units
+        .filter((u) => u.name === name)
+        .map((u) => u.specialRules.map((r) => r.displayName));
+    const riders = rules("Dark Rider");
+    expect(riders).toHaveLength(2);
+    for (const r of riders)
+      expect(r).toEqual(
+        expect.arrayContaining(["Reserve Move", "Fire & Flee"]),
+      );
+    expect(rules("Cold One Knight")[0]).toContain("Drilled");
+    expect(total(army)).toBe(1998);
   });
 
   it("imports Gargantuan Treemen with their default weapons and lore", () => {
@@ -173,12 +194,12 @@ describe("Battle Builder (.bb.json) import", () => {
 
   it("uses the force template's Renegade costs and rules", async () => {
     const army = importArmy(await convertArmyFile(DE));
-    expect(total(army)).toBe(2400);
+    expect(total(army)).toBe(2406);
     const hydra = defined(army.units.find((u) => u.name === "War Hydra"));
     const kharibdyss = defined(army.units.find((u) => u.name === "Kharibdyss"));
-    expect(hydra.points).toBe(165);
-    expect(kharibdyss.points).toBe(145);
-    expect(hydra.armourSave).toBe("4+");
+    expect(hydra.points).toBe(175);
+    expect(kharibdyss.points).toBe(165);
+    expect(hydra.armourSave).toBe("5+");
     expect(hydra.specialRules.map((r) => r.displayName)).toContain("Flammable");
   });
 
@@ -186,7 +207,7 @@ describe("Battle Builder (.bb.json) import", () => {
     const v1 = { ...DE, forceTemplateId: "tow/dark-elves/de-renegade-v1" };
     const owb = await convertArmyFile(v1);
     const hydra = defined(owb.units.find((u) => u.name === "War Hydra"));
-    expect(hydra.points).not.toBe(165);
+    expect(hydra.points).not.toBe(175);
   });
 
   it("applies the template's magic item costs", () => {
@@ -233,12 +254,12 @@ describe("a stored Battle Builder list after an app update", () => {
 
     const army = await freshArmyModule();
     await army.prepareStoredArmy();
-    expect(total(army.loadStoredArmy())).toBe(2400);
+    expect(total(army.loadStoredArmy())).toBe(2406);
   });
 
   it("uses the copy converted at import if the catalog can't load", async () => {
     importArmy(await convertArmyFile(DE), DE);
-    // tell that copy apart: one War Hydra at 999 instead of 165
+    // tell that copy apart: one War Hydra at 999 instead of 175
     const atImport = await convertArmyFile(DE);
     atImport.units.find((u) => u.name === "War Hydra").points = 999;
     saveArmySourceConverted(atImport);
@@ -247,7 +268,7 @@ describe("a stored Battle Builder list after an app update", () => {
     });
     const army = await freshArmyModule();
     await army.prepareStoredArmy();
-    expect(total(army.loadStoredArmy())).toBe(2400 - 165 + 999);
+    expect(total(army.loadStoredArmy())).toBe(2406 - 175 + 999);
     vi.doUnmock("../data/battle-builder-catalog.json");
   });
 });
@@ -260,7 +281,9 @@ describe("Battle Builder lores", () => {
       for (const u of army.units.filter((u) => u.lores?.length)) {
         for (const lore of u.lores)
           expect(LORES[lore], `${f}: ${u.name} ${lore}`).toBeDefined();
-        expect(LORES[u.activeLore ?? ""], `${f}: ${u.name}`).toBeDefined();
+        // Doomfire Warlocks choose theirs in the app: the list has none
+        if (u.activeLore || !hasRule(u, "cursed coven"))
+          expect(LORES[u.activeLore ?? ""], `${f}: ${u.name}`).toBeDefined();
       }
     }
   });

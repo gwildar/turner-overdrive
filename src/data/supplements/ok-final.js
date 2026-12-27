@@ -23,6 +23,8 @@ const MOUNTED = {
   ...RAVENOUS,
   fields: { lostWhenMounted: [...LOST_WITH_MOUNT, "ravenous hunger"] },
 };
+// a Thundertusk's crew is an option now
+const CREW_OPTION = { "Ogre Crew": { byOption: "Ogre Crew" } };
 const CLUB = { add: ["Ogre Club", "Ravenous Hunger"] };
 
 /** @type {import("../types").Supplement} */
@@ -89,9 +91,11 @@ const SUPPLEMENT = {
 
     "thundertusk-riders-renegade": draftWith("thundertusk-riders-renegade", {
       replace: { "Strike Last": "Thunderous Charge" },
+      profiles: CREW_OPTION,
     }),
     "thundertusk-renegade": draftWith("thundertusk-renegade", {
       replace: { "Strike Last": "Thunderous Charge" },
+      profiles: CREW_OPTION,
     }),
   },
 

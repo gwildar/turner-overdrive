@@ -1,0 +1,254 @@
+{
+  "id": "dark-elves-final",
+  "name": "Dark Elves final",
+  "builderEditedAt": "2026-12-27T09:26:12.080Z",
+  "factionId": "tow/dark-elves",
+  "forceTemplateId": "tow/dark-elves/de-renegade",
+  "ruleset": {
+    "gameSystemId": "the-old-world",
+    "gameVersionId": "tow-1.5.4"
+  },
+  "pointsLimit": 2000,
+  "units": [
+    {
+      "id": "f3cad791-543e-4d2a-b6b0-232941d66015",
+      "unitEntryId": "tow/dark-elves/dark-elf-dreadlord",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "dark-elf-dreadlord-weapon",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "dark-elf-dreadlord-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "dark-elf-dreadlord-general",
+          "optionId": "general"
+        },
+        {
+          "groupId": "dark-elf-dreadlord-mount",
+          "optionId": "black-dragon"
+        }
+      ],
+      "traitIds": [
+        "tow/common/armour-of-dust",
+        "tow/dark-elves-magic-items/pendant-of-khaeleth",
+        "tow/common/burning-blade"
+      ]
+    },
+    {
+      "id": "dbf7b8b2-6582-4e1c-84ea-6d584871119e",
+      "unitEntryId": "tow/dark-elves/supreme-sorceress",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "supreme-sorceress-default-equipment",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "supreme-sorceress-lore",
+          "optionId": "dark-magic"
+        },
+        {
+          "groupId": "supreme-sorceress-mount",
+          "optionId": "black-dragon"
+        },
+        {
+          "groupId": "supreme-sorceress-wizard-level",
+          "optionId": "level-3-wizard"
+        }
+      ],
+      "traitIds": [
+        "tow/common/talisman-of-protection",
+        "tow/common/burning-blade",
+        "tow/common/lore-familiar"
+      ]
+    },
+    {
+      "id": "3550946f-2003-4ab5-a6ab-0871bc11b574",
+      "unitEntryId": "tow/dark-elves/black-guard-of-naggarond",
+      "quantity": 20,
+      "selectedOptions": [
+        {
+          "groupId": "black-guard-of-naggarond-default-armour",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "black-guard-of-naggarond-default-equipment",
+          "optionId": "hand-weapons-dread-halberds"
+        },
+        {
+          "groupId": "black-guard-of-naggarond-command",
+          "optionId": "tower-master"
+        },
+        {
+          "groupId": "black-guard-of-naggarond-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "black-guard-of-naggarond-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": [
+        "tow/common/monster-hunter-s-tapestry",
+        "tow/common/spelleater-axe"
+      ],
+      "categoryOverride": "core"
+    },
+    {
+      "id": "c3d5c182-06dd-400f-ac86-d30256166272",
+      "unitEntryId": "tow/dark-elves/dark-riders",
+      "quantity": 4,
+      "selectedOptions": [
+        {
+          "groupId": "dark-riders-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "dark-riders-default-equipment",
+          "optionId": "hand-weapons-cavalry-spears"
+        },
+        {
+          "groupId": "dark-riders-special-rules",
+          "optionId": "reserve-move"
+        },
+        {
+          "groupId": "dark-riders-equipment",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "dark-riders-equipment",
+          "optionId": "repeater-crossbow"
+        },
+        {
+          "groupId": "dark-riders-command",
+          "optionId": "herald"
+        },
+        {
+          "groupId": "dark-riders-special-rules",
+          "optionId": "fire-flee"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "7b43ed7e-1a0b-4a57-922d-0fe2cbeb8e84",
+      "unitEntryId": "tow/dark-elves/doomfire-warlocks",
+      "quantity": 4,
+      "selectedOptions": [
+        {
+          "groupId": "doomfire-warlocks-default-equipment",
+          "optionId": "hand-weapon"
+        },
+        {
+          "groupId": "doomfire-warlocks-command",
+          "optionId": "master"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "3e882fc9-0407-4b76-b396-ebd2443d77c9",
+      "unitEntryId": "tow/dark-elves/dark-riders",
+      "quantity": 4,
+      "selectedOptions": [
+        {
+          "groupId": "dark-riders-default-armour",
+          "optionId": "light-armour"
+        },
+        {
+          "groupId": "dark-riders-default-equipment",
+          "optionId": "hand-weapons-cavalry-spears"
+        },
+        {
+          "groupId": "dark-riders-command",
+          "optionId": "herald"
+        },
+        {
+          "groupId": "dark-riders-special-rules",
+          "optionId": "reserve-move"
+        },
+        {
+          "groupId": "dark-riders-equipment",
+          "optionId": "repeater-crossbow"
+        },
+        {
+          "groupId": "dark-riders-equipment",
+          "optionId": "shield"
+        },
+        {
+          "groupId": "dark-riders-special-rules",
+          "optionId": "fire-flee"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "91ac17fc-2fa5-4056-a0f7-dc0499fbed81",
+      "unitEntryId": "tow/dark-elves/kharibdyss",
+      "quantity": 1,
+      "selectedOptions": [
+        {
+          "groupId": "kharibdyss-default-armour",
+          "optionId": "4"
+        },
+        {
+          "groupId": "kharibdyss-default-equipment",
+          "optionId": "cavernous-maw-writhing-tentacles-hand-weapons-whips"
+        },
+        {
+          "groupId": "kharibdyss-default-equipment",
+          "optionId": "writhing-tentacles"
+        },
+        {
+          "groupId": "kharibdyss-default-equipment",
+          "optionId": "whips"
+        },
+        {
+          "groupId": "kharibdyss-handler-equipment",
+          "optionId": "handler-whips"
+        }
+      ],
+      "traitIds": []
+    },
+    {
+      "id": "b7651242-a364-405f-9ddb-7fbc5b20cdd4",
+      "unitEntryId": "tow/dark-elves/cold-one-knights",
+      "quantity": 5,
+      "selectedOptions": [
+        {
+          "groupId": "cold-one-knights-default-equipment",
+          "optionId": "hand-weapons-lances-shields"
+        },
+        {
+          "groupId": "cold-one-knights-default-equipment",
+          "optionId": "shields"
+        },
+        {
+          "groupId": "cold-one-knights-command",
+          "optionId": "dread-knight"
+        },
+        {
+          "groupId": "cold-one-knights-equipment",
+          "optionId": "full-plate-armour"
+        },
+        {
+          "groupId": "cold-one-knights-special-rules",
+          "optionId": "drilled"
+        },
+        {
+          "groupId": "cold-one-knights-command",
+          "optionId": "standard-bearer"
+        },
+        {
+          "groupId": "cold-one-knights-command",
+          "optionId": "musician"
+        }
+      ],
+      "traitIds": []
+    }
+  ]
+}

@@ -329,6 +329,32 @@ function withAttachment(unit, entry, sel) {
 }
 
 /**
+ * Adds an option that is a crewman with kit of his own (an Ogre Crew's
+ * harpoon launcher): to the mount that carries him, which the group's id
+ * names ("tyrant-stonehorn-ogre-crew"), else as the unit's kit, named his
+ * @param {import("../types").ListUnit} unit - changed in place
+ * @param {any} entry - the unit's catalog entry
+ * @param {{ groupId: string, optionId: string }} sel
+ * @returns {boolean} whether it was
+ */
+function withCrew(unit, entry, sel) {
+  const opt = entry.g[sel.groupId]?.o[sel.optionId];
+  if (!opt?.e?.length || !/ crew$/i.test(opt.n)) return false;
+  const onMount = Object.values(entry.g).some(
+    (/** @type {any} */ g) =>
+      g?.l === "mount" &&
+      Object.keys(g.o).some((id) => sel.groupId.includes(`-${id}-`)),
+  );
+  if (onMount) (unit.mountOptions ??= []).push(opt.n);
+  else
+    unit.equipment.push(
+      opt.e.map((/** @type {string} */ e) => `${e} (${opt.n})`).join(", "),
+    );
+  unit.points += opt.c || 0;
+  return true;
+}
+
+/**
  * What an option is: its group's kind, or armour or a weapon by its kit. A
  * command group member is one, whatever kit the catalog lists with it
  * (Battle Builder gives the Mounted Yeomen's musician a shield)
@@ -540,7 +566,8 @@ function bbUnit(u, entry, index, list) {
   /** @type {number | null} */
   let level = null;
   for (const sel of chosenOptions(u.selectedOptions || [], entry)) {
-    if (withAttachment(unit, entry, sel)) continue;
+    if (withAttachment(unit, entry, sel) || withCrew(unit, entry, sel))
+      continue;
     const optionLevel = withOption(unit, entry, sel, { strength, army });
     level ??= optionLevel;
   }

@@ -62,5 +62,7 @@
   "item weapon: The Blessed Blade of Ptra",
   "item weapon: The Flail of Conquered Kings",
   "item weapon: Thornspitter Stave",
-  "item weapon: Trailblazer's Hatchet"
+  "item weapon: Trailblazer's Hatchet",
+  "rule dark-elves: Bloodwrack Stare",
+  "rule dark-elves: Vision Arc"
 ]

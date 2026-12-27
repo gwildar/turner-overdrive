@@ -21,6 +21,8 @@ exports[`every test army's Wizards choose spells as before > limit, lores and mo
   "chaos-dwarfs.bb.json | Nadszyszkownik Kilkujadek | limit 3 | daemonology,dark-magic,elementalism",
   "chaos-dwarfs.owb.json | Daemonsmith Sorcerer | limit 1 | daemonology,dark-magic,elementalism",
   "daemons.bb.json | Daemon Prince | limit 4 | battle-magic,daemonology,dark-magic",
+  "dark-elves-final.bb.json | Supreme Sorceress | limit 3 | battle-magic,daemonology,dark-magic,elementalism,illusion | choose",
+  "dark-elves-final.bb.json | Doomfire Warlock | limit 1 | dark-magic,daemonology | max 1",
   "dark-elves-monster-mash.bb.json | Supreme Sorceress | limit 3 | battle-magic,daemonology,dark-magic,elementalism,illusion",
   "dark-elves.owb.json | Supreme Sorceress | limit 3 | battle-magic,daemonology,dark-magic,elementalism,illusion | choose",
   "dark-elves.owb.json | Doomfire Warlock | limit 1 | dark-magic,daemonology | max 1",

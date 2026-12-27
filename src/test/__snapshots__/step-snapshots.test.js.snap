@@ -57,7 +57,7 @@ exports[`dwarfs-runes > your turn 1`] = `
 ## strategy / command ad0c2b3a9394e480
 ## strategy / conjuration fe421989873c7e12
 ## strategy / rally 38863a39602f4627
-## movement / declare-charges c9d4502da4683c8b
+## movement / declare-charges 19162770ef10a9aa
 ## movement / compulsory-moves 97fb3363ff994321
 ## movement / remaining-moves 3297deda53987a28
 ## shooting / shoot 4b947a892b9336a0
@@ -79,7 +79,7 @@ exports[`empire-grand-army > your turn 1`] = `
 ## strategy / command ec24039dcc47718c
 ## strategy / conjuration acf5b801da761ffc
 ## strategy / rally 611d73c58391d646
-## movement / declare-charges f77ddf4ae1632bee
+## movement / declare-charges d981659228f928c7
 ## movement / compulsory-moves 75798a07f9366e94
 ## movement / remaining-moves 6448e27254def1b0
 ## shooting / shoot b42499561a45798e
@@ -101,7 +101,7 @@ exports[`high-elf-realms > your turn 1`] = `
 ## strategy / command 56e59c6298f583a2
 ## strategy / conjuration 7696ee50a4526577
 ## strategy / rally e818dd3fba8e232d
-## movement / declare-charges 8d4543c0e0073d35
+## movement / declare-charges 2852ee8fb8c89a59
 ## movement / compulsory-moves 6d3f00282a671385
 ## movement / remaining-moves 54a34f7d13af9fbc
 ## shooting / shoot 518d451f0d8db7f0

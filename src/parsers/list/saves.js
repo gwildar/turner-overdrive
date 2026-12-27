@@ -178,11 +178,11 @@ function majorityOf(base, groups, strength) {
 /**
  * What a unit's list and kit alone decide: its armour save, its Poisoned
  * Attacks and its Stomp (the rest: derive.js)
- * @param {Parameters<typeof armourSaveOf>[0] & { counts: { byModel?: Record<string, string[]>, kitCounts: { counted?: import("../../types").CountedOption[], strength: number } } }} kit
+ * @param {Parameters<typeof armourSaveOf>[0] & { list: { paidArmour?: boolean }, counts: { byModel?: Record<string, string[]>, kitCounts: { counted?: import("../../types").CountedOption[], strength: number } } }} kit
  *   - with its counts (countedModelsOf): the kit some of its models carry
  * @param {import("../resolve.js").Ruleset} ruleset
  */
-export function defencesOf({ counts, ...kit }, ruleset) {
+export function defencesOf({ counts, list, ...kit }, ruleset) {
   const { equipment, armour, magicItems, mount, specialRules, stats } = kit;
   const { armourSave, otherSaves } =
     profileArmourOf(kit, counts, ruleset) ??
@@ -190,12 +190,10 @@ export function defencesOf({ counts, ...kit }, ruleset) {
   return {
     armourSave,
     ...(otherSaves.length ? { otherSaves } : {}),
-    armourSaveFromMount: armourSaveIsMounts(
-      armourSave,
-      mount,
-      armour,
-      equipment,
-    ),
+    // (its default armour cost nothing, so it isn't wasted points)
+    armourSaveFromMount:
+      Boolean(list.paidArmour) &&
+      armourSaveIsMounts(armourSave, mount, armour, equipment),
     poisonedAttacks: computePoisonedAttacks(specialRules, ruleset),
     ...trampleOf(stats, mount, specialRules, magicItems),
   };

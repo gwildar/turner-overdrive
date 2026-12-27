@@ -24,6 +24,7 @@ export const WHATS_NEW = [
  */
 export const WHATS_NEW_FIXES = [
   `Battle Builder: the army screen now warns you when a list has an option or item the app doesn't know yet, instead of leaving it out silently.`,
+  `The army screen no longer warns about a rider's armour when it's the free armour they always have, only when you paid for it.`,
   `Battle Builder: Dark Elves and Ogre Kingdoms Renegade lists now load with the final rules, their costs and options, such as Reserve Move on Dark Riders and Drilled on Cold One Knights.`,
   `Drilled: also shown on Declare Charges, as the unit may redress its ranks just before its charge move.`,
   `Renegade Thundertusk: its Ogre Crew is an option in the final rules. In the draft, it always has it, as a character's mount too.`,

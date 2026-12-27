@@ -285,7 +285,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
     specialRules,
     mount: mount || null,
     ...defencesOf(
-      { ...read, stats: ruleStats, armour, mount, counts },
+      { ...read, stats: ruleStats, armour, mount, counts, list: u },
       ruleset,
     ),
     detachments: u.detachments.map((det) => parseDetachment(det, ruleset)),

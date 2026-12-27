@@ -36,6 +36,7 @@ export interface DetachmentProfile {
 export interface DefencesWere {
   as?: string | null;
   t?: string;
+  ld?: string;
   ward?: string | null;
   regen?: string | null;
 }

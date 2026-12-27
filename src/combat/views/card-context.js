@@ -165,13 +165,14 @@ export function cardContext(army, lead, game = currentGame()) {
  * The Leadership pill: base, and with ranks (Warband) when they raise it
  * @param {string} ld
  * @param {string | null} [withRanks]
+ * @param {string | null} [was] - before a banner changed it
  * @returns {import("../../widgets/types").Pill}
  */
-export function ldPill(ld, withRanks = null) {
+export function ldPill(ld, withRanks = null, was = null) {
   return {
     label: "Ld",
     value: withRanks ?? ld,
-    ...(withRanks && withRanks !== ld ? { was: ld } : {}),
+    ...(was || (withRanks && withRanks !== ld) ? { was: was ?? ld } : {}),
     tint: "accent",
     title: withRanks
       ? "Leadership (Warband: + Rank Bonus; not for Restraint or an Impetuous charge test)"

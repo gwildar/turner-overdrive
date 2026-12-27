@@ -7,10 +7,12 @@ import {
   randomMovement,
   extractFlyMovement,
   baseMovement,
+  movementWithBanners,
 } from "../rules/movement.js";
 import { plainLabel } from "../../utils/unit-name.js";
 import { getStepInfo, cover } from "../../core/views/chip-coverage.js";
 import { chipsForNames, plainChip } from "../../core/rules/step-chips.js";
+import { withBannerLines } from "./banner-lines.js";
 import { movesUnit } from "../../core/rules/effects.js";
 import { rowOf, joinedRow, effectsBands } from "../../core/views/row-view.js";
 import { renderPanel } from "../../widgets/render.js";
@@ -76,8 +78,9 @@ function chargeChips(u, mods) {
  * own and its joined characters' items and rules
  * @param {import("../../types").Unit} u
  * @param {import("../../types").Unit[]} joined - characters with the unit
+ * @param {import("../../state.js").GameState} game
  */
-function chargeRowOf(u, joined) {
+function chargeRowOf(u, joined, game) {
   const flyMv = extractFlyMovement(u);
   const chargeMods = detectChargeMods(u, u.mount ?? null);
   // the joined characters' items (one of each kind)
@@ -91,13 +94,19 @@ function chargeRowOf(u, joined) {
   chargeMods.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   const rangeBonus = chargeMods.reduce((sum, m) => sum + m.range, 0);
   chargeMods.push(...chargeFlags(u, joined));
-  const baseMv = baseMovement(u);
-  const groundCharge = baseMv != null ? baseMv + 6 + rangeBonus : null;
-  const flyCharge = flyMv != null ? flyMv + 6 + rangeBonus : null;
+  const own = baseMovement(u);
+  const { m, banners } = movementWithBanners(own, { host: u, joined }, game);
+  const charge = (/** @type {number | null} */ mv) =>
+    mv != null ? mv + 6 + rangeBonus : null;
+  const groundCharge = charge(m);
+  const flyCharge = charge(flyMv);
   return {
     u,
     groundCharge,
+    // before a banner changed it
+    groundWas: m !== own ? charge(own) : null,
     flyCharge,
+    banners,
     chargeMods,
     maxCharge: Math.max(groundCharge || 0, flyCharge || 0),
     joined,
@@ -116,38 +125,52 @@ const FEAR_TEST_NOTE = `<p class="text-xs text-wh-muted">Charging an enemy that 
  * @returns {import("../../widgets/types").RowView}
  */
 function chargeRow(
-  { u, groundCharge, flyCharge, chargeMods, joined },
+  { u, groundCharge, groundWas, flyCharge, banners, chargeMods, joined },
   army,
   { fearNotes = false } = {},
 ) {
   const immune = fearNotes ? fearImmunity(u) : null;
-  const value = [
-    flyCharge != null ? `Fly ${flyCharge}"` : "",
-    groundCharge != null ? `${groundCharge}"` : "",
-  ]
-    .filter(Boolean)
-    .join(" / ");
+  const distances = (/** @type {number | null} */ ground) =>
+    [
+      flyCharge != null ? `Fly ${flyCharge}"` : "",
+      ground != null ? `${ground}"` : "",
+    ]
+      .filter(Boolean)
+      .join(" / ");
+  const value = distances(groundCharge);
   const onChipStep = Boolean(getStepInfo());
-  return rowOf(u, {
-    pills: value ? [{ label: "Charge", value, tint: "movement" }] : [],
-    chips: chargeChips(u, chargeMods),
-    lines: [
-      ...(onChipStep ? [] : chargeLines(chargeMods)),
-      ...(u.mount?.frontArcOnly || hasRuleWith(u, "frontArcOnly")
-        ? [{ text: "90° vision arc", tint: /** @type {const} */ ("muted") }]
-        : []),
-      ...(immune
+  return withBannerLines(
+    rowOf(u, {
+      pills: value
         ? [
             {
-              text: `No Fear test (${immune})`,
-              tint: /** @type {const} */ ("combat"),
+              label: "Charge",
+              value,
+              ...(groundWas != null ? { was: distances(groundWas) } : {}),
+              tint: "movement",
             },
           ]
-        : []),
-    ],
-    bands: effectsBands(army, u.id, movesUnit),
-    joined: joined.map(joinedRow),
-  });
+        : [],
+      chips: chargeChips(u, chargeMods),
+      lines: [
+        ...(onChipStep ? [] : chargeLines(chargeMods)),
+        ...(u.mount?.frontArcOnly || hasRuleWith(u, "frontArcOnly")
+          ? [{ text: "90° vision arc", tint: /** @type {const} */ ("muted") }]
+          : []),
+        ...(immune
+          ? [
+              {
+                text: `No Fear test (${immune})`,
+                tint: /** @type {const} */ ("combat"),
+              },
+            ]
+          : []),
+      ],
+      bands: effectsBands(army, u.id, movesUnit),
+      joined: joined.map(joinedRow),
+    }),
+    banners,
+  );
 }
 
 /**
@@ -159,10 +182,11 @@ function chargeRow(
  * @returns {import("../../widgets/types").PanelView | null}
  */
 export function chargeView(army, { folded = false } = {}) {
-  const { isJoined, joinedTo } = joinedCharacters(army, {}, currentGame());
+  const game = currentGame();
+  const { isJoined, joinedTo } = joinedCharacters(army, {}, game);
   const rows = army.units
     .filter((u) => !isJoined(u.id) && !isWarMachine(u) && !randomMovement(u))
-    .map((u) => chargeRowOf(u, joinedTo(u.id)))
+    .map((u) => chargeRowOf(u, joinedTo(u.id), game))
     .sort((a, b) => b.maxCharge - a.maxCharge);
   if (rows.length === 0) return null;
   return {

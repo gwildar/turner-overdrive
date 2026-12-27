@@ -4,7 +4,7 @@ import { changedValue } from "../../widgets/blocks.js";
 
 /**
  * A defence, with what it was when something has changed it
- * @param {{ t?: any, as?: any, ward?: any, regen?: any, was?: DefencesWere }} d
+ * @param {{ t?: any, ld?: any, as?: any, ward?: any, regen?: any, was?: DefencesWere }} d
  * @param {keyof DefencesWere} key
  */
 export function defenceValue(d, key) {

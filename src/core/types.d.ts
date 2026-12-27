@@ -22,6 +22,8 @@ export interface LeadershipRow {
   strength: number;
   /** Highest Ld in the unit, joined characters included. */
   ld: string;
+  /** Before a banner changed it */
+  ldWas?: string;
   /** A crewed monster's own Ld (used when its crew is gone). */
   ldAlt: string | null;
   ldNum: number;

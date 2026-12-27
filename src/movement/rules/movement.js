@@ -2,6 +2,8 @@
  * A unit's Movement: its base move, a random mover's dice, and a flyer's move
  */
 import { hasRule } from "../../utils/rules.js";
+import { raised } from "../../core/rules/changes.js";
+import { bannersOf } from "../../core/rules/banners.js";
 import { isDiceMovement } from "../../parsers/resolve.js";
 import { mainProfile } from "../../utils/unit-profile.js";
 
@@ -43,6 +45,24 @@ export function baseMovement(unit) {
     .slice(1)
     .find((s) => s.M && s.M !== "-" && s.Ld === "-");
   return mountLine ? Number(mountLine.M) : null;
+}
+
+/**
+ * A Movement with what the unit's banners change (not a flyer's Fly, which
+ * isn't the characteristic), and each of those banners
+ * @param {number | null} m
+ * @param {{ host: import("../../types").Unit, joined: import("../../types").Unit[] }} group
+ * @param {import("../../state.js").GameState} game
+ */
+export function movementWithBanners(m, group, game) {
+  const banners = bannersOf(group, game).filter((b) => b.change.m);
+  if (m == null || !banners.length) return { m, banners: [] };
+  const now = raised(
+    m,
+    banners.map((b) => b.change),
+    "m",
+  );
+  return { m: Number(now), banners };
 }
 
 /**

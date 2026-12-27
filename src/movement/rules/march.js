@@ -9,6 +9,8 @@ import {
   getUnitLd,
   warbandLd,
 } from "../../core/rules/leadership.js";
+import { bannerChanges } from "../../core/rules/banners.js";
+import { raised } from "../../core/rules/changes.js";
 import { isWarMachine } from "../../utils/unit-profile.js";
 
 /**
@@ -29,7 +31,7 @@ export const marchesFreely = (unit, joined) =>
 
 /**
  * The Leadership a unit tests on: the best in it (a Warband's with its
- * ranks), and with a musician's +1, up to 10 (Quick Time)
+ * ranks), and with their banners' and a musician's +1, up to 10 (Quick Time)
  * @param {import("../../types").Unit} unit
  * @param {import("../../types").Unit[]} joined - characters with the unit
  * @param {import("../../state.js").GameState} game
@@ -44,10 +46,11 @@ export function marchLd(unit, joined, game) {
     .filter((n) => n > 0);
   if (!own.length) return null;
   const ld = Math.max(...own);
+  const banners = bannerChanges({ host: unit, joined }, game);
   const ranked = models.map((m) =>
-    Number(warbandLd(m, getUnitLd(m), formation) ?? 0),
+    Number(warbandLd(m, raised(getUnitLd(m), banners, "ld"), formation) ?? 0),
   );
-  const best = Math.max(ld, ...ranked);
+  const best = Math.max(Number(raised(ld, banners, "ld")), ...ranked);
   return {
     ld,
     best: unit.hasMusician ? Math.max(best, Math.min(10, best + 1)) : best,

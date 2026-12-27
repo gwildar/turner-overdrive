@@ -30,15 +30,15 @@ export function withRuneStats(stats, mods) {
 }
 
 /**
- * Whose lines an item changes: a pledge's or a banner's, every model of the
- * unit (its mounts too for Movement); its champion's, the champion; any
+ * Whose lines an item changes: a pledge's, every model of the unit (its
+ * mounts too for Movement); its champion's, the champion; any
  * other, its bearer, the first line
  * @param {import("../../data/types").UnitProfile[]} stats
  * @param {import("../../types").ResolvedMagicItem} item
  * @returns {(line: import("../../data/types").UnitProfile, stat: string) => boolean}
  */
 function linesChangedBy(stats, item) {
-  if (item.type === "pledge" || item.type === "banner")
+  if (item.type === "pledge")
     return (line, stat) => line.Ld !== "-" || stat === "M";
   if (!item.championOnly) return (line) => line === stats[0];
   // more than one: the list's item doesn't say whose it is
@@ -49,7 +49,8 @@ function linesChangedBy(stats, item) {
 /**
  * A unit's profiles with its items' characteristic changes (Virtue of the
  * Ideal, Rune of Fortitude for each one), from 1 to 10. A weapon's and an
- * engineer's runes are applied separately.
+ * engineer's runes are applied separately, and a banner's during the game
+ * (core/rules/banners.js): it may be lost, or its bearer join a unit.
  * @param {import("../../data/types").UnitProfile[]} stats
  * @param {import("../../types").ResolvedMagicItem[]} items
  * @param {import("../../types").Mount | null} [mount] - its bearer's
@@ -58,7 +59,7 @@ export function withItemStatMods(stats, items, mount = null) {
   /** @type {any[]} */
   const out = stats.map((line) => ({ ...line }));
   for (const item of items) {
-    if (item.rune) continue;
+    if (item.rune || item.type === "banner") continue;
     const changes = linesChangedBy(stats, item);
     const mods = [
       ...Object.entries(item.statMods ?? {}),

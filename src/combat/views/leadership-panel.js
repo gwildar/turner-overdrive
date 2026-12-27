@@ -52,13 +52,14 @@ export function leadershipView(
             ? {
                 label: "Ld",
                 value: withMusician,
-                was: r.ld,
+                was: r.ldWas ?? r.ld,
                 tint: "accent",
                 title: "Leadership to rally (musician's Steadying Rhythm: +1)",
               }
             : {
                 label: "Ld",
                 value: `${r.ld}${!rally && r.ldAlt ? `/${r.ldAlt}` : ""}`,
+                ...(r.ldWas ? { was: r.ldWas } : {}),
                 tint: "accent",
                 title: "Leadership",
               },

@@ -72,24 +72,13 @@ describe("magic items' changes to characteristics", () => {
     expect(out.slice(1)).toEqual(stats.slice(1));
   });
 
-  it.each([
-    ["Icon of the Sacred Eye", { WS: 1 }],
-    ["The Big Red Raggedy Flag", { WS: 1 }],
-    ["Banner of Resilience", { T: 1 }],
-  ])("%s: every model of the unit, not its mounts", (name, by) => {
+  it("a banner's are worked out during the game (banner-changes.test.js)", () => {
     const stats = [line(), champion, steed];
-    const out = withItemStatMods(stats, [itemOf(name)]);
-    expect(changes(stats[0], out[0])).toEqual(by);
-    expect(changes(stats[1], out[1])).toEqual(by);
-    expect(out[2]).toEqual(steed);
-  });
-
-  it("the Resolute Dead banner slows the unit, its mounts too", () => {
-    const stats = [line(), champion, steed];
-    const out = withItemStatMods(stats, [
-      itemOf("The Banner of the Resolute Dead"),
-    ]);
-    expect(out.map((l) => l.M)).toEqual(["3", "3", "7"]);
+    for (const name of [
+      "Icon of the Sacred Eye",
+      "The Banner of the Resolute Dead",
+    ])
+      expect(withItemStatMods(stats, [itemOf(name)])).toEqual(stats);
   });
 
   it("counts each Rune of Fortitude", () => {
@@ -139,7 +128,6 @@ describe("magic items' changes to characteristics", () => {
     ["Longstrider", "ok-renegade v1.5.3.2.1", { M: 2 }],
     ["Mantle of Stone", "cd-renegade v1.5.2.2", { T: 1, I: -1 }],
     ["Many Arms", "doc-renegade v1.5.2.1", { A: 1 }],
-    ["Standard of Chaotic Glory", "doc-renegade v1.5.2.1", { Ld: 1 }],
   ])("%s in %s", (name, version, by) => {
     const [out] = withItemStatMods([line()], [itemOf(name, { version })]);
     expect(changes(line(), out)).toEqual(by);

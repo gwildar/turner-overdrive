@@ -3,6 +3,17 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.53.1 (2026-12-27)
+
+### Fixes
+
+- The Battle March magic items have their rules text, and change the card: saves, characteristics, weapons, spell scrolls and a control for the Elixir of Power.
+- Thorgrim, Ungrim, Settra and Nekaph fight with their own magic weapons, and have their own armour and Ward saves. Thorgrim's armour save is 4+.
+- Rune of Grit, Rune of Wrath and Warrior's Rune: the card now shows their +1 Toughness, Attacks or Weapon Skill.
+- Crown of Kings: corrected to a Leadership test that heals a Skeleton unit in Command range.
+- Collar of Khorne: makes its wearer's Magic Resistance 1 better.
+- Vampire Counts Renegade: added Red Fury and Honour or Death.
+
 ## 5.53.0 (2026-12-27)
 
 ### New

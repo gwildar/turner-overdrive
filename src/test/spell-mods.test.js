@@ -15,8 +15,8 @@ import {
   collectWeaponRows,
   collectCharWeaponRows,
 } from "../combat/rules/weapon-rows.js";
+import { raise } from "../core/rules/changes.js";
 import {
-  raise,
   betterSave,
   spellMods,
   defencesWithSpells,
@@ -228,7 +228,7 @@ describe("other models", () => {
       spellFacts("Fleshy Abundance (Nurgle)").change,
     ]);
     expect(mods(ridden)).toEqual([]);
-    const own = { t: "4", ward: null, regen: "6+" };
+    const own = { ld: "7", t: "4", ward: null, regen: "6+" };
     expect(defencesWithSpells(own, mods(foot))).toEqual({
       ...own,
       t: "5",

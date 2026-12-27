@@ -446,7 +446,7 @@ function charRow(ctx, ch, hostId) {
     unitId: ch.id ?? `char:${ch.name}`,
     name: ch.name,
     icons: roleTagsFor(ctx, ch.id ?? ""),
-    pills: ch.ld ? [ldPill(ch.ld)] : [],
+    pills: ch.ld ? [ldPill(ch.ld, null, ch.was?.ld)] : [],
     lines: [
       defenceLine(ch, woundsLabel(ch.w, ch.casualties)),
       ...aidLinesOf(ctx, ch.id ?? ""),
@@ -577,7 +577,7 @@ function cardRow(ctx, r) {
     icons: roleTagsFor(ctx, r.unitId ?? ""),
     pills: [
       ...(cr ? [cr] : []),
-      ...(r.ld ? [ldPill(r.ld, r.ldWithRanks)] : []),
+      ...(r.ld ? [ldPill(r.ld, r.ldWithRanks, r.was?.ld)] : []),
     ],
     lines: [
       defenceLine(r, woundsLabel(r.w, r.casualties), r.unitStrength),

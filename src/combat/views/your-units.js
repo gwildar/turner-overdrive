@@ -76,7 +76,7 @@ function joinedRow(ctx, c) {
     unitId: c.id,
     name: `${c.name}${c.mount ? ` (${c.mount})` : ""}`,
     icons: iconsOf(ctx, c.id),
-    pills: c.ld ? [ldPill(c.ld)] : [],
+    pills: c.ld ? [ldPill(c.ld, null, c.was?.ld)] : [],
     lines: [
       defences(
         c,
@@ -124,7 +124,7 @@ export function defensiveView(
       unitId: r.id,
       ...unitNameParts(r),
       icons: iconsOf(ctx, r.id),
-      pills: [ldPill(r.ld, r.ldWithRanks)],
+      pills: [ldPill(r.ld, r.ldWithRanks, r.was?.ld)],
       // the aids it lends on lines of their own, as on the combat cards
       lines: [defences(r, r.casualties), ...aidLinesOf(ctx, r.id)],
       chips: takeUnitChips(r.id),

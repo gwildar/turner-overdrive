@@ -23,7 +23,8 @@ import {
   castingExtrasOf,
 } from "../../magic/rules/combat-spells.js";
 import { blessingOf, wardWithBlessing } from "./blessing.js";
-import { betterSave, raise, withChanges } from "./spell-mods.js";
+import { raise } from "../../core/rules/changes.js";
+import { betterSave, withChanges } from "./spell-mods.js";
 import { trackedChanges } from "../../core/rules/tracked.js";
 import { clampSave } from "../../parsers/defences.js";
 import { effectsInPlay } from "../../core/rules/effects.js";

@@ -8,6 +8,8 @@ import { hasRule } from "../../utils/rules.js";
 import { findRule } from "../../data/special-rules.js";
 import { getCrewedLds, getUnitLd } from "../../core/rules/leadership.js";
 import { isCharacter } from "../../utils/unit-profile.js";
+import { bannerChanges } from "../../core/rules/banners.js";
+import { raised } from "../../core/rules/changes.js";
 import { trackedOf } from "../../core/rules/tracked.js";
 import { armyLosses } from "../../core/rules/army-losses.js";
 
@@ -31,6 +33,31 @@ const commandRange = (unit, game) =>
           range + count * (tracks.commandRange ?? 0),
         hasLargeTarget(unit) ? 18 : 12,
       );
+
+/**
+ * A Leadership with what the unit's banners change
+ * @param {string} ld
+ * @param {Parameters<typeof bannerChanges>[0]} group
+ * @param {import("../../state.js").GameState} game
+ */
+const ldWith = (ld, group, game) =>
+  raised(ld, bannerChanges(group, game), "ld");
+
+/**
+ * The General's Leadership, with the banners of the unit they're in
+ * @param {import("../../types").Unit} general
+ * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} game
+ */
+function generalLdOf(general, army, game) {
+  const { joinedTo } = joinedCharacters(army, {}, game);
+  const host =
+    army.units.find((u) => joinedTo(u.id).includes(general)) ?? general;
+  const ld = getUnitLd(general);
+  return ld === "?"
+    ? null
+    : ldWith(ld, { host, joined: joinedTo(host.id) }, game);
+}
 
 /**
  * @param {import("../../types").Army} army
@@ -63,7 +90,8 @@ export function buildCombatLeadershipData(army, game) {
         : [parseInt(getUnitLd(u)) || 0]),
       ...assignedChars.map((x) => parseInt(getUnitLd(x)) || 0),
     ].filter((x) => x > 0);
-    const maxLd = allLds.length > 0 ? String(Math.max(...allLds)) : "?";
+    const ownLd = allLds.length > 0 ? String(Math.max(...allLds)) : "?";
+    const maxLd = ldWith(ownLd, { host: u, joined: assignedChars }, game);
     const ldAlt = crewedLds && !assignedChars.length ? crewedLds.alt : null;
 
     entries.push({
@@ -72,6 +100,7 @@ export function buildCombatLeadershipData(army, game) {
       customName: u.customName,
       strength: u.strength,
       ld: maxLd,
+      ...(maxLd !== ownLd ? { ldWas: ownLd } : {}),
       ldAlt,
       ldNum: parseInt(maxLd) || 0,
       chars: assignedChars.map((c) => c.name),
@@ -86,11 +115,10 @@ export function buildCombatLeadershipData(army, game) {
   const general = army.units.find((u) => u.isGeneral) ?? null;
   const bsb = army.units.find((u) => u.isBSB) ?? null;
 
-  const ld = general ? getUnitLd(general) : "?";
   return {
     rows,
     general,
-    generalLd: ld === "?" ? null : ld,
+    generalLd: general && generalLdOf(general, army, game),
     generalRange: commandRange(general, game),
     bsb,
     bsbRange: commandRange(bsb, game),

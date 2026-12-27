@@ -773,6 +773,9 @@ export interface SpellChange {
   a?: number;
   i?: number;
   t?: number;
+  /** Added to Movement and Leadership (a banner's) */
+  m?: number;
+  ld?: number;
   /** Added to Weapon Skill, and to an armour save: -1 is 1 better */
   ws?: number;
   as?: number;

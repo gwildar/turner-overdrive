@@ -3,6 +3,16 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.54.0 (2026-12-27)
+
+### New
+
+- **Battle Standard Banners**: A Battle Standard Bearer's magic banner now changes the unit he joins, with the old number and the new: Icon of the Sacred Eye, The Big Red Raggedy Flag, Banner of Resilience, The Banner of the Resolute Dead and Standard of Chaotic Glory. It shows on the combat card, Your Units, Leadership tests, and move and charge distances, and stops when he leaves, is slain or loses the standard.
+
+### Fixes
+
+- A unit's own banner that changes a characteristic: changes the characters who join it too, and stops once the standard is lost.
+
 ## 5.53.2 (2026-12-27)
 
 ### Fixes

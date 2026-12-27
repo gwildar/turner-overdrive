@@ -1125,7 +1125,6 @@ const ITEMS = [
     phases: ["strategy", "movement", "combat"],
     subPhases: ["rally", "declare-charges", "remaining-moves", "choose-fight"],
     label: "Ld/Break: roll 3D6, drop highest; -1 M",
-    mountMods: { m: -1 },
   },
   {
     name: "Robes of Phakth",

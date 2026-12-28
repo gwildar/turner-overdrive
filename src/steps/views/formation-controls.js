@@ -11,6 +11,7 @@ import {
   saveBlessingGained,
   saveUnitStatus,
   saveTracked,
+  saveActiveEffects,
 } from "../../state.js";
 import { loadStoredArmy } from "../../army.js";
 import { bindLossFolds } from "../../scoring/views/losses.js";
@@ -18,6 +19,7 @@ import { bindEffectControls } from "./effects-panels.js";
 import { dataOf } from "../../dom.js";
 import { bindFormationModeButtons } from "../../core/views/formation-mode.js";
 import { fleeingLosesBlessing } from "../../combat/rules/blessing.js";
+import { withGazeRoll } from "../../core/rules/table-rolls.js";
 import { currentGame } from "../../state.js";
 
 /**
@@ -133,11 +135,20 @@ export function bindFormationControls(army, rerender) {
   // the formation a unit is in (Open Order | Skirmish), from its card
   bindFormationModeButtons(redraw);
   // abilities and spells in effect: record, choose, target, end
-  bindEffectControls(redraw);
+  bindEffectControls(() => rerender(loadStoredArmy() ?? army));
   onTap("[data-casualty-unit]", recordLoss, redraw);
   // (the army read again: a unit may have gained a rule)
-  onTap("[data-tracked-unit]", setTracked, () =>
-    rerender(loadStoredArmy() ?? army),
+  const reread = () => rerender(loadStoredArmy() ?? army);
+  onTap("[data-tracked-unit]", setTracked, reread);
+  /** @type {NodeListOf<HTMLSelectElement>} */ (
+    document.querySelectorAll("select[data-gaze-unit]")
+  ).forEach((sel) =>
+    sel.addEventListener("change", () => {
+      saveActiveEffects(
+        withGazeRoll(dataOf(sel, "gazeUnit"), Number(sel.value), currentGame()),
+      );
+      reread();
+    }),
   );
   onTap("[data-regrow-unit]", regrow, redraw);
   onTap("[data-status-unit]", (btn) => setStatus(army, btn), redraw);

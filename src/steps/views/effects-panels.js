@@ -19,6 +19,8 @@ import { joinedCharacters } from "../../core/rules/characters.js";
 import { findRule } from "../../data/special-rules.js";
 import { plainChip } from "../../core/rules/step-chips.js";
 import { targetLines } from "../../core/views/target-line.js";
+import { gazeControl } from "../../core/views/gaze-control.js";
+import { GAZE } from "../../core/rules/table-rolls.js";
 import { claimChip } from "../../core/views/chip-coverage.js";
 
 import {
@@ -37,7 +39,7 @@ import {
  * @param {import("../../types").Army} army
  */
 function commandAbilitiesView(army) {
-  return abilitiesView(
+  const view = abilitiesView(
     army,
     COMMAND_BUFFS,
     {
@@ -47,7 +49,66 @@ function commandAbilitiesView(army) {
     },
     itemBuffs,
   );
+  const gazes = gazeRowsOf(army);
+  if (!gazes.length) return view;
+  return {
+    colour: /** @type {const} */ ("phase"),
+    title: "Command Abilities",
+    ...view,
+    rows: [...(view?.rows ?? []), ...gazes],
+  };
 }
+
+/**
+ * A row for each character who may roll on the Gaze of the Gods table: what
+ * they roll, and the results they have
+ * @param {import("../../types").Army} army
+ */
+function gazeRowsOf(army) {
+  const effects = activeEffects(currentGame());
+  const hostOf = hostsOf(
+    army,
+    joinedCharacters(army, {}, currentGame()).joinedTo,
+  );
+  return army.units
+    .filter((u) => hasRule(u, GAZE))
+    .map((unit) => {
+      const on = effects.filter((e) => e.gaze && e.unitId === unit.id);
+      const chip = abilityChip(
+        unit,
+        "Gaze of the Gods",
+        hostOf.get(unit.id) ?? unit.id,
+      );
+      return rowOf(unit, {
+        chips: chip ? [chip] : [],
+        bands: [
+          {
+            kind: "controls",
+            controls: [gazeControl(unit.id, "Rolled?")],
+            lines: [],
+          },
+          ...(on.length
+            ? [{ kind: /** @type {const} */ ("effects"), effects: on }]
+            : []),
+        ],
+      });
+    });
+}
+
+/**
+ * The step's own chip for an ability, so the Units panel doesn't show it
+ * again
+ * @param {import("../../types").Unit} unit
+ * @param {string} name
+ * @param {string} hostId - the unit its chips are on
+ */
+const abilityChip = (unit, name, hostId) =>
+  claimChip(hostId, name) ??
+  plainChip(name, {
+    owner: unit.name,
+    label: plainLabel(unit),
+    version: unit.rulesVersion,
+  });
 
 /**
  * Start of Turn: tests and rolls whose result lasts (Stupidity, Drunken…)
@@ -68,6 +129,14 @@ export const renderCommandAbilities = (army) =>
 /** @param {import("../../types").Army} army */
 export const renderStartOfTurnRolls = (army) =>
   renderPanel(startOfTurnRollsView(army));
+
+/**
+ * The unit each joined character's chips are on
+ * @param {import("../../types").Army} army
+ * @param {(hostId: string) => import("../../types").Unit[]} joinedTo
+ */
+const hostsOf = (army, joinedTo) =>
+  new Map(army.units.flatMap((u) => joinedTo(u.id).map((c) => [c.id, u.id])));
 
 /**
  * A panel of abilities, each with a control to record its result
@@ -91,11 +160,7 @@ function abilitiesView(army, table, { title, intro }, extra = () => []) {
         !unit.specialRules?.some(
           (r) => r.id && r.id !== id && table[r.id] && isRule(r, id),
         );
-  // the unit a model's chips are on (a joined character's: its unit's)
-  /** @type {Map<string, string>} */
-  const hostOf = new Map();
-  for (const u of army.units)
-    for (const c of joinedTo(u.id)) hostOf.set(c.id, u.id);
+  const hostOf = hostsOf(army, joinedTo);
   const rows = army.units.flatMap((unit) => [
     ...Object.entries(table)
       .filter(([id]) => has(unit, id))
@@ -240,14 +305,7 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
       e.ownerId === unit.id &&
       e.name.startsWith(name),
   );
-  // the step's own chip, so the Units panel doesn't show it again
-  const chip =
-    claimChip(hostId, name) ??
-    plainChip(name, {
-      owner: unit.name,
-      label: plainLabel(unit),
-      version: unit.rulesVersion,
-    });
+  const chip = abilityChip(unit, name, hostId);
   const base = {
     source: "ability",
     ownerId: unit.id,

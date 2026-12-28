@@ -136,13 +136,14 @@ export function saveDisrupted(unitId, disrupted) {
 /**
  * @typedef {{ id: string, source: "ability" | "spell", name: string,
  *   effect: string, ownerId: string, unitId: string,
- *   until: "turn" | "next-start" | "next-start-end" | "dispelled" | "moves",
+ *   until: "turn" | "next-start" | "next-start-end" | "dispelled" | "moves" | "game",
  *   round: number, opponentTurn: boolean, moves?: true, all?: true,
- *   wholeUnit?: true }} ActiveEffect -
+ *   wholeUnit?: true, gaze?: number }} ActiveEffect -
  *   round and opponentTurn: the turn it was recorded in; moves: it
  *   changes how the unit moves (shown on the Movement and Charge panels);
  *   all: on every unit in the owner's range, not unitId alone;
- *   wholeUnit: on the unit its owner has joined too
+ *   wholeUnit: on the unit its owner has joined too;
+ *   gaze: the D6 it rolled on the Gaze of the Gods table
  */
 
 /** @returns {ActiveEffect[]} */

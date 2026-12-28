@@ -230,6 +230,7 @@ const RULES = [
     description:
       "Wolves of the Sea: a character who kills their opponent in a challenge must immediately roll on the Gaze of the Gods table. A unit that claims an enemy standard as a trophy of war may immediately roll on it too (for the unit).",
     phases: ["choose-fight"],
+    gazeWhen: { character: "Challenge won?", unit: "Standard taken?" },
   },
   {
     id: "hellcannon misfire table",

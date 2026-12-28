@@ -103,6 +103,8 @@ export type ResolvedRule = Omit<SpecialRule, "id"> & {
   /** The profiles that have it, when not all the unit's do (a Master
    * Moulder's Verminous Valour) */
   profiles?: string[];
+  /** Gained during the game, not its own */
+  gained?: true;
 };
 
 /** A magic item on a parsed unit. */

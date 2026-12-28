@@ -8,6 +8,7 @@
  *   turn)
  * - "next-start-end": the same, and that Start of Turn step
  * - "dispelled": Remains in Play, until you end it
+ * - "game": for the rest of the game
  */
 import { joinedCharacters } from "./characters.js";
 import { casualtiesOf } from "./casualties.js";
@@ -48,18 +49,17 @@ const turnNumber = (round, opponentTurn, firstTurn) =>
 export function isActive(e, game) {
   const { firstTurn } = game;
   const now = turnNumber(game.round, game.isOpponentTurn, firstTurn);
-  if (now < turnNumber(e.round, e.opponentTurn, firstTurn)) return false;
+  const made = turnNumber(e.round, e.opponentTurn, firstTurn);
+  if (now < made) return false;
   // these last until you end them
-  if (e.until === "dispelled" || e.until === "moves") return true;
+  if (["dispelled", "moves", "game"].includes(e.until)) return true;
   const round = game.round;
   const opponent = game.isOpponentTurn;
   if (e.until === "turn") return round === e.round && !opponent;
   if (e.until === "next-start-end" && round === e.round + 1 && !opponent)
     return game.stepIndex === 0;
-  // until your next Start of Turn: your turn of its round, and the
-  // opponent's turn after it (same round if you went first, the next if not)
-  if (round === e.round) return !opponent || game.firstTurn !== "opponent";
-  return round === e.round + 1 && opponent && game.firstTurn === "opponent";
+  // until your next Start of Turn: the next turn, or the one after it
+  return now < made + (e.opponentTurn ? 1 : 2);
 }
 
 /**

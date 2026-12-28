@@ -2,6 +2,7 @@
  * The Combat Units panel: a card per unit, with its weapons, command,
  * banners, controls, rules and spells, and its joined characters
  */
+import { gazeInCombat } from "../../core/rules/table-rolls.js";
 import { onWholeUnit } from "../../core/rules/effects.js";
 import { currentGame } from "../../state.js";
 import { miscastBand } from "../../magic/views/miscast.js";
@@ -425,6 +426,16 @@ function footerBands(r, linked) {
 }
 
 /**
+ * What makes a unit roll on the Gaze of the Gods table in combat, if anything
+ * @param {import("./card-context.js").CardContext} ctx
+ * @param {string} [id]
+ */
+const gazeOf = (ctx, id) => {
+  const unit = ctx.units.get(id ?? "");
+  return unit ? gazeInCombat(unit) : null;
+};
+
+/**
  * A joined character's row on its unit's card
  * @param {import("./card-context.js").CardContext} ctx
  * @param {import("../types").JoinedCharacterProfile} ch
@@ -455,7 +466,10 @@ function charRow(ctx, ch, hostId) {
     chips: [],
     bands: [
       ...effectsBand(ctx, [ch.id ?? ""], (e) => !onWholeUnit(e)),
-      ...controlsBand(ch.id, ch.casualties, ch.blessing, { character: true }),
+      ...controlsBand(ch.id, ch.casualties, ch.blessing, {
+        character: true,
+        gaze: gazeOf(ctx, ch.id),
+      }),
       {
         kind: "weapons",
         weapons: weaponLinesOf(rows, hostId, ch.name, ch.rulesVersion),
@@ -596,6 +610,7 @@ function cardRow(ctx, r) {
       ),
       ...controlsBand(r.unitId, r.casualties, r.blessing, {
         formation: formationParts(r),
+        gaze: gazeOf(ctx, r.unitId),
       }),
       ...fightBands(r, { rows, linked, owner }),
       ...spellBands(ctx, r.spells, r.castingExtras, r.unitId),

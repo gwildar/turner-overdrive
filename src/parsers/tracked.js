@@ -34,16 +34,18 @@ export function trackedSources(unit) {
  * The army with the rules its units have gained this game, in place
  * @param {import("../types").Army} army
  * @param {Record<string, Record<string, number>>} tracked - by unit id
+ * @param {Record<string, string[]>} [rolled] - by unit id, those a table gave
  */
-export function applyGainedRules(army, tracked) {
+export function applyGainedRules(army, tracked, rolled = {}) {
   for (const unit of army.units) {
     const has = new Set(unit.specialRules.map((r) => ruleKey(r.displayName)));
     const gained = trackedSources(unit)
       .filter(({ key }) => tracked[unit.id]?.[key])
-      .flatMap(({ tracks }) =>
-        resolveSpecialRules(tracks.rules ?? "", CORE_RULESET),
-      )
-      .filter((r) => !has.has(ruleKey(r.displayName)));
+      .map(({ tracks }) => tracks.rules ?? "")
+      .concat(rolled[unit.id] ?? [])
+      .flatMap((names) => resolveSpecialRules(names, CORE_RULESET))
+      .filter((r) => !has.has(ruleKey(r.displayName)))
+      .map((r) => ({ ...r, gained: /** @type {const} */ (true) }));
     if (!gained.length) continue;
     unit.specialRules = [...unit.specialRules, ...gained];
     derive(unit);

@@ -185,8 +185,8 @@ exports[`warriors-of-chaos > the opponent's turn 1`] = `
 `;
 
 exports[`warriors-of-chaos > your turn 1`] = `
-"## strategy / start-of-turn 81625d3a2bd90669
-## strategy / command 9f9db9a07fd3f64c
+"## strategy / start-of-turn 1e1476f429daaa2e
+## strategy / command 22717f5de9867e5a
 ## strategy / conjuration f7c27023bbc24ea0
 ## strategy / rally cfa9db8a901bdcd2
 ## movement / declare-charges e6535aaf274d3250

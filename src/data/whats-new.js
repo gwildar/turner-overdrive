@@ -14,4 +14,6 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [];
+export const WHATS_NEW_FIXES = [
+  `Command: a Leadership test you can take once a game (Waaagh!, Primeval Roar) has a Failed button too, so a failed one counts as used.`,
+];

@@ -22,7 +22,7 @@ import { targetLines } from "../../core/views/target-line.js";
 import { gazeControl } from "../../core/views/gaze-control.js";
 import { GAZE } from "../../core/rules/table-rolls.js";
 import { spendablesOf } from "../../core/rules/spendables.js";
-import { usedText } from "../../core/views/spend-control.js";
+import { useControl, usedText } from "../../core/views/spend-control.js";
 import { claimChip } from "../../core/views/chip-coverage.js";
 
 import {
@@ -292,6 +292,33 @@ function abilityControl(army, unit, buff, { name, base, current }) {
 }
 
 /**
+ * An ability's controls: its own, and for a test taken once a game, one to
+ * say it failed: no effect, but its use is gone. Failed takes the place of
+ * Passed; tapped again, it's taken back
+ * @param {import("../../widgets/types").Control} control - its own
+ * @param {import("../../data/buffs.js").Buff} buff
+ * @param {import("../../core/types").Spendable | undefined} uses - its use, if once a game
+ * @param {boolean} on - its effect is in play
+ * @returns {import("../../widgets/types").Control[]}
+ */
+function withFailed(control, buff, uses, on) {
+  if (!uses || on || buff.test || isRoll(buff)) return [control];
+  const failed = uses.used.includes(currentGame().round);
+  // used in an earlier turn: nothing left to fail
+  if (uses.used.length && !failed) return [control];
+  /** @type {import("../../widgets/types").Control} */
+  const fail = {
+    ...useControl(uses),
+    label: toggleLabel("failed", failed),
+    look: "danger",
+    title: failed
+      ? `${uses.name}: not failed after all`
+      : `${uses.name}: failed, and used`,
+  };
+  return failed ? [fail] : [control, fail];
+}
+
+/**
  * @param {import("../../types").Army} army
  * @param {import("../../types").Unit} unit
  * @param {[string, import("../../data/buffs.js").Buff]} ability - its rule's id, and its effect
@@ -325,7 +352,7 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
     bands: [
       {
         kind: "controls",
-        controls: [control],
+        controls: withFailed(control, buff, uses, Boolean(current)),
         lines: [
           ...(buff.target === "other" ? targetLines(control) : []),
           ...(spent

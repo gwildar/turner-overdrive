@@ -64,8 +64,9 @@ export function renderGameHeader({
   }).join("");
 
   return headerFrame({
+    // "R1" on a phone, "Round 1" with room for it
     title: [
-      `<span class="font-mono ${isOpponentTurn ? "" : "font-black "}text-wh-accent">Round ${round}</span>`,
+      `<span class="font-mono ${isOpponentTurn ? "" : "font-black "}text-wh-accent" title="Round ${round}">R<span class="hidden sm:inline">ound </span>${round}</span>`,
       isOpponentTurn
         ? `<span class="text-xs text-wh-red font-semibold border border-wh-red px-2 py-0.5 rounded">Opp</span>`
         : "",

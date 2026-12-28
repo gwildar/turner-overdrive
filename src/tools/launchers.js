@@ -36,6 +36,6 @@ export function spendButton({ dice, uses }) {
       ? `${dice} Channelling dice left`
       : `${uses} left of your single-use items and rules`;
   return `<button type="button" data-spend
-    class="text-xs leading-6 font-mono text-wh-accent hover:text-wh-text border border-wh-accent-dim px-1.5 sm:px-2 rounded transition-colors whitespace-nowrap"
+    class="text-xs leading-6 font-mono text-wh-accent hover:text-wh-text border border-wh-accent-dim px-2 rounded transition-colors whitespace-nowrap"
     title="${label}" aria-label="${label}. Open the list">${dice !== null ? `&#127922; ${dice}` : `&#10022; ${uses}`}</button>`;
 }

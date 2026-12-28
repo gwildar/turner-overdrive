@@ -24,18 +24,21 @@ export function armyListButton({ className } = {}) {
 }
 
 /**
- * A button that opens what the army has left to spend: its Channelling
- * dice, else how many single-use items and once-per-game rules; "" if none
- * @param {{ dice: number | null, uses: number | null }} left - null: it has
- *   none to spend
+ * A button that opens what the army has left to spend: its ploys or
+ * Channelling dice, else how many single-use items and once-per-game
+ * rules; "" if none
+ * @param {{ ploys: number | null, dice: number | null, uses: number | null }} left -
+ *   null: it has none to spend
  */
-export function spendButton({ dice, uses }) {
-  if (dice === null && uses === null) return "";
-  const label =
-    dice !== null
-      ? `${dice} Channelling dice left`
-      : `${uses} left of your single-use items and rules`;
+export function spendButton({ ploys, dice, uses }) {
+  const [icon, count, name] =
+    ploys !== null
+      ? ["&#127183;", ploys, "ploys left"]
+      : dice !== null
+        ? ["&#127922;", dice, "Channelling dice left"]
+        : ["&#10022;", uses, "left of your single-use items and rules"];
+  if (count === null) return "";
   return `<button type="button" data-spend
     class="text-xs leading-6 font-mono text-wh-accent hover:text-wh-text border border-wh-accent-dim px-2 rounded transition-colors whitespace-nowrap"
-    title="${label}" aria-label="${label}. Open the list">${dice !== null ? `&#127922; ${dice}` : `&#10022; ${uses}`}</button>`;
+    title="${count} ${name}" aria-label="${count} ${name}. Open the list">${icon} ${count}</button>`;
 }

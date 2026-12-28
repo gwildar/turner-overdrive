@@ -18,7 +18,7 @@ import royalClanJson from "./fixtures/royal-clan.owb.json";
 /** A game: the saved one, with these fields in place of its own */
 const gameWith = (/** @type {Record<string, unknown>} */ over) =>
   /** @type {import("../state.js").GameState} */ (
-    Object.defineProperties(
+    Object.create(
       currentGame(),
       Object.fromEntries(
         Object.entries(over).map(([k, value]) => [k, { value }]),

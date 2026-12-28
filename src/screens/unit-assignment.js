@@ -20,7 +20,7 @@ import {
 import { hasRule } from "../utils/rules.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
-import { getCasters } from "../army.js";
+import { stepFrom } from "./setup-steps.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId, dataOf } from "../dom.js";
@@ -475,15 +475,11 @@ export function renderUnitAssignmentScreen(army) {
     bindSetupHeaderEvents();
 
     byId("prev-btn").addEventListener("click", () => {
-      if (getCasters(army).length > 0) {
-        navigate("/spell-selection");
-      } else {
-        navigate("/army");
-      }
+      navigate(stepFrom(army, "characters", -1));
     });
 
     byId("next-btn").addEventListener("click", () => {
-      navigate("/scenario-setup");
+      navigate(stepFrom(army, "characters", 1));
     });
   });
 }

@@ -48,15 +48,15 @@ describe("Scenario Setup Screen — navigation", () => {
     expect(Nav.navigate).toHaveBeenCalledWith("/unit-assignment");
   });
 
-  it("next-btn navigates to deployment", () => {
+  it("next-btn navigates to the spells", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderScenarioSetupScreen(army);
     find(getApp(), "#next-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/deployment");
+    expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
   });
 });
 
-describe("Scenario Setup Screen — Disastrous Miscasts", () => {
+describe("Scenario Setup Screen — Winds of Magic", () => {
   let army;
 
   beforeEach(() => {
@@ -69,34 +69,54 @@ describe("Scenario Setup Screen — Disastrous Miscasts", () => {
     localStorage.removeItem("tow-scenario");
   });
 
-  it("is a game option, off by default", () => {
-    renderScenarioSetupScreen(army);
-    const toggle = /** @type {HTMLInputElement} */ (
-      getApp().querySelector("#toggle-disastrousMiscasts")
+  const radio = (/** @type {string} */ id) =>
+    /** @type {HTMLInputElement} */ (
+      find(getApp(), `[name=winds][value=${id}]`)
     );
-    expect(toggle).toBeTruthy();
-    expect(toggle.checked).toBe(false);
-    expect(getApp().textContent).toContain("Game Options");
+
+  it("is one choice, none by default", () => {
+    renderScenarioSetupScreen(army);
+    expect(getApp().querySelectorAll("[name=winds]")).toHaveLength(3);
+    expect(radio("none").checked).toBe(true);
+    radio("channelling").click();
+    radio("ploys").click();
+    expect(radio("channelling").checked).toBe(false);
   });
 
-  it("is saved when ticked", () => {
+  it.each(["none", "channelling", "ploys"])("saves %s", (id) => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderScenarioSetupScreen(army);
-    /** @type {HTMLInputElement} */ (
-      getApp().querySelector("#toggle-disastrousMiscasts")
-    ).checked = true;
+    radio(id).click();
     find(getApp(), "#next-btn").click();
-    expect(getScenarioOptions().disastrousMiscasts).toBe(true);
+    expect(getScenarioOptions().winds).toBe(id);
+    renderScenarioSetupScreen(army);
+    expect(radio(id).checked).toBe(true);
   });
 
-  it("switches both miscast tables to the Disastrous Miscast table", () => {
-    expect(renderMiscastTable()).toContain("Dimensional Cascade");
-    expect(renderMiscastTable()).not.toContain("A Tear in Reality");
+  it.each(/** @type {const} */ (["channelling", "ploys"]))(
+    "%s uses the Disastrous Miscast table",
+    (winds) => {
+      expect(renderMiscastTable()).toContain("Dimensional Cascade");
+      saveScenarioOptions({ ...getScenarioOptions(), winds });
+      expect(renderMiscastTable()).toContain("A Tear in Reality");
+      expect(renderMiscastTable()).not.toContain("Dimensional Cascade");
+    },
+  );
 
-    saveScenarioOptions({ ...getScenarioOptions(), disastrousMiscasts: true });
-    expect(renderMiscastTable()).toContain("A Tear in Reality");
-    expect(renderMiscastTable()).toContain("The Price of Power");
-    expect(renderMiscastTable()).not.toContain("Dimensional Cascade");
+  it("a game saved with the two old settings keeps its rules", () => {
+    const saved = (/** @type {object} */ o) => {
+      localStorage.setItem("tow-scenario", JSON.stringify(o));
+      return getScenarioOptions().winds;
+    };
+    expect(saved({ channelling: true, disastrousMiscasts: true })).toBe(
+      "channelling",
+    );
+    expect(saved({ channelling: false, disastrousMiscasts: true })).toBe(
+      "ploys",
+    );
+    expect(saved({ channelling: false, disastrousMiscasts: false })).toBe(
+      "none",
+    );
   });
 
   it("options saved before the setting existed default to the standard table", () => {
@@ -104,7 +124,7 @@ describe("Scenario Setup Screen — Disastrous Miscasts", () => {
       "tow-scenario",
       JSON.stringify({ domination: true, specialFeatures: false }),
     );
-    expect(getScenarioOptions().disastrousMiscasts).toBe(false);
+    expect(getScenarioOptions().winds).toBe("none");
     expect(renderMiscastTable()).toContain("Dimensional Cascade");
   });
 });

@@ -199,15 +199,7 @@ describe("Unit Assignment Screen — navigation", () => {
     vi.restoreAllMocks();
   });
 
-  it("prev-btn navigates to spell selection when army has casters", () => {
-    vi.spyOn(Nav, "navigate").mockImplementation(() => {});
-    const army = loadArmy("dark-elves"); // dark-elves has casters
-    renderUnitAssignmentScreen(army);
-    find(getApp(), "#prev-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
-  });
-
-  it("prev-btn navigates to the army when it has no casters", () => {
+  it("prev-btn navigates to the army", () => {
     const noCasterArmy = testArmy({
       name: "No Caster Army",
       armySlug: "test",

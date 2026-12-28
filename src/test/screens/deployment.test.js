@@ -199,11 +199,11 @@ describe("Deployment Screen — navigation", () => {
     vi.restoreAllMocks();
   });
 
-  it("prev-btn navigates back to scenario setup", () => {
+  it("prev-btn navigates back to the spells", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderDeploymentScreen(army);
     find(getApp(), "#prev-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/scenario-setup");
+    expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
   });
 
   it("next-btn navigates to first turn", () => {

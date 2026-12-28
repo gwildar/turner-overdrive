@@ -28,10 +28,17 @@ export interface ScenarioOptions {
   baggageTrains: boolean;
   strategicLocations: { enabled: boolean; count: number };
   specialFeatures: boolean;
-  /** Use the Disastrous Miscast table instead of the Miscast table. */
-  disastrousMiscasts: boolean;
-  /** Channelling the Winds of Magic: Wizards have Channelling dice. */
-  channelling?: boolean;
+  /**
+   * The Winds of Magic rules in use: Channelling dice, or Arcane Magic's
+   * ploys. Either one uses the Disastrous Miscast table.
+   */
+  winds: "none" | "channelling" | "ploys";
+}
+
+/** An Arcane Magic ploy you drew: its 2D6 roll, and the phase you used it in. */
+export interface DrawnPloy {
+  roll: number;
+  used?: { round: number; opponentTurn: boolean; phaseId: string };
 }
 
 /** Character id → the unit id it has joined (null: on its own). */

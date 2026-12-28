@@ -1,7 +1,7 @@
 import { WHATS_NEW, WHATS_NEW_FIXES } from "../data/whats-new.js";
 import { resumeGamePath } from "../resume.js";
 import { version } from "../../package.json";
-import { loadStoredArmy, getCasters } from "../army.js";
+import { loadStoredArmy } from "../army.js";
 import { unitLabel } from "../utils/unit-name.js";
 import {
   getFirstTurn,
@@ -286,9 +286,7 @@ function bindArmyActions() {
   document.getElementById("start-game-btn")?.addEventListener("click", () => {
     const firstTurn = getFirstTurn();
     if (!firstTurn) {
-      const army = loadStoredArmy();
-      const casters = army ? getCasters(army) : [];
-      navigate(casters.length > 0 ? "/spell-selection" : "/unit-assignment");
+      navigate("/unit-assignment");
     } else {
       navigate(resumeGamePath());
     }

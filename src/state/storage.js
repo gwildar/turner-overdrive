@@ -46,6 +46,8 @@ export const KEY_SCOPES = {
     uses: "tow-uses",
     // Channelling dice each Wizard has left: { [unitId]: dice }
     channelling: "tow-channelling",
+    // Arcane Magic ploys drawn: [{ roll, used?: { round, opponentTurn, phaseId } }]
+    ploys: "tow-ploys",
   },
   /** The game: where it is, its score and its scenario; cleared by a new game */
   game: {

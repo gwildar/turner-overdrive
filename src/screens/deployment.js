@@ -6,6 +6,7 @@ import {
 import { getStartTime, saveDeploymentTime, resetStartTime } from "../state.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
+import { stepFrom } from "./setup-steps.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId } from "../dom.js";
@@ -180,13 +181,13 @@ export function renderDeploymentScreen(army) {
     `;
 
     byId("prev-btn").addEventListener("click", () => {
-      navigate("/scenario-setup");
+      navigate(stepFrom(army, "deploy", -1));
     });
 
     byId("next-btn").addEventListener("click", () => {
       saveDeploymentTime(Date.now() - (getStartTime() ?? Date.now()));
       resetStartTime(); // seeds the timer for the game screen
-      navigate("/first-turn");
+      navigate(stepFrom(army, "deploy", 1));
     });
     bindSetupHeaderEvents();
     // a reward changes the character: read the army again, with it applied

@@ -3,6 +3,7 @@ import { canPray, hasPrayed } from "../combat/rules/blessing.js";
 import { PHASES, getAllSubPhases } from "../phases.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
+import { stepFrom } from "./setup-steps.js";
 import { firstVisibleSubPhaseIdx } from "./game.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
@@ -86,7 +87,7 @@ export function renderFirstTurnScreen(army) {
     bindWeaponRollsPanel(() => renderFirstTurnScreen(loadStoredArmy() ?? army));
 
     byId("prev-btn").addEventListener("click", () => {
-      navigate("/deployment");
+      navigate(stepFrom(army, "first-turn", -1));
     });
   });
 }

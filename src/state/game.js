@@ -8,10 +8,8 @@ const DEFAULT_SCENARIO = {
   baggageTrains: false,
   strategicLocations: { enabled: false, count: 3 },
   specialFeatures: false,
-  // Use the Disastrous Miscast table instead of the Miscast table
-  disastrousMiscasts: false,
-  // Channelling the Winds of Magic: each Wizard has a pool of Channelling dice
-  channelling: false,
+  // The Winds of Magic rules in use
+  winds: "none",
 };
 
 // Phase navigation
@@ -214,8 +212,19 @@ export function canGoBackToPreviousTurn() {
  * @returns {import("./types").ScenarioOptions}
  */
 export function getScenarioOptions() {
+  // saved up to 5.55.0 as two settings, Channelling and the Disastrous
+  // Miscast table
+  const { channelling, disastrousMiscasts, ...saved } = load(
+    KEYS.scenario,
+    /** @type {any} */ ({}),
+  );
+  const winds = channelling
+    ? "channelling"
+    : disastrousMiscasts
+      ? "ploys"
+      : DEFAULT_SCENARIO.winds;
   // Options saved before a setting existed get its default
-  return { ...DEFAULT_SCENARIO, ...load(KEYS.scenario, DEFAULT_SCENARIO) };
+  return { ...DEFAULT_SCENARIO, winds, ...saved };
 }
 
 /**

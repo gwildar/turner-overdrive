@@ -5,6 +5,7 @@
  */
 import { ruleKey } from "../../utils/rules.js";
 import { casualtiesOf } from "./casualties.js";
+import { ploysLeft, usesPloys } from "./ploys.js";
 import { rulesOf } from "./characters.js";
 
 /** @typedef {import("../../types").Unit} Unit */
@@ -121,14 +122,22 @@ const left = (army, game) =>
  * @param {GameState} game
  */
 export const channellers = (army, game) =>
-  game.scenarioOptions.channelling
+  game.scenarioOptions.winds === "channelling"
     ? left(army, game)
         .filter((u) => u.wizardLevel)
         .map((unit) => ({ unit, dice: game.channelling[unit.id] ?? 0 }))
     : [];
 
 /**
- * What the army has left: its Channelling dice, and its items and rules not
+ * Whether there are ploys or Channelling dice to add before the game
+ * @param {Army} army
+ * @param {GameState} game
+ */
+export const hasWindsSetup = (army, game) =>
+  usesPloys(game) || channellers(army, game).length > 0;
+
+/**
+ * What the army has left: its Channelling dice or ploys, and its items and rules not
  * used yet; null for what it never had
  * @param {Army} army
  * @param {GameState} game
@@ -137,6 +146,7 @@ export function leftToSpend(army, game) {
   const pools = channellers(army, game);
   const all = armySpendables(army, game).flatMap((u) => u.spendables);
   return {
+    ploys: usesPloys(game) ? ploysLeft(game) : null,
     dice: pools.length ? pools.reduce((n, p) => n + p.dice, 0) : null,
     uses: all.length
       ? all.reduce((n, s) => n + s.total - s.used.length, 0)

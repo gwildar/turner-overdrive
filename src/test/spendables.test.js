@@ -118,7 +118,7 @@ describe("an army's list", () => {
     expect(header()).toContain("&#10022; ");
     openSpendSheet();
     expect(document.body.textContent).not.toContain("Channelling");
-    saveScenarioOptions({ ...getScenarioOptions(), channelling: true });
+    saveScenarioOptions({ ...getScenarioOptions(), winds: "channelling" });
     openSpendSheet();
     tap("before the game", '[data-by="1"]');
     tap("before the game", '[data-by="1"]');

@@ -4,8 +4,6 @@
  * of 18" at Levels 1-2, 24" at 3-4; and, with Channelling the Winds of
  * Magic, a pool of Channelling dice.
  */
-import { getScenarioOptions } from "../../state.js";
-
 /** @param {number} level */
 const castingBonus = (level) => Math.ceil(level / 2);
 
@@ -48,7 +46,7 @@ export const channellingDice = (level) => CHANNELLING[level] ?? null;
  * opponent's turn: "+2 to dispel · 24″ range"); "" when the level isn't
  * known (a model with only Bound spells)
  * @param {{ wizardLevel?: number | null }} unit
- * @param {{ dispel?: boolean, channelling?: boolean, both?: boolean }} [opts] -
+ * @param {{ dispel?: boolean, both?: boolean }} [opts] -
  *   channelling: the Channelling dice to roll (Select Spells), when that
  *   game option is on; not shown in play, where they're already rolled.
  *   both: casting and dispelling (your Conjuration: you may dispel their
@@ -64,12 +62,9 @@ export function wizardryLine(unit, opts = {}) {
  * What a Wizard's Level gives, as text, without the Level itself ("+2 to
  * cast · Channelling 2D3"); "" when the level isn't known
  * @param {{ wizardLevel?: number | null }} unit
- * @param {{ dispel?: boolean, channelling?: boolean, both?: boolean }} [opts] - as wizardryLine
+ * @param {{ dispel?: boolean, both?: boolean }} [opts] - as wizardryLine
  */
-export function wizardryText(
-  unit,
-  { dispel = false, channelling = false, both = false } = {},
-) {
+export function wizardryText(unit, { dispel = false, both = false } = {}) {
   const level = unit?.wizardLevel;
   if (!level) return "";
   const rangeText = () => {
@@ -83,7 +78,5 @@ export function wizardryText(
         ? `+${castingBonus(level)} to dispel · ${rangeText()} range`
         : `+${castingBonus(level)} to cast`,
   ];
-  if (channelling && getScenarioOptions().channelling)
-    parts.push(`Channelling ${channellingDice(level)}`);
   return parts.join(" \u00B7 ");
 }

@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.57.1 (2026-12-28)
+
+### Fixes
+
+- Command: a Leadership test you can take once a game (Waaagh!, Primeval Roar) has a Failed button too, so a failed one counts as used.
+
 ## 5.57.0 (2026-12-28)
 
 ### New

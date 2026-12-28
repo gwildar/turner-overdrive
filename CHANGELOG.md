@@ -3,6 +3,16 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.56.0 (2026-12-28)
+
+### New
+
+- **Winds of Magic**: On the Scenario screen, choose None, Channelling or Ploys. A new setup step then takes your Channelling dice, or the six ploys you drew. In the game, the button at the top lists your ploys, what each does, and whether you've used one this phase.
+
+### Fixes
+
+- Channelling and Ploys always use the Disastrous Miscast table, as the rules require: it's no longer an option of its own.
+
 ## 5.55.0 (2026-12-28)
 
 ### New

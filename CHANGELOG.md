@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.57.0 (2026-12-28)
+
+### New
+
+- **Sorcerous Ruses**: On the Spells screen, choose the ruse each Wizard rolled. It's then with that Wizard in your opponent's turn (Escapology on its combat card), and in the list the button at the top opens, to mark it used.
+
 ## 5.56.0 (2026-12-28)
 
 ### New

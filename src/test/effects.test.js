@@ -413,10 +413,8 @@ describe("the gaps", () => {
 });
 
 describe("Level of Wizardry", () => {
-  it("each Wizard's level, casting bonus and (with Channelling) dice", async () => {
+  it("each Wizard's level, and casting bonus", async () => {
     const { wizardryLine } = await import("../magic/views/wizardry.js");
-    const { saveScenarioOptions, getScenarioOptions } =
-      await import("../state.js");
     expect(wizardryLine({ wizardLevel: 3 })).toContain("Level 3");
     expect(wizardryLine({ wizardLevel: 3 })).toContain("+2 to cast");
     expect(wizardryLine({ wizardLevel: 1 })).toContain("+1 to cast");
@@ -425,15 +423,6 @@ describe("Level of Wizardry", () => {
     );
     expect(wizardryLine({ wizardLevel: 2 }, { dispel: true })).toContain(
       "18″ range",
-    );
-    saveScenarioOptions({ ...getScenarioOptions(), winds: "channelling" });
-    // the dice only where they're rolled (Select Spells), not in play
-    expect(wizardryLine({ wizardLevel: 3 })).not.toContain("Channelling");
-    expect(wizardryLine({ wizardLevel: 3 }, { channelling: true })).toContain(
-      "Channelling 2D3",
-    );
-    expect(wizardryLine({ wizardLevel: 2 }, { channelling: true })).toContain(
-      "Channelling D3+1",
     );
     expect(wizardryLine({ wizardLevel: null })).toBe("");
     // your Conjuration: cast, and dispel their Remains in Play spells

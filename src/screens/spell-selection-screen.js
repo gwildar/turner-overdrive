@@ -1,6 +1,7 @@
 import { getCasters } from "../army.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
+import { stepFrom } from "./setup-steps.js";
 import { renderSpellSelection, bindSpellSelectors } from "./spell-selection.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
@@ -29,11 +30,11 @@ export function renderSpellSelectionScreen(army) {
     bindSpellSelectors(army);
 
     byId("prev-btn").addEventListener("click", () => {
-      navigate("/army");
+      navigate(stepFrom(army, "spells", -1));
     });
 
     byId("next-btn").addEventListener("click", () => {
-      navigate("/unit-assignment");
+      navigate(stepFrom(army, "spells", 1));
     });
   });
 }

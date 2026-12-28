@@ -10,6 +10,7 @@ import { screenFrame, screenTitle } from "../widgets/screen.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
+import { stepFrom } from "./setup-steps.js";
 
 /** @param {import("../types").Army} army */
 export function renderWindsSetupScreen(army) {
@@ -18,7 +19,7 @@ export function renderWindsSetupScreen(army) {
     getApp().innerHTML = screenFrame({
       header: renderSetupHeader(army, "winds"),
       main: `
-        ${screenTitle("Winds of Magic", ploys ? "Draw six ploys, or roll 2D6 for each, and add them here." : "Roll each Wizard's Channelling dice, and enter how many it has.")}
+        ${screenTitle("Winds of Magic", ploys ? "Draw six ploys, or roll 2D6 for each, and add them here." : "Before you generate spells, roll each Wizard's Channelling dice, and enter how many it has.")}
         <div data-winds>${windsHtml(army, currentGame(), { setup: true })}</div>`,
       mainClass: "flex-1 p-4 max-w-4xl mx-auto w-full",
       footer: navFooter(),
@@ -27,9 +28,11 @@ export function renderWindsSetupScreen(army) {
       renderWindsSetupScreen(army),
     );
     byId("prev-btn").addEventListener("click", () =>
-      navigate("/scenario-setup"),
+      navigate(stepFrom(army, "winds", -1)),
     );
-    byId("next-btn").addEventListener("click", () => navigate("/deployment"));
+    byId("next-btn").addEventListener("click", () =>
+      navigate(stepFrom(army, "winds", 1)),
+    );
     bindSetupHeaderEvents();
   });
 }

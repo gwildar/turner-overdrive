@@ -161,20 +161,11 @@ describe("Setup Screen", () => {
       vi.restoreAllMocks();
     });
 
-    it("navigates to spell selection on new game for army with casters", () => {
+    it("a new game starts with Formations", () => {
       vi.spyOn(Nav, "navigate").mockImplementation(() => {});
       renderSetupScreen();
       find(getApp(), "#start-game-btn").click();
-      // bretonnia has casters — goes to spell selection first
-      expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
-    });
-
-    it("navigates to spell selection for casters", () => {
-      loadArmy("dark-elves"); // ensure we have casters in localStorage
-      vi.spyOn(Nav, "navigate").mockImplementation(() => {});
-      renderSetupScreen(); // uses army already in localStorage from loadArmy
-      find(getApp(), "#start-game-btn").click();
-      expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
+      expect(Nav.navigate).toHaveBeenCalledWith("/unit-assignment");
     });
   });
 
@@ -231,17 +222,17 @@ describe("Spell Selection Screen — navigation", () => {
     vi.restoreAllMocks();
   });
 
-  it("has a prev-btn that navigates back to the army", () => {
+  it("has a prev-btn that navigates back to the scenario", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderSpellSelectionScreen(army);
     find(getApp(), "#prev-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/army");
+    expect(Nav.navigate).toHaveBeenCalledWith("/scenario-setup");
   });
 
-  it("has a next-btn that navigates to unit assignment", () => {
+  it("has a next-btn that navigates to deployment", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderSpellSelectionScreen(army);
     find(getApp(), "#next-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/unit-assignment");
+    expect(Nav.navigate).toHaveBeenCalledWith("/deployment");
   });
 });

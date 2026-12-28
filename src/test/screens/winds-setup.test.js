@@ -7,6 +7,7 @@ import * as Nav from "../../navigate.js";
 import { renderDeploymentScreen } from "../../screens/deployment.js";
 import { renderScenarioSetupScreen } from "../../screens/scenario-setup.js";
 import { renderWindsSetupScreen } from "../../screens/winds-setup.js";
+import { renderSpellSelectionScreen } from "../../screens/spell-selection-screen.js";
 import {
   currentGame,
   getPloys,
@@ -51,9 +52,10 @@ afterEach(() => {
 
 describe("the step", () => {
   it.each([
-    ["none", "/deployment", "/scenario-setup"],
-    ["channelling", "/winds-of-magic", "/winds-of-magic"],
-    ["ploys", "/winds-of-magic", "/winds-of-magic"],
+    // the dice before spells, ploys after
+    ["none", "/spell-selection", "/spell-selection"],
+    ["channelling", "/winds-of-magic", "/spell-selection"],
+    ["ploys", "/spell-selection", "/winds-of-magic"],
   ])("with %s: Next goes to %s, and Back to %s", (winds, next, back) => {
     renderScenarioSetupScreen(army);
     find(getApp(), `[name=winds][value=${winds}]`).click();
@@ -69,7 +71,10 @@ describe("the step", () => {
 
   it("is skipped with Channelling and no Wizard", () => {
     choose("channelling");
-    army.units.forEach((u) => (u.wizardLevel = undefined));
+    army.units.forEach((u) => {
+      u.wizardLevel = undefined;
+      u.isCaster = false;
+    });
     renderDeploymentScreen(army);
     find(getApp(), "#prev-btn").click();
     expect(Nav.navigate).toHaveBeenLastCalledWith("/scenario-setup");
@@ -127,4 +132,13 @@ describe("in the game", () => {
       2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
     ]);
   });
+});
+
+it("a Wizard can spend a die while its spells are chosen", () => {
+  choose("channelling");
+  renderSpellSelectionScreen(army);
+  expect(find(getApp(), "header [data-spend]").textContent).toContain("0");
+  choose("ploys");
+  renderSpellSelectionScreen(army);
+  expect(getApp().querySelector("header [data-spend]")).toBeNull();
 });

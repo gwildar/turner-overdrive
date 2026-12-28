@@ -7,7 +7,7 @@ also its GitHub Release's notes.
 
 ### New
 
-- **Winds of Magic**: On the Scenario screen, choose None, Channelling or Ploys. A new setup step then takes your Channelling dice, or the six ploys you drew. In the game, the button at the top lists your ploys, what each does, and whether you've used one this phase.
+- **Winds of Magic**: On the Scenario screen, choose None, Channelling or Ploys. A new setup step then takes your Channelling dice, before you choose spells, or the six ploys you drew, after. Setup now starts with Formations. In the game, the button at the top lists your ploys, what each does, and whether you've used one this phase.
 
 ### Fixes
 

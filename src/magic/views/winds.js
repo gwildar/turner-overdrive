@@ -49,7 +49,7 @@ function channellingHtml(pools, setup) {
     ),
   );
   return `${spendHeading("&#127922; Channelling dice")}${rows.join("")}
-    <p class="text-xs text-wh-muted mt-2"><b class="text-wh-accent">1 die</b>: another D6 to cast or dispel, without the lowest; or +D6" to a spell's or your dispel range. <b class="text-wh-accent">2 dice</b>: re-roll a failed roll, but not a miscast.</p>`;
+    <p class="text-xs text-wh-muted mt-2"><b class="text-wh-accent">1 die</b>: another D6 to cast or dispel, without the lowest; or +D6" to a spell's or your dispel range; or re-roll a spell as you generate them. <b class="text-wh-accent">2 dice</b>: re-roll a failed roll, but not a miscast.</p>`;
 }
 
 /**

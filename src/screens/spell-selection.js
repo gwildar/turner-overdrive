@@ -10,11 +10,11 @@ import { wizardryLine } from "../magic/views/wizardry.js";
 import { dataOf } from "../dom.js";
 
 /**
- * A caster's Level of Wizardry line (casting bonus, Channelling), if any
+ * A caster's Level of Wizardry line (casting bonus), if any
  * @param {import("../types").Unit} caster
  */
 function wizardryBlock(caster) {
-  const line = wizardryLine(caster, { channelling: true });
+  const line = wizardryLine(caster);
   return line ? `<div class="-mt-1 mb-2">${line}</div>` : "";
 }
 

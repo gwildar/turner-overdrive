@@ -1,16 +1,9 @@
 import { confirmNewGame } from "./game-header.js";
-import { hasWindsSetup } from "../core/rules/spendables.js";
+import { leftToSpend } from "../core/rules/spendables.js";
 import { currentGame } from "../state.js";
+import { spendButton } from "../tools/launchers.js";
+import { setupSteps } from "./setup-steps.js";
 import { headerFrame } from "../widgets/header.js";
-
-const SETUP_PHASES = [
-  { id: "spells", label: "Spells", bg: "bg-wh-setup-spells" },
-  { id: "characters", label: "Formations", bg: "bg-wh-setup-characters" },
-  { id: "scenario", label: "Scenario", bg: "bg-wh-setup-scenario" },
-  { id: "winds", label: "Magic", bg: "bg-wh-setup-winds" },
-  { id: "deploy", label: "Deploy", bg: "bg-wh-setup-deploy" },
-  { id: "first-turn", label: "First Turn", bg: "bg-wh-setup-first-turn" },
-];
 
 /**
  * @param {import("../types").Army} army
@@ -18,15 +11,22 @@ const SETUP_PHASES = [
  * @returns {string}
  */
 export function renderSetupHeader(army, currentPhaseId) {
-  // the Winds of Magic have a step only when the game uses them
-  const phases = SETUP_PHASES.filter(
-    (p) => p.id !== "winds" || hasWindsSetup(army, currentGame()),
-  );
+  const phases = setupSteps(army);
   const currentIdx = phases.findIndex((p) => p.id === currentPhaseId);
   return headerFrame({
     title: [`<span class="font-mono font-black text-wh-accent">Setup</span>`],
     name: `<span class="text-sm text-wh-accent hidden sm:inline">${army.name}</span>`,
-    tools: [],
+    tools:
+      // a Channelling die can re-roll a spell
+      currentPhaseId === "spells"
+        ? [
+            spendButton({
+              dice: leftToSpend(army, currentGame()).dice,
+              ploys: null,
+              uses: null,
+            }),
+          ]
+        : [],
     newGameId: "setup-new-game-btn",
     bar: phases
       .map((phase, idx) => {

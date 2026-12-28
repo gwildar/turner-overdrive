@@ -48,11 +48,11 @@ describe("Scenario Setup Screen — navigation", () => {
     expect(Nav.navigate).toHaveBeenCalledWith("/unit-assignment");
   });
 
-  it("next-btn navigates to deployment", () => {
+  it("next-btn navigates to the spells", () => {
     vi.spyOn(Nav, "navigate").mockImplementation(() => {});
     renderScenarioSetupScreen(army);
     find(getApp(), "#next-btn").click();
-    expect(Nav.navigate).toHaveBeenCalledWith("/deployment");
+    expect(Nav.navigate).toHaveBeenCalledWith("/spell-selection");
   });
 });
 

@@ -1,11 +1,7 @@
-import { hasWindsSetup } from "../core/rules/spendables.js";
-import {
-  currentGame,
-  saveScenarioOptions,
-  getScenarioOptions,
-} from "../state.js";
+import { saveScenarioOptions, getScenarioOptions } from "../state.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
+import { stepFrom } from "./setup-steps.js";
 import { getApp, renderScreen } from "./_app.js";
 import { navFooter } from "./nav-footer.js";
 import { byId, dataOf } from "../dom.js";
@@ -226,14 +222,12 @@ export function renderScenarioSetupScreen(army) {
       });
 
     byId("prev-btn").addEventListener("click", () => {
-      navigate("/unit-assignment");
+      navigate(stepFrom(army, "scenario", -1));
     });
 
     byId("next-btn").addEventListener("click", () => {
       saveScenarioOptions(chosenOptions(currentCount));
-      navigate(
-        hasWindsSetup(army, currentGame()) ? "/winds-of-magic" : "/deployment",
-      );
+      navigate(stepFrom(army, "scenario", 1));
     });
 
     bindSetupHeaderEvents();

@@ -426,7 +426,7 @@ describe("Level of Wizardry", () => {
     expect(wizardryLine({ wizardLevel: 2 }, { dispel: true })).toContain(
       "18″ range",
     );
-    saveScenarioOptions({ ...getScenarioOptions(), channelling: true });
+    saveScenarioOptions({ ...getScenarioOptions(), winds: "channelling" });
     // the dice only where they're rolled (Select Spells), not in play
     expect(wizardryLine({ wizardLevel: 3 })).not.toContain("Channelling");
     expect(wizardryLine({ wizardLevel: 3 }, { channelling: true })).toContain(

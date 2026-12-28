@@ -35,8 +35,8 @@ const MISCAST_ROWS = [
 ];
 
 // Disastrous Miscast table (tow.whfb.app, Magic: Disastrous Miscasts). Used
-// instead of the Miscast table with Channelling or Arcane Magic, or by
-// agreement ("The Perils of Magic") — enabled in Scenario Setup.
+// instead of the Miscast table with Channelling or Arcane Magic (Scenario
+// Setup).
 const DISASTROUS_MISCAST_ROWS = [
   {
     roll: "2–3",

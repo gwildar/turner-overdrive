@@ -3,11 +3,11 @@ import { getScenarioOptions } from "../../state.js";
 import { MISCAST_TABLES } from "../../data/miscast.js";
 import { renderRulesTable } from "../../widgets/rules-table.js";
 
-/** The table in use: Disastrous Miscasts if enabled in Scenario Setup. */
+/** The table in use: Disastrous with Channelling or ploys, as they require */
 function activeTable() {
-  return getScenarioOptions().disastrousMiscasts
-    ? MISCAST_TABLES.disastrous
-    : MISCAST_TABLES.miscast;
+  return getScenarioOptions().winds === "none"
+    ? MISCAST_TABLES.miscast
+    : MISCAST_TABLES.disastrous;
 }
 
 /** The Miscast table, folded away (after a Magic panel's casters) */

@@ -83,7 +83,7 @@ export function wizardryText(
         ? `+${castingBonus(level)} to dispel · ${rangeText()} range`
         : `+${castingBonus(level)} to cast`,
   ];
-  if (channelling && getScenarioOptions().channelling)
+  if (channelling && getScenarioOptions().winds === "channelling")
     parts.push(`Channelling ${channellingDice(level)}`);
   return parts.join(" \u00B7 ");
 }

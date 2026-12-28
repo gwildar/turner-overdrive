@@ -34,24 +34,46 @@ const CONDITIONS = [
   },
 ];
 
-// Rules options for the game, saved with the scenario options.
-const GAME_OPTIONS = [
+/**
+ * The Winds of Magic rules: one of them, or none
+ * @type {{ id: import("../state/types").ScenarioOptions["winds"], name: string, description: string }[]}
+ */
+const WINDS = [
+  {
+    id: "none",
+    name: "None",
+    description: "Uses the standard Miscast table.",
+  },
   {
     id: "channelling",
-    name: "Channelling the Winds of Magic",
+    name: "Channelling",
     description:
       "Each Wizard has a pool of Channelling dice (Level 1: D3, Level 2: D3+1, Level 3: 2D3, Level 4: 2D3+1), rolled before spells are generated, to spend on extra Casting and Dispel dice, re-rolls and range. Uses the Disastrous Miscast table.",
   },
   {
-    id: "disastrousMiscasts",
-    name: "Disastrous Miscasts",
+    id: "ploys",
+    name: "Ploys",
     description:
-      "Use the Disastrous Miscast table instead of the Miscast table (required with Channelling or Arcane Magic; otherwise by agreement).",
+      "Arcane Magic: after spells are generated, each player draws six ploys, or rolls for them. One ploy a phase. Uses the Disastrous Miscast table.",
   },
 ];
 
 /**
- * A scenario condition or game option's card: a checkbox (with a count of
+ * A choice of the Winds of Magic rules
+ * @param {(typeof WINDS)[number]} choice
+ * @param {string} chosen
+ */
+const windsCard = ({ id, name, description }, chosen) => `
+    <label class="flex items-start gap-3 cursor-pointer bg-wh-card border border-wh-border rounded-lg p-3 mb-3">
+      <input type="radio" name="winds" value="${id}" class="mt-0.5 accent-wh-purple" ${id === chosen ? "checked" : ""} />
+      <div class="flex-1">
+        <div class="font-semibold text-wh-text text-sm">${name}</div>
+        <div class="text-xs text-wh-muted mt-0.5">${description}</div>
+      </div>
+    </label>`;
+
+/**
+ * A scenario condition's card: a checkbox (with a count of
  * strategic locations for that one)
  * @param {{ id: string, name: string, description: string, hasCount?: boolean }} condition
  * @param {import("../state/types").ScenarioOptions} opts
@@ -153,10 +175,10 @@ const chosenOptions = (count) => ({
     count,
   },
   specialFeatures: isChecked("toggle-specialFeatures"),
-  // Channelling needs the Disastrous Miscast table
-  disastrousMiscasts:
-    isChecked("toggle-disastrousMiscasts") || isChecked("toggle-channelling"),
-  channelling: isChecked("toggle-channelling"),
+  winds:
+    WINDS.find(({ id }) =>
+      document.querySelector(`[name=winds][value=${id}]:checked`),
+    )?.id ?? "none",
 });
 
 /**
@@ -172,10 +194,10 @@ export function renderScenarioSetupScreen(army) {
         main: `
           ${screenTitle("Scenario Setup", "Select any secondary objectives and rules options for this game.")}
           ${CONDITIONS.map((c) => renderCard(c, opts)).join("")}
-          <div class="mt-6 mb-3">
-            <h3 class="text-lg font-bold text-wh-text">Game Options</h3>
-          </div>
-          ${GAME_OPTIONS.map((o) => renderCard(o, opts)).join("")}
+          <fieldset>
+            <legend class="mt-6 mb-3 text-lg font-bold text-wh-text">Winds of Magic</legend>
+            ${WINDS.map((w) => windsCard(w, opts.winds)).join("")}
+          </fieldset>
         `,
         mainClass: "flex-1 p-4 max-w-4xl mx-auto w-full",
         footer: navFooter(),

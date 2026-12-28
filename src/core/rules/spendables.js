@@ -121,7 +121,7 @@ const left = (army, game) =>
  * @param {GameState} game
  */
 export const channellers = (army, game) =>
-  game.scenarioOptions.channelling
+  game.scenarioOptions.winds === "channelling"
     ? left(army, game)
         .filter((u) => u.wizardLevel)
         .map((unit) => ({ unit, dice: game.channelling[unit.id] ?? 0 }))

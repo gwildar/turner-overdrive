@@ -207,6 +207,7 @@ const ITEMS = [
   },
   {
     name: "Witch Hunter's Ward",
+    oncePerGame: true,
     type: "talisman",
     points: 20,
     effect:

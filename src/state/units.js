@@ -136,13 +136,14 @@ export function saveDisrupted(unitId, disrupted) {
 /**
  * @typedef {{ id: string, source: "ability" | "spell", name: string,
  *   effect: string, ownerId: string, unitId: string,
- *   until: "turn" | "next-start" | "next-start-end" | "dispelled" | "moves",
+ *   until: "turn" | "next-start" | "next-start-end" | "dispelled" | "moves" | "game",
  *   round: number, opponentTurn: boolean, moves?: true, all?: true,
- *   wholeUnit?: true }} ActiveEffect -
+ *   wholeUnit?: true, gaze?: number }} ActiveEffect -
  *   round and opponentTurn: the turn it was recorded in; moves: it
  *   changes how the unit moves (shown on the Movement and Charge panels);
  *   all: on every unit in the owner's range, not unitId alone;
- *   wholeUnit: on the unit its owner has joined too
+ *   wholeUnit: on the unit its owner has joined too;
+ *   gaze: the D6 it rolled on the Gaze of the Gods table
  */
 
 /** @returns {ActiveEffect[]} */
@@ -208,4 +209,36 @@ export function getTracked() {
 export function saveTracked(unitId, key, count) {
   const all = getTracked();
   save(KEYS.tracked, { ...all, [unitId]: { ...all[unitId], [key]: count } });
+}
+
+/**
+ * The rounds each single-use item and once-per-game rule was used in, by
+ * unit id and item or rule
+ * @returns {Record<string, Record<string, number[]>>}
+ */
+export function getUses() {
+  return load(KEYS.uses, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {string} key - the item's or rule's (core/rules/spendables.js)
+ * @param {number[]} rounds
+ */
+export function saveUses(unitId, key, rounds) {
+  const all = getUses();
+  save(KEYS.uses, { ...all, [unitId]: { ...all[unitId], [key]: rounds } });
+}
+
+/**
+ * The Channelling dice each Wizard has left, by unit id
+ * @returns {Record<string, number>}
+ */
+export function getChannelling() {
+  return load(KEYS.channelling, {});
+}
+
+/** @param {string} unitId @param {number} dice */
+export function saveChannelling(unitId, dice) {
+  save(KEYS.channelling, { ...getChannelling(), [unitId]: dice });
 }

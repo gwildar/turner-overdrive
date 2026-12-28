@@ -985,6 +985,7 @@ const ITEMS = [
   },
   {
     name: "Tablets of Tahoth",
+    oncePerGame: true,
     type: "arcane-item",
     points: 20,
     effect:
@@ -1222,6 +1223,7 @@ const ITEMS = [
   },
   {
     name: "Trailblazer's Hatchet",
+    oncePerGame: true,
     type: "weapon",
     points: 15,
     effect:
@@ -1280,6 +1282,7 @@ const ITEMS = [
   },
   {
     name: "Helm of Courage",
+    oncePerGame: true,
     type: "armour",
     points: 25,
     effect:

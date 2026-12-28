@@ -11,6 +11,7 @@ import { isCharacter } from "../../utils/unit-profile.js";
 import { bannerChanges } from "../../core/rules/banners.js";
 import { raised } from "../../core/rules/changes.js";
 import { trackedOf } from "../../core/rules/tracked.js";
+import { ldNow } from "../../core/rules/table-rolls.js";
 import { armyLosses } from "../../core/rules/army-losses.js";
 
 // Large Target (own rule or from the mount) extends General/BSB range to 18".
@@ -44,6 +45,23 @@ const ldWith = (ld, group, game) =>
   raised(ld, bannerChanges(group, game), "ld");
 
 /**
+ * The best Leadership in a unit
+ * @param {import("../../types").Unit} unit
+ * @param {import("../../types").Unit[]} joined - characters in it
+ * @param {(u: import("../../types").Unit) => string} ldOf
+ */
+function bestLd(unit, joined, ldOf) {
+  const crewed = getCrewedLds(unit);
+  const lds = [
+    ...(crewed ? [crewed.primary, crewed.alt] : [ldOf(unit)]),
+    ...joined.map(ldOf),
+  ]
+    .map((ld) => parseInt(ld) || 0)
+    .filter((ld) => ld > 0);
+  return lds.length ? String(Math.max(...lds)) : "?";
+}
+
+/**
  * The General's Leadership, with the banners of the unit they're in
  * @param {import("../../types").Unit} general
  * @param {import("../../types").Army} army
@@ -53,7 +71,7 @@ function generalLdOf(general, army, game) {
   const { joinedTo } = joinedCharacters(army, {}, game);
   const host =
     army.units.find((u) => joinedTo(u.id).includes(general)) ?? general;
-  const ld = getUnitLd(general);
+  const ld = ldNow(general, game);
   return ld === "?"
     ? null
     : ldWith(ld, { host, joined: joinedTo(host.id) }, game);
@@ -84,14 +102,9 @@ export function buildCombatLeadershipData(army, game) {
 
     const assignedChars = joinedTo(u.id);
     const crewedLds = getCrewedLds(u);
-    const allLds = [
-      ...(crewedLds
-        ? [parseInt(crewedLds.primary), parseInt(crewedLds.alt)]
-        : [parseInt(getUnitLd(u)) || 0]),
-      ...assignedChars.map((x) => parseInt(getUnitLd(x)) || 0),
-    ].filter((x) => x > 0);
-    const ownLd = allLds.length > 0 ? String(Math.max(...allLds)) : "?";
-    const maxLd = ldWith(ownLd, { host: u, joined: assignedChars }, game);
+    const ownLd = bestLd(u, assignedChars, getUnitLd);
+    const nowLd = bestLd(u, assignedChars, (x) => ldNow(x, game));
+    const maxLd = ldWith(nowLd, { host: u, joined: assignedChars }, game);
     const ldAlt = crewedLds && !assignedChars.length ? crewedLds.alt : null;
 
     entries.push({

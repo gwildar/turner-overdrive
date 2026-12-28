@@ -336,6 +336,7 @@ const RULES = [
   },
   {
     id: "handgun drill",
+    oncePerGame: true,
     displayName: "Handgun Drill",
     description:
       "City-state of Nuln: once per game, this detachment of State Missile Troops may fire with one additional rank.",

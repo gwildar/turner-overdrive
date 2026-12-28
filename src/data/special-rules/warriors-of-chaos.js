@@ -137,6 +137,7 @@ const RULES = [
   },
   {
     id: "breath of change",
+    oncePerGame: true,
     displayName: "Breath of Change",
     description:
       "Once per game, instead of Dark Fire or Fumes of Contagion: flame template from the front arc; every model hit (friend or foe) takes a Toughness test — failed = removed as a casualty.",
@@ -230,6 +231,7 @@ const RULES = [
     description:
       "Wolves of the Sea: a character who kills their opponent in a challenge must immediately roll on the Gaze of the Gods table. A unit that claims an enemy standard as a trophy of war may immediately roll on it too (for the unit).",
     phases: ["choose-fight"],
+    gazeWhen: { character: "Challenge won?", unit: "Standard taken?" },
   },
   {
     id: "hellcannon misfire table",
@@ -241,6 +243,7 @@ const RULES = [
   },
   {
     id: "praising the gods",
+    oncePerGame: true,
     displayName: "Praising the Gods",
     description:
       "Once per game, in the Command sub-phase of its turn, a Chaotic Cult unit may take a Leadership test: if passed, its Cult models gain their Cult's benefit until its next Start of Turn sub-phase.",

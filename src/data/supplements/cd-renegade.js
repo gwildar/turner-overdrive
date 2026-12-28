@@ -566,6 +566,7 @@ const SUPPLEMENT = {
     },
     {
       id: "infernal taskmaster",
+      oncePerGame: true,
       displayName: "Infernal Taskmaster",
       description:
         "Once per game, take a Leadership test (own Leadership): if passed, this character and its unit gain Extra Attacks (+1) and Hatred (all enemies) until your next Start of Turn.",
@@ -598,6 +599,7 @@ const SUPPLEMENT = {
     },
     {
       id: "indentured crew",
+      oncePerGame: true,
       displayName: "Indentured Crew",
       description:
         "A war machine crew joined by an Ogre Loader has +1 Movement and Stubborn. Once per game, the war machine may fire twice in the Shooting phase, or re-roll one Artillery dice.",

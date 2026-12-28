@@ -199,6 +199,12 @@ export interface SpecialRule {
     /** These units, by key (The Sons of Ghorros: a Centigor Herd) */
     units?: string[];
   }[];
+  /** Can be used once in a game, by each unit with it, the General alone, or
+   *  the army; or each of these can be (Implacable) */
+  oncePerGame?: true | "general" | "army" | string[];
+  /** What makes the army's characters, or its units, roll on the Gaze of the
+   *  Gods table in combat, as their button asks it */
+  gazeWhen?: { character?: string; unit?: string };
   /** Units that roll on its table (Chaos Rewards): how many times, and the list option that buys more rolls */
   rewards?: { units: string[]; rolls: number; bought: string };
   /** Rules some of the unit's weapons gain, by weapon name (Flaming Arrows: { Warbow: ["Flaming Attacks"] }) */
@@ -312,6 +318,8 @@ export interface MagicItem {
   name: string;
   /** What it changes on its bearer for the rest of the game */
   tracks?: Tracks;
+  /** Has a use to spend, but isn't gone after it (Helm of Courage) */
+  oncePerGame?: true;
   /** Its armour value (armourBase) can't be improved: a shield adds nothing */
   armourFixed?: true;
   /** A missile weapon's range, when it has no `ranged` profile ('30"') */
@@ -705,7 +713,8 @@ export interface Supplement {
   combat_weapons?: Record<string, CombatWeapon>;
 }
 
-/** What a table row gives the model that rolled it, for the game (a Chaos Reward) */
+/** What a table row gives the model that rolled it (a Chaos Reward, the Gaze
+ * of the Gods) */
 export interface TableReward {
   statMods?: Partial<
     Record<"M" | "WS" | "BS" | "S" | "T" | "W" | "I" | "A" | "Ld", number>
@@ -716,6 +725,8 @@ export interface TableReward {
   again?: "Ld" | "Impetuous test" | "Regeneration";
   /** Needs a D3: added to Attacks, or to its melee weapons' AP */
   d3?: "A" | "AP";
+  /** When it ends (else it lasts the game) */
+  until?: "next-start";
   /** Can't be taken twice: a second roll of it is re-rolled */
   once?: boolean;
   /** Highest a characteristic may go (Toughness 7) */

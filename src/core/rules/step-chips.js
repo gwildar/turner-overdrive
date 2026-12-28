@@ -240,20 +240,27 @@ export function plainChip(
     };
   }
   const item = findMagicItem(base);
-  if (item)
-    return {
-      key: `item:${item.name}`,
-      name,
-      kind: "item",
-      itemType: item.type,
-      text: item.effect ?? "",
-      table: null,
-      units: [owner],
-      labels: [label],
-      inline: false,
-    };
-  return null;
+  return item ? { ...itemChip(item, owner), name, labels: [label] } : null;
 }
+
+/**
+ * An item's chip, by the item: a rule can have the same name (Favour of
+ * the Gods)
+ * @param {Pick<import("../../data/types").MagicItem, "name" | "type" | "effect">} item
+ * @param {string} owner
+ * @returns {Chip}
+ */
+export const itemChip = (item, owner) => ({
+  key: `item:${item.name}`,
+  name: item.name,
+  kind: "item",
+  itemType: item.type,
+  text: item.effect ?? "",
+  table: null,
+  units: [owner],
+  labels: [owner],
+  inline: false,
+});
 
 /**
  * Whether the app has a rule or item of this name, to open

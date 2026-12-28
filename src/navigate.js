@@ -105,6 +105,12 @@ export function navigate(path) {
   for (const listener of navigationListeners) listener();
 }
 
+/** Draw the screen showing again: a tool over it changed the game */
+export function refresh() {
+  shownPath = null;
+  router.resolve();
+}
+
 /**
  * Show a different path for the screen being drawn, in place of the one in
  * the address bar (no new history entry, nothing re-drawn): a step that

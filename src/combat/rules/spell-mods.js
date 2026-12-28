@@ -9,7 +9,11 @@ import { bannerChanges } from "../../core/rules/banners.js";
 import { raised } from "../../core/rules/changes.js";
 import { onWholeUnit } from "../../core/rules/effects.js";
 import { warbandLd } from "../../core/rules/leadership.js";
-import { trackedChanges } from "../../core/rules/tracked.js";
+import {
+  ldOnly,
+  ownChanges,
+  unitChanges,
+} from "../../core/rules/table-rolls.js";
 import { spellFacts } from "../../data/spell-effects.js";
 import { isBigMount } from "../../parsers/mounts.js";
 
@@ -106,8 +110,8 @@ export function defencesWithSpells(d, mods) {
 const apOf = (mods) => mods.reduce((sum, m) => sum + (m.ap ?? 0), 0);
 
 /**
- * What changes a model: the spells on it, its unit's banners, and its own
- * for the game
+ * What changes a model: the spells on it, its unit's banners (and what the
+ * unit rolled for all its models), and its own for the game
  * @typedef {{ mods: SpellChange[], banners: SpellChange[], own: SpellChange[] }} Changes
  */
 
@@ -135,6 +139,7 @@ function characterWith(ch, changes) {
   if (!mods.length && !banners.length && !own.length) return ch;
   return {
     ...defencesWithSpells(fighterWith(ch, [...own, ...banners, ...mods]), [
+      ...ldOnly(own),
       ...banners,
       ...mods,
     ]),
@@ -172,26 +177,31 @@ export function withChanges(card, group, effects, game) {
   /** @param {Unit} model @returns {Changes} */
   const changesOf = (model) => ({
     mods: spellMods(effects, model, group),
-    banners,
-    own: trackedChanges(model, game),
+    banners: [...banners, ...unitChanges(model, game)],
+    own: ownChanges(model, game),
   });
   const chars = card.assignedCharProfiles.map((ch, i) =>
     characterWith(ch, changesOf(group.joined[i])),
   );
   const changes = changesOf(group.host);
   const { mods, own } = changes;
-  if (!mods.length && !banners.length && !own.length)
+  const onUnit = changes.banners;
+  if (!mods.length && !onUnit.length && !own.length)
     return { ...card, assignedCharProfiles: chars };
   const fighters = card.fighters.map((f) =>
     fighterWith(f, changesTo(f, changes)),
   );
-  const defences = defencesWithSpells(card, [...banners, ...mods]);
+  const defences = defencesWithSpells(card, [
+    ...ldOnly(own),
+    ...onUnit,
+    ...mods,
+  ]);
   return {
     ...defences,
     ldWithRanks: warbandLd(group.host, defences.ld, card.formation ?? null),
     fighters,
     detachments: card.detachments.map((d) => fighterWith(d, mods)),
-    iNum: fastest(card, fighters, mods, own),
+    iNum: fastest(card, fighters, mods, [...own, ...onUnit]),
     apMod: card.apMod + apOf(mods),
     assignedCharProfiles: chars,
     before: card,

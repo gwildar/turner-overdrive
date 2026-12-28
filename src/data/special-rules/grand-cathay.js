@@ -110,6 +110,7 @@ const RULES = [
   },
   {
     id: "discipline of the dragon",
+    oncePerGame: true,
     displayName: "Discipline of the Dragon",
     description:
       'Once per game during the Command sub-phase, each Sky Lantern not in combat may attempt a Grand Strategy (Leadership test). Success: choose Defiance of the Dragon (Stubborn/Unbreakable), Strength of the Everlasting Empire (cannot be wounded on a 2 to wound), or Fury of the Falling Blade (+1M, re-roll Charge/Flee/Pursuit) for all friendly Cathayan units within 12" until next Start of Turn.',
@@ -185,6 +186,7 @@ const RULES = [
   },
   {
     id: "implacable",
+    oncePerGame: ["don't Give Ground", "re-roll a Charge roll"],
     displayName: "Implacable",
     description:
       "Once per game when charged, may choose not to Give Ground if combat is lost. Once per game, may re-roll its Charge roll.",
@@ -212,6 +214,7 @@ const RULES = [
   },
   {
     id: "mercenary crew",
+    oncePerGame: true,
     displayName: "Mercenary Crew",
     description:
       "Ogre Loader grants the war machine crew +1 Movement and Stubborn. Once per game, the war machine may fire twice during the Shooting phase, or re-roll a single Artillery dice.",
@@ -220,6 +223,7 @@ const RULES = [
   },
   {
     id: "mercenary handgun drill",
+    oncePerGame: true,
     displayName: "Mercenary Handgun Drill",
     description:
       "Once per game, each unit or detachment of State Missile Troops in a Jade Fleet army can fire with one additional rank.",
@@ -262,6 +266,7 @@ const RULES = [
   },
   {
     id: "war balloons",
+    oncePerGame: "army",
     displayName: "War Balloons",
     phases: [],
     description:

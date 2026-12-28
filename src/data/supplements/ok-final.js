@@ -126,6 +126,7 @@ const SUPPLEMENT = {
     {
       // its own id: the abilities recorded on the Command step go by it
       id: "butcher's cauldron-v1.5.3.2.1",
+      oncePerGame: true,
       displayName: "Butcher's Cauldron",
       aliases: ["butcher's cauldron", "butchers cauldron"],
       phases: [

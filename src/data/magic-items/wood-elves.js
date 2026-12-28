@@ -15,6 +15,7 @@ const ITEMS = [
   },
   {
     name: "Vaul's Wrath",
+    oncePerGame: true,
     type: "weapon",
     points: 55,
     effect:
@@ -479,6 +480,7 @@ const ITEMS = [
   },
   {
     name: "Horn of the Wild Hunt",
+    oncePerGame: true,
     type: "enchanted-item",
     points: 0,
     effect:

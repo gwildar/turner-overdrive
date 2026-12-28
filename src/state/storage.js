@@ -41,6 +41,11 @@ export const KEY_SCOPES = {
     // What changes a unit for the rest of the game (the Armour of Dust's lost
     // Toughness), and how often it has: { [unitId]: { [item]: count } }
     tracked: "tow-tracked",
+    // Single-use items and once-per-game rules: the rounds each was used in:
+    // { [unitId]: { [item]: round[] } }
+    uses: "tow-uses",
+    // Channelling dice each Wizard has left: { [unitId]: dice }
+    channelling: "tow-channelling",
   },
   /** The game: where it is, its score and its scenario; cleared by a new game */
   game: {

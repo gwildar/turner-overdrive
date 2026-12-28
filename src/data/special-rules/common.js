@@ -467,6 +467,7 @@ const RULES = [
   },
   {
     id: "shieldwall",
+    oncePerGame: true,
     displayName: "Shieldwall",
     description:
       "Once per game, a Close Order unit with shields that is charged may Give Ground instead of Falling Back in Good Order.",
@@ -975,11 +976,13 @@ const RULES = [
   },
   {
     id: "for the dark gods!",
+    oncePerGame: "general",
     displayName: '"For the Dark Gods!"',
     aliases: ['"for the dark gods!"', "for the dark gods"],
     description:
       "A character who kills their opponent in a challenge must roll on the Gaze of the Gods table. Once per game, your General may re-roll the D6 on that table.",
     phases: ["choose-fight"],
+    gazeWhen: { character: "Challenge won?" },
   },
   {
     id: "chaos rewards",
@@ -1110,35 +1113,41 @@ const RULES = [
             {
               roll: "1",
               result: "Damned by Chaos",
+              reward: { rules: ["Stupidity"], again: "Ld" },
               effect:
                 "Gains Stupidity for the remainder of the game. If already affected, suffers -1 Leadership (minimum 2).",
             },
             {
               roll: "2",
               result: "Unnatural Quickness",
+              reward: { statMods: { I: 1 }, until: "next-start" },
               effect:
                 "+1 Initiative until the next Start of Turn sub-phase (maximum 10).",
             },
             {
               roll: "3",
               result: "Iron Skin",
+              reward: { statMods: { T: 1 }, until: "next-start" },
               effect:
                 "+1 Toughness until the next Start of Turn sub-phase (maximum 10).",
             },
             {
               roll: "4",
               result: "Murderous Mutation",
+              reward: { statMods: { WS: 1 } },
               effect:
                 "+1 Weapon Skill for the remainder of the game (maximum 10).",
             },
             {
               roll: "5",
               result: "Dark Fury",
+              reward: { statMods: { A: 1 } },
               effect: "+1 Attacks for the remainder of the game (maximum 10).",
             },
             {
               roll: "6",
               result: "Apotheosis",
+              reward: { statMods: { S: 1, Ld: 1 } },
               effect:
                 "+1 Strength and +1 Leadership for the remainder of the game (maximum 10).",
             },
@@ -1309,6 +1318,7 @@ const RULES = [
   // ─── From Battle Builder's rules (data-completeness gaps) ───
   {
     id: "feint & dodge",
+    oncePerGame: true,
     displayName: "Feint & Dodge",
     phases: ["choose-fight"],
     description:

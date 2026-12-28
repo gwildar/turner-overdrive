@@ -41,7 +41,7 @@ export function dispelRangeOf(unit) {
 const CHANNELLING = { 1: "D3", 2: "D3+1", 3: "2D3", 4: "2D3+1" };
 
 /** @param {number} level */
-const channellingDice = (level) => CHANNELLING[level] ?? null;
+export const channellingDice = (level) => CHANNELLING[level] ?? null;
 
 /**
  * "Level 3 · +2 to cast · Channelling 2D3" for a Wizard (to dispel on your

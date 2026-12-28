@@ -12,6 +12,7 @@ const UNTIL = {
   "next-start-end": "until the end of your next Start of Turn",
   dispelled: "Remains in Play",
   moves: "until the unit moves",
+  game: "for the rest of the game",
 };
 
 /**

@@ -8,6 +8,11 @@ import { casualtiesOf } from "../../core/rules/casualties.js";
 import { lookOutSir } from "./look-out-sir.js";
 import { defenceOf } from "./combat-data.js";
 import { bannerChanges } from "../../core/rules/banners.js";
+import {
+  ldOnly,
+  ownChanges,
+  unitChanges,
+} from "../../core/rules/table-rolls.js";
 import { defencesWithSpells, spellMods } from "./spell-mods.js";
 import { effectsInPlay } from "../../core/rules/effects.js";
 import { warbandLd } from "../../core/rules/leadership.js";
@@ -31,6 +36,8 @@ export function buildDefensiveStatsEntries(army, game) {
     const group = { host: u, joined };
     const banners = bannerChanges(group, game);
     const stats = defencesWithSpells(defenceOf(u, joined, army, game), [
+      ...ldOnly(ownChanges(u, game)),
+      ...unitChanges(u, game),
       ...banners,
       ...spellMods(effects, u, group),
     ]);
@@ -51,6 +58,7 @@ export function buildDefensiveStatsEntries(army, game) {
         id: c.id,
         name: c.name,
         ...defencesWithSpells(defenceOf(c, [], army, game), [
+          ...ldOnly(ownChanges(c, game)),
           ...banners,
           ...spellMods(effects, c, group),
         ]),

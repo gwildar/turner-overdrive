@@ -1,4 +1,7 @@
 import { confirmNewGame } from "./game-header.js";
+import { leftToSpend } from "../core/rules/spendables.js";
+import { currentGame } from "../state.js";
+import { spendButton } from "../tools/launchers.js";
 import { headerFrame } from "../widgets/header.js";
 
 const SETUP_PHASES = [
@@ -19,7 +22,13 @@ export function renderSetupHeader(army, currentPhaseId) {
   return headerFrame({
     title: [`<span class="font-mono font-black text-wh-accent">Setup</span>`],
     name: `<span class="text-sm text-wh-accent hidden sm:inline">${army.name}</span>`,
-    tools: [],
+    tools: [
+      // the Channelling dice are rolled before the game
+      // (not on the Scenario screen: its options save on Next)
+      currentPhaseId === "scenario"
+        ? ""
+        : spendButton({ ...leftToSpend(army, currentGame()), uses: null }),
+    ],
     newGameId: "setup-new-game-btn",
     bar: SETUP_PHASES.map((phase, idx) => {
       const isCurrent = idx === currentIdx;

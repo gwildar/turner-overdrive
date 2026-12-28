@@ -25,7 +25,7 @@ import {
 import { blessingOf, wardWithBlessing } from "./blessing.js";
 import { raise } from "../../core/rules/changes.js";
 import { betterSave, withChanges } from "./spell-mods.js";
-import { trackedChanges } from "../../core/rules/tracked.js";
+import { ownChanges } from "../../core/rules/table-rolls.js";
 import { clampSave } from "../../parsers/defences.js";
 import { effectsInPlay } from "../../core/rules/effects.js";
 import { findRule } from "../../data/special-rules.js";
@@ -337,7 +337,7 @@ const wardFrom = (char, unit) =>
  * @returns {{ t?: string, as?: string, was?: import("../types").DefencesWere }}
  */
 function trackedDefences(unit, now, game) {
-  const own = trackedChanges(unit, game);
+  const own = ownChanges(unit, game);
   const sum = (/** @type {"t" | "as"} */ k) =>
     own.reduce((n, change) => n + (change[k] ?? 0), 0);
   // a monster's bonus is to its rider's own Toughness; a chariot has its own

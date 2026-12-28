@@ -3,6 +3,7 @@
  * the formation switch and its ranks
  */
 import { casualtyBand } from "../../core/views/casualty-band.js";
+import { gazeControl } from "../../core/views/gaze-control.js";
 import { ruleLinkFor } from "../../core/views/rule-link.js";
 import {
   FORMATION_NAMES,
@@ -113,14 +114,15 @@ export function formationParts(card) {
  * @param {string | undefined} id
  * @param {import("../../core/types").Casualties | null | undefined} casualties
  * @param {import("../types").BlessingState | null | undefined} blessing
- * @param {{ character?: boolean, formation?: ReturnType<typeof formationParts> }} [opts]
+ * @param {{ character?: boolean, formation?: ReturnType<typeof formationParts>, gaze?: string | null }} [opts] -
+ *   gaze: what makes it roll on the Gaze of the Gods table
  * @returns {import("../../widgets/types").Band[]}
  */
 export function controlsBand(
   id,
   casualties,
   blessing,
-  { character = false, formation } = {},
+  { character = false, formation, gaze } = {},
 ) {
   const c =
     casualties && id
@@ -135,6 +137,7 @@ export function controlsBand(
     ...(c?.controls ?? []),
     ...(bless ? [bless] : []),
     ...(formation?.controls ?? []),
+    ...(gaze && id ? [gazeControl(id, gaze)] : []),
   ];
   const lines = [...(formation?.lines ?? []), ...(c?.lines ?? [])];
   if (!c && !controls.length && !lines.length) return [];

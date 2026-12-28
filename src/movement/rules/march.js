@@ -4,12 +4,9 @@
  */
 import { hasRuleWith } from "../../core/rules/characters.js";
 import { formationOf } from "../../core/rules/formation.js";
-import {
-  getCrewedLds,
-  getUnitLd,
-  warbandLd,
-} from "../../core/rules/leadership.js";
+import { getCrewedLds, warbandLd } from "../../core/rules/leadership.js";
 import { bannerChanges } from "../../core/rules/banners.js";
+import { ldNow } from "../../core/rules/table-rolls.js";
 import { raised } from "../../core/rules/changes.js";
 import { isWarMachine } from "../../utils/unit-profile.js";
 
@@ -41,14 +38,14 @@ export function marchLd(unit, joined, game) {
   const formation = formationOf(unit, joined, {}, game);
   const models = [unit, ...joined];
   const own = models
-    .flatMap((m) => [getUnitLd(m), getCrewedLds(m)?.alt])
+    .flatMap((m) => [ldNow(m, game), getCrewedLds(m)?.alt])
     .map(Number)
     .filter((n) => n > 0);
   if (!own.length) return null;
   const ld = Math.max(...own);
   const banners = bannerChanges({ host: unit, joined }, game);
   const ranked = models.map((m) =>
-    Number(warbandLd(m, raised(getUnitLd(m), banners, "ld"), formation) ?? 0),
+    Number(warbandLd(m, raised(ldNow(m, game), banners, "ld"), formation) ?? 0),
   );
   const best = Math.max(Number(raised(ld, banners, "ld")), ...ranked);
   return {

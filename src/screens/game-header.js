@@ -1,7 +1,8 @@
-import { blastTemplateButton } from "../tools/launchers.js";
+import { leftToSpend } from "../core/rules/spendables.js";
+import { blastTemplateButton, spendButton } from "../tools/launchers.js";
 import { headerFrame } from "../widgets/header.js";
 import { PHASES } from "../phases.js";
-import { resetGame } from "../state.js";
+import { currentGame, resetGame } from "../state.js";
 import { navigate } from "../navigate.js";
 import { dataOf } from "../dom.js";
 
@@ -63,14 +64,16 @@ export function renderGameHeader({
   }).join("");
 
   return headerFrame({
+    // "R1" on a phone, "Round 1" with room for it
     title: [
-      `<span class="font-mono ${isOpponentTurn ? "" : "font-black "}text-wh-accent">Round ${round}</span>`,
+      `<span class="font-mono ${isOpponentTurn ? "" : "font-black "}text-wh-accent" title="Round ${round}">R<span class="hidden sm:inline">ound </span>${round}</span>`,
       isOpponentTurn
         ? `<span class="text-xs text-wh-red font-semibold border border-wh-red px-2 py-0.5 rounded">Opp</span>`
         : "",
     ],
     name: `<span class="text-sm ${isOpponentTurn ? "text-wh-muted" : "text-wh-accent"} hidden sm:inline">${army.name}</span>`,
     tools: [
+      spendButton(leftToSpend(army, currentGame())),
       blastTemplateButton({
         label: "&#9678;",
         className:

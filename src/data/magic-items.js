@@ -19,6 +19,7 @@
 
 import { SUPPLEMENT_ITEMS } from "./supplements/index.js";
 import COMMON from "./magic-items/common.js";
+import RUSES from "./magic-items/ruses.js";
 import DARK_ELVES from "./magic-items/dark-elves.js";
 import BRETONNIA from "./magic-items/bretonnia.js";
 import VAMPIRE_COUNTS from "./magic-items/vampire-counts.js";
@@ -40,6 +41,7 @@ import DAEMONS_OF_CHAOS from "./magic-items/daemons-of-chaos.js";
 /** Core magic items only — supplement items resolve through getRuleset(). */
 export const CORE_MAGIC_ITEMS = [
   ...COMMON,
+  ...RUSES,
   ...DARK_ELVES,
   ...BRETONNIA,
   ...VAMPIRE_COUNTS,

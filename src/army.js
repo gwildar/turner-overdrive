@@ -15,10 +15,12 @@ import {
   saveSupplementVersion,
   getChaosRewards,
   getWeaponRolls,
+  getRuses,
   getTracked,
 } from "./state.js";
 import { applyChaosRewards } from "./parsers/chaos-rewards.js";
 import { applyGainedRules } from "./parsers/tracked.js";
+import { applyRuses } from "./parsers/ruses.js";
 import { applyWeaponRolls } from "./parsers/weapon-rolls.js";
 import { rulesFromRolls } from "./core/rules/table-rolls.js";
 import { SUPPLEMENT_VERSIONS } from "./data/supplements/index.js";
@@ -152,6 +154,7 @@ export function loadStoredArmy() {
     const army = applyActiveLores(parseArmyList(list));
     applyChaosRewards(army, getChaosRewards());
     applyWeaponRolls(army, getWeaponRolls());
+    applyRuses(army, getRuses());
     return applyGainedRules(army, getTracked(), rulesFromRolls(currentGame()));
   } catch (err) {
     console.warn("Stored army could not be parsed and was cleared:", err);

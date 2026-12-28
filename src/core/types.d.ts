@@ -134,4 +134,6 @@ export interface Spendable {
   total: number;
   /** The rounds it's been used in */
   used: number[];
+  /** What it does, where the list of what's left says so */
+  note?: string;
 }

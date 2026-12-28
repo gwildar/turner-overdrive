@@ -5,8 +5,12 @@
  */
 export const WHATS_NEW = [
   {
-    title: `Battle Standard Banners`,
-    text: `A Battle Standard Bearer's magic banner now changes the unit he joins, with the old number and the new: Icon of the Sacred Eye, The Big Red Raggedy Flag, Banner of Resilience, The Banner of the Resolute Dead and Standard of Chaotic Glory. It shows on the combat card, Your Units, Leadership tests, and move and charge distances, and stops when he leaves, is slain or loses the standard.`,
+    title: `Left to Spend`,
+    text: `A new button at the top opens a list of what your army can still use: Channelling dice (if your game has them), single-use items and once-per-game rules. Tap Use, and it records the round; tap again to take it back. Combat cards have the same button.`,
+  },
+  {
+    title: `Gaze of the Gods`,
+    text: `Record a Gaze of the Gods roll, and the card changes for as long as the reward lasts. It's on the Command step, the Start of Turn step, and the combat card after a challenge or, for Wolves of the Sea, a captured standard.`,
   },
 ];
 
@@ -15,7 +19,6 @@ export const WHATS_NEW = [
  * @type {string[]}
  */
 export const WHATS_NEW_FIXES = [
-  `Armour of Dust and Ring of Doom: on a ridden monster, the counter now takes the character's Toughness down to 1. It stopped at the monster's bonus.`,
-  `The app shows its logo and name while it loads, not a black screen. On an iPhone you may need to add it to the home screen again to see them from the start.`,
-  `A unit's own banner that changes a characteristic: changes the characters who join it too, and stops once the standard is lost.`,
+  `An effect recorded in your opponent's turn that lasts until your next turn: now ends at the right time.`,
+  `The header fits on one line on small phones: the round is short there ("R1").`,
 ];

@@ -3,7 +3,12 @@ import {
   getSpellSelections,
   saveSpellSelections,
   saveChosenLores,
+  getRuses,
+  saveRuse,
 } from "../state.js";
+import { RUSES } from "../data/magic-items/ruses.js";
+import { boughtRuse } from "../parsers/ruses.js";
+import { control } from "../widgets/blocks.js";
 import { loreChoice, pickLore } from "../magic/rules/lore-choice.js";
 import { isSignature, mayPick } from "../magic/rules/spell-picks.js";
 import { wizardryLine } from "../magic/views/wizardry.js";
@@ -16,6 +21,41 @@ import { dataOf } from "../dom.js";
 function wizardryBlock(caster) {
   const line = wizardryLine(caster);
   return line ? `<div class="-mt-1 mb-2">${line}</div>` : "";
+}
+
+/** A ruse's name, without what tells it from an item */
+const ruseName = (/** @type {{ name: string }} */ { name }) =>
+  name.replace("Ruse: ", "");
+
+/**
+ * A Wizard's Sorcerous Ruse, rolled just before its spells: on every
+ * Wizard, as an Old World Builder list can't say it bought one
+ * @param {import("../types").Unit} caster
+ */
+function ruseBlock(caster) {
+  if (!caster.wizardLevel) return "";
+  const roll = getRuses()[caster.id] ?? 0;
+  const ruse = RUSES[roll - 1];
+  const none = boughtRuse(caster) ? "Roll a D6" : "None";
+  return `
+      <div class="mb-3 text-xs text-wh-muted">
+        <span class="mr-2">Sorcerous Ruse</span>${control({
+          label: `${caster.name}: Sorcerous Ruse`,
+          face: ruse ? `${roll} ${ruseName(ruse)}` : none,
+          data: { ruse: "" },
+          pressed: Boolean(ruse),
+          look: "on",
+          options: [
+            { value: "0", label: none },
+            ...RUSES.map((r, i) => ({
+              value: `${i + 1}`,
+              label: `${i + 1} ${ruseName(r)}`,
+              selected: i + 1 === roll,
+            })),
+          ],
+        })}
+        ${ruse ? `<p class="mt-1.5">${ruse.effect}</p>` : ""}
+      </div>`;
 }
 
 /**
@@ -75,7 +115,7 @@ function casterSection({ caster, badge, unitSelections, body }) {
         <span class="font-semibold text-wh-text">${caster.name}</span>
         ${unitSelections ? badgeHtml(badge) + counterHtml(caster, unitSelections) : ""}
       </div>
-${wizardryBlock(caster)}
+${wizardryBlock(caster)}${ruseBlock(caster)}
       ${body}
     </div>
   `;
@@ -309,7 +349,8 @@ export function bindSpellSelectors(army) {
 }
 
 /**
- * A caster's section: its lores, then its spells. Tapping a lore draws it again
+ * A caster's section: its ruse and lores, then its spells. Changing
+ * its ruse or a lore draws it again
  * @param {HTMLElement} section
  * @param {import("../types").Army} army
  */
@@ -327,18 +368,33 @@ function bindCaster(section, army) {
       if (!caster) return;
       const lore = dataOf(/** @type {HTMLElement} */ (button), "lorePick");
       chooseLores(caster, pickLore(loreChoice(caster), lore));
-      const frame = document.createElement("template");
-      frame.innerHTML = renderCaster(
-        caster,
-        getSpellSelections()[caster.id] ?? {},
-      ).trim();
-      const next = /** @type {HTMLElement} */ (frame.content.firstElementChild);
-      section.replaceWith(next);
-      bindCaster(next, army);
-      refreshSpellLimits(army);
+      redrawCaster(section, caster, army);
     }),
   );
+  section.querySelector("[data-ruse]")?.addEventListener("change", (e) => {
+    if (!caster) return;
+    const { value } = /** @type {HTMLSelectElement} */ (e.target);
+    saveRuse(caster.id, Number(value));
+    redrawCaster(section, caster, army);
+  });
   bindSpellCheckboxes(section, army);
+}
+
+/**
+ * @param {HTMLElement} section - the caster's
+ * @param {import("../types").Unit} caster
+ * @param {import("../types").Army} army
+ */
+function redrawCaster(section, caster, army) {
+  const frame = document.createElement("template");
+  frame.innerHTML = renderCaster(
+    caster,
+    getSpellSelections()[caster.id] ?? {},
+  ).trim();
+  const next = /** @type {HTMLElement} */ (frame.content.firstElementChild);
+  section.replaceWith(next);
+  bindCaster(next, army);
+  refreshSpellLimits(army);
 }
 
 /**

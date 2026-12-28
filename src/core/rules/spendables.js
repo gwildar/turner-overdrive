@@ -3,6 +3,7 @@
  * once-per-game rules and its Wizards' Channelling dice, and what's left
  * of each
  */
+import { RUSES } from "../../data/magic-items/ruses.js";
 import { ruleKey } from "../../utils/rules.js";
 import { casualtiesOf } from "./casualties.js";
 import { ploysLeft, usesPloys } from "./ploys.js";
@@ -61,7 +62,11 @@ const spendable = (unitId, name, game, total = 1) => ({
  * @param {GameState} game
  */
 export const spendablesFor = (unitId, items, game) =>
-  items.map((i) => spendable(unitId, i.name, game, i.count));
+  items.map((i) => ({
+    ...spendable(unitId, i.name, game, i.count),
+    // what a ruse does: it's rolled for, so not one its player chose
+    note: RUSES.find((r) => r.name === i.name)?.effect,
+  }));
 
 /**
  * What a unit has to spend: its items, then its rules

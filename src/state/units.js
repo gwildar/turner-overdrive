@@ -193,6 +193,22 @@ export function saveWeaponRoll(unitId, roll) {
 }
 
 /**
+ * The Sorcerous Ruse each Wizard rolled, by unit id
+ * @returns {Record<string, number>}
+ */
+export function getRuses() {
+  return load(KEYS.ruses, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {number} roll - 0: none
+ */
+export function saveRuse(unitId, roll) {
+  save(KEYS.ruses, { ...getRuses(), [unitId]: roll });
+}
+
+/**
  * How often what changes a unit for the rest of the game has happened, by
  * unit id and item or rule
  * @returns {Record<string, Record<string, number>>}

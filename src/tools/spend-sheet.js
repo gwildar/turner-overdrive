@@ -26,7 +26,7 @@ function usesHtml(groups) {
       const gone = s.used.length >= s.total;
       return spendRow(
         gone ? `<s class="text-wh-muted">${s.name}</s>` : s.name,
-        [unit ? labelOf(unit) : "Your army", usedText(s)]
+        [unit ? labelOf(unit) : "Your army", usedText(s), s.note]
           .filter(Boolean)
           .join(" · "),
         control(useControl(s)),

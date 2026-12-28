@@ -123,3 +123,15 @@ export interface Formation {
   /** The widest it can be and keep its best Rank Bonus */
   widestAtBest: number;
 }
+
+/** Something to spend: a single-use item, or a once-per-game rule */
+export interface Spendable {
+  /** Whose it is, or "army" */
+  unitId: string;
+  key: string;
+  name: string;
+  /** How many uses it has */
+  total: number;
+  /** The rounds it's been used in */
+  used: number[];
+}

@@ -156,6 +156,7 @@ const RULES = [
   },
   {
     id: "dive bomb",
+    oncePerGame: true,
     displayName: "Dive Bomb",
     description:
       "Once per game, fly over one enemy unit not in combat: after moving, it suffers D6 S3 AP -1 hits per model that moved over it. Each natural 1 rolled for hits: this unit loses a Wound instead.",

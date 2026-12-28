@@ -21,6 +21,8 @@ import { plainChip } from "../../core/rules/step-chips.js";
 import { targetLines } from "../../core/views/target-line.js";
 import { gazeControl } from "../../core/views/gaze-control.js";
 import { GAZE } from "../../core/rules/table-rolls.js";
+import { spendablesOf } from "../../core/rules/spendables.js";
+import { usedText } from "../../core/views/spend-control.js";
 import { claimChip } from "../../core/views/chip-coverage.js";
 
 import {
@@ -314,6 +316,9 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
     ...(buff.wholeUnit ? { wholeUnit: true } : {}),
   };
   const control = abilityControl(army, unit, buff, { name, base, current });
+  // one with a single use, spent in an earlier turn
+  const uses = spendablesOf(unit, currentGame()).find((s) => s.name === name);
+  const spent = !current && uses ? usedText(uses) : "";
   return rowOf(unit, {
     chips: chip ? [chip] : [],
     lines: chip ? [] : [{ text: name }],
@@ -321,7 +326,12 @@ function abilityRow(army, unit, [ruleId, buff], { effects, hostId }) {
       {
         kind: "controls",
         controls: [control],
-        lines: buff.target === "other" ? targetLines(control) : [],
+        lines: [
+          ...(buff.target === "other" ? targetLines(control) : []),
+          ...(spent
+            ? [{ text: spent, tint: /** @type {const} */ ("muted") }]
+            : []),
+        ],
       },
       ...(current
         ? [{ kind: /** @type {const} */ ("effects"), effects: [current] }]

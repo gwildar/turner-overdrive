@@ -9,11 +9,24 @@ import { troopTypeEntry } from "../data/troop-types.js";
 import { findRule } from "../data/special-rules.js";
 import { withoutArmyTag, withoutBrackets } from "../utils/kit.js";
 
-/** @param {import("../types").Unit} unit */
+/**
+ * The items its card has a button to use: single-use armour and talismans,
+ * and those used in combat. Not a banner or weapon: each has its own line
+ * @param {import("../types").Unit} unit
+ */
 function detectSingleUseItems(unit) {
-  return (unit.magicItems || []).filter(
-    (item) => item.singleUse && itemTypeEntry(item.type)?.singleUseOnCard,
-  );
+  return (unit.magicItems || []).filter((item) => {
+    const type = itemTypeEntry(item.type);
+    if (!item.singleUse && !item.oncePerGame) return false;
+    if (type?.singleUseOnCard) return true;
+    return (
+      !["banner", "standard", "weapon"].includes(item.type) &&
+      !type?.withSpells &&
+      !item.boundSpell &&
+      item.phases?.includes("combat") &&
+      (item.subPhases?.includes("choose-fight") ?? true)
+    );
+  });
 }
 
 /** @param {import("../types").Unit} unit */

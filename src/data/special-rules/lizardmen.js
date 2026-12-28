@@ -68,6 +68,7 @@ const RULES = [
   },
   {
     id: "drop rocks",
+    oncePerGame: true,
     displayName: "Drop Rocks",
     description:
       "Once per game, fly over one enemy unit not in combat: after moving, it suffers D3 S4 hits per model that moved over it.",
@@ -90,6 +91,7 @@ const RULES = [
   },
   {
     id: "primeval roar",
+    oncePerGame: true,
     displayName: "Primeval Roar",
     description:
       'Once per game, take a Leadership test (own Leadership): if passed, friendly Lizardmen units within 7" gain Furious Charge until the end of the turn.',

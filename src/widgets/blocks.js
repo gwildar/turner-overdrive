@@ -120,7 +120,7 @@ const CHEVRON = `<svg aria-hidden="true" viewBox="0 0 10 6" class="w-2 shrink-0"
  * A button, with its hooks; a note after it ("lost")
  * @param {import("./types").Control} c
  */
-function control(c) {
+export function control(c) {
   // the device's own list, unseen over a button's face (iOS zooms into a
   // list whose text is as small as a button's)
   if (c.options)

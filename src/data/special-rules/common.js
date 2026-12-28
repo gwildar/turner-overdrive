@@ -467,6 +467,7 @@ const RULES = [
   },
   {
     id: "shieldwall",
+    oncePerGame: true,
     displayName: "Shieldwall",
     description:
       "Once per game, a Close Order unit with shields that is charged may Give Ground instead of Falling Back in Good Order.",
@@ -975,6 +976,7 @@ const RULES = [
   },
   {
     id: "for the dark gods!",
+    oncePerGame: "general",
     displayName: '"For the Dark Gods!"',
     aliases: ['"for the dark gods!"', "for the dark gods"],
     description:
@@ -1316,6 +1318,7 @@ const RULES = [
   // ─── From Battle Builder's rules (data-completeness gaps) ───
   {
     id: "feint & dodge",
+    oncePerGame: true,
     displayName: "Feint & Dodge",
     phases: ["choose-fight"],
     description:

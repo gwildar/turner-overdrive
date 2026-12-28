@@ -761,6 +761,7 @@ const SUPPLEMENT = {
     // ── Chaos Dwarfs ─────────────────────────────────────────────────
     {
       id: "hellbound",
+      oncePerGame: true,
       displayName: "Hellbound",
       description:
         "6+ Ward save against any wounds suffered; gains Fear and Magical Attacks (Terror if it already has Fear). Once per game, may re-roll one Scatter or Artillery dice. (Renegade Legacy Pack v1.5)",

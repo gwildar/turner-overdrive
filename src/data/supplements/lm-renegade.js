@@ -1054,6 +1054,7 @@ const SUPPLEMENT = {
     },
     {
       id: "drop rocks",
+      oncePerGame: true,
       displayName: "Drop Rocks",
       description:
         "Once per game, fly over one enemy unit not in combat: after moving, it suffers D3 S4 AP -1 hits per model that moved over it.",
@@ -1129,6 +1130,7 @@ const SUPPLEMENT = {
     },
     {
       id: "primeval roar",
+      oncePerGame: true,
       displayName: "Primeval Roar",
       description:
         'Once per game, take a Leadership test (own Leadership): if passed, friendly Lizardmen units with Predatory Fighter within 8" gain an extra attack on To Hit rolls of 5 or 6 until the end of the turn.',

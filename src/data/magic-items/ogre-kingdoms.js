@@ -58,6 +58,7 @@ const ITEMS = [
   },
   {
     name: "Deathcheater",
+    oncePerGame: true,
     type: "enchanted-item",
     points: 5,
     effect:

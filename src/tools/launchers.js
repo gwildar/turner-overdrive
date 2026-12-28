@@ -1,6 +1,5 @@
 /**
- * Buttons that open in-game tools, and the one click handler behind them.
- * The tools themselves load only when first opened.
+ * Buttons that open in-game tools (open-tools.js has their click handler)
  */
 
 /**
@@ -24,31 +23,19 @@ export function armyListButton({ className } = {}) {
     title="Army list" aria-label="Open the army list">&#128220;</button>`;
 }
 
-let installed = false;
-
-/** Opens tools from any [data-blast-template] or [data-army-list] button */
-export function installToolLaunchers() {
-  if (installed) return;
-  installed = true;
-  document.addEventListener("click", async (e) => {
-    const target = /** @type {HTMLElement} */ (e.target);
-    const list = /** @type {HTMLElement | null} */ (
-      target.closest?.("[data-army-list]")
-    );
-    if (list) {
-      const { openArmyList } = await import("./army-list-sheet.js");
-      openArmyList({ opener: list });
-      return;
-    }
-    const btn = /** @type {HTMLElement | null} */ (
-      target.closest?.("[data-blast-template]")
-    );
-    if (!btn) return;
-    const { openBlastTemplateTool } = await import("./blast-template-sheet.js");
-    const size = Number(btn.dataset.blastTemplate);
-    openBlastTemplateTool({
-      size: size === 3 || size === 5 ? size : null,
-      opener: btn,
-    });
-  });
+/**
+ * A button that opens what the army has left to spend: its Channelling
+ * dice, else how many single-use items and once-per-game rules; "" if none
+ * @param {{ dice: number | null, uses: number | null }} left - null: it has
+ *   none to spend
+ */
+export function spendButton({ dice, uses }) {
+  if (dice === null && uses === null) return "";
+  const label =
+    dice !== null
+      ? `${dice} Channelling dice left`
+      : `${uses} left of your single-use items and rules`;
+  return `<button type="button" data-spend
+    class="text-xs leading-6 font-mono text-wh-accent hover:text-wh-text border border-wh-accent-dim px-2 rounded transition-colors whitespace-nowrap"
+    title="${label}" aria-label="${label}. Open the list">${dice !== null ? `&#127922; ${dice}` : `&#10022; ${uses}`}</button>`;
 }

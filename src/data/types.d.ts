@@ -199,6 +199,9 @@ export interface SpecialRule {
     /** These units, by key (The Sons of Ghorros: a Centigor Herd) */
     units?: string[];
   }[];
+  /** Can be used once in a game, by each unit with it, the General alone, or
+   *  the army; or each of these can be (Implacable) */
+  oncePerGame?: true | "general" | "army" | string[];
   /** What makes the army's characters, or its units, roll on the Gaze of the
    *  Gods table in combat, as their button asks it */
   gazeWhen?: { character?: string; unit?: string };
@@ -315,6 +318,8 @@ export interface MagicItem {
   name: string;
   /** What it changes on its bearer for the rest of the game */
   tracks?: Tracks;
+  /** Has a use to spend, but isn't gone after it (Helm of Courage) */
+  oncePerGame?: true;
   /** Its armour value (armourBase) can't be improved: a shield adds nothing */
   armourFixed?: true;
   /** A missile weapon's range, when it has no `ranged` profile ('30"') */

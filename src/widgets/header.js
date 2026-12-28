@@ -23,7 +23,7 @@ export function headerFrame({ title, name, tools, newGameId, bar }) {
           <span class="text-wh-muted text-sm hidden sm:inline">|</span>
           ${name}
         </div>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-3">
           ${[armyListButton(), ...tools].join(line)}
           <button id="${newGameId}"
             class="text-xs text-wh-muted hover:text-wh-red border border-wh-border px-2 py-1 rounded transition-colors">

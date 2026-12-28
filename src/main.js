@@ -18,7 +18,7 @@ import { PHASES, subPhaseToIndex } from "./phases.js";
 import { router, navigate } from "./navigate.js";
 import { renderLibraryScreen } from "./screens/library.js";
 import { loadStoredArmy, prepareStoredArmy } from "./army.js";
-import { installToolLaunchers } from "./tools/launchers.js";
+import { installToolLaunchers } from "./tools/open-tools.js";
 
 import { renderSetupScreen } from "./screens/setup.js";
 import { renderGameScreen } from "./screens/game.js";

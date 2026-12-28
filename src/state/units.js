@@ -210,3 +210,35 @@ export function saveTracked(unitId, key, count) {
   const all = getTracked();
   save(KEYS.tracked, { ...all, [unitId]: { ...all[unitId], [key]: count } });
 }
+
+/**
+ * The rounds each single-use item and once-per-game rule was used in, by
+ * unit id and item or rule
+ * @returns {Record<string, Record<string, number[]>>}
+ */
+export function getUses() {
+  return load(KEYS.uses, {});
+}
+
+/**
+ * @param {string} unitId
+ * @param {string} key - the item's or rule's (core/rules/spendables.js)
+ * @param {number[]} rounds
+ */
+export function saveUses(unitId, key, rounds) {
+  const all = getUses();
+  save(KEYS.uses, { ...all, [unitId]: { ...all[unitId], [key]: rounds } });
+}
+
+/**
+ * The Channelling dice each Wizard has left, by unit id
+ * @returns {Record<string, number>}
+ */
+export function getChannelling() {
+  return load(KEYS.channelling, {});
+}
+
+/** @param {string} unitId @param {number} dice */
+export function saveChannelling(unitId, dice) {
+  save(KEYS.channelling, { ...getChannelling(), [unitId]: dice });
+}

@@ -20,6 +20,7 @@ import { dataOf } from "../../dom.js";
 import { bindFormationModeButtons } from "../../core/views/formation-mode.js";
 import { fleeingLosesBlessing } from "../../combat/rules/blessing.js";
 import { withGazeRoll } from "../../core/rules/table-rolls.js";
+import { recordUse } from "../../core/views/spend-control.js";
 import { currentGame } from "../../state.js";
 
 /**
@@ -150,6 +151,7 @@ export function bindFormationControls(army, rerender) {
       reread();
     }),
   );
+  onTap("[data-use-unit]", recordUse, redraw);
   onTap("[data-regrow-unit]", regrow, redraw);
   onTap("[data-status-unit]", (btn) => setStatus(army, btn), redraw);
   onTap("[data-blessing-unit]", setBlessing, redraw);

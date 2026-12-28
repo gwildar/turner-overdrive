@@ -21,6 +21,8 @@ import {
   getCasualties,
   getUnitStatuses,
   getTracked,
+  getUses,
+  getChannelling,
   getPrayed,
   getBlessingGained,
   getBlessingLost,
@@ -68,6 +70,12 @@ export function currentGame() {
     },
     get tracked() {
       return getTracked();
+    },
+    get uses() {
+      return getUses();
+    },
+    get channelling() {
+      return getChannelling();
     },
     get unitStatuses() {
       return getUnitStatuses();

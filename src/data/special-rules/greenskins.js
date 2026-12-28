@@ -2,6 +2,7 @@
 const RULES = [
   {
     id: "waaagh!",
+    oncePerGame: true,
     displayName: "Waaagh!",
     aliases: ["waaagh"],
     description:

@@ -788,6 +788,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Deathcheater",
+      oncePerGame: true,
       type: "enchanted-item",
       points: 5,
       effect:

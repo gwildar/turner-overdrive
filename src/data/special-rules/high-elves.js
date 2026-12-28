@@ -58,6 +58,7 @@ const RULES = [
   },
   {
     id: "horn of isha",
+    oncePerGame: true,
     displayName: "Horn of Isha",
     description:
       "Single use. During the Command sub-phase, take a Leadership test. If passed, the character and their unit gain +1 To Hit and +1 To Wound until the next Start of Turn.",
@@ -235,6 +236,7 @@ const RULES = [
   },
   {
     id: "hidden trails",
+    oncePerGame: "army",
     displayName: "Hidden Trails",
     phases: [],
     description:

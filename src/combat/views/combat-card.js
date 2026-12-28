@@ -3,12 +3,19 @@
  * banners, controls, rules and spells, and its joined characters
  */
 import { gazeInCombat } from "../../core/rules/table-rolls.js";
+import { spendablesFor } from "../../core/rules/spendables.js";
+import { useControl, usedText } from "../../core/views/spend-control.js";
+import { itemTypeEntry } from "../../data/item-types.js";
 import { onWholeUnit } from "../../core/rules/effects.js";
 import { currentGame } from "../../state.js";
 import { miscastBand } from "../../magic/views/miscast.js";
 import { spellEntry } from "../../magic/rules/combat-spells.js";
 import { getStepInfo, cover } from "../../core/views/chip-coverage.js";
-import { chipsForNames, plainChip } from "../../core/rules/step-chips.js";
+import {
+  chipsForNames,
+  itemChip,
+  plainChip,
+} from "../../core/rules/step-chips.js";
 import { renderChip, registerChip, escapeAttr } from "../../widgets/chip.js";
 import { ruleKey } from "../../utils/rules.js";
 import { plainLabel, unitNameParts } from "../../utils/unit-name.js";
@@ -292,26 +299,32 @@ function bannerBand(card, owner) {
 }
 
 /**
- * One-use items (Charmed Shield…) on a card: each a line
+ * The items it may use once, each with its button
  * @param {import("../../types").ResolvedMagicItem[] | undefined} items
- * @param {string | null | undefined} version - the card's rulesVersion
- * @returns {import("../../widgets/types").Line[]}
+ * @param {string} owner - the name of whose they are
+ * @param {string} [unitId]
+ * @returns {import("../../widgets/types").Band[]}
  */
-function singleUseLines(items = [], version) {
-  return items.map((item) => {
-    const chip = getStepInfo() ? plainChip(item.name, { version }) : null;
-    // the small shield only: no armour chip's own (bigger) icon too
-    const name = chip
+function singleUseBand(items = [], owner, unitId = "") {
+  if (!items.length) return [];
+  const uses = spendablesFor(unitId, items, currentGame());
+  const entries = items.map((item, i) => {
+    const icon = (itemTypeEntry(item.type)?.icon ?? "").replace("\uFE0F", "");
+    // the small icon only: no chip's own (bigger) one too
+    const name = getStepInfo()
       ? renderChip({
-          ...chip,
+          ...itemChip(item, owner),
           itemType: undefined,
-          name: `\u{1F6E1} ${item.name}`,
+          name: `${icon} ${item.name}`,
         })
-      : `<span class="text-wh-accent">\u{1F6E1} ${item.name}</span>`;
+      : `<span class="text-wh-accent">${icon} ${item.name}</span>`;
     return {
-      text: `${name}${item.singleUseWard ? ` <span class="text-wh-ward font-mono">\u{1F9FF}Ward:${item.singleUseWard}</span>` : ""} <span class="text-wh-muted">(single use)</span>`,
+      title: `${name}${item.singleUseWard ? ` <span class="text-wh-ward font-mono">\u{1F9FF}Ward:${item.singleUseWard}</span>` : ""} <span class="text-xs text-wh-muted">(${usedText(uses[i]) || (item.singleUse ? "single use" : "once per game")})</span>`,
+      chips: [],
+      controls: [useControl(uses[i])],
     };
   });
+  return [{ kind: "entries", entries }];
 }
 
 /**
@@ -461,7 +474,6 @@ function charRow(ctx, ch, hostId) {
     lines: [
       defenceLine(ch, woundsLabel(ch.w, ch.casualties)),
       ...aidLinesOf(ctx, ch.id ?? ""),
-      ...singleUseLines(ch.singleUseItems, ch.rulesVersion),
     ],
     chips: [],
     bands: [
@@ -470,6 +482,7 @@ function charRow(ctx, ch, hostId) {
         character: true,
         gaze: gazeOf(ctx, ch.id),
       }),
+      ...singleUseBand(ch.singleUseItems, ch.name, ch.id),
       {
         kind: "weapons",
         weapons: weaponLinesOf(rows, hostId, ch.name, ch.rulesVersion),
@@ -597,7 +610,6 @@ function cardRow(ctx, r) {
       defenceLine(r, woundsLabel(r.w, r.casualties), r.unitStrength),
       ...(command ? [command] : []),
       ...aidLinesOf(ctx, r.unitId ?? ""),
-      ...singleUseLines(r.singleUseItems, r.rulesVersion),
     ],
     chips: [],
     bands: [
@@ -612,6 +624,7 @@ function cardRow(ctx, r) {
         formation: formationParts(r),
         gaze: gazeOf(ctx, r.unitId),
       }),
+      ...singleUseBand(r.singleUseItems, owner, r.unitId),
       ...fightBands(r, { rows, linked, owner }),
       ...spellBands(ctx, r.spells, r.castingExtras, r.unitId),
       ...footerBands(r, linked),

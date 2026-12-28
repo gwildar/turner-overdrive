@@ -113,6 +113,7 @@ const RULES = [
   },
   {
     id: "hekarti's blessing",
+    oncePerGame: true,
     magic: true,
     displayName: "Hekarti's Blessing",
     description: "Once per game, may re-roll a single failed Casting roll.",

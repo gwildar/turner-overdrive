@@ -1,4 +1,9 @@
-import { saveScenarioOptions, getScenarioOptions } from "../state.js";
+import { hasWindsSetup } from "../core/rules/spendables.js";
+import {
+  currentGame,
+  saveScenarioOptions,
+  getScenarioOptions,
+} from "../state.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getApp, renderScreen } from "./_app.js";
@@ -226,7 +231,9 @@ export function renderScenarioSetupScreen(army) {
 
     byId("next-btn").addEventListener("click", () => {
       saveScenarioOptions(chosenOptions(currentCount));
-      navigate("/deployment");
+      navigate(
+        hasWindsSetup(army, currentGame()) ? "/winds-of-magic" : "/deployment",
+      );
     });
 
     bindSetupHeaderEvents();

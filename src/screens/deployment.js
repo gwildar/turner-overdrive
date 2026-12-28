@@ -3,7 +3,13 @@ import {
   ARMY_COMPOSITIONS,
   ARMY_SLUG_DEPLOYMENT_CARDS,
 } from "../data/army-compositions.js";
-import { getStartTime, saveDeploymentTime, resetStartTime } from "../state.js";
+import { hasWindsSetup } from "../core/rules/spendables.js";
+import {
+  currentGame,
+  getStartTime,
+  saveDeploymentTime,
+  resetStartTime,
+} from "../state.js";
 import { navigate } from "../navigate.js";
 import { renderSetupHeader, bindSetupHeaderEvents } from "./setup-header.js";
 import { getApp, renderScreen } from "./_app.js";
@@ -180,7 +186,11 @@ export function renderDeploymentScreen(army) {
     `;
 
     byId("prev-btn").addEventListener("click", () => {
-      navigate("/scenario-setup");
+      navigate(
+        hasWindsSetup(army, currentGame())
+          ? "/winds-of-magic"
+          : "/scenario-setup",
+      );
     });
 
     byId("next-btn").addEventListener("click", () => {

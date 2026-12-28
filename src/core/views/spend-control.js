@@ -1,10 +1,12 @@
 /**
  * The button that records a use of a single-use item or once-per-game rule:
- * on a unit's card, and on the sheet of what the army has left to spend
+ * on a unit's card, and on the sheet of what the army has left to spend;
+ * and that sheet's rows
  */
 import { currentGame, saveActiveEffects, saveUses } from "../../state.js";
 import { isUseOf } from "../rules/spendables.js";
 import { dataOf } from "../../dom.js";
+import { unitLabel } from "../../utils/unit-name.js";
 
 /**
  * "Use" / "Used ✓"; with more than one (two Favours of the Gods), "Use 2"
@@ -55,3 +57,23 @@ export function recordUse(btn) {
   const isUse = isUseOf(unitId, dataOf(btn, "useName"));
   saveActiveEffects(game.activeEffects.filter((e) => !isUse(e)));
 }
+
+/**
+ * A row of what there is to spend, its control on the right
+ * @param {string} title
+ * @param {string} detail
+ * @param {string} control
+ */
+export const spendRow = (title, detail, control) => `
+  <div class="flex justify-between items-center gap-3 bg-wh-card border-t border-wh-line px-3 py-2 min-h-11" data-spend-row>
+    <div class="min-w-0 text-sm text-wh-text">${title}${detail ? `<span class="block text-xs text-wh-muted">${detail}</span>` : ""}</div>
+    <div class="shrink-0 text-xs text-wh-muted">${control}</div>
+  </div>`;
+
+/** A unit's name, with its mount's: two heroes can share one
+ * @param {import("../../types").Unit} unit */
+export const labelOf = (unit) =>
+  unitLabel({ ...unit, mount: unit.mount?.name });
+
+export const spendHeading = (/** @type {string} */ text) =>
+  `<h3 class="text-xs uppercase tracking-wide text-wh-magic mt-4 mb-1.5">${text}</h3>`;

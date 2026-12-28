@@ -31,6 +31,7 @@ import { renderDeploymentScreen } from "./screens/deployment.js";
 import { renderGameOverScreen } from "./screens/game-over.js";
 import { renderSpellSelectionScreen } from "./screens/spell-selection-screen.js";
 import { renderScenarioSetupScreen } from "./screens/scenario-setup.js";
+import { renderWindsSetupScreen } from "./screens/winds-setup.js";
 
 /**
  * Run a screen that needs an army, or go back to setup without one
@@ -51,6 +52,7 @@ router
   .on("/unit-assignment", () => guardArmy(renderUnitAssignmentScreen))
   .on("/spell-selection", () => guardArmy(renderSpellSelectionScreen))
   .on("/scenario-setup", () => guardArmy(renderScenarioSetupScreen))
+  .on("/winds-of-magic", () => guardArmy(renderWindsSetupScreen))
   .on("/deployment", () => guardArmy(renderDeploymentScreen))
   .on("/first-turn", () => guardArmy(renderFirstTurnScreen))
   .on("/about", () => renderAboutScreen())

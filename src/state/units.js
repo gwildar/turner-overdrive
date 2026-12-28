@@ -242,3 +242,16 @@ export function getChannelling() {
 export function saveChannelling(unitId, dice) {
   save(KEYS.channelling, { ...getChannelling(), [unitId]: dice });
 }
+
+/**
+ * Your Arcane Magic ploys, in the order drawn
+ * @returns {import("./types").DrawnPloy[]}
+ */
+export function getPloys() {
+  return load(KEYS.ploys, []);
+}
+
+/** @param {import("./types").DrawnPloy[]} ploys */
+export function savePloys(ploys) {
+  save(KEYS.ploys, ploys);
+}

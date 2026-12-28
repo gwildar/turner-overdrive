@@ -23,6 +23,7 @@ import {
   getTracked,
   getUses,
   getChannelling,
+  getPloys,
   getPrayed,
   getBlessingGained,
   getBlessingLost,
@@ -45,74 +46,78 @@ export * from "./state/device.js";
  * test or a "what if" passes its own), else reads this. Each field is
  * read from the browser when it's used, so a rule reads only what it needs
  */
-export function currentGame() {
-  return {
-    get round() {
-      return getRound();
-    },
-    get isOpponentTurn() {
-      return getIsOpponentTurn();
-    },
-    get stepIndex() {
-      return getPhaseIndex();
-    },
-    get firstTurn() {
-      return getFirstTurn();
-    },
-    get scores() {
-      return getScores();
-    },
-    get scenarioOptions() {
-      return getScenarioOptions();
-    },
-    get casualties() {
-      return getCasualties();
-    },
-    get tracked() {
-      return getTracked();
-    },
-    get uses() {
-      return getUses();
-    },
-    get channelling() {
-      return getChannelling();
-    },
-    get unitStatuses() {
-      return getUnitStatuses();
-    },
-    get prayed() {
-      return getPrayed();
-    },
-    get blessingGained() {
-      return getBlessingGained();
-    },
-    get blessingLost() {
-      return getBlessingLost();
-    },
-    get characterAssignments() {
-      return getCharacterAssignments();
-    },
-    get spellSelections() {
-      return getSpellSelections();
-    },
-    get formations() {
-      return getFormations();
-    },
-    get formationModes() {
-      return getFormationModes();
-    },
-    get blunted() {
-      return getBlunted();
-    },
-    get disruptedUnits() {
-      return getDisruptedUnits();
-    },
-    get activeEffects() {
-      return getActiveEffects();
-    },
-    /** @param {string} composition */
-    supplementVersion: (composition) => getSupplementVersion(composition),
-  };
-}
+const GAME = {
+  get round() {
+    return getRound();
+  },
+  get isOpponentTurn() {
+    return getIsOpponentTurn();
+  },
+  get stepIndex() {
+    return getPhaseIndex();
+  },
+  get firstTurn() {
+    return getFirstTurn();
+  },
+  get scores() {
+    return getScores();
+  },
+  get scenarioOptions() {
+    return getScenarioOptions();
+  },
+  get casualties() {
+    return getCasualties();
+  },
+  get tracked() {
+    return getTracked();
+  },
+  get uses() {
+    return getUses();
+  },
+  get channelling() {
+    return getChannelling();
+  },
+  get ploys() {
+    return getPloys();
+  },
+  get unitStatuses() {
+    return getUnitStatuses();
+  },
+  get prayed() {
+    return getPrayed();
+  },
+  get blessingGained() {
+    return getBlessingGained();
+  },
+  get blessingLost() {
+    return getBlessingLost();
+  },
+  get characterAssignments() {
+    return getCharacterAssignments();
+  },
+  get spellSelections() {
+    return getSpellSelections();
+  },
+  get formations() {
+    return getFormations();
+  },
+  get formationModes() {
+    return getFormationModes();
+  },
+  get blunted() {
+    return getBlunted();
+  },
+  get disruptedUnits() {
+    return getDisruptedUnits();
+  },
+  get activeEffects() {
+    return getActiveEffects();
+  },
+  /** @param {string} composition */
+  supplementVersion: (composition) => getSupplementVersion(composition),
+};
+
+/** The saved game */
+export const currentGame = () => GAME;
 
 /** @typedef {ReturnType<typeof currentGame>} GameState */

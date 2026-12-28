@@ -35,6 +35,12 @@ export interface ScenarioOptions {
   winds: "none" | "channelling" | "ploys";
 }
 
+/** An Arcane Magic ploy you drew: its 2D6 roll, and the phase you used it in. */
+export interface DrawnPloy {
+  roll: number;
+  used?: { round: number; opponentTurn: boolean; phaseId: string };
+}
+
 /** Character id → the unit id it has joined (null: on its own). */
 export type CharacterAssignments = Record<string, string | null>;
 

@@ -85,6 +85,7 @@ export const testGame = (over = {}) => ({
   tracked: {},
   uses: {},
   channelling: {},
+  ploys: [],
   unitStatuses: {},
   prayed: null,
   blessingGained: new Set(),

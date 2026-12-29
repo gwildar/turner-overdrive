@@ -5,7 +5,7 @@
  */
 import { RUSES } from "../../data/magic-items/ruses.js";
 import { ruleKey } from "../../utils/rules.js";
-import { casualtiesOf } from "./casualties.js";
+import { armyLeft } from "./casualties.js";
 import { ploysLeft, usesPloys } from "./ploys.js";
 import { rulesOf } from "./characters.js";
 
@@ -117,8 +117,7 @@ export function armySpendables(army, game) {
 }
 
 /** Its units that aren't destroyed @param {Army} army @param {GameState} game */
-const left = (army, game) =>
-  army.units.filter((u) => !casualtiesOf(u, {}, game).destroyed);
+const left = (army, game) => armyLeft(army, game).units;
 
 /**
  * The Wizards with a pool of Channelling dice, and what's left in it; none

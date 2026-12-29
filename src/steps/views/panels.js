@@ -3,7 +3,8 @@
  * in phases.js, in order, and says when it shows at all (shownWhen).
  */
 import { PHASES } from "../../phases.js";
-import { getRound, getScenarioOptions } from "../../state.js";
+import { currentGame, getRound, getScenarioOptions } from "../../state.js";
+import { armyLeft } from "../../core/rules/casualties.js";
 import { hasRule } from "../../utils/rules.js";
 import { hasRuleWith } from "../../core/rules/characters.js";
 import { COMMAND_BUFFS, itemBuffs } from "../../data/buffs.js";
@@ -90,6 +91,19 @@ export const PANELS = {
     }),
 };
 
+/**
+ * Panels with the destroyed units too: where losses are recorded (and taken
+ * back), and the score
+ * @type {Set<import("../../types").PanelId>}
+ */
+const WITH_DESTROYED = new Set([
+  "combat-weapons",
+  "army-status",
+  "losses",
+  "pledges",
+  "scoring",
+]);
+
 /** @param {Step} step */
 const phaseOf = (step) =>
   /** @type {import("../../types").Phase} */ (
@@ -130,13 +144,17 @@ function whenHolds(army, step, when) {
 
 /**
  * Whether this army shows the step: not one it skips, and with something
- * to show if the step says what (no empty Start of Turn)
+ * to show if the step says what (no empty Start of Turn), from the units
+ * it has left
  * @param {Army} army
  * @param {Step} step
  */
 export function stepShown(army, step) {
   if ((army.skipPhases || []).includes(step.id)) return false;
-  return !step.shownWhen || whenHolds(army, step, step.shownWhen);
+  return (
+    !step.shownWhen ||
+    whenHolds(armyLeft(army, currentGame()), step, step.shownWhen)
+  );
 }
 
 /**
@@ -146,8 +164,11 @@ export function stepShown(army, step) {
  * @param {StepInfo} info - the step's chips
  */
 export function renderStepPanels(army, step, info) {
+  const left = armyLeft(army, currentGame());
   return (step.panels ?? [])
-    .filter((p) => !p.when || whenHolds(army, step, p.when))
-    .map((p) => PANELS[p.id](army, step, info))
+    .filter((p) => !p.when || whenHolds(left, step, p.when))
+    .map((p) =>
+      PANELS[p.id](WITH_DESTROYED.has(p.id) ? army : left, step, info),
+    )
     .join("");
 }

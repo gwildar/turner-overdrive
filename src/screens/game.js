@@ -14,6 +14,7 @@ import { PHASE_TEXT } from "./game-header.js";
 import { renderGameHeader, bindGameHeader } from "./game-header.js";
 import { renderReminders, bindReminders } from "./reminders.js";
 import { bindFormationControls } from "../steps/views/formation-controls.js";
+import { armyLeft } from "../core/rules/casualties.js";
 import { stepInfo } from "../core/rules/step-chips.js";
 import { setStepInfo, resetCoverage } from "../core/views/chip-coverage.js";
 import { renderStepPanels, stepShown } from "../steps/views/panels.js";
@@ -120,7 +121,7 @@ export function renderGameScreen(army) {
                 ? `<p class="text-sm text-wh-muted -mt-2 mb-4">${subPhase.pinnedRule}</p>`
                 : ""
             }
-            ${renderReminders(subPhase, army, phase)}
+            ${renderReminders(subPhase, armyLeft(army, currentGame()), phase)}
   
             <!-- Rules -->
             <details class="mb-4">
@@ -158,7 +159,8 @@ export function renderGameScreen(army) {
  * @returns {string}
  */
 function renderPhaseContext(army, phase, subPhase) {
-  const info = stepInfo(army, subPhase.id, phase.id, currentGame());
+  const game = currentGame();
+  const info = stepInfo(armyLeft(army, game), subPhase.id, phase.id, game);
   setStepInfo(info);
   resetCoverage();
   setPanelPhase(phase.id);

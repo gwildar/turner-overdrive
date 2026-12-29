@@ -29,11 +29,9 @@ export function joinedCharacters(army, { keepDestroyed = false }, game) {
     if (!hostId) continue;
     // a unit with no models left: its characters go on alone (the
     // assignment stays, so undoing the losses joins them again)
-    if (!keepDestroyed && unitById.has(hostId)) {
-      const host = /** @type {import("../../types").Unit} */ (
-        unitById.get(hostId)
-      );
-      if (casualtiesOf(host, {}, game).destroyed) continue;
+    if (!keepDestroyed) {
+      const host = unitById.get(hostId);
+      if (!host || casualtiesOf(host, {}, game).destroyed) continue;
     }
     joinedIds.add(charId);
     const char = unitById.get(charId);

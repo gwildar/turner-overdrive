@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.57.2 (2026-12-30)
+
+### Fixes
+
+- A destroyed unit no longer shows in the steps, nor do its special rules (a Stupidity test), and a step with nothing else to show is skipped. It stays, crossed out, where you record losses, so you can bring it back.
+
 ## 5.57.1 (2026-12-28)
 
 ### Fixes

@@ -16,4 +16,5 @@ export const WHATS_NEW = [
  */
 export const WHATS_NEW_FIXES = [
   `Command: a Leadership test you can take once a game (Waaagh!, Primeval Roar) has a Failed button too, so a failed one counts as used.`,
+  `A destroyed unit no longer shows in the steps, nor do its special rules (a Stupidity test), and a step with nothing else to show is skipped. It stays, crossed out, where you record losses, so you can bring it back.`,
 ];

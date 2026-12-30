@@ -78,7 +78,8 @@ export const activeEffects = (game) =>
 export function effectsInPlay(army, game) {
   const slain = (/** @type {string} */ id) => {
     const caster = army.units.find((u) => u.id === id);
-    return Boolean(caster && casualtiesOf(caster, {}, game).destroyed);
+    // (or left out of the army with those destroyed: armyLeft)
+    return !caster || casualtiesOf(caster, {}, game).destroyed;
   };
   return activeEffects(game).filter(
     (e) =>

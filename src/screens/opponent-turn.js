@@ -26,6 +26,7 @@ import {
 } from "../scoring/views/losses.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
 import { setStepInfo, resetCoverage } from "../core/views/chip-coverage.js";
+import { armyLeft } from "../core/rules/casualties.js";
 import { opponentPhaseInfo } from "../core/rules/step-chips.js";
 import { renderUnitsPanel } from "../steps/views/units-panel.js";
 import { renderOpponentMagicPanel } from "../magic/views/magic.js";
@@ -96,7 +97,9 @@ export function renderOpponentTurnScreen(army) {
 function renderOpponentPhaseContext(army, phase) {
   let html = "";
   // your rules and items as chips on your units (the modal shows each)
-  const info = opponentPhaseInfo(army, phase, currentGame());
+  // (the destroyed only where losses are recorded)
+  const left = armyLeft(army, currentGame());
+  const info = opponentPhaseInfo(left, phase, currentGame());
   resetCoverage();
   setPanelPhase(phase.id);
 
@@ -106,7 +109,7 @@ function renderOpponentPhaseContext(army, phase) {
   // spells and the Miscast table are on the combat cards)
   const magic =
     phase.id !== "scoring" && phase.id !== "combat"
-      ? renderOpponentMagicPanel(army, info, {
+      ? renderOpponentMagicPanel(left, info, {
           // Strategy's panel is Movement's (with MR); Shooting's Your Units
           // rows already show it
           showMR: phase.id !== "shooting",
@@ -118,9 +121,9 @@ function renderOpponentPhaseContext(army, phase) {
   if (phase.id === "movement") {
     // the same Max Declarable Charge panel as on your turn, folded away
     setStepInfo(info);
-    html += renderChargeContext(army, { folded: true });
+    html += renderChargeContext(left, { folded: true });
     // charge reactions: Stand & Shoot or Fire & Flee
-    html += renderShootingContext(army, { chargeReaction: true });
+    html += renderShootingContext(left, { chargeReaction: true });
   }
   setStepInfo(info);
   // your units' defences and Ld, and their losses: from magic (hexes,
@@ -136,7 +139,7 @@ function renderOpponentPhaseContext(army, phase) {
     html +=
       renderArmyStatus(army) + renderLossesPanel(army) + renderScoringUI(army);
   // units no panel showed
-  html += renderUnitsPanel(army, info, "Your Units");
+  html += renderUnitsPanel(left, info, "Your Units");
   setStepInfo(null);
   setPanelPhase(null);
 

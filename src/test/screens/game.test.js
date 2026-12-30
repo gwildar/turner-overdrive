@@ -1972,12 +1972,12 @@ describe("Choose & Fight includes Combat Result, Break Test and Pursuit", () => 
     expect(
       getApp().querySelectorAll('[data-info="aid:hold-your-ground"]'),
     ).toHaveLength(1);
-    // the General slain: their crown stays, the aid goes
+    // the General slain: they and their aid go
     const general = defined(army.units.find((u) => u.isGeneral));
     saveUnitStatus(general.id, "destroyed", true);
     renderGameScreen(army);
     expect(link("inspiring-presence")).toBeNull();
-    expect(getApp().querySelector('[title="General"]')).toBeTruthy();
+    expect(getApp().querySelector('main [title="General"]')).toBeNull();
   });
 
   it("shows Leadership next to T and W on each combat card", () => {

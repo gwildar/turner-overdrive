@@ -5,7 +5,7 @@
  */
 import { RUSES } from "../../data/magic-items/ruses.js";
 import { ruleKey } from "../../utils/rules.js";
-import { armyLeft } from "./casualties.js";
+import { armyLeft } from "./army-losses.js";
 import { ploysLeft, usesPloys } from "./ploys.js";
 import { rulesOf } from "./characters.js";
 

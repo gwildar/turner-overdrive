@@ -26,7 +26,7 @@ import {
 } from "../scoring/views/losses.js";
 import { renderSpecialFeaturesTable } from "../widgets/special-features-table.js";
 import { setStepInfo, resetCoverage } from "../core/views/chip-coverage.js";
-import { armyLeft } from "../core/rules/casualties.js";
+import { armyLeft } from "../core/rules/army-losses.js";
 import { opponentPhaseInfo } from "../core/rules/step-chips.js";
 import { renderUnitsPanel } from "../steps/views/units-panel.js";
 import { renderOpponentMagicPanel } from "../magic/views/magic.js";

@@ -30,6 +30,7 @@ const VERSUS = "Lower: the spell is cast. Equal: it's dispelled. Higher:";
 export const RUSES = [
   {
     name: "Ruse: Escapology",
+    whenSlain: "then",
     type: "enchanted-item",
     points: 25,
     singleUse: true,

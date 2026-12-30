@@ -817,6 +817,7 @@ const SUPPLEMENT = {
     {
       id: "infested",
       displayName: "Infested",
+      whenSlain: "then",
       description:
         "When this model loses its last Wound and is removed from play, every unit in base contact (friend or foe) suffers D6 S2 AP -1 hits.",
       phases: ["shoot", "choose-fight"],
@@ -833,6 +834,7 @@ const SUPPLEMENT = {
   magicItems: [
     {
       name: "Von Carstein Ring",
+      whenSlain: "then",
       type: "talisman",
       points: 40,
       effect:

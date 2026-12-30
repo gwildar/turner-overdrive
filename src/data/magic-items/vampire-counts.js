@@ -71,6 +71,7 @@ const ITEMS = [
   },
   {
     name: "Von Carstein Ring",
+    whenSlain: "then",
     singleUse: true,
     type: "talisman",
     points: 40,

@@ -370,6 +370,7 @@ const ITEMS = [
   // Engineering Runes
   {
     name: "Master Rune of Immolation",
+    whenSlain: "then",
     singleUse: true,
     type: "enchanted-item",
     points: 30,

@@ -591,6 +591,7 @@ const ITEMS = [
   },
   {
     name: "Blessing of the Yew",
+    whenSlain: "then",
     aliases: ["Blessings of the Yew"],
     type: "enchanted-item",
     points: 30,

@@ -4,7 +4,7 @@
  */
 import { PHASES } from "../../phases.js";
 import { currentGame, getRound, getScenarioOptions } from "../../state.js";
-import { armyLeft } from "../../core/rules/casualties.js";
+import { armyLeft } from "../../core/rules/army-losses.js";
 import { hasRule } from "../../utils/rules.js";
 import { hasRuleWith } from "../../core/rules/characters.js";
 import { COMMAND_BUFFS, itemBuffs } from "../../data/buffs.js";
@@ -153,7 +153,7 @@ export function stepShown(army, step) {
   if ((army.skipPhases || []).includes(step.id)) return false;
   return (
     !step.shownWhen ||
-    whenHolds(armyLeft(army, currentGame()), step, step.shownWhen)
+    whenHolds(armyLeft(army, currentGame(), step.id), step, step.shownWhen)
   );
 }
 
@@ -164,7 +164,7 @@ export function stepShown(army, step) {
  * @param {StepInfo} info - the step's chips
  */
 export function renderStepPanels(army, step, info) {
-  const left = armyLeft(army, currentGame());
+  const left = armyLeft(army, currentGame(), step.id);
   return (step.panels ?? [])
     .filter((p) => !p.when || whenHolds(left, step, p.when))
     .map((p) =>

@@ -4,7 +4,7 @@
  * slain, fled or fleeing, +50 for the Battle Standard Bearer and +50 for
  * each standard taken as a trophy
  */
-import { joinedCharacters } from "./characters.js";
+import { joinedCharacters, rulesOf } from "./characters.js";
 import { casualtiesOf } from "./casualties.js";
 
 /**
@@ -53,3 +53,34 @@ export function armyLosses(army, game) {
     rows,
   };
 }
+
+/**
+ * Whether a unit has a rule at this step that acts once it's slain (the
+ * Green Knight's roll to be awakened again)
+ * @param {import("../../types").Unit} unit
+ * @param {string} [stepId]
+ */
+const actsWhenSlain = (unit, stepId) =>
+  rulesOf(unit).some(
+    (r) =>
+      r.whenSlain === "after" &&
+      r.phases.some(
+        (p) => (typeof p === "string" ? p : p.subPhaseId) === stepId,
+      ),
+  );
+
+/**
+ * The army without its destroyed units: what a step has to show. Not where
+ * losses are recorded, so one can be taken back
+ * @param {import("../../types").Army} army
+ * @param {import("../../state.js").GameState} game
+ * @param {string} [stepId] - your turn's step: a destroyed unit with a rule
+ *   that still acts then stays
+ * @returns {import("../../types").Army}
+ */
+export const armyLeft = (army, game, stepId) => ({
+  ...army,
+  units: army.units.filter(
+    (u) => !casualtiesOf(u, {}, game).destroyed || actsWhenSlain(u, stepId),
+  ),
+});

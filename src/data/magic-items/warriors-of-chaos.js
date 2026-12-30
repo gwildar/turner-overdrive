@@ -513,6 +513,7 @@ const ITEMS = [
   // ─── gifts-of-nurgle ─────────────────────────────
   {
     name: `Nurgling Infestation`,
+    whenSlain: "then",
     type: "enchanted-item",
     points: 45,
     effect: `Great Unclean One only. Whilst engaged in combat, this model may make an additional D6 attacks. These attacks are resolved at Initiative 2, with a Weapon Skill and Strength of 2, and with an AP of -. Additionally, when this model loses its last Wound, place a Nurgling Swarm of D3 models so that each model is within 3" of this model before removing this model from play. Note that these Nurgling Swarms are not worth any Victory Points.`,

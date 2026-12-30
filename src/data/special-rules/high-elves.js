@@ -52,6 +52,7 @@ const RULES = [
   {
     id: "from the ashes",
     displayName: "From The Ashes",
+    whenSlain: "then",
     description:
       "When a Flamespyre Phoenix loses its last Wound, roll a D6: 1-2 removed; 3-5 explodes (D6 S3 AP-1 Flaming hits to enemies in base contact) then removed; 6 reborn, recovers D3 Wounds.",
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],

@@ -9,6 +9,7 @@ import { takeUnitChips } from "../../core/views/chip-coverage.js";
 import { renderPanel } from "../../widgets/render.js";
 import { buildDefensiveStatsEntries } from "../rules/your-units-data.js";
 import { roleTags } from "../../utils/roles.js";
+import { destroyedLast, destroyedRow } from "./destroyed-row.js";
 import { defenceBadges, defenceValue } from "./defence.js";
 import {
   aidLinesOf,
@@ -72,17 +73,20 @@ const defences = (p, c, extra = "") => ({
  * @returns {import("../../widgets/types").RowView}
  */
 function joinedRow(ctx, c) {
-  return {
+  const head = {
     unitId: c.id,
     name: `${c.name}${c.mount ? ` (${c.mount})` : ""}`,
     icons: iconsOf(ctx, c.id),
+  };
+  if (c.casualties?.destroyed)
+    return destroyedRow(head, c.casualties, ctx.units.get(c.id), {
+      character: true,
+    });
+  return {
+    ...head,
     pills: c.ld ? [ldPill(c.ld, null, c.was?.ld)] : [],
     lines: [
-      defences(
-        c,
-        c.casualties,
-        c.casualties?.destroyed ? "" : lookOutSirBadge(c.lookOutSir),
-      ),
+      defences(c, c.casualties, lookOutSirBadge(c.lookOutSir)),
       ...aidLinesOf(ctx, c.id),
     ],
     chips: [],
@@ -95,7 +99,36 @@ function joinedRow(ctx, c) {
         ]
       : [],
     joined: [],
-    ...(c.casualties?.destroyed ? { struck: true } : {}),
+  };
+}
+
+/**
+ * A unit's row, its joined characters after it
+ * @param {import("./card-context.js").CardContext} ctx
+ * @param {import("../types").DefensiveRow} r
+ * @returns {import("../../widgets/types").RowView}
+ */
+function unitRow(ctx, r) {
+  const head = {
+    unitId: r.id,
+    ...unitNameParts(r),
+    icons: iconsOf(ctx, r.id),
+  };
+  if (r.casualties?.destroyed)
+    return destroyedRow(head, r.casualties, ctx.units.get(r.id));
+  return {
+    ...head,
+    pills: [ldPill(r.ld, r.ldWithRanks, r.was?.ld)],
+    // the aids it lends on lines of their own, as on the combat cards
+    lines: [defences(r, r.casualties), ...aidLinesOf(ctx, r.id)],
+    chips: takeUnitChips(r.id),
+    bands: [
+      ...effectsBand(ctx, [r.id, ...(r.chars ?? []).map((c) => c.id)]),
+      ...(r.casualties
+        ? [casualtyBand(r.id, r.casualties, { context: "shooting" })]
+        : []),
+    ],
+    joined: (r.chars || []).map((c) => joinedRow(ctx, c)),
   };
 }
 
@@ -120,23 +153,7 @@ export function defensiveView(
     colour: "phase",
     title: "Your Units",
     intro: `<p class="text-xs text-wh-muted pt-2">${intro}</p>`,
-    rows: rows.map((r) => ({
-      unitId: r.id,
-      ...unitNameParts(r),
-      icons: iconsOf(ctx, r.id),
-      pills: [ldPill(r.ld, r.ldWithRanks, r.was?.ld)],
-      // the aids it lends on lines of their own, as on the combat cards
-      lines: [defences(r, r.casualties), ...aidLinesOf(ctx, r.id)],
-      chips: takeUnitChips(r.id),
-      bands: [
-        ...effectsBand(ctx, [r.id, ...(r.chars ?? []).map((c) => c.id)]),
-        ...(r.casualties
-          ? [casualtyBand(r.id, r.casualties, { context: "shooting" })]
-          : []),
-      ],
-      joined: (r.chars || []).map((c) => joinedRow(ctx, c)),
-      ...(r.casualties?.destroyed ? { struck: true } : {}),
-    })),
+    rows: destroyedLast(rows).map((r) => unitRow(ctx, r)),
   };
 }
 

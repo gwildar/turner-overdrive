@@ -324,6 +324,7 @@ const RULES = [
   {
     id: "miner's cart",
     displayName: "Miner's Cart",
+    whenSlain: "then",
     phases: [
       { subPhaseId: "shoot", yourTurnOnly: true },
       { subPhaseId: "declare-charges", opponentOnly: true },

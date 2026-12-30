@@ -498,6 +498,7 @@ const RULES = [
   {
     id: "timmm-berrr!",
     displayName: "Timmm-berrr!",
+    whenSlain: "then",
     aliases: ["timmm-berr!"],
     description:
       "When a behemoth is slain, roll off to determine fall direction. Units in base contact in that arc suffer D6 hits at model's S with AP -1.",

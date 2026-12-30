@@ -126,7 +126,9 @@ export function casualtyBand(
     counters,
     controls: [
       ...tracked.controls,
-      ...(character ? [] : [toggle("fleeing", "Fleeing", c.fleeing, "warn")]),
+      ...(character || c.destroyed
+        ? []
+        : [toggle("fleeing", "Fleeing", c.fleeing, "warn")]),
       toggle(
         "destroyed",
         character || c.kind === "wounds" ? "Slain" : "Destroyed",

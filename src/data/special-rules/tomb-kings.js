@@ -150,6 +150,7 @@ const RULES = [
   {
     id: "curse of the necropolis",
     displayName: "Curse of the Necropolis",
+    whenSlain: "then",
     description:
       "When this model loses its final Wound to an enemy attack, the enemy unit that dealt the killing blow must immediately take a Leadership test. If failed, that unit suffers D3 Strength 2 hits with AP −.",
     phases: ["choose-fight"],
@@ -198,6 +199,7 @@ const RULES = [
   {
     id: "scarab prince",
     displayName: "Scarab Prince",
+    whenSlain: "then",
     description:
       'When Apophas loses his last Wound, every enemy unit within 2D6" suffers 2D6 S2 AP -1 hits.',
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],

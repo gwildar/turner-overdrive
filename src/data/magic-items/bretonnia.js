@@ -120,6 +120,7 @@ const ITEMS = [
   },
   {
     name: "Grail Pendant",
+    whenSlain: "then",
     singleUse: true,
     type: "talisman",
     points: 40,

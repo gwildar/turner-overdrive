@@ -71,6 +71,7 @@ const RULES = [
   {
     id: "infested",
     displayName: "Infested",
+    whenSlain: "then",
     description:
       "When this model loses its last Wound, every unit in base contact (friend or foe) suffers D6 S2 AP -1 hits.",
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],

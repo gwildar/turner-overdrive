@@ -120,6 +120,7 @@ const RULES = [
   {
     id: "guardian of the sacred sites",
     displayName: "Guardian of the Sacred Sites",
+    whenSlain: "after",
     description:
       "Not deployed. Each Start of Turn he is off the battlefield, roll D6: 3+ awakens him (automatic from round 5).",
     phases: [
@@ -147,6 +148,7 @@ const RULES = [
   {
     id: "aura of the fay",
     displayName: "Aura of the Fay",
+    whenSlain: "after",
     description:
       "When slain he is removed but may be awakened again with Guardian of the Sacred Sites, at a cumulative -1 to the roll and -1 Wounds characteristic (min 1) each time. The enemy only scores Victory Points for him the first time.",
     phases: ["start-of-turn"],

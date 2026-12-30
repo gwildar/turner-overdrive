@@ -171,15 +171,3 @@ function unitStrengthLeft(unit, left, companionsLeft) {
   const first = (unit.unitStrength ?? 0) - all;
   return (left > 0 ? first : 0) + companionsLeft * per;
 }
-
-/**
- * The army without its destroyed units: what a step has to show. Not where
- * losses are recorded, so one can be taken back
- * @param {import("../../types").Army} army
- * @param {import("../../state.js").GameState} game
- * @returns {import("../../types").Army}
- */
-export const armyLeft = (army, game) => ({
-  ...army,
-  units: army.units.filter((u) => !casualtiesOf(u, {}, game).destroyed),
-});

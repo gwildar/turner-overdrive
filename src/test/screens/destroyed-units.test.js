@@ -8,8 +8,12 @@ import { defined } from "../typed.js";
 import { loadStoredArmy } from "../../army.js";
 import { joinedCharacters } from "../../core/rules/characters.js";
 import { displayUnitName } from "../../utils/unit-name.js";
-import { armyLeft } from "../../core/rules/casualties.js";
+import { armyLeft } from "../../core/rules/army-losses.js";
 import { effectsInPlay } from "../../core/rules/effects.js";
+import { combatView } from "../../combat/views/combat-card.js";
+import { defensiveView } from "../../combat/views/your-units.js";
+import { findMagicItem } from "../../data/magic-items.js";
+import { findRule } from "../../data/special-rules.js";
 import { getAllSubPhases, PHASES } from "../../phases.js";
 import { renderGameScreen } from "../../screens/game.js";
 import { renderOpponentTurnScreen } from "../../screens/opponent-turn.js";
@@ -17,6 +21,7 @@ import { stepShown } from "../../steps/views/panels.js";
 import {
   currentGame,
   saveActiveEffects,
+  saveCasualties,
   saveCharacterAssignments,
   saveIsOpponentTurn,
   savePhaseIndex,
@@ -142,5 +147,110 @@ describe("a destroyed unit", () => {
     for (const { subPhase } of steps)
       if (shown(subPhase.id)) expect(step(subPhase.id)).toBeTruthy();
     for (const p of PHASES) expect(phase(p.id)).toBeTruthy();
+  });
+});
+
+describe("a destroyed unit's card", () => {
+  const go = (/** @type {string} */ id) => {
+    savePhaseIndex(steps.findIndex((s) => s.subPhase.id === id));
+    renderGameScreen(army());
+  };
+  /** The rows of the Combat Units panel, in order */
+  const cards = () => defined(combatView(army())).rows;
+  const labels = (/** @type {import("../../widgets/types").RowView} */ row) =>
+    row.bands.flatMap((b) =>
+      b.kind === "controls" ? b.controls.map((c) => c.label) : [],
+    );
+
+  it("is its name and losses, after the living, and full again when undone", () => {
+    const { id } = crossbows();
+    const before = cards();
+    destroy(id);
+    const card = defined(cards().at(-1));
+    expect(card.unitId).toBe(id);
+    expect(card.struck).toBe(true);
+    expect([card.pills, card.lines, card.joined]).toEqual([[], [], []]);
+    expect(card.bands.map((b) => b.kind)).toEqual(["controls"]);
+    expect(labels(card)).toContain("Destroyed");
+    expect(labels(card)).not.toContain("Fleeing");
+    expect(labels(card)).not.toContain("Disrupted");
+    destroy(id, false);
+    expect(cards()).toEqual(before);
+  });
+
+  it("its last model lost: + on the card brings it back", () => {
+    const { id } = crossbows();
+    const strength = defined(army().units.find((u) => u.id === id)).strength;
+    saveCasualties(id, defined(strength));
+    go("choose-fight");
+    const plus = () =>
+      /** @type {HTMLButtonElement} */ (
+        defined(
+          getApp().querySelector(
+            `[data-casualty-unit="${id}"][data-delta="-1"]`,
+          ),
+        )
+      );
+    expect(defined(cards().at(-1)).unitId).toBe(id);
+    plus().click();
+    expect(defined(cards().find((c) => c.unitId === id)).struck).toBeFalsy();
+  });
+
+  it("a slain character's part is short; its unit's stays full", () => {
+    const boss = defined(army().units.find((u) => u.category === "characters"));
+    const { id } = crossbows();
+    saveCharacterAssignments({ [boss.id]: id });
+    destroy(boss.id);
+    const card = defined(cards().find((c) => c.unitId === id));
+    expect(card.struck).toBeFalsy();
+    expect(card.lines.length).toBeGreaterThan(0);
+    const [slain] = card.joined;
+    expect(slain.struck).toBe(true);
+    expect(slain.lines).toEqual([]);
+    expect(labels(slain)).toContain("Slain");
+  });
+
+  it("is short, and last, on Your Units too", () => {
+    const { id } = crossbows();
+    destroy(id);
+    const card = defined(defined(defensiveView(army())).rows.at(-1));
+    expect(card.unitId).toBe(id);
+    expect([card.pills, card.lines]).toEqual([[], []]);
+  });
+
+  it("keeps what acts as it dies: a rule, and an item", () => {
+    const u = defined(army().units.find((x) => x.category === "characters"));
+    const phoenix = {
+      ...u,
+      specialRules: [defined(findRule("from the ashes", null))],
+      magicItems: [defined(findMagicItem("Grail Pendant"))],
+    };
+    destroy(u.id);
+    const row = defined(
+      defined(combatView({ ...army(), units: [phoenix] })).rows[0],
+    );
+    const text = row.bands
+      .flatMap((b) => (b.kind === "lines" ? b.lines : []))
+      .map((l) => l.text)
+      .join(" ");
+    expect(text).toContain("From The Ashes");
+    expect(text).toContain("6 reborn");
+    expect(text).toContain("Grail Pendant");
+  });
+});
+
+describe("a slain Green Knight", () => {
+  it("keeps the steps that awaken him, and no others", () => {
+    loadArmy("bretonnian-exiles");
+    startGame(army());
+    const knight = defined(
+      army().units.find((u) => u.name === "The Green Knight"),
+    );
+    destroy(knight.id);
+    expect(shown("start-of-turn")).toBe(true);
+    for (const s of ["start-of-turn", "compulsory-moves"])
+      expect(step(s), s).toContain("The Green Knight");
+    for (const s of ["rally", "declare-charges", "shoot"])
+      expect(step(s), s).not.toContain("The Green Knight");
   });
 });

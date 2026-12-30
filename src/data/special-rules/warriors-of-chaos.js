@@ -108,6 +108,7 @@ const RULES = [
   {
     id: "explosive demise",
     displayName: "Explosive Demise",
+    whenSlain: "then",
     description:
       'When this model loses its last Wound, before it is removed from play, every unit (friend or foe) within 6" suffers D6 Strength 5 hits, each with AP -2.',
     phases: ["choose-fight"],

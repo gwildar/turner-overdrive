@@ -3,6 +3,13 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.57.3 (2026-12-30)
+
+### Fixes
+
+- The Green Knight, once slain, has his reminders to come back again: 5.57.2 had hidden them.
+- A destroyed unit's card is short, and below the rest: its name, its losses and the points it gives away. What acts as it dies (a phoenix's rebirth, a Grail Pendant) stays on it.
+
 ## 5.57.2 (2026-12-30)
 
 ### Fixes

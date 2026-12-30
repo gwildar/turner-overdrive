@@ -92,6 +92,9 @@ export interface SpecialRule {
   icon?: string;
   /** Its chip's colour, a Tailwind text class (Terror red) */
   tint?: string;
+  /** It acts as its model loses its last Wound ("then"), or from then on, at
+   * its steps too ("after"): a destroyed unit still shows it */
+  whenSlain?: "then" | "after";
   /** Easy to forget and costly: its text shows under the chips too */
   mustNotMiss?: true;
   /** A General of these units (by unit key) has no Inspiring Presence
@@ -318,6 +321,8 @@ export interface MagicItem {
   name: string;
   /** What it changes on its bearer for the rest of the game */
   tracks?: Tracks;
+  /** It acts as its bearer loses their last Wound: shown when they're slain */
+  whenSlain?: "then";
   /** Has a use to spend, but isn't gone after it (Helm of Courage) */
   oncePerGame?: true;
   /** Its armour value (armourBase) can't be improved: a shield adds nothing */

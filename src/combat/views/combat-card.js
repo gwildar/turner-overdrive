@@ -2,6 +2,7 @@
  * The Combat Units panel: a card per unit, with its weapons, command,
  * banners, controls, rules and spells, and its joined characters
  */
+import { destroyedLast, destroyedRow } from "./destroyed-row.js";
 import { gazeInCombat } from "../../core/rules/table-rolls.js";
 import { spendablesFor } from "../../core/rules/spendables.js";
 import { useControl, usedText } from "../../core/views/spend-control.js";
@@ -521,9 +522,24 @@ function charRow(ctx, ch, hostId) {
         : []),
     ],
     joined: [],
-    ...(ch.casualties?.destroyed ? { struck: true } : {}),
   };
 }
+
+/**
+ * A joined character on its unit's card: short once it's slain
+ * @param {import("./card-context.js").CardContext} ctx
+ * @param {import("../types").JoinedCharacterProfile} ch
+ * @param {string} hostId - the unit it has joined
+ */
+const joinedRow = (ctx, ch, hostId) =>
+  ch.id && ch.casualties?.destroyed
+    ? destroyedRow(
+        { unitId: ch.id, name: ch.name, icons: roleTagsFor(ctx, ch.id) },
+        ch.casualties,
+        ctx.units.get(ch.id),
+        { character: true },
+      )
+    : charRow(ctx, ch, hostId);
 
 /**
  * How a unit fights: its weapons (with Impact Hits and Stomp under them),
@@ -575,6 +591,22 @@ function fightBands(r, { rows, linked, owner }) {
 }
 
 /**
+ * A card's name, model count and role icons
+ * @param {import("./card-context.js").CardContext} ctx
+ * @param {import("../types").CombatCard} r
+ */
+const headOf = (ctx, r) => ({
+  unitId: r.unitId ?? `card:${r.unitName}`,
+  ...unitNameParts({
+    name: r.unitName,
+    strength: r.strength,
+    mount: r.mount,
+    customName: r.customName,
+  }),
+  icons: roleTagsFor(ctx, r.unitId ?? ""),
+});
+
+/**
  * One unit's combat card: its head (name, CR and Ld, defences, command,
  * what it lends, banners), its controls, weapons and rules, then any
  * joined characters
@@ -583,6 +615,9 @@ function fightBands(r, { rows, linked, owner }) {
  * @returns {import("../../widgets/types").RowView}
  */
 function cardRow(ctx, r) {
+  const head = headOf(ctx, r);
+  if (r.casualties?.destroyed)
+    return destroyedRow(head, r.casualties, ctx.units.get(head.unitId));
   const rows = collectWeaponRows(r);
   const linked = linkedNames(rows, r.bannerNames);
   const owner = plainLabel({
@@ -594,14 +629,7 @@ function cardRow(ctx, r) {
   const cr = crPill(r);
   const chars = r.assignedCharProfiles || [];
   return {
-    unitId: r.unitId ?? `card:${r.unitName}`,
-    ...unitNameParts({
-      name: r.unitName,
-      strength: r.strength,
-      mount: r.mount,
-      customName: r.customName,
-    }),
-    icons: roleTagsFor(ctx, r.unitId ?? ""),
+    ...head,
     pills: [
       ...(cr ? [cr] : []),
       ...(r.ld ? [ldPill(r.ld, r.ldWithRanks, r.was?.ld)] : []),
@@ -629,8 +657,7 @@ function cardRow(ctx, r) {
       ...spellBands(ctx, r.spells, r.castingExtras, r.unitId),
       ...footerBands(r, linked),
     ],
-    joined: chars.map((ch) => charRow(ctx, ch, r.unitId ?? "")),
-    ...(r.casualties?.destroyed ? { struck: true } : {}),
+    joined: chars.map((ch) => joinedRow(ctx, ch, r.unitId ?? "")),
   };
 }
 
@@ -649,7 +676,7 @@ export function combatView(army) {
   return {
     colour: "combat",
     title: "Combat Units",
-    rows: cards.map((r) => cardRow(ctx, r)),
+    rows: destroyedLast(cards).map((r) => cardRow(ctx, r)),
   };
 }
 

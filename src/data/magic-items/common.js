@@ -875,6 +875,7 @@ const ITEMS = [
   },
   {
     name: "Collar of Shapesh",
+    whenSlain: "then",
     singleUse: true,
     type: "talisman",
     points: 25,

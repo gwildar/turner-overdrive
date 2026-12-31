@@ -175,25 +175,30 @@ function sidePanel(side, n) {
  */
 function chargePanel(sides, charge, answer) {
   const canDuel = sides.every((s) => s.options.duellists.length > 0);
+  const canRefuse = sides.some((s) => s.options.mayRetire.length > 0);
   /** @param {"duellist" | "retired"} what @param {string[]} labels */
   const duellists = (what, labels) =>
     sides
       .map(({ options, choice }, n) =>
-        pickList(
-          labels[n],
-          `data-side="${n}" data-pick="${what}"`,
-          [
-            ...(what === "retired"
-              ? [{ value: "", label: "No one", chosen: !choice.retired }]
-              : []),
-            ...options.duellists.map((d) => ({
-              value: d.id,
-              label: d.name,
-              chosen: choice[what] === d.id,
-            })),
-          ],
-          { always: true },
-        ),
+        what === "retired" && !options.mayRetire.length
+          ? ""
+          : pickList(
+              labels[n],
+              `data-side="${n}" data-pick="${what}"`,
+              [
+                ...(what === "retired"
+                  ? [{ value: "", label: "No one", chosen: !choice.retired }]
+                  : []),
+                ...options[what === "retired" ? "mayRetire" : "duellists"].map(
+                  (d) => ({
+                    value: d.id,
+                    label: d.name,
+                    chosen: choice[what] === d.id,
+                  }),
+                ),
+              ],
+              { always: true },
+            ),
       )
       .join("");
   return panel(
@@ -219,11 +224,13 @@ function chargePanel(sides, charge, answer) {
               ["none", "None"],
               ["accepted", "Accepted"],
               ["refused", "Refused"],
-            ]).map(([id, label]) => ({
-              hooks: `data-challenge="${id}"`,
-              label,
-              on: answer === id,
-            })),
+            ])
+              .filter(([id]) => id !== "refused" || canRefuse)
+              .map(([id, label]) => ({
+                hooks: `data-challenge="${id}"`,
+                label,
+                on: answer === id,
+              })),
           )
         : "",
       canDuel && answer === "accepted"
@@ -272,11 +279,9 @@ function oddsPanel({ win, draw, lose, theyBreak, youBreak, wounds }) {
     ["Lose", "text-wh-phase-shooting"],
   ];
   return `
-    <section class="sticky bottom-0 z-10 bg-wh-surface border-t-2 border-wh-accent px-3 py-3 mb-4" data-odds aria-live="polite">
       <div class="flex justify-between text-center">${big.map(([label, colour], k) => `<div class="flex-1"><div class="text-sm text-wh-muted">${label}</div> <div class="text-2xl font-bold ${colour}">${shown[k]}</div></div>`).join(" ")}</div>
       <p class="text-sm text-wh-text text-center mt-1">They break ${percent(theyBreak)} · You break ${percent(youBreak)}</p>
-      <p class="text-sm text-wh-muted text-center">Wounds: ${wounds[0].toFixed(1)} dealt, ${wounds[1].toFixed(1)} taken</p>
-    </section>`;
+      <p class="text-sm text-wh-muted text-center">Wounds: ${wounds[0].toFixed(1)} dealt, ${wounds[1].toFixed(1)} taken</p>`;
 }
 
 /**
@@ -284,9 +289,10 @@ function oddsPanel({ win, draw, lose, theyBreak, youBreak, wounds }) {
  * @param {[SideView, SideView]} sides
  */
 function notCounted(sides) {
+  const never = `<p class="text-sm text-wh-muted px-3 mt-2">Spells, prayers and abilities used earlier in the turn aren't in the fight.</p>`;
   const count = sides.reduce((n, s) => n + s.made.notCounted.length, 0);
   if (!count)
-    return `<p class="text-sm text-wh-muted px-3">All rules counted.</p>`;
+    return `<p class="text-sm text-wh-muted px-3">All rules counted.</p>${never}`;
   const lists = sides.map(({ army, made, choice }) => {
     if (!made.notCounted.length) return "";
     const unit = army.units.find((u) => u.id === choice.unitId);
@@ -303,18 +309,27 @@ function notCounted(sides) {
     `Not counted: ${count} rule${count === 1 ? "" : "s"}`,
     lists.join(""),
     { cls: "", key: "not-counted" },
-  )}</div>`;
+  )}</div>${never}`;
 }
 
+/** The screen's frame: the odds have an element of their own, so a screen
+ * reader hears each change to them */
+export const oddsFrame = () => `
+  <div id="odds-setup"></div>
+  <section class="sticky bottom-0 z-10 bg-wh-surface border-t-2 border-wh-accent px-3 py-3 mb-4" data-odds aria-live="polite"></section>
+  <div id="odds-left-out"></div>`;
+
 /**
+ * What goes in the frame's parts
  * @param {[SideView, SideView]} sides - yours first
  * @param {{ charge: Charge, answer: Answer, odds: import("../types").Odds }} fight
  */
-export const oddsHtml = (sides, { charge, answer, odds }) =>
-  [
+export const oddsParts = (sides, { charge, answer, odds }) => ({
+  setup: [
     sidePanel(sides[0], 0),
     sidePanel(sides[1], 1),
     chargePanel(sides, charge, answer),
-    oddsPanel(odds),
-    notCounted(sides),
-  ].join("");
+  ].join(""),
+  odds: oddsPanel(odds),
+  leftOut: notCounted(sides),
+});

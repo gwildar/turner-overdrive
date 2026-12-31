@@ -6,8 +6,11 @@ import { importArmy, loadStoredArmy } from "../../army.js";
 import * as Nav from "../../navigate.js";
 import { loadOpponent, saveOpponent } from "../../opponent.js";
 import { renderChargeOddsScreen } from "../../screens/charge-odds.js";
+import { installInfoModal } from "../../tools/info-sheet.js";
+import { registerChip } from "../../widgets/chip.js";
 import { wholePercents } from "../../fight/views/odds-view.js";
 import { renderArmySummary } from "../../screens/setup.js";
+import { KEYS, save } from "../../state/storage.js";
 import { saveCharacterAssignments, saveFormationWidth } from "../../state.js";
 import { getApp } from "../helpers.js";
 
@@ -86,6 +89,14 @@ describe("the opponent's list", () => {
     tap("#change-opponent-btn");
     await vi.waitFor(() => find(getApp(), "#file-input"));
     expect(await loadOpponent()).toBeNull();
+  });
+
+  it("with no units is refused, and one saved before is asked for again", async () => {
+    const empty = { ...list("warriors-of-chaos.bb.json"), units: [] };
+    await expect(saveOpponent(empty)).rejects.toThrow(/no units/);
+    save(KEYS.opponentList, { file: empty });
+    await open();
+    expect(getApp().querySelector("#file-input")).not.toBeNull();
   });
 
   it("can't put its own HTML on the page", async () => {
@@ -211,6 +222,47 @@ describe("the fight", () => {
     expect(contact(1)).toBe(before);
   });
 
+  it.each([
+    ["a button", '[data-side="0"][data-near="bsbNear"]'],
+    ["a step", '[data-counter="1-width"] [data-step="1"]'],
+  ])("keeps your place on %s, and the odds' own element", async (_, at) => {
+    await start();
+    const odds = find(getApp(), "[data-odds]");
+    find(getApp(), at).focus();
+    tap(at);
+    expect(document.activeElement).toBe(find(getApp(), at));
+    expect(find(getApp(), "[data-odds]")).toBe(odds);
+  });
+
+  it("keeps your place on a list", async () => {
+    await start();
+    pick(1, "unit").focus();
+    choose(pick(1, "unit"), "Chaos Knight");
+    expect(document.activeElement).toBe(pick(1, "unit"));
+  });
+
+  it("a character alone can accept a challenge, not refuse it", async () => {
+    await start();
+    choose(pick(0, "unit"), "Paladin");
+    choose(pick(1, "unit"), "Exalted Champion");
+    expect(getApp().querySelector('[data-challenge="accepted"]')).not.toBe(
+      null,
+    );
+    expect(getApp().querySelector('[data-challenge="refused"]')).toBe(null);
+    // their unit has a champion who can hide in it
+    choose(pick(1, "unit"), "Chaos Marauders");
+    tap('[data-challenge="refused"]');
+    expect(getApp().querySelector('[data-side="0"][data-pick="retired"]')).toBe(
+      null,
+    );
+    expect(pick(1, "retired").value).not.toBe("");
+  });
+
+  it("says that spells and the like aren't in the fight", async () => {
+    await start();
+    expect(text()).toContain("Spells, prayers");
+  });
+
   it("a challenge: only those who can fight one, and only if both sides can", async () => {
     await start();
     tap('[data-challenge="accepted"]');
@@ -268,4 +320,23 @@ it.each([
 
 it("the army summary has a button to it", () => {
   expect(renderArmySummary(yourArmy())).toContain("charge-odds-btn");
+});
+
+it("a rule's sheet shows its name as text, whatever a list wrote in it", () => {
+  installInfoModal();
+  registerChip({
+    key: "rule:frenzy:test",
+    name: `Frenzy (<img src="x" class="bad">)`,
+    kind: "rule",
+    text: "",
+    units: [],
+    table: null,
+    inline: false,
+  });
+  getApp().innerHTML = `<button data-info="rule:frenzy:test">Frenzy</button>`;
+  tap("[data-info]");
+  expect(document.querySelector("#info-sheet-title")?.textContent).toContain(
+    "Frenzy (",
+  );
+  expect(document.querySelector(".bad")).toBeNull();
 });

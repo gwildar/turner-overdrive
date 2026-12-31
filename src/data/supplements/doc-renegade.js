@@ -1387,6 +1387,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Skull Totem",
+      fight: { when: "charging", ap: 1, rerollWounds: "ones" },
       type: "banner",
       points: 50,
       effect:

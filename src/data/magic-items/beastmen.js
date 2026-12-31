@@ -293,6 +293,7 @@ const ITEMS = [
   },
   {
     name: "Crown of Horns",
+    fight: "left out",
     // shown with the holder's special rules
     gainsRules: ["stubborn"],
     type: "enchanted-item",
@@ -474,6 +475,7 @@ const ITEMS = [
   // ─── chaos-mutations ─────────────────────────────
   {
     name: `Crown of Horns (Beastmen)`,
+    fight: "left out",
     type: "enchanted-item",
     points: 45,
     effect: `Characters only. This character and any unit they have joined gains the Stubborn special rule.`,

@@ -19,7 +19,8 @@ import { resultOf } from "./result.js";
 
 /**
  * A squad's models that can still strike: slain ones came off the end of
- * the fighting rank, so those out of contact go first, then those behind
+ * the first fighting rank, those out of contact before the rest; then the
+ * second goes, then those behind. Apart: they fight, but touch no enemy
  * @param {Squad} squad
  * @param {import("./standing.js").Now} now
  */
@@ -27,9 +28,13 @@ function strikers(squad, now) {
   if (!fights(squad, now)) return { contact: 0, apart: 0, support: 0 };
   const rank = Math.max(0, squad.front - now.lost);
   const contact = Math.min(squad.contact, rank);
-  const thinned = Math.max(0, now.lost - squad.front);
-  const support = Math.max(0, (squad.support ?? 0) - thinned);
-  return { contact, apart: rank - contact, support };
+  const { second = 0, support = 0 } = squad;
+  const past = Math.max(0, now.lost - squad.front);
+  return {
+    contact,
+    apart: rank - contact + Math.max(0, second - past),
+    support: Math.max(0, support - Math.max(0, past - second)),
+  };
 }
 
 /**
@@ -57,6 +62,11 @@ function attacksOf(squad, strike, now, d) {
  */
 const placeOf = (fight, squad) => (fight.duel && squad.duels ? "duel" : "rest");
 
+/** Whether a duellist has no one left to strike: its attacks are lost
+ * @param {Fight} fight @param {0 | 1} n - whose @param {"duel" | "rest"} at */
+const isLost = (fight, n, at) =>
+  at === "duel" && !hasDuellist(fight, n ? 0 : 1);
+
 /** @param {Fight} fight @param {0 | 1} n */
 const hasDuellist = (fight, n) =>
   fight.sides[n].squads.some((s, k) => s.duels && fight.now[n][k].left > 0);
@@ -76,7 +86,8 @@ function autoHits(fight, n, which) {
     let attacks = 0;
     for (let m = 0; m < contact; m++) attacks += rollExpr(from.hits, fight.d);
     const at = placeOf(fight, squad);
-    if (attacks) strikeAt(fight, { n, at, strike, attacks });
+    if (attacks && !isLost(fight, n, at))
+      strikeAt(fight, { n, at, strike, attacks });
   });
 }
 
@@ -100,7 +111,8 @@ function batchesAt(fight, i) {
         if (initiativeOf(strike, side) !== i) continue;
         const attacks = attacksOf(squad, strike, fight.now[n][k], fight.d);
         const at = placeOf(fight, squad);
-        if (attacks) batches.push({ n, at, strike, attacks });
+        if (attacks && !isLost(fight, n, at))
+          batches.push({ n, at, strike, attacks });
       }
     });
   }

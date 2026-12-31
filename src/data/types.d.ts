@@ -367,6 +367,10 @@ export interface FightEffect {
   woundsOn?: number;
   /** The rank behind makes supporting attacks */
   supports?: true;
+  /** The second rank is a fighting rank too (Press of Battle) */
+  press?: true;
+  /** Weapons it may Parry with, beside a hand weapon and shield */
+  parries?: string[];
   /** A weapon's: what of its profile counts only in a turn it charged */
   charging?: ("s" | "ap" | "bane")[];
   /** The unit's: see Side in src/fight/types.d.ts */
@@ -377,6 +381,8 @@ export interface FightEffect {
   steadies?: "param";
   fear?: true;
   terror?: true;
+  /** Fear, or Terror for a unit that causes Fear already */
+  moreFear?: true;
   fearless?: true;
   rerollFear?: true;
   warband?: true;
@@ -384,9 +390,13 @@ export interface FightEffect {
   flammable?: true;
   /** It has no use of the General's Leadership or the Battle Standard */
   leaderless?: true;
+  /** It isn't Undisciplined, though its troop type is */
+  disciplined?: true;
 }
 
-export type Fight = FightEffect | FightEffect[] | "none";
+/** "none": nothing the odds need; "left out": it matters, and they say that
+ * they leave it out */
+export type Fight = FightEffect | FightEffect[] | "none" | "left out";
 
 export interface MagicItem {
   name: string;

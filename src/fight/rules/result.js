@@ -29,7 +29,7 @@ function ownScore(fight, n) {
     Math.min(fight.overkill[n], MAX_OVERKILL) +
     rankBonusOf(fight, n) +
     banners +
-    (side.closeOrder && unitStrengthOf(fight, n, "unit") >= 10 ? 1 : 0)
+    (side.closeOrder && unitStrengthOf(fight, n) >= 10 ? 1 : 0)
   );
 }
 
@@ -99,16 +99,21 @@ function fateOf(fight, n, by) {
   crumble(fight, n, by);
   if (isOver(fight, n)) return "destroyed";
   if (side.holds === "unbreakable") return "gives ground";
+  // those who cause Fear aren't troubled by Terror
+  const shaken =
+    fight.sides[winner].terrifies && !side.fear && !side.terror ? 1 : 0;
   const outcome =
     side.holds === "stubborn"
       ? "falls back"
       : breakTest(
           {
-            ld: leadershipOf(fight, n) - (fight.sides[winner].terror ? 1 : 0),
+            ld: leadershipOf(fight, n) - shaken,
             by,
             outnumbered:
               unitStrengthOf(fight, winner) > 2 * unitStrengthOf(fight, n),
-            reroll: side.reroll,
+            reroll:
+              side.reroll ||
+              side.squads.some((s, k) => s.bsb && fights(s, fight.now[n][k])),
           },
           fight.d,
         );

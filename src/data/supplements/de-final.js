@@ -82,6 +82,7 @@ const LASH_AND_BUCKLER = {
   ap: "-1",
   rules: ["Armour Bane (1)", "Fight In Extra Rank"],
   notes: ["Counts as a hand weapon and a shield, and may Parry."],
+  fight: { parries: ["lash & buckler"] },
 };
 
 /** @type {import("../types").Supplement} */

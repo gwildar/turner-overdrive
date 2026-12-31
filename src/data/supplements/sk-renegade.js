@@ -774,6 +774,7 @@ const SUPPLEMENT = {
     {
       id: "scurrying masses",
       displayName: "Scurrying Masses",
+      fight: "left out",
       description:
         "Whilst within 3\" of a friendly Skaven unit, this unit may add a positive modifier to its Leadership equal to that unit's current Rank Bonus (max Ld 10). Cannot combine with Warband or Inspiring Presence.",
       phases: [],
@@ -889,6 +890,7 @@ const SUPPLEMENT = {
     {
       id: "poisoned wind",
       displayName: "Poisoned Wind",
+      fight: "left out",
       description:
         "When rolling To Wound, 5+ always succeeds regardless of Toughness. No armour save permitted (Ward and Regeneration saves allowed). Models with this rule are immune to it.",
       phases: [],
@@ -1091,6 +1093,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Dwarf Hide Banner",
+      fight: "left out",
       type: "banner",
       points: 40,
       effect: "Unit gains Hatred (Dwarfs) and Stubborn.",

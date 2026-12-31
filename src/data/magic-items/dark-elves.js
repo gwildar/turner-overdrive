@@ -86,6 +86,7 @@ const ITEMS = [
   },
   {
     name: "Pearl of Infinite Bleakness",
+    fight: "left out",
     type: "talisman",
     points: 15,
     effect:

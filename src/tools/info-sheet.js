@@ -39,13 +39,17 @@ function openSheet({ title, kind, body, units }) {
       <div class="flex items-start justify-between gap-3">
         <div>
           <div class="text-[10px] uppercase tracking-wide text-wh-muted">${kind === "item" ? "Magic item" : kind === "summary" ? "Combat result" : kind === "equipment" ? "Equipment" : "Special rule"}</div>
-          <h3 id="info-sheet-title" class="text-lg text-wh-accent">${title}</h3>
+          <h3 id="info-sheet-title" class="text-lg text-wh-accent"></h3>
         </div>
         <button type="button" data-close class="w-9 h-9 rounded-full border border-wh-border text-wh-muted hover:text-wh-text" aria-label="Close">✕</button>
       </div>
       <div class="text-sm text-wh-text mt-2 leading-relaxed">${body}</div>
       ${units.length ? `<p class="text-xs text-wh-muted mt-3">${units.join(", ")}</p>` : ""}
     </div>`;
+  // a name from a list, which someone else may have written: as text
+  /** @type {HTMLElement} */ (
+    sheet.querySelector("#info-sheet-title")
+  ).textContent = title;
   sheet.addEventListener("click", (e) => {
     if (/** @type {HTMLElement} */ (e.target).closest("[data-close]"))
       closeSheet();

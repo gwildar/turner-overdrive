@@ -244,6 +244,7 @@ const RULES = [
   {
     id: "king of the slayer hold",
     displayName: "King of the Slayer Hold",
+    fight: "left out",
     joinRules: { mayJoin: ["slayers", "hammerers"] },
     description:
       "Ungrim may join Hammerers or Slayers. Hammerers he joins gain Immune to Psychology and Unbreakable. As General of a Royal Clan army: Daemon and Dragon Slayers as Characters, 0-1 Slayers per 1,000 pts as Core, 0-4 Doomseekers per 1,000 pts as Special.",
@@ -379,6 +380,7 @@ const RULES = [
   {
     id: "the grudgestone",
     displayName: "The Grudgestone",
+    fight: "left out",
     description:
       "During any Start of Turn sub-phase, Thorgrim may set the Grudgestone. Once set, Thorgrim and any unit he has joined are Unbreakable and automatically pass Panic tests, but cannot Flee as a charge reaction or move other than to Give Ground, follow up or reform.",
     phases: ["start-of-turn"],

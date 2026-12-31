@@ -210,6 +210,7 @@ const RULES = [
   {
     id: "fear of elves",
     displayName: "Fear of Elves",
+    fight: "left out",
     description:
       "Elves of any type cause Fear in models with this special rule.",
     phases: [],

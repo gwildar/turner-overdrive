@@ -1412,6 +1412,7 @@ const ITEMS = [
   },
   {
     name: "The Banner of the Dark Heart",
+    fight: "left out",
     type: "banner",
     points: 50,
     effect:

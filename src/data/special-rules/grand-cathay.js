@@ -184,6 +184,7 @@ const RULES = [
   {
     id: "granite sentinel",
     displayName: "Granite Sentinel",
+    fight: "left out",
     phases: [],
     description:
       "Armour value improved by 1. Immune to Multiple Wounds (X): if suffering an unsaved wound from a Multiple Wounds attack, loses only 1 Wound.",

@@ -4,7 +4,7 @@
  */
 import { collectWeaponRows } from "../../combat/rules/weapon-rows.js";
 import { isDiceExpr } from "./dice.js";
-import { effectsOf, namedRules, weaponEffects } from "./effects.js";
+import { effectsOf, listOf, namedRules, weaponEffects } from "./effects.js";
 
 /** @typedef {import("../types").Strike} Strike */
 /** @typedef {import("../../combat/types").CombatCard} CombatCard */
@@ -56,8 +56,7 @@ const isBeside = ({ weapon: w }) =>
  * @param {Line["weapon"]} weapon
  * @returns {import("../../data/types").FightEffect[]}
  */
-const effectsWritten = (weapon) =>
-  weapon?.fight && weapon.fight !== "none" ? [weapon.fight].flat() : [];
+const effectsWritten = (weapon) => listOf(weapon?.fight ?? "none");
 
 /** What of its profile counts only in a turn it charged @param {Line["weapon"]} w */
 const onlyCharging = (w) =>
@@ -274,6 +273,17 @@ function strikeOf({ row, weapon }, { fighter, attacks, who }, with_) {
   return { strike: withEffects(plain, all), notCounted };
 }
 
+/** Whether it may Parry with this weapon and a shield
+ * @param {Line | undefined} line @param {Active[]} active */
+function parriesWith(line, active) {
+  const name = line?.row.name.toLowerCase();
+  const others = [
+    ...effectsWritten(line?.weapon),
+    ...active.map((a) => a.effect),
+  ].flatMap((e) => e.parries ?? []);
+  return Boolean(name) && [HAND.toLowerCase(), ...others].includes(name ?? "");
+}
+
 /**
  * A fighter's strikes: with the weapon it chooses, and those it uses beside
  * it, only in base contact
@@ -281,7 +291,7 @@ function strikeOf({ row, weapon }, { fighter, attacks, who }, with_) {
  * @param {Fighter} fighter
  * @param {{ active: Active[], now: import("../types").Situation, weapon: string | null, troopType: string | null }} by
  *   - weapon: the one chosen, if it has it
- * @returns {{ strikes: Strike[], twoHands: boolean, notCounted: import("../types").NotCounted[] }}
+ * @returns {{ strikes: Strike[], twoHands: boolean, parries: boolean, notCounted: import("../types").NotCounted[] }}
  */
 export function strikesOf(card, fighter, { active, now, weapon, troopType }) {
   const lines = linesOf(card, fighter);
@@ -321,6 +331,7 @@ export function strikesOf(card, fighter, { active, now, weapon, troopType }) {
   });
   return {
     strikes: made.flatMap((m) => m.strike ?? []),
+    parries: !isMount && parriesWith(main, active),
     twoHands: !isMount && Boolean(main?.weapon?.rules?.includes(TWO_HANDS)),
     notCounted: made.flatMap((m) => m.notCounted),
   };

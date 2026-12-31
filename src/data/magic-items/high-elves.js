@@ -298,6 +298,7 @@ const ITEMS = [
   },
   {
     name: "The Cloak of Beards",
+    fight: { fear: true, terror: true },
     type: "enchanted-item",
     points: 30,
     effect:
@@ -440,6 +441,7 @@ const ITEMS = [
   },
   {
     name: "Lion Standard",
+    fight: { fearless: true },
     type: "banner",
     points: 25,
     effect: "The unit automatically passes any Fear or Terror tests.",

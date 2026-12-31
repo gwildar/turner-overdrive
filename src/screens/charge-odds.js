@@ -3,8 +3,8 @@
  * the chance that a charge between them wins. Your choices here last only
  * while the screen is open, and change nothing in your game
  */
-import { byId, dataOf } from "../dom.js";
-import { oddsHtml } from "../fight/views/odds-view.js";
+import { byId, dataOf, find } from "../dom.js";
+import { oddsFrame, oddsParts } from "../fight/views/odds-view.js";
 import { choicesFor, matchup, startingChoice } from "../fight/rules/matchup.js";
 import { ownGame } from "../fight/rules/own-game.js";
 import { navigate } from "../navigate.js";
@@ -66,7 +66,7 @@ function setUp(yours, theirs) {
     draw(`
       <div class="px-4 flex justify-between items-start gap-3">${screenTitle("One charge, one round", "The first round of combat, after the charge makes contact with the enemy's front.")}
         <button type="button" id="change-opponent-btn" class="shrink-0 text-xs text-wh-muted border border-wh-border rounded px-2 py-1 hover:text-wh-text hover:border-wh-accent">Change opponent</button></div>
-      <div id="odds-fight"></div>`);
+      ${oddsFrame()}`);
     byId("change-opponent-btn").addEventListener("click", () => {
       removeOpponent();
       askForList(yours);
@@ -91,16 +91,25 @@ function answered(setup, answer) {
   const { armies, choices } = setup;
   const first = (/** @type {0 | 1} */ n) =>
     choicesFor(armies[n], choices[n], 0).duellists[0]?.id ?? null;
+  const retires = (/** @type {0 | 1} */ n) =>
+    choicesFor(armies[n], choices[n], 0).mayRetire[0]?.id ?? null;
   const sent = answer === "accepted";
+  const refused = answer === "refused";
+  // the enemy refuses, unless only you can
+  const theirs = refused ? retires(1) : null;
   return {
     ...setup,
     answer,
     choices: [
-      { ...choices[0], duellist: sent ? first(0) : null, retired: null },
+      {
+        ...choices[0],
+        duellist: sent ? first(0) : null,
+        retired: refused && !theirs ? retires(0) : null,
+      },
       {
         ...choices[1],
         duellist: sent ? first(1) : null,
-        retired: answer === "refused" ? first(1) : null,
+        retired: theirs,
       },
     ],
   };
@@ -114,6 +123,19 @@ const withChoice = (setup, n, changes) => ({
     setup.choices.map((c, k) => (k === n ? { ...c, ...changes } : c))
   ),
 });
+
+/** A control's own data-* attributes, as a selector @param {Element} el */
+const hooksOf = (el) =>
+  [...el.attributes]
+    .filter((a) => a.name.startsWith("data-"))
+    .map((a) => `[${a.name}="${a.value.replace(/["\\]/g, "\\$&")}"]`)
+    .join("");
+
+/** Where a control is, to find it when it's drawn again @param {Element} el */
+function placeOf(el) {
+  const counter = el.closest("[data-counter]");
+  return `${counter ? `${hooksOf(counter)} ` : ""}${hooksOf(el)}`;
+}
 
 /** The two units and their odds, drawn afresh with each choice
  * @param {Setup} setup */
@@ -130,12 +152,22 @@ function drawFight(setup) {
     ),
     made: sides[n],
   });
-  byId("odds-fight").innerHTML = oddsHtml([view(0), view(1)], {
+  const parts = oddsParts([view(0), view(1)], {
     charge,
     answer,
     odds,
   });
+  const controls = byId("odds-setup");
+  const active = document.activeElement;
+  const focused = active && controls.contains(active) ? placeOf(active) : "";
+  controls.innerHTML = parts.setup;
+  find(document, "[data-odds]").innerHTML = parts.odds;
+  byId("odds-left-out").innerHTML = parts.leftOut;
   bindFight(setup, sides);
+  if (focused)
+    /** @type {HTMLElement | null} */ (
+      controls.querySelector(focused)
+    )?.focus();
 }
 
 /**
@@ -237,11 +269,10 @@ function pressed(setup, button) {
  * @param {ReturnType<typeof matchup>["sides"]} sides
  */
 function bindFight(setup, sides) {
-  const root = byId("odds-fight");
+  const root = byId("odds-setup");
   for (const select of root.querySelectorAll("select"))
     select.addEventListener("change", () => drawFight(picked(setup, select)));
   for (const button of root.querySelectorAll("button")) {
-    if (button.dataset.info) continue;
     button.addEventListener("click", () =>
       drawFight(
         button.dataset.step

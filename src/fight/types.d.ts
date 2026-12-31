@@ -79,6 +79,8 @@ export interface Squad {
   /** In the fighting rank, and of those in base contact */
   front: number;
   contact: number;
+  /** The rank behind, when it's a fighting rank too (Press of Battle) */
+  second?: number;
   /** Behind them, able to make supporting attacks */
   support?: number;
   t: number;
@@ -96,6 +98,8 @@ export interface Squad {
   unitStrength: number;
   /** Combat result it brings while it lives: a standard, a banner */
   bonus: number;
+  /** Its Battle Standard: a re-rolled Break test while it lives */
+  bsb?: true;
   strikes: Strike[];
   impact: Hits | null;
   stomp: Hits | null;
@@ -138,6 +142,8 @@ export interface Side {
   steadies?: number;
   fear?: true;
   terror?: true;
+  /** Someone in it causes Terror: -1 Leadership for those it beats */
+  terrifies?: true;
   /** It passes Fear tests (Immune to Psychology) */
   fearless?: true;
   /** It re-rolls a failed Fear test (Veteran) */

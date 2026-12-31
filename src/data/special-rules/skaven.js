@@ -153,6 +153,7 @@ const RULES = [
   {
     id: "poisoned wind",
     displayName: "Poisoned Wind",
+    fight: "left out",
     description:
       "A To Wound roll of 6+ always wounds, whatever the target's Toughness. No armour save (Ward and Regeneration as normal). Models armed with such weapons are immune to it.",
     phases: [],
@@ -160,6 +161,7 @@ const RULES = [
   {
     id: "scurrying masses",
     displayName: "Scurrying Masses",
+    fight: "left out",
     description:
       "Within 3\" of a friendly unit, this model adds that unit's current Rank Bonus to its Leadership (max 10).",
     phases: [],

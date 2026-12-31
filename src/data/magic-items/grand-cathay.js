@@ -345,6 +345,7 @@ const ITEMS = [
   },
   {
     name: "The Shroud of Shiyama",
+    fight: { moreFear: true },
     type: "banner",
     points: 25,
     effect:

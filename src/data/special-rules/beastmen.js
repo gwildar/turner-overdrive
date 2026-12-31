@@ -193,6 +193,7 @@ const RULES = [
     // the Centigor Herd's upgrade
     id: "sons of ghorros",
     displayName: "Sons of Ghorros",
+    fight: "left out",
     statMods: { WS: 1, Ld: 1 },
     grantsRules: ["Armour Bane (1)"],
     description: "+1 WS and Ld (max 10), and Armour Bane (1).",
@@ -246,6 +247,7 @@ const RULES = [
   {
     id: "cursed by the gods",
     displayName: "Cursed by the Gods",
+    fight: "left out",
     phases: [],
     description:
       "Gigantic Spawn of Khorne: Impact Hits (D3), Killing Blow. Of Nurgle: Poisoned Attacks, Regeneration (5+). Of Slaanesh: Counter Charge, Strikes First. Of Tzeentch: Flaming Attacks, Magical Attacks, Magic Resistance (-2).",

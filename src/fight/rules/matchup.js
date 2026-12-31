@@ -65,8 +65,12 @@ function mayStandWith(army, choice) {
 export function choicesFor(army, choice, charged) {
   const unit = unitOf(army, choice);
   const formationModes = choice.mode ? { [unit.id]: choice.mode } : {};
+  const options = optionsOf(army, choice, charged);
+  const isAlone = (unit.strength ?? 1) + choice.charIds.length < 2;
   return {
-    ...optionsOf(army, choice, charged),
+    ...options,
+    // no rear ranks to hide in
+    mayRetire: isAlone ? [] : options.duellists,
     characters: mayStandWith(army, choice),
     formations: formationsOf(unit),
     formation: formationNow(unit, ownGame({ formationModes })),

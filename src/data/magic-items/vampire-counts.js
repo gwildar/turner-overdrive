@@ -189,6 +189,7 @@ const ITEMS = [
   },
   {
     name: "Cloak of Mist & Shadows",
+    fight: "left out",
     type: "enchanted-item",
     points: 30,
     effect:

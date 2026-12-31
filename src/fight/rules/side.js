@@ -4,6 +4,7 @@
  */
 import { buildCombatEntries } from "../../combat/rules/combat-data.js";
 import { hasRuleWith } from "../../core/rules/characters.js";
+import { rankRules } from "../../core/rules/ranks.js";
 import { getUnitLd } from "../../core/rules/leadership.js";
 import { improvesArmour } from "../../parsers/defences.js";
 import { troopTypeEntry } from "../../data/troop-types.js";
@@ -15,7 +16,7 @@ import {
 import { effectsOf, itemEffects, rulesWritten } from "./effects.js";
 import { isDiceExpr } from "./dice.js";
 import { ownGame } from "./own-game.js";
-import { placesOf, rankBonusesOf } from "./ranked.js";
+import { inCombatOrder, placesOf, rankBonusesOf, squareOf } from "./ranked.js";
 import { readSave, readWard } from "./saves.js";
 import {
   labelOf,
@@ -51,9 +52,14 @@ function cardsOf(army, { unitId, charIds, mode, width }) {
   const unit = units.find((u) => u.id === unitId);
   if (!unit) throw new Error(`No unit ${unitId}`);
   const only = { ...army, units };
+  const formationModes = mode ? { [unitId]: mode } : {};
+  const { perRank } = rankRules(unit, ownGame({ formationModes })) ?? {};
+  // a big unit starts wide enough not to be a Marching Column
+  const fit = squareOf((unit.strength ?? 1) + charIds.length);
+  const wide = width ?? (perRank && fit > perRank ? fit : null);
   const together = ownGame({
-    formations: width ? { [unitId]: width } : {},
-    formationModes: mode ? { [unitId]: mode } : {},
+    formations: wide ? { [unitId]: wide } : {},
+    formationModes,
     characterAssignments: Object.fromEntries(charIds.map((c) => [c, unitId])),
   });
   const [host] = buildCombatEntries(only, together);
@@ -163,6 +169,29 @@ const targetWs = ({ fighters }) =>
   numberOf(fighters.find((f) => f.role === "rider")?.ws) ||
   Math.max(0, ...fighters.map((f) => (f.role === "crew" ? numberOf(f.ws) : 0)));
 
+/** What its own rules add to that @param {Active[]} active */
+const moreWs = (active) =>
+  active.reduce(
+    (n, { effect, by }) =>
+      n + (by === "mount" || effect.on || effect.with ? 0 : (effect.ws ?? 0)),
+    0,
+  );
+
+/**
+ * Its armour value: a shield is no use with a weapon for two hands, and
+ * better with one it may Parry with, to 3+
+ * @param {number} as
+ * @param {{ unit: Unit, active: Active[], twoHands: boolean, parries: boolean }} by
+ */
+function armourWith(as, { unit, active, twoHands, parries }) {
+  if (!usesShield(unit)) return as;
+  if (twoHands) return Math.min(7, as + 1);
+  const may =
+    troopTypeEntry(modelType(unit))?.parry ||
+    active.some((a) => a.effect.parries);
+  return parries && may ? Math.min(as, Math.max(3, as - 1)) : as;
+}
+
 /**
  * Models alike, with what they all have from their card
  * @param {Fielded} on
@@ -176,14 +205,15 @@ function modelsOf(on, fighters, { now, weapon }) {
   const by = { active, now, weapon, troopType: type };
   const made = fighters.map((f) => strikesOf(card, f, by));
   const twoHands = made.some((m) => m.twoHands);
-  const as = readSave(card.as);
+  const parries = made.some((m) => m.parries);
+  const ws = targetWs(card);
   return {
     squad: {
       t: numberOf(card.t),
       w: numberOf(card.w) || 1,
-      ws: targetWs(card),
+      ws: ws && Math.min(10, ws + moreWs(active)),
       ld: numberOf(card.ld),
-      as: twoHands && usesShield(unit) ? Math.min(7, as + 1) : as,
+      as: armourWith(readSave(card.as), { unit, active, twoHands, parries }),
       ward: readWard(card.ward).ward,
       regen: card.regen ? readSave(card.regen) : null,
       ...(active.some((a) => a.effect.flammable) ? { flammable: true } : {}),
@@ -266,15 +296,24 @@ function unitSquads(on, { joined, choice, now }) {
   const { width, contact, weapon } = choice;
   const places = placesOf(
     { card: on.card, unit: on.unit, joined },
-    { champions, width, contact },
+    {
+      champions,
+      width,
+      contact,
+      press:
+        !now.charged &&
+        (Boolean(troopTypeEntry(modelType(on.unit))?.pressOfBattle) ||
+          on.active.some((a) => a.effect.press)),
+    },
   );
   const left = { ...places };
   const made = groups.map((group, k) => {
     const { squad, ...rest } = modelsOf(on, group.fighters, { now, weapon });
     const { kind, name, models } = group;
-    /** @param {"front" | "contact" | "support"} which */
+    /** @param {"front" | "contact" | "second" | "support"} which */
     const take = (which) => {
-      if (kind === "champion") return which === "support" ? 0 : 1;
+      if (kind === "champion")
+        return which === "front" || which === "contact" ? 1 : 0;
       const n = Math.min(left[which], models);
       left[which] -= n;
       return n;
@@ -289,6 +328,7 @@ function unitSquads(on, { joined, choice, now }) {
         models,
         front: take("front"),
         contact: take("contact"),
+        second: take("second"),
         support: take("support"),
         bonus: k === 0 ? bonusOf(on) : 0,
       },
@@ -317,6 +357,7 @@ function characterSquad(on, { choice, now }) {
       front: 1,
       contact: 1,
       bonus: bonusOf(on),
+      ...(unit.isBSB ? { bsb: /** @type {const} */ (true) } : {}),
     },
   };
 }
@@ -332,6 +373,9 @@ function sideRules(active, { shield }) {
   /** @param {keyof import("../../data/types").FightEffect} key */
   const any = (key) => effects.some((e) => e[key]);
   const holds = effects.map((e) => e.holds);
+  // Fear from two rules, one of which makes it Terror
+  const raised =
+    any("moreFear") && effects.filter((e) => e.fear || e.moreFear).length > 1;
   const steadies = active
     .filter((a) => a.effect.steadies)
     .map((a) => numberOf(a.value));
@@ -348,6 +392,8 @@ function sideRules(active, { shield }) {
   ];
   return {
     ...Object.fromEntries(flags.filter(any).map((flag) => [flag, true])),
+    ...(any("moreFear") ? { fear: true } : {}),
+    ...(raised ? { terror: true } : {}),
     ...(any("shieldwall") && shield ? { shieldwall: true } : {}),
     ...(holds.includes("unbreakable")
       ? { holds: "unbreakable" }
@@ -371,13 +417,17 @@ const once = (list) => [...new Map(list.map((r) => [r.name, r])).values()];
  *   wide (fewer than those in a Lance)
  */
 export function sideOf(army, choice, now) {
-  const { host, chars } = cardsOf(army, choice);
+  // one who refused a challenge gives the unit nothing
+  const staying = choice.charIds.filter((id) => id !== choice.retired);
+  const { host } = cardsOf(army, { ...choice, charIds: staying });
+  const { chars } = cardsOf(army, choice);
   const { unit } = host;
-  const everyone = [host, ...chars].map((on) => fielded(on, now));
+  const all = [host, ...chars].map((on) => fielded(on, now));
+  const everyone = all.filter((on) => on.unit.id !== choice.retired);
   // a banner is for the whole unit, whoever carries it
   const banners = everyone.map((on) => itemEffects(on.unit, now, "banners"));
   const shared = banners.flatMap((b) => b.active);
-  const [on, ...with_] = everyone.map((one) => ({
+  const [on, ...with_] = all.map((one) => ({
     ...one,
     active: [...one.active, ...shared],
   }));
@@ -391,28 +441,39 @@ export function sideOf(army, choice, now) {
     ...own.made,
     ...with_.map((c) => characterSquad(c, { choice, now })),
   ];
-  const alone = on.active.some((a) => a.effect.leaderless);
+  const type = troopTypeEntry(modelType(unit));
+  const has = (
+    /** @type {keyof import("../../data/types").FightEffect} */ key,
+  ) => on.active.some((a) => a.effect[key]);
+  const alone =
+    has("leaderless") || (type?.undisciplined && !has("disciplined"));
   const general = army.units.find((u) => u.isGeneral);
   const bonuses = on.card.combatResult?.bonuses ?? [];
-  const closeOrder = bonuses.includes("Close Order +1");
+  const closeOrder =
+    bonuses.includes("Close Order +1") && inCombatOrder(on.card.formation);
   const shield = closeOrder && usesShield(unit) && !own.made[0].twoHands;
   return {
     side: {
       name: unit.name,
-      squads: made.map((m) => m.squad),
+      squads: made.map(({ squad: { bsb, ...squad } }) => ({
+        ...squad,
+        ...(bsb && !alone ? { bsb } : {}),
+      })),
       charged: now.charged,
       rankBonus: rankBonusesOf(on.card.formation),
       closeOrder,
       massed:
-        Boolean(troopTypeEntry(troopTypeOf(unit))?.massedInfantry) ||
-        hasRuleWith(unit, "massedInfantry"),
+        Boolean(type?.massedInfantry) || hasRuleWith(unit, "massedInfantry"),
       musician: Boolean(unit.hasMusician),
-      reroll: !alone && (choice.bsbNear || everyone.some((e) => e.unit.isBSB)),
+      reroll: !alone && choice.bsbNear,
       generalLd:
         !alone && choice.generalNear && general
           ? numberOf(getUnitLd(general))
           : null,
       ...sideRules(on.active, { shield }),
+      ...(everyone.some((e) => sideRules(e.active, { shield }).terror)
+        ? { terrifies: true }
+        : {}),
     },
     notCounted: once([
       ...everyone.flatMap((e) => e.notCounted),

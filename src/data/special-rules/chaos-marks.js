@@ -17,6 +17,7 @@ const RULES = [
   {
     id: "mark of khorne",
     displayName: "Mark of Khorne",
+    fight: [{ when: "charging", on: "rider", a: "1" }, { fearless: true }],
     joinRules: { group: "mark", replaces: ["mark of chaos undivided"] },
     description: "Grants the Frenzy special rule.",
     phases: [],
@@ -44,6 +45,7 @@ const RULES = [
   {
     id: "mark of tzeentch",
     displayName: "Mark of Tzeentch",
+    fight: { with: "mundane weapon", flaming: true },
     joinRules: { group: "mark", replaces: ["mark of chaos undivided"] },
     description:
       "Grants Flaming Attacks and Magic Resistance (-1). If a Wizard with this mark has joined an same-mark unit with Unit Strength 10+, gains +1 to Casting rolls.",
@@ -52,12 +54,14 @@ const RULES = [
   {
     id: "forsaken by khorne",
     displayName: "Forsaken by Khorne",
+    fight: { rerollHits: "failed" },
     description: "Grants the Hatred (all enemies) special rule.",
     phases: [],
   },
   {
     id: "forsaken by nurgle",
     displayName: "Forsaken by Nurgle",
+    fight: { fear: true },
     description: "Grants the Fear special rule.",
     phases: [],
   },

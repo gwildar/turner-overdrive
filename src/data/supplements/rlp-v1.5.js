@@ -756,7 +756,7 @@ const SUPPLEMENT = {
         "Monstrous Infantry (not Yhetees). Press of Battle: in Combat Order, fights two ranks deep, except on a turn it charged. Massed Infantry: +1 combat result if your side has the higher Unit Strength.",
       phases: ["choose-fight"],
       massedInfantry: true,
-      fight: { when: "not charging", supports: true },
+      fight: { press: true },
     },
 
     // ── Chaos Dwarfs ─────────────────────────────────────────────────

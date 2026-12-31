@@ -150,6 +150,7 @@ const RULES = [
   {
     id: "spirit of galrauch",
     displayName: "Spirit of Galrauch",
+    fight: "left out",
     description:
       "Take a Leadership test. If failed, until next turn: Wizard Level 1 (one spell per turn), Random Movement (2D6), and in combat D3 of his attacks hit himself (those wounds count for the enemy's combat result).",
     phases: ["start-of-turn"],

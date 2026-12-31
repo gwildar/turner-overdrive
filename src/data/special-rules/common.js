@@ -665,6 +665,7 @@ const RULES = [
   {
     id: "warp-spawned",
     displayName: "Warp-spawned",
+    fight: "left out",
     joining: "both",
     phases: [],
     description:

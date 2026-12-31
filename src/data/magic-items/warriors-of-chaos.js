@@ -155,6 +155,7 @@ const ITEMS = [
   },
   {
     name: "Crimson Armour of Dargan",
+    fight: "left out",
     type: "armour",
     points: 40,
     effect:
@@ -374,6 +375,7 @@ const ITEMS = [
   },
   {
     name: "Banner of the Gods",
+    fight: "left out",
     type: "banner",
     points: 75,
     effect: "The unit ignores all negative modifiers to its Leadership.",
@@ -644,6 +646,7 @@ const ITEMS = [
   },
   {
     name: `Skull Totem`,
+    fight: { when: "charging 3", on: "rider", a: "1" },
     type: "banner",
     points: 50,
     effect: `A unit carrying the Skull Totem (but not its mounts) gains the Furious Charge special rule.`,

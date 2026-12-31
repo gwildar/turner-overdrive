@@ -297,6 +297,7 @@ const ITEMS = [
   },
   {
     name: "A Blight of Terrors",
+    fight: "left out",
     type: "enchanted-item",
     points: 50,
     effect:
@@ -500,6 +501,7 @@ const ITEMS = [
   },
   {
     name: "Banner of the Wildwood",
+    fight: { moreFear: true },
     type: "banner",
     points: 40,
     effect:

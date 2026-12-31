@@ -211,6 +211,7 @@ const ITEMS = [
   },
   {
     name: "Banner of the Lady's Grace",
+    fight: "left out",
     type: "banner",
     points: 75,
     effect:

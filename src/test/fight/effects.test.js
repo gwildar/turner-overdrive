@@ -180,12 +180,18 @@ describe("on a side", () => {
   });
 
   it("Terror: -1 Leadership to the loser's Break test", () => {
-    const winner = target({ bonus: 1 }, { terror: true, fear: true });
+    const winner = target({ bonus: 1 }, { terrifies: true });
     const bout = fightRound(
       [winner, target({}, { fearless: true })],
       rolls(3, 4),
     );
     expect(bout.outcome).toBe("breaks");
+  });
+
+  it.each(["fear", "terror"])("not to losers who cause %s", (cause) => {
+    const winner = target({ bonus: 1 }, { terrifies: true });
+    const loser = target({}, { fearless: true, [cause]: true });
+    expect(fightRound([winner, loser], rolls(3, 4)).outcome).toBe("falls back");
   });
 });
 

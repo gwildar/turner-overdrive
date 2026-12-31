@@ -105,9 +105,10 @@ const actsInCombat = (rule) =>
     (p) => (typeof p === "string" ? p : p.subPhaseId) === "choose-fight",
   );
 
-/** A rule's or item's effects as a list ("none": an empty one)
+/** A rule's or item's effects as a list (an empty one without any)
  * @param {import("../../data/types").Fight} fight @returns {FightEffect[]} */
-export const listOf = (fight) => (fight === "none" ? [] : [fight].flat());
+export const listOf = (fight) =>
+  typeof fight === "string" ? [] : [fight].flat();
 
 /**
  * One rule's effects now
@@ -117,7 +118,9 @@ export const listOf = (fight) => (fight === "none" ? [] : [fight].flat());
  * @returns {{ active: Active[], known: boolean }}
  */
 function read({ name, rule, by }, now, fighters) {
-  if (!rule?.fight) return { active: [], known: !rule || !actsInCombat(rule) };
+  // one the app doesn't know may do anything
+  if (!rule || rule.fight === "left out") return { active: [], known: false };
+  if (!rule.fight) return { active: [], known: !actsInCombat(rule) };
   const effects = listOf(rule.fight);
   if (!effects.length) return { active: [], known: true };
   const said = readBrackets(name, fighters);
@@ -179,8 +182,7 @@ export function rulesWritten(unit) {
     name: r.displayName ?? r.id ?? "",
     rule:
       findRule(r.id ?? "", unit.rulesVersion) ??
-      findRule(normaliseRuleName(r.displayName ?? ""), unit.rulesVersion) ??
-      r,
+      findRule(normaliseRuleName(r.displayName ?? ""), unit.rulesVersion),
     by: /** @type {By} */ (kind && kind !== "cavalry" ? "self" : null),
   }));
   const mounts = namedRules(unit.mount?.rules ?? [], unit.rulesVersion).map(
@@ -209,10 +211,11 @@ export function itemEffects(unit, now, which) {
     (i) =>
       i.type !== "weapon" &&
       (i.type === "banner") === (which === "banners") &&
-      i.phases?.includes("combat"),
+      (i.fight || i.phases?.includes("combat")),
   );
   /** @param {typeof inCombat[number]} item */
-  const counted = (item) => Boolean(item.fight) && !item.championOnly;
+  const counted = (item) =>
+    Boolean(item.fight) && item.fight !== "left out" && !item.championOnly;
   return {
     active: inCombat
       .filter(counted)

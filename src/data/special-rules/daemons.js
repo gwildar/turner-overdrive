@@ -71,6 +71,7 @@ const RULES = [
   {
     id: "daemon of tzeentch",
     displayName: "Daemon of Tzeentch",
+    fight: "left out",
     joinRules: { group: "alignment" },
     aliases: ["daemons of tzeentch"],
     description:

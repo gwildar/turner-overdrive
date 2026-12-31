@@ -12,8 +12,8 @@ import { KEYS, KEY_SCOPES, load, removeAll, save } from "./state/storage.js";
  * that army with
  * @param {any} list - as parseArmyList reads it
  */
-const armyOf = (list) =>
-  parseArmyList(
+function armyOf(list) {
+  const army = parseArmyList(
     list,
     ownGame({
       version:
@@ -21,6 +21,9 @@ const armyOf = (list) =>
         getSupplementVersion(list?.composition ?? list?.armyComposition),
     }),
   );
+  if (!army.units.length) throw new Error("This army list has no units.");
+  return army;
+}
 
 /**
  * Keep an uploaded file as the opponent's list

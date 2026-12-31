@@ -61,17 +61,15 @@ export const modelsLost = (fight, n) =>
   );
 
 /**
- * A side's Unit Strength now
+ * A side's Unit Strength now, its characters' added
  * @param {Fight} fight
  * @param {0 | 1} n
- * @param {"all" | "unit"} [whose] - "unit": without its characters
  */
-export const unitStrengthOf = (fight, n, whose = "all") =>
-  fight.now[n].reduce((sum, now, k) => {
-    const squad = fight.sides[n].squads[k];
-    const counts = whose === "all" || squad.kind !== "character";
-    return sum + (counts ? now.left * squad.unitStrength : 0);
-  }, 0);
+export const unitStrengthOf = (fight, n) =>
+  fight.now[n].reduce(
+    (sum, now, k) => sum + now.left * fight.sides[n].squads[k].unitStrength,
+    0,
+  );
 
 /**
  * A side's Rank Bonus now: fewer ranks as it loses models, none when the

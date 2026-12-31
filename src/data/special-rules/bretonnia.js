@@ -269,6 +269,7 @@ const RULES = [
   {
     id: "blessed triptych",
     displayName: "Blessed Triptych",
+    fight: { holds: "stubborn" },
     description: "Carried by the Grail Monk: his unit gains Stubborn.",
     grantsRules: ["stubborn"],
     phases: [],

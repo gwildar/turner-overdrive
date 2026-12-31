@@ -88,12 +88,10 @@ export function isBigMount(mount) {
 }
 
 /**
- * A mount's entry in the unit data, by the list's name for it
- * @param {string} name
- * @param {Ruleset} ruleset
- * @returns {import("../data/types").UnitEntry | null}
+ * The keys a mount's data may be under, most likely first
+ * @param {string} name - the list's
  */
-function mountEntryOf(name, ruleset) {
+export function mountKeysOf(name) {
   // a model count isn't part of the name: "Skink Crew (x5)"
   const lower = name
     .replace(/\s*\(x?\d+\)$/i, "")
@@ -105,14 +103,23 @@ function mountEntryOf(name, ruleset) {
   // mountT/mountW give the ridden bonus; "Cauldron of Blood {renegade}" → the
   // version's own entry, else the plain one. A version's variant of a mount
   // ("carnosaur-renegade") comes before the core entry.
-  const candidates = [
+  return [
     ...new Set([
       key,
       key.replace(/-mount$/, ""),
       key.replace(/-renegade$/, ""),
     ]),
   ];
-  for (const c of candidates) {
+}
+
+/**
+ * A mount's entry in the unit data, by the list's name for it
+ * @param {string} name
+ * @param {Ruleset} ruleset
+ * @returns {import("../data/types").UnitEntry | null}
+ */
+function mountEntryOf(name, ruleset) {
+  for (const c of mountKeysOf(name)) {
     const entry =
       ruleset.units[c + "-renegade"] ?? ruleset.units[c] ?? UNIT_STATS[c];
     if (entry) return entry;

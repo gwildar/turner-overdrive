@@ -37,6 +37,7 @@ function magicCombatWeapon(magicItemNames, ruleset) {
         magical: true,
         attacks: mi.attacks || null,
         reservedAttacks: mi.reservedAttacks || null,
+        ...(mi.fight ? { fight: mi.fight } : {}),
       };
   }
   return null;
@@ -61,6 +62,7 @@ function weaponRowsOf(weapon) {
       attacks: p.attacks ?? null,
       reservedAttacks: null,
       choiceOf: weapon.name,
+      ...(weapon.fight ? { fight: weapon.fight } : {}),
       ...(weapon.chargeOnly ? { chargeOnly: true } : {}),
     }));
   return [
@@ -80,6 +82,7 @@ function weaponRowsOf(weapon) {
         ? { optionalAttacks: weapon.optionalAttacks }
         : {}),
       ...(weapon.autoHit ? { autoHit: true } : {}),
+      ...(weapon.fight ? { fight: weapon.fight } : {}),
     },
   ];
 }

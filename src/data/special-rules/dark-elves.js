@@ -7,6 +7,7 @@ const RULES = [
       "5+ Ward save against any wound caused by a non-magical attack.",
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     ward: "5+ (vs non-magical)",
+    fight: "none",
   },
   {
     id: "eternal hatred",
@@ -14,6 +15,7 @@ const RULES = [
     description:
       "Against High Elves, Hatred applies in every round of combat, not just the first. Does not affect mount.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "murderous",
@@ -21,6 +23,7 @@ const RULES = [
     description:
       "Fighting with a single hand weapon: re-roll any To Wound rolls of natural 1. Does not apply with two hand weapons or other weapon types. Does not affect mount.",
     phases: ["choose-fight"],
+    fight: { on: "rider", with: "hand weapon", rerollWounds: "ones" },
   },
   {
     id: "abyssal howl",
@@ -98,6 +101,7 @@ const RULES = [
   {
     id: "gifts of khaine",
     displayName: "Gifts of Khaine",
+    fight: "left out",
     description:
       "Death Hag selects one gift: Cry of War, Rune of Khaine (Extra Attacks +D3), or Witchbrew.",
     // The list choice, not a rule in play: the gift taken shows on its own
@@ -123,6 +127,7 @@ const RULES = [
       { subPhaseId: "shoot", yourTurnOnly: true },
       "choose-fight",
     ],
+    fight: "none",
   },
   {
     id: "manbane",
@@ -138,6 +143,7 @@ const RULES = [
       "Extra Attacks (+D3). Roll during the Choose & Fight Combat sub-phase.",
     phases: ["choose-fight"],
     extraAttacks: "+D3",
+    fight: "none",
   },
   {
     id: "sea dragon cloak",

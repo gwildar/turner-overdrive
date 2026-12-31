@@ -14,6 +14,7 @@ const RULES = [
       'During a turn in which the unit charged 3" or more, or made a follow-up move, gains +1 Strength.',
     phases: ["choose-fight"],
     yourTurnOnly: true,
+    fight: { when: "charging 3", s: 1 },
   },
   {
     id: "gromril armour",
@@ -30,6 +31,7 @@ const RULES = [
     description:
       "A single, ordinary hand weapon has AP -1. Not with two hand weapons, any other weapon, or a hand weapon with Weapon runes.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "deathblow",
@@ -54,6 +56,7 @@ const RULES = [
       'May attempt a Wizardly Dispel as if a Wizard, without Wizard Levels: Anvil of Doom 24" range, +3; Runelord 21", +2; Runesmith 18", +1.',
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     opponentOnly: true,
+    fight: "none",
   },
   {
     id: "forgefire",
@@ -75,6 +78,7 @@ const RULES = [
     description:
       "Impact Hits use the whirling blades of death profile. To Wound rolls of 4+ always succeed, regardless of Toughness.",
     phases: ["choose-fight"],
+    fight: { on: "impact", woundsOn: 4 },
   },
   {
     id: "runes of warding",
@@ -138,6 +142,7 @@ const RULES = [
     description:
       'Unless this unit is fleeing, friendly units within 6" may re-roll failed Panic tests.',
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
+    fight: "none",
   },
   {
     id: "runes of protection",
@@ -176,6 +181,7 @@ const RULES = [
     description: "In a turn it was charged, +1 Initiative and +1 Attacks.",
     phases: ["choose-fight"],
     opponentOnly: true,
+    fight: { when: "charged", i: 1, a: "1" },
   },
   {
     id: "bombing run",
@@ -238,6 +244,7 @@ const RULES = [
   {
     id: "king of the slayer hold",
     displayName: "King of the Slayer Hold",
+    fight: "left out",
     joinRules: { mayJoin: ["slayers", "hammerers"] },
     description:
       "Ungrim may join Hammerers or Slayers. Hammerers he joins gain Immune to Psychology and Unbreakable. As General of a Royal Clan army: Daemon and Dragon Slayers as Characters, 0-1 Slayers per 1,000 pts as Core, 0-4 Doomseekers per 1,000 pts as Special.",
@@ -251,6 +258,7 @@ const RULES = [
       'May attempt a Wizardly Dispel as if a Wizard: Dispel range 21", +1 to Dispel rolls.',
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     opponentOnly: true,
+    fight: "none",
   },
   {
     id: "slayer",
@@ -258,6 +266,7 @@ const RULES = [
     description:
       "To Wound rolls of 4+ always succeed, regardless of target's Toughness.",
     phases: ["choose-fight"],
+    fight: { woundsOn: 4 },
   },
   {
     id: "slayer of dragons",
@@ -319,6 +328,7 @@ const RULES = [
     statMods: { T: -1 },
     statModsOn: ["Cannon", "Organ Gun", "Flame Cannon"],
     weaponRulesRemoved: ["Move or Shoot"],
+    fight: "none",
   },
   // ─── From Battle Builder's rules (data-completeness gaps) ───
   {
@@ -365,10 +375,12 @@ const RULES = [
     phases: ["choose-fight", "rally"],
     // the General these are has no Inspiring Presence (Ungrim does)
     notInspiringFor: ["daemon-slayer", "dragon-slayer"],
+    fight: "none",
   },
   {
     id: "the grudgestone",
     displayName: "The Grudgestone",
+    fight: "left out",
     description:
       "During any Start of Turn sub-phase, Thorgrim may set the Grudgestone. Once set, Thorgrim and any unit he has joined are Unbreakable and automatically pass Panic tests, but cannot Flee as a charge reaction or move other than to Give Ground, follow up or reform.",
     phases: ["start-of-turn"],

@@ -40,6 +40,7 @@ const ITEMS = [
     effect: "Magical Attacks. The wielder gains +1 WS and +1 Initiative.",
     rules: ["Magical Attacks"],
     notes: ["+1 WS and +1 Initiative."],
+    fight: { ws: 1, i: 1 },
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -118,6 +119,7 @@ const ITEMS = [
       "Extra Attacks (+D3), Magical Attacks, Requires Two Hands. Strength modifier applies only against enemy models the wielder charged this turn.",
     rules: ["Extra Attacks (+D3)", "Magical Attacks", "Requires Two Hands"],
     notes: ["Its Strength bonus counts against models it charged this turn."],
+    fight: { charging: ["s"] },
     phases: ["combat"],
     s: "S+2",
     ap: "-1",
@@ -153,6 +155,7 @@ const ITEMS = [
   },
   {
     name: "Crimson Armour of Dargan",
+    fight: "left out",
     type: "armour",
     points: 40,
     effect:
@@ -167,6 +170,7 @@ const ITEMS = [
     effect: "The bearer gains Regeneration (5+) and Poisoned Attacks.",
     phases: ["combat", "shooting"],
     regen: "5+",
+    fight: "none",
   },
   {
     name: "Crown of Everlasting Conquest",
@@ -367,9 +371,11 @@ const ITEMS = [
     effect:
       "Single use. May re-roll the D6 when rolling on the Gaze of the Gods table.",
     phases: ["combat"],
+    fight: "none",
   },
   {
     name: "Banner of the Gods",
+    fight: "left out",
     type: "banner",
     points: 75,
     effect: "The unit ignores all negative modifiers to its Leadership.",
@@ -640,6 +646,7 @@ const ITEMS = [
   },
   {
     name: `Skull Totem`,
+    fight: { when: "charging 3", on: "rider", a: "1" },
     type: "banner",
     points: 50,
     effect: `A unit carrying the Skull Totem (but not its mounts) gains the Furious Charge special rule.`,

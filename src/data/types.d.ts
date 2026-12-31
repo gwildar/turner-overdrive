@@ -82,6 +82,8 @@ export interface JoinRules {
 }
 
 export interface SpecialRule {
+  /** What it does in the charge odds */
+  fight?: Fight;
   /** What it changes on its model for the rest of the game */
   tracks?: Tracks;
   /** What the rule's bracketed number is: "Magic Resistance (-2)" is a
@@ -328,8 +330,78 @@ export interface WeaponProfile {
   attacks?: string | null;
 }
 
+/**
+ * What a rule, a weapon or a magic item does in the first round of a fight,
+ * as the charge odds count it (src/fight/). Without one it's listed as not
+ * counted; "none": it changes nothing there, or the card's numbers have it.
+ * "param": the number in the rule's brackets
+ */
+export interface FightEffect {
+  /** Only then. "charging 3": it moved 3" or more to charge; "charged": the
+   * enemy charged it; "hated": the brackets name the enemy */
+  when?: "charging" | "charging 3" | "not charging" | "charged" | "hated";
+  /** Only these attacks: the riders' and crew's, the mounts' and beasts',
+   * Impact Hits, Stomp Attacks. Impact Hits and Stomps have magical attacks
+   * from any rule, and nothing else from one that doesn't name them */
+  on?: "rider" | "mount" | "impact" | "stomp";
+  with?: "hand weapon" | "mundane weapon";
+  /** Added to a characteristic; ap: 1 is 1 better */
+  ws?: number;
+  s?: number;
+  i?: number;
+  a?: string;
+  ap?: number;
+  /** Strike First, Strike Last */
+  setI?: 10 | 1;
+  rerollHits?: "failed" | "ones";
+  rerollWounds?: "failed" | "ones";
+  poisoned?: true;
+  magical?: true;
+  flaming?: true;
+  /** A natural 6 To Wound: better AP; or no armour save or Regeneration for
+   * these troop types, which it may slay */
+  onSix?: { ap?: number | "param"; noArmour?: TroopType[]; slays?: true };
+  /** Wounds each unsaved wound causes */
+  multiply?: "param";
+  /** A natural roll To Wound that always succeeds */
+  woundsOn?: number;
+  /** The rank behind makes supporting attacks */
+  supports?: true;
+  /** The second rank is a fighting rank too (Press of Battle) */
+  press?: true;
+  /** Weapons it may Parry with, beside a hand weapon and shield */
+  parries?: string[];
+  /** A weapon's: what of its profile counts only in a turn it charged */
+  charging?: ("s" | "ap" | "bane")[];
+  /** The unit's: see Side in src/fight/types.d.ts */
+  disrupts?: true;
+  holds?: "unbreakable" | "stubborn";
+  unstable?: true;
+  instability?: true;
+  steadies?: "param";
+  fear?: true;
+  terror?: true;
+  /** Fear, or Terror for a unit that causes Fear already */
+  moreFear?: true;
+  fearless?: true;
+  rerollFear?: true;
+  warband?: true;
+  shieldwall?: true;
+  flammable?: true;
+  /** It has no use of the General's Leadership or the Battle Standard */
+  leaderless?: true;
+  /** It isn't Undisciplined, though its troop type is */
+  disciplined?: true;
+}
+
+/** "none": nothing the odds need; "left out": it matters, and they say that
+ * they leave it out */
+export type Fight = FightEffect | FightEffect[] | "none" | "left out";
+
 export interface MagicItem {
   name: string;
+  /** What it does in the charge odds */
+  fight?: Fight;
   /** What it changes on its bearer for the rest of the game */
   tracks?: Tracks;
   /** It acts as its bearer loses their last Wound: shown when they're slain */
@@ -464,6 +536,8 @@ export interface WeaponRoll extends WeaponRollEffect {
 }
 
 export interface CombatWeapon {
+  /** What its notes do in the charge odds */
+  fight?: Fight;
   /** Used only on the turn its wielder charged (a lance) */
   chargeOnly?: boolean;
   name: string;
@@ -506,6 +580,7 @@ export interface CombatWeapon {
     attacks?: string;
     rules?: string[];
     notes?: string[];
+    fight?: Fight;
   }[];
   /** What's different in a given army's list ("lizardmen": a Carnosaur's) */
   byArmy?: Record<string, Partial<CombatWeapon>>;

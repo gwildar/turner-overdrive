@@ -7,6 +7,7 @@ const RULES = [
     description:
       "When rolling on the Miscast table, roll an extra D6 and discard the highest result.",
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
+    fight: "none",
   },
   {
     id: "blessings of the lady",
@@ -15,6 +16,7 @@ const RULES = [
     description:
       "6+ Ward save (5+ vs S5+). Lost if the unit flees or a character refuses a challenge.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "finest warhorses",
@@ -33,6 +35,7 @@ const RULES = [
           "Re-roll any natural 1s on Flee or Pursuit rolls (before discarding dice).",
       },
     ],
+    fight: "none",
   },
   {
     id: "crusader's zeal",
@@ -76,6 +79,7 @@ const RULES = [
       "Immune to Psychology, Magical Attacks, Stubborn. Cannot refuse challenges.",
     phases: ["choose-fight"],
     ward: "6+ (5+ vs S5+)",
+    fight: { fearless: true, magical: true, holds: "stubborn" },
   },
   {
     id: "the questing vow",
@@ -89,6 +93,7 @@ const RULES = [
     description:
       "Stubborn. Re-roll failed Fear, Panic and Terror tests. No Panic test when a friendly Peasantry unit is destroyed within 6\", or flees through this unit. Can't use a lance, magic or not.",
     phases: ["choose-fight"],
+    fight: { holds: "stubborn", rerollFear: true },
   },
   {
     id: "exile's vow",
@@ -99,6 +104,7 @@ const RULES = [
       "Replaces The Knight's Vow. Stubborn and Veteran. No Panic test when a friendly Levies or Peasantry unit is destroyed within 6\", or flees through this unit.",
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     grantsRules: ["stubborn", "veteran"],
+    fight: { holds: "stubborn", rerollFear: true },
   },
   {
     id: "peasantry",
@@ -183,6 +189,7 @@ const RULES = [
           "+1 to Dispel rolls vs Assailment spells. On any natural double (except double 1), the spell is unbound and the casting Wizard loses a Wound.",
       },
     ],
+    fight: "none",
   },
   {
     id: "lance formation",
@@ -191,6 +198,7 @@ const RULES = [
     description:
       "A unit in Lance formation with Unit Strength 5+ claims +1 combat result.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "the knights vow",
@@ -200,6 +208,7 @@ const RULES = [
     description:
       'No Panic test when a friendly Peasantry unit is destroyed within 6", or flees through this unit. Cannot be joined by (or join) Peasantry characters/units.',
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
+    fight: "none",
   },
   {
     id: "aura of the lady",
@@ -246,6 +255,7 @@ const RULES = [
     description:
       "If he kills an enemy monstrous infantry, monstrous cavalry, monstrous creature or behemoth in combat, he gains Terror for the rest of the game.",
     phases: ["choose-fight"],
+    fight: "none",
   },
 
   // ─── Questing Host (Army of Infamy) ─────────────────────────────────
@@ -259,6 +269,7 @@ const RULES = [
   {
     id: "blessed triptych",
     displayName: "Blessed Triptych",
+    fight: { holds: "stubborn" },
     description: "Carried by the Grail Monk: his unit gains Stubborn.",
     grantsRules: ["stubborn"],
     phases: [],
@@ -327,6 +338,7 @@ const RULES = [
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description:
       "The Crusader's Vow is a Chivalrous Vow. A model with this Chivalrous Vow has the Veteran special rule. In addition, a model with this Chivalrous Vow does not have to make a Panic test when a friendly unit with the Peasantry special rule is destroyed whilst within 6\" of it, or when it is fled through by a friendly unit with the Peasantry special rule. A unit with this Chivalrous Vow cannot be joined by a character with the Peasantry special rule. A character with this Chivalrous Vow cannot join a unit with the Peasantry special rule.",
+    fight: { rerollFear: true },
   },
   {
     id: "reclaimed glory",
@@ -334,6 +346,7 @@ const RULES = [
     description:
       "Bretonnian Exiles: the army can't pray for the Blessings of the Lady. A unit with Blessings of the Lady gains its benefits when it makes an overrun, or contacts a fleeing enemy with a charge or pursuit; a character who kills an enemy character in a challenge gains them for itself and its unit. Once lost, they can't be regained this way.",
     phases: ["choose-fight"],
+    fight: "none",
   },
 ];
 

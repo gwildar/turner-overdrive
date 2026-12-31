@@ -623,6 +623,7 @@ const SUPPLEMENT = {
       description:
         "A hand weapon carried by this model has an AP of -1. Only applies to a single non-magical hand weapon. Ceases to apply if using an Ironfist or any other weapon.",
       phases: ["choose-fight"],
+      fight: { on: "rider", with: "hand weapon", ap: 1 },
     },
     {
       id: "deluge-of-sharp-instruments",
@@ -661,6 +662,7 @@ const SUPPLEMENT = {
       description:
         "Impact Hits caused by this model (including its mount) have AP -1.",
       phases: ["choose-fight"],
+      fight: { on: "impact", ap: 1 },
     },
     {
       id: "mournfang charge",
@@ -668,6 +670,7 @@ const SUPPLEMENT = {
       description:
         'Impact Hits have Armour Bane (1) and AP -1. After a Charge move of 6"+ from a Charge roll with a natural 6, every model gains Impact Hits (1) and treats low linear obstacles as open ground that turn.',
       phases: ["declare-charges", "choose-fight"],
+      fight: { on: "impact", ap: 1, onSix: { ap: 1 } },
     },
     {
       id: "running with the pack",
@@ -692,6 +695,7 @@ const SUPPLEMENT = {
         'Any enemy model ending its move within 6" of a model with this rule (not fleeing or fighting another unit) takes a Dangerous Terrain test.',
       phases: ["remaining-moves", "compulsory-moves"],
       opponentOnly: true,
+      fight: "none",
     },
   ],
 

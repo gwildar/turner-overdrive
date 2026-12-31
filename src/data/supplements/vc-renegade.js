@@ -777,6 +777,7 @@ const SUPPLEMENT = {
       description:
         'Friendly Zombie units within 6" lose Shambling Horde, gain The Newly Dead and +1 WS, and recover an extra D3 Wounds from Invocation of Nehek.',
       phases: ["command", "choose-fight"],
+      fight: "none",
     },
     {
       id: "accursed reliquary",
@@ -792,6 +793,7 @@ const SUPPLEMENT = {
       description:
         "All Wizards (friend or foe) within the Command range of a model with this rule get +1 to Casting rolls, but a miscast there rolls twice on the Miscast table and applies both.",
       phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
+      fight: "none",
     },
     {
       id: "balefire brazier",
@@ -801,6 +803,7 @@ const SUPPLEMENT = {
         'Enemy Wizards within 18" of a model with this rule increase the casting value of their spells by 1.',
       phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
       opponentOnly: true,
+      fight: "none",
     },
     {
       id: "warped tintinnabulation",
@@ -831,6 +834,12 @@ const SUPPLEMENT = {
       description:
         "Undead: cannot march (unless flying); Fear, Immune to Psychology, Unbreakable, Unstable. Characters only join Necromantic Undead units. When resurrecting the fallen, may go up to 20 models beyond its starting size.",
       phases: [],
+      fight: {
+        fear: true,
+        fearless: true,
+        unstable: true,
+        holds: "unbreakable",
+      },
     },
   ],
   magicItems: [
@@ -948,6 +957,7 @@ const SUPPLEMENT = {
       ap: "-2",
       rules: ["Armour Bane (1)"],
       notes: ["Only in a turn the wielder charged, against models it charged."],
+      fight: "none",
     },
   },
 };

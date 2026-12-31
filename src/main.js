@@ -24,6 +24,7 @@ import { renderSetupScreen } from "./screens/setup.js";
 import { renderGameScreen } from "./screens/game.js";
 import { renderFirstTurnScreen } from "./screens/first-turn.js";
 import { renderOpponentTurnScreen } from "./screens/opponent-turn.js";
+import { renderChargeOddsScreen } from "./screens/charge-odds.js";
 import { renderAboutScreen } from "./screens/about.js";
 import { renderFeedbackScreen } from "./screens/feedback.js";
 import { renderUnitAssignmentScreen } from "./screens/unit-assignment.js";
@@ -55,6 +56,7 @@ router
   .on("/winds-of-magic", () => guardArmy(renderWindsSetupScreen))
   .on("/deployment", () => guardArmy(renderDeploymentScreen))
   .on("/first-turn", () => guardArmy(renderFirstTurnScreen))
+  .on("/charge-odds", () => guardArmy(renderChargeOddsScreen))
   .on("/about", () => renderAboutScreen())
   .on("/feedback", () => renderFeedbackScreen())
   .on("/game-over", () => guardArmy(renderGameOverScreen))

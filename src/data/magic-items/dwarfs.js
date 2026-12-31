@@ -10,6 +10,7 @@ const ITEMS = [
     phases: ["combat"],
     rune: "weapon",
     runeMod: { rules: ["Multiple Wounds (D6)"] },
+    fight: "none",
   },
   {
     name: "Master Rune of Skalf Blackhammer",
@@ -88,6 +89,7 @@ const ITEMS = [
     phases: ["combat"],
     rune: "weapon",
     runeMod: { rules: ["Strike First"] },
+    fight: "none",
   },
   {
     name: "Rune of Fury",
@@ -97,6 +99,7 @@ const ITEMS = [
     phases: ["combat"],
     rune: "weapon",
     statMods: { A: 1 },
+    fight: "none",
   },
   {
     name: "Grudge Rune",
@@ -125,6 +128,7 @@ const ITEMS = [
     phases: ["combat"],
     rune: "weapon",
     runeMod: { ap: -1 },
+    fight: "none",
   },
   {
     name: "Rune of Striking",
@@ -153,6 +157,7 @@ const ITEMS = [
     phases: ["combat"],
     rune: "weapon",
     statMods: { I: 1 },
+    fight: "none",
   },
   // Armour Runes
   {
@@ -171,6 +176,7 @@ const ITEMS = [
     effect: "The wearer has an armour value of 2+ which cannot be improved.",
     phases: ["combat", "shooting"],
     armourBase: 2,
+    fight: "none",
   },
   {
     name: "Rune of Iron",
@@ -350,6 +356,7 @@ const ITEMS = [
       "When calculating combat result, the unit may claim +1 combat result point.",
     phases: ["combat"],
     combatResBonus: 1,
+    fight: "none",
   },
   {
     name: "Strollaz' Rune",
@@ -366,6 +373,7 @@ const ITEMS = [
     points: 15,
     effect: "The unit automatically passes any Fear or Terror tests.",
     phases: ["passive"],
+    fight: { fearless: true },
   },
   // Engineering Runes
   {
@@ -417,6 +425,7 @@ const ITEMS = [
       "When calculating combat result, the war machine may claim +1 combat result point.",
     phases: ["combat"],
     combatResBonus: 1,
+    fight: "none",
   },
   {
     name: "Rune of Reloading",
@@ -622,6 +631,7 @@ const ITEMS = [
     phases: ["combat", "shooting"],
     armourMod: -2,
     ward: "5+",
+    fight: "none",
   },
 ];
 

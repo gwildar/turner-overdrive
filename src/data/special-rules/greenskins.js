@@ -31,6 +31,7 @@ const RULES = [
     description:
       "In a turn it charged, a War Boar's tusks are S+1, AP -1. Not the rider, chariot or crew.",
     phases: ["choose-fight"],
+    fight: { when: "charging", on: "mount", s: 1, ap: 1 },
   },
   {
     id: "mob rule",
@@ -40,6 +41,7 @@ const RULES = [
       "While joined to a unit of Orcs or Black Orcs with US 10+, +1 to Casting rolls.",
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     yourTurnOnly: true,
+    fight: "none",
   },
   {
     id: "squigs go wild",
@@ -47,6 +49,7 @@ const RULES = [
     description:
       'If the Squig Herd Breaks and flees with 5+ Cave Squigs, every unit (friend or foe) within 2D6" suffers D3 S5 AP -1 hits (+1 to the D3 per extra five Squigs). Then the herd is removed as destroyed.',
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "ker-splat",
@@ -61,6 +64,7 @@ const RULES = [
     aliases: ["spiked ball and chains"],
     description: "Impact Hits caused by this model have AP -3.",
     phases: ["choose-fight"],
+    fight: { on: "impact", ap: 3 },
   },
   {
     id: "bonegrinder giant attacks",
@@ -109,6 +113,13 @@ const RULES = [
     description:
       "In a turn it charged, this model may re-roll To Wound rolls of a natural 1, and its weapons' AP is 1 better. Non-magical weapons only (none of it with a magic weapon). Not its mount.",
     phases: ["choose-fight"],
+    fight: {
+      when: "charging",
+      on: "rider",
+      with: "mundane weapon",
+      ap: 1,
+      rerollWounds: "ones",
+    },
   },
   {
     id: "da troll calla",
@@ -194,10 +205,12 @@ const RULES = [
     description:
       'No Panic test when a friendly unit without Ignore Panic is destroyed or Breaks and flees within 6", or when fled through by a friendly unit without Ignore Panic.',
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
+    fight: "none",
   },
   {
     id: "fear of elves",
     displayName: "Fear of Elves",
+    fight: "left out",
     description:
       "Elves of any type cause Fear in models with this special rule.",
     phases: [],
@@ -237,6 +250,7 @@ const RULES = [
       'Within 3" of a friendly, non-fleeing Troll Mob of US 6+, +1 to Casting rolls.',
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     yourTurnOnly: true,
+    fight: "none",
   },
   {
     id: "bully",
@@ -260,6 +274,7 @@ const RULES = [
     phases: ["choose-fight"],
     description:
       "Should they win a round of combat, Kiknik and any Goblin Wolf Rider Mob he has joined may choose to Fall Back in Good Order rather than making a follow up or pursuit move.",
+    fight: "none",
   },
   {
     id: "all sneaky like",

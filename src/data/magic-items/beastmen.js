@@ -52,6 +52,7 @@ const ITEMS = [
       "Extra Attacks (+1), Magical Attacks, Requires Two Hands. May re-roll any To Wound rolls of natural 1.",
     rules: ["Extra Attacks (+1)", "Magical Attacks", "Requires Two Hands"],
     notes: ["Re-roll To Wound rolls of 1."],
+    fight: { rerollWounds: "ones" },
     phases: ["combat"],
     s: "S+1",
     ap: "-2",
@@ -118,6 +119,7 @@ const ITEMS = [
       "Armour Bane (1), Magical Attacks, Multiple Wounds (D3). Strength modifier applies only during a turn in which the wielder charged.",
     rules: ["Armour Bane (1)", "Magical Attacks", "Multiple Wounds (D3)"],
     notes: ["Its Strength bonus counts on a turn the wielder charged."],
+    fight: { charging: ["s"] },
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -131,6 +133,7 @@ const ITEMS = [
     phases: ["combat", "shooting"],
     ward: "5+",
     armourBase: 4,
+    fight: "none",
   },
   {
     name: "Pelt of the Dark Young",
@@ -141,6 +144,7 @@ const ITEMS = [
       "May be worn with other armour. +1 armour value (max 2+). The wearer and their unit gains Magic Resistance (-2).",
     phases: ["combat", "shooting"],
     armourMod: -1,
+    fight: "none",
   },
   {
     name: "Heavy Chaos Armour",
@@ -289,6 +293,7 @@ const ITEMS = [
   },
   {
     name: "Crown of Horns",
+    fight: "left out",
     // shown with the holder's special rules
     gainsRules: ["stubborn"],
     type: "enchanted-item",
@@ -371,6 +376,7 @@ const ITEMS = [
     effect:
       "Mutation. Infantry only. Gains Armoured Hide (1), improving armour value by 1.",
     phases: ["combat", "shooting"],
+    fight: "none",
   },
   {
     name: "Skin of Man",
@@ -445,6 +451,7 @@ const ITEMS = [
     effect: "The unit gains Poisoned Attacks.",
     phases: ["combat"],
     grantsRules: ["poisoned attacks"],
+    fight: "none",
   },
   {
     name: "Banner of Outrage",
@@ -468,6 +475,7 @@ const ITEMS = [
   // ─── chaos-mutations ─────────────────────────────
   {
     name: `Crown of Horns (Beastmen)`,
+    fight: "left out",
     type: "enchanted-item",
     points: 45,
     effect: `Characters only. This character and any unit they have joined gains the Stubborn special rule.`,

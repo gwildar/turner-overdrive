@@ -168,13 +168,18 @@ export function resolveUnitEntry(entry) {
       );
 }
 
+/** A unit's entry in the data, and its key there; variant: the list's unit
+ * is a version of it
+ * @typedef {{ key: string, entry: import("../data/types").UnitEntry, variant?: true }} Found */
+
 /**
+ * The data for a unit in a list
  * @param {string | null | undefined} id
  * @param {string | null | undefined} name
  * @param {Ruleset} [ruleset]
- * @returns {import("../data/types").UnitProfile[]}
+ * @returns {Found | null}
  */
-export function resolveStats(id, name, ruleset = CORE_RULESET) {
+export function findUnitEntry(id, name, ruleset = CORE_RULESET) {
   const baseId = (id || "").split(".")[0];
   const slug = name?.replace(/[{}]/g, "").toLowerCase().replace(/\s+/g, "-");
   const keys = [
@@ -183,40 +188,33 @@ export function resolveStats(id, name, ruleset = CORE_RULESET) {
     baseId + "s",
     slug,
     slug?.replace(/s$/, ""),
-  ];
+  ].flatMap((k) => k || []);
   // and the entries they're another name for ("vampire-lord-renegade" is the
   // Vampire Count): looked up like the rest, so a supplement version's own
   // entry ("vampire-count-renegade") wins over the core one
-  keys.push(...keys.map((k) => (k ? UNIT_ALIASES[k] : undefined)));
+  keys.push(...keys.flatMap((k) => UNIT_ALIASES[k] ?? []));
+  /** @param {string[]} among @param {Record<string, any> | null | undefined} units */
+  const first = (among, units) => {
+    const key = units && among.find((k) => units[k]);
+    return key ? { key, entry: units[key] } : null;
+  };
   // The supplement version's own unit entries come first ("war-hydra" →
   // "war-hydra-renegade"), then the core units.
-  for (const key of keys) {
-    if (!key) continue;
-    const entry = ruleset.units[key] ?? ruleset.units[key + "-renegade"];
-    if (entry) return resolveUnitEntry(entry);
-  }
-  for (const key of keys) {
-    if (key && UNIT_STATS[key]) return resolveUnitEntry(UNIT_STATS[key]);
-  }
+  const own = keys.flatMap((k) => [k, k + "-renegade"]);
+  const found = first(own, ruleset.units) ?? first(keys, UNIT_STATS);
+  if (found) return found;
   // Army lists sometimes give a Renegade unit its own id
   // ("repeater-crossbowmen-renegade") with no profile of its own: use the
   // version's entry or the plain unit.
-  const plain = keys.flatMap((k) =>
-    k?.endsWith("-renegade") ? [k.replace(/-renegade$/, "")] : [],
-  );
   // e.g. "war-hydra-special-renegade" / "War Hydra {renegade}" → "war-hydra"
-  for (const k of plain) {
-    const found = resolveStats(k, undefined, ruleset);
-    if (found.length) return found;
+  for (const k of keys) {
+    if (!k.endsWith("-renegade")) continue;
+    const plain = findUnitEntry(k.replace(/-renegade$/, ""), null, ruleset);
+    if (plain) return plain;
   }
   // a unit the chosen version has no profile for: another version's
-  for (const key of keys) {
-    const entry =
-      key &&
-      (ruleset.fallbackUnits?.[key] ??
-        ruleset.fallbackUnits?.[key + "-renegade"]);
-    if (entry) return resolveUnitEntry(entry);
-  }
+  const fallback = first(own, ruleset.fallbackUnits);
+  if (fallback) return fallback;
   // a variant the list gives its own id: the unit it's a version of, by
   // the longest known start of its id ("empire-knights-morr", Empire
   // Knights of a Knightly Order → "empire-knights")
@@ -224,10 +222,23 @@ export function resolveStats(id, name, ruleset = CORE_RULESET) {
   for (let n = parts.length - 1; n >= 2; n--) {
     const key = parts.slice(0, n).join("-");
     const entry = ruleset.units[key] ?? UNIT_STATS[key];
-    // marked, so the unit keeps the list's fuller name
-    if (entry) return Object.assign(resolveUnitEntry(entry), { variant: true });
+    if (entry) return { key, entry, variant: true };
   }
-  return [];
+  return null;
+}
+
+/**
+ * @param {string | null | undefined} id
+ * @param {string | null | undefined} name
+ * @param {Ruleset} [ruleset]
+ * @returns {import("../data/types").UnitProfile[]}
+ */
+export function resolveStats(id, name, ruleset = CORE_RULESET) {
+  const found = findUnitEntry(id, name, ruleset);
+  if (!found) return [];
+  const stats = resolveUnitEntry(found.entry);
+  // marked, so the unit keeps the list's fuller name
+  return found.variant ? Object.assign(stats, { variant: true }) : stats;
 }
 
 /** The bonus in a characteristic: "(+1)" → 1 @param {unknown} val */

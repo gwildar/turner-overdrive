@@ -9,6 +9,7 @@ const ITEMS = [
       "Killing Blow, Magical Attacks, Strike Last. When making a roll To Wound, a roll of 2+ is always a success, regardless of the target's Toughness.",
     rules: ["Killing Blow", "Magical Attacks", "Strike Last"],
     notes: ["Wounds on 2+ whatever the Toughness."],
+    fight: { woundsOn: 2 },
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -81,9 +82,11 @@ const ITEMS = [
     effect: "5+ Ward vs S4 or lower, 4+ Ward vs S5 or higher.",
     phases: ["combat", "shooting"],
     ward: "5+ (4+ vs S5+)",
+    fight: "none",
   },
   {
     name: "Pearl of Infinite Bleakness",
+    fight: "left out",
     type: "talisman",
     points: 15,
     effect:
@@ -173,6 +176,7 @@ const ITEMS = [
       "The unit improves the Armour Piercing characteristic of its combat weapons by 1.",
     phases: ["combat"],
     apMod: -1,
+    fight: "none",
   },
   {
     name: "Cold-Blooded Banner",

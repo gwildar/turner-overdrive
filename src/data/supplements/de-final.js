@@ -82,6 +82,7 @@ const LASH_AND_BUCKLER = {
   ap: "-1",
   rules: ["Armour Bane (1)", "Fight In Extra Rank"],
   notes: ["Counts as a hand weapon and a shield, and may Parry."],
+  fight: { parries: ["lash & buckler"] },
 };
 
 /** @type {import("../types").Supplement} */
@@ -238,6 +239,7 @@ const SUPPLEMENT = {
         "+1 to Casting rolls for spells from the Lore of Naggaroth and Dark Magic.",
       phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
       yourTurnOnly: true,
+      fight: "none",
     },
     {
       id: "khainite",
@@ -253,6 +255,12 @@ const SUPPLEMENT = {
       description:
         "In combat, re-roll To Wound rolls of a natural 1; a natural 6 To Wound has Armour Bane (1). Mundane weapons only, and not the model's mount.",
       phases: ["choose-fight"],
+      fight: {
+        on: "rider",
+        with: "mundane weapon",
+        rerollWounds: "ones",
+        onSix: { ap: 1 },
+      },
     },
     {
       id: "will of the gods",
@@ -271,6 +279,7 @@ const SUPPLEMENT = {
       ward: "5+",
       wardCoversRider: true,
       joinedUnitWard: { ward: "6+", to: "khainite" },
+      fight: "none",
     },
     {
       // its own id: the abilities recorded on the Command step go by it
@@ -311,6 +320,7 @@ const SUPPLEMENT = {
       description: "6+ Ward save against any wounds.",
       phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
       ward: "6+",
+      fight: "none",
     },
     {
       id: "hidden",
@@ -319,6 +329,7 @@ const SUPPLEMENT = {
       description:
         "Before deployment, you may hide the Assassin in a friendly Dark Elf infantry unit of Unit Strength 5+ (not Harpies; a Khainite unit may hide one). Until revealed, they can't use special rules or magic items. Reveal them at a Start of Turn or when a Combat phase begins (either player's). They're lost if the unit is destroyed or flees the battlefield first. Can't be the General.",
       phases: ["start-of-turn", "choose-fight"],
+      fight: "none",
     },
     {
       id: "cry of war",
@@ -359,6 +370,7 @@ const SUPPLEMENT = {
       description:
         "If this weapon makes one or more successful To Wound rolls, the target has -1 Movement (min 1, not cumulative) and can't use Swiftstride until your next Start of Turn.",
       phases: ["shoot", "choose-fight"],
+      fight: "none",
     },
     {
       id: "if one head is severed",
@@ -414,6 +426,7 @@ const SUPPLEMENT = {
       rules: ["Killing Blow", "Magical Attacks", "Strike Last"],
       gainsRules: ["murderous-renegade"],
       notes: ["Wounds on 2+ whatever the Toughness. Murderous works with it."],
+      fight: { woundsOn: 2 },
       phases: ["combat"],
       s: "S",
       ap: "-2",
@@ -501,6 +514,7 @@ const SUPPLEMENT = {
       notes: [
         "AP -2 against enemies it charged this turn, but no supporting attacks that turn.",
       ],
+      fight: { when: "charging", ap: 1 },
     },
     "lash & buckler": LASH_AND_BUCKLER,
     "lash and buckler": LASH_AND_BUCKLER,

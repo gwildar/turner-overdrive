@@ -1215,6 +1215,13 @@ const SUPPLEMENT = {
         },
       ],
       ward: "5+",
+      fight: {
+        fear: true,
+        fearless: true,
+        instability: true,
+        holds: "unbreakable",
+        magical: true,
+      },
     },
     {
       id: "daemonic psychology",
@@ -1222,6 +1229,7 @@ const SUPPLEMENT = {
       description:
         "Automatically passes Fear and Terror tests. Panic tests, Break tests and choosing to Flee are replaced by a Daemonic Instability test; a fleeing Daemonic unit always Falls Back in Good Order instead. Khorne: auto-pass Panic, can't Flee as a reaction. Nurgle: tests Panic, can't Flee. Slaanesh: auto-pass Panic, may Flee. Tzeentch: tests Panic (may choose to fail without testing Instability), may Flee.",
       phases: ["shoot", "declare-charges", "choose-fight"],
+      fight: { fearless: true },
     },
     {
       id: "daemonic locus",
@@ -1244,6 +1252,10 @@ const SUPPLEMENT = {
       description:
         "Furious Charge; +1 Strength in a turn it charged. Rival alignment: Hatred (Daemons of Slaanesh, Mark of Slaanesh).",
       phases: ["choose-fight"],
+      fight: [
+        { when: "charging 3", a: "1" },
+        { when: "charging", s: 1 },
+      ],
     },
     {
       id: "daemon of slaanesh",
@@ -1375,6 +1387,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Skull Totem",
+      fight: { when: "charging", ap: 1, rerollWounds: "ones" },
       type: "banner",
       points: 50,
       effect:
@@ -1553,6 +1566,7 @@ const SUPPLEMENT = {
       notes: [
         "Strength bonus and Armour Bane only against models it charged this turn.",
       ],
+      fight: { charging: ["s", "bane"] },
     },
     "axe of khorne": {
       name: "Axe of Khorne",

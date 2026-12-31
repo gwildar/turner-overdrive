@@ -756,6 +756,7 @@ const SUPPLEMENT = {
         "Monstrous Infantry (not Yhetees). Press of Battle: in Combat Order, fights two ranks deep, except on a turn it charged. Massed Infantry: +1 combat result if your side has the higher Unit Strength.",
       phases: ["choose-fight"],
       massedInfantry: true,
+      fight: { press: true },
     },
 
     // ── Chaos Dwarfs ─────────────────────────────────────────────────
@@ -787,6 +788,7 @@ const SUPPLEMENT = {
       description:
         "A Death Hag on a Cauldron of Blood may join a unit of Witch Elves. (Renegade Legacy Pack v1.5)",
       phases: [],
+      fight: "none",
     },
     // Note: OWB exports "Murderous {renegade}" — this resolves via the draft
     // supplement's murderous-renegade alias. v1.5 scope: first round only;
@@ -798,6 +800,7 @@ const SUPPLEMENT = {
       description:
         "In the first round of combat, a model with this special rule may re-roll any rolls To Wound of a natural 1. Only applies to non-magical weapons. Does not apply to a model's mount. (Renegade Legacy Pack v1.5)",
       phases: ["choose-fight"],
+      fight: { on: "rider", with: "mundane weapon", rerollWounds: "ones" },
     },
 
     // ── Lizardmen ────────────────────────────────────────────────────
@@ -832,6 +835,7 @@ const SUPPLEMENT = {
       description:
         "If a friendly Slann within 3\" suffers a hit in the Shooting phase, roll D6: on 2+ you may transfer the hit to this unit. May be joined by a character with Palanquin. Within a Slann's Command range, every model can issue and accept challenges as if a character. (Renegade Legacy Pack v1.5)",
       phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
+      fight: "none",
     },
     {
       id: "palanquin",
@@ -840,6 +844,7 @@ const SUPPLEMENT = {
       description:
         "May join a unit with Guardians despite Fly. With 4+ models in the front rank it is placed in the second rank, still conferring Leadership and rules; unless in base contact, may cast and dispel while the unit is in combat — not Assailment spells. For shooting and casting it has a 360° vision arc and ignores its own unit for line of sight. (Renegade Legacy Pack v1.5)",
       phases: ["conjuration", "choose-fight"],
+      fight: "none",
     },
     {
       id: "wisdom-of-the-old-ones",
@@ -850,6 +855,7 @@ const SUPPLEMENT = {
         "Once per turn, the Slann Mage-Priest may re-roll one D6 when making a Casting Roll. This ability may not be used to re-roll a Miscast. In addition, it knows one more spell (chosen in the usual way) than is normal for their Level of Wizardry.",
       phases: ["conjuration", "shoot", "choose-fight"],
       yourTurnOnly: true,
+      fight: "none",
     },
 
     // ── Vampire Counts ───────────────────────────────────────────────

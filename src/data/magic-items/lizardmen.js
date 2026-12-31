@@ -117,6 +117,7 @@ const ITEMS = [
   },
   {
     name: "Higher State of Mind",
+    fight: "left out",
     type: "enchanted-item",
     points: 60,
     effect:

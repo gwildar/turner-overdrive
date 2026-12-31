@@ -21,6 +21,7 @@ const DOMAINS = [
   "movement",
   "shooting",
   "scoring",
+  "fight",
   "steps",
 ];
 
@@ -32,6 +33,7 @@ const MAY_IMPORT = {
   movement: [],
   shooting: [],
   scoring: [],
+  fight: ["combat"],
   steps: DOMAINS,
 };
 

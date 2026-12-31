@@ -9,6 +9,7 @@ const ITEMS = [
       "Killing Blow, Magical Attacks. When rolling To Wound, a roll of 3+ is always a success regardless of the target's Toughness.",
     rules: ["Killing Blow", "Magical Attacks"],
     notes: ["Wounds on 3+ whatever the Toughness."],
+    fight: { woundsOn: 3 },
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -39,6 +40,7 @@ const ITEMS = [
       "Extra Attacks (+D3), Magical Attacks, Requires Two Hands. May re-roll any failed rolls To Wound.",
     rules: ["Extra Attacks (+D3)", "Magical Attacks", "Requires Two Hands"],
     notes: ["Re-roll failed To Wound rolls."],
+    fight: { rerollWounds: "failed" },
     phases: ["combat"],
     s: "S",
     attacks: "+D3",
@@ -295,6 +297,7 @@ const ITEMS = [
   },
   {
     name: "A Blight of Terrors",
+    fight: "left out",
     type: "enchanted-item",
     points: 50,
     effect:
@@ -498,6 +501,7 @@ const ITEMS = [
   },
   {
     name: "Banner of the Wildwood",
+    fight: { moreFear: true },
     type: "banner",
     points: 40,
     effect:

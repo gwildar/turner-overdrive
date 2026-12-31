@@ -774,6 +774,7 @@ const SUPPLEMENT = {
     {
       id: "scurrying masses",
       displayName: "Scurrying Masses",
+      fight: "left out",
       description:
         "Whilst within 3\" of a friendly Skaven unit, this unit may add a positive modifier to its Leadership equal to that unit's current Rank Bonus (max Ld 10). Cannot combine with Warband or Inspiring Presence.",
       phases: [],
@@ -859,6 +860,7 @@ const SUPPLEMENT = {
       description:
         "Stomp Attacks made by the Doomwheel have AP -2. The first time an enemy unit suffers Impact Hits from this model, the enemy becomes Disrupted until end of Combat phase.",
       phases: ["choose-fight"],
+      fight: { on: "stomp", ap: 1 },
     },
     {
       id: "abominable attacks",
@@ -873,6 +875,7 @@ const SUPPLEMENT = {
       description:
         "Impact Hits made by a Hell Pit Abomination have AP -2 and Magical Attacks.",
       phases: ["choose-fight"],
+      fight: { on: "impact", ap: 2, magical: true },
     },
     {
       id: "warpstone weapons",
@@ -882,10 +885,12 @@ const SUPPLEMENT = {
       phases: ["choose-fight"],
       // never its mount's
       riderOnly: true,
+      fight: { on: "rider", with: "hand weapon", ap: 1, magical: true },
     },
     {
       id: "poisoned wind",
       displayName: "Poisoned Wind",
+      fight: "left out",
       description:
         "When rolling To Wound, 5+ always succeeds regardless of Toughness. No armour save permitted (Ward and Regeneration saves allowed). Models with this rule are immune to it.",
       phases: [],
@@ -1088,6 +1093,7 @@ const SUPPLEMENT = {
     },
     {
       name: "Dwarf Hide Banner",
+      fight: "left out",
       type: "banner",
       points: 40,
       effect: "Unit gains Hatred (Dwarfs) and Stubborn.",
@@ -1220,6 +1226,7 @@ const SUPPLEMENT = {
       notes: [
         "Strength bonus only against models it charged this turn. Re-roll To Wound rolls of a natural 1.",
       ],
+      fight: { charging: ["s"], rerollWounds: "ones" },
     },
   },
 };

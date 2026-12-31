@@ -12,6 +12,11 @@
  * @property {"infantry" | "cavalry" | "chariot" | "monster" | "war-machine" | "swarm"} group
  * @property {true} [massedInfantry] - +1 combat result for the side with the
  *   higher Unit Strength (Massed Infantry)
+ * @property {true} [pressOfBattle] - two fighting ranks, except in a turn it
+ *   charged (Press of Battle)
+ * @property {true} [parry] - better armour with hand weapon and shield (Parry)
+ * @property {true} [undisciplined] - no use of the General's Leadership or
+ *   the Battle Standard (Undisciplined)
  * @property {true} [separateRider] - rider and mount are separate models
  *   (rules for the rider only, like Elven Reflexes)
  * @property {string} [joiningRule] - the universal rule that limits joining:
@@ -29,6 +34,8 @@ export const TROOP_TYPES = {
     rankBonus: { perRank: 5, max: 2 },
     group: "infantry",
     massedInfantry: true,
+    pressOfBattle: true,
+    parry: true,
   },
   HI: {
     name: "Heavy Infantry",
@@ -36,6 +43,8 @@ export const TROOP_TYPES = {
     rankBonus: { perRank: 4, max: 2 },
     group: "infantry",
     massedInfantry: true,
+    pressOfBattle: true,
+    parry: true,
   },
   MI: {
     name: "Monstrous Infantry",
@@ -44,7 +53,13 @@ export const TROOP_TYPES = {
     group: "infantry",
     joiningRule: "clumsy",
   },
-  Sw: { name: "Swarms", unitStrength: 3, rankBonus: null, group: "swarm" },
+  Sw: {
+    name: "Swarms",
+    unitStrength: 3,
+    rankBonus: null,
+    group: "swarm",
+    undisciplined: true,
+  },
   LC: {
     name: "Light Cavalry",
     unitStrength: 2,
@@ -73,6 +88,7 @@ export const TROOP_TYPES = {
     unitStrength: 1,
     rankBonus: { perRank: 5, max: 1 },
     group: "cavalry",
+    undisciplined: true,
   },
   LCh: {
     name: "Light Chariots",

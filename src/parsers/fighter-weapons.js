@@ -89,8 +89,10 @@ export function findMagicWeapon(unit) {
             ...p,
             notes: [...(p.notes ?? []), ...(item.notes ?? [])],
             choiceOf: item.name,
+            ...(item.fight ? { fight: item.fight } : {}),
           })) ?? null,
         chargeOnly: item.chargeOnly ?? false,
+        ...(item.fight ? { fight: item.fight } : {}),
       };
     }
   }
@@ -156,6 +158,9 @@ function matchRiderWeapons(unit) {
           ...(weapon.choiceOf ? { choiceOf: weapon.choiceOf } : {}),
           ...(weapon.bonusAttacks ? { bonusAttacks: weapon.bonusAttacks } : {}),
           ...(weapon.autoHit ? { autoHit: true } : {}),
+          ...(weapon.chargeOnly ? { chargeOnly: true } : {}),
+          ...(weapon.magical ? { magical: true } : {}),
+          ...(weapon.fight ? { fight: weapon.fight } : {}),
           // a runic weapon's runes
           ...(weapon.items?.length ? { items: weapon.items } : {}),
         });
@@ -205,6 +210,8 @@ export function getChampionWeapons(unit) {
       rules: item.rules ?? [],
       notes: item.notes ?? [],
       attacks: item.attacks || null,
+      magical: true,
+      ...(item.fight ? { fight: item.fight } : {}),
     }),
   ];
 }

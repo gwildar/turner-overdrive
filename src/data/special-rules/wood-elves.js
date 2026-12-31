@@ -21,6 +21,7 @@ const RULES = [
   {
     id: "tree spirit",
     displayName: "Tree Spirit",
+    fight: "left out",
     joining: "both",
     description:
       "Characters with this rule can only join units with it, and those units can only be joined by (or use the Leadership of) such characters — but may use the Leadership of a non-fleeing friendly Tree Spirit character within Command range.",
@@ -43,6 +44,7 @@ const RULES = [
   {
     id: "parry",
     displayName: "Parry",
+    fight: { parries: ["asrai spear"] },
     aliases: ["parry (wood elves)"],
     description:
       "When fighting with a hand weapon and shield, or Asrai spear and shield, improves its armour value by 1.",
@@ -51,6 +53,7 @@ const RULES = [
   {
     id: "courage beyond compare",
     displayName: "Courage Beyond Compare",
+    fight: "left out",
     description:
       "A Guardians of Talsyn unit this character joins gains Immune to Psychology (lost if it leaves).",
     phases: [],
@@ -58,6 +61,7 @@ const RULES = [
   {
     id: "troubadour of loec",
     displayName: "Troubadour of Loec",
+    fight: "left out",
     description:
       "While joined to Wardancers, this Shadowdancer has the Dances of Loec rule.",
     phases: [],
@@ -114,6 +118,7 @@ const RULES = [
   {
     id: "run with the pack",
     displayName: "Run with the Pack",
+    fight: { disciplined: true },
     description:
       "While a Beast Keeper remains, the unit isn't Undisciplined and its war beasts don't fear Flaming Attacks. The unit may use the Movement of most of its models.",
     phases: ["remaining-moves"],
@@ -122,6 +127,7 @@ const RULES = [
   {
     id: "boldest of the bold",
     displayName: "Boldest of the Bold",
+    fight: "left out",
     description: "Araloth ignores all negative modifiers to his Leadership.",
     phases: [],
   },

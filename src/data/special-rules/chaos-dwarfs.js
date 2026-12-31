@@ -13,6 +13,7 @@ const RULES = [
     displayName: "Stampede",
     description: "Impact Hits caused by this model have AP -2.",
     phases: ["choose-fight"],
+    fight: { on: "impact", ap: 2 },
   },
   {
     id: "backstab",
@@ -20,6 +21,7 @@ const RULES = [
     description:
       "When engaged with an enemy unit's flank or rear arc, may re-roll failed To Hit rolls against that unit.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "blackshard armour",
@@ -47,6 +49,7 @@ const RULES = [
       "On a miscast, take a Toughness test. Fail = lose 1 Wound and gain +1 Toughness instead of rolling on the Miscast table. Pass = roll on the Miscast table as normal.",
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     yourTurnOnly: true,
+    fight: "none",
   },
   {
     id: "quell panic",

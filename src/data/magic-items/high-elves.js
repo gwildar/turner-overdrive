@@ -105,6 +105,7 @@ const ITEMS = [
       "Magical Attacks. When rolling To Wound, a roll of 4+ is always a success regardless of the target's Toughness.",
     rules: ["Magical Attacks"],
     notes: ["Wounds on 4+ whatever the Toughness."],
+    fight: { woundsOn: 4 },
     phases: ["combat"],
     s: "S",
   },
@@ -116,6 +117,7 @@ const ITEMS = [
       "Killing Blow, Requires Two Hands. May re-roll any To Hit rolls of natural 1.",
     rules: ["Killing Blow", "Requires Two Hands"],
     notes: ["Re-roll To Hit rolls of 1."],
+    fight: { rerollHits: "ones" },
     phases: ["combat"],
     s: "S+2",
     ap: "-3",
@@ -296,6 +298,7 @@ const ITEMS = [
   },
   {
     name: "The Cloak of Beards",
+    fight: { fear: true, terror: true },
     type: "enchanted-item",
     points: 30,
     effect:
@@ -327,6 +330,7 @@ const ITEMS = [
     effect: "The bearer gains Regeneration (5+).",
     phases: ["combat", "shooting"],
     regen: "5+",
+    fight: "none",
   },
   {
     name: "Blood of Caledor",
@@ -437,6 +441,7 @@ const ITEMS = [
   },
   {
     name: "Lion Standard",
+    fight: { fearless: true },
     type: "banner",
     points: 25,
     effect: "The unit automatically passes any Fear or Terror tests.",

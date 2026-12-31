@@ -114,6 +114,7 @@ const SUPPLEMENT = {
       description:
         'Impact Hits have Armour Bane (1) and AP -1. A charge move of 3" or more, with a natural 6 on the Charge roll, gives every model +1 to its Impact Hits (or Impact Hits (1) if it has none) for the turn, and low linear obstacles are open ground.',
       phases: ["declare-charges", "choose-fight"],
+      fight: { on: "impact", ap: 1, onSix: { ap: 1 } },
     },
     {
       id: "largely insignificant",
@@ -157,6 +158,7 @@ const SUPPLEMENT = {
         'An enemy model that ends its move within 6" of a unit with this rule takes a Dangerous Terrain test, unless the unit was fleeing or in combat when the phase started.',
       phases: ["remaining-moves", "compulsory-moves"],
       opponentOnly: true,
+      fight: "none",
     },
   ],
 

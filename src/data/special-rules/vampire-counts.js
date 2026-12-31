@@ -17,6 +17,7 @@ const RULES = [
           "Unstable: if combat is lost, unit suffers additional Wounds equal to combat result lost (no saves). Characters with this rule cannot join units without it.",
       },
     ],
+    fight: { fear: true, fearless: true, unstable: true, holds: "unbreakable" },
   },
   {
     id: "the hunger",
@@ -53,17 +54,20 @@ const RULES = [
       "When resurrecting the fallen, this unit may go beyond its starting size (not its maximum).",
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     yourTurnOnly: true,
+    fight: "none",
   },
   {
     id: "slavering charge",
     displayName: "Slavering Charge",
     description: "In a turn it charged, +1 Strength.",
     phases: ["choose-fight"],
+    fight: { when: "charging", s: 1 },
     yourTurnOnly: true,
   },
   {
     id: "bound spirits",
     displayName: "Bound Spirits",
+    fight: { disciplined: true },
     description:
       "Not Undisciplined (unlike other swarms): can use the General's Inspiring Presence and a Battle Standard's \"Hold Your Ground\".",
     phases: [],
@@ -89,6 +93,7 @@ const RULES = [
     displayName: "Accursed Weapons",
     description: "Hand weapons have Magical Attacks and AP -1.",
     phases: ["choose-fight"],
+    fight: { on: "rider", with: "hand weapon", ap: 1, magical: true },
   },
   {
     id: "martial pride",
@@ -145,6 +150,7 @@ const RULES = [
     description:
       "All Wizards (friend or foe) within this model's Command range get +1 to Casting rolls, but a miscast there rolls twice on the Miscast table and applies both.",
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
+    fight: "none",
   },
   {
     id: "the death of a general",
@@ -199,6 +205,7 @@ const RULES = [
     description:
       "Enemy units cannot claim bonus combat result points for being engaged with this model's flank or rear arc.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "ghoulish glamour",

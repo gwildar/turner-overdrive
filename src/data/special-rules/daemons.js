@@ -8,6 +8,13 @@ const RULES = [
       "5+ Ward save against wounds caused by non-magical attacks. Also grants: Daemonic Instability, Fear, Immune to Psychology, Magical Attacks, Unbreakable, Warp-spawned. Characters cannot join units without this rule.",
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     ward: "5+ (non-magical)",
+    fight: {
+      fear: true,
+      fearless: true,
+      instability: true,
+      holds: "unbreakable",
+      magical: true,
+    },
   },
   {
     id: "daemonic instability",
@@ -15,6 +22,7 @@ const RULES = [
     description:
       "If combat is lost, take a Leadership test with +1 modifier per combat result point lost. If failed, lose Wounds equal to the amount failed by. Double 6 = unit is immediately removed from play.",
     phases: ["choose-fight"],
+    fight: { instability: true },
   },
   {
     id: "daemonic locus",
@@ -31,6 +39,7 @@ const RULES = [
     description:
       "Hatred (Daemons of Slaanesh). During a turn in which it charged, gains +1 Strength (not its mount).",
     phases: ["choose-fight"],
+    fight: { when: "charging", on: "rider", s: 1 },
   },
   {
     id: "daemon of nurgle",
@@ -62,6 +71,7 @@ const RULES = [
   {
     id: "daemon of tzeentch",
     displayName: "Daemon of Tzeentch",
+    fight: "left out",
     joinRules: { group: "alignment" },
     aliases: ["daemons of tzeentch"],
     description:
@@ -74,6 +84,7 @@ const RULES = [
     description:
       "Reduce the wounds suffered from Daemonic Instability by the number in brackets. Not cumulative: a unit uses the highest Infernal Favour value among its models.",
     phases: ["choose-fight"],
+    fight: { steadies: "param" },
   },
   {
     id: "scintillating sorcery",
@@ -117,6 +128,7 @@ const RULES = [
     displayName: "Daemonic Charge",
     description: "Impact Hits caused by this model have AP -2.",
     phases: ["choose-fight"],
+    fight: { on: "impact", ap: 2 },
   },
   {
     id: "slashing attack",

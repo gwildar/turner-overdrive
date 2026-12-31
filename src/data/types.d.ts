@@ -95,6 +95,17 @@ export interface SpecialRule {
   /** It acts as its model loses its last Wound ("then"), or from then on, at
    * its steps too ("after"): a destroyed unit still shows it */
   whenSlain?: "then" | "after";
+  /** Whoever animates the army has this rule (the General, or its highest
+   * Wizard, of those with `withRule`; or whom the list names): once they're
+   * slain its undead (`units`, a rule) test Leadership each turn */
+  animates?: {
+    units: string;
+    by: "general" | "wizard";
+    withRule?: string;
+    named?: string;
+  };
+  /** Not affected when whoever animates the army is slain (Dark Vitality) */
+  ownAnimus?: true;
   /** Easy to forget and costly: its text shows under the chips too */
   mustNotMiss?: true;
   /** A General of these units (by unit key) has no Inspiring Presence

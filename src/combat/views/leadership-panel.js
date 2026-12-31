@@ -15,17 +15,18 @@ import { cardContext, nameParts } from "./card-context.js";
  * @param {import("../../types").Army} army
  * @param {string} [title]
  * @returns {import("../../widgets/types").PanelView | null}
- * @param {{ rally?: boolean }} [opts] - rally: a Rally list (a musician
- *   adds +1)
+ * @param {{ rally?: boolean, only?: (unitIds: string[]) => boolean }} [opts] -
+ *   rally: a Rally list (a musician adds +1); only: which units, by the ids
+ *   of the unit and its joined characters
  */
 export function leadershipView(
   army,
   title = "Break Test",
-  { rally = false } = {},
+  { rally = false, only = () => true } = {},
 ) {
   const game = currentGame();
   const lead = buildCombatLeadershipData(army, game);
-  const { rows } = lead;
+  const rows = lead.rows.filter((r) => only([r.id, ...(r.charIds ?? [])]));
   if (rows.length === 0) return null;
   // the General's and BSB's aids by each Ld, as on the combat cards
   const ctx = cardContext(army, lead, game);

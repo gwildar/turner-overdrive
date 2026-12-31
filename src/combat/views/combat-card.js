@@ -38,6 +38,7 @@ import {
   aidLinesOf,
   cardContext,
   effectsBand,
+  lostRegen,
   ldPill,
   roleTagsFor,
   woundsFraction,
@@ -501,6 +502,7 @@ function charRow(ctx, ch, hostId) {
             ...hitLines(ch.impactHits, null, ch.troopHits),
             // a joined character is in its unit's formation
             ...FORMATION_RULES,
+            ...(lostRegen(ctx, ch.id, ch.regen) ? ["Regeneration"] : []),
             ...linked,
           ],
           linked,
@@ -544,6 +546,7 @@ const joinedRow = (ctx, ch, hostId) =>
 /**
  * How a unit fights: its weapons (with Impact Hits and Stomp under them),
  * then its rules and items
+ * @param {import("./card-context.js").CardContext} ctx
  * @param {import("../types").CombatCard} r
  * @param {object} shown
  * @param {import("../rules/weapon-rows.js").WeaponRow[]} shown.rows
@@ -551,7 +554,7 @@ const joinedRow = (ctx, ch, hostId) =>
  * @param {string} shown.owner - its name, as its chips say it
  * @returns {import("../../widgets/types").Band[]}
  */
-function fightBands(r, { rows, linked, owner }) {
+function fightBands(ctx, r, { rows, linked, owner }) {
   const hits = impactStompLine(r.impactHits, r.stomp, r.troopHits, {
     hostId: r.unitId,
     owner: r.unitName,
@@ -582,6 +585,7 @@ function fightBands(r, { rows, linked, owner }) {
           ...hitLines(r.impactHits, r.stomp, r.troopHits),
           // shown by the formation switch
           ...(r.formationNow ? FORMATION_RULES : []),
+          ...(lostRegen(ctx, r.unitId, r.regen) ? ["Regeneration"] : []),
           ...linked,
         ],
         linked,
@@ -653,7 +657,7 @@ function cardRow(ctx, r) {
         gaze: gazeOf(ctx, r.unitId),
       }),
       ...singleUseBand(r.singleUseItems, owner, r.unitId),
-      ...fightBands(r, { rows, linked, owner }),
+      ...fightBands(ctx, r, { rows, linked, owner }),
       ...spellBands(ctx, r.spells, r.castingExtras, r.unitId),
       ...footerBands(r, linked),
     ],

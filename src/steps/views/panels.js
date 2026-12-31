@@ -20,6 +20,8 @@ import {
 } from "../../movement/views/movement.js";
 import { renderRandomMoverContext } from "../../movement/views/random-mover.js";
 import { renderPledgesContext } from "../../scoring/views/pledges.js";
+import { animusLost } from "../../core/rules/animus.js";
+import { renderUndeadTests } from "../../combat/views/undead-tests.js";
 import { itemShownAt } from "../../core/rules/items.js";
 import { hasRulesAt } from "../../core/rules/rules-at-step.js";
 import { renderUnitsPanel } from "./units-panel.js";
@@ -47,6 +49,8 @@ import {
 export const PANELS = {
   "special-features": () => renderSpecialFeaturesTable(),
   "start-of-turn-rolls": (army) => renderStartOfTurnRolls(army),
+  // an undead army whose General or Hierophant is slain
+  "undead-tests": (army) => renderUndeadTests(army),
   // abilities tested now whose effect lasts (Eternal Taskmaster…)
   "command-abilities": (army) => renderCommandAbilities(army),
   // Enchantments and Hexes; Wizards with no spells chosen: say so, rather
@@ -93,10 +97,11 @@ export const PANELS = {
 
 /**
  * Panels with the destroyed units too: where losses are recorded (and taken
- * back), and the score
+ * back), the score, and what follows from who's slain
  * @type {Set<import("../../types").PanelId>}
  */
 const WITH_DESTROYED = new Set([
+  "undead-tests",
   "combat-weapons",
   "army-status",
   "losses",
@@ -112,11 +117,14 @@ const phaseOf = (step) =>
 
 /**
  * Whether any of `when`'s conditions holds for this army now
- * @param {Army} army
+ * @param {Army} all - with its destroyed units
  * @param {Step} step
  * @param {PanelWhen} when
  */
-function whenHolds(army, step, when) {
+function whenHolds(all, step, when) {
+  const game = currentGame();
+  if (when.animusLost && animusLost(all, game)) return true;
+  const army = armyLeft(all, game, step.id);
   if (when.scenario && getScenarioOptions()[when.scenario]) return true;
   const field = when.unitsWithField;
   if (field && army.units.some((u) => hasRuleWith(u, field))) return true;
@@ -151,10 +159,7 @@ function whenHolds(army, step, when) {
  */
 export function stepShown(army, step) {
   if ((army.skipPhases || []).includes(step.id)) return false;
-  return (
-    !step.shownWhen ||
-    whenHolds(armyLeft(army, currentGame(), step.id), step, step.shownWhen)
-  );
+  return !step.shownWhen || whenHolds(army, step, step.shownWhen);
 }
 
 /**
@@ -166,7 +171,7 @@ export function stepShown(army, step) {
 export function renderStepPanels(army, step, info) {
   const left = armyLeft(army, currentGame(), step.id);
   return (step.panels ?? [])
-    .filter((p) => !p.when || whenHolds(left, step, p.when))
+    .filter((p) => !p.when || whenHolds(army, step, p.when))
     .map((p) =>
       PANELS[p.id](WITH_DESTROYED.has(p.id) ? army : left, step, info),
     )

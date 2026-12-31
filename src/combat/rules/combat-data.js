@@ -18,6 +18,7 @@ import { combatKitOf } from "../../parsers/combat-kit.js";
 import { formationOf } from "../../core/rules/formation.js";
 import { unitLdLabel, warbandLd } from "../../core/rules/leadership.js";
 import { casualtiesOf } from "../../core/rules/casualties.js";
+import { regenNow } from "../../core/rules/animus.js";
 import {
   combatSpellsOf,
   castingExtrasOf,
@@ -390,7 +391,7 @@ export function defenceOf(unit, joined, army, game) {
       (own, c) => betterSave(own, wardFrom(c, unit)),
       wardWithBlessing(army, unit, game),
     ),
-    regen: unit.regen ?? null,
+    regen: regenNow(unit, army, game),
     mr: mr !== 0 ? `${mr}` : null,
     ld: unitLdLabel(unit),
     hasEvasive: hasRule(unit, "evasive"),

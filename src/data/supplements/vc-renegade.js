@@ -722,8 +722,10 @@ const SUPPLEMENT = {
       aliases: ["the death of a general"],
       description:
         "Your highest-level Wizard is the Master of the Dead (tell your opponent before deployment). Once it is slain, Necromantic Undead units lose Regeneration and, at the end of that phase and each of your Start of Turn sub-phases, take a Leadership test, losing Wounds equal to the amount failed by.",
-      phases: ["start-of-turn"],
-      yourTurnOnly: true,
+      // (its own panel at Start of Turn: undead-tests)
+      phases: [],
+      whenSlain: "then",
+      animates: { units: "necromantic undead", by: "wizard" },
     },
     {
       id: "spectral steed",

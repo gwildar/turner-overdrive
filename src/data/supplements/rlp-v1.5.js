@@ -856,9 +856,10 @@ const SUPPLEMENT = {
     {
       id: "dark-vitality",
       displayName: "Dark Vitality",
+      ownAnimus: true,
       aliases: ["dark vitality"],
       description:
-        "A Vampire Count or Vampire Thrall Wizard with this special rule may wear armour or carry a shield without penalty — they may Cast and Dispel as normal.",
+        "Not affected when the army's animating Wizard is slain. This model and its mount can march as normal, unless it has joined a unit without this rule. A Vampire Count or Vampire Thrall Wizard with this special rule may wear armour or carry a shield without penalty — they may Cast and Dispel as normal.",
       phases: [],
     },
   ],

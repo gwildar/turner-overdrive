@@ -20,6 +20,7 @@ import {
 } from "./resolve.js";
 import { resolveMount, mountKind } from "./mounts.js";
 import { derive } from "./derive.js";
+import { giveAnimator } from "./animator.js";
 import {
   countedModelsOf,
   withDetachmentsCounted,
@@ -437,6 +438,7 @@ export function armyFromList(list, game) {
   applyCompositionRules(bonuses, read, ruleset);
 
   replaceRules(bonuses, read);
+  giveAnimator(read, list.units, ruleset);
 
   // after the composition's rules, which can change it
   const units = read.map(derive);

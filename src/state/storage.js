@@ -73,6 +73,11 @@ export const KEY_SCOPES = {
     // The saved army (library entry, in IndexedDB) being played
     activeLibraryId: "tow-active-library-id",
   },
+  /** The opponent's list, for the charge odds; kept until it's changed */
+  opponent: {
+    // as uploaded; with a Battle Builder list, as converted too
+    opponentList: "tow-opponent-list",
+  },
 };
 
 export const KEYS = {
@@ -80,6 +85,7 @@ export const KEYS = {
   ...KEY_SCOPES.units,
   ...KEY_SCOPES.game,
   ...KEY_SCOPES.device,
+  ...KEY_SCOPES.opponent,
 };
 
 /** @param {Record<string, string>} keys */

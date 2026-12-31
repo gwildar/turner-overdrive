@@ -5,8 +5,8 @@
  */
 export const WHATS_NEW = [
   {
-    title: `The undead without their leader`,
-    text: `Once a Vampire Counts General, a Hierophant or a Master of the Dead is slain, Start of Turn lists each undead unit's Leadership test, with buttons to record the Wounds it loses. Those units' Regeneration goes from their cards. Units with Dark Vitality don't test, and keep theirs.`,
+    title: `Charge odds`,
+    text: `Load your opponent's list from your army summary, pick a unit from each side, and see roughly how likely the charge is to win: the first round of combat, with who breaks and the Wounds each side takes. Set the weapons, width, characters, distance and a challenge. Rules the odds leave out are listed under "Not counted"; spells, prayers and Giants' special attacks aren't in them.`,
   },
 ];
 
@@ -14,6 +14,4 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [
-  `Dark Vitality in Renegade v1.5 says all it does again: marching, and not suffering when the General is slain.`,
-];
+export const WHATS_NEW_FIXES = [];

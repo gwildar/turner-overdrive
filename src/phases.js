@@ -12,10 +12,12 @@ export const PHASES = [
           scenario: "specialFeatures",
           stepRules: true,
           items: true,
+          animusLost: true,
         },
         panels: [
           { id: "special-features", when: { scenario: "specialFeatures" } },
           { id: "start-of-turn-rolls" },
+          { id: "undead-tests" },
           { id: "units" },
         ],
         name: "Start of Turn",

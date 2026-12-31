@@ -3,6 +3,16 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.58.0 (2026-12-31)
+
+### New
+
+- **The undead without their leader**: Once a Vampire Counts General, a Hierophant or a Master of the Dead is slain, Start of Turn lists each undead unit's Leadership test, with buttons to record the Wounds it loses. Those units' Regeneration goes from their cards. Units with Dark Vitality don't test, and keep theirs.
+
+### Fixes
+
+- Dark Vitality in Renegade v1.5 says all it does again: marching, and not suffering when the General is slain.
+
 ## 5.57.3 (2026-12-30)
 
 ### Fixes

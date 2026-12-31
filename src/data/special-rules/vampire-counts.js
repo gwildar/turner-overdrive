@@ -151,8 +151,10 @@ const RULES = [
     displayName: "The Death of a General",
     description:
       "Your General must be a Wizard. Once the General is slain, Necromantic Undead units lose Regeneration and, at the end of that phase and each of your Start of Turn sub-phases, take a Leadership test, losing Wounds equal to the amount failed by.",
-    phases: ["start-of-turn"],
-    yourTurnOnly: true,
+    // (its own panel at Start of Turn: undead-tests)
+    phases: [],
+    whenSlain: "then",
+    animates: { units: "necromantic undead", by: "general" },
   },
   {
     id: "scrying pool",
@@ -208,6 +210,7 @@ const RULES = [
   {
     id: "dark vitality",
     displayName: "Dark Vitality",
+    ownAnimus: true,
     description:
       "Not affected by The Death of a General. This model and its mount can march as normal, unless it has joined a unit without this rule.",
     phases: ["remaining-moves"],

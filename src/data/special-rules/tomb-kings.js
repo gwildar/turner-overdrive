@@ -352,8 +352,15 @@ const RULES = [
     displayName: "The Hierophant",
     description:
       "The army's Hierophant is its Liche Priest with the highest Level of Wizardry (tell your opponent before deploying). If the Hierophant is slain, Nehekharan Undead units lose Regeneration; at the end of that phase, and in each of your Start of Turn sub-phases after, each must take a Leadership test and loses a Wound for each point it fails by.",
-    phases: ["start-of-turn"],
-    yourTurnOnly: true,
+    // (its own panel at Start of Turn: undead-tests)
+    phases: [],
+    whenSlain: "then",
+    animates: {
+      units: "nehekharan undead",
+      by: "wizard",
+      withRule: "arise!",
+      named: "hierophant",
+    },
   },
   {
     id: "resurrecting the fallen",

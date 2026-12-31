@@ -588,6 +588,7 @@ export interface Step {
 export type PanelId =
   | "special-features"
   | "start-of-turn-rolls"
+  | "undead-tests"
   | "command-abilities"
   | "spells"
   | "missiles-and-vortices"
@@ -611,6 +612,8 @@ export type PanelId =
 export interface PanelWhen {
   /** a unit has a rule with this field (Rallying Cry: rallyLeadership) */
   unitsWithField?: keyof SpecialRule;
+  /** whoever animates an undead army has been slain */
+  animusLost?: true;
   /** a scenario option is on */
   scenario?: "specialFeatures";
   /** a unit has special rules at the step this round */

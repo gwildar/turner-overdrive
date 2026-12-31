@@ -262,3 +262,13 @@ export const effectsBand = (ctx, ids, only = () => true) => {
   const effects = ctx.effects.filter((e) => ids.includes(e.unitId) && only(e));
   return effects.length ? [{ kind: "effects", effects }] : [];
 };
+
+/**
+ * Whether a unit has lost the Regeneration its profile has (its army's
+ * animator is slain): its card doesn't list the rule then
+ * @param {CardContext} ctx
+ * @param {string | undefined} id
+ * @param {string | null | undefined} regen - what it has now
+ */
+export const lostRegen = (ctx, id, regen) =>
+  !regen && Boolean(ctx.units.get(id ?? "")?.regen);

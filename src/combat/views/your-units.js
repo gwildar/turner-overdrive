@@ -8,6 +8,7 @@ import { casualtyBand } from "../../core/views/casualty-band.js";
 import { takeUnitChips } from "../../core/views/chip-coverage.js";
 import { renderPanel } from "../../widgets/render.js";
 import { buildDefensiveStatsEntries } from "../rules/your-units-data.js";
+import { ruleKey } from "../../utils/rules.js";
 import { roleTags } from "../../utils/roles.js";
 import { destroyedLast, destroyedRow } from "./destroyed-row.js";
 import { defenceBadges, defenceValue } from "./defence.js";
@@ -16,6 +17,7 @@ import {
   cardContext,
   effectsBand,
   ldPill,
+  lostRegen,
   woundsFraction,
 } from "./card-context.js";
 
@@ -121,7 +123,10 @@ function unitRow(ctx, r) {
     pills: [ldPill(r.ld, r.ldWithRanks, r.was?.ld)],
     // the aids it lends on lines of their own, as on the combat cards
     lines: [defences(r, r.casualties), ...aidLinesOf(ctx, r.id)],
-    chips: takeUnitChips(r.id),
+    chips: takeUnitChips(r.id, {
+      skip: (c) =>
+        ruleKey(c.name) === "regeneration" && lostRegen(ctx, r.id, r.regen),
+    }),
     bands: [
       ...effectsBand(ctx, [r.id, ...(r.chars ?? []).map((c) => c.id)]),
       ...(r.casualties

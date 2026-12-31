@@ -190,3 +190,16 @@ export interface NotCounted {
   name: string;
   ruleId: string | null;
 }
+
+/** Many rounds, counted: each chance 0 to 1, for the first side ("you") */
+export interface Odds {
+  win: number;
+  draw: number;
+  lose: number;
+  /** They lose and flee, or are destroyed; you do */
+  theyBreak: number;
+  youBreak: number;
+  /** Wounds each side deals on average */
+  wounds: [number, number];
+  runs: number;
+}

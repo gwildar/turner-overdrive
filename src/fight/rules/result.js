@@ -1,5 +1,12 @@
 /** The combat result and the loser's Break test */
-import { fights, isOver, modelsLost, unitStrengthOf } from "./state.js";
+import {
+  fights,
+  isOver,
+  leadershipOf,
+  loseWounds,
+  rankBonusOf,
+  unitStrengthOf,
+} from "./state.js";
 
 /** @typedef {import("./state.js").Fight} Fight */
 
@@ -13,8 +20,6 @@ const MAX_OVERKILL = 5;
  */
 function ownScore(fight, n) {
   const side = fight.sides[n];
-  const ranks = side.rankBonus;
-  const lost = Math.min(modelsLost(fight, n), ranks.length - 1);
   const banners = side.squads.reduce(
     (sum, squad, k) => sum + (fights(squad, fight.now[n][k]) ? squad.bonus : 0),
     0,
@@ -22,7 +27,7 @@ function ownScore(fight, n) {
   return (
     fight.wounds[n] +
     Math.min(fight.overkill[n], MAX_OVERKILL) +
-    ranks[lost] +
+    rankBonusOf(fight, n) +
     banners +
     (side.closeOrder && unitStrengthOf(fight, n, "unit") >= 10 ? 1 : 0)
   );
@@ -46,19 +51,6 @@ function combatScore(fight) {
 }
 
 /**
- * Highest Leadership in a unit, or the General's
- * @param {Fight} fight
- * @param {0 | 1} n
- */
-function leadershipOf(fight, n) {
-  const side = fight.sides[n];
-  return Math.max(
-    side.generalLd ?? 0,
-    ...side.squads.map((s, k) => (fights(s, fight.now[n][k]) ? s.ld : 0)),
-  );
-}
-
-/**
  * @param {{ ld: number, by: number, outnumbered: boolean, reroll: boolean }} test
  *   - by: how much it lost by; outnumbered: the winner has more than twice
  *   its Unit Strength
@@ -74,12 +66,62 @@ export function breakTest(test, d) {
 }
 
 /**
+ * The Wounds a side loses for losing: Unstable, Daemonic Instability
+ * @param {Fight} fight
+ * @param {0 | 1} n
+ * @param {number} by - how much it lost by
+ */
+function crumble(fight, n, by) {
+  const { unstable, instability, steadies = 0 } = fight.sides[n];
+  let wounds = unstable ? by - steadies : 0;
+  if (instability) {
+    const roll = fight.d() + fight.d();
+    wounds =
+      roll === 12
+        ? Infinity
+        : Math.max(wounds, roll + by - leadershipOf(fight, n) - steadies);
+  }
+  fight.now[n].forEach((now, k) => {
+    for (; wounds > 0 && now.left > 0; wounds--) loseWounds(fight, { n, k }, 1);
+  });
+}
+
+/**
+ * What becomes of the loser
+ * @param {Fight} fight
+ * @param {0 | 1} n
+ * @param {number} by
+ * @returns {import("../types").Outcome}
+ */
+function fateOf(fight, n, by) {
+  const side = fight.sides[n];
+  const winner = n ? 0 : 1;
+  crumble(fight, n, by);
+  if (isOver(fight, n)) return "destroyed";
+  if (side.holds === "unbreakable") return "gives ground";
+  const outcome =
+    side.holds === "stubborn"
+      ? "falls back"
+      : breakTest(
+          {
+            ld: leadershipOf(fight, n) - (fight.sides[winner].terror ? 1 : 0),
+            by,
+            outnumbered:
+              unitStrengthOf(fight, winner) > 2 * unitStrengthOf(fight, n),
+            reroll: side.reroll,
+          },
+          fight.d,
+        );
+  return outcome === "falls back" && side.shieldwall ? "gives ground" : outcome;
+}
+
+/**
  * Who won, and what became of the loser
  * @param {Fight} fight
  * @returns {import("../types").Bout}
  */
 export function resultOf(fight) {
-  const { wounds, d } = fight;
+  const { wounds } = fight;
   const gone = [isOver(fight, 0), isOver(fight, 1)];
   const score = combatScore(fight);
   if (gone[0] || gone[1])
@@ -93,15 +135,6 @@ export function resultOf(fight) {
     return { wounds, score, winner: null, outcome: null };
   const winner = score[0] > score[1] ? 0 : 1;
   const loser = winner ? 0 : 1;
-  const outcome = breakTest(
-    {
-      ld: leadershipOf(fight, loser),
-      by: score[winner] - score[loser],
-      outnumbered:
-        unitStrengthOf(fight, winner) > 2 * unitStrengthOf(fight, loser),
-      reroll: fight.sides[loser].reroll,
-    },
-    d,
-  );
+  const outcome = fateOf(fight, loser, score[winner] - score[loser]);
   return { wounds, score, winner, outcome };
 }

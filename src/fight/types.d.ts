@@ -31,13 +31,40 @@ export interface Strike {
   attacks: string;
   /** Not made by a model out of base contact, which has one attack only */
   contactOnly?: true;
+  /** The rank behind makes supporting attacks with it */
+  supports?: true;
+  rerollHits?: Reroll;
+  rerollWounds?: Reroll;
+  poisoned?: true;
+  magical?: true;
+  flaming?: true;
+  /** What a high natural roll To Wound does */
+  onSix?: OnSix[];
+  /** Wounds each unsaved wound causes: "2", "D3" */
+  multiply?: string;
+  /** A natural roll that always wounds (Slayer: 4) */
+  woundsOn?: number;
+}
+
+export type Reroll = "failed" | "ones";
+
+/** What a natural 6 To Wound does, or a lower roll it names */
+export interface OnSix {
+  from?: number;
+  /** Its AP is this much better */
+  ap?: number;
+  /** Troop types that get no armour save or Regeneration from it */
+  noArmour?: string[];
+  /** ...and lose every Wound they have left */
+  slays?: true;
 }
 
 /** Hits made automatically: Impact Hits, Stomp Attacks */
-export interface Hits {
+export interface Hits extends Pick<
+  Strike,
+  "s" | "ap" | "magical" | "flaming" | "onSix" | "woundsOn"
+> {
   hits: string;
-  s: number;
-  ap: number;
 }
 
 /** Models alike, fighting as one: rank and file, a champion, a character */
@@ -48,6 +75,8 @@ export interface Squad {
   /** In the fighting rank, and of those in base contact */
   front: number;
   contact: number;
+  /** Behind them, able to make supporting attacks */
+  support?: number;
   t: number;
   /** Wounds each */
   w: number;
@@ -57,6 +86,8 @@ export interface Squad {
   as: number;
   ward: Ward | null;
   regen: number | null;
+  /** No Regeneration from Flaming Attacks */
+  flammable?: true;
   troopTypes: string[];
   unitStrength: number;
   /** Combat result it brings while it lives: a standard, a banner */
@@ -87,6 +118,26 @@ export interface Side {
   reroll: boolean;
   /** The General is near: his Leadership */
   generalLd: number | null;
+  /** Its charge takes the enemy's Rank Bonus (First Charge) */
+  disrupts?: true;
+  /** It adds its Rank Bonus to its Leadership (Warband) */
+  warband?: true;
+  /** It takes no Break test: it gives ground, or falls back */
+  holds?: "unbreakable" | "stubborn";
+  /** It gives ground in place of falling back */
+  shieldwall?: true;
+  /** It loses a Wound for each point it lost by */
+  unstable?: true;
+  /** It tests Leadership when it loses, or loses Wounds */
+  instability?: true;
+  /** Fewer Wounds lost to either */
+  steadies?: number;
+  fear?: true;
+  terror?: true;
+  /** It passes Fear tests (Immune to Psychology) */
+  fearless?: true;
+  /** It re-rolls a failed Leadership test */
+  veteran?: true;
 }
 
 export type Outcome = "breaks" | "falls back" | "gives ground" | "destroyed";

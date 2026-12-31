@@ -3,6 +3,12 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.59.0 (2026-12-31)
+
+### New
+
+- **Charge odds**: Load your opponent's list from your army summary, pick a unit from each side, and see roughly how likely the charge is to win: the first round of combat, with who breaks and the Wounds each side takes. Set the weapons, width, characters, distance and a challenge. Rules the odds leave out are listed under "Not counted"; spells, prayers and Giants' special attacks aren't in them.
+
 ## 5.58.0 (2026-12-31)
 
 ### New

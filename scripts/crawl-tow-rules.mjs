@@ -4,7 +4,7 @@
 // Usage:
 //   node scripts/crawl-tow-rules.mjs [--output ~/path/to/output]
 //   node scripts/crawl-tow-rules.mjs --subpages-only   # skip top-level re-fetch
-//   node scripts/crawl-tow-rules.mjs --units-only      # only phase 3 (linked unit pages)
+//   node scripts/crawl-tow-rules.mjs --units-only      # only phase 3 (unit pages)
 //   node scripts/crawl-tow-rules.mjs --armies-only     # only phase 4 (army pages)
 //   node scripts/crawl-tow-rules.mjs --index-only      # only phase 5 (what the
 //                                                      # site's index has and
@@ -14,8 +14,9 @@
 //   index.json                      — route index
 //   raw/{type}.json                 — top-level page props
 //   raw/{type}/{entry}.json         — sub-page props
-//   raw/unit/{slug}.json            — units the army pages only link to
-//                                     (mounts, some named characters)
+//   raw/unit/{slug}.json            — each unit's page: its base size, unit
+//                                     size and special rules, which the army
+//                                     pages leave out
 //   raw/army/{slug}.json            — each army's page: its rules, units
 //                                     and army list (/army/{slug})
 //   pages/{type}.md                 — consolidated Markdown per type
@@ -40,6 +41,7 @@ import {
   rawFileFor,
   MIN_INDEX_ENTRIES,
 } from "./crawl/site-index.mjs";
+import { trimUnitPage } from "./crawl/unit-page.mjs";
 
 const BASE_URL = "https://tow.whfb.app";
 const USER_AGENT =
@@ -398,13 +400,12 @@ function typePageToMarkdown(typeSlug, pageProps, entryPages) {
 // ---------------------------------------------------------------------------
 
 /**
- * Phase 3: army pages only link to some units (a slug and name, no
- * profile) — mounts such as the Great Stag and some named characters. Their
- * full entries live at /unit/{slug}; fetch those into raw/unit/.
+ * Phase 3: each unit's own page (/unit/{slug}), into raw/unit/. The army
+ * pages leave out its base size, and only link to some units (mounts such
+ * as the Great Stag, some named characters).
  */
-async function fetchLinkedUnits(rawDir, buildId) {
-  const full = new Set();
-  const linked = new Set();
+async function fetchUnits(rawDir, buildId) {
+  const slugs = new Set();
   (function scan(dir) {
     for (const f of fs.readdirSync(dir)) {
       const p = path.join(dir, f);
@@ -413,17 +414,17 @@ async function fetchLinkedUnits(rawDir, buildId) {
         (function walk(n) {
           if (!n || typeof n !== "object") return;
           if (n.sys?.contentType?.sys?.id === "armyListEntry" && n.fields?.slug)
-            (n.fields.unitProfile ? full : linked).add(n.fields.slug);
+            slugs.add(n.fields.slug);
           for (const v of Object.values(n)) walk(v);
         })(JSON.parse(fs.readFileSync(p, "utf8")));
     }
   })(rawDir);
   const unitDir = path.join(rawDir, "unit");
   fs.mkdirSync(unitDir, { recursive: true });
-  const todo = [...linked].filter(
-    (s) => !full.has(s) && !fs.existsSync(path.join(unitDir, slugFilename(s))),
+  const todo = [...slugs].filter(
+    (s) => !fs.existsSync(path.join(unitDir, slugFilename(s))),
   );
-  console.log(`\nPhase 3: ${todo.length} linked unit pages to fetch`);
+  console.log(`\nPhase 3: ${todo.length} unit pages to fetch`);
   let saved = 0;
   let failed = 0;
   for (const slug of todo) {
@@ -432,7 +433,7 @@ async function fetchLinkedUnits(rawDir, buildId) {
       const body = await getWithRetry(url);
       fs.writeFileSync(
         path.join(unitDir, slugFilename(slug)),
-        JSON.stringify(JSON.parse(body), null, 2),
+        JSON.stringify(trimUnitPage(JSON.parse(body))),
       );
       saved++;
     } catch (err) {
@@ -582,7 +583,7 @@ async function main() {
   if (unitsOnly) {
     const meta = readMeta(outputDir);
     if (!meta) throw new Error("No meta.json found — run a full crawl first");
-    await fetchLinkedUnits(rawDir, meta.buildId);
+    await fetchUnits(rawDir, meta.buildId);
     return;
   }
 
@@ -790,9 +791,9 @@ async function main() {
     console.log(`    → pages/${typeSlug}.md (${entries.length} entries)`);
   }
 
-  // army pages before the linked units: their unit lists are scanned too
+  // army pages before the units: their unit lists are scanned too
   const failedArmies = await fetchArmyPages(rawDir, buildId);
-  const failedUnits = await fetchLinkedUnits(rawDir, buildId);
+  const failedUnits = await fetchUnits(rawDir, buildId);
 
   fs.writeFileSync(
     path.join(outputDir, "index.json"),

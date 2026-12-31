@@ -7,12 +7,12 @@ A snapshot of [tow.whfb.app](https://tow.whfb.app) (the Warhammer: The Old World
 - `pages/{type}.md`: Markdown per section (phases, special rules, troop types and so on). Start here.
 - `raw/{type}/{entry}.json`: each page's data. The text is Contentful rich text at `pageProps.entry.fields.body`. Tables are embedded entries.
 - `raw/army/{slug}.json`: each army's rules, units and army list.
-- `raw/unit/{slug}.json`: units the army pages only link to (mounts, some named characters).
+- `raw/unit/{slug}.json`: each unit's page: its base size, unit size and special rules, which the army pages leave out.
 - `comparison.md`: written by `npm run compare:rules`. It lists differences between the snapshot and the app's data.
 - `missing-text.md`: written by `npm run compare:text`. It lists the magic items and special rules whose official text has a number, a limit or a lasting change that the app's lacks: leads to check by eye, not proof.
 - `meta.json`: the site's build ID and when each page was fetched.
 
-If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The crawl takes about 50 minutes at 1 request per second, so ask before starting it. Afterwards, `npm run upload:rules` copies it to the private R2 bucket the `rules` check reads (needs `npx wrangler login`). The snapshot is Games Workshop's content: never commit it or copy large parts of it into the repo.
+If `~/tow-rules/` is missing or stale, `npm run crawl:rules` rebuilds it. The crawl takes about an hour at 1 request per second, so ask before starting it. Afterwards, `npm run upload:rules` copies it to the private R2 bucket the `rules` check reads (needs `npx wrangler login`). The snapshot is Games Workshop's content: never commit it or copy large parts of it into the repo.
 
 ## Rules versions: kept apart
 
@@ -28,7 +28,7 @@ An army is played under one of these rules versions. Each has its own source and
 - **Layers:** a final holds only what it changes from its draft and falls back to it, a draft falls back to v1.5, and v1.5 falls back to legacy. A final sits beside its draft in the picker: Old World Builder still makes lists for the drafts, Battle Builder for the finals. `SUPPLEMENT_VERSIONS` in `src/data/supplements/index.js` lists the versions each Renegade composition offers. The player chooses one in Settings, and `getRuleset(composition, version)` in `src/parsers/resolve.js` builds the data for it. A legacy army always gets the legacy data alone.
 - **Keep them apart:** a rule, unit or item that differs between versions goes in that version's file, never in the legacy data. A Renegade unit has its own entry (`war-hydra-renegade`), and a Renegade rule its own id where its name is a legacy rule's.
 - **Sources of truth:**
-  - The `~/tow-rules/` snapshot covers legacy only. Its army pages don't give every unit's special rules: a unit's page does (`https://tow.whfb.app/_next/data/{buildId}/unit/{slug}.json`, with `buildId` from `meta.json`).
+  - The `~/tow-rules/` snapshot covers legacy only. Its army pages don't give every unit's special rules: a unit's page does (`raw/unit/{slug}.json`).
   - The Renegade drafts are Google Docs: read them with the Google Docs connector (`read_doc`, with the document id from the link). The [index of all drafts](https://docs.google.com/document/d/16kAE-p_CWbsH0XatDPuRao6TngSw-KSweUnJa81kOXE/edit) links each army's latest draft:
     - [Dark Elves](https://docs.google.com/document/d/1DxVMfxgaDnemxkmqxatHZwGNv0i1rRoekbsmVKgmRmA/edit) v1.5.2.2, and the [final](https://docs.google.com/document/d/1bBIh_5iF_xPgQOMYukj0gz_Q5OaLf7I5NpWYoYnoQtQ/edit) v1.5.3.2.1
     - [Skaven](https://docs.google.com/document/d/1QAt19do6rdvZgE8E6wLxUBkxfLBwdWYncAiof01vFHQ/edit) v1.5.2.2

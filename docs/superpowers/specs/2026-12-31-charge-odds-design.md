@@ -57,7 +57,7 @@ A **Charge odds** button on the army summary opens a new screen. First it asks f
 
 - The result changes as you change a choice.
 - **Distance:** a charger gets +1 Initiative for each full inch it moved, up to +3, so three buttons cover it.
-- **In contact:** a model in base contact makes all its Attacks; the rest of the fighting rank makes one each. The app has no base sizes, so it starts from the two widths and you can correct it.
+- **In contact:** a model in base contact makes all its Attacks; the rest of the fighting rank makes one each. It starts from the two widths and the units' base sizes, and you can correct it.
 - **Challenge:** none, accepted (who fights whom), or refused (who retires). A retired model does not fight, and its unit loses its Leadership and rules.
 - **Near the General / Battle Standard:** a switch for each side, off at first, because they change only the Break test.
 
@@ -93,6 +93,7 @@ Because the field is on the rule, each rules version keeps its own: a Renegade r
 
 - **The engine** is plain functions in a new `src/fight/`: two sides and a source of dice in, a result out. It knows nothing of screens, storage or the browser. A test gives it fixed dice.
 - **The sides** come from the combat card's data (`buildCombatEntries`), read with an empty game, so the odds and the card can't disagree.
+- **Base sizes** become a field on each unit in the app's data, taken from the rules site's unit pages (the crawl now saves them), and from the Renegade pack and drafts where they change one. `npm run compare:rules` checks them against the snapshot. A unit without one (some show N/A) starts from the widths alone.
 - **The opponent's list** has its own storage key and its own empty game. Your army, setup and game are never touched. It stays until you load another or remove it.
 - **Speed:** a result in under 1 second on a phone. If a phone is slower, the fight moves off the main thread; the number of runs stays.
 

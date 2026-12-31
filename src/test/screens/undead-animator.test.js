@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { getApp, startGame } from "../helpers.js";
 import { defined } from "../typed.js";
 import { convertArmyFile, importArmy, loadStoredArmy } from "../../army.js";
+import { regenNow } from "../../core/rules/animus.js";
 import { defensiveView } from "../../combat/views/your-units.js";
 import { undeadTestsView } from "../../combat/views/undead-tests.js";
 import { getAllSubPhases } from "../../phases.js";
@@ -14,6 +15,7 @@ import { renderGameScreen } from "../../screens/game.js";
 import { stepShown } from "../../steps/views/panels.js";
 import { hasRule } from "../../utils/rules.js";
 import {
+  currentGame,
   getCasualties,
   saveCharacterAssignments,
   saveSupplementVersion,
@@ -153,4 +155,39 @@ it("records the Wounds a unit loses, on the panel", async () => {
   );
   minus.click();
   expect(getCasualties()[unitId]).toBe(1);
+});
+
+it("two Wizards tie, and the list marks neither: the panel once one is slain, Regeneration lost once both are", async () => {
+  const json = JSON.parse(
+    fs.readFileSync("src/test/fixtures/tomb-kings.bb.json", "utf8"),
+  );
+  const { units } = json.list ?? json;
+  const priest = units.find((/** @type {any} */ u) =>
+    u.unitEntryId.endsWith("/mortuary-priest"),
+  );
+  priest.selectedOptions = priest.selectedOptions.filter(
+    (/** @type {any} */ o) => o.optionId !== "hierophant",
+  );
+  units.push({ ...structuredClone(priest), id: "second-priest" });
+  importArmy(await convertArmyFile(json));
+  startGame(army());
+  saveCharacterAssignments({});
+
+  const [one, two, ...others] = animators();
+  expect(others).toEqual([]);
+  const undead = defined(
+    army().units.find((u) => u.regen && u !== one && !u.isCaster),
+  );
+  const regen = () => regenNow(undead, army(), currentGame());
+  slay(one.id);
+  expect(shown()).toBe(true);
+  expect(defined(undeadTestsView(army())).intro).toContain(
+    "if they were the one",
+  );
+  expect(regen()).toBe(undead.regen);
+  slay(two.id);
+  expect(defined(undeadTestsView(army())).intro).not.toContain(
+    "if they were the one",
+  );
+  expect(regen()).toBeNull();
 });

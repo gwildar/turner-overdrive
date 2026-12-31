@@ -185,6 +185,20 @@ describe("who helps a side", () => {
     expect(s.squads[0].ws).toBe(s.squads[0].strikes[0].ws);
   });
 
+  it("a character's Unit Strength counts for Close Order's bonus", () => {
+    /** @param {any[]} more */
+    const score = (...more) =>
+      fightRound(
+        [
+          side([{ ...none, models: 9 }, ...more], { closeOrder: true }),
+          side([none]),
+        ],
+        rolls(),
+      ).score[0];
+    expect(score()).toBe(0);
+    expect(score(hero(none))).toBe(1);
+  });
+
   it("a character alone can't refuse a challenge", () => {
     const champion = unitNamed(chaos, "Exalted Champion");
     const alone = startingChoice(chaos, champion, ownGame({}));

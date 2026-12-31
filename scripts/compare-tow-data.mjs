@@ -18,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
+import { baseSizeOf, key, unitKeysIn } from "./site-units.mjs";
 
 // --repo: the app checkout whose data is compared (default: this one)
 const REPO = path.resolve(
@@ -61,16 +62,6 @@ const blockText = (n) =>
       ? n.value
       : (n.content || []).map(blockText).join("") +
         (["paragraph", "list-item"].includes(n.nodeType) ? "\n" : "");
-
-/** Comparison key for names: lowercase, no accents or apostrophes. */
-const key = (s) =>
-  String(s ?? "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/['’]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
 
 /** The names an app unit's profiles give in a field, as keys, sorted */
 const appNames = (profiles, field) =>
@@ -217,18 +208,6 @@ const isNaturalArmour = (item) =>
 const CHARACTERISTICS = ["M", "WS", "BS", "S", "T", "W", "I", "A", "Ld"];
 const MARKER_CODES = ["Ch", "NCh"];
 
-// Site slugs that the app stores under a different key.
-const UNIT_KEY_ALIASES = {
-  "great-cannon": "great-cannon-empire",
-  mortar: "mortar-empire",
-  "bolt-thrower": "bolt-thrower-dwarfs",
-  cannon: "cannon-dwarfs",
-  "treemen-ancient": "treeman-ancient",
-  "warhorse-realms-of-men": "warhorse",
-  "great-eagle-mount": "great-eagle",
-  "orion-the-king-in-the-woods": "orion",
-};
-
 /**
  * The snapshot links troop types by id without their names, so infer each
  * id's app code from the units both sides agree on. An id that never
@@ -284,14 +263,14 @@ async function compareUnits() {
       loreKey(l.name),
     ]),
   );
-  const appKeys = new Map(Object.keys(UNIT_STATS).map((k) => [key(k), k]));
+  const { BASE_SIZES } = await appModule("src/data/base-sizes.js");
+  const appKeyFor = unitKeysIn(UNIT_STATS);
   // the lores some unit's entry lists: the general ones, not an army's own
   const listedLores = new Set(
     site.flatMap((e) =>
       (e.magicLore || []).map((l) => siteLores.get(l.sys?.id)),
     ),
   );
-  const appKeyFor = (slug) => appKeys.get(key(UNIT_KEY_ALIASES[slug] ?? slug));
 
   const matched = [];
   const missing = [];
@@ -396,6 +375,15 @@ async function compareUnits() {
           site: e.armourValue,
         });
     }
+
+    const size = String(baseSizeOf(e.baseSize) ?? "");
+    if (size && size !== String(BASE_SIZES[k] ?? ""))
+      changes.push({
+        kind: "base size",
+        what: "base size",
+        app: String(BASE_SIZES[k] ?? "none"),
+        site: e.baseSize,
+      });
 
     // Equipment: weapons the app knows, plus standard armour and shields
     const siteItems = equipmentList(blockText(e.equipment));
@@ -799,6 +787,7 @@ function report({ meta, since, units, spells, weapons, items, rules }) {
     "special rules",
     "optional rules",
     "profile",
+    "base size",
   ];
   for (const kind of kinds) {
     const rows = units.units.flatMap((u) =>

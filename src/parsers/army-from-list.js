@@ -16,6 +16,7 @@ import {
   resolveSpecialRules,
   getRuleset,
   CORE_RULESET,
+  findUnitEntry,
   resolveStats,
 } from "./resolve.js";
 import { resolveMount, mountKind } from "./mounts.js";
@@ -280,6 +281,7 @@ function unitFromList(fromList, ruleset = CORE_RULESET, army = "") {
   const ruleStats = withStatMods(stats, specialRules, ruleset.rulesVersion);
   return {
     ...identityOf(u, stats, army, counts.size),
+    dataKey: findUnitEntry(u.id, u.name, ruleset)?.key ?? null,
     ...versionOf(ruleset),
     // weapons the list gives one model, by profile name
     ...(Object.keys(modelKit).length ? { modelKit } : {}),

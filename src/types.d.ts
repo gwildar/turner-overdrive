@@ -268,6 +268,8 @@ export interface Unit {
   rulesVersion?: string | null;
   /** OWB unit id, e.g. "dark-elf-dreadlord.abc123". Stable across re-parses. */
   id: string;
+  /** Its key in the unit data: null for a unit the app doesn't know */
+  dataKey?: string | null;
   name: string;
   /** The name is the player's own (shown as written, not pluralised). */
   customName?: boolean;

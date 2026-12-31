@@ -1,6 +1,6 @@
 # Charge odds: one fight, before a game
 
-Status: waiting for approval
+Status: approved
 
 ## Why
 
@@ -93,7 +93,7 @@ Because the field is on the rule, each rules version keeps its own: a Renegade r
 
 - **The engine** is plain functions in a new `src/fight/`: two sides and a source of dice in, a result out. It knows nothing of screens, storage or the browser. A test gives it fixed dice.
 - **The sides** come from the combat card's data (`buildCombatEntries`), read with an empty game, so the odds and the card can't disagree.
-- **Base sizes** become a field on each unit in the app's data, taken from the rules site's unit pages (the crawl now saves them), and from the Renegade pack and drafts where they change one. `npm run compare:rules` checks them against the snapshot. Of the site's 588 unit pages, 524 give one plain size. The other 64 need care: a machine and its crew, a smallest and a largest size, a size that depends on a mount, or none (N/A). A unit with no clear size starts from the widths alone.
+- **Base sizes** go in one table in the app's data, by unit, taken from the rules site's unit pages (the crawl now saves them), and from the Renegade pack and drafts where they change one. `npm run compare:rules` checks them against the snapshot. Of the site's 588 unit pages, 524 give one plain size. The other 64 need care: a machine and its crew, a smallest and a largest size, a size that depends on a mount, or none (N/A). A unit with no clear size starts from the widths alone.
 - **The opponent's list** has its own storage key and its own empty game. Your army, setup and game are never touched. It stays until you load another or remove it.
 - **Speed:** a result in under 1 second on a phone. If a phone is slower, the fight moves off the main thread; the number of runs stays.
 

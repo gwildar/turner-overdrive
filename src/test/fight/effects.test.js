@@ -215,7 +215,7 @@ describe("Fear", () => {
   });
 
   it("Veteran re-rolls the test", () => {
-    expect(hitsWith({ veteran: true }, ghouls(), 4, 4, 3, 4)).toBe(5);
+    expect(hitsWith({ rerollFear: true }, ghouls(), 4, 4, 3, 4)).toBe(5);
   });
 
   it("a natural 6 still hits", () => {

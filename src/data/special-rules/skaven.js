@@ -59,6 +59,7 @@ const RULES = [
     phases: ["choose-fight"],
     // never its mount's (a Plague Priest's Plague Furnace)
     riderOnly: true,
+    fight: { on: "rider", with: "hand weapon", ap: 1, magical: true },
   },
   {
     id: "eshin infiltration",

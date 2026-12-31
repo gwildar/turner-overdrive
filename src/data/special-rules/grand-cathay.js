@@ -23,6 +23,7 @@ const RULES = [
     description:
       'May re-roll a failed Panic test when a friendly unit is destroyed within 6", or when fled through by a friendly unit.',
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "eye of the dragon",
@@ -38,6 +39,7 @@ const RULES = [
     description:
       'Unless fleeing, friendly units within 12" may re-roll failed Panic or Rally tests. Apply a +1 or -1 modifier when rolling for friendly Ambushers to arrive or be delayed. A Lord Magistrate or Strategist mounted on this model gains a 12" command range.',
     phases: ["rally", "choose-fight"],
+    fight: "none",
   },
   {
     id: "disengage",
@@ -45,6 +47,7 @@ const RULES = [
     description:
       'When losing combat and would Give Ground, may Fall Back in Good Order instead (enemy may follow up 2" but cannot pursue). When winning combat and choosing to restrain and reform, may Fall Back in Good Order instead.',
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "defensive stance",
@@ -68,6 +71,7 @@ const RULES = [
       "When a unit in which the majority of models have this rule makes a follow up move, the unit counts as having charged during the next turn.",
     phases: ["choose-fight"],
     yourTurnOnly: true,
+    fight: "none",
   },
   {
     id: "unity and harmony",
@@ -99,6 +103,7 @@ const RULES = [
       "A unit this character has joined may re-roll failed Leadership tests to reform after running down a foe, to redirect a charge, and for Restraint.",
     phases: ["declare-charges", "choose-fight"],
     yourTurnOnly: true,
+    fight: "none",
   },
   {
     id: "the elemental winds",
@@ -333,6 +338,7 @@ const RULES = [
     description:
       "When Falling Back in Good Order, may choose which dice to discard when making the Flee roll rather than automatically discarding the lowest.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "warriors of the wind",

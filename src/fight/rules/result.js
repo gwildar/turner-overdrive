@@ -6,9 +6,9 @@ import {
   loseWounds,
   rankBonusOf,
   unitStrengthOf,
-} from "./state.js";
+} from "./standing.js";
 
-/** @typedef {import("./state.js").Fight} Fight */
+/** @typedef {import("./standing.js").Fight} Fight */
 
 const MAX_OVERKILL = 5;
 

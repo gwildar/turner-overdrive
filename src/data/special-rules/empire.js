@@ -7,6 +7,7 @@ const RULES = [
     description:
       "This character and any joined unit automatically pass any Panic tests they are required to make.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "prayers of sigmar",
@@ -60,6 +61,7 @@ const RULES = [
     description:
       "All Wizards (friend or foe) within this model's Command range suffer -2 to Casting rolls.",
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
+    fight: "none",
   },
   {
     id: "suffer not",
@@ -127,6 +129,7 @@ const RULES = [
     description:
       "Stomp Attacks have AP -1. Treats low linear obstacles as dangerous terrain (not impassable).",
     phases: ["remaining-moves", "choose-fight"],
+    fight: { on: "stomp", ap: 1 },
   },
   {
     id: "stable firing platform",
@@ -189,6 +192,7 @@ const RULES = [
     description:
       "In combat, this model (not its mount) may re-roll To Hit rolls of a natural 1.",
     phases: ["choose-fight"],
+    fight: { on: "rider", rerollHits: "ones" },
   },
   {
     id: "blessings of ulric",
@@ -221,6 +225,7 @@ const RULES = [
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description:
       "This character and any unit they have joined automatically pass any Panic tests.",
+    fight: "none",
   },
   {
     id: "order of the fiery heart",
@@ -260,6 +265,7 @@ const RULES = [
     phases: ["choose-fight"],
     description:
       "When engaged in combat, a model with this special rule may re-roll any rolls To Hit of a natural 1.",
+    fight: { rerollHits: "ones" },
   },
   {
     id: "mercenary commander",

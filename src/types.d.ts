@@ -117,6 +117,8 @@ export type ResolvedMagicItem = MagicItem & {
 
 /** A combat weapon resolved for a unit. */
 export interface ResolvedWeapon {
+  /** What its notes do in the charge odds */
+  fight?: import("./data/types").Fight;
   name: string;
   /** Used only on the turn its wielder charged (a lance) */
   chargeOnly?: boolean;

@@ -30,9 +30,11 @@ import { SUPPLEMENT_VERSIONS } from "./data/supplements/index.js";
  * (a converted Battle Builder list), or an Old World Builder (.owb.json)
  * export, which has "army" and category arrays (characters, core, …)
  * @param {any} json
+ * @param {import("./state.js").GameState} [game] - the saved game; another
+ *   for a list that isn't the player's own (their opponent's)
  * @returns {import("./types").Army}
  */
-export function parseArmyList(json) {
+export function parseArmyList(json, game = currentGame()) {
   // New Recruit / BattleScribe rosters were supported in earlier versions
   if (json?.roster?.forces) {
     throw new Error(
@@ -40,7 +42,7 @@ export function parseArmyList(json) {
     );
   }
 
-  if (json?.format === "list") return armyFromList(json, currentGame());
+  if (json?.format === "list") return armyFromList(json, game);
 
   if (isBattleBuilderList(json)) {
     throw new Error(
@@ -56,7 +58,7 @@ export function parseArmyList(json) {
     json?.core !== undefined
   ) {
     checkOwbList(json);
-    return armyFromList(owbToList(json), currentGame());
+    return armyFromList(owbToList(json), game);
   }
 
   throw new Error(

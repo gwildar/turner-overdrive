@@ -9,6 +9,7 @@ const ITEMS = [
       "S, AP -2. Magical Attacks, Strike First. When rolling To Wound, a roll of 2+ is always a success regardless of the target's Toughness.",
     rules: ["Magical Attacks", "Strike First"],
     notes: ["Wounds on 2+ whatever the Toughness."],
+    fight: { woundsOn: 2 },
     phases: ["combat"],
     s: "S",
     ap: "-2",
@@ -21,6 +22,7 @@ const ITEMS = [
       "Two profiles, chosen each combat round. Single-Handed: S, Magical Attacks. Double-Handed: S10, AP -5, Magical Attacks, Multiple Wounds (D6), Requires Two Hands. When double-handed, the wielder makes only one attack.",
     rules: [],
     notes: ["Choose a profile each round of combat."],
+    fight: "none",
     phases: ["combat"],
     profiles: [
       {
@@ -64,6 +66,7 @@ const ITEMS = [
       "S, AP -1. Armour Bane (1), Magical Attacks, Multiple Wounds (2). May re-roll any failed To Wound rolls.",
     rules: ["Armour Bane (1)", "Magical Attacks", "Multiple Wounds (2)"],
     notes: ["Re-roll failed To Wound rolls."],
+    fight: { rerollWounds: "failed" },
     phases: ["combat"],
     s: "S",
     ap: "-1",
@@ -76,6 +79,7 @@ const ITEMS = [
       "S, AP -1. Extra Attacks (+D3), Magical Attacks, Requires Two Hands. May re-roll failed To Hit rolls.",
     rules: ["Extra Attacks (+D3)", "Magical Attacks", "Requires Two Hands"],
     notes: ["Re-roll failed To Hit rolls."],
+    fight: { rerollHits: "failed" },
     phases: ["combat"],
     s: "S",
     ap: "-1",

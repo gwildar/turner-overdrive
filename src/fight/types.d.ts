@@ -29,6 +29,8 @@ export interface Strike {
   ap: number;
   /** As rolled: "3", "D6+1" */
   attacks: string;
+  /** How many of a crew strike with it (a chariot's two) */
+  times?: number;
   /** Not made by a model out of base contact, which has one attack only */
   contactOnly?: true;
   /** The rank behind makes supporting attacks with it */
@@ -70,6 +72,8 @@ export interface Hits extends Pick<
 /** Models alike, fighting as one: rank and file, a champion, a character */
 export interface Squad {
   name: string;
+  /** Who may fight a challenge: a character's unit id, a champion's name */
+  id?: string;
   kind: "unit" | "champion" | "character";
   models: number;
   /** In the fighting rank, and of those in base contact */
@@ -136,8 +140,8 @@ export interface Side {
   terror?: true;
   /** It passes Fear tests (Immune to Psychology) */
   fearless?: true;
-  /** It re-rolls a failed Leadership test */
-  veteran?: true;
+  /** It re-rolls a failed Fear test (Veteran) */
+  rerollFear?: true;
 }
 
 export type Outcome = "breaks" | "falls back" | "gives ground" | "destroyed";
@@ -150,4 +154,39 @@ export interface Bout {
   winner: 0 | 1 | null;
   /** What became of the loser */
   outcome: Outcome | null;
+}
+
+/** How the player sets a unit up for a fight */
+export interface Choice {
+  unitId: string;
+  /** Characters with it */
+  charIds: string[];
+  /** The rank and file's weapon; null: what they'd use */
+  weapon: string | null;
+  /** Each character's, by unit id */
+  charWeapons: Record<string, string>;
+  /** Models wide; null: a Lance, or its own width */
+  width: number | null;
+  /** Models in base contact; null: all its front rank */
+  contact: number | null;
+  /** Who fights the challenge, and who refused it: a Squad's id */
+  duellist: string | null;
+  retired: string | null;
+  /** The Battle Standard Bearer and the General within Command range */
+  bsbNear: boolean;
+  generalNear: boolean;
+}
+
+/** What a side needs to know of the charge and of its enemy */
+export interface Situation {
+  charged: Side["charged"];
+  /** The enemy charged it */
+  wasCharged: boolean;
+  enemy: import("../types").Unit;
+}
+
+/** A rule or item the odds leave out; null: an item, or a weapon's note */
+export interface NotCounted {
+  name: string;
+  ruleId: string | null;
 }

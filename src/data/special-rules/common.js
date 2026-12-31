@@ -75,6 +75,7 @@ const RULES = [
           "+1 Attack during a turn the unit charged or the turn after a follow-up move. Auto-passes Fear, Panic, Terror tests. Lost after losing a combat round. Cannot make Restraint tests — must pursue.",
       },
     ],
+    fight: [{ when: "charging", on: "rider", a: "1" }, { fearless: true }],
   },
   {
     id: "impetuous",
@@ -94,6 +95,7 @@ const RULES = [
       "Charge reaction vs cavalry/chariots/monsters charging front arc. Pivot to face, move D3+1\" toward charger. Both units count as having charged. Cannot use if distance < charger's M.",
     opponentOnly: true,
     phases: ["declare-charges", "choose-fight"],
+    fight: "none",
   },
   {
     id: "fire & flee",
@@ -153,6 +155,7 @@ const RULES = [
         description: "May add +D6 to Pursuit or Flee rolls.",
       },
     ],
+    fight: "none",
   },
   {
     id: "fly",
@@ -211,6 +214,7 @@ const RULES = [
     description:
       "Natural 6 To Wound: regular infantry, heavy infantry, light/heavy cavalry, and war beasts cannot take armour or Regeneration saves (Ward saves allowed).",
     phases: ["choose-fight"],
+    fight: { onSix: { noArmour: ["RI", "HI", "LC", "HC", "WB"] } },
   },
   {
     id: "breath weapon",
@@ -325,6 +329,7 @@ const RULES = [
       "+1 Initiative (max 10) during the first round of any combat. Does not apply to mount.",
     phases: ["choose-fight"],
     riderOnly: true,
+    fight: { i: 1 },
   },
   {
     id: "strike first",
@@ -333,6 +338,7 @@ const RULES = [
       "Initiative becomes 10 (before other modifiers). Cancelled out by Strike Last.",
     phases: ["choose-fight"],
     riderOnly: true,
+    fight: { setI: 10 },
   },
   {
     id: "strike last",
@@ -340,6 +346,7 @@ const RULES = [
     description:
       "Initiative becomes 1 (before other modifiers). Cancelled out by Strike First.",
     phases: ["choose-fight"],
+    fight: { setI: 1 },
   },
   {
     id: "extra attacks",
@@ -347,6 +354,7 @@ const RULES = [
     description:
       "+X modifier to Attacks characteristic. If random, roll when combat is chosen.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "first to the fray",
@@ -363,6 +371,7 @@ const RULES = [
     description:
       "Roll dice to determine number of attacks each combat turn. Roll separately for each model.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "furious charge",
@@ -371,6 +380,7 @@ const RULES = [
     description:
       '+1 Attack during a turn in which the model charged 3" or more.',
     phases: ["choose-fight"],
+    fight: { when: "charging 3", a: "1" },
   },
   {
     id: "first charge",
@@ -379,6 +389,7 @@ const RULES = [
     description:
       "If the unit's first charge of the game is successful, the charge target becomes Disrupted until end of Combat phase.",
     phases: ["choose-fight"],
+    fight: { when: "charging", disrupts: true },
   },
   {
     id: "wilful beast",
@@ -393,6 +404,7 @@ const RULES = [
     description:
       "Re-roll failed To Hit rolls against hated enemies during the first round of combat.",
     phases: ["choose-fight"],
+    fight: { when: "hated", rerollHits: "failed" },
   },
   {
     id: "killing blow",
@@ -400,6 +412,12 @@ const RULES = [
     description:
       "Natural 6 To Wound: infantry/cavalry target cannot take armour or Regeneration saves (Ward saves allowed). Loses all remaining Wounds.",
     phases: ["choose-fight"],
+    fight: {
+      onSix: {
+        noArmour: ["RI", "HI", "MI", "LC", "HC", "MCa", "WB"],
+        slays: true,
+      },
+    },
   },
   {
     id: "monster slayer",
@@ -407,6 +425,7 @@ const RULES = [
     description:
       "Natural 6 To Wound vs monsters: no armour or Regeneration saves (Ward saves allowed). Monster loses all remaining Wounds.",
     phases: ["choose-fight"],
+    fight: { onSix: { noArmour: ["MCr", "Be"], slays: true } },
   },
   {
     id: "fear",
@@ -427,6 +446,7 @@ const RULES = [
           "When fighting a Fear-causing enemy with higher Unit Strength, take Ld test or suffer -1 To Hit against that enemy.",
       },
     ],
+    fight: { fear: true },
   },
   {
     id: "terror",
@@ -458,12 +478,14 @@ const RULES = [
           "If the winning side includes Terror-causing units, losing units suffer -1 Ld on Break tests.",
       },
     ],
+    fight: { fear: true, terror: true },
   },
   {
     id: "fight in extra rank",
     displayName: "Fight in Extra Rank",
     description: "Models behind the fighting rank may make supporting attacks.",
     phases: ["choose-fight"],
+    fight: { when: "not charging", supports: true },
   },
   {
     id: "shieldwall",
@@ -472,6 +494,7 @@ const RULES = [
     description:
       "Once per game, a Close Order unit with shields that is charged may Give Ground instead of Falling Back in Good Order.",
     phases: ["choose-fight"],
+    fight: { when: "charged", shieldwall: true },
   },
   {
     id: "stubborn",
@@ -479,6 +502,7 @@ const RULES = [
     description:
       "May decline first Break test — automatically Falls Back in Good Order instead. Does not transfer between Stubborn characters and non-Stubborn units.",
     phases: ["choose-fight"],
+    fight: { holds: "stubborn" },
   },
   {
     id: "unbreakable",
@@ -487,6 +511,7 @@ const RULES = [
     description:
       "Never takes Break tests. Automatically Gives Ground when losing combat. Non-Unbreakable characters cannot join.",
     phases: ["choose-fight"],
+    fight: { holds: "unbreakable" },
   },
   {
     id: "unstable",
@@ -494,6 +519,7 @@ const RULES = [
     description:
       "Loses 1 extra Wound per point of combat result lost by. No Regeneration saves. Wounds split between characters and unit.",
     phases: ["choose-fight"],
+    fight: { unstable: true },
   },
   {
     id: "timmm-berrr!",
@@ -525,6 +551,7 @@ const RULES = [
           "Natural 6 To Hit: +2 To Wound modifier. Cannot use if To Hit needs 7+ or hits automatically.",
       },
     ],
+    fight: { with: "mundane weapon", poisoned: true },
   },
   {
     id: "flaming attacks",
@@ -535,6 +562,7 @@ const RULES = [
       { subPhaseId: "shoot", yourTurnOnly: true, shootersOnly: true },
       "choose-fight",
     ],
+    fight: { with: "mundane weapon", flaming: true },
   },
   {
     id: "multiple wounds",
@@ -545,6 +573,7 @@ const RULES = [
       { subPhaseId: "shoot", yourTurnOnly: true, shootersOnly: true },
       "choose-fight",
     ],
+    fight: { multiply: "param" },
   },
   {
     id: "regeneration",
@@ -562,6 +591,7 @@ const RULES = [
           "After losing a Wound, roll D6: X+ recovers the Wound (still counts for combat result).",
       },
     ],
+    fight: "none",
   },
   {
     id: "beguiling aura",
@@ -591,6 +621,7 @@ const RULES = [
     ],
     description:
       "Unit may adopt Close Order formation (ranks and files, base-to-base).",
+    fight: "none",
   },
   {
     id: "open order",
@@ -629,6 +660,7 @@ const RULES = [
     displayName: "Flammable",
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
     description: "Cannot make Regeneration saves against Flaming attacks.",
+    fight: { flammable: true },
   },
   {
     id: "warp-spawned",
@@ -647,6 +679,7 @@ const RULES = [
     phases: [],
     description:
       "All attacks are Magical. All spells and magic item hits are inherently Magical.",
+    fight: { magical: true },
   },
   {
     id: "immune to psychology",
@@ -664,6 +697,7 @@ const RULES = [
         description: "Can't choose Flee as a charge reaction (if majority).",
       },
     ],
+    fight: { fearless: true },
   },
   {
     id: "magic resistance",
@@ -695,6 +729,7 @@ const RULES = [
       { subPhaseId: "declare-charges", yourTurnOnly: true },
       "choose-fight",
     ],
+    fight: { warband: true },
   },
   {
     id: "levies",
@@ -708,6 +743,7 @@ const RULES = [
     ],
     description:
       "Cannot benefit from Inspiring Presence or Hold your Ground. Other units ignore this unit's rout for Panic.",
+    fight: { leaderless: true },
   },
   {
     id: "mercenaries",
@@ -719,6 +755,7 @@ const RULES = [
     ],
     description:
       "Cannot benefit from Inspiring Presence or Hold your Ground. Cannot be joined by characters from a different army list.",
+    fight: { leaderless: true },
   },
   {
     id: "clumsy",
@@ -760,6 +797,7 @@ const RULES = [
     ],
     description:
       "If majority, unit may re-roll failed Leadership tests (not Break tests).",
+    fight: { rerollFear: true },
   },
   {
     id: "chariot runners",
@@ -799,6 +837,7 @@ const RULES = [
     ],
     description:
       "The unit may mix differently equipped models, or models of different types. Each kind rolls its own batch of dice, in Initiative order. Armour: the majority's (of the fighting rank in combat, of the unit against shooting). Casualties: split as equally as possible against shooting; from the fighting rank's majority in combat.",
+    fight: "none",
   },
   {
     id: "monster handlers",
@@ -821,6 +860,7 @@ const RULES = [
     description:
       "+1 Weapon Skill in the first round of combat. Can make supporting attacks to its flank or rear, as well as its front.",
     phases: ["choose-fight"],
+    fight: { ws: 1 },
   },
   {
     id: "ogre charge",
@@ -919,6 +959,7 @@ const RULES = [
     description:
       "A single non-magical hand weapon has Magical Attacks and AP -1. Not with two hand weapons or other weapons; not the mount.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "chaos armour",
@@ -984,6 +1025,7 @@ const RULES = [
       "A character who kills their opponent in a challenge must roll on the Gaze of the Gods table. Once per game, your General may re-roll the D6 on that table.",
     phases: ["choose-fight"],
     gazeWhen: { character: "Challenge won?" },
+    fight: "none",
   },
   {
     id: "chaos rewards",
@@ -1098,6 +1140,7 @@ const RULES = [
     displayName: "Resolute",
     description: "-1 to Flee rolls and Pursuit rolls (minimum 1).",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "gaze of the gods",
@@ -1164,6 +1207,7 @@ const RULES = [
       "Reduce the wounds suffered from Unstable by the number in brackets. Not cumulative: a unit uses the highest Indomitable value among its models.",
     // at Choose & Fight: Undead armies skip the Break Test step
     phases: ["choose-fight"],
+    fight: { steadies: "param" },
   },
 
   // ─── Weapon rules (opened from a weapon on the Shooting Units panel) ───
@@ -1174,6 +1218,7 @@ const RULES = [
       "On a natural 6 To Wound, the weapon's AP improves by X: with Armour Bane (1), an AP of - counts as -1 for that wound's Armour Save.",
     phases: [],
     combatCard: true,
+    fight: { onSix: { ap: "param" } },
   },
   {
     id: "cannon fire",
@@ -1249,6 +1294,7 @@ const RULES = [
     phases: ["choose-fight"],
     description:
       "Only a charging model that moved 3\" or more and is in base contact. Resolved against the charged unit when the combat is chosen, before challenges. They hit automatically, at the model's unmodified Strength.",
+    fight: "none",
   },
   {
     id: "thunderstomp",
@@ -1269,12 +1315,14 @@ const RULES = [
     phases: ["choose-fight"],
     description:
       "Only a model in base contact with the enemy. Made last, after all other attacks (even Initiative 1). They hit automatically, at the model's unmodified Strength.",
+    fight: "none",
   },
   {
     id: "big 'uns",
     displayName: "Big 'Uns",
     phases: ["choose-fight"],
     description: "When engaged in combat, +1 Strength and Armour Bane (1).",
+    fight: { s: 1, onSix: { ap: 1 } },
   },
   {
     id: "implacable defence",
@@ -1331,6 +1379,7 @@ const RULES = [
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description:
       'A model with this special rule whose troop type is Cavalry does not have to make a Panic test when a friendly unit whose troop type is infantry is destroyed whilst within 6" of it, or when it is fled through by a friendly unit whose troop type is infantry.',
+    fight: "none",
   },
   {
     id: "phalanx",

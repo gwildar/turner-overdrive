@@ -23,6 +23,7 @@ const RULES = [
       "Only while joined to a unit: before a Casting roll, remove one model of the unit as a casualty and add its Wounds characteristic to the result (doesn't negate a double 1).",
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
     yourTurnOnly: true,
+    fight: "none",
   },
   {
     id: "thralls of chaos",
@@ -38,6 +39,7 @@ const RULES = [
     description:
       "Friendly units don't take Panic tests when this unit is destroyed or Breaks within 6\", or when it flees through them.",
     phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
+    fight: "none",
   },
   {
     id: "unseen threat",
@@ -167,6 +169,7 @@ const RULES = [
     statMods: { T: 1 },
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description: "Models in this Chaotic Cult have +1 Toughness.",
+    fight: "none",
   },
   // ─── From Battle Builder's rules (data-completeness gaps) ───
   {
@@ -175,6 +178,7 @@ const RULES = [
     phases: ["choose-fight", "scoring"],
     description:
       "Any enemy standard captured by Frydaal or any unit she has joined is worth 100 Victory Points as a trophy of war.",
+    fight: "none",
   },
   {
     id: "commander & captain",
@@ -204,6 +208,7 @@ const RULES = [
     phases: ["choose-fight"],
     description:
       "Models belonging to this Chaotic Cult gain the Poisoned Attacks special rule.",
+    fight: { with: "mundane weapon", poisoned: true },
   },
   {
     id: "peerless raider",
@@ -225,6 +230,7 @@ const RULES = [
     description:
       "Heralds of Darkness: when this unit makes a Charge, Flee or Pursuit roll, it may re-roll any dice that roll a natural 1, before discarding any dice it must discard.",
     phases: ["declare-charges", "compulsory-moves", "choose-fight"],
+    fight: "none",
   },
   {
     id: "favour of the gods",
@@ -233,6 +239,7 @@ const RULES = [
       "Wolves of the Sea: a character who kills their opponent in a challenge must immediately roll on the Gaze of the Gods table. A unit that claims an enemy standard as a trophy of war may immediately roll on it too (for the unit).",
     phases: ["choose-fight"],
     gazeWhen: { character: "Challenge won?", unit: "Standard taken?" },
+    fight: "none",
   },
   {
     id: "hellcannon misfire table",
@@ -257,6 +264,12 @@ const RULES = [
     grantsRules: ["killing blow"],
     description: "Spawn of Khorne have Killing Blow.",
     phases: ["choose-fight"],
+    fight: {
+      onSix: {
+        noArmour: ["RI", "HI", "MI", "LC", "HC", "MCa", "WB"],
+        slays: true,
+      },
+    },
   },
   {
     id: "spawn of nurgle",
@@ -264,6 +277,7 @@ const RULES = [
     grantsRules: ["poisoned attacks"],
     description: "Spawn of Nurgle have Poisoned Attacks.",
     phases: ["choose-fight"],
+    fight: { poisoned: true },
   },
   {
     id: "spawn of slaanesh",

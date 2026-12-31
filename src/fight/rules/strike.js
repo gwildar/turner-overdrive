@@ -1,9 +1,9 @@
 /** A batch of attacks, rolled: hits, wounds, saves and the Wounds lost */
 import { toHit, toWound } from "./charts.js";
 import { rollExpr } from "./dice.js";
-import { fights, loseWounds } from "./state.js";
+import { fights, loseWounds } from "./standing.js";
 
-/** @typedef {import("./state.js").Fight} Fight */
+/** @typedef {import("./standing.js").Fight} Fight */
 /** @typedef {import("../types").Squad} Squad */
 /** @typedef {import("../types").Strike} Strike */
 

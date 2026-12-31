@@ -44,6 +44,7 @@ const ITEMS = [
       "Magical Attacks, Requires Two Hands. The wielder gains +1 WS and +1 Initiative.",
     rules: ["Magical Attacks", "Requires Two Hands"],
     notes: ["+1 WS and +1 Initiative."],
+    fight: { ws: 1, i: 1 },
     phases: ["combat"],
     s: "S+1",
     ap: "-2",
@@ -85,6 +86,7 @@ const ITEMS = [
       "Re-roll failed To Hit rolls.",
       "Its Strength bonus counts against models it charged this turn.",
     ],
+    fight: { charging: ["s"], rerollHits: "failed" },
     phases: ["combat"],
     s: "S+1",
   },
@@ -143,6 +145,7 @@ const ITEMS = [
     effect: "Kiknik only. Choose a profile when the combat is chosen.",
     rules: [],
     notes: ["Choose a profile when the combat is chosen."],
+    fight: "none",
     phases: ["combat"],
     profiles: [
       {
@@ -168,6 +171,7 @@ const ITEMS = [
     phases: ["combat", "shooting"],
     armourMod: -1,
     regen: "5+",
+    fight: "none",
   },
   {
     name: "Dead 'Ard Armour",

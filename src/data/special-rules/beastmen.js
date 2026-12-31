@@ -20,6 +20,7 @@ const RULES = [
     description:
       'During a turn in which it made a charge move of 3" or more, gains +1 Strength.',
     phases: ["choose-fight"],
+    fight: { when: "charging 3", s: 1 },
   },
   {
     id: "blood greed",
@@ -53,6 +54,7 @@ const RULES = [
     displayName: "Bull-gors",
     description: "Impact Hits caused by this model have AP -1.",
     phases: ["choose-fight"],
+    fight: { on: "impact", ap: 1 },
   },
   {
     id: "slaughterers call",
@@ -261,6 +263,7 @@ const RULES = [
     phases: ["choose-fight", { subPhaseId: "shoot", opponentOnly: true }],
     description: "Poisoned Attacks and Regeneration (5+).",
     grantsRules: ["Poisoned Attacks", "Regeneration (5+)"],
+    fight: { poisoned: true },
   },
   {
     id: "gigantic spawn of slaanesh",
@@ -342,6 +345,7 @@ const RULES = [
     description:
       "Wild Herd: when this Bray-Shaman makes a Casting or Dispel roll, it may add +1 if one or more friendly Wizards (not fleeing, not under Stupidity) are within its Command range. On a natural double 1, roll on the Miscast table and apply the result to this Bray-Shaman and to every friendly Wizard within its Command range.",
     phases: ["conjuration", "shoot", "remaining-moves", "choose-fight"],
+    fight: "none",
   },
   {
     id: "future sight",

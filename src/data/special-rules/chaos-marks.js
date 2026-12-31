@@ -12,6 +12,7 @@ const RULES = [
       { subPhaseId: "shoot", opponentOnly: true },
       "choose-fight",
     ],
+    fight: { rerollFear: true },
   },
   {
     id: "mark of khorne",

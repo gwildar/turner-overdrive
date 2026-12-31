@@ -129,6 +129,7 @@ const ITEMS = [
     phases: ["combat"],
     rules: ["Magical Attacks", "Multiple Wounds (2)", "Requires Two Hands"],
     notes: ["S only vs enemies charged this turn."],
+    fight: { charging: ["s"] },
     s: "S+2",
     ap: "-2",
   },

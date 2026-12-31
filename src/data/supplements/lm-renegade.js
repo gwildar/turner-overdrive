@@ -1030,6 +1030,7 @@ const SUPPLEMENT = {
         'Once per turn (not fleeing or in combat), a friendly Slann within 24" may channel a spell through this model: range (and dispel range, unless a vortex), targeting, line of sight and effects are measured from this model.',
       phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
       yourTurnOnly: true,
+      fight: "none",
     },
     {
       id: "aquatic",
@@ -1098,6 +1099,7 @@ const SUPPLEMENT = {
       description:
         "May join a unit with Guardians despite Fly. With 4+ models in the front rank it must be in the second rank: it doesn't count as in a fighting rank but still confers Leadership and rules, and (unless in base contact) may cast and dispel while the unit is in combat — not Assailment spells.",
       phases: ["conjuration", "choose-fight"],
+      fight: "none",
     },
     {
       id: "toad rage",
@@ -1127,6 +1129,7 @@ const SUPPLEMENT = {
       displayName: "Great Horns",
       description: "Impact Hits caused by this model have AP -3.",
       phases: ["choose-fight"],
+      fight: { on: "impact", ap: 3 },
     },
     {
       id: "primeval roar",

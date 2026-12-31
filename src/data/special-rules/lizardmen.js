@@ -27,6 +27,7 @@ const RULES = [
     description:
       "A single non-magical hand weapon has AP -1. Not with two hand weapons or other weapons; not the mount.",
     phases: ["choose-fight"],
+    fight: { on: "rider", with: "hand weapon", ap: 1 },
   },
   {
     id: "arcane vassal",

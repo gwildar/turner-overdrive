@@ -44,6 +44,7 @@ const ITEMS = [
       "Armour Bane (1), Magical Attacks. Cavalry or monster only. Only usable during the turn a charge occurs; otherwise must use hand weapon. May re-roll failed To Hit rolls.",
     rules: ["Armour Bane (1)", "Magical Attacks"],
     notes: ["Re-roll failed To Hit rolls."],
+    fight: { rerollHits: "failed" },
     phases: ["combat"],
     s: "S+2",
     ap: "-2",

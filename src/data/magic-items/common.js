@@ -64,6 +64,7 @@ const ITEMS = [
       "Magical Attacks, Requires Two Hands. To Wound: 3+ always succeeds.",
     rules: ["Magical Attacks", "Requires Two Hands"],
     notes: ["Wounds on 3+ whatever the Toughness."],
+    fight: { woundsOn: 3 },
     phases: ["combat"],
     s: "S",
     ap: "-3",
@@ -217,6 +218,7 @@ const ITEMS = [
     phases: ["combat", "shooting"],
     armourBase: 5,
     ward: "4+",
+    fight: "none",
   },
   {
     name: "Bedazzling Helm",
@@ -280,6 +282,7 @@ const ITEMS = [
       "Gives the wearer an armour value of 5+ which cannot be improved or reduced in any way.",
     phases: ["combat"],
     armourBase: 5,
+    fight: "none",
   },
   {
     name: "Trailblazer's Hauberk",
@@ -345,6 +348,7 @@ const ITEMS = [
     effect: "Gives the bearer a 5+ Ward save against any wounds suffered.",
     phases: ["combat", "shooting"],
     ward: "5+",
+    fight: "none",
   },
   {
     name: "Paymaster's Coin",
@@ -647,6 +651,7 @@ const ITEMS = [
       "During a turn in which the unit charged, models improve the Armour Piercing characteristic of their weapons by 1, and may re-roll any rolls To Wound of a natural 1.",
     phases: ["combat"],
     label: "+1AP, re-roll 1s to wound (on charge)",
+    fight: { when: "charging", ap: 1, rerollWounds: "ones" },
   },
   {
     name: "Razor Standard",
@@ -698,6 +703,7 @@ const ITEMS = [
       "When calculating combat result, the unit may claim an additional +1 combat result point.",
     phases: ["combat"],
     combatResBonus: 1,
+    fight: "none",
   },
 
   // ─── Tomb Kings of Khemri Magic Weapons ─────────────────────────────
@@ -1336,6 +1342,7 @@ const ITEMS = [
     armourBase: 5,
     statMods: { T: 1, W: 1 },
     gainsRules: ["stupidity"],
+    fight: "none",
   },
   {
     name: "Mantle of Drifting Shadow",

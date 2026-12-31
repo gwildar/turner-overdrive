@@ -66,6 +66,7 @@ const ITEMS = [
       "Two profiles, chosen at start of each combat round. Rapid Strikes: S user, AP -1, Extra Attacks (+D6), Magical Attacks. Deadly Blows: S+2, AP -1, Armour Bane (1), Magical Attacks, Multiple Wounds (2).",
     rules: [],
     notes: ["Choose a profile at the start of each round."],
+    fight: "none",
     phases: ["combat"],
     profiles: [
       {
@@ -249,6 +250,7 @@ const ITEMS = [
     effect: "Choose a profile at the start of each round of combat.",
     rules: [],
     notes: ["Choose a profile at the start of each round."],
+    fight: "none",
     phases: ["combat"],
     profiles: [
       {
@@ -278,6 +280,7 @@ const ITEMS = [
       "Magical Attacks, Monster Slayer. Always Wounds on a 5+, regardless of target Toughness.",
     rules: ["Magical Attacks", "Monster Slayer"],
     notes: ["Wounds on 5+ whatever the Toughness."],
+    fight: { woundsOn: 5 },
     phases: ["combat"],
     s: "S",
   },
@@ -313,6 +316,7 @@ const ITEMS = [
     phases: ["combat", "shooting"],
     armourBase: 5,
     regen: "5+",
+    fight: "none",
   },
   {
     name: "Gromril Great Helm",
@@ -362,6 +366,7 @@ const ITEMS = [
     phases: ["combat"],
     grantsRules: ["Impetuous"],
     label: "+1S on charge",
+    fight: { when: "charging", s: 1 },
   },
   {
     name: "Banner of Châlons",
@@ -482,6 +487,7 @@ const ITEMS = [
       "Duke, Baron or Paladin only. +1 WS, +1 I, +1 A, +1 Ld. Cannot be General or join units.",
     statMods: { WS: 1, I: 1, A: 1, Ld: 1 },
     phases: ["combat"],
+    fight: "none",
   },
   {
     name: "Virtue of the Impetuous Knight",
@@ -603,6 +609,7 @@ const ITEMS = [
     effect:
       "Noble pledge (character). If the character slays an enemy Wizard in combat, you win a bonus of 50 Victory Points.",
     phases: ["combat", "scoring"],
+    fight: "none",
   },
   {
     name: "Pledge of Victory",

@@ -666,6 +666,7 @@ const SUPPLEMENT = {
       joinedUnitWard: { ward: "6+" },
       // a Death Hag on her Cauldron, a heavy chariot, may still join these
       joinRules: { mayJoin: ["witch-elves"] },
+      fight: "none",
     },
     {
       id: "blessings of khaine-renegade",
@@ -703,6 +704,7 @@ const SUPPLEMENT = {
       description:
         "Re-roll any To Wound rolls of a natural 1 in combat. Applies to all mundane weapons. Does not apply to magic weapons or the model's mount.",
       phases: ["choose-fight"],
+      fight: { on: "rider", with: "mundane weapon", rerollWounds: "ones" },
     },
     {
       id: "will of the gods",
@@ -727,6 +729,7 @@ const SUPPLEMENT = {
         "Once per turn, a model with this special rule may re-roll a single failed Casting roll.",
       phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
       yourTurnOnly: true,
+      fight: "none",
     },
     {
       // v1.5.2.2: a 4+ Ward against any wounds (core: 5+ vs non-magical)
@@ -735,6 +738,7 @@ const SUPPLEMENT = {
       description: "4+ Ward save against any wounds suffered.",
       phases: [{ subPhaseId: "shoot", opponentOnly: true }, "choose-fight"],
       ward: "4+",
+      fight: "none",
     },
     {
       // Draft: PL2 requires US5+ with Master (not US10+ as in core)

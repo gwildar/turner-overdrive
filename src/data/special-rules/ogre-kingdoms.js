@@ -12,6 +12,7 @@ const RULES = [
     displayName: "Thunderous Charge",
     description: "Impact Hits caused by this model have an AP of -2.",
     phases: ["choose-fight"],
+    fight: { on: "impact", ap: 2 },
   },
   {
     id: "mournfang charge",
@@ -19,6 +20,7 @@ const RULES = [
     description:
       "Impact Hits caused by this model have Armour Bane (1) and AP -1.",
     phases: ["choose-fight"],
+    fight: { on: "impact", ap: 1, onSix: { ap: 1 } },
   },
   {
     id: "numbing chill",
@@ -43,6 +45,7 @@ const RULES = [
           "If not in combat, take a Leadership test. Pass: character and joined unit gain Regeneration (5+) until next Start of Turn. Fail: lose 1 Wound.",
       },
     ],
+    fight: "none",
   },
   {
     id: "blessings of the volcano god",
@@ -99,6 +102,7 @@ const RULES = [
     description:
       "Any enemy model that ends its charge move in base contact with this model must make a Dangerous Terrain test.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "bellowers and musicians",

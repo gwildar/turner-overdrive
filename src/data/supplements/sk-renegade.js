@@ -859,6 +859,7 @@ const SUPPLEMENT = {
       description:
         "Stomp Attacks made by the Doomwheel have AP -2. The first time an enemy unit suffers Impact Hits from this model, the enemy becomes Disrupted until end of Combat phase.",
       phases: ["choose-fight"],
+      fight: { on: "stomp", ap: 1 },
     },
     {
       id: "abominable attacks",
@@ -873,6 +874,7 @@ const SUPPLEMENT = {
       description:
         "Impact Hits made by a Hell Pit Abomination have AP -2 and Magical Attacks.",
       phases: ["choose-fight"],
+      fight: { on: "impact", ap: 2, magical: true },
     },
     {
       id: "warpstone weapons",
@@ -882,6 +884,7 @@ const SUPPLEMENT = {
       phases: ["choose-fight"],
       // never its mount's
       riderOnly: true,
+      fight: { on: "rider", with: "hand weapon", ap: 1, magical: true },
     },
     {
       id: "poisoned wind",
@@ -1220,6 +1223,7 @@ const SUPPLEMENT = {
       notes: [
         "Strength bonus only against models it charged this turn. Re-roll To Wound rolls of a natural 1.",
       ],
+      fight: { charging: ["s"], rerollWounds: "ones" },
     },
   },
 };

@@ -6,6 +6,7 @@ const RULES = [
     description:
       "A single ordinary hand weapon has AP -1. Not with two hand weapons or other weapons; not the mount.",
     phases: ["choose-fight"],
+    fight: { on: "rider", with: "hand weapon", ap: 1 },
   },
   {
     id: "immortal overseer",
@@ -45,6 +46,7 @@ const RULES = [
     description:
       'Friendly Liche Priests within 12" get +1 to Casting rolls; any model (friend or foe) casting a Bound spell within 12" gets +1 (not the Casket\'s own Bound spells).',
     phases: ["conjuration", "remaining-moves", "shoot", "choose-fight"],
+    fight: "none",
   },
   {
     id: "unbound spirits",
@@ -172,6 +174,7 @@ const RULES = [
           "Unstable: if combat is lost, unit suffers additional Wounds equal to the combat result points lost (no saves of any kind allowed). Characters with this rule cannot join units without it.",
       },
     ],
+    fight: { fear: true, fearless: true, unstable: true, holds: "unbreakable" },
   },
   {
     id: "cloud of dust",
@@ -227,6 +230,7 @@ const RULES = [
     description:
       "Settra must always accept a challenge, unless Nekaph is in the same combat — then Nekaph must accept it for him.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "settra the great",

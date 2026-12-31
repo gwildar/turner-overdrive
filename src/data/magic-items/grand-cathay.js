@@ -39,6 +39,7 @@ const ITEMS = [
       "Armour Bane (1), Magical Attacks. Cavalry, monster or chariot only. A Cathayan lance's Strength and Armour Piercing modifiers apply only during a turn in which the wielder charged.",
     rules: ["Armour Bane (1)", "Magical Attacks"],
     notes: ["Its Strength and AP bonuses count on a turn the wielder charged."],
+    fight: { charging: ["s", "ap"] },
     phases: ["combat"],
     s: "S+1",
     ap: "-3",
@@ -320,6 +321,7 @@ const ITEMS = [
       "Single use. During the Command sub-phase, if not engaged in combat, the bearer may make a Leadership test. If passed, until your next Start of Turn sub-phase enemy units cannot use the Fly (X) special rule.",
     phases: ["strategy", "combat"],
     subPhases: ["command", "choose-fight"],
+    fight: "none",
   },
   {
     name: "The Jade Banner",

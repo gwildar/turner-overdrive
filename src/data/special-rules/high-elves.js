@@ -88,6 +88,7 @@ const RULES = [
     description:
       "When fighting with a single, non-magical hand weapon, re-roll natural 1s To Hit. Does not apply to mount. Inactive if using two hand weapons or another weapon type.",
     phases: ["choose-fight"],
+    fight: { on: "rider", with: "hand weapon", rerollHits: "ones" },
   },
   {
     id: "king's guard",
@@ -130,6 +131,7 @@ const RULES = [
     description:
       "Re-roll any failed Panic test caused by heavy casualties or being fled through by a friendly unit.",
     phases: ["choose-fight"],
+    fight: "none",
   },
   {
     id: "wake of fire",

@@ -1486,6 +1486,7 @@ export const COMBAT_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (1)", "Requires Two Hands"],
     notes: ["AP -2 vs enemies it charged this turn."],
+    fight: { when: "charging", ap: 1 },
   },
   flail: {
     name: "Flail",
@@ -1493,6 +1494,7 @@ export const COMBAT_WEAPONS = {
     ap: "-2",
     rules: ["Armour Bane (1)", "Requires Two Hands"],
     notes: ["S and Armour Bane only vs charged enemies."],
+    fight: { charging: ["s", "bane"] },
   },
   "morning star": {
     name: "Morning Star",
@@ -1500,6 +1502,7 @@ export const COMBAT_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (1)"],
     notes: ["S and Armour Bane only vs charged enemies."],
+    fight: { charging: ["s", "bane"] },
   },
   lance: {
     name: "Lance",
@@ -1508,6 +1511,7 @@ export const COMBAT_WEAPONS = {
     ap: "-2",
     rules: ["Armour Bane (1)"],
     notes: ["Charge turn only."],
+    fight: "none",
   },
   "cavalry spear": {
     name: "Cavalry Spear",
@@ -1516,6 +1520,7 @@ export const COMBAT_WEAPONS = {
     ap: "-1",
     rules: ["Fight In Extra Rank"],
     notes: ["Charge turn only."],
+    fight: { charging: ["s", "ap"] },
   },
   "thrusting spear": {
     name: "Thrusting Spear",
@@ -1523,6 +1528,7 @@ export const COMBAT_WEAPONS = {
     ap: "—",
     rules: ["Fight In Extra Rank"],
     notes: ["Infantry only. +1 Initiative when charged in front arc."],
+    fight: { when: "charged", i: 1 },
   },
   "throwing spear": {
     name: "Throwing Spear",
@@ -1531,6 +1537,7 @@ export const COMBAT_WEAPONS = {
     ap: "—",
     rules: ["Fight In Extra Rank"],
     notes: ["Charge turn only, use hand weapon otherwise."],
+    fight: "none",
   },
   whip: {
     name: "Whip",
@@ -1560,6 +1567,7 @@ export const COMBAT_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (1)", "Fight In Extra Rank", "Requires Two Hands"],
     notes: ["No supporting attacks on charge turn."],
+    fight: "none",
   },
   "har ganeth greatsword": {
     name: "Har Ganeth Greatsword",
@@ -1573,6 +1581,7 @@ export const COMBAT_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (1)", "Fight In Extra Rank", "Requires Two Hands"],
     notes: ["+1 armour value."],
+    fight: "none",
   },
   "lash and buckler": {
     name: "Lash & Buckler",
@@ -1580,6 +1589,7 @@ export const COMBAT_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (1)", "Fight In Extra Rank", "Requires Two Hands"],
     notes: ["+1 armour value."],
+    fight: "none",
   },
 
   // ─── Vampire Counts Weapons ──────────────────────────────────────────
@@ -1606,6 +1616,7 @@ export const COMBAT_WEAPONS = {
     ap: "—",
     rules: ["Poisoned Attacks", "Strike First"],
     notes: ["One attack per turn with this weapon."],
+    fight: "none",
     optionalAttacks: 1,
   },
   "rancid maw": {
@@ -1614,6 +1625,7 @@ export const COMBAT_WEAPONS = {
     ap: "-2",
     rules: ["Armour Bane (1)", "Multiple Wounds (2)"],
     notes: ["One attack per turn with this weapon."],
+    fight: "none",
     reservedAttacks: 1,
   },
   "spectral scythe": {
@@ -1713,6 +1725,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "Choose a profile when the combat is chosen. No supporting attacks on a turn it charged.",
     ],
+    fight: "none",
   },
   // a hand weapon under the Gromril Weapons rule
   "gromril hand weapon": {
@@ -1740,6 +1753,7 @@ export const COMBAT_WEAPONS = {
     ap: "-2",
     rules: ["Strike Last"],
     notes: ["Must make one attack per turn with this weapon."],
+    fight: "none",
     // one of the Merwyrm's attacks each turn; the rest are its talons
     reservedAttacks: 1,
   },
@@ -1757,6 +1771,7 @@ export const COMBAT_WEAPONS = {
     ap: "—",
     rules: ["Killing Blow"],
     notes: ["Must make one attack per turn with this weapon."],
+    fight: "none",
     reservedAttacks: 1,
   },
   "giant's club": {
@@ -1786,6 +1801,7 @@ export const COMBAT_WEAPONS = {
     attacks: "+1",
     rules: ["Extra Attacks (+1)", "Requires Two Hands"],
     notes: ["+1 armour value."],
+    fight: "none",
   },
   "monstrous tusks": {
     name: "Monstrous Tusks",
@@ -1806,6 +1822,7 @@ export const COMBAT_WEAPONS = {
       "Requires Two Hands",
     ],
     notes: ["No supporting attacks on charge turn."],
+    fight: "none",
   },
   "chracian great blade": {
     name: "Chracian Great Blade",
@@ -1819,6 +1836,7 @@ export const COMBAT_WEAPONS = {
     ap: "-1",
     rules: [],
     notes: ["+1 Initiative when charged in front arc."],
+    fight: { when: "charged", i: 1 },
   },
   "sword of hoeth": {
     name: "Sword of Hoeth",
@@ -1841,6 +1859,7 @@ export const COMBAT_WEAPONS = {
     ap: "—",
     rules: ["Breath Weapon"],
     notes: ["Wounds on 4+ regardless of Toughness."],
+    fight: { woundsOn: 4 },
   },
   "writhing tail": {
     name: "Writhing Tail",
@@ -1896,6 +1915,7 @@ export const COMBAT_WEAPONS = {
     ap: "-1",
     rules: ["Armour Bane (1)", "Fight In Extra Rank"],
     notes: ["Charge turn only."],
+    fight: { charging: ["s", "ap"] },
   },
   "celestial blade": {
     name: "Celestial Blade",
@@ -1930,6 +1950,7 @@ export const COMBAT_WEAPONS = {
     ],
     rules: [],
     notes: ["Choose a profile at the start of each round."],
+    fight: "none",
   },
   "iron talons": {
     name: "Iron Talons",
@@ -1943,6 +1964,7 @@ export const COMBAT_WEAPONS = {
     ap: "—",
     rules: ["Fight In Extra Rank", "Strike First (vs charging enemies only)"],
     notes: ["Infantry only; cannot use on a turn the model charged."],
+    fight: "none",
   },
   "troll vomit": {
     name: "Troll Vomit",
@@ -1956,6 +1978,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "One bonus attack per turn. Hits automatically. Must be made last, after all other attacks including Stomp Attacks.",
     ],
+    fight: "none",
   },
 
   // ─── Empire Combat ───────────────────────────────────────────────────
@@ -1985,6 +2008,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       '+2 Strength modifier (instead of +1) on turns the wielder charged 3" or more.',
     ],
+    fight: { when: "charging 3", s: 1 },
   },
 
   // ── From tow.whfb.app weapon profiles (snapshot 2026-11-27) ──
@@ -1996,6 +2020,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "A model wielding an Asrai spear cannot make a supporting attack during a turn in which it charged. During a turn in which it was charged in its front arc, a model wielding an Asrai spear gains a +1 modifier to its Initiative against the charging unit(s).",
     ],
+    fight: { when: "charged", i: 1 },
   },
   bilesword: {
     name: "Bilesword",
@@ -2014,6 +2039,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "A Bloodflail's Strength modifier applies only during the first round of combat.",
     ],
+    fight: "none",
   },
   "bonegrinder giant's club": {
     name: "Bonegrinder Giant's Club",
@@ -2032,6 +2058,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "A brace of drakefire pistols has two profiles, representing how the weapons are used in combat.",
     ],
+    fight: "none",
   },
   "brass bound hooves": {
     name: "Brass Bound Hooves",
@@ -2079,6 +2106,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "A Fireglaive has two profiles, representing its duality of purpose as both a ranged and combat weapon.",
     ],
+    fight: "none",
   },
   "furnace hammer": {
     name: "Furnace Hammer",
@@ -2107,6 +2135,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "In combat, this model may make one of its attacks each turn with this weapon.",
     ],
+    fight: "none",
     optionalAttacks: 1,
   },
   "great axe": {
@@ -2147,6 +2176,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "A hunting spear can only be used during a turn in which the wielder charged. In subsequent turns (or if the wielder did not charge) the model must use its hand weapon instead.",
     ],
+    fight: "none",
   },
   "impaling claws": {
     name: "Impaling Claws",
@@ -2206,6 +2236,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "A plague censer's Strength modifier applies only during the first round of combat. In addition, during the Combat phase, a model armed with a plague censer may re-roll any rolls To Wound of a natural 1.",
     ],
+    fight: { rerollWounds: "ones" },
   },
   plagueflail: {
     name: "Plagueflail",
@@ -2215,6 +2246,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "A Plagueflail's Strength modifier applies only during the first round of combat.",
     ],
+    fight: "none",
   },
   plaguesword: {
     name: "Plaguesword",
@@ -2290,6 +2322,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "In combat, a Rot Fly makes one of its attacks each turn with this weapon.",
     ],
+    fight: "none",
     reservedAttacks: 1,
   },
   "venom surge": {
@@ -2300,6 +2333,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "In combat, this model may choose to make one of its attacks each turn with this weapon.",
     ],
+    fight: "none",
     optionalAttacks: 1,
   },
   "venomous tail": {
@@ -2310,6 +2344,7 @@ export const COMBAT_WEAPONS = {
     notes: [
       "In combat, this model must make one of its attacks each turn with this weapon.",
     ],
+    fight: "none",
     reservedAttacks: 1,
   },
   "venomous talons": {

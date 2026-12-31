@@ -10,10 +10,10 @@ import {
   leadershipOf,
   newFight,
   unitStrengthOf,
-} from "./state.js";
+} from "./standing.js";
 import { resultOf } from "./result.js";
 
-/** @typedef {import("./state.js").Fight} Fight */
+/** @typedef {import("./standing.js").Fight} Fight */
 /** @typedef {import("../types").Squad} Squad */
 /** @typedef {import("../types").Strike} Strike */
 
@@ -21,7 +21,7 @@ import { resultOf } from "./result.js";
  * A squad's models that can still strike: slain ones came off the end of
  * the fighting rank, so those out of contact go first, then those behind
  * @param {Squad} squad
- * @param {import("./state.js").Now} now
+ * @param {import("./standing.js").Now} now
  */
 function strikers(squad, now) {
   if (!fights(squad, now)) return { contact: 0, apart: 0, support: 0 };
@@ -36,14 +36,16 @@ function strikers(squad, now) {
  * How many attacks a squad makes with a weapon now
  * @param {Squad} squad
  * @param {Strike} strike
- * @param {import("./state.js").Now} now
+ * @param {import("./standing.js").Now} now
  * @param {import("../types").Dice} d
  */
 function attacksOf(squad, strike, now, d) {
   const { contact, apart, support } = strikers(squad, now);
-  let attacks = strike.contactOnly ? 0 : apart;
+  const times = strike.times ?? 1;
+  let attacks = strike.contactOnly ? 0 : apart * times;
   if (strike.supports) attacks += support;
-  for (let m = 0; m < contact; m++) attacks += rollExpr(strike.attacks, d);
+  for (let m = 0; m < contact * times; m++)
+    attacks += rollExpr(strike.attacks, d);
   return attacks;
 }
 
@@ -120,7 +122,7 @@ function isAfraid(fight, n) {
     return false;
   const ld = leadershipOf(fight, n);
   const fails = () => fight.d() + fight.d() > ld;
-  return fails() && (!side.veteran || fails());
+  return fails() && (!side.rerollFear || fails());
 }
 
 /**

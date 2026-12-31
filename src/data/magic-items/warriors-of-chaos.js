@@ -40,6 +40,7 @@ const ITEMS = [
     effect: "Magical Attacks. The wielder gains +1 WS and +1 Initiative.",
     rules: ["Magical Attacks"],
     notes: ["+1 WS and +1 Initiative."],
+    fight: { ws: 1, i: 1 },
     phases: ["combat"],
     s: "S+1",
     ap: "-1",
@@ -118,6 +119,7 @@ const ITEMS = [
       "Extra Attacks (+D3), Magical Attacks, Requires Two Hands. Strength modifier applies only against enemy models the wielder charged this turn.",
     rules: ["Extra Attacks (+D3)", "Magical Attacks", "Requires Two Hands"],
     notes: ["Its Strength bonus counts against models it charged this turn."],
+    fight: { charging: ["s"] },
     phases: ["combat"],
     s: "S+2",
     ap: "-1",
@@ -167,6 +169,7 @@ const ITEMS = [
     effect: "The bearer gains Regeneration (5+) and Poisoned Attacks.",
     phases: ["combat", "shooting"],
     regen: "5+",
+    fight: "none",
   },
   {
     name: "Crown of Everlasting Conquest",
@@ -367,6 +370,7 @@ const ITEMS = [
     effect:
       "Single use. May re-roll the D6 when rolling on the Gaze of the Gods table.",
     phases: ["combat"],
+    fight: "none",
   },
   {
     name: "Banner of the Gods",

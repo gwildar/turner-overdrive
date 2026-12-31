@@ -41,14 +41,19 @@ export function rankBonusesOf(formation) {
 function ranksOf(card, models, width) {
   const { formation } = card;
   if (formation?.mode === "lance")
-    return { front: outsideOf(formation.rankSizes), behind: 0 };
+    return {
+      front: outsideOf(formation.rankSizes),
+      across: Math.max(...formation.rankSizes),
+      behind: 0,
+    };
   if (formation)
     return {
       front: formation.rankSizes[0],
+      across: formation.rankSizes[0],
       behind: formation.rankSizes[1] ?? 0,
     };
   const front = Math.min(models, width ?? models);
-  return { front, behind: Math.min(front, models - front) };
+  return { front, across: front, behind: Math.min(front, models - front) };
 }
 
 /**
@@ -58,8 +63,8 @@ function ranksOf(card, models, width) {
  * @param {{ card: import("../../combat/types").CombatCard, unit: import("../../types").Unit, joined: import("../../types").Unit[] }} of
  *   - joined: those who haven't retired
  * @param {{ champions: number, width: number | null, contact: number | null }} set
- * @returns {Place & { width: number }} the rank and file's place; width:
- *   the whole front's
+ * @returns {Place & { width: number, across: number }} the rank and file's
+ *   place; width: all who may be in contact; across: how many models wide
  */
 export function placesOf(
   { card, unit, joined },
@@ -67,7 +72,11 @@ export function placesOf(
 ) {
   const inRanks = joined.filter((c) => joinsRanks(c, unit)).length;
   const covered = card.formation?.block?.files ?? 0;
-  const { front, behind } = ranksOf(card, card.strength + inRanks, width);
+  const { front, across, behind } = ranksOf(
+    card,
+    card.strength + inRanks,
+    width,
+  );
   const taken = champions + inRanks + covered;
   const rank = Math.max(0, Math.min(card.strength - champions, front - taken));
   const touching = Math.max(0, Math.min(rank, (contact ?? front) - taken));
@@ -78,5 +87,6 @@ export function placesOf(
     contact: touching,
     support: Math.min(behind, card.strength - champions - rank),
     width: front,
+    across,
   };
 }

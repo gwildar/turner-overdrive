@@ -3,7 +3,6 @@
  * and the characters with it, as the player sets them up
  */
 import { buildCombatEntries } from "../../combat/rules/combat-data.js";
-import { formationsOf, formationNow } from "../../core/rules/formations.js";
 import { hasRuleWith } from "../../core/rules/characters.js";
 import { getUnitLd } from "../../core/rules/leadership.js";
 import { improvesArmour } from "../../parsers/defences.js";
@@ -47,17 +46,14 @@ const modelType = (u) => u.mount?.troopType ?? troopTypeOf(u);
  * @param {Army} army
  * @param {Choice} choice
  */
-function cardsOf(army, { unitId, charIds, width }) {
+function cardsOf(army, { unitId, charIds, mode, width }) {
   const units = army.units.filter((u) => [unitId, ...charIds].includes(u.id));
   const unit = units.find((u) => u.id === unitId);
   if (!unit) throw new Error(`No unit ${unitId}`);
   const only = { ...army, units };
-  const ranks = formationsOf(unit).find((f) => f !== "lance");
-  // a width chosen for a Lance: it fights in ranks
-  const isLance = formationNow(unit, ownGame({})) === "lance";
   const together = ownGame({
     formations: width ? { [unitId]: width } : {},
-    formationModes: width && isLance && ranks ? { [unitId]: ranks } : {},
+    formationModes: mode ? { [unitId]: mode } : {},
     characterAssignments: Object.fromEntries(charIds.map((c) => [c, unitId])),
   });
   const [host] = buildCombatEntries(only, together);
@@ -298,7 +294,7 @@ function unitSquads(on, { joined, choice, now }) {
       },
     };
   });
-  return { made, width: places.width };
+  return { made, width: places.width, across: places.across };
 }
 
 /**
@@ -370,8 +366,9 @@ const once = (list) => [...new Map(list.map((r) => [r.name, r])).values()];
  * @param {Army} army
  * @param {Choice} choice
  * @param {Situation} now
- * @returns {{ side: import("../types").Side, notCounted: NotCounted[], width: number }}
- *   - width: its front rank's
+ * @returns {{ side: import("../types").Side, notCounted: NotCounted[], width: number, across: number }}
+ *   - width: the places that may be in contact; across: the models it is
+ *   wide (fewer than those in a Lance)
  */
 export function sideOf(army, choice, now) {
   const { host, chars } = cardsOf(army, choice);
@@ -388,7 +385,7 @@ export function sideOf(army, choice, now) {
     .map((c) => c.unit)
     .filter((c) => c.id !== choice.retired);
   const own = isCharacter(unit)
-    ? { made: [characterSquad(on, { choice, now })], width: 1 }
+    ? { made: [characterSquad(on, { choice, now })], width: 1, across: 1 }
     : unitSquads(on, { joined, choice, now });
   const made = [
     ...own.made,
@@ -423,6 +420,7 @@ export function sideOf(army, choice, now) {
       ...made.flatMap((m) => m.notCounted),
     ]),
     width: own.width,
+    across: own.across,
   };
 }
 

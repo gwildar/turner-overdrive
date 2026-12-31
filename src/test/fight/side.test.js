@@ -80,7 +80,11 @@ describe("Grail Knights", () => {
   });
 
   it("in ranks: as wide as chosen, and in contact as chosen", () => {
-    const { side } = built(bretonnia, knights, { width: 4, contact: 3 });
+    const { side } = built(bretonnia, knights, {
+      mode: "close-order",
+      width: 4,
+      contact: 3,
+    });
     expect(side.squads.map((s) => [s.front, s.contact])).toEqual([
       [3, 2],
       [1, 1],
@@ -92,7 +96,12 @@ describe("a joined character", () => {
   const knights = unitNamed(bretonnia, "Grail Knight");
   const paladin = unitNamed(bretonnia, "Paladin");
   const together = (/** @type {any} */ c = {}) =>
-    built(bretonnia, knights, { charIds: [paladin.id], width: 5, ...c });
+    built(bretonnia, knights, {
+      charIds: [paladin.id],
+      mode: "close-order",
+      width: 5,
+      ...c,
+    });
 
   it("fights beside the unit, in its front rank", () => {
     const { side } = together();

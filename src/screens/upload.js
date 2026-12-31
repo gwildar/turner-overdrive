@@ -4,11 +4,16 @@
  */
 import { byId } from "../dom.js";
 
-/** The upload box, with its help */
-export function renderUploadSection() {
+/**
+ * The upload box, with its help
+ * @param {string} [intro] - what the list is for
+ */
+export function renderUploadSection(
+  intro = "Phase-by-phase rules companion for Warhammer: The Old World.<br />Import your army list to get started.",
+) {
   return `
     <div class="mt-8">
-      <p class="text-base text-wh-muted text-center mb-4">Phase-by-phase rules companion for Warhammer: The Old World.<br />Import your army list to get started.</p>
+      <p class="text-base text-wh-muted text-center mb-4">${intro}</p>
       <div id="drop-zone"
         class="border-2 border-dashed border-wh-border rounded-xl p-12 text-center
                hover:border-wh-accent transition-colors cursor-pointer">

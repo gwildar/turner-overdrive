@@ -39,6 +39,7 @@ export const built = (army, unit, choice = {}, situation = {}) =>
       unitId: unit.id,
       charIds: [],
       weapon: null,
+      mode: null,
       charWeapons: {},
       width: null,
       contact: null,

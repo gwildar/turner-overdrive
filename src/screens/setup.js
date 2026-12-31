@@ -221,6 +221,11 @@ export function renderArmySummary(army, warnings = []) {
             Back to armies
           </button>
         </div>
+        <button id="charge-odds-btn"
+          class="mt-2 w-full bg-wh-card text-wh-text py-2 rounded-lg border border-wh-border
+                 hover:border-wh-accent transition-colors">
+          Charge odds
+        </button>
       </div>
 
     </div>
@@ -295,6 +300,10 @@ function bindArmyActions() {
   document
     .getElementById("back-to-armies-btn")
     ?.addEventListener("click", () => navigate("/"));
+
+  document
+    .getElementById("charge-odds-btn")
+    ?.addEventListener("click", () => navigate("/charge-odds"));
 
   document
     .getElementById("dismiss-warnings-btn")

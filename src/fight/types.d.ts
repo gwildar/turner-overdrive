@@ -165,7 +165,9 @@ export interface Choice {
   weapon: string | null;
   /** Each character's, by unit id */
   charWeapons: Record<string, string>;
-  /** Models wide; null: a Lance, or its own width */
+  /** Its formation, by id (FORMATION_NAMES); null: the one it starts in */
+  mode: string | null;
+  /** Models wide; null: its own width. Not a Lance's */
   width: number | null;
   /** Models in base contact; null: all its front rank */
   contact: number | null;
@@ -175,6 +177,12 @@ export interface Choice {
   /** The Battle Standard Bearer and the General within Command range */
   bsbNear: boolean;
   generalNear: boolean;
+}
+
+/** Who charged (0: you), and how far: 3 for 3" or more */
+export interface Charge {
+  charger: 0 | 1;
+  inches: 1 | 2 | 3;
 }
 
 /** What a side needs to know of the charge and of its enemy */

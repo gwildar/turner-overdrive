@@ -3,6 +3,7 @@ const ITEMS = [
   // ─── Lizardmen ───────────────────────────────────────────────────────
   {
     name: "Blade of Revered Tzunki",
+    fight: { noSaves: "armour and ward" },
     type: "weapon",
     points: 65,
     effect: "No armour or Ward saves. Regeneration saves allowed.",

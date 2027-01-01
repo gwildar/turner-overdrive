@@ -340,3 +340,17 @@ it("a rule's sheet shows its name as text, whatever a list wrote in it", () => {
   );
   expect(document.querySelector(".bad")).toBeNull();
 });
+
+it("says who fights with a magic weapon, and what of it counts", async () => {
+  importArmy(list("empire-of-man.owb.json"));
+  await saveOpponent(list("warriors-of-chaos.bb.json"));
+  await open();
+  const bearer = yourArmy().units.find((u) =>
+    u.magicItems?.some((i) => i.name === "Beast Reaver"),
+  );
+  if (!bearer) throw new Error("no bearer");
+  pick(0, "unit").value = bearer.id;
+  pick(0, "unit").dispatchEvent(new Event("change", { bubbles: true }));
+  expect(text()).toContain("fights with Beast Reaver, a magic weapon");
+  expect(text()).toContain("Beast Reaver (its extra effect; the rest counts)");
+});

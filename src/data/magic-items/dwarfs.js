@@ -15,6 +15,7 @@ const ITEMS = [
   {
     name: "Master Rune of Skalf Blackhammer",
     type: "weapon",
+    fight: { woundsOn: 2 },
     points: 65,
     effect:
       "When rolling To Wound, a roll of 2+ is always a success regardless of Toughness.",
@@ -24,6 +25,7 @@ const ITEMS = [
   {
     name: "Master Rune of Alaric the Mad",
     type: "weapon",
+    fight: { noSaves: "armour" },
     points: 45,
     effect:
       "No armour save is permitted against wounds caused. Ward and Regeneration saves allowed.",
@@ -33,6 +35,7 @@ const ITEMS = [
   {
     name: "Rune of Parrying",
     type: "weapon",
+    fight: "left out",
     points: 35,
     effect:
       "Enemy models directing attacks against the wielder in Combat suffer -1 To Hit.",
@@ -42,6 +45,7 @@ const ITEMS = [
   {
     name: "Master Rune of Dragon Slaying",
     type: "weapon",
+    fight: "left out",
     points: 35,
     effect:
       "When rolling To Wound against behemoths, a roll of 2+ is always a success regardless of Toughness.",
@@ -51,6 +55,7 @@ const ITEMS = [
   {
     name: "Rune of Banishment",
     type: "weapon",
+    fight: "left out",
     points: 25,
     effect:
       "Enemy models with Warp-spawned cannot make Ward saves against hits from this weapon.",
@@ -60,6 +65,7 @@ const ITEMS = [
   {
     name: "Master Rune of Breaking",
     type: "weapon",
+    fight: "left out",
     points: 25,
     effect:
       "Any magic weapon carried by an enemy suffering unsaved wounds is destroyed for the remainder of the game.",
@@ -104,6 +110,7 @@ const ITEMS = [
   {
     name: "Grudge Rune",
     type: "weapon",
+    fight: "left out",
     points: 20,
     effect:
       "For each Grudge Rune inscribed, the wielder may re-roll a single To Hit roll of natural 1 in Combat.",

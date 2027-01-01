@@ -3,6 +3,13 @@
 Every release of Turner Overdrive, newest first. A release's section is
 also its GitHub Release's notes.
 
+## 5.59.1 (2027-01-01)
+
+### Fixes
+
+- Charge odds says which magic weapon a model fights with, and when an extra effect of it isn't counted.
+- Charge odds counts the Master Runes of Skalf Blackhammer and Alaric the Mad, and the Blade of Revered Tzunki's lack of saves. It lists the other Dwarf weapon runes it leaves out.
+
 ## 5.59.0 (2026-12-31)
 
 ### New

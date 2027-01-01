@@ -147,8 +147,10 @@ function wardAgainst(ward, strike) {
  * @param {import("../types").Dice} d
  */
 function isSaved(target, strike, blow, d) {
-  const armour = blow.bare ? 7 : Math.max(2, target.as + blow.ap);
+  const armour =
+    blow.bare || strike.noSaves ? 7 : Math.max(2, target.as + blow.ap);
   if (armour <= 6 && d() >= armour) return true;
+  if (strike.noSaves === "armour and ward") return false;
   const ward = wardAgainst(target.ward, strike);
   return ward <= 6 && d() >= ward;
 }

@@ -197,7 +197,7 @@ function armourWith(as, { unit, active, twoHands, parries }) {
  * @param {Fielded} on
  * @param {import("../../types").Fighter[]} fighters - who strikes, on each
  * @param {{ now: Situation, weapon: string | null }} by
- * @returns {{ squad: Omit<Squad, "name" | "kind" | "models" | "front" | "contact" | "bonus">, twoHands: boolean, notCounted: NotCounted[] }}
+ * @returns {{ squad: Omit<Squad, "name" | "kind" | "models" | "front" | "contact" | "bonus">, twoHands: boolean, magic: string | null, notCounted: NotCounted[] }}
  */
 function modelsOf(on, fighters, { now, weapon }) {
   const { card, unit, active } = on;
@@ -224,6 +224,7 @@ function modelsOf(on, fighters, { now, weapon }) {
       stomp: hitsOf(on, "stomp", now),
     },
     twoHands,
+    magic: made.find((m) => m.magic)?.magic ?? null,
     notCounted: made.flatMap((m) => m.notCounted),
   };
 }
@@ -404,6 +405,20 @@ function sideRules(active, { shield }) {
   };
 }
 
+/**
+ * Whether a unit has no use of the General's Leadership or the Battle
+ * Standard: a rule of its own, or its troop type's
+ * @param {Fielded} on
+ * @param {ReturnType<typeof troopTypeEntry>} type
+ */
+function isLeaderless({ active }, type) {
+  const effects = active.map((a) => a.effect);
+  return (
+    effects.some((e) => e.leaderless) ||
+    Boolean(type?.undisciplined && !effects.some((e) => e.disciplined))
+  );
+}
+
 /** @param {NotCounted[]} list each name once */
 const once = (list) => [...new Map(list.map((r) => [r.name, r])).values()];
 
@@ -412,7 +427,7 @@ const once = (list) => [...new Map(list.map((r) => [r.name, r])).values()];
  * @param {Army} army
  * @param {Choice} choice
  * @param {Situation} now
- * @returns {{ side: import("../types").Side, notCounted: NotCounted[], width: number, across: number }}
+ * @returns {{ side: import("../types").Side, notCounted: NotCounted[], magicWeapons: import("../types").MagicWeapon[], width: number, across: number }}
  *   - width: the places that may be in contact; across: the models it is
  *   wide (fewer than those in a Lance)
  */
@@ -442,11 +457,7 @@ export function sideOf(army, choice, now) {
     ...with_.map((c) => characterSquad(c, { choice, now })),
   ];
   const type = troopTypeEntry(modelType(unit));
-  const has = (
-    /** @type {keyof import("../../data/types").FightEffect} */ key,
-  ) => on.active.some((a) => a.effect[key]);
-  const alone =
-    has("leaderless") || (type?.undisciplined && !has("disciplined"));
+  const alone = isLeaderless(on, type);
   const general = army.units.find((u) => u.isGeneral);
   const bonuses = on.card.combatResult?.bonuses ?? [];
   const closeOrder =
@@ -480,6 +491,9 @@ export function sideOf(army, choice, now) {
       ...banners.flatMap((b) => b.notCounted),
       ...made.flatMap((m) => m.notCounted),
     ]),
+    magicWeapons: made.flatMap(({ magic, squad }) =>
+      magic ? [{ who: squad.name, weapon: magic }] : [],
+    ),
     width: own.width,
     across: own.across,
   };

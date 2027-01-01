@@ -44,6 +44,8 @@ export interface Strike {
   onSix?: OnSix[];
   /** Wounds each unsaved wound causes: "2", "D3" */
   multiply?: string;
+  /** Saves it never allows; Regeneration it does */
+  noSaves?: "armour" | "armour and ward";
   /** A natural roll that always wounds (Slayer: 4) */
   woundsOn?: number;
 }
@@ -203,6 +205,14 @@ export interface Situation {
 export interface NotCounted {
   name: string;
   ruleId: string | null;
+  /** A weapon whose profile and rules count, but not an effect of its own */
+  partly?: true;
+}
+
+/** A magic weapon a model fights with, which it can't set aside */
+export interface MagicWeapon {
+  who: string;
+  weapon: string;
 }
 
 /** Many rounds, counted: each chance 0 to 1, for the first side ("you") */

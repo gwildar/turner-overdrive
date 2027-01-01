@@ -14,4 +14,7 @@ export const WHATS_NEW = [
  * Fixes in this release (may use a little inline HTML)
  * @type {string[]}
  */
-export const WHATS_NEW_FIXES = [];
+export const WHATS_NEW_FIXES = [
+  `Charge odds says which magic weapon a model fights with, and when an extra effect of it isn't counted.`,
+  `Charge odds counts the Master Runes of Skalf Blackhammer and Alaric the Mad, and the Blade of Revered Tzunki's lack of saves. It lists the other Dwarf weapon runes it leaves out.`,
+];

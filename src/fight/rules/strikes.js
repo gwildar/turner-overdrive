@@ -2,6 +2,7 @@
  * What a model strikes with: its weapons' rows from the combat card, the one
  * chosen, and what its rules add
  */
+import { findMagicItem } from "../../data/magic-items.js";
 import { collectWeaponRows } from "../../combat/rules/weapon-rows.js";
 import { isDiceExpr } from "./dice.js";
 import { effectsOf, listOf, namedRules, weaponEffects } from "./effects.js";
@@ -183,6 +184,7 @@ export function withKinds(strike, { effect: e, value }) {
     ...(e.magical ? { magical: true } : {}),
     ...(e.flaming ? { flaming: true } : {}),
     ...(e.supports ? { supports: true } : {}),
+    ...(e.noSaves ? { noSaves: e.noSaves } : {}),
     ...(e.multiply && value ? { multiply: value } : {}),
     ...(woundsOn < 7 ? { woundsOn } : {}),
     ...(e.onSix
@@ -231,6 +233,12 @@ const markerEffects = (markers) =>
     return effect ? [{ effect, value: null, by: null }] : [];
   });
 
+/** The runes on a weapon ("Rune of Fury ×2") @param {Line["weapon"]} weapon */
+const runesOn = (weapon) =>
+  (weapon?.items ?? []).flatMap(
+    (label) => findMagicItem(label.replace(/ ×\d+$/, "")) ?? [],
+  );
+
 /**
  * One weapon's strike, with its own rules and its wielder's
  * @param {Line} line
@@ -246,10 +254,16 @@ function strikeOf({ row, weapon }, { fighter, attacks, who }, with_) {
   ].filter((r) => !(off.includes("bane") && r.startsWith("Armour Bane")));
   const rules = effectsOf(namedRules(written, version), now, []);
   const notes = weapon?.notes?.length && !weapon.fight && !weapon.chargeOnly;
+  const runes = runesOn(weapon);
   const s = off.includes("s") ? fighter.s : row.displayS;
   const notCounted = [
     ...rules.notCounted,
-    ...(notes ? [{ name: row.name, ruleId: null }] : []),
+    ...(notes
+      ? [{ name: row.name, ruleId: null, partly: /** @type {const} */ (true) }]
+      : []),
+    ...runes
+      .filter((r) => r.fight === "left out")
+      .map((r) => ({ name: r.name, ruleId: null })),
   ];
   if (!/^\d/.test(String(s)) || !isDiceExpr(attacks))
     return { strike: null, notCounted: [{ name: row.name, ruleId: null }] };
@@ -267,11 +281,16 @@ function strikeOf({ row, weapon }, { fighter, attacks, who }, with_) {
   const all = [
     ...rules.active,
     ...weaponEffects(weapon?.fight, now),
+    ...runes.flatMap((r) => weaponEffects(r.fight, now)),
     ...markerEffects(row.tags?.markers ?? []),
     ...active.filter((a) => isOn(a, who)),
   ];
   return { strike: withEffects(plain, all), notCounted };
 }
+
+/** @param {Line} line */
+const isMagic = ({ weapon }) =>
+  Boolean(weapon && "magical" in weapon && weapon.magical);
 
 /** Whether it may Parry with this weapon and a shield
  * @param {Line | undefined} line @param {Active[]} active */
@@ -291,7 +310,7 @@ function parriesWith(line, active) {
  * @param {Fighter} fighter
  * @param {{ active: Active[], now: import("../types").Situation, weapon: string | null, troopType: string | null }} by
  *   - weapon: the one chosen, if it has it
- * @returns {{ strikes: Strike[], twoHands: boolean, parries: boolean, notCounted: import("../types").NotCounted[] }}
+ * @returns {{ strikes: Strike[], magic: string | null, twoHands: boolean, parries: boolean, notCounted: import("../types").NotCounted[] }}
  */
 export function strikesOf(card, fighter, { active, now, weapon, troopType }) {
   const lines = linesOf(card, fighter);
@@ -308,9 +327,7 @@ export function strikesOf(card, fighter, { active, now, weapon, troopType }) {
       role: isMount ? "mount" : "rider",
       self: fighter.role === "rider",
       label: labelOf(fighter.name ?? card.unitName),
-      magic: Boolean(
-        line.weapon && "magical" in line.weapon && line.weapon.magical,
-      ),
+      magic: isMagic(line),
       hand: line.row.name === HAND,
       // a war machine's Attacks are its whole crew's
       crew: troopType === "WM" ? 1 : crewOf(fighter),
@@ -331,6 +348,7 @@ export function strikesOf(card, fighter, { active, now, weapon, troopType }) {
   });
   return {
     strikes: made.flatMap((m) => m.strike ?? []),
+    magic: main && isMagic(main) ? main.row.name : null,
     parries: !isMount && parriesWith(main, active),
     twoHands: !isMount && Boolean(main?.weapon?.rules?.includes(TWO_HANDS)),
     notCounted: made.flatMap((m) => m.notCounted),

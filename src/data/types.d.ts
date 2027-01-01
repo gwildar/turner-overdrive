@@ -365,6 +365,8 @@ export interface FightEffect {
   multiply?: "param";
   /** A natural roll To Wound that always succeeds */
   woundsOn?: number;
+  /** Saves it never allows; Regeneration it does */
+  noSaves?: "armour" | "armour and ward";
   /** The rank behind makes supporting attacks */
   supports?: true;
   /** The second rank is a fighting rank too (Press of Battle) */

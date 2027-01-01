@@ -116,7 +116,7 @@ const nearRow = ({ choice, options }, at) =>
 
 /** What the unit and each character with it fight with
  * @param {SideView} side @param {string} at */
-function weaponPicks({ choice, options }, at) {
+function weaponPicks({ choice, options, made }, at) {
   const withIt = options.characters.filter((c) =>
     choice.charIds.includes(c.id),
   );
@@ -132,6 +132,10 @@ function weaponPicks({ choice, options }, at) {
         `${at} data-pick="charWeapon" data-of="${safe(c.id)}"`,
         named(options.charWeapons[c.id] ?? [], choice.charWeapons[c.id]),
       ),
+    ),
+    ...made.magicWeapons.map(
+      ({ who, weapon }) =>
+        `<p class="text-sm text-wh-muted mt-2">${safe(who)} fights with <span class="text-wh-item">${safe(weapon)}</span>, a magic weapon. It can't be set aside for another.</p>`,
     ),
   ].join("");
 }
@@ -296,12 +300,13 @@ function notCounted(sides) {
   const lists = sides.map(({ army, made, choice }) => {
     if (!made.notCounted.length) return "";
     const unit = army.units.find((u) => u.id === choice.unitId);
-    const links = made.notCounted.map(({ name }) =>
-      ruleLinkFor(name, safe(name), {
-        hostId: choice.unitId,
-        owner: "",
-        version: unit?.rulesVersion,
-      }),
+    const links = made.notCounted.map(
+      ({ name, partly }) =>
+        `${ruleLinkFor(name, safe(name), {
+          hostId: choice.unitId,
+          owner: "",
+          version: unit?.rulesVersion,
+        })}${partly ? " (its extra effect; the rest counts)" : ""}`,
     );
     return `<p class="text-sm text-wh-text mb-2"><span class="text-wh-muted">${safe(made.side.name)}:</span> ${links.join(", ")}</p>`;
   });
